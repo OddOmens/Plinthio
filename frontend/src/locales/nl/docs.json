@@ -87,7 +87,7 @@
   "media": {
     "title": "Ondersteunde media en metadata",
     "intro": "Elk mediatype dat Plinthio indexeert, de bestandsformaten die het herkent, en waar de covers en beschrijvende metadata vandaan komen.",
-    "audiobooks": "Formaten: {m4b}, {mp3}, {flac}. Hoofdstukmarkeringen in M4B-bestanden worden direct gelezen en in de speler getoond. Covers worden uit ingesloten albumhoezen gehaald als die er zijn.",
+    "audiobooks": "Formaten: {m4b}, {mp3}, {flac}. Hoofdstukmarkeringen in M4B-bestanden worden direct gelezen en in de speler getoond. Covers worden uit ingesloten albumhoezen gehaald als die er zijn. Een boek dat in delen in één map staat (Part01, Part02…) verschijnt als één boek met een hoofdstuk per deel.",
     "manga": "Formaten: {cbz}, {zip}. Pagina's worden op verzoek in het geheugen uitgepakt — er wordt niets naar schijf uitgepakt. Werkt direct met **MangaDex** als gratis metadatabron, zonder API-sleutel.",
     "booksTitle": "Boeken en e-books",
     "books": "Formaten: {epub}, {pdf}. Werkt direct met **Google Books** en **Open Library** voor metadata en covers, zonder API-sleutel.",

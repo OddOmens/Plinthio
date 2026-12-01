@@ -280,6 +280,10 @@ async function initSchema(db) {
     'isbn TEXT', 'language TEXT', 'book_meta_version INTEGER'
   ]);
 
+  // audio_parts: an audiobook in parts, played from a joined copy (services/joinedAudio.js):
+  // { file, parts, signature }. NULL for a single file.
+  await addColumns(db, 'items', ['audio_parts TEXT']);
+
   // KOReader file and file-name hashes, filled lazily by routes/kosync.js, plus its raw last
   // position (an EPUB XPointer only KOReader understands).
   await addColumns(db, 'items', ['koreader_hash TEXT', 'koreader_name_hash TEXT']);

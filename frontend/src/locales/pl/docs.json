@@ -87,7 +87,7 @@
   "media": {
     "title": "Obsługiwane multimedia i metadane",
     "intro": "Każdy typ multimediów indeksowany przez Plinthio, rozpoznawane formaty plików oraz źródła okładek i opisowych metadanych.",
-    "audiobooks": "Formaty: {m4b}, {mp3}, {flac}. Znaczniki rozdziałów osadzone w plikach M4B są odczytywane bezpośrednio i dostępne w odtwarzaczu. Okładka jest wyodrębniana z osadzonej grafiki albumu, jeśli istnieje.",
+    "audiobooks": "Formaty: {m4b}, {mp3}, {flac}. Znaczniki rozdziałów osadzone w plikach M4B są odczytywane bezpośrednio i dostępne w odtwarzaczu. Okładka jest wyodrębniana z osadzonej grafiki albumu, jeśli istnieje. Książka podzielona na części w jednym folderze (Part01, Part02…) jest widoczna jako jedna książka z rozdziałem dla każdej części.",
     "manga": "Formaty: {cbz}, {zip}. Strony są dekompresowane w pamięci na żądanie — bez wypakowywania na dysk. Od razu działa z **MangaDex** jako darmowym źródłem metadanych, bez klucza API.",
     "booksTitle": "Książki i e-booki",
     "books": "Formaty: {epub}, {pdf}. Od razu działa z **Google Books** i **Open Library** do wyszukiwania metadanych i okładek, bez klucza API.",

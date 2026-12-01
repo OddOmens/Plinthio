@@ -16,6 +16,7 @@ import { getOrCreateStill } from '../services/videoFrame.js';
 import { activeIntroFile } from '../services/intro.js';
 import { ITEM_ID_RE } from '../utils/ids.js';
 import { requireLibraryFile } from '../utils/libraryPath.js';
+import { joinedFileFor } from '../services/joinedAudio.js';
 
 // Reading a book/comic/audiobook file: a disconnected drive or unreadable file is P302/P301,
 // anything else the generic P000.
@@ -181,9 +182,14 @@ router.get('/stream/:id', authenticateToken, async (req, res) => {
     // Refused unless the real file is inside a library (see utils/libraryPath.js).
     const filePath = await requireLibraryFile(req, res, item.path);
     if (!filePath) return;
-    const stat = fs.statSync(filePath);
-    const contentType = mime.lookup(item.path) || 'audio/mpeg';
-    sendRangedFile(req, res, filePath, stat.size, contentType);
+    // A book in parts plays its joined copy, which Plinthio made itself (services/joinedAudio.js).
+    const joined = joinedFileFor(item);
+    // Gone (data folder cleared): the next scan makes it again.
+    if (joined && !fs.existsSync(joined)) return sendError(req, res, 'P301');
+    const playPath = joined || filePath;
+    const stat = fs.statSync(playPath);
+    const contentType = mime.lookup(joined || item.path) || 'audio/mpeg';
+    sendRangedFile(req, res, playPath, stat.size, contentType);
   } catch (err) {
     mediaFileError(req, res, err);
   }

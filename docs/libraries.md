@@ -71,6 +71,32 @@ One file per book works best (`.m4b` with chapters). Title, author and series co
 file's tags: album becomes the series when it differs from the title. Embedded artwork, or a
 `cover`/`folder`/`poster`/`front` image in the folder, becomes the cover.
 
+```text
+Audiobooks/
+  Joe Abercrombie/
+    01. The Blade Itself/
+      The Blade Itself.m4b
+  Susan Cain/
+    Quiet/
+      Quiet-Part01.mp3
+      Quiet-Part02.mp3
+      ...
+```
+
+**Books in parts.** Files in one folder that share an album tag (or have none) and whose titles
+or file names match once part numbers are removed (`Part 1`, `CD2`, `Chapter 12`, `03`) are
+one book. It's named after the album tag, or the folder when there's none, and has a chapter
+for each part, named from the part's title tag. Parts are ordered by disc and track number,
+then by file name.
+
+Plinthio joins the parts into one file in its data folder (`joined/`), so every app plays one
+file with chapters. Your files are never changed. MP3 parts are joined into one MP3 and
+matching AAC parts into an `.m4b`, both without converting, which takes seconds; anything else
+is converted to AAC. The joined file is made again when a part is added, removed or changed,
+and removed an hour after its book is gone. It takes about as much space as the parts.
+
+Books of a series kept in one folder, each with its own title, stay separate books.
+
 ### Movies
 
 ```text
