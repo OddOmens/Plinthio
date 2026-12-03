@@ -1,0 +1,20 @@
+{
+  "title": "TV에서 로그인",
+  "intro": "TV의 Plinthio 앱은 비밀번호를 묻는 대신 코드를 보여 줘요. 여기에 입력하면 그 TV에 내 계정으로 로그인돼요.",
+  "code": "TV에 표시된 코드",
+  "confirmTitle": "{device}에 {user}(으)로 로그인할까요?",
+  "unnamedDevice": "이 기기",
+  "where": {
+    "home": "집 네트워크에 있어요.",
+    "tailscale": "Tailscale을 통해 연결하고 있어요.",
+    "outside": "집 네트워크 밖에서 연결하고 있어요."
+  },
+  "warning": "내 화면에 보이는 코드만 승인하세요. 그 기기를 가진 사람이 내 계정으로 로그인하게 돼요.",
+  "approve": "로그인하기",
+  "deny": "로그인하지 않기",
+  "approved": "{device}에 로그인했어요. 몇 초 뒤에 열려요.",
+  "denied": "그 기기에는 로그인하지 않았어요.",
+  "another": "다른 코드 입력",
+  "failed": "코드를 확인하지 못했어요",
+  "backTo": "{server}(으)로 돌아가기"
+}

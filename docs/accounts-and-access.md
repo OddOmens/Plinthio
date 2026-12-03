@@ -101,6 +101,15 @@ extends it.
   keys, so reading apps have to be connected again with a new key. Changing the password
   keeps them unless you choose to revoke them at the same time. Both need a signed-in
   session; an API key can't do either.
+- **A TV can be signed in with a code instead of a password.** The Plinthio app on a TV
+  shows an eight-character code and the address of a page (`/link`, also under
+  **Settings → Apps & API keys → Sign in on a TV**). Open it on a phone or computer where
+  you're already signed in, enter the code, check the device it names, and approve. The TV
+  is then signed in as you, with a session like any other: it lasts and is renewed the same
+  way, and signing out of all devices ends it. A code works once and for ten minutes, and
+  only a signed-in session can approve one, never an API key. The page says whether the
+  device is on your home network; only approve a code you can see on your own screen. A TV
+  outside the home is held to the same rules as signing in from there.
 - Failed sign-in attempts are rate limited: 10 per 15 minutes per address (see
   `TRUST_PROXY` in [Configuration](configuration.md)). Successful ones don't count, so a
   household behind one address never locks itself out.

@@ -132,6 +132,12 @@
       "meaning": "De tweestapsverificatie bij het inloggen moet binnen een paar minuten worden afgerond, of er zijn te veel verkeerde codes ingevoerd.",
       "fix": "Voer je gebruikersnaam en wachtwoord opnieuw in."
     },
+    "P114": {
+      "title": "Inlogcode niet gevonden",
+      "message": "Die code klopt niet of is verlopen",
+      "meaning": "Een inlogcode die een tv of een ander apparaat toont, werkt één keer en tien minuten lang. Deze is verkeerd getypt, al gebruikt of verlopen.",
+      "fix": "Vergelijk de code met die op de tv. Is hij verlopen, kies dan 'Nieuwe code' op de tv en voer die in."
+    },
     "P200": {
       "title": "Bibliotheekmap niet gevonden",
       "message": "Bibliotheekmap niet gevonden",

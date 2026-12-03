@@ -132,6 +132,12 @@
       "meaning": "El paso de verificación en dos pasos tiene unos minutos para completarse, o se introdujeron demasiados códigos incorrectos.",
       "fix": "Vuelve a introducir tu usuario y contraseña."
     },
+    "P114": {
+      "title": "Código de inicio de sesión no encontrado",
+      "message": "Ese código no es correcto o ha caducado",
+      "meaning": "Un código de inicio de sesión que muestra un televisor u otro dispositivo sirve una sola vez, durante diez minutos. Este se escribió mal, ya se usó o ha caducado.",
+      "fix": "Compara el código con el del televisor. Si ha caducado, elige «Código nuevo» en el televisor e introduce ese."
+    },
     "P200": {
       "title": "No se encuentra la carpeta de la biblioteca",
       "message": "No se encuentra la carpeta de la biblioteca",

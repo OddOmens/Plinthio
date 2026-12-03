@@ -1,0 +1,20 @@
+{
+  "title": "Sign in on a TV",
+  "intro": "The Plinthio app on a TV shows a code instead of asking for your password. Enter it here to sign that TV in as you.",
+  "code": "Code from the TV",
+  "confirmTitle": "Sign in {device} as {user}?",
+  "unnamedDevice": "this device",
+  "where": {
+    "home": "It is on your home network.",
+    "tailscale": "It is connecting through Tailscale.",
+    "outside": "It is connecting from outside your home network."
+  },
+  "warning": "Only approve a code you can see on your own screen. Whoever has that device will be signed in as you.",
+  "approve": "Sign it in",
+  "deny": "Don't sign it in",
+  "approved": "You signed in {device}. It will open in a few seconds.",
+  "denied": "That device was not signed in.",
+  "another": "Enter another code",
+  "failed": "Could not check that code",
+  "backTo": "Back to {server}"
+}

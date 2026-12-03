@@ -132,6 +132,12 @@
       "meaning": "Für den Zwei-Faktor-Schritt einer Anmeldung bleiben nur wenige Minuten, oder es wurden zu viele falsche Codes eingegeben.",
       "fix": "Gib deinen Benutzernamen und dein Passwort erneut ein."
     },
+    "P114": {
+      "title": "Anmeldecode nicht gefunden",
+      "message": "Dieser Code stimmt nicht oder ist abgelaufen",
+      "meaning": "Ein Anmeldecode, den ein Fernseher oder ein anderes Gerät anzeigt, gilt einmal und zehn Minuten lang. Dieser wurde falsch eingegeben, schon verwendet oder ist abgelaufen.",
+      "fix": "Vergleiche den Code mit dem auf dem Fernseher. Ist er abgelaufen, wähle auf dem Fernseher „Neuer Code“ und gib diesen ein."
+    },
     "P200": {
       "title": "Bibliotheksordner nicht gefunden",
       "message": "Bibliotheksordner nicht gefunden",

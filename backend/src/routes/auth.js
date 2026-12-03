@@ -15,7 +15,7 @@ import { ALL_MEDIA_TYPES } from '../config/mediaTypes.js';
 import { handle, serverError } from '../utils/http.js';
 import { sendError } from '../errors.js';
 import { normalizeUsername, USERNAME_RULE } from '../utils/username.js';
-import { requestLocation, outsideAccessError, saveNetworkSettings, UNTRUSTED_PROXY_HINT } from '../services/network.js';
+import { requestLocation, outsideAccessError, outsideAccessProblem, saveNetworkSettings, UNTRUSTED_PROXY_HINT } from '../services/network.js';
 import { isPrivateHostName, tlsSettings } from '../services/tls.js';
 import {
   newSecret, otpauthUri, verifyTotp, sealSecret, openSecret, newRecoveryCodes, useRecoveryCode,
@@ -23,6 +23,10 @@ import {
 } from '../services/twoFactor.js';
 import { getSetting, setSetting } from '../services/settings.js';
 import { dropUser as dropPartyMember } from '../services/party.js';
+import {
+  startPairing, pairingForCode, approvePairing, denyPairing, pairingForDevice, endPairing,
+  PAIRING_TTL_MS, POLL_INTERVAL_SECONDS
+} from '../services/deviceLogin.js';
 
 const router = express.Router();
 const VALID_ROLES = ['admin', 'editor', 'viewer'];
@@ -240,8 +244,9 @@ router.post('/setup', async (req, res) => {
   }
 });
 
-// The session a successful sign-in gets, as the login and two-factor routes both return it.
-async function issueSession(req, res, db, user, where) {
+// The session a successful sign-in gets, as the login, two-factor and sign-in code routes all
+// return it. `extra` is anything a route adds to the answer.
+async function issueSession(req, res, db, user, where, extra = {}) {
   const token = signSessionToken(user);
   const ip = req.ip;
   await db.run(
@@ -256,6 +261,7 @@ async function issueSession(req, res, db, user, where) {
     try { preferences = JSON.parse(user.preferences); } catch (e) {}
   }
   res.json({
+    ...extra,
     token,
     mediaToken: signMediaToken(user),
     user: {
@@ -488,6 +494,121 @@ router.post('/login/2fa', async (req, res) => {
     console.error('[auth] two-factor sign-in failed:', oneLineError(err));
     res.status(500).json({ error: 'Sign-in failed. Check the server logs for details.' });
   }
+});
+
+// ─── Sign in with a code ─────────────────────────────────────────────────────────────────
+// For TVs and other devices that are awkward to type on (services/deviceLogin.js):
+//   1. the device starts a pairing and shows its code
+//   2. someone signed in elsewhere looks the code up, then approves or refuses it
+//   3. the device, asking every few seconds with its own secret, is given a session
+// The session is an ordinary one, so every rule a sign-in is held to still applies to it.
+
+// The web app's page for entering a code. A device shows this after the server's address.
+const DEVICE_VERIFY_PATH = '/link';
+
+router.post('/device/start', handle(async (req, res) => {
+  if (crossSiteSignIn(req)) {
+    return sendError(req, res, 'P003', { message: 'Sign in from Plinthio\'s own page' });
+  }
+  // A home-only server refuses outside sign-ins before anything else, as /login does.
+  const loc = await requestLocation(req);
+  if (loc.away && !loc.settings.remoteAccess) {
+    return sendError(req, res, 'P109', loc.untrustedProxy
+      ? { message: `This server can only be used from its home network. ${UNTRUSTED_PROXY_HINT}` }
+      : {});
+  }
+  const { pairing, problem } = startPairing({ deviceName: req.body?.deviceName, address: loc.ip, where: loc.where });
+  if (problem) {
+    logger.warn('auth', problem === 'address'
+      ? 'Refused a new sign-in code: too many from this address are still waiting'
+      : 'Refused a new sign-in code: too many are still waiting', { ip: req.ip });
+    return sendError(req, res, problem === 'address' ? 'P005' : 'P006');
+  }
+  res.json({
+    code: pairing.code,
+    deviceToken: pairing.deviceToken,
+    expiresIn: Math.round(PAIRING_TTL_MS / 1000),
+    interval: POLL_INTERVAL_SECONDS,
+    verifyPath: DEVICE_VERIFY_PATH
+  });
+}));
+
+// The device asks whether its code has been answered. Approved, it gets its session here, once.
+router.post('/device/poll', handle(async (req, res) => {
+  if (crossSiteSignIn(req)) {
+    return sendError(req, res, 'P003', { message: 'Sign in from Plinthio\'s own page' });
+  }
+  const pairing = pairingForDevice(req.body?.deviceToken);
+  if (!pairing) return sendError(req, res, 'P114');
+  if (pairing.status === 'pending') return res.json({ status: 'pending' });
+
+  // Answered: ended before anything is awaited, so two requests at once can't both be served.
+  endPairing(pairing);
+  if (pairing.status === 'denied') return res.json({ status: 'denied' });
+
+  const db = await getDb();
+  const user = await db.get('SELECT * FROM users WHERE id = ?', [pairing.userId]);
+  // The account was removed, or signed out everywhere, after it approved: start over.
+  if (!user || (user.token_version || 0) !== pairing.tokenVersion) return sendError(req, res, 'P114');
+  if (user.expires_at && new Date(user.expires_at).getTime() <= Date.now()) return sendError(req, res, 'P103');
+  // Judged where the device is, not where it was approved from: a home-only account can't put
+  // a TV outside the home on, and neither can one without two-factor where that is required.
+  const blocked = await outsideAccessProblem(req, user, { session: true });
+  if (blocked) {
+    logger.warn('auth', `Refused the sign-in code "${user.username}" approved: the device is outside the home network (${blocked.code})`, { ip: req.ip });
+    return sendError(req, res, blocked.code, blocked.message ? { message: blocked.message } : {});
+  }
+  const loc = await requestLocation(req);
+  await issueSession(req, res, db, user, loc.where, { status: 'approved' });
+}));
+
+// Wrong codes per account. A code only names a pairing, but each try is still a guess at
+// someone else's TV.
+const pairingCodeLock = new FailureLock();
+
+// The pairing a signed-in person's code names, or null after sending why not.
+function pairingToAnswer(req, res) {
+  if (pairingCodeLock.heldFor(req.user.id)) {
+    sendError(req, res, 'P108', { message: 'Too many wrong answers. Wait a while, then try again' });
+    return null;
+  }
+  const pairing = pairingForCode(req.body?.code);
+  if (pairing) return pairing;
+  const result = pairingCodeLock.fail(req.user.id);
+  if (result.held) {
+    logger.warn('auth', `"${req.user.username}" entered ${result.count} wrong sign-in codes running: code entry for this account is held for ${result.minutes} minutes`, { ip: req.ip });
+  }
+  sendError(req, res, 'P114');
+  return null;
+}
+
+// What a code would sign in, so the person can check it is their own device before approving.
+// Session only, like approving: a key acts as its owner but can't become a session.
+router.post('/device/lookup', authenticateToken, requireSession, (req, res) => {
+  const pairing = pairingToAnswer(req, res);
+  if (!pairing) return;
+  res.json({
+    deviceName: pairing.deviceName,
+    where: pairing.where,
+    expiresIn: Math.max(0, Math.round((pairing.expiresAt - Date.now()) / 1000))
+  });
+});
+
+router.post('/device/approve', authenticateToken, requireSession, (req, res) => {
+  const pairing = pairingToAnswer(req, res);
+  if (!pairing) return;
+  approvePairing(pairing, req.user);
+  pairingCodeLock.succeed(req.user.id);
+  logger.info('auth', `"${req.user.username}" approved a sign-in code for ${pairing.deviceName ? `"${pairing.deviceName}"` : 'a device'}${pairing.where === 'home' ? '' : ` (the device is ${pairing.where === 'tailscale' ? 'on Tailscale' : 'outside the home network'})`}`, { ip: req.ip });
+  res.json({ approved: true, deviceName: pairing.deviceName });
+});
+
+router.post('/device/deny', authenticateToken, requireSession, (req, res) => {
+  const pairing = pairingToAnswer(req, res);
+  if (!pairing) return;
+  denyPairing(pairing);
+  logger.info('auth', `"${req.user.username}" refused a sign-in code for ${pairing.deviceName ? `"${pairing.deviceName}"` : 'a device'}`, { ip: req.ip });
+  res.json({ denied: true });
 });
 
 // Whether this device is outside the home network, and whether that's allowed.

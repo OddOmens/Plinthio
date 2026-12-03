@@ -45,10 +45,11 @@ watchEffect(() => {
 // reaches everyone who hasn't chosen their own.
 watch(() => languageChoice(authStore.user, customizationStore.defaultLanguage), (choice) => applyLanguage(choice));
 
-// Once per account; never over the login/setup forms.
+// Once per account; never over the login/setup forms, nor over the page for signing a TV in:
+// someone sent there by the TV is in the middle of that, and gets the welcome on the next page.
 const showOnboarding = computed(() => {
   if (onboardingDone.value || !authStore.isAuthenticated) return false;
-  if (['/login', '/setup'].includes(route.path)) return false;
+  if (['/login', '/setup', '/link'].includes(route.path)) return false;
   return authStore.user?.preferences?.onboardingComplete !== true;
 });
 </script>

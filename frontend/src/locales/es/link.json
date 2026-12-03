@@ -1,0 +1,20 @@
+{
+  "title": "Iniciar sesión en un televisor",
+  "intro": "La app de Plinthio en un televisor muestra un código en lugar de pedir tu contraseña. Introdúcelo aquí para iniciar sesión en ese televisor con tu cuenta.",
+  "code": "Código del televisor",
+  "confirmTitle": "¿Iniciar sesión en {device} como {user}?",
+  "unnamedDevice": "este dispositivo",
+  "where": {
+    "home": "Está en tu red de casa.",
+    "tailscale": "Se conecta a través de Tailscale.",
+    "outside": "Se conecta desde fuera de tu red de casa."
+  },
+  "warning": "Aprueba solo un código que veas en tu propia pantalla. Quien tenga ese dispositivo quedará con tu sesión iniciada.",
+  "approve": "Iniciar sesión",
+  "deny": "No iniciar sesión",
+  "approved": "Has iniciado sesión en {device}. Se abrirá en unos segundos.",
+  "denied": "No se inició sesión en ese dispositivo.",
+  "another": "Introducir otro código",
+  "failed": "No se pudo comprobar ese código",
+  "backTo": "Volver a {server}"
+}

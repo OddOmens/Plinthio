@@ -1,0 +1,20 @@
+{
+  "title": "Inloggen op een tv",
+  "intro": "De Plinthio-app op een tv toont een code in plaats van om je wachtwoord te vragen. Voer die hier in om die tv met jouw account in te loggen.",
+  "code": "Code van de tv",
+  "confirmTitle": "{device} inloggen als {user}?",
+  "unnamedDevice": "dit apparaat",
+  "where": {
+    "home": "Het zit op je thuisnetwerk.",
+    "tailscale": "Het maakt verbinding via Tailscale.",
+    "outside": "Het maakt verbinding van buiten je thuisnetwerk."
+  },
+  "warning": "Keur alleen een code goed die je op je eigen scherm ziet. Wie dat apparaat heeft, is dan ingelogd met jouw account.",
+  "approve": "Inloggen",
+  "deny": "Niet inloggen",
+  "approved": "Je hebt {device} ingelogd. Het opent over een paar seconden.",
+  "denied": "Dat apparaat is niet ingelogd.",
+  "another": "Nog een code invoeren",
+  "failed": "Die code kon niet worden gecontroleerd",
+  "backTo": "Terug naar {server}"
+}

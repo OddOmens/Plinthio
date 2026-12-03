@@ -148,6 +148,12 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 **What to do:** Enter your username and password again.
 
+### P114: Sign-in code not found
+
+*HTTP 404.* A sign-in code shown by a TV or another device works once, for ten minutes. This one was mistyped, has already been used, or has run out.
+
+**What to do:** Check the code against the one on the TV. If it has expired, choose "New code" on the TV and enter that one.
+
 ## Libraries & scanning
 
 ### P200: Library folder not found

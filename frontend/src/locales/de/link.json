@@ -1,0 +1,20 @@
+{
+  "title": "Auf einem Fernseher anmelden",
+  "intro": "Die Plinthio-App auf einem Fernseher zeigt einen Code, statt nach deinem Passwort zu fragen. Gib ihn hier ein, um diesen Fernseher mit deinem Konto anzumelden.",
+  "code": "Code vom Fernseher",
+  "confirmTitle": "{device} als {user} anmelden?",
+  "unnamedDevice": "dieses Gerät",
+  "where": {
+    "home": "Es ist in deinem Heimnetz.",
+    "tailscale": "Es verbindet sich über Tailscale.",
+    "outside": "Es verbindet sich von außerhalb deines Heimnetzes."
+  },
+  "warning": "Bestätige nur einen Code, den du auf deinem eigenen Bildschirm siehst. Wer dieses Gerät hat, ist dann mit deinem Konto angemeldet.",
+  "approve": "Anmelden",
+  "deny": "Nicht anmelden",
+  "approved": "Du hast {device} angemeldet. Es öffnet sich in wenigen Sekunden.",
+  "denied": "Dieses Gerät wurde nicht angemeldet.",
+  "another": "Weiteren Code eingeben",
+  "failed": "Der Code konnte nicht geprüft werden",
+  "backTo": "Zurück zu {server}"
+}

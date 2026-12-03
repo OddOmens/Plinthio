@@ -132,6 +132,12 @@
       "meaning": "L'étape de double authentification doit être terminée en quelques minutes, ou trop de codes incorrects ont été saisis.",
       "fix": "Saisissez à nouveau votre nom d'utilisateur et votre mot de passe."
     },
+    "P114": {
+      "title": "Code de connexion introuvable",
+      "message": "Ce code n'est pas correct ou a expiré",
+      "meaning": "Un code de connexion affiché par un téléviseur ou un autre appareil fonctionne une seule fois, pendant dix minutes. Celui-ci a été mal saisi, a déjà servi ou a expiré.",
+      "fix": "Comparez le code avec celui du téléviseur. S'il a expiré, choisissez « Nouveau code » sur le téléviseur et saisissez celui-là."
+    },
     "P200": {
       "title": "Dossier de bibliothèque introuvable",
       "message": "Dossier de bibliothèque introuvable",
