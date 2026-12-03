@@ -280,8 +280,10 @@ app.get('/api/tls/ca.crt', (req, res) => {
   res.send(ca);
 });
 
+// `deviceSignIn` tells an app, before anyone has signed in, that it can offer a sign-in code
+// (the /api/auth/device routes) instead of asking for a password.
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'healthy', version: APP_VERSION, app: 'Plinthio' });
+  res.json({ status: 'healthy', version: APP_VERSION, app: 'Plinthio', deviceSignIn: true });
 });
 
 const frontendDist = path.resolve(__dirname, '../../frontend/dist');

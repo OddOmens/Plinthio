@@ -116,6 +116,11 @@ describe('signing a device in with a code', () => {
   });
   after(async () => { await server.stop(); });
 
+  test('the server says it can sign a device in with a code, before anyone signs in', async () => {
+    const health = await req('GET', '/health', { from: TV });
+    assert.equal(health.body.deviceSignIn, true);
+  });
+
   test('a device gets a code to show and a secret to ask with, and waits', async () => {
     const res = await start();
     assert.equal(res.status, 200);
