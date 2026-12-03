@@ -138,7 +138,9 @@ export function sweepPdfPageCache(maxAgeMs) {
     const dir = path.join(pagesDir, entry);
     if (busyDirs.has(dir)) continue;
     try {
-      if (now - fs.statSync(dir).mtimeMs >= maxAgeMs) fs.rmSync(dir, { recursive: true, force: true });
+      // Max age 0 is "everything": Date.now() is whole milliseconds and mtimeMs isn't, so a folder
+      // written this same millisecond can look a fraction of one younger than now.
+      if (maxAgeMs <= 0 || now - fs.statSync(dir).mtimeMs >= maxAgeMs) fs.rmSync(dir, { recursive: true, force: true });
     } catch {
       // Already gone.
     }
