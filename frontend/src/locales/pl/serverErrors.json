@@ -132,6 +132,12 @@
       "meaning": "Na etap weryfikacji dwuetapowej przy logowaniu jest tylko kilka minut albo wpisano za dużo błędnych kodów.",
       "fix": "Wpisz ponownie nazwę użytkownika i hasło."
     },
+    "P114": {
+      "title": "Nie znaleziono kodu logowania",
+      "message": "Ten kod jest nieprawidłowy albo wygasł",
+      "meaning": "Kod logowania pokazany przez telewizor lub inne urządzenie działa raz, przez dziesięć minut. Ten został źle wpisany, był już użyty albo wygasł.",
+      "fix": "Porównaj kod z tym na telewizorze. Jeśli wygasł, wybierz na telewizorze „Nowy kod” i wpisz ten nowy."
+    },
     "P200": {
       "title": "Nie znaleziono folderu biblioteki",
       "message": "Nie znaleziono folderu biblioteki",

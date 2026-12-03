@@ -132,6 +132,12 @@
       "meaning": "A etapa de verificação em duas etapas do login tem alguns minutos para ser concluída, ou foram digitados códigos errados demais.",
       "fix": "Digite seu usuário e sua senha de novo."
     },
+    "P114": {
+      "title": "Código de login não encontrado",
+      "message": "Esse código não está certo ou expirou",
+      "meaning": "Um código de login mostrado por uma TV ou outro dispositivo funciona uma vez, por dez minutos. Este foi digitado errado, já foi usado ou expirou.",
+      "fix": "Compare o código com o da TV. Se ele expirou, escolha \"Novo código\" na TV e digite esse."
+    },
     "P200": {
       "title": "Pasta da biblioteca não encontrada",
       "message": "Pasta da biblioteca não encontrada",

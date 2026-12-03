@@ -1,0 +1,20 @@
+{
+  "title": "Logowanie na telewizorze",
+  "intro": "Aplikacja Plinthio na telewizorze pokazuje kod zamiast prosić o hasło. Wpisz go tutaj, żeby zalogować ten telewizor na swoje konto.",
+  "code": "Kod z telewizora",
+  "confirmTitle": "Zalogować {device} jako {user}?",
+  "unnamedDevice": "to urządzenie",
+  "where": {
+    "home": "Jest w sieci domowej.",
+    "tailscale": "Łączy się przez Tailscale.",
+    "outside": "Łączy się spoza sieci domowej."
+  },
+  "warning": "Zatwierdzaj tylko kod, który widzisz na własnym ekranie. Osoba, która ma to urządzenie, będzie zalogowana na Twoje konto.",
+  "approve": "Zaloguj",
+  "deny": "Nie loguj",
+  "approved": "Zalogowano: {device}. Otworzy się za kilka sekund.",
+  "denied": "To urządzenie nie zostało zalogowane.",
+  "another": "Wpisz inny kod",
+  "failed": "Nie udało się sprawdzić tego kodu",
+  "backTo": "Wróć do {server}"
+}

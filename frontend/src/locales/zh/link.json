@@ -1,0 +1,20 @@
+{
+  "title": "在电视上登录",
+  "intro": "电视上的 Plinthio 应用会显示一个代码，而不是要求输入密码。在这里输入代码，即可用你的账号登录那台电视。",
+  "code": "电视上显示的代码",
+  "confirmTitle": "以 {user} 的身份登录{device}？",
+  "unnamedDevice": "此设备",
+  "where": {
+    "home": "它在你的家庭网络中。",
+    "tailscale": "它通过 Tailscale 连接。",
+    "outside": "它从你的家庭网络之外连接。"
+  },
+  "warning": "只批准你在自己屏幕上看到的代码。持有该设备的人将以你的身份登录。",
+  "approve": "登录",
+  "deny": "不登录",
+  "approved": "已登录{device}。几秒钟后就会打开。",
+  "denied": "该设备未登录。",
+  "another": "输入其他代码",
+  "failed": "无法检查该代码",
+  "backTo": "返回 {server}"
+}

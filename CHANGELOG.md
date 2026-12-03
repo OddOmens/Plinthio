@@ -9,6 +9,10 @@ the admin update banner. Add entries under **Unreleased** as you go.
 
 ## [Unreleased]
 
+### Added
+- **A TV can be signed in with a code instead of a password.** The Plinthio app on a TV shows an eight-character code. Open **Settings → Apps & API keys → Sign in on a TV** (or the `/link` page the TV names) on a phone or computer where you're already signed in, enter the code, and approve: the TV is signed in as you without anyone typing a password with the remote. A code works once and for ten minutes. The page names the device and says whether it's on your home network, and a TV outside the home is held to the same rules as signing in from there. Only a signed-in session can approve a code, never an API key. Needs a version of the TV app that offers it. See [Signing in and sessions](docs/accounts-and-access.md#signing-in-and-sessions).
+- **Error code P114:** the sign-in code is not right, or has expired.
+
 ## [1.11.0] - 2026-11-24
 
 ### Added

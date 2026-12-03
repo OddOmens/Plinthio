@@ -1,6 +1,12 @@
 <template>
   <SectionHeader :title="$t('settings.apps.title')" :description="$t('settings.apps.description')" />
 
+  <SettingsCard :title="$t('link.title')" :description="$t('link.intro')">
+    <div class="max-w-lg">
+      <DeviceSignIn />
+    </div>
+  </SettingsCard>
+
   <SettingsCard :title="$t('settings.apps.reading.title')">
     <template #description>
       <I18nT keypath="settings.apps.reading.desc" tag="">
@@ -85,6 +91,7 @@ import { formatDate } from '../../../utils/settingsFormat';
 import { t } from '../../../i18n';
 import SectionHeader from '../SectionHeader.vue';
 import SettingsCard from '../SettingsCard.vue';
+import DeviceSignIn from '../../DeviceSignIn.vue';
 
 const authStore = useAuthStore();
 const dialog = useDialogStore();

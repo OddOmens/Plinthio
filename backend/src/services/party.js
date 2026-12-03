@@ -15,8 +15,8 @@ const RECHECK_MS = 30000;
 // Empty parties survive this long so a refresh or dropped connection can rejoin.
 const EMPTY_PARTY_GRACE_MS = 60000;
 const CHAT_HISTORY = 50;
-// No 0/O or 1/I/L: codes get read out loud and typed.
-const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+// No 0/O or 1/I/L: codes get read out loud and typed. Sign-in codes use it too (deviceLogin.js).
+export const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
 const parties = new Map();
 

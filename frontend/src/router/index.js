@@ -14,6 +14,7 @@ const DownloadsView = () => import('../views/DownloadsView.vue');
 const PartyView = () => import('../views/PartyView.vue');
 const LiveView = () => import('../views/LiveView.vue');
 const LivePlayerView = () => import('../views/LivePlayerView.vue');
+const LinkDeviceView = () => import('../views/LinkDeviceView.vue');
 import { useAuthStore } from '../stores/auth';
 
 const routes = [
@@ -95,6 +96,13 @@ const routes = [
     path: '/live/:id',
     name: 'live-channel',
     component: LivePlayerView,
+    meta: { requiresAuth: true }
+  },
+  {
+    // Signing a TV in with the code it shows (?code= fills it in).
+    path: '/link',
+    name: 'link-device',
+    component: LinkDeviceView,
     meta: { requiresAuth: true }
   },
   {

@@ -1,0 +1,20 @@
+{
+  "title": "Entrar em uma TV",
+  "intro": "O app do Plinthio em uma TV mostra um código em vez de pedir sua senha. Digite-o aqui para entrar nessa TV com a sua conta.",
+  "code": "Código da TV",
+  "confirmTitle": "Entrar em {device} como {user}?",
+  "unnamedDevice": "este dispositivo",
+  "where": {
+    "home": "Ele está na sua rede de casa.",
+    "tailscale": "Ele está se conectando pelo Tailscale.",
+    "outside": "Ele está se conectando de fora da sua rede de casa."
+  },
+  "warning": "Aprove apenas um código que você vê na sua própria tela. Quem estiver com esse dispositivo ficará conectado como você.",
+  "approve": "Entrar",
+  "deny": "Não entrar",
+  "approved": "Você entrou em {device}. Ele vai abrir em alguns segundos.",
+  "denied": "Esse dispositivo não foi conectado.",
+  "another": "Digitar outro código",
+  "failed": "Não foi possível verificar esse código",
+  "backTo": "Voltar para {server}"
+}

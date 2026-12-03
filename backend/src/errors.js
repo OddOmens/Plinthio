@@ -175,6 +175,13 @@ export const ERROR_CODES = {
     meaning: 'The two-factor step of a sign-in has a few minutes to complete, or too many wrong codes were entered.',
     fix: 'Enter your username and password again.'
   },
+  P114: {
+    status: 404,
+    title: 'Sign-in code not found',
+    message: 'That code is not right, or has expired',
+    meaning: 'A sign-in code shown by a TV or another device works once, for ten minutes. This one was mistyped, has already been used, or has run out.',
+    fix: 'Check the code against the one on the TV. If it has expired, choose "New code" on the TV and enter that one.'
+  },
 
   // ── Libraries & scanning ─────────────────────────────────────────────────────────────
   P200: {

@@ -1,0 +1,20 @@
+{
+  "title": "Accedi su un televisore",
+  "intro": "L'app Plinthio su un televisore mostra un codice invece di chiedere la password. Inseriscilo qui per accedere su quel televisore con il tuo account.",
+  "code": "Codice del televisore",
+  "confirmTitle": "Accedere su {device} come {user}?",
+  "unnamedDevice": "questo dispositivo",
+  "where": {
+    "home": "È sulla tua rete di casa.",
+    "tailscale": "Si collega tramite Tailscale.",
+    "outside": "Si collega da fuori della tua rete di casa."
+  },
+  "warning": "Approva solo un codice che vedi sul tuo schermo. Chi ha quel dispositivo avrà accesso con il tuo account.",
+  "approve": "Accedi",
+  "deny": "Non accedere",
+  "approved": "Hai effettuato l'accesso su {device}. Si aprirà tra pochi secondi.",
+  "denied": "Su quel dispositivo non è stato effettuato l'accesso.",
+  "another": "Inserisci un altro codice",
+  "failed": "Impossibile controllare quel codice",
+  "backTo": "Torna a {server}"
+}

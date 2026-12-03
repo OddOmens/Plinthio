@@ -132,6 +132,12 @@
       "meaning": "Il passaggio di verifica di un accesso va completato entro pochi minuti, oppure sono stati inseriti troppi codici errati.",
       "fix": "Inserisci di nuovo nome utente e password."
     },
+    "P114": {
+      "title": "Codice di accesso non trovato",
+      "message": "Quel codice non è corretto o è scaduto",
+      "meaning": "Un codice di accesso mostrato da un televisore o da un altro dispositivo vale una sola volta, per dieci minuti. Questo è stato scritto male, è già stato usato o è scaduto.",
+      "fix": "Confronta il codice con quello sul televisore. Se è scaduto, scegli «Nuovo codice» sul televisore e inserisci quello."
+    },
     "P200": {
       "title": "Cartella della libreria non trovata",
       "message": "Cartella della libreria non trovata",

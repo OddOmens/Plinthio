@@ -197,8 +197,9 @@ const authLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'Too many authentication attempts. Please try again later.', code: 'P108' },
-  // Skip routes the app calls on every load; they can't be used to guess anything.
-  skip: (req) => req.method === 'GET' || ['/refresh', '/media-token', '/me'].includes(req.path)
+  // Skip routes the app calls on every load; they can't be used to guess anything. A device
+  // waiting to be approved asks every few seconds with a long secret of its own.
+  skip: (req) => req.method === 'GET' || ['/refresh', '/media-token', '/me', '/device/poll'].includes(req.path)
 });
 
 const apiLimiter = rateLimit({

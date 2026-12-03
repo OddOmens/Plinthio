@@ -1,0 +1,20 @@
+{
+  "title": "Se connecter sur un téléviseur",
+  "intro": "L'application Plinthio sur un téléviseur affiche un code au lieu de demander votre mot de passe. Saisissez-le ici pour connecter ce téléviseur à votre compte.",
+  "code": "Code affiché sur le téléviseur",
+  "confirmTitle": "Connecter {device} en tant que {user} ?",
+  "unnamedDevice": "cet appareil",
+  "where": {
+    "home": "Il est sur votre réseau domestique.",
+    "tailscale": "Il se connecte via Tailscale.",
+    "outside": "Il se connecte depuis l'extérieur de votre réseau domestique."
+  },
+  "warning": "N'approuvez qu'un code que vous voyez sur votre propre écran. La personne qui a cet appareil sera connectée à votre compte.",
+  "approve": "Le connecter",
+  "deny": "Ne pas le connecter",
+  "approved": "Vous avez connecté {device}. Il s'ouvrira dans quelques secondes.",
+  "denied": "Cet appareil n'a pas été connecté.",
+  "another": "Saisir un autre code",
+  "failed": "Impossible de vérifier ce code",
+  "backTo": "Retour à {server}"
+}
