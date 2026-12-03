@@ -87,7 +87,7 @@
   "media": {
     "title": "Unterstützte Medien & Metadaten",
     "intro": "Alle Medientypen, die Plinthio erfasst, die Dateiformate, die es erkennt, und woher Cover und beschreibende Metadaten kommen.",
-    "audiobooks": "Formate: {m4b}, {mp3}, {flac}. In M4B-Dateien eingebettete Kapitelmarken werden direkt gelesen und im Player angezeigt. Vorhandenes eingebettetes Albumcover wird als Cover übernommen.",
+    "audiobooks": "Formate: {m4b}, {mp3}, {flac}. In M4B-Dateien eingebettete Kapitelmarken werden direkt gelesen und im Player angezeigt. Vorhandenes eingebettetes Albumcover wird als Cover übernommen. Ein in Teile aufgeteiltes Buch in einem Ordner (Part01, Part02 …) erscheint als ein Buch mit einem Kapitel pro Teil.",
     "manga": "Formate: {cbz}, {zip}. Seiten werden bei Bedarf im Arbeitsspeicher entpackt – nichts wird auf die Festplatte extrahiert. Funktioniert direkt mit **MangaDex** als kostenloser Metadatenquelle, ganz ohne API-Schlüssel.",
     "booksTitle": "Bücher & E-Books",
     "books": "Formate: {epub}, {pdf}. Funktioniert direkt mit **Google Books** und **Open Library** für Metadaten und Cover, ganz ohne API-Schlüssel.",

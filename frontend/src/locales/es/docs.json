@@ -87,7 +87,7 @@
   "media": {
     "title": "Contenido y metadatos compatibles",
     "intro": "Todos los tipos de contenido que indexa Plinthio, los formatos de archivo que reconoce y de dónde salen sus portadas y metadatos.",
-    "audiobooks": "Formatos: {m4b}, {mp3}, {flac}. Los marcadores de capítulo incluidos en los archivos M4B se leen directamente y aparecen en el reproductor. La portada se extrae de la carátula incrustada cuando la hay.",
+    "audiobooks": "Formatos: {m4b}, {mp3}, {flac}. Los marcadores de capítulo incluidos en los archivos M4B se leen directamente y aparecen en el reproductor. La portada se extrae de la carátula incrustada cuando la hay. Un libro dividido en partes dentro de una carpeta (Part01, Part02…) aparece como un solo libro con un capítulo por parte.",
     "manga": "Formatos: {cbz}, {zip}. Las páginas se descomprimen en memoria cuando se necesitan, sin extraer nada al disco. Funciona sin configurar nada con **MangaDex** como fuente gratuita de metadatos, sin clave de API.",
     "booksTitle": "Libros y libros electrónicos",
     "books": "Formatos: {epub}, {pdf}. Funciona sin configurar nada con **Google Books** y **Open Library** para buscar metadatos y portadas, sin clave de API.",

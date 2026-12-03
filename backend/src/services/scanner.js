@@ -21,6 +21,7 @@ import { BOOK_META_VERSION } from './bookMetadata.js';
 import { getLibraryRoots, realPathInRoots } from '../utils/libraryPath.js';
 import { probeFormatName, isScriptFormat } from './probe.js';
 import { queueNewVideos } from './compat.js';
+import { findPartGroups, buildJoined, sweepJoined, joinedFileFor } from './joinedAudio.js';
 import { VIDEO_EXTS } from './subtitles.js';
 import { fileProviderIds, hasProviderIdTag, stripProviderIdTags } from './providerIds.js';
 
@@ -84,7 +85,7 @@ export async function scanLibrary(libraryId) {
     const extras = classifyExtras(files, library.path, library.type);
 
     // Snapshot to detect renamed/moved files rather than adding duplicates.
-    const dbItemsBefore = await db.all('SELECT id, path, file_size, format, total_pages, cover_path, media_type, title, author, series, volume, offloaded_at, book_meta_version, tmdb_id, imdb_id, tvdb_id, file_ids FROM items WHERE library_id = ?', [libraryId]);
+    const dbItemsBefore = await db.all('SELECT id, path, file_size, format, total_pages, cover_path, media_type, title, author, series, volume, offloaded_at, book_meta_version, tmdb_id, imdb_id, tvdb_id, file_ids, audio_parts FROM items WHERE library_id = ?', [libraryId]);
     // An unmounted drive leaves an empty mount point; refuse rather than mark everything missing.
     if (files.length === 0 && dbItemsBefore.length > 0) {
       throw new PlinthioError(
@@ -100,6 +101,24 @@ export async function scanLibrary(libraryId) {
     // Also by path: a re-linked file keeps its old id, which isn't the hash of its new path.
     const dbItemsByPath = new Map(dbItemsBefore.map((i) => [i.path, i]));
     const discoveredPathSet = new Set(files);
+
+    // An audiobook in parts is one title: its first part stands for it and plays a joined copy
+    // (services/joinedAudio.js). The other parts aren't titles, so rows they had go missing.
+    const partGroups = await findPartGroups(files);
+    const laterParts = new Set();
+    for (const [first, group] of [...partGroups]) {
+      try {
+        group.joined = await buildJoined(group);
+      } catch (err) {
+        logger.warn('scan', `Could not join the parts in "${oneLine(path.dirname(first))}", so they're listed one by one: ${oneLine(err.message)}`);
+        partGroups.delete(first);
+        continue;
+      }
+      for (const part of group.parts.slice(1)) {
+        laterParts.add(part.path);
+        discoveredPathSet.delete(part.path);
+      }
+    }
 
     // Orphaned rows keyed by filename + size; only an unambiguous match is re-linked.
     const orphanedByKey = new Map();
@@ -138,8 +157,15 @@ export async function scanLibrary(libraryId) {
     let renamed = 0;
 
     for (const filePath of files) {
+      if (laterParts.has(filePath)) continue;
       const ext = path.extname(filePath).toLowerCase();
       const stats = fs.statSync(filePath);
+      const group = partGroups.get(filePath) || null;
+      // A book in parts is the size of all of them, so a changed part re-reads it.
+      const fileSize = group ? group.totalSize : stats.size;
+      const audioParts = group
+        ? JSON.stringify({ file: group.joined.file, parts: group.parts.length, signature: group.signature })
+        : null;
 
       const computedId = crypto.createHash('md5').update(filePath).digest('hex');
 
@@ -159,7 +185,10 @@ export async function scanLibrary(libraryId) {
       let existing = dbItemsById.get(itemId) || null;
 
       // Unchanged size at the same path: skip re-extraction.
-      if (existing && !isRename && existing.file_size === stats.size) {
+      const sameParts = group
+        ? JSON.parse(existing?.audio_parts || '{}').signature === group.signature
+        : !existing?.audio_parts;
+      if (existing && !isRename && existing.file_size === fileSize && sameParts) {
         // PDFs without a page count get one (and a page-one cover if none); edited fields are kept.
         if (ext === '.pdf' && !existing.total_pages) {
           try {
@@ -198,6 +227,13 @@ export async function scanLibrary(libraryId) {
       if (AUDIO_EXTS.has(ext)) {
         mediaType = 'audiobook';
         meta = await extractAudiobookMetadata(filePath, itemId);
+        if (group) {
+          // Named for the book (the parts' shared album, else their folder), not "Part 1".
+          meta.title = group.album || path.basename(path.dirname(filePath));
+          meta.series = null;
+          meta.volume = null;
+          meta.duration = group.joined.duration;
+        }
       } else if (MANGA_EXTS.has(ext)) {
         mediaType = 'manga';
         meta = await extractMangaMetadata(filePath, itemId);
@@ -228,7 +264,7 @@ export async function scanLibrary(libraryId) {
         });
       }
 
-      const format = ext.replace('.', '');
+      const format = group ? group.joined.ext : ext.replace('.', '');
 
       if (!existing) {
         const back = offloadedMatch(mediaType, meta);
@@ -253,7 +289,9 @@ export async function scanLibrary(libraryId) {
             offloaded_at = CASE WHEN missing_since IS NOT NULL OR ? THEN NULL ELSE offloaded_at END,
             -- KOReader's document ids are hashes of the file and its name (routes/kosync.js).
             koreader_hash = NULL, koreader_name_hash = NULL,
-            duration = ?, total_pages = ?, file_size = ?, format = ?, updated_at = CURRENT_TIMESTAMP
+            duration = ?, total_pages = ?, file_size = ?, format = ?, audio_parts = ?,
+            -- Chapters are probed again from the new file.
+            chapters_json = NULL, updated_at = CURRENT_TIMESTAMP
            WHERE id = ?`,
           [
             meta.title,
@@ -267,8 +305,9 @@ export async function scanLibrary(libraryId) {
             isRename ? 1 : 0,
             meta.duration || 0,
             meta.totalPages || 0,
-            stats.size,
+            fileSize,
             format,
+            audioParts,
             itemId
           ]
         );
@@ -289,8 +328,8 @@ export async function scanLibrary(libraryId) {
       } else {
         await db.run(
           `INSERT INTO items
-            (id, library_id, title, author, series, volume, path, cover_path, media_type, duration, total_pages, file_size, format)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            (id, library_id, title, author, series, volume, path, cover_path, media_type, duration, total_pages, file_size, format, audio_parts)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           [
             itemId,
             library.id,
@@ -303,8 +342,9 @@ export async function scanLibrary(libraryId) {
             mediaType,
             meta.duration || 0,
             meta.totalPages || 0,
-            stats.size,
-            format
+            fileSize,
+            format,
+            audioParts
           ]
         );
         if (mediaType === 'book') await saveBookFields(db, itemId, meta);
@@ -333,6 +373,11 @@ export async function scanLibrary(libraryId) {
         restored++;
       }
     }
+
+    // Joined audiobooks no title points at any more (all libraries, since the folder is shared).
+    const joinedInUse = (await db.all('SELECT audio_parts FROM items WHERE audio_parts IS NOT NULL'))
+      .map((row) => joinedFileFor(row)).filter(Boolean);
+    sweepJoined(joinedInUse);
 
     // Retry covers for every item still without one (unchanged files are otherwise skipped).
     const artwork = await backfillArtwork(db, library);

@@ -87,7 +87,7 @@
   "media": {
     "title": "Médias et métadonnées pris en charge",
     "intro": "Tous les types de médias indexés par Plinthio, les formats de fichiers reconnus, et la provenance des couvertures et des métadonnées descriptives.",
-    "audiobooks": "Formats : {m4b}, {mp3}, {flac}. Les chapitres intégrés aux fichiers M4B sont lus directement et affichés dans le lecteur. La couverture est extraite de la pochette intégrée quand il y en a une.",
+    "audiobooks": "Formats : {m4b}, {mp3}, {flac}. Les chapitres intégrés aux fichiers M4B sont lus directement et affichés dans le lecteur. La couverture est extraite de la pochette intégrée quand il y en a une. Un livre découpé en parties dans un même dossier (Part01, Part02…) apparaît comme un seul livre, avec un chapitre par partie.",
     "manga": "Formats : {cbz}, {zip}. Les pages sont décompressées en mémoire à la demande — rien n'est extrait sur le disque. Fonctionne d'emblée avec **MangaDex** comme source de métadonnées gratuite, sans clé d'API.",
     "booksTitle": "Livres et livres numériques",
     "books": "Formats : {epub}, {pdf}. Fonctionne d'emblée avec **Google Books** et **Open Library** pour les métadonnées et les couvertures, sans clé d'API.",
