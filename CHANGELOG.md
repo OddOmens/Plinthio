@@ -14,6 +14,7 @@ the admin update banner. Add entries under **Unreleased** as you go.
 - **Error code P114:** the sign-in code is not right, or has expired.
 
 ### Fixed
+- **Security updates:** two packages the server is built with (`tar` and `minimatch`) are on versions with known problems fixed. Neither handled anything sent to a running server, so no server was exposed.
 - **An audiobook split into parts is one book.** A folder of parts, such as `Quiet-Part01.mp3` to `Quiet-Part09.mp3` or one file per chapter, showed up as a series with every part as its own book, and each had to be started by hand. Plinthio now lists it as one book, named after the parts' album tag (or their folder), with a chapter for each part, and it plays straight through in the app, on the lock screen and in offline downloads. Parts belong together when their titles or file names match once the part numbers are taken out; separate books kept in one folder stay separate. Plinthio joins the parts into one file in its own data folder (`joined/`) and never changes your files. MP3 and AAC parts are joined as they are, in seconds; other formats are converted to AAC. Listening progress saved on one part doesn't carry over to the joined book. See [Audiobooks](docs/libraries.md#audiobooks).
 
 ## [1.11.0] - 2026-11-24
