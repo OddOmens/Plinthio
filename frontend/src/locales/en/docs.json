@@ -87,7 +87,7 @@
   "media": {
     "title": "Supported Media & Metadata",
     "intro": "Every media type Plinthio indexes, the file formats it recognizes, and where its cover art and descriptive metadata come from.",
-    "audiobooks": "Formats: {m4b}, {mp3}, {flac}. Chapter markers embedded in M4B files are read directly and exposed in the player. Cover art is extracted from embedded album art when present.",
+    "audiobooks": "Formats: {m4b}, {mp3}, {flac}. Chapter markers embedded in M4B files are read directly and exposed in the player. Cover art is extracted from embedded album art when present. A book split into parts in one folder (Part01, Part02…) is listed as one book with a chapter per part.",
     "manga": "Formats: {cbz}, {zip}. Pages are decompressed in-memory on demand — no extraction to disk. Works out of the box with **MangaDex** as a free metadata source, no API key required.",
     "booksTitle": "Books & eBooks",
     "books": "Formats: {epub}, {pdf}. Works out of the box with **Google Books** and **Open Library** for metadata and cover lookups, no API key required.",

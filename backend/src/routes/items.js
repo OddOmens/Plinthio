@@ -9,6 +9,7 @@ import { probeChapters } from '../services/chapters.js';
 import { ensureCredits } from '../services/credits.js';
 import { getFilmCollection } from '../services/collections.js';
 import { ITEM_ID_RE } from '../utils/ids.js';
+import { joinedFileFor } from '../services/joinedAudio.js';
 
 const router = express.Router();
 
@@ -560,7 +561,7 @@ router.get('/:id/chapters', handle(async (req, res) => {
     return res.status(400).json({ error: 'Invalid item id' });
   }
   const db = await getDb();
-  const item = await db.get('SELECT id, path, file_size, chapters_json FROM items WHERE id = ?', [req.params.id]);
+  const item = await db.get('SELECT id, path, file_size, chapters_json, audio_parts FROM items WHERE id = ?', [req.params.id]);
   if (!item || await isItemHiddenForUser(db, item.id, req.user)) {
     return res.status(404).json({ error: 'Item not found' });
   }
@@ -574,7 +575,8 @@ router.get('/:id/chapters', handle(async (req, res) => {
     // Corrupt cache: re-probe.
   }
 
-  const chapters = await probeChapters(item.path);
+  // A book in parts has a chapter per part in its joined copy.
+  const chapters = await probeChapters(joinedFileFor(item) || item.path);
   await db.run('UPDATE items SET chapters_json = ? WHERE id = ?', [
     JSON.stringify({ fileSize: item.file_size, chapters }),
     item.id
