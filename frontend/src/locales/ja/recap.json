@@ -30,6 +30,9 @@
     },
     "rows": {
       "other": "{value} 行"
+    },
+    "nights": {
+      "other": "{value} 晩"
     }
   },
   "tiles": {
@@ -99,28 +102,36 @@
     "intro": {
       "kicker": "{server} でのあなたの {period}",
       "kickerAll": "{server} でのあなたの時間",
-      "headline": "ライブラリと過ごした時間は {time}。",
       "sub": "観て、聴いて、読んで、{days} 分です。",
-      "titles": "{titles}にわたって。"
+      "titles": "{titles}にわたって。",
+      "sleep": "{nights} 分の睡眠に相当します。"
     },
     "watch": {
       "kicker": "スクリーンで",
-      "headline": "{time} 視聴",
       "finished": "映画 {movies} 本、エピソード {episodes} 話を完了",
-      "top": "よく観た作品"
+      "top": "よく観た作品",
+      "label": "観た時間",
+      "finishedMovies": {
+        "other": "映画 {movies} 本を完了"
+      },
+      "finishedEpisodes": {
+        "other": "エピソード {episodes} 話を完了"
+      }
     },
     "listen": {
       "kicker": "耳で",
-      "headline": "{time} リスニング",
       "finished": "オーディオブック {count} 冊を完了",
-      "top": "よく聴いた作品"
+      "top": "よく聴いた作品",
+      "label": "聴いた時間"
     },
     "read": {
       "kicker": "ページの上で",
-      "headline": "{pages}をめくりました",
       "time": "読書時間 {time}",
       "finished": "本と巻を {count} 冊読了",
-      "top": "よく読んだ作品"
+      "top": "よく読んだ作品",
+      "label": "めくったページ",
+      "timeLabel": "読書時間",
+      "stack": "積み上げると、紙の高さは {height} になります。"
     },
     "genres": {
       "kicker": "あなたの好み",
@@ -147,7 +158,8 @@
       "headline": "みんなで：{time}",
       "people": "{count} 人が何かを再生しました",
       "share": "そのうち {percent} があなたです",
-      "compare": "比較をオンにした人の中で"
+      "compare": "比較をオンにした人の中で",
+      "you": "があなた"
     },
     "summary": {
       "kicker": "あなたの {period} の振り返り",
@@ -155,7 +167,9 @@
       "topTitle": "トップ作品",
       "topGenre": "トップジャンル"
     },
-    "first": "最初は：{title}"
+    "first": "最初は：{title}",
+    "play": "再生",
+    "pause": "一時停止"
   },
   "entry": "あなたの振り返り",
   "breakdown": {

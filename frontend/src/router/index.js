@@ -16,6 +16,7 @@ const LiveView = () => import('../views/LiveView.vue');
 const LivePlayerView = () => import('../views/LivePlayerView.vue');
 const LinkDeviceView = () => import('../views/LinkDeviceView.vue');
 const RecapView = () => import('../views/RecapView.vue');
+const StatsView = () => import('../views/StatsView.vue');
 import { useAuthStore } from '../stores/auth';
 
 const routes = [
@@ -111,6 +112,12 @@ const routes = [
     path: '/recap',
     name: 'recap',
     component: RecapView,
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/stats',
+    name: 'stats',
+    component: StatsView,
     meta: { requiresAuth: true }
   },
   {

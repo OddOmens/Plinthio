@@ -36,6 +36,10 @@
     "rows": {
       "one": "{value} rij",
       "other": "{value} rijen"
+    },
+    "nights": {
+      "one": "{value} nacht",
+      "other": "{value} nachten"
     }
   },
   "tiles": {
@@ -105,28 +109,38 @@
     "intro": {
       "kicker": "Jouw {period} op {server}",
       "kickerAll": "Jouw tijd op {server}",
-      "headline": "Je hebt {time} met je bibliotheek doorgebracht.",
       "sub": "Dat is {days} kijken, luisteren en lezen.",
-      "titles": "Verdeeld over {titles}."
+      "titles": "Verdeeld over {titles}.",
+      "sleep": "Zo lang als {nights} slaap."
     },
     "watch": {
       "kicker": "Op het scherm",
-      "headline": "{time} gekeken",
       "finished": "{movies} films en {episodes} afleveringen uitgekeken",
-      "top": "Het meest gekeken"
+      "top": "Het meest gekeken",
+      "label": "gekeken",
+      "finishedMovies": {
+        "one": "{movies} film uitgekeken",
+        "other": "{movies} films uitgekeken"
+      },
+      "finishedEpisodes": {
+        "one": "{episodes} aflevering uitgekeken",
+        "other": "{episodes} afleveringen uitgekeken"
+      }
     },
     "listen": {
       "kicker": "In je oren",
-      "headline": "{time} geluisterd",
       "finished": "{count} luisterboeken uitgeluisterd",
-      "top": "Het meest beluisterd"
+      "top": "Het meest beluisterd",
+      "label": "geluisterd"
     },
     "read": {
       "kicker": "Op papier",
-      "headline": "{pages} omgeslagen",
       "time": "{time} aan het lezen",
       "finished": "{count} boeken en delen uitgelezen",
-      "top": "Wat je het meest las"
+      "top": "Wat je het meest las",
+      "label": "pagina's omgeslagen",
+      "timeLabel": "aan het lezen",
+      "stack": "Opgestapeld is dat {height} papier."
     },
     "genres": {
       "kicker": "Jouw smaak",
@@ -153,7 +167,8 @@
       "headline": "Samen: {time}",
       "people": "{count} mensen speelden iets af",
       "share": "Jij was {percent} daarvan",
-      "compare": "Onder wie vergelijkt"
+      "compare": "Onder wie vergelijkt",
+      "you": "daarvan was jij"
     },
     "summary": {
       "kicker": "Jouw Terugblik {period}",
@@ -161,7 +176,9 @@
       "topTitle": "Toptitel",
       "topGenre": "Topgenre"
     },
-    "first": "Als eerste: {title}"
+    "first": "Als eerste: {title}",
+    "play": "Afspelen",
+    "pause": "Pauzeren"
   },
   "entry": "Jouw Terugblik",
   "breakdown": {

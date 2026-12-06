@@ -36,6 +36,10 @@
     "rows": {
       "one": "{value} Zeile",
       "other": "{value} Zeilen"
+    },
+    "nights": {
+      "one": "{value} Nacht",
+      "other": "{value} Nächte"
     }
   },
   "tiles": {
@@ -105,28 +109,38 @@
     "intro": {
       "kicker": "Dein {period} auf {server}",
       "kickerAll": "Deine Zeit auf {server}",
-      "headline": "Du hast {time} mit deiner Bibliothek verbracht.",
       "sub": "Das sind {days} Schauen, Hören und Lesen.",
-      "titles": "Verteilt auf {titles}."
+      "titles": "Verteilt auf {titles}.",
+      "sleep": "So lang wie {nights} Schlaf."
     },
     "watch": {
       "kicker": "Auf dem Bildschirm",
-      "headline": "{time} geschaut",
       "finished": "{movies} Filme und {episodes} Folgen beendet",
-      "top": "Am meisten geschaut"
+      "top": "Am meisten geschaut",
+      "label": "geschaut",
+      "finishedMovies": {
+        "one": "{movies} Film beendet",
+        "other": "{movies} Filme beendet"
+      },
+      "finishedEpisodes": {
+        "one": "{episodes} Folge beendet",
+        "other": "{episodes} Folgen beendet"
+      }
     },
     "listen": {
       "kicker": "Auf den Ohren",
-      "headline": "{time} gehört",
       "finished": "{count} Hörbücher beendet",
-      "top": "Am meisten gehört"
+      "top": "Am meisten gehört",
+      "label": "gehört"
     },
     "read": {
       "kicker": "Auf dem Papier",
-      "headline": "{pages} umgeblättert",
       "time": "{time} mit Lesen verbracht",
       "finished": "{count} Bücher und Bände beendet",
-      "top": "Am meisten gelesen"
+      "top": "Am meisten gelesen",
+      "label": "Seiten umgeblättert",
+      "timeLabel": "mit Lesen verbracht",
+      "stack": "Gestapelt sind das {height} Papier."
     },
     "genres": {
       "kicker": "Dein Geschmack",
@@ -153,7 +167,8 @@
       "headline": "Zusammen: {time}",
       "people": "{count} Personen haben etwas abgespielt",
       "share": "Davon warst du {percent}",
-      "compare": "Unter denen, die vergleichen"
+      "compare": "Unter denen, die vergleichen",
+      "you": "davon du"
     },
     "summary": {
       "kicker": "Dein Rückblick {period}",
@@ -161,7 +176,9 @@
       "topTitle": "Top-Titel",
       "topGenre": "Top-Genre"
     },
-    "first": "Als Erstes: {title}"
+    "first": "Als Erstes: {title}",
+    "play": "Abspielen",
+    "pause": "Pausieren"
   },
   "entry": "Dein Rückblick",
   "breakdown": {

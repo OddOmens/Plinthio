@@ -36,6 +36,10 @@
     "rows": {
       "one": "{value} fila",
       "other": "{value} filas"
+    },
+    "nights": {
+      "one": "{value} noche",
+      "other": "{value} noches"
     }
   },
   "tiles": {
@@ -105,28 +109,38 @@
     "intro": {
       "kicker": "Tu {period} en {server}",
       "kickerAll": "Tu tiempo en {server}",
-      "headline": "Pasaste {time} con tu biblioteca.",
       "sub": "Eso son {days} viendo, escuchando y leyendo.",
-      "titles": "Repartidas entre {titles}."
+      "titles": "Repartidas entre {titles}.",
+      "sleep": "Tanto como {nights} de sueño."
     },
     "watch": {
       "kicker": "En pantalla",
-      "headline": "{time} viendo",
       "finished": "{movies} películas y {episodes} episodios terminados",
-      "top": "Lo que más viste"
+      "top": "Lo que más viste",
+      "label": "viendo",
+      "finishedMovies": {
+        "one": "{movies} película terminada",
+        "other": "{movies} películas terminadas"
+      },
+      "finishedEpisodes": {
+        "one": "{episodes} episodio terminado",
+        "other": "{episodes} episodios terminados"
+      }
     },
     "listen": {
       "kicker": "En tus oídos",
-      "headline": "{time} escuchando",
       "finished": "{count} audiolibros terminados",
-      "top": "Lo que más escuchaste"
+      "top": "Lo que más escuchaste",
+      "label": "escuchando"
     },
     "read": {
       "kicker": "Sobre el papel",
-      "headline": "{pages} pasadas",
       "time": "{time} leyendo",
       "finished": "{count} libros y tomos terminados",
-      "top": "Lo que más leíste"
+      "top": "Lo que más leíste",
+      "label": "páginas pasadas",
+      "timeLabel": "leyendo",
+      "stack": "Apiladas, son {height} de papel."
     },
     "genres": {
       "kicker": "Tus gustos",
@@ -153,7 +167,8 @@
       "headline": "En total: {time}",
       "people": "{count} personas reprodujeron algo",
       "share": "Tú fuiste el {percent}",
-      "compare": "Entre quienes comparan"
+      "compare": "Entre quienes comparan",
+      "you": "fuiste tú"
     },
     "summary": {
       "kicker": "Tu Resumen de {period}",
@@ -161,7 +176,9 @@
       "topTitle": "Título favorito",
       "topGenre": "Género favorito"
     },
-    "first": "Para empezar: {title}"
+    "first": "Para empezar: {title}",
+    "play": "Reproducir",
+    "pause": "Pausar"
   },
   "entry": "Tu Resumen",
   "breakdown": {

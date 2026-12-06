@@ -36,6 +36,10 @@
     "rows": {
       "one": "{value} linha",
       "other": "{value} linhas"
+    },
+    "nights": {
+      "one": "{value} noite",
+      "other": "{value} noites"
     }
   },
   "tiles": {
@@ -105,28 +109,38 @@
     "intro": {
       "kicker": "Seu {period} em {server}",
       "kickerAll": "Seu tempo em {server}",
-      "headline": "Você passou {time} com sua biblioteca.",
       "sub": "São {days} assistindo, ouvindo e lendo.",
-      "titles": "Em {titles}."
+      "titles": "Em {titles}.",
+      "sleep": "O mesmo que {nights} de sono."
     },
     "watch": {
       "kicker": "Na tela",
-      "headline": "{time} assistindo",
       "finished": "{movies} filmes e {episodes} episódios concluídos",
-      "top": "Os mais assistidos"
+      "top": "Os mais assistidos",
+      "label": "assistindo",
+      "finishedMovies": {
+        "one": "{movies} filme concluído",
+        "other": "{movies} filmes concluídos"
+      },
+      "finishedEpisodes": {
+        "one": "{episodes} episódio concluído",
+        "other": "{episodes} episódios concluídos"
+      }
     },
     "listen": {
       "kicker": "Nos seus ouvidos",
-      "headline": "{time} ouvindo",
       "finished": "{count} audiolivros concluídos",
-      "top": "Os mais ouvidos"
+      "top": "Os mais ouvidos",
+      "label": "ouvindo"
     },
     "read": {
       "kicker": "Na página",
-      "headline": "{pages} viradas",
       "time": "{time} lendo",
       "finished": "{count} livros e volumes concluídos",
-      "top": "O que você mais leu"
+      "top": "O que você mais leu",
+      "label": "páginas viradas",
+      "timeLabel": "lendo",
+      "stack": "Empilhadas, dariam {height} de papel."
     },
     "genres": {
       "kicker": "Seu gosto",
@@ -153,7 +167,8 @@
       "headline": "Juntos: {time}",
       "people": "{count} pessoas reproduziram algo",
       "share": "Você foi {percent} disso",
-      "compare": "Entre quem compara"
+      "compare": "Entre quem compara",
+      "you": "foi você"
     },
     "summary": {
       "kicker": "Sua Retrospectiva {period}",
@@ -161,7 +176,9 @@
       "topTitle": "Título favorito",
       "topGenre": "Gênero favorito"
     },
-    "first": "Para começar: {title}"
+    "first": "Para começar: {title}",
+    "play": "Reproduzir",
+    "pause": "Pausar"
   },
   "entry": "Sua Retrospectiva",
   "breakdown": {

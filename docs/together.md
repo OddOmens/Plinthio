@@ -153,8 +153,10 @@ hours watched (movies, shows, anime), hours listened (audiobooks), reading time 
 - **Recap** (account menu → **Your Recap**, or `/recap`) tells a year (or all time) as
   full-screen cards: total time, what you watched, listened to and read most, your top
   genres, your biggest month and day, your longest streak, what you finished more than once,
-  and the whole server's total. Tap or use the arrow keys to move through it.
-- **Settings → Stats** has the same figures for any year, month or all time, with charts by
+  and the whole server's total. Cards move on by themselves; press and hold (or the pause
+  button, or Space) to stop, tap the left side to go back, or use the arrow keys. With
+  reduced motion turned on in your system, cards wait for you and nothing animates.
+- **Stats** (account menu → **Stats**, or `/stats`; also Settings → Stats) has the same figures for any year, month or all time, with charts by
   month, day and hour of the day, and top lists.
 - **Admin → Stats** shows the whole server and every account's totals; pick a person to see
   their stats.

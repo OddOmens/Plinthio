@@ -36,6 +36,10 @@
     "rows": {
       "one": "{value} riga",
       "other": "{value} righe"
+    },
+    "nights": {
+      "one": "{value} notte",
+      "other": "{value} notti"
     }
   },
   "tiles": {
@@ -105,28 +109,38 @@
     "intro": {
       "kicker": "Il tuo {period} su {server}",
       "kickerAll": "Il tuo tempo su {server}",
-      "headline": "Hai passato {time} con la tua libreria.",
       "sub": "Sono {days} tra guardare, ascoltare e leggere.",
-      "titles": "Su {titles}."
+      "titles": "Su {titles}.",
+      "sleep": "Quanto {nights} di sonno."
     },
     "watch": {
       "kicker": "Sullo schermo",
-      "headline": "{time} di visione",
       "finished": "{movies} film e {episodes} episodi completati",
-      "top": "I più guardati"
+      "top": "I più guardati",
+      "label": "di visione",
+      "finishedMovies": {
+        "one": "{movies} film completato",
+        "other": "{movies} film completati"
+      },
+      "finishedEpisodes": {
+        "one": "{episodes} episodio completato",
+        "other": "{episodes} episodi completati"
+      }
     },
     "listen": {
       "kicker": "Nelle orecchie",
-      "headline": "{time} di ascolto",
       "finished": "{count} audiolibri completati",
-      "top": "I più ascoltati"
+      "top": "I più ascoltati",
+      "label": "di ascolto"
     },
     "read": {
       "kicker": "Sulla pagina",
-      "headline": "{pages} sfogliate",
       "time": "{time} di lettura",
       "finished": "{count} libri e volumi completati",
-      "top": "Quello che hai letto di più"
+      "top": "Quello che hai letto di più",
+      "label": "pagine sfogliate",
+      "timeLabel": "di lettura",
+      "stack": "Impilate, fanno {height} di carta."
     },
     "genres": {
       "kicker": "I tuoi gusti",
@@ -153,7 +167,8 @@
       "headline": "Insieme: {time}",
       "people": "{count} persone hanno riprodotto qualcosa",
       "share": "Tu eri il {percent}",
-      "compare": "Tra chi si confronta"
+      "compare": "Tra chi si confronta",
+      "you": "eri tu"
     },
     "summary": {
       "kicker": "Il tuo Riepilogo {period}",
@@ -161,7 +176,9 @@
       "topTitle": "Titolo preferito",
       "topGenre": "Genere preferito"
     },
-    "first": "Per primo: {title}"
+    "first": "Per primo: {title}",
+    "play": "Riproduci",
+    "pause": "Pausa"
   },
   "entry": "Il tuo Riepilogo",
   "breakdown": {

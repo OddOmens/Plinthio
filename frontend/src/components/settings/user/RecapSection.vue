@@ -1,5 +1,6 @@
 <template>
-  <SectionHeader :title="$t('recap.settings.title')" :description="$t('recap.settings.description')">
+  <!-- Also the body of the Stats page (views/StatsView.vue), which has its own header. -->
+  <SectionHeader v-if="!standalone" :title="$t('recap.settings.title')" :description="$t('recap.settings.description')">
     <router-link :to="recapLink" class="btn btn-primary">
       <Sparkles class="w-3.5 h-3.5" /> {{ $t('recap.settings.openRecap') }}
     </router-link>
@@ -51,6 +52,10 @@ import PeriodPicker from '../../stats/PeriodPicker.vue';
 import StatsDashboard from '../../stats/StatsDashboard.vue';
 import CompareTable from '../../stats/CompareTable.vue';
 import BreakdownTable from '../../stats/BreakdownTable.vue';
+
+defineProps({
+  standalone: { type: Boolean, default: false }
+});
 
 const authStore = useAuthStore();
 const now = new Date();

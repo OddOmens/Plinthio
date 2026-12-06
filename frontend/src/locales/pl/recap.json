@@ -48,6 +48,12 @@
       "few": "{value} wiersze",
       "many": "{value} wierszy",
       "other": "{value} wiersza"
+    },
+    "nights": {
+      "one": "{value} noc",
+      "few": "{value} noce",
+      "many": "{value} nocy",
+      "other": "{value} nocy"
     }
   },
   "tiles": {
@@ -117,28 +123,42 @@
     "intro": {
       "kicker": "Twój {period} na {server}",
       "kickerAll": "Twój czas na {server}",
-      "headline": "Twoja biblioteka: {time} razem.",
       "sub": "To {days} oglądania, słuchania i czytania.",
-      "titles": "Łącznie {titles}."
+      "titles": "Łącznie {titles}.",
+      "sleep": "Tyle, co {nights} snu."
     },
     "watch": {
       "kicker": "Na ekranie",
-      "headline": "Oglądanie: {time}",
       "finished": "Ukończone filmy: {movies}, odcinki: {episodes}",
-      "top": "Najczęściej oglądane"
+      "top": "Najczęściej oglądane",
+      "label": "oglądania",
+      "finishedMovies": {
+        "one": "{movies} ukończony film",
+        "few": "{movies} ukończone filmy",
+        "many": "{movies} ukończonych filmów",
+        "other": "{movies} ukończonego filmu"
+      },
+      "finishedEpisodes": {
+        "one": "{episodes} ukończony odcinek",
+        "few": "{episodes} ukończone odcinki",
+        "many": "{episodes} ukończonych odcinków",
+        "other": "{episodes} ukończonego odcinka"
+      }
     },
     "listen": {
       "kicker": "W słuchawkach",
-      "headline": "Słuchanie: {time}",
       "finished": "Ukończone audiobooki: {count}",
-      "top": "Najczęściej słuchane"
+      "top": "Najczęściej słuchane",
+      "label": "słuchania"
     },
     "read": {
       "kicker": "Na papierze",
-      "headline": "Przewrócone strony: {pages}",
       "time": "Czytanie: {time}",
       "finished": "Ukończone książki i tomy: {count}",
-      "top": "Najczęściej czytane"
+      "top": "Najczęściej czytane",
+      "label": "przewróconych stron",
+      "timeLabel": "czytania",
+      "stack": "Ułożone w stos to {height} papieru."
     },
     "genres": {
       "kicker": "Twój gust",
@@ -165,7 +185,8 @@
       "headline": "Razem: {time}",
       "people": "Osoby, które coś odtwarzały: {count}",
       "share": "Twój udział: {percent}",
-      "compare": "Wśród osób, które się porównują"
+      "compare": "Wśród osób, które się porównują",
+      "you": "to Ty"
     },
     "summary": {
       "kicker": "Twoje Podsumowanie: {period}",
@@ -173,7 +194,9 @@
       "topTitle": "Najlepszy tytuł",
       "topGenre": "Najlepszy gatunek"
     },
-    "first": "Na początek: {title}"
+    "first": "Na początek: {title}",
+    "play": "Odtwórz",
+    "pause": "Wstrzymaj"
   },
   "entry": "Twoje Podsumowanie",
   "breakdown": {

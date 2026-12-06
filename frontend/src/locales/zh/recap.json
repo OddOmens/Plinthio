@@ -30,6 +30,9 @@
     },
     "rows": {
       "other": "{value} 行"
+    },
+    "nights": {
+      "other": "{value} 晚"
     }
   },
   "tiles": {
@@ -99,28 +102,36 @@
     "intro": {
       "kicker": "你在 {server} 的 {period}",
       "kickerAll": "你在 {server} 的时光",
-      "headline": "你和你的媒体库共度了 {time}。",
       "sub": "相当于 {days} 的观看、收听和阅读。",
-      "titles": "涵盖 {titles}。"
+      "titles": "涵盖 {titles}。",
+      "sleep": "相当于睡了 {nights}。"
     },
     "watch": {
       "kicker": "屏幕上",
-      "headline": "观看了 {time}",
       "finished": "看完 {movies} 部电影和 {episodes} 集剧集",
-      "top": "你看得最多的"
+      "top": "你看得最多的",
+      "label": "观看",
+      "finishedMovies": {
+        "other": "看完 {movies} 部电影"
+      },
+      "finishedEpisodes": {
+        "other": "看完 {episodes} 集剧集"
+      }
     },
     "listen": {
       "kicker": "耳朵里",
-      "headline": "收听了 {time}",
       "finished": "听完 {count} 本有声书",
-      "top": "你听得最多的"
+      "top": "你听得最多的",
+      "label": "收听"
     },
     "read": {
       "kicker": "书页间",
-      "headline": "翻过了 {pages}",
       "time": "阅读了 {time}",
       "finished": "读完 {count} 本书和分卷",
-      "top": "你读得最多的"
+      "top": "你读得最多的",
+      "label": "翻过的页数",
+      "timeLabel": "阅读时长",
+      "stack": "摞起来，相当于 {height} 高的一叠纸。"
     },
     "genres": {
       "kicker": "你的口味",
@@ -147,7 +158,8 @@
       "headline": "一共：{time}",
       "people": "{count} 人播放过内容",
       "share": "其中 {percent} 是你",
-      "compare": "在参与比较的人中"
+      "compare": "在参与比较的人中",
+      "you": "是你"
     },
     "summary": {
       "kicker": "你的 {period} 回顾",
@@ -155,7 +167,9 @@
       "topTitle": "最爱作品",
       "topGenre": "最爱类型"
     },
-    "first": "首先：{title}"
+    "first": "首先：{title}",
+    "play": "播放",
+    "pause": "暂停"
   },
   "entry": "你的回顾",
   "breakdown": {

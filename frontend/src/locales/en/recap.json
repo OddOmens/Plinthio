@@ -36,6 +36,10 @@
     "rows": {
       "one": "{value} row",
       "other": "{value} rows"
+    },
+    "nights": {
+      "one": "{value} night",
+      "other": "{value} nights"
     }
   },
   "tiles": {
@@ -105,28 +109,38 @@
     "intro": {
       "kicker": "Your {period} on {server}",
       "kickerAll": "Your time on {server}",
-      "headline": "You spent {time} with your library.",
       "sub": "That's {days} of watching, listening and reading.",
-      "titles": "Across {titles}."
+      "titles": "Across {titles}.",
+      "sleep": "As long as {nights} of sleep."
     },
     "watch": {
       "kicker": "On screen",
-      "headline": "{time} watched",
       "finished": "{movies} movies and {episodes} episodes finished",
-      "top": "Your most-watched"
+      "top": "Your most-watched",
+      "label": "watched",
+      "finishedMovies": {
+        "one": "{movies} movie finished",
+        "other": "{movies} movies finished"
+      },
+      "finishedEpisodes": {
+        "one": "{episodes} episode finished",
+        "other": "{episodes} episodes finished"
+      }
     },
     "listen": {
       "kicker": "In your ears",
-      "headline": "{time} listened",
       "finished": "{count} audiobooks finished",
-      "top": "Your most-played"
+      "top": "Your most-played",
+      "label": "listened"
     },
     "read": {
       "kicker": "On the page",
-      "headline": "{pages} turned",
       "time": "{time} spent reading",
       "finished": "{count} books and volumes finished",
-      "top": "What you read most"
+      "top": "What you read most",
+      "label": "pages turned",
+      "timeLabel": "spent reading",
+      "stack": "Stacked up, that's {height} of paper."
     },
     "genres": {
       "kicker": "Your taste",
@@ -153,7 +167,8 @@
       "headline": "Together: {time}",
       "people": "{count} people played something",
       "share": "You were {percent} of it",
-      "compare": "Among those who compare"
+      "compare": "Among those who compare",
+      "you": "was you"
     },
     "summary": {
       "kicker": "Your {period} Recap",
@@ -161,7 +176,9 @@
       "topTitle": "Top title",
       "topGenre": "Top genre"
     },
-    "first": "First up: {title}"
+    "first": "First up: {title}",
+    "play": "Play",
+    "pause": "Pause"
   },
   "entry": "Your Recap",
   "breakdown": {

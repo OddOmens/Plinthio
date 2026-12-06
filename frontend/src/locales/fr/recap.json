@@ -36,6 +36,10 @@
     "rows": {
       "one": "{value} ligne",
       "other": "{value} lignes"
+    },
+    "nights": {
+      "one": "{value} nuit",
+      "other": "{value} nuits"
     }
   },
   "tiles": {
@@ -105,28 +109,38 @@
     "intro": {
       "kicker": "Votre {period} sur {server}",
       "kickerAll": "Votre temps sur {server}",
-      "headline": "Vous avez passé {time} avec votre bibliothèque.",
       "sub": "Soit {days} à regarder, écouter et lire.",
-      "titles": "Sur {titles}."
+      "titles": "Sur {titles}.",
+      "sleep": "Autant que {nights} de sommeil."
     },
     "watch": {
       "kicker": "À l'écran",
-      "headline": "{time} regardées",
       "finished": "{movies} films et {episodes} épisodes terminés",
-      "top": "Vos plus regardés"
+      "top": "Vos plus regardés",
+      "label": "à regarder",
+      "finishedMovies": {
+        "one": "{movies} film terminé",
+        "other": "{movies} films terminés"
+      },
+      "finishedEpisodes": {
+        "one": "{episodes} épisode terminé",
+        "other": "{episodes} épisodes terminés"
+      }
     },
     "listen": {
       "kicker": "Dans vos oreilles",
-      "headline": "{time} écoutées",
       "finished": "{count} livres audio terminés",
-      "top": "Vos plus écoutés"
+      "top": "Vos plus écoutés",
+      "label": "à écouter"
     },
     "read": {
       "kicker": "Sur le papier",
-      "headline": "{pages} tournées",
       "time": "{time} de lecture",
       "finished": "{count} livres et volumes terminés",
-      "top": "Ce que vous avez le plus lu"
+      "top": "Ce que vous avez le plus lu",
+      "label": "pages tournées",
+      "timeLabel": "de lecture",
+      "stack": "Empilées, cela fait {height} de papier."
     },
     "genres": {
       "kicker": "Vos goûts",
@@ -153,7 +167,8 @@
       "headline": "Ensemble : {time}",
       "people": "{count} personnes ont regardé, écouté ou lu quelque chose",
       "share": "Vous en représentez {percent}",
-      "compare": "Parmi ceux qui se comparent"
+      "compare": "Parmi ceux qui se comparent",
+      "you": "c'était vous"
     },
     "summary": {
       "kicker": "Votre Récap {period}",
@@ -161,7 +176,9 @@
       "topTitle": "Titre phare",
       "topGenre": "Genre phare"
     },
-    "first": "Pour commencer : {title}"
+    "first": "Pour commencer : {title}",
+    "play": "Lecture",
+    "pause": "Pause"
   },
   "entry": "Votre Récap",
   "breakdown": {

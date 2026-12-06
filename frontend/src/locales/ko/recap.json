@@ -30,6 +30,9 @@
     },
     "rows": {
       "other": "{value}개 행"
+    },
+    "nights": {
+      "other": "{value}밤"
     }
   },
   "tiles": {
@@ -99,28 +102,36 @@
     "intro": {
       "kicker": "{server}에서 보낸 나의 {period}",
       "kickerAll": "{server}에서 보낸 나의 시간",
-      "headline": "라이브러리와 함께 {time}을 보냈어요.",
       "sub": "보고, 듣고, 읽은 시간을 합치면 {days}이에요.",
-      "titles": "총 {titles}."
+      "titles": "총 {titles}.",
+      "sleep": "{nights} 동안 잔 것과 같은 시간이에요."
     },
     "watch": {
       "kicker": "화면 속에서",
-      "headline": "{time} 시청",
       "finished": "영화 {movies}편, 에피소드 {episodes}개 완료",
-      "top": "가장 많이 본 작품"
+      "top": "가장 많이 본 작품",
+      "label": "본 시간",
+      "finishedMovies": {
+        "other": "영화 {movies}편 완료"
+      },
+      "finishedEpisodes": {
+        "other": "에피소드 {episodes}개 완료"
+      }
     },
     "listen": {
       "kicker": "귓가에서",
-      "headline": "{time} 청취",
       "finished": "오디오북 {count}권 완료",
-      "top": "가장 많이 들은 작품"
+      "top": "가장 많이 들은 작품",
+      "label": "들은 시간"
     },
     "read": {
       "kicker": "페이지 위에서",
-      "headline": "{pages} 넘김",
       "time": "읽은 시간 {time}",
       "finished": "책과 권 {count}권 완독",
-      "top": "가장 많이 읽은 작품"
+      "top": "가장 많이 읽은 작품",
+      "label": "넘긴 쪽수",
+      "timeLabel": "읽은 시간",
+      "stack": "쌓아 올리면 {height} 높이의 종이 더미가 돼요."
     },
     "genres": {
       "kicker": "나의 취향",
@@ -147,7 +158,8 @@
       "headline": "다 함께: {time}",
       "people": "{count}명이 무언가를 재생했어요",
       "share": "그중 {percent}가 나였어요",
-      "compare": "비교를 켠 사람 중에서"
+      "compare": "비교를 켠 사람 중에서",
+      "you": "내 몫"
     },
     "summary": {
       "kicker": "나의 {period} 돌아보기",
@@ -155,7 +167,9 @@
       "topTitle": "최고 작품",
       "topGenre": "최고 장르"
     },
-    "first": "첫 번째: {title}"
+    "first": "첫 번째: {title}",
+    "play": "재생",
+    "pause": "일시정지"
   },
   "entry": "나의 돌아보기",
   "breakdown": {
