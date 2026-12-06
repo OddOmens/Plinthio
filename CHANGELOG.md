@@ -9,6 +9,9 @@ the admin update banner. Add entries under **Unreleased** as you go.
 
 ## [Unreleased]
 
+### Added
+- **Recap and stats: how much you've watched, listened to and read.** Plinthio now keeps a play history: hours watched, hours listened, reading time and pages, and every title finished (finishing one again counts again). **Your Recap** (account menu) tells your year as full-screen cards: total time, your most-watched, most-played and most-read, top genres, biggest month and day, longest streak, what you went back to, and the whole server's total. **Settings → Stats** shows any year, month or all time with charts and top lists, and **Admin → Stats** shows the whole server and each person's totals. Only playing forward counts, so seeking and skipping ahead don't, and audiobook time is your time at the speed you listen. The app's players, the TV app, KOReader and Mihon all count. **Compare with others** (off by default) shares your totals, never your titles, with others who turn it on. On the first start, Plinthio estimates earlier history from saved progress and viewing sessions, marked as estimated. See [Recap and stats](docs/together.md#recap-and-stats).
+
 ## [1.12.0] - 2026-12-03
 
 ### Added

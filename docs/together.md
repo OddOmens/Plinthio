@@ -143,3 +143,43 @@ both before saving. The key is stored on the server and never shown again.
 
 Admins choose which of the three are shown in **Admin → Features → Ratings**. A
 switched-off rating isn't sent by the API either, not just hidden.
+
+## Recap and stats
+
+Plinthio keeps a play history so you can see how much you've watched, listened to and read:
+hours watched (movies, shows, anime), hours listened (audiobooks), reading time and pages
+(books, manga, comics), and how many titles you finished, including a title finished again.
+
+- **Recap** (account menu → **Your Recap**, or `/recap`) tells a year (or all time) as
+  full-screen cards: total time, what you watched, listened to and read most, your top
+  genres, your biggest month and day, your longest streak, what you finished more than once,
+  and the whole server's total. Tap or use the arrow keys to move through it.
+- **Settings → Stats** has the same figures for any year, month or all time, with charts by
+  month, day and hour of the day, and top lists.
+- **Admin → Stats** shows the whole server and every account's totals; pick a person to see
+  their stats.
+
+### What counts
+
+Every way of saving progress feeds it: the app's own players and readers, the TV app,
+KOReader sync and Mihon. Only playing forward counts: a seek, a skip ahead or a jump to a page
+far ahead isn't time spent. Audiobook time is divided by the speed you listen at, so it's
+your time, not the book's. Reading time is the time between page turns, up to five minutes
+each, so a reader left open doesn't count as hours. KOReader and Mihon don't send reading
+time, so it's estimated from pages. **Mark as finished** and **mark read** buttons don't add
+time, and only count as a finish when the title was at least half done.
+
+History starts when you update to the version with Recap. On that first start Plinthio
+estimates the past from saved progress and older viewing sessions; those figures are marked
+as estimated. A title finished before then without any viewing session (for example one
+marked read) counts as finished, with no time.
+
+### Who sees what
+
+- Your own stats are yours. Other accounts never see your titles.
+- Everyone sees **the whole server's** totals (hours, pages, finishes and how many people
+  played something), with no names and no titles.
+- **Compare with others** (Settings → Stats, off by default) shows your totals (hours and
+  pages, never titles) to the others who turned it on, and theirs to you.
+- Admins see every account's stats.
+
