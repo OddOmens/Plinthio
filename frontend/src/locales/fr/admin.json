@@ -37,6 +37,10 @@
         "label": "Activité",
         "desc": "Connexions et lectures en cours"
       },
+      "recap": {
+        "label": "Statistiques",
+        "desc": "Ce que chacun a regardé, écouté ou lu"
+      },
       "appearance": {
         "label": "Apparence",
         "desc": "Valeurs par défaut, nom, CSS personnalisé"

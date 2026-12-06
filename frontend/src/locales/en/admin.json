@@ -37,6 +37,10 @@
         "label": "Activity",
         "desc": "Sign-ins and what's being played"
       },
+      "recap": {
+        "label": "Stats",
+        "desc": "What everyone played, per person"
+      },
       "appearance": {
         "label": "Appearance",
         "desc": "Defaults, name, custom CSS"

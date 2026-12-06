@@ -9,6 +9,17 @@ the admin update banner. Add entries under **Unreleased** as you go.
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-06
+
+### Added
+- **Recap and stats: how much you've watched, listened to and read.** Plinthio now keeps a play history: hours watched, hours listened, reading time and pages, and every title finished (finishing one again counts again). **Your Recap** (account menu) tells your year as animated full-screen cards that move on by themselves (press and hold, or the pause button, to stop): total time, your most-watched, most-played and most-read, top genres, biggest month and day, longest streak, what you went back to, and the whole server's total. **Stats** (account menu, also in Settings) shows any year, month or all time with charts and top lists, and **Admin → Stats** shows the whole server and each person's totals. Only playing forward counts, so seeking and skipping ahead don't, and audiobook time is your time at the speed you listen. The app's players, the TV app, KOReader and Mihon all count. **Compare with others** (off by default) shares your totals, never your titles, with others who turn it on. On the first start, Plinthio estimates earlier history from saved progress and viewing sessions, marked as estimated. See [Recap and stats](docs/together.md#recap-and-stats).
+- **Stats is a dashboard you can arrange.** Pick any day, month, year, date range or all time, or a quick pick (Today, Last 7 days, Last 30 days, This month, This year), and step back and forth with the arrows; click a bar or a day in a chart to open it. **Customize** shows, hides and reorders the modules (overview, time by day or month, every day, by type, highlights, time of day, day of the week, each top list, played again, everything played, the whole server, the comparison), saved to your account. New modules: by type, highlights (current and longest streak, biggest day, first play) and day of the week.
+- **Everything played: your history as a list** (Stats and Admin → Stats). Every title in a year, month or all time with its time, pages, finishes, days played and last played, sortable by any column, searchable, filterable by type, and groupable by series, author, genre or type (admins also by person). **Download CSV** saves the whole list.
+
+### Fixed
+- **Dropdowns look the same everywhere and are readable in both themes.** With the app in dark mode on a light system (or the other way round), a dropdown's open list could show light text on a light background, and date fields had a dark calendar icon on a dark field. Lists and date pickers now follow the app's theme, and every dropdown has the same shape, arrow and spacing.
+- **Recap plays smoothly.** The cards were redrawn on every animation frame to move the progress bar, which made Recap lag on phones and slower computers; now only the bar moves. The background is lighter to draw, and the next card's covers load ahead.
+
 ## [1.12.0] - 2026-12-03
 
 ### Added

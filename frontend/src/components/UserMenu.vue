@@ -93,6 +93,16 @@
           <span>{{ $t('nav.menu.docs') }}</span>
         </button>
 
+        <button @click="go('/stats')" class="w-full h-11 px-3.5 text-sm font-medium text-foreground hover:bg-muted/70 transition flex items-center gap-3">
+          <BarChart3 class="w-[18px] h-[18px] text-muted-foreground" />
+          <span>{{ $t('recap.settings.title') }}</span>
+        </button>
+
+        <button @click="go('/recap')" class="w-full h-11 px-3.5 text-sm font-medium text-foreground hover:bg-muted/70 transition flex items-center gap-3">
+          <Sparkles class="w-[18px] h-[18px] text-muted-foreground" />
+          <span>{{ $t('recap.entry') }}</span>
+        </button>
+
         <button @click="go('/settings')" class="w-full h-11 px-3.5 text-sm font-medium text-foreground hover:bg-muted/70 transition flex items-center gap-3">
           <Settings class="w-[18px] h-[18px] text-muted-foreground" />
           <span>{{ $t('common.settings') }}</span>
@@ -143,7 +153,7 @@ import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '../stores/auth';
 import { useThemeStore } from '../stores/theme';
-import { ChevronDown, HelpCircle, Settings, ShieldCheck, Sun, Moon, LogOut, Download, Inbox, Bug } from '@lucide/vue';
+import { ChevronDown, HelpCircle, Settings, ShieldCheck, Sun, Moon, LogOut, Download, Inbox, Bug, Sparkles, BarChart3 } from '@lucide/vue';
 import { reportProblemUrl, serverVersion } from '../utils/reportProblem';
 import api from '../api/client';
 import { t, te, d } from '../i18n';

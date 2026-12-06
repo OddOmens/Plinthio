@@ -1,5 +1,7 @@
 // Progress saves made offline, sent when the connection returns. Only the latest per item
-// is kept: progress is a position, not a log.
+// is kept: progress is a position, not a log. firstAt (the first offline save for the item)
+// and queuedAt go along as playedFrom / playedTo, so the play history (Stats, Recap) counts
+// the whole offline stretch at the time it was played.
 const KEY = 'plinthio_progress_queue';
 
 function read() {
@@ -22,7 +24,8 @@ function write(queue) {
 
 export function queueProgress(url, data) {
   const queue = read();
-  queue[url] = { data, queuedAt: Date.now() };
+  const now = Date.now();
+  queue[url] = { data, queuedAt: now, firstAt: queue[url]?.firstAt || now };
   write(queue);
 }
 
@@ -36,7 +39,9 @@ export async function flushProgressQueue(api) {
   try {
     for (const url of urls) {
       try {
-        await api.post(url, queue[url].data, { _fromQueue: true });
+        const { data, queuedAt, firstAt } = queue[url];
+        const body = data && typeof data === 'object' ? { ...data, playedFrom: firstAt || queuedAt, playedTo: queuedAt } : data;
+        await api.post(url, body, { _fromQueue: true });
         const latest = read();
         // Only drop it if nothing newer was queued for the same item meanwhile.
         if (latest[url]?.queuedAt === queue[url].queuedAt) {

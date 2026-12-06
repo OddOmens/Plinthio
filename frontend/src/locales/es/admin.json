@@ -37,6 +37,10 @@
         "label": "Actividad",
         "desc": "Inicios de sesión y qué se está reproduciendo"
       },
+      "recap": {
+        "label": "Estadísticas",
+        "desc": "Lo que reprodujo cada persona"
+      },
       "appearance": {
         "label": "Apariencia",
         "desc": "Valores predeterminados, nombre, CSS propio"

@@ -7,7 +7,7 @@
     <select
       :value="choice"
       @change="choose($event.target.value)"
-      class="appearance-none bg-transparent pr-1 cursor-pointer focus:outline-none focus-visible:underline"
+      class="select-plain appearance-none bg-transparent pr-1 cursor-pointer focus:outline-none focus-visible:underline"
     >
       <!-- The select is transparent to sit inline, so the open list needs the theme's colours
            or browsers draw it white behind light text. -->

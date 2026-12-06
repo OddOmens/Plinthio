@@ -11,6 +11,7 @@
     "appearance": { "label": "Apariencia", "desc": "Color, navegación, ancho, pantalla de pausa" },
     "shelves": { "label": "Estanterías", "desc": "Tipos de medios, página de inicio, vistas" },
     "hidden": { "label": "Ocultos", "desc": "Bibliotecas y títulos que has ocultado" },
+    "recap": { "label": "Estadísticas", "desc": "Tu Resumen y lo que has reproducido" },
     "activity": { "label": "Actividad", "desc": "Tus estadísticas e inicios de sesión" },
     "apps": { "label": "Apps y claves de API", "desc": "Mihon, KOReader, OPDS, scripts" }
   },

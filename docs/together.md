@@ -143,3 +143,58 @@ both before saving. The key is stored on the server and never shown again.
 
 Admins choose which of the three are shown in **Admin → Features → Ratings**. A
 switched-off rating isn't sent by the API either, not just hidden.
+
+## Recap and stats
+
+Plinthio keeps a play history so you can see how much you've watched, listened to and read:
+hours watched (movies, shows, anime), hours listened (audiobooks), reading time and pages
+(books, manga, comics), and how many titles you finished, including a title finished again.
+
+- **Recap** (account menu → **Your Recap**, or `/recap`) tells a year (or all time) as
+  full-screen cards: total time, what you watched, listened to and read most, your top
+  genres, your biggest month and day, your longest streak, what you finished more than once,
+  and the whole server's total. Cards move on by themselves; press and hold (or the pause
+  button, or Space) to stop, tap the left side to go back, or use the arrow keys. With
+  reduced motion turned on in your system, cards wait for you and nothing animates.
+- **Stats** (account menu → **Stats**, or `/stats`; also Settings → Stats) is a dashboard
+  of the same figures for any day, month, year, date range or all time. Quick picks (Today,
+  Last 7 days, Last 30 days, This month, This year, All time) and the arrows beside the date
+  step through periods; clicking a bar or a day in a chart opens that month or day. The
+  period stays in the address, so a reload or a shared link keeps it.
+- **Customize** (on the Stats bar) shows, hides and reorders the modules: overview, time by
+  day or month, every day, by type, highlights (streaks, biggest day, first play), time of
+  day, day of the week, the top lists, titles played again, everything played, the whole
+  server and the comparison. The eye on a module hides it too. The layout is saved to your
+  account, so it's the same on every device; Admin → Stats keeps its own.
+- **Admin → Stats** shows the whole server and every account's totals; pick a person to see
+  their stats.
+- **Everything played** (under the charts in both) lists every title in the period with its
+  time, pages, finishes, days played and last played. Sort by any column, search, filter by
+  type, or group by series, author, genre or type (and, for admins, by person). **Download
+  CSV** saves the whole list for a spreadsheet.
+
+### What counts
+
+Every way of saving progress feeds it: the app's own players and readers, the TV app,
+KOReader sync and Mihon. Only playing forward counts: a seek, a skip ahead or a jump to a page
+far ahead isn't time spent. Audiobook time is divided by the speed you listen at, so it's
+your time, not the book's. Reading time is the time between page turns, up to five minutes
+each, so a reader left open doesn't count as hours. KOReader and Mihon don't send reading
+time, so it's estimated from pages. **Mark as finished** and **mark read** buttons don't add
+time, and only count as a finish when the title was at least half done. Play saved while
+offline (downloads) counts when the connection returns, at the time it was played.
+
+History starts when you update to the version with Recap. On that first start Plinthio
+estimates the past from saved progress and older viewing sessions; those figures are marked
+as estimated. A title finished before then without any viewing session (for example one
+marked read) counts as finished, with no time.
+
+### Who sees what
+
+- Your own stats are yours. Other accounts never see your titles.
+- Everyone sees **the whole server's** totals (hours, pages, finishes and how many people
+  played something), with no names and no titles.
+- **Compare with others** (Settings → Stats, off by default) shows your totals (hours and
+  pages, never titles) to the others who turned it on, and theirs to you.
+- Admins see every account's stats.
+

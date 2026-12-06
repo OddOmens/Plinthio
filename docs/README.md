@@ -16,7 +16,7 @@ These pages are the reference for running it, using it and working on it. The in
 | [Accounts and access](accounts-and-access.md) | Roles, content limits, Kids Mode, hiding titles, expiring accounts, two-factor sign-in, away from home, API keys, sessions |
 | [Away from home](remote-access.md) | Tailscale, a web address for guests (Caddy add-on), who can use Plinthio from where, keeping it safe |
 | [Reading apps](sync-apps.md) | Mihon (Komga API), KOReader progress sync and OPDS readers — setup and what syncs |
-| [Together](together.md) | Watch parties, lists, requests and ratings |
+| [Together](together.md) | Watch parties, lists, requests, ratings, and Recap and stats |
 | [Live TV](live-tv.md) | Live channels and the programme guide: public lists and your own playlists, kids, how playback stays safe |
 | [Administration](administration.md) | The admin panel tab by tab: Overview, Libraries, Health, Metadata, Kids Mode, Users, Activity, Appearance, Features, Playback, Network, Backups, Logs; restoring backups; update notices |
 | [Troubleshooting](troubleshooting.md) | Symptoms and fixes, organised by what you see |

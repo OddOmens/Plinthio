@@ -11,6 +11,7 @@
     "appearance": { "label": "모양", "desc": "색상, 내비게이션, 너비, 일시정지 화면" },
     "shelves": { "label": "책장", "desc": "미디어 유형, 시작 페이지, 보기" },
     "hidden": { "label": "숨김", "desc": "숨긴 라이브러리와 작품" },
+    "recap": { "label": "통계", "desc": "나의 돌아보기와 재생한 항목" },
     "activity": { "label": "활동", "desc": "통계와 로그인 기록" },
     "apps": { "label": "앱 및 API 키", "desc": "Mihon, KOReader, OPDS, 스크립트" }
   },

@@ -124,7 +124,7 @@
               <label class="block text-[12px] font-medium text-muted-foreground mb-1">{{ $t('metadata.fields.ageRating') }}</label>
               <select
                 v-model="form.ageRating"
-                class="w-full bg-background border border-border rounded-md px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+                class="field"
               >
                 <option value="">{{ form.series ? $t('metadata.edit.sameAsSeries') : $t('metadata.edit.unrated') }}</option>
                 <option v-for="rating in AGE_RATINGS" :key="rating" :value="rating">{{ $t(`metadata.ageRatings.${rating.toLowerCase()}`) }}</option>

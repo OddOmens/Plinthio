@@ -1211,7 +1211,7 @@
           <span class="text-xs font-medium text-foreground">{{ $t('title.skip.through') }}</span>
           <select
             v-model="skipThroughId"
-            class="h-10 px-3 rounded-lg border border-border bg-background text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/40"
+            class="field h-10 text-sm"
           >
             <option v-for="v in orderedVolumes" :key="v.id" :value="v.id">{{ volumeLabel(v) }}{{ v.title && v.volume != null ? ` — ${v.title}` : '' }}</option>
           </select>
@@ -2191,7 +2191,8 @@ async function toggleSeasonWatched(season) {
         progressPercent: markAsDone ? 100 : 0,
         currentPage: markAsDone ? (ep.total_pages || 1) : 0,
         currentTime: markAsDone ? (ep.duration || 1) : 0,
-        totalPages: ep.total_pages || 1
+        totalPages: ep.total_pages || 1,
+        mark: true
       })
     ));
     await fetchSeriesData();
@@ -2448,7 +2449,7 @@ async function markAllAsUnread() {
     const only = series.value.volumes[0];
     if (only.is_finished) return toggleVolumeReadStatus(only);
     try {
-      await api.post(`/progress/${only.id}`, { isFinished: 0, progressPercent: 0, currentPage: 0, currentTime: 0, totalPages: only.total_pages || 0 });
+      await api.post(`/progress/${only.id}`, { isFinished: 0, progressPercent: 0, currentPage: 0, currentTime: 0, totalPages: only.total_pages || 0, mark: true });
     } catch (err) {
       dialog.alert(err.response?.data?.error || t('title.errors.resetFailed'));
       return;
@@ -2572,7 +2573,8 @@ async function toggleVolumeReadStatus(vol) {
       isFinished: newFinished,
       progressPercent: newFinished ? 100 : 0,
       currentPage: newFinished ? (vol.total_pages || 1) : 0,
-      totalPages: vol.total_pages || 1
+      totalPages: vol.total_pages || 1,
+      mark: true
     });
     if (newFinished) offerMarkEarlier(vol);
 

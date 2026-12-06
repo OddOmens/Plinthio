@@ -109,6 +109,9 @@ response respects hidden titles, missing files, content limits and Kids Mode for
 | `GET /ratings/:itemId` · `PUT` `{ rating }` · `DELETE` | V | Your stars, the community average and TMDB's score (as enabled) |
 | `POST /activity/start` · `/end` · `GET /activity/me` · `GET /activity/admin` | V / A | Reading and watching sessions (`start` answers 404 for a title that doesn't exist or that the account may not see), sign-in history |
 | `GET /stats/me` · `GET /stats/admin` | V / A | Statistics |
+| `GET /stats/recap?period=day\|month\|year\|range\|all&year=&month=&day=&start=&end=&tz=` | V | Your play history report, the server's (counts only, no names) and, if you share, the comparison. A range takes `start` and `end` (`YYYY-MM-DD`, both included, up to about ten years). `tz` is minutes east of UTC |
+| `GET /stats/recap/admin?…&userId=` | A | The server's (or one account's) report and every account's totals |
+| `GET /stats/breakdown?…&group=title\|series\|author\|genre\|type\|user&type=&q=&sort=&dir=&offset=&limit=` | V / A | The history as a table (`limit` up to 5000). Your own; admins get everyone's, or one account's with `userId`, and may group by `user` |
 
 ### Media (accept `?token=` media tokens)
 

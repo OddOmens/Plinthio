@@ -37,6 +37,10 @@
         "label": "Aktivität",
         "desc": "Anmeldungen und was gerade läuft"
       },
+      "recap": {
+        "label": "Statistik",
+        "desc": "Was alle abgespielt haben, pro Person"
+      },
       "appearance": {
         "label": "Darstellung",
         "desc": "Standards, Name, eigenes CSS"

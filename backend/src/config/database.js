@@ -723,6 +723,43 @@ async function initSchema(db) {
     CREATE INDEX IF NOT EXISTS idx_live_recent_channel ON live_recent(channel_id);
   `);
 
+  // Play history for Recap and stats (services/playHistory.js). user_progress keeps only the
+  // latest position, so each forward step is added here per user, title and UTC hour.
+  // No item FK, like user_progress: history outlives a library delete and re-scan.
+  //   seconds: time spent (play time ÷ speed for audio/video, time on page for reading)
+  //   pages:   pages turned (books only when the page count is known)
+  //   estimated: 1 for rows rebuilt from older data when this table was first created
+  // play_finishes: one row each time a title is finished, so rewatches count.
+  await db.exec(`
+    CREATE TABLE IF NOT EXISTS play_hours (
+      user_id TEXT NOT NULL,
+      item_id TEXT NOT NULL,
+      hour TEXT NOT NULL, -- 'YYYY-MM-DD HH:00:00' UTC
+      media_type TEXT NOT NULL,
+      seconds REAL NOT NULL DEFAULT 0,
+      pages INTEGER NOT NULL DEFAULT 0,
+      estimated INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY (user_id, item_id, hour, estimated),
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+    CREATE INDEX IF NOT EXISTS idx_play_hours_hour ON play_hours(hour);
+    CREATE INDEX IF NOT EXISTS idx_play_hours_user_hour ON play_hours(user_id, hour);
+    CREATE TABLE IF NOT EXISTS play_finishes (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id TEXT NOT NULL,
+      item_id TEXT NOT NULL,
+      media_type TEXT NOT NULL,
+      item_title TEXT,
+      finished_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      estimated INTEGER NOT NULL DEFAULT 0,
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+    CREATE INDEX IF NOT EXISTS idx_play_finishes_user ON play_finishes(user_id, finished_at);
+    CREATE INDEX IF NOT EXISTS idx_play_finishes_at ON play_finishes(finished_at);
+  `);
+  const { backfillPlayHistory } = await import('../services/playHistory.js');
+  await backfillPlayHistory(db);
+
   // Fold duplicate rows for one file. Imported here since catalogRepair imports this module.
   const { mergeSamePathRows } = await import('../services/catalogRepair.js');
   const merged = await mergeSamePathRows(db);

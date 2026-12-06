@@ -1,0 +1,290 @@
+{
+  "categories": {
+    "watch": "Visto",
+    "listen": "Escuchado",
+    "read": "Leído"
+  },
+  "period": {
+    "label": "Periodo",
+    "year": "Año",
+    "month": "Mes",
+    "all": "Desde siempre",
+    "whichYear": "Qué año",
+    "whichMonth": "Qué mes",
+    "day": "Día",
+    "range": "Intervalo",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "whichDay": "Qué día",
+    "from": "Desde",
+    "to": "Hasta",
+    "quick": "Atajos",
+    "presets": {
+      "today": "Hoy",
+      "last7": "Últimos 7 días",
+      "last30": "Últimos 30 días",
+      "thisMonth": "Este mes",
+      "thisYear": "Este año",
+      "all": "Desde siempre"
+    }
+  },
+  "units": {
+    "hours": {
+      "one": "{value} hora",
+      "other": "{value} horas"
+    },
+    "days": {
+      "one": "{value} día",
+      "other": "{value} días"
+    },
+    "pages": {
+      "one": "{value} página",
+      "other": "{value} páginas"
+    },
+    "times": {
+      "one": "{value} vez",
+      "other": "{value} veces"
+    },
+    "titles": {
+      "one": "{value} título",
+      "other": "{value} títulos"
+    },
+    "rows": {
+      "one": "{value} fila",
+      "other": "{value} filas"
+    },
+    "nights": {
+      "one": "{value} noche",
+      "other": "{value} noches"
+    }
+  },
+  "tiles": {
+    "watched": "Visto",
+    "listened": "Escuchado",
+    "read": "Lectura",
+    "pages": "Páginas leídas",
+    "finished": "Terminados",
+    "activeDays": "Días activos",
+    "streak": "Racha más larga",
+    "total": "Tiempo total"
+  },
+  "charts": {
+    "byMonth": "Por mes",
+    "byMonthDesc": "Tiempo de cada mes, según lo que estabas haciendo. Haz clic en un mes para abrirlo.",
+    "byHour": "Hora del día",
+    "byHourDesc": "Cuándo pasaron esas horas, en tu zona horaria.",
+    "calendar": "Cada día",
+    "calendarDesc": "Los días más oscuros tuvieron más reproducción.",
+    "less": "Menos",
+    "more": "Más",
+    "noPlay": "Nada reproducido",
+    "tableCaption": "Horas por mes",
+    "month": "Mes",
+    "total": "Total",
+    "byDay": "Por día",
+    "byDayDesc": "Tiempo de cada día, según lo que estabas haciendo. Haz clic en un día para abrirlo.",
+    "byWeekdayDesc": "Qué días de la semana reciben más tiempo.",
+    "day": "Día",
+    "tableCaptionDays": "Horas por día"
+  },
+  "top": {
+    "title": "Lo más destacado",
+    "shows": "Series",
+    "movies": "Películas",
+    "audiobooks": "Audiolibros",
+    "books": "Libros",
+    "manga": "Manga y cómics",
+    "authors": "Autores",
+    "genres": "Géneros",
+    "titles": "Lo más reproducido",
+    "finishedTimes": "terminado {count}×"
+  },
+  "estimated": "Una parte ({percent}) se ha estimado a partir de antes de que se guardara el historial, así que es aproximada.",
+  "empty": "Todavía no se ha reproducido nada en este periodo. Mira, escucha o lee algo y aparecerá aquí.",
+  "failed": "No se pudieron cargar las estadísticas. Inténtalo de nuevo en un momento.",
+  "settings": {
+    "title": "Estadísticas",
+    "description": "Cuánto has visto, escuchado y leído, por año, por mes o desde siempre.",
+    "openRecap": "Abrir tu Resumen",
+    "share": "Comparar con otros",
+    "shareDesc": "Muestra tus totales (horas y páginas, nunca títulos) a otras personas de este servidor que también lo hayan activado, y ve los suyos.",
+    "compareTitle": "Comparado con otros",
+    "compareDesc": "Solo aparecen las personas que activaron «Comparar con otros».",
+    "server": "Todo el servidor",
+    "serverDesc": "Todos en este servidor juntos, tú incluido. Sin nombres."
+  },
+  "admin": {
+    "title": "Estadísticas",
+    "description": "Lo que ha reproducido todo el mundo en el servidor y los totales de cada persona.",
+    "everyone": "Todos",
+    "people": "Personas",
+    "peopleDesc": "Totales de cada cuenta en este periodo. Elige una para ver sus estadísticas.",
+    "person": "Persona",
+    "sharing": "Comparte",
+    "nobody": "Nadie ha reproducido nada en este periodo."
+  },
+  "story": {
+    "close": "Cerrar Resumen",
+    "next": "Siguiente",
+    "previous": "Anterior",
+    "progress": "Tarjeta {current} de {total}",
+    "intro": {
+      "kicker": "Tu {period} en {server}",
+      "kickerAll": "Tu tiempo en {server}",
+      "sub": "Eso son {days} viendo, escuchando y leyendo.",
+      "titles": "Repartidas entre {titles}.",
+      "sleep": "Tanto como {nights} de sueño."
+    },
+    "watch": {
+      "kicker": "En pantalla",
+      "top": "Lo que más viste",
+      "label": "viendo",
+      "finishedMovies": {
+        "one": "{movies} película terminada",
+        "other": "{movies} películas terminadas"
+      },
+      "finishedEpisodes": {
+        "one": "{episodes} episodio terminado",
+        "other": "{episodes} episodios terminados"
+      }
+    },
+    "listen": {
+      "kicker": "En tus oídos",
+      "finished": {
+        "one": "{value} audiolibro terminado",
+        "other": "{value} audiolibros terminados"
+      },
+      "top": "Lo que más escuchaste",
+      "label": "escuchando"
+    },
+    "read": {
+      "kicker": "Sobre el papel",
+      "time": "{time} leyendo",
+      "finished": {
+        "one": "{value} libro o tomo terminado",
+        "other": "{value} libros y tomos terminados"
+      },
+      "top": "Lo que más leíste",
+      "label": "páginas pasadas",
+      "timeLabel": "leyendo",
+      "stack": "Apiladas, son {height} de papel."
+    },
+    "genres": {
+      "kicker": "Tus gustos",
+      "headline": "Siempre volvías a {genre}"
+    },
+    "rhythm": {
+      "kicker": "Tu ritmo",
+      "busiestMonth": "{month} fue tu mes más intenso",
+      "biggestDay": "Tu día más intenso: {date}, {time}",
+      "streak": "Racha más larga: {days} seguidos",
+      "persona": {
+        "morning": "Madrugador: las mañanas eran lo tuyo",
+        "afternoon": "Habitual de las tardes",
+        "evening": "Para desconectar por la noche",
+        "night": "Ave nocturna: casi todo pasó al caer la noche"
+      }
+    },
+    "replays": {
+      "kicker": "En bucle",
+      "headline": "Algunos de los que no te cansabas"
+    },
+    "server": {
+      "kicker": "Todos en {server}",
+      "headline": "En total: {time}",
+      "people": "{count} personas reprodujeron algo",
+      "share": "Tú fuiste el {percent}",
+      "compare": "Entre quienes comparan",
+      "you": "fuiste tú"
+    },
+    "summary": {
+      "kicker": "Tu Resumen de {period}",
+      "kickerAll": "Tu Resumen",
+      "topTitle": "Título favorito",
+      "topGenre": "Género favorito"
+    },
+    "first": "Para empezar: {title}",
+    "play": "Reproducir",
+    "pause": "Pausar"
+  },
+  "entry": "Tu Resumen",
+  "breakdown": {
+    "title": "Todo lo visto, escuchado y leído",
+    "description": "Todos los títulos de este periodo en una lista. Ordena por cualquier columna o agrupa por serie, autor, género o tipo.",
+    "export": "Descargar CSV",
+    "groupBy": "Agrupar por",
+    "groups": {
+      "title": "Título",
+      "series": "Serie",
+      "author": "Autor",
+      "genre": "Género",
+      "type": "Tipo",
+      "user": "Persona"
+    },
+    "type": "Tipo",
+    "allTypes": "Todos los tipos",
+    "search": "Buscar títulos, series, autores",
+    "time": "Tiempo",
+    "days": "Días",
+    "titles": "Títulos",
+    "people": "Personas",
+    "lastPlayed": "Última reproducción",
+    "notInLibrary": "Ya no está en la biblioteca",
+    "empty": "Nada coincide en este periodo.",
+    "showing": "{from}–{to} de {total}"
+  },
+  "board": {
+    "customize": "Personalizar",
+    "done": "Listo",
+    "customizeTitle": "Personaliza tus estadísticas",
+    "customizeDesc": "Elige qué módulos se muestran y en qué orden. Se guarda en tu cuenta.",
+    "reset": "Restablecer",
+    "notNow": "No hay nada que mostrar en este periodo",
+    "moveUp": "Subir {name}",
+    "moveDown": "Bajar {name}",
+    "hide": "Ocultar",
+    "hideNamed": "Ocultar {name}",
+    "allHidden": "Todos los módulos están ocultos. Elige Personalizar para mostrar alguno."
+  },
+  "modules": {
+    "overview": "Vista general",
+    "activity": "A lo largo del tiempo",
+    "calendar": "Cada día",
+    "types": "Por tipo",
+    "highlights": "Destacados",
+    "hours": "Hora del día",
+    "weekdays": "Día de la semana",
+    "topTitles": "Lo más reproducido",
+    "topShows": "Series más vistas",
+    "topMovies": "Películas más vistas",
+    "topAudiobooks": "Audiolibros más escuchados",
+    "topBooks": "Libros más leídos",
+    "topManga": "Manga y cómics más leídos",
+    "topAuthors": "Autores principales",
+    "topGenres": "Géneros principales",
+    "replays": "Reproducido de nuevo",
+    "history": "Todo lo reproducido",
+    "server": "Todo el servidor",
+    "compare": "Comparado con otros",
+    "people": "Personas"
+  },
+  "types": {
+    "desc": "Tiempo, páginas y títulos terminados de cada tipo.",
+    "finished": {
+      "one": "{value} terminado",
+      "other": "{value} terminados"
+    }
+  },
+  "highlights": {
+    "currentStreak": "Racha actual",
+    "longestStreak": "Racha más larga",
+    "biggestDay": "Día con más actividad",
+    "titles": "Títulos reproducidos",
+    "first": "Primera reproducción",
+    "people": "Personas activas"
+  },
+  "replays": {
+    "desc": "Títulos terminados más de una vez en este periodo."
+  },
+  "emptyPeriod": "No se reprodujo nada en este periodo. Prueba otra fecha o un periodo más largo."
+}

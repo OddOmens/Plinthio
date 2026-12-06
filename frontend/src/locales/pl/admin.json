@@ -37,6 +37,10 @@
         "label": "Aktywność",
         "desc": "Logowania i to, co jest odtwarzane"
       },
+      "recap": {
+        "label": "Statystyki",
+        "desc": "Co odtwarzali wszyscy, osobno dla każdej osoby"
+      },
       "appearance": {
         "label": "Wygląd",
         "desc": "Domyślne ustawienia, nazwa, własny CSS"

@@ -1,0 +1,290 @@
+{
+  "categories": {
+    "watch": "Watched",
+    "listen": "Listened",
+    "read": "Read"
+  },
+  "period": {
+    "label": "Period",
+    "year": "Year",
+    "month": "Month",
+    "all": "All time",
+    "whichYear": "Which year",
+    "whichMonth": "Which month",
+    "day": "Day",
+    "range": "Range",
+    "previous": "Previous",
+    "next": "Next",
+    "whichDay": "Which day",
+    "from": "From",
+    "to": "To",
+    "quick": "Quick picks",
+    "presets": {
+      "today": "Today",
+      "last7": "Last 7 days",
+      "last30": "Last 30 days",
+      "thisMonth": "This month",
+      "thisYear": "This year",
+      "all": "All time"
+    }
+  },
+  "units": {
+    "hours": {
+      "one": "{value} hour",
+      "other": "{value} hours"
+    },
+    "days": {
+      "one": "{value} day",
+      "other": "{value} days"
+    },
+    "pages": {
+      "one": "{value} page",
+      "other": "{value} pages"
+    },
+    "times": {
+      "one": "{value} time",
+      "other": "{value} times"
+    },
+    "titles": {
+      "one": "{value} title",
+      "other": "{value} titles"
+    },
+    "rows": {
+      "one": "{value} row",
+      "other": "{value} rows"
+    },
+    "nights": {
+      "one": "{value} night",
+      "other": "{value} nights"
+    }
+  },
+  "tiles": {
+    "watched": "Watched",
+    "listened": "Listened",
+    "read": "Reading",
+    "pages": "Pages read",
+    "finished": "Finished",
+    "activeDays": "Active days",
+    "streak": "Longest streak",
+    "total": "Total time"
+  },
+  "charts": {
+    "byMonth": "By month",
+    "byMonthDesc": "Time spent each month, by what you were doing. Click a month to open it.",
+    "byHour": "Time of day",
+    "byHourDesc": "When the hours happened, in your time zone.",
+    "calendar": "Every day",
+    "calendarDesc": "Darker days had more play.",
+    "less": "Less",
+    "more": "More",
+    "noPlay": "Nothing played",
+    "tableCaption": "Hours by month",
+    "month": "Month",
+    "total": "Total",
+    "byDay": "By day",
+    "byDayDesc": "Time spent each day, by what you were doing. Click a day to open it.",
+    "byWeekdayDesc": "Which days of the week get the most time.",
+    "day": "Day",
+    "tableCaptionDays": "Hours by day"
+  },
+  "top": {
+    "title": "Top picks",
+    "shows": "Shows",
+    "movies": "Movies",
+    "audiobooks": "Audiobooks",
+    "books": "Books",
+    "manga": "Manga & comics",
+    "authors": "Authors",
+    "genres": "Genres",
+    "titles": "Most played",
+    "finishedTimes": "finished {count}×"
+  },
+  "estimated": "Part of this ({percent}) is estimated from before play history was kept, so it's approximate.",
+  "empty": "Nothing played in this period yet. Watch, listen or read something and it shows up here.",
+  "failed": "Couldn't load the stats. Try again in a moment.",
+  "settings": {
+    "title": "Stats",
+    "description": "How much you've watched, listened to and read, by year, month or all time.",
+    "openRecap": "Open your Recap",
+    "share": "Compare with others",
+    "shareDesc": "Show your totals (hours and pages, never titles) to others on this server who also turned this on, and see theirs.",
+    "compareTitle": "Compared with others",
+    "compareDesc": "Only people who turned on “Compare with others” are listed.",
+    "server": "The whole server",
+    "serverDesc": "Everyone on this server together, you included. No names."
+  },
+  "admin": {
+    "title": "Stats",
+    "description": "What everyone on the server played, and each person's totals.",
+    "everyone": "Everyone",
+    "people": "People",
+    "peopleDesc": "Totals for each account in this period. Pick one to see their stats.",
+    "person": "Person",
+    "sharing": "Shares",
+    "nobody": "No one has played anything in this period."
+  },
+  "story": {
+    "close": "Close Recap",
+    "next": "Next",
+    "previous": "Previous",
+    "progress": "Card {current} of {total}",
+    "intro": {
+      "kicker": "Your {period} on {server}",
+      "kickerAll": "Your time on {server}",
+      "sub": "That's {days} of watching, listening and reading.",
+      "titles": "Across {titles}.",
+      "sleep": "As long as {nights} of sleep."
+    },
+    "watch": {
+      "kicker": "On screen",
+      "top": "Your most-watched",
+      "label": "watched",
+      "finishedMovies": {
+        "one": "{movies} movie finished",
+        "other": "{movies} movies finished"
+      },
+      "finishedEpisodes": {
+        "one": "{episodes} episode finished",
+        "other": "{episodes} episodes finished"
+      }
+    },
+    "listen": {
+      "kicker": "In your ears",
+      "finished": {
+        "one": "{value} audiobook finished",
+        "other": "{value} audiobooks finished"
+      },
+      "top": "Your most-played",
+      "label": "listened"
+    },
+    "read": {
+      "kicker": "On the page",
+      "time": "{time} spent reading",
+      "finished": {
+        "one": "{value} book or volume finished",
+        "other": "{value} books and volumes finished"
+      },
+      "top": "What you read most",
+      "label": "pages turned",
+      "timeLabel": "spent reading",
+      "stack": "Stacked up, that's {height} of paper."
+    },
+    "genres": {
+      "kicker": "Your taste",
+      "headline": "You kept coming back to {genre}"
+    },
+    "rhythm": {
+      "kicker": "Your rhythm",
+      "busiestMonth": "{month} was your biggest month",
+      "biggestDay": "Biggest day: {date}, {time}",
+      "streak": "Longest streak: {days} in a row",
+      "persona": {
+        "morning": "Early bird: mornings were your time",
+        "afternoon": "Afternoon regular",
+        "evening": "Evening unwinder",
+        "night": "Night owl: most of it happened after dark"
+      }
+    },
+    "replays": {
+      "kicker": "On repeat",
+      "headline": "Some you couldn't get enough of"
+    },
+    "server": {
+      "kicker": "Everyone on {server}",
+      "headline": "Together: {time}",
+      "people": "{count} people played something",
+      "share": "You were {percent} of it",
+      "compare": "Among those who compare",
+      "you": "was you"
+    },
+    "summary": {
+      "kicker": "Your {period} Recap",
+      "kickerAll": "Your Recap",
+      "topTitle": "Top title",
+      "topGenre": "Top genre"
+    },
+    "first": "First up: {title}",
+    "play": "Play",
+    "pause": "Pause"
+  },
+  "entry": "Your Recap",
+  "breakdown": {
+    "title": "Everything played",
+    "description": "Every title in this period as a list. Sort by any column, or group by series, author, genre or type.",
+    "export": "Download CSV",
+    "groupBy": "Group by",
+    "groups": {
+      "title": "Title",
+      "series": "Series",
+      "author": "Author",
+      "genre": "Genre",
+      "type": "Type",
+      "user": "Person"
+    },
+    "type": "Type",
+    "allTypes": "All types",
+    "search": "Search titles, series, authors",
+    "time": "Time",
+    "days": "Days",
+    "titles": "Titles",
+    "people": "People",
+    "lastPlayed": "Last played",
+    "notInLibrary": "No longer in the library",
+    "empty": "Nothing matches in this period.",
+    "showing": "{from}–{to} of {total}"
+  },
+  "board": {
+    "customize": "Customize",
+    "done": "Done",
+    "customizeTitle": "Customize your stats",
+    "customizeDesc": "Choose which modules show and in what order. Saved to your account.",
+    "reset": "Reset",
+    "notNow": "Nothing to show for this period",
+    "moveUp": "Move {name} up",
+    "moveDown": "Move {name} down",
+    "hide": "Hide",
+    "hideNamed": "Hide {name}",
+    "allHidden": "Every module is hidden. Choose Customize to show some."
+  },
+  "modules": {
+    "overview": "Overview",
+    "activity": "Over time",
+    "calendar": "Every day",
+    "types": "By type",
+    "highlights": "Highlights",
+    "hours": "Time of day",
+    "weekdays": "Day of the week",
+    "topTitles": "Most played",
+    "topShows": "Top shows",
+    "topMovies": "Top movies",
+    "topAudiobooks": "Top audiobooks",
+    "topBooks": "Top books",
+    "topManga": "Top manga & comics",
+    "topAuthors": "Top authors",
+    "topGenres": "Top genres",
+    "replays": "Played again",
+    "history": "Everything played",
+    "server": "The whole server",
+    "compare": "Compared with others",
+    "people": "People"
+  },
+  "types": {
+    "desc": "Time, pages and finishes for each kind of title.",
+    "finished": {
+      "one": "{value} finished",
+      "other": "{value} finished"
+    }
+  },
+  "highlights": {
+    "currentStreak": "Current streak",
+    "longestStreak": "Longest streak",
+    "biggestDay": "Biggest day",
+    "titles": "Titles played",
+    "first": "First play",
+    "people": "People active"
+  },
+  "replays": {
+    "desc": "Titles finished more than once in this period."
+  },
+  "emptyPeriod": "Nothing played in this period. Try another date or a longer period."
+}

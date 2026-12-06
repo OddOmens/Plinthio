@@ -26,6 +26,10 @@
       "label": "Ukryte",
       "desc": "Ukryte biblioteki i tytuły"
     },
+    "recap": {
+      "label": "Statystyki",
+      "desc": "Twoje Podsumowanie i to, co odtwarzasz"
+    },
     "activity": {
       "label": "Aktywność",
       "desc": "Twoje statystyki i logowania"

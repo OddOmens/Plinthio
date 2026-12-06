@@ -1,0 +1,278 @@
+{
+  "categories": {
+    "watch": "观看",
+    "listen": "收听",
+    "read": "阅读"
+  },
+  "period": {
+    "label": "时间段",
+    "year": "年",
+    "month": "月",
+    "all": "全部时间",
+    "whichYear": "选择年份",
+    "whichMonth": "选择月份",
+    "day": "日",
+    "range": "范围",
+    "previous": "上一个",
+    "next": "下一个",
+    "whichDay": "选择日期",
+    "from": "从",
+    "to": "到",
+    "quick": "快速选择",
+    "presets": {
+      "today": "今天",
+      "last7": "最近 7 天",
+      "last30": "最近 30 天",
+      "thisMonth": "本月",
+      "thisYear": "今年",
+      "all": "全部时间"
+    }
+  },
+  "units": {
+    "hours": {
+      "other": "{value} 小时"
+    },
+    "days": {
+      "other": "{value} 天"
+    },
+    "pages": {
+      "other": "{value} 页"
+    },
+    "times": {
+      "other": "{value} 次"
+    },
+    "titles": {
+      "other": "{value} 部作品"
+    },
+    "rows": {
+      "other": "{value} 行"
+    },
+    "nights": {
+      "other": "{value} 晚"
+    }
+  },
+  "tiles": {
+    "watched": "观看",
+    "listened": "收听",
+    "read": "阅读",
+    "pages": "已读页数",
+    "finished": "已完成",
+    "activeDays": "活跃天数",
+    "streak": "最长连续天数",
+    "total": "总时长"
+  },
+  "charts": {
+    "byMonth": "按月",
+    "byMonthDesc": "每个月花的时间，按你在做什么分开显示。点击某个月即可打开。",
+    "byHour": "一天中的时段",
+    "byHourDesc": "这些时间发生在什么时候，按你的时区显示。",
+    "calendar": "每一天",
+    "calendarDesc": "颜色越深，当天播放越多。",
+    "less": "少",
+    "more": "多",
+    "noPlay": "没有播放",
+    "tableCaption": "每月小时数",
+    "month": "月份",
+    "total": "合计",
+    "byDay": "按天",
+    "byDayDesc": "每天花的时间，按你在做什么分开显示。点击某一天即可打开。",
+    "byWeekdayDesc": "一周中哪几天花的时间最多。",
+    "day": "日期",
+    "tableCaptionDays": "每天小时数"
+  },
+  "top": {
+    "title": "最爱",
+    "shows": "剧集",
+    "movies": "电影",
+    "audiobooks": "有声书",
+    "books": "图书",
+    "manga": "漫画",
+    "authors": "作者",
+    "genres": "类型",
+    "titles": "播放最多",
+    "finishedTimes": "完成 {count} 次"
+  },
+  "estimated": "其中一部分（{percent}）是根据开始记录播放历史之前的数据估算的，仅供参考。",
+  "empty": "这段时间还没有播放任何内容。看点、听点或读点什么，就会显示在这里。",
+  "failed": "无法加载统计。请稍后再试。",
+  "settings": {
+    "title": "统计",
+    "description": "你看了、听了、读了多少，可按年、按月或全部时间查看。",
+    "openRecap": "打开你的回顾",
+    "share": "与他人比较",
+    "shareDesc": "把你的总数（只有小时和页数，绝不包含作品名称）展示给这台服务器上同样开启此项的人，并查看他们的总数。",
+    "compareTitle": "与他人比较",
+    "compareDesc": "只列出开启了“与他人比较”的人。",
+    "server": "整个服务器",
+    "serverDesc": "这台服务器上所有人的合计，包括你。不显示名字。"
+  },
+  "admin": {
+    "title": "统计",
+    "description": "服务器上每个人播放了什么，以及每个人的总数。",
+    "everyone": "所有人",
+    "people": "用户",
+    "peopleDesc": "这段时间每个账户的总数。选择一个查看其统计。",
+    "person": "用户",
+    "sharing": "共享",
+    "nobody": "这段时间没有人播放任何内容。"
+  },
+  "story": {
+    "close": "关闭回顾",
+    "next": "下一张",
+    "previous": "上一张",
+    "progress": "第 {current} 张，共 {total} 张",
+    "intro": {
+      "kicker": "你在 {server} 的 {period}",
+      "kickerAll": "你在 {server} 的时光",
+      "sub": "相当于 {days} 的观看、收听和阅读。",
+      "titles": "涵盖 {titles}。",
+      "sleep": "相当于睡了 {nights}。"
+    },
+    "watch": {
+      "kicker": "屏幕上",
+      "top": "你看得最多的",
+      "label": "观看",
+      "finishedMovies": {
+        "other": "看完 {movies} 部电影"
+      },
+      "finishedEpisodes": {
+        "other": "看完 {episodes} 集剧集"
+      }
+    },
+    "listen": {
+      "kicker": "耳朵里",
+      "finished": {
+        "other": "听完 {value} 本有声书"
+      },
+      "top": "你听得最多的",
+      "label": "收听"
+    },
+    "read": {
+      "kicker": "书页间",
+      "time": "阅读了 {time}",
+      "finished": {
+        "other": "读完 {value} 本书和分卷"
+      },
+      "top": "你读得最多的",
+      "label": "翻过的页数",
+      "timeLabel": "阅读时长",
+      "stack": "摞起来，相当于 {height} 高的一叠纸。"
+    },
+    "genres": {
+      "kicker": "你的口味",
+      "headline": "你总是回到 {genre}"
+    },
+    "rhythm": {
+      "kicker": "你的节奏",
+      "busiestMonth": "{month}是你最投入的一个月",
+      "biggestDay": "最投入的一天：{date}，{time}",
+      "streak": "最长连续：{days}",
+      "persona": {
+        "morning": "早起鸟：早上是你的时间",
+        "afternoon": "午后常客",
+        "evening": "晚间放松派",
+        "night": "夜猫子：大多发生在天黑以后"
+      }
+    },
+    "replays": {
+      "kicker": "单曲循环",
+      "headline": "有些你百看不厌"
+    },
+    "server": {
+      "kicker": "{server} 上的所有人",
+      "headline": "一共：{time}",
+      "people": "{count} 人播放过内容",
+      "share": "其中 {percent} 是你",
+      "compare": "在参与比较的人中",
+      "you": "是你"
+    },
+    "summary": {
+      "kicker": "你的 {period} 回顾",
+      "kickerAll": "你的回顾",
+      "topTitle": "最爱作品",
+      "topGenre": "最爱类型"
+    },
+    "first": "首先：{title}",
+    "play": "播放",
+    "pause": "暂停"
+  },
+  "entry": "你的回顾",
+  "breakdown": {
+    "title": "看过、听过、读过的全部内容",
+    "description": "以列表列出这段时间的每部作品。可按任意列排序，或按系列、作者、类型或媒体种类分组。",
+    "export": "下载 CSV",
+    "groupBy": "分组方式",
+    "groups": {
+      "title": "作品",
+      "series": "系列",
+      "author": "作者",
+      "genre": "类型",
+      "type": "媒体种类",
+      "user": "用户"
+    },
+    "type": "媒体种类",
+    "allTypes": "所有种类",
+    "search": "搜索作品、系列、作者",
+    "time": "时长",
+    "days": "天数",
+    "titles": "作品数",
+    "people": "用户数",
+    "lastPlayed": "最后播放",
+    "notInLibrary": "已不在媒体库中",
+    "empty": "这段时间没有匹配的内容。",
+    "showing": "{from}–{to}，共 {total}"
+  },
+  "board": {
+    "customize": "自定义",
+    "done": "完成",
+    "customizeTitle": "自定义你的统计",
+    "customizeDesc": "选择显示哪些模块以及它们的顺序。保存在你的账户中。",
+    "reset": "重置",
+    "notNow": "这段时间没有可显示的内容",
+    "moveUp": "上移 {name}",
+    "moveDown": "下移 {name}",
+    "hide": "隐藏",
+    "hideNamed": "隐藏 {name}",
+    "allHidden": "所有模块都已隐藏。点击“自定义”来显示一些模块。"
+  },
+  "modules": {
+    "overview": "概览",
+    "activity": "随时间变化",
+    "calendar": "每一天",
+    "types": "按类型",
+    "highlights": "亮点",
+    "hours": "一天中的时段",
+    "weekdays": "星期",
+    "topTitles": "播放最多",
+    "topShows": "热门剧集",
+    "topMovies": "热门电影",
+    "topAudiobooks": "热门有声书",
+    "topBooks": "热门图书",
+    "topManga": "热门漫画",
+    "topAuthors": "热门作者",
+    "topGenres": "热门类型",
+    "replays": "再次播放",
+    "history": "全部播放记录",
+    "server": "整个服务器",
+    "compare": "与他人比较",
+    "people": "用户"
+  },
+  "types": {
+    "desc": "每种作品的时长、页数和完成数。",
+    "finished": {
+      "other": "完成 {value} 部"
+    }
+  },
+  "highlights": {
+    "currentStreak": "当前连续天数",
+    "longestStreak": "最长连续天数",
+    "biggestDay": "最多的一天",
+    "titles": "播放的作品",
+    "first": "首次播放",
+    "people": "活跃用户"
+  },
+  "replays": {
+    "desc": "这段时间内完成不止一次的作品。"
+  },
+  "emptyPeriod": "这段时间没有播放任何内容。试试其他日期或更长的时间段。"
+}
