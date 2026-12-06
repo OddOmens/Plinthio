@@ -185,6 +185,10 @@ router.patch('/preferences', handle(async (req, res) => {
   if ('hideKids' in patch && typeof patch.hideKids !== 'boolean') {
     return res.status(400).json({ error: 'hideKids must be true or false' });
   }
+  // Whether this account appears in Recap comparisons (routes/stats.js).
+  if ('shareStats' in patch && typeof patch.shareStats !== 'boolean') {
+    return res.status(400).json({ error: 'shareStats must be true or false' });
+  }
   if (tooDeep(patch, MAX_PREFERENCE_DEPTH)) {
     return res.status(400).json({ error: 'Preferences are nested too deeply' });
   }

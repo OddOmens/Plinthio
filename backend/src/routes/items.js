@@ -9,6 +9,7 @@ import { probeChapters } from '../services/chapters.js';
 import { ensureCredits } from '../services/credits.js';
 import { getFilmCollection } from '../services/collections.js';
 import { ITEM_ID_RE } from '../utils/ids.js';
+import { snapshotProgress, recordProgressChanges } from '../services/playHistory.js';
 import { joinedFileFor } from '../services/joinedAudio.js';
 
 const router = express.Router();
@@ -359,6 +360,7 @@ router.post('/series/:name/mark-read', handle(async (req, res) => {
       )${accessSql(req.user, 'items', { includeOffloaded: true })}
     `, [seriesName, ...scope.params, userId]);
 
+  const snap = await snapshotProgress(db, userId, items.map((i) => i.id));
   for (const item of items) {
     await db.run(`
         INSERT INTO user_progress
@@ -374,6 +376,7 @@ router.post('/series/:name/mark-read', handle(async (req, res) => {
       `, [userId, item.id, item.total_pages || 1, item.total_pages || 1]);
   }
 
+  await recordProgressChanges(db, snap, { source: 'manual' });
   res.json({ message: 'Marked all volumes as read', count: items.length });
 }));
 
@@ -395,6 +398,7 @@ router.post('/series/:name/mark-unread', handle(async (req, res) => {
       )${accessSql(req.user, 'items', { includeOffloaded: true })}
     `, [seriesName, ...scope.params, userId]);
 
+  const snap = await snapshotProgress(db, userId, items.map((i) => i.id));
   for (const item of items) {
     await db.run(`
         INSERT INTO user_progress
@@ -409,6 +413,7 @@ router.post('/series/:name/mark-unread', handle(async (req, res) => {
       `, [userId, item.id, item.total_pages || 0]);
   }
 
+  await recordProgressChanges(db, snap, { source: 'manual' });
   res.json({ message: 'Marked all volumes as unread', count: items.length });
 }));
 

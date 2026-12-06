@@ -5,6 +5,7 @@ import { handle } from '../utils/http.js';
 import { shapeItems, shapeItem } from '../services/itemView.js';
 import { accessSql, canKnowItem } from '../services/visibility.js';
 import { ITEM_ID_RE } from '../utils/ids.js';
+import { snapshotProgress, recordProgressChanges } from '../services/playHistory.js';
 
 const router = express.Router();
 
@@ -101,6 +102,7 @@ router.post('/finish', handle(async (req, res) => {
     `, [...ids, req.user.id]);
 
   const done = finished ? 1 : 0;
+  const snap = await snapshotProgress(db, req.user.id, visible.map((i) => i.id));
   await db.run('BEGIN TRANSACTION');
   try {
     for (const item of visible) {
@@ -124,6 +126,7 @@ router.post('/finish', handle(async (req, res) => {
     throw err;
   }
 
+  await recordProgressChanges(db, snap, { source: 'manual' });
   res.json({ message: finished ? 'Marked as finished' : 'Marked as not started', count: visible.length });
 }));
 
@@ -180,6 +183,7 @@ router.post('/:itemId', handle(async (req, res) => {
     if (currentPage >= totalPages) isFinished = 1;
   }
 
+  const snap = await snapshotProgress(db, userId, itemId);
   await db.run(`
       INSERT INTO user_progress
         (user_id, item_id, current_time, duration, current_page, total_pages, progress_percent, is_finished, cfi, playback_rate, updated_at)
@@ -209,6 +213,8 @@ router.post('/:itemId', handle(async (req, res) => {
     playbackRate
   ]);
 
+  // The mark buttons send mark: true, so jumping to the end isn't counted as play.
+  await recordProgressChanges(db, snap, { source: req.body.mark ? 'manual' : 'player' });
   res.json({ message: 'Progress saved', progressPercent: percent, isFinished });
 }));
 

@@ -1,0 +1,348 @@
+// Builds the Recap / stats report from play_hours and play_finishes (services/playHistory.js)
+// for one account, a set of accounts, or the whole server, over a period in the viewer's
+// local time. Hours are stored in UTC; `tz` (minutes east of UTC) shifts them to local.
+
+import { WATCH_TYPES, LISTEN_TYPES, READ_TYPES } from './playHistory.js';
+
+export const MEDIA_TYPES = ['movie', 'show', 'anime', 'audiobook', 'book', 'manga'];
+const CATEGORY = Object.fromEntries([
+  ...WATCH_TYPES.map((t) => [t, 'watch']),
+  ...LISTEN_TYPES.map((t) => [t, 'listen']),
+  ...READ_TYPES.map((t) => [t, 'read'])
+]);
+
+const pad = (n) => String(n).padStart(2, '0');
+
+export function clampTz(value) {
+  const n = Math.round(Number(value));
+  return Number.isFinite(n) ? Math.max(-14 * 60, Math.min(14 * 60, n)) : 0;
+}
+
+// Local wall-clock boundaries → UTC strings comparable with play_hours.hour.
+function localToUtc(y, m, d, tz) {
+  const ms = Date.UTC(y, m - 1, d) - tz * 60000;
+  return new Date(ms).toISOString().slice(0, 19).replace('T', ' ');
+}
+
+// period: 'year' | 'month' | 'all'. Returns null for a malformed request.
+export function resolvePeriod({ period = 'year', year, month, tz = 0 } = {}, now = new Date()) {
+  const localNow = new Date(now.getTime() + tz * 60000);
+  const thisYear = localNow.getUTCFullYear();
+  if (period === 'all') {
+    return { kind: 'all', from: '0000-01-01 00:00:00', to: '9999-12-31 23:59:59', label: 'all' };
+  }
+  const y = year === undefined || year === '' ? thisYear : Number(year);
+  if (!Number.isInteger(y) || y < 1970 || y > 9999) return null;
+  if (period === 'month') {
+    const m = month === undefined || month === '' ? localNow.getUTCMonth() + 1 : Number(month);
+    if (!Number.isInteger(m) || m < 1 || m > 12) return null;
+    const ny = m === 12 ? y + 1 : y;
+    const nm = m === 12 ? 1 : m + 1;
+    return { kind: 'month', year: y, month: m, from: localToUtc(y, m, 1, tz), to: localToUtc(ny, nm, 1, tz), label: `${y}-${pad(m)}` };
+  }
+  if (period !== 'year') return null;
+  return { kind: 'year', year: y, from: localToUtc(y, 1, 1, tz), to: localToUtc(y + 1, 1, 1, tz), label: String(y) };
+}
+
+function userFilter(userIds, alias) {
+  if (!userIds) return { sql: '', params: [] };
+  if (!userIds.length) return { sql: ' AND 0', params: [] };
+  return { sql: ` AND ${alias}.user_id IN (${userIds.map(() => '?').join(',')})`, params: userIds };
+}
+
+const emptyCats = () => ({ watch: 0, listen: 0, read: 0 });
+
+// Longest run of consecutive local days with any play, and the run ending today/yesterday.
+function streaks(days, todayLocal) {
+  const sorted = [...days].sort();
+  let longest = { length: 0, from: null, to: null };
+  let runStart = null;
+  let prev = null;
+  let runLen = 0;
+  const dayMs = 86400000;
+  for (const d of sorted) {
+    const t = Date.parse(`${d}T00:00:00Z`);
+    if (prev !== null && t - prev === dayMs) {
+      runLen++;
+    } else {
+      runLen = 1;
+      runStart = d;
+    }
+    if (runLen > longest.length) longest = { length: runLen, from: runStart, to: d };
+    prev = t;
+  }
+  let current = 0;
+  if (sorted.length && todayLocal) {
+    const last = Date.parse(`${sorted[sorted.length - 1]}T00:00:00Z`);
+    const today = Date.parse(`${todayLocal}T00:00:00Z`);
+    if (today - last <= dayMs) {
+      current = 1;
+      for (let i = sorted.length - 1; i > 0; i--) {
+        if (Date.parse(`${sorted[i]}T00:00:00Z`) - Date.parse(`${sorted[i - 1]}T00:00:00Z`) === dayMs) current++;
+        else break;
+      }
+    }
+  }
+  return { longest: longest.length, longestFrom: longest.from, longestTo: longest.to, current };
+}
+
+function splitList(value) {
+  return String(value || '').split(',').map((s) => s.trim()).filter(Boolean);
+}
+
+// Ranked list of { key, title, itemId, mediaType, seconds, pages, finishes } from per-item
+// rows, grouped by `keyOf` (null skips the row).
+function rank(rows, keyOf, titleOf, limit = 5) {
+  const groups = new Map();
+  for (const r of rows) {
+    const keys = [].concat(keyOf(r) || []);
+    for (const key of keys) {
+      if (!groups.has(key)) {
+        groups.set(key, { key, title: titleOf(r, key), itemId: r.item_id, mediaType: r.media_type, seconds: 0, pages: 0, finishes: 0, titles: 0, best: -1 });
+      }
+      const g = groups.get(key);
+      g.seconds += r.seconds;
+      g.pages += r.pages;
+      g.finishes += r.finishes;
+      g.titles++;
+      // The cover is the most-played title in the group.
+      if (r.seconds > g.best) { g.best = r.seconds; g.itemId = r.item_id; }
+    }
+  }
+  return [...groups.values()]
+    // Under a minute with no pages is a brush past, not a pick.
+    .filter((g) => g.seconds >= 60 || g.pages > 0)
+    .sort((a, b) => b.seconds - a.seconds || b.pages - a.pages || b.finishes - a.finishes)
+    .slice(0, limit)
+    .map(({ best, ...g }) => ({ ...g, seconds: Math.round(g.seconds) }));
+}
+
+// options:
+//   userIds: array of account ids, or null for every account
+//   period:  from resolvePeriod
+//   tz:      minutes east of UTC
+//   titleFilter: SQL fragment on items alias `i` limiting which titles may be named (the
+//            viewer's access), or '' for no limit. Totals always count everything.
+//   detail:  false for totals only (server figures shown to non-admins)
+export async function buildReport(db, { userIds = null, period, tz = 0, titleFilter = '', detail = true, now = new Date() }) {
+  const shift = `${tz >= 0 ? '+' : ''}${tz} minutes`;
+  const users = userFilter(userIds, 'h');
+  const range = [period.from, period.to];
+
+  const byTypeRows = await db.all(`
+    SELECT h.media_type, SUM(h.seconds) AS seconds, SUM(h.pages) AS pages,
+           SUM(CASE WHEN h.estimated = 1 THEN h.seconds ELSE 0 END) AS est_seconds,
+           COUNT(DISTINCT h.item_id) AS titles
+    FROM play_hours h
+    WHERE h.hour >= ? AND h.hour < ?${users.sql}
+    GROUP BY h.media_type
+  `, [...range, ...users.params]);
+
+  const fUsers = userFilter(userIds, 'f');
+  const finishRows = await db.all(`
+    SELECT f.media_type, COUNT(*) AS finishes, COUNT(DISTINCT f.item_id) AS titles
+    FROM play_finishes f
+    WHERE f.finished_at >= ? AND f.finished_at < ?${fUsers.sql}
+    GROUP BY f.media_type
+  `, [...range, ...fUsers.params]);
+
+  const byType = Object.fromEntries(MEDIA_TYPES.map((t) => [t, { seconds: 0, pages: 0, finishes: 0, titles: 0, finishedTitles: 0 }]));
+  const totals = { seconds: 0, pages: 0, finishes: 0, titles: 0, estimatedSeconds: 0, ...Object.fromEntries(Object.entries(emptyCats()).map(([k]) => [`${k}Seconds`, 0])) };
+  for (const r of byTypeRows) {
+    const t = byType[r.media_type];
+    if (!t) continue;
+    t.seconds = Math.round(r.seconds || 0);
+    t.pages = r.pages || 0;
+    t.titles = r.titles || 0;
+    totals.seconds += t.seconds;
+    totals.pages += t.pages;
+    totals.titles += t.titles;
+    totals.estimatedSeconds += r.est_seconds || 0;
+    totals[`${CATEGORY[r.media_type]}Seconds`] += t.seconds;
+  }
+  for (const r of finishRows) {
+    const t = byType[r.media_type];
+    if (!t) continue;
+    t.finishes = r.finishes || 0;
+    t.finishedTitles = r.titles || 0;
+    totals.finishes += t.finishes;
+  }
+  totals.estimatedSeconds = Math.round(totals.estimatedSeconds);
+  totals.estimatedShare = totals.seconds > 0 ? Math.round((totals.estimatedSeconds / totals.seconds) * 100) / 100 : 0;
+
+  const activeUsers = await db.get(`
+    SELECT COUNT(DISTINCT h.user_id) AS n FROM play_hours h
+    WHERE h.hour >= ? AND h.hour < ?${users.sql}
+  `, [...range, ...users.params]);
+
+  const dayRows = await db.all(`
+    SELECT date(h.hour, ?) AS day, h.media_type, SUM(h.seconds) AS seconds, SUM(h.pages) AS pages
+    FROM play_hours h
+    WHERE h.hour >= ? AND h.hour < ?${users.sql}
+    GROUP BY day, h.media_type
+  `, [shift, ...range, ...users.params]);
+
+  const dayMap = new Map();
+  const monthMap = new Map();
+  for (const r of dayRows) {
+    const cat = CATEGORY[r.media_type];
+    if (!cat) continue;
+    if (!dayMap.has(r.day)) dayMap.set(r.day, { date: r.day, seconds: 0, pages: 0 });
+    const d = dayMap.get(r.day);
+    d.seconds += r.seconds || 0;
+    d.pages += r.pages || 0;
+    const m = r.day.slice(0, 7);
+    if (!monthMap.has(m)) monthMap.set(m, { month: m, ...emptyCats(), pages: 0 });
+    const mm = monthMap.get(m);
+    mm[cat] += r.seconds || 0;
+    mm.pages += r.pages || 0;
+  }
+  const days = [...dayMap.values()].map((d) => ({ ...d, seconds: Math.round(d.seconds) })).sort((a, b) => a.date.localeCompare(b.date));
+
+  let months;
+  if (period.kind === 'year') {
+    months = Array.from({ length: 12 }, (_, i) => {
+      const key = `${period.year}-${pad(i + 1)}`;
+      return monthMap.get(key) || { month: key, ...emptyCats(), pages: 0 };
+    });
+  } else {
+    months = [...monthMap.values()].sort((a, b) => a.month.localeCompare(b.month));
+  }
+  months = months.map((m) => ({ ...m, watch: Math.round(m.watch), listen: Math.round(m.listen), read: Math.round(m.read) }));
+
+  const localNow = new Date(now.getTime() + tz * 60000).toISOString().slice(0, 10);
+  const streak = streaks(days.filter((d) => d.seconds > 0 || d.pages > 0).map((d) => d.date), localNow);
+  const biggestDay = days.reduce((best, d) => (!best || d.seconds > best.seconds ? d : best), null);
+
+  const report = {
+    period,
+    tz,
+    totals,
+    byType,
+    activeUsers: activeUsers?.n || 0,
+    activeDays: days.length,
+    months,
+    streak,
+    biggestDay: biggestDay && biggestDay.seconds > 0 ? { date: biggestDay.date, seconds: biggestDay.seconds } : null
+  };
+  if (!detail) return report;
+
+  const clockRows = await db.all(`
+    SELECT CAST(strftime('%w', h.hour, ?) AS INTEGER) AS weekday, CAST(strftime('%H', h.hour, ?) AS INTEGER) AS hr,
+           SUM(h.seconds) AS seconds
+    FROM play_hours h
+    WHERE h.hour >= ? AND h.hour < ?${users.sql}
+    GROUP BY weekday, hr
+  `, [shift, shift, ...range, ...users.params]);
+  const weekdays = Array(7).fill(0);
+  const hours = Array(24).fill(0);
+  for (const r of clockRows) {
+    weekdays[r.weekday] += r.seconds || 0;
+    hours[r.hr] += r.seconds || 0;
+  }
+  report.weekdays = weekdays.map(Math.round);
+  report.hours = hours.map(Math.round);
+  report.days = days;
+
+  // Per-title figures, only for titles the viewer may know about.
+  const itemRows = await db.all(`
+    SELECT h.item_id, MAX(h.media_type) AS media_type, SUM(h.seconds) AS seconds, SUM(h.pages) AS pages,
+           i.title, i.series, i.author, i.genres, i.extra_type,
+           (SELECT COUNT(*) FROM play_finishes f WHERE f.item_id = h.item_id AND f.finished_at >= ? AND f.finished_at < ?${fUsers.sql}) AS finishes
+    FROM play_hours h
+    JOIN items i ON i.id = h.item_id
+    WHERE h.hour >= ? AND h.hour < ?${users.sql}${titleFilter}
+    GROUP BY h.item_id
+  `, [...range, ...fUsers.params, ...range, ...users.params]);
+
+  const rows = itemRows.filter((r) => !r.extra_type).map((r) => ({ ...r, seconds: r.seconds || 0, pages: r.pages || 0 }));
+  const ofTypes = (types) => rows.filter((r) => types.includes(r.media_type));
+  const byTitle = (r) => r.item_id;
+  const titleName = (r) => r.title;
+  const bySeries = (r) => r.series || `item:${r.item_id}`;
+  const seriesName = (r) => r.series || r.title;
+
+  report.top = {
+    titles: rank(rows, byTitle, titleName, 10),
+    movies: rank(ofTypes(['movie']), byTitle, titleName),
+    shows: rank(ofTypes(['show', 'anime']), bySeries, seriesName),
+    audiobooks: rank(ofTypes(['audiobook']), bySeries, seriesName),
+    books: rank(ofTypes(['book']), bySeries, seriesName),
+    manga: rank(ofTypes(['manga']), bySeries, seriesName),
+    authors: rank(ofTypes(['audiobook', 'book', 'manga']), (r) => splitList(r.author).slice(0, 2), (r, key) => key),
+    genres: rank(rows, (r) => splitList(r.genres).slice(0, 4).map((g) => g.toLowerCase()), (r, key) => splitList(r.genres).find((g) => g.toLowerCase() === key) || key, 8)
+  };
+
+  const replays = await db.all(`
+    SELECT f.item_id, MAX(f.media_type) AS media_type, COUNT(*) AS finishes, i.title
+    FROM play_finishes f
+    JOIN items i ON i.id = f.item_id
+    WHERE f.finished_at >= ? AND f.finished_at < ?${fUsers.sql}${titleFilter}
+    GROUP BY f.item_id
+    HAVING COUNT(*) > 1
+    ORDER BY finishes DESC, MAX(f.finished_at) DESC
+    LIMIT 5
+  `, [...range, ...fUsers.params]);
+  report.replays = replays.map((r) => ({ itemId: r.item_id, title: r.title, mediaType: r.media_type, finishes: r.finishes }));
+
+  const first = await db.get(`
+    SELECT h.item_id, h.media_type, h.hour, i.title FROM play_hours h
+    JOIN items i ON i.id = h.item_id
+    WHERE h.hour >= ? AND h.hour < ?${users.sql}${titleFilter} AND i.extra_type IS NULL
+    ORDER BY h.hour ASC LIMIT 1
+  `, [...range, ...users.params]);
+  report.first = first ? { itemId: first.item_id, title: first.title, mediaType: first.media_type, at: first.hour } : null;
+
+  return report;
+}
+
+// One row per account with play in the period: totals by category, pages and finishes.
+export async function perUserRows(db, { period, userIds = null }) {
+  const users = userFilter(userIds, 'h');
+  const hours = await db.all(`
+    SELECT h.user_id, h.media_type, SUM(h.seconds) AS seconds, SUM(h.pages) AS pages
+    FROM play_hours h
+    WHERE h.hour >= ? AND h.hour < ?${users.sql}
+    GROUP BY h.user_id, h.media_type
+  `, [period.from, period.to, ...users.params]);
+  const fUsers = userFilter(userIds, 'f');
+  const finishes = await db.all(`
+    SELECT f.user_id, COUNT(*) AS finishes FROM play_finishes f
+    WHERE f.finished_at >= ? AND f.finished_at < ?${fUsers.sql}
+    GROUP BY f.user_id
+  `, [period.from, period.to, ...fUsers.params]);
+
+  const map = new Map();
+  const row = (id) => {
+    if (!map.has(id)) map.set(id, { userId: id, seconds: 0, watchSeconds: 0, listenSeconds: 0, readSeconds: 0, pages: 0, finishes: 0 });
+    return map.get(id);
+  };
+  for (const r of hours) {
+    const cat = CATEGORY[r.media_type];
+    if (!cat) continue;
+    const u = row(r.user_id);
+    u[`${cat}Seconds`] += r.seconds || 0;
+    u.seconds += r.seconds || 0;
+    u.pages += r.pages || 0;
+  }
+  for (const r of finishes) row(r.user_id).finishes = r.finishes;
+  if (map.size) {
+    const ids = [...map.keys()];
+    const names = await db.all(`SELECT id, username, avatar FROM users WHERE id IN (${ids.map(() => '?').join(',')})`, ids);
+    for (const n of names) Object.assign(map.get(n.id), { username: n.username, hasAvatar: !!n.avatar });
+  }
+  return [...map.values()]
+    .filter((u) => u.username)
+    .map((u) => ({ ...u, seconds: Math.round(u.seconds), watchSeconds: Math.round(u.watchSeconds), listenSeconds: Math.round(u.listenSeconds), readSeconds: Math.round(u.readSeconds) }))
+    .sort((a, b) => b.seconds - a.seconds || b.pages - a.pages);
+}
+
+// Years (local) with any play, newest first.
+export async function yearsWithPlay(db, { userIds = null, tz = 0 }) {
+  const users = userFilter(userIds, 'h');
+  const shift = `${tz >= 0 ? '+' : ''}${tz} minutes`;
+  const rows = await db.all(`
+    SELECT DISTINCT strftime('%Y', h.hour, ?) AS y FROM play_hours h WHERE 1${users.sql} ORDER BY y DESC
+  `, [shift, ...users.params]);
+  return rows.map((r) => Number(r.y)).filter(Number.isFinite);
+}

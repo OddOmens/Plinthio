@@ -7,6 +7,7 @@ import { userForApiKeyMd5 } from '../middleware/auth.js';
 import { outsideAccessError } from '../services/network.js';
 import { isItemHiddenForUser } from '../services/visibility.js';
 import { logger } from '../services/logger.js';
+import { snapshotProgress, recordProgressChanges } from '../services/playHistory.js';
 import { resolveLibraryFile } from '../utils/libraryPath.js';
 
 // KOReader "Progress sync" server (kosync protocol), at /api/kosync:
@@ -147,6 +148,7 @@ router.put('/syncs/progress', async (req, res) => {
       const pages = item.total_pages || 0;
       const page = isPaged(item) ? Math.max(0, parseInt(progress, 10) || 0) : 0;
       const finished = pct >= 0.995 || (pages > 0 && page >= pages) ? 1 : 0;
+      const snap = await snapshotProgress(db, req.user.id, item.id);
       await db.run(`
         INSERT INTO user_progress (user_id, item_id, current_page, total_pages, progress_percent, is_finished, is_skipped, updated_at)
         VALUES (?, ?, ?, ?, ?, ?, 0, CURRENT_TIMESTAMP)
@@ -155,6 +157,7 @@ router.put('/syncs/progress', async (req, res) => {
           progress_percent = excluded.progress_percent, is_finished = excluded.is_finished,
           is_skipped = 0, cfi = NULL, updated_at = CURRENT_TIMESTAMP
       `, [req.user.id, item.id, page, pages, Math.round(pct * 100), finished]);
+      await recordProgressChanges(db, snap, { source: 'sync' });
     }
 
     res.json({ document, timestamp: Math.floor(Date.now() / 1000) });

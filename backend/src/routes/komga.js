@@ -13,6 +13,7 @@ import { sendError } from '../errors.js';
 import { handle, serverError } from '../utils/http.js';
 import { SEND_OPTS } from '../utils/fileStream.js';
 import { logger } from '../services/logger.js';
+import { snapshotProgress, recordProgressChanges } from '../services/playHistory.js';
 import { requireLibraryFile } from '../utils/libraryPath.js';
 
 // Komga-compatible API (/api/v1, /api/v2) for Mihon's Komga extension and tracker. Only what
@@ -573,6 +574,7 @@ komgaV2.put('/series/:id/read-progress/tachiyomi', handle(async (req, res) => {
   if (!found) return;
   const { db, g } = found;
   const toMark = g.books.filter((b) => b.numberSort <= upTo && !b.is_finished);
+  const snap = await snapshotProgress(db, req.user.id, toMark.map((b) => b.id));
   await db.run('BEGIN TRANSACTION');
   try {
     for (const b of toMark) {
@@ -591,6 +593,9 @@ komgaV2.put('/series/:id/read-progress/tachiyomi', handle(async (req, res) => {
     await db.run('ROLLBACK');
     throw err;
   }
+  // A few books at a time is reading along; a long run is catching up the tracker, so only
+  // the finishes count, not pages or time.
+  if (toMark.length) await recordProgressChanges(db, snap, { source: toMark.length <= 3 ? 'sync' : 'finish-only' });
   if (toMark.length) logger.info('sync', `Mihon marked ${toMark.length} of "${g.name}" read for ${req.user.username}`);
   res.status(204).end();
 }));

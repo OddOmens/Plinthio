@@ -2,6 +2,8 @@ import express from 'express';
 import { getDb } from '../config/database.js';
 import { authenticateToken, requireAdmin } from '../middleware/auth.js';
 import { handle } from '../utils/http.js';
+import { knownSql } from '../services/visibility.js';
+import { buildReport, perUserRows, resolvePeriod, yearsWithPlay, clampTz } from '../services/statsReport.js';
 
 const router = express.Router();
 
@@ -187,6 +189,83 @@ router.get('/admin', requireAdmin, handle(async (req, res) => {
     totalLibraries: librariesCount.count,
     byType: Object.values(typeMap)
   });
+}));
+
+// ─── Recap (play history: services/playHistory.js, services/statsReport.js) ───────────────
+// Query: period=year|month|all, year, month, tz (minutes east of UTC, the viewer's offset).
+
+// Titles a report may name for this viewer: what they may know about, minus their own hides.
+function titleFilterFor(user) {
+  if (user.role === 'admin') return '';
+  return `${knownSql(user, 'i')} AND NOT EXISTS (SELECT 1 FROM item_visibility pv WHERE pv.item_id = i.id AND pv.user_id = '${String(user.id).replace(/'/g, "''")}')`;
+}
+
+function readPeriod(req, res) {
+  const tz = clampTz(req.query.tz);
+  const period = resolvePeriod({ period: req.query.period || 'year', year: req.query.year, month: req.query.month, tz });
+  if (!period) {
+    res.status(400).json({ error: 'period must be year, month or all, with a valid year and month' });
+    return null;
+  }
+  return { tz, period };
+}
+
+function prefsOf(row) {
+  try {
+    const p = row?.preferences ? JSON.parse(row.preferences) : {};
+    return p && typeof p === 'object' ? p : {};
+  } catch {
+    return {};
+  }
+}
+
+// Accounts that chose to appear in comparisons (preferences.shareStats).
+async function sharingUserIds(db) {
+  const rows = await db.all('SELECT id, preferences FROM users');
+  return rows.filter((r) => prefsOf(r).shareStats === true).map((r) => r.id);
+}
+
+// Own Recap, the whole server's (counts only, titles limited to what this account may see)
+// and, when this account shares, the comparison with others who share.
+router.get('/recap', handle(async (req, res) => {
+  const p = readPeriod(req, res);
+  if (!p) return;
+  const db = await getDb();
+  const filter = titleFilterFor(req.user);
+  const me = await buildReport(db, { userIds: [req.user.id], ...p, titleFilter: filter });
+  // Server figures are totals only: on a small server, named titles or days would say what
+  // someone else played.
+  const server = await buildReport(db, { userIds: null, ...p, detail: false });
+  delete server.months;
+  delete server.streak;
+  delete server.biggestDay;
+
+  const row = await db.get('SELECT preferences FROM users WHERE id = ?', [req.user.id]);
+  const sharing = prefsOf(row).shareStats === true;
+  let compare = null;
+  if (sharing) {
+    const ids = await sharingUserIds(db);
+    compare = await perUserRows(db, { period: p.period, userIds: ids });
+  }
+  const years = await yearsWithPlay(db, { userIds: [req.user.id], tz: p.tz });
+  res.json({ me, server, sharing, compare, years });
+}));
+
+// Admin: the whole server's Recap (or one account's with ?userId=) and every account's totals.
+router.get('/recap/admin', requireAdmin, handle(async (req, res) => {
+  const p = readPeriod(req, res);
+  if (!p) return;
+  const db = await getDb();
+  const userId = typeof req.query.userId === 'string' && req.query.userId ? req.query.userId : null;
+  if (userId && !(await db.get('SELECT 1 FROM users WHERE id = ?', [userId]))) {
+    return res.status(404).json({ error: 'User not found' });
+  }
+  const report = await buildReport(db, { userIds: userId ? [userId] : null, ...p });
+  const users = await perUserRows(db, { period: p.period });
+  const sharing = new Set(await sharingUserIds(db));
+  for (const u of users) u.sharing = sharing.has(u.userId);
+  const years = await yearsWithPlay(db, { userIds: userId ? [userId] : null, tz: p.tz });
+  res.json({ report, users, years });
 }));
 
 export default router;
