@@ -346,3 +346,160 @@ export async function yearsWithPlay(db, { userIds = null, tz = 0 }) {
   `, [shift, ...users.params]);
   return rows.map((r) => Number(r.y)).filter(Number.isFinite);
 }
+
+// ─── Breakdown: the history as a table ─────────────────────────────────────────────────────
+
+// Shows store an episode as volume = season + episode / 1000 (1.003 → S01E03).
+function episodeCode(x) {
+  if (!['show', 'anime'].includes(x.mediaType) || !(Number(x.volume) > 0)) return null;
+  const v = Number(x.volume);
+  const season = Math.floor(v);
+  const episode = Math.round((v - season) * 1000);
+  if (!episode) return null;
+  return `S${pad(season)}E${pad(episode)}`;
+}
+
+export const BREAKDOWN_GROUPS = ['title', 'series', 'author', 'genre', 'type', 'user'];
+
+// One row per title (or series, author, genre, media type, account) with time, pages,
+// finishes, days played and first/last played. Titles gone from the library still count,
+// under the name they had when finished (or "deleted"), unless titleFilter limits them.
+//   group: one of BREAKDOWN_GROUPS; type: a media type or ''; q: search text
+export async function buildBreakdown(db, { userIds = null, period, tz = 0, titleFilter = '', group = 'title', type = '', q = '' }) {
+  const shift = `${tz >= 0 ? '+' : ''}${tz} minutes`;
+  const users = userFilter(userIds, 'h');
+  const fUsers = userFilter(userIds, 'f');
+  const range = [period.from, period.to];
+  const typeSql = MEDIA_TYPES.includes(type) ? ' AND h.media_type = ?' : '';
+  const fTypeSql = MEDIA_TYPES.includes(type) ? ' AND f.media_type = ?' : '';
+  const typeParam = typeSql ? [type] : [];
+  // With a title filter, only titles still in the library (and allowed) are listed.
+  const join = titleFilter ? 'JOIN items i ON i.id = x.item_id' : 'LEFT JOIN items i ON i.id = x.item_id';
+
+  const hours = await db.all(`
+    SELECT x.*, i.title, i.series, i.author, i.genres, i.extra_type, i.volume FROM (
+      SELECT h.user_id, h.item_id, MAX(h.media_type) AS media_type, SUM(h.seconds) AS seconds, SUM(h.pages) AS pages,
+             MIN(h.hour) AS first_at, MAX(h.hour) AS last_at,
+             GROUP_CONCAT(DISTINCT date(h.hour, ?)) AS days
+      FROM play_hours h
+      WHERE h.hour >= ? AND h.hour < ?${users.sql}${typeSql}
+      GROUP BY h.user_id, h.item_id
+    ) x ${join}
+    WHERE 1${titleFilter}
+  `, [shift, ...range, ...users.params, ...typeParam]);
+
+  const finishes = await db.all(`
+    SELECT x.*, i.title, i.series, i.author, i.genres, i.extra_type, i.volume FROM (
+      SELECT f.user_id, f.item_id, MAX(f.media_type) AS media_type, COUNT(*) AS finishes,
+             MAX(f.item_title) AS snapshot_title, MIN(f.finished_at) AS first_at, MAX(f.finished_at) AS last_at
+      FROM play_finishes f
+      WHERE f.finished_at >= ? AND f.finished_at < ?${fUsers.sql}${fTypeSql}
+      GROUP BY f.user_id, f.item_id
+    ) x ${join}
+    WHERE 1${titleFilter}
+  `, [...range, ...fUsers.params, ...typeParam]);
+
+  // Merge into one record per (user, title).
+  const recs = new Map();
+  const rec = (r) => {
+    const k = `${r.user_id}|${r.item_id}`;
+    if (!recs.has(k)) {
+      recs.set(k, {
+        userId: r.user_id, itemId: r.item_id, mediaType: r.media_type, title: r.title || r.snapshot_title || null,
+        series: r.series, author: r.author, genres: r.genres, extra: !!r.extra_type, inLibrary: r.title != null, volume: r.volume,
+        seconds: 0, pages: 0, finishes: 0, days: new Set(), firstAt: null, lastAt: null
+      });
+    }
+    const x = recs.get(k);
+    if (!x.title && (r.title || r.snapshot_title)) x.title = r.title || r.snapshot_title;
+    if (r.first_at && (!x.firstAt || r.first_at < x.firstAt)) x.firstAt = r.first_at;
+    if (r.last_at && (!x.lastAt || r.last_at > x.lastAt)) x.lastAt = r.last_at;
+    return x;
+  };
+  for (const r of hours) {
+    const x = rec(r);
+    x.seconds += r.seconds || 0;
+    x.pages += r.pages || 0;
+    for (const d of String(r.days || '').split(',').filter(Boolean)) x.days.add(d);
+  }
+  for (const r of finishes) rec(r).finishes += r.finishes || 0;
+
+  let list = [...recs.values()].filter((x) => !x.extra);
+  const needle = String(q || '').trim().toLowerCase().slice(0, 100);
+  if (needle) {
+    list = list.filter((x) => [x.title, x.series, x.author].some((v) => v && String(v).toLowerCase().includes(needle)));
+  }
+
+  let names = new Map();
+  if (group === 'user' && list.length) {
+    const ids = [...new Set(list.map((x) => x.userId))];
+    const rows = await db.all(`SELECT id, username FROM users WHERE id IN (${ids.map(() => '?').join(',')})`, ids);
+    names = new Map(rows.map((r) => [r.id, r.username]));
+  }
+
+  const keysOf = (x) => {
+    switch (group) {
+      case 'series': return [x.series ? `s:${x.series}` : `i:${x.itemId}`];
+      case 'author': return splitList(x.author).map((a) => `a:${a.toLowerCase()}`);
+      case 'genre': return splitList(x.genres).map((g) => `g:${g.toLowerCase()}`);
+      case 'type': return [`t:${x.mediaType}`];
+      case 'user': return [`u:${x.userId}`];
+      default: return [`i:${x.itemId}`];
+    }
+  };
+  const labelOf = (x, key) => {
+    switch (group) {
+      case 'series': return x.series || x.title;
+      case 'author': return splitList(x.author).find((a) => `a:${a.toLowerCase()}` === key);
+      case 'genre': return splitList(x.genres).find((g) => `g:${g.toLowerCase()}` === key);
+      case 'type': return x.mediaType;
+      case 'user': return names.get(x.userId) || null;
+      default: return x.title;
+    }
+  };
+
+  const groups = new Map();
+  for (const x of list) {
+    for (const key of keysOf(x)) {
+      if (!groups.has(key)) {
+        groups.set(key, {
+          key, name: labelOf(x, key), itemId: group === 'title' ? x.itemId : null, mediaTypes: new Set(),
+          episode: group === 'title' ? episodeCode(x) : null,
+          inLibrary: x.inLibrary, seconds: 0, pages: 0, finishes: 0, days: new Set(), titles: new Set(),
+          people: new Set(), firstAt: null, lastAt: null, best: -1
+        });
+      }
+      const g = groups.get(key);
+      g.mediaTypes.add(x.mediaType);
+      g.seconds += x.seconds;
+      g.pages += x.pages;
+      g.finishes += x.finishes;
+      for (const d of x.days) g.days.add(d);
+      g.titles.add(x.itemId);
+      g.people.add(x.userId);
+      if (x.firstAt && (!g.firstAt || x.firstAt < g.firstAt)) g.firstAt = x.firstAt;
+      if (x.lastAt && (!g.lastAt || x.lastAt > g.lastAt)) g.lastAt = x.lastAt;
+      // A group's cover is its most-played title still in the library.
+      if (x.inLibrary && x.seconds > g.best) { g.best = x.seconds; g.coverId = x.itemId; }
+    }
+  }
+
+  const rows = [...groups.values()].filter((g) => g.name).map((g) => ({
+    key: g.key,
+    name: g.name,
+    itemId: g.itemId,
+    episode: g.episode,
+    coverId: g.coverId || null,
+    inLibrary: g.inLibrary,
+    mediaTypes: [...g.mediaTypes],
+    seconds: Math.round(g.seconds),
+    pages: g.pages,
+    finishes: g.finishes,
+    days: g.days.size,
+    titles: g.titles.size,
+    people: g.people.size,
+    firstAt: g.firstAt,
+    lastAt: g.lastAt
+  }));
+  return rows;
+}

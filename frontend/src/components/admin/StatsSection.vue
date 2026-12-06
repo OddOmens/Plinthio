@@ -24,6 +24,7 @@
 
     <p v-if="!hasPlay(data.report)" class="text-sm text-muted-foreground bg-card border border-border rounded-xl p-4">{{ $t('recap.empty') }}</p>
     <StatsDashboard v-else :report="data.report" :class="loading ? 'opacity-60' : ''" />
+    <BreakdownTable :period="period" :user-id="userId" admin />
   </template>
 </template>
 
@@ -36,6 +37,7 @@ import SettingsCard from '../settings/SettingsCard.vue';
 import PeriodPicker from '../stats/PeriodPicker.vue';
 import StatsDashboard from '../stats/StatsDashboard.vue';
 import CompareTable from '../stats/CompareTable.vue';
+import BreakdownTable from '../stats/BreakdownTable.vue';
 
 defineProps({
   users: { type: Array, default: () => [] }

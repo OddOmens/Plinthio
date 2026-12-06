@@ -158,6 +158,10 @@ hours watched (movies, shows, anime), hours listened (audiobooks), reading time 
   month, day and hour of the day, and top lists.
 - **Admin → Stats** shows the whole server and every account's totals; pick a person to see
   their stats.
+- **Everything played** (under the charts in both) lists every title in the period with its
+  time, pages, finishes, days played and last played. Sort by any column, search, filter by
+  type, or group by series, author, genre or type (and, for admins, by person). **Download
+  CSV** saves the whole list for a spreadsheet.
 
 ### What counts
 

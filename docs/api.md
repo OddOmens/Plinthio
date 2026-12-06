@@ -111,6 +111,7 @@ response respects hidden titles, missing files, content limits and Kids Mode for
 | `GET /stats/me` · `GET /stats/admin` | V / A | Statistics |
 | `GET /stats/recap?period=year\|month\|all&year=&month=&tz=` | V | Your play history report, the server's (counts and titles you may see, no names) and, if you share, the comparison. `tz` is minutes east of UTC |
 | `GET /stats/recap/admin?…&userId=` | A | The server's (or one account's) report and every account's totals |
+| `GET /stats/breakdown?…&group=title\|series\|author\|genre\|type\|user&type=&q=&sort=&dir=&offset=&limit=` | V / A | The history as a table (`limit` up to 5000). Your own; admins get everyone's, or one account's with `userId`, and may group by `user` |
 
 ### Media (accept `?token=` media tokens)
 

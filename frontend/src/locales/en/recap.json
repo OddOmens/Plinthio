@@ -32,6 +32,10 @@
     "titles": {
       "one": "{value} title",
       "other": "{value} titles"
+    },
+    "rows": {
+      "one": "{value} row",
+      "other": "{value} rows"
     }
   },
   "tiles": {
@@ -159,5 +163,30 @@
     },
     "first": "First up: {title}"
   },
-  "entry": "Your Recap"
+  "entry": "Your Recap",
+  "breakdown": {
+    "title": "Everything played",
+    "description": "Every title in this period as a list. Sort by any column, or group by series, author, genre or type.",
+    "export": "Download CSV",
+    "groupBy": "Group by",
+    "groups": {
+      "title": "Title",
+      "series": "Series",
+      "author": "Author",
+      "genre": "Genre",
+      "type": "Type",
+      "user": "Person"
+    },
+    "type": "Type",
+    "allTypes": "All types",
+    "search": "Search titles, series, authors",
+    "time": "Time",
+    "days": "Days",
+    "titles": "Titles",
+    "people": "People",
+    "lastPlayed": "Last played",
+    "notInLibrary": "No longer in the library",
+    "empty": "Nothing matches in this period.",
+    "showing": "{from}–{to} of {total}"
+  }
 }

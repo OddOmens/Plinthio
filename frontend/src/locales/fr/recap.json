@@ -32,6 +32,10 @@
     "titles": {
       "one": "{value} titre",
       "other": "{value} titres"
+    },
+    "rows": {
+      "one": "{value} ligne",
+      "other": "{value} lignes"
     }
   },
   "tiles": {
@@ -159,5 +163,30 @@
     },
     "first": "Pour commencer : {title}"
   },
-  "entry": "Votre Récap"
+  "entry": "Votre Récap",
+  "breakdown": {
+    "title": "Tout ce qui a été regardé, écouté ou lu",
+    "description": "Chaque titre de cette période sous forme de liste. Triez par n'importe quelle colonne, ou regroupez par série, auteur, genre ou type.",
+    "export": "Télécharger le CSV",
+    "groupBy": "Regrouper par",
+    "groups": {
+      "title": "Titre",
+      "series": "Série",
+      "author": "Auteur",
+      "genre": "Genre",
+      "type": "Type",
+      "user": "Personne"
+    },
+    "type": "Type",
+    "allTypes": "Tous les types",
+    "search": "Rechercher titres, séries, auteurs",
+    "time": "Durée",
+    "days": "Jours",
+    "titles": "Titres",
+    "people": "Personnes",
+    "lastPlayed": "Dernière lecture",
+    "notInLibrary": "N'est plus dans la bibliothèque",
+    "empty": "Aucun résultat sur cette période.",
+    "showing": "{from}–{to} sur {total}"
+  }
 }

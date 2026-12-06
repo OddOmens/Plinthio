@@ -32,6 +32,10 @@
     "titles": {
       "one": "{value} Titel",
       "other": "{value} Titel"
+    },
+    "rows": {
+      "one": "{value} Zeile",
+      "other": "{value} Zeilen"
     }
   },
   "tiles": {
@@ -159,5 +163,30 @@
     },
     "first": "Als Erstes: {title}"
   },
-  "entry": "Dein Rückblick"
+  "entry": "Dein Rückblick",
+  "breakdown": {
+    "title": "Alles Geschaute, Gehörte und Gelesene",
+    "description": "Jeder Titel aus diesem Zeitraum als Liste. Sortier nach jeder Spalte oder gruppier nach Reihe, Autor, Genre oder Typ.",
+    "export": "CSV herunterladen",
+    "groupBy": "Gruppieren nach",
+    "groups": {
+      "title": "Titel",
+      "series": "Reihe",
+      "author": "Autor",
+      "genre": "Genre",
+      "type": "Typ",
+      "user": "Person"
+    },
+    "type": "Typ",
+    "allTypes": "Alle Typen",
+    "search": "Titel, Reihen, Autoren suchen",
+    "time": "Zeit",
+    "days": "Tage",
+    "titles": "Titel",
+    "people": "Personen",
+    "lastPlayed": "Zuletzt abgespielt",
+    "notInLibrary": "Nicht mehr in der Bibliothek",
+    "empty": "In diesem Zeitraum passt nichts.",
+    "showing": "{from}–{to} von {total}"
+  }
 }

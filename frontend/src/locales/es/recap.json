@@ -32,6 +32,10 @@
     "titles": {
       "one": "{value} título",
       "other": "{value} títulos"
+    },
+    "rows": {
+      "one": "{value} fila",
+      "other": "{value} filas"
     }
   },
   "tiles": {
@@ -159,5 +163,30 @@
     },
     "first": "Para empezar: {title}"
   },
-  "entry": "Tu Resumen"
+  "entry": "Tu Resumen",
+  "breakdown": {
+    "title": "Todo lo visto, escuchado y leído",
+    "description": "Todos los títulos de este periodo en una lista. Ordena por cualquier columna o agrupa por serie, autor, género o tipo.",
+    "export": "Descargar CSV",
+    "groupBy": "Agrupar por",
+    "groups": {
+      "title": "Título",
+      "series": "Serie",
+      "author": "Autor",
+      "genre": "Género",
+      "type": "Tipo",
+      "user": "Persona"
+    },
+    "type": "Tipo",
+    "allTypes": "Todos los tipos",
+    "search": "Buscar títulos, series, autores",
+    "time": "Tiempo",
+    "days": "Días",
+    "titles": "Títulos",
+    "people": "Personas",
+    "lastPlayed": "Última reproducción",
+    "notInLibrary": "Ya no está en la biblioteca",
+    "empty": "Nada coincide en este periodo.",
+    "showing": "{from}–{to} de {total}"
+  }
 }

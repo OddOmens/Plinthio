@@ -37,6 +37,7 @@ export function hoursNumber(seconds) {
 
 // Under an hour reads as minutes ("25m"), so small amounts aren't "0 hours".
 export function hoursText(seconds) {
+  if ((seconds || 0) > 0 && seconds < 30) return t('settings.format.minutes', { value: `<${n(1)}` });
   if ((seconds || 0) < 3600) return t('settings.format.minutes', { value: n(Math.round((seconds || 0) / 60)) });
   const count = hoursNumber(seconds);
   return t('recap.units.hours', { count, value: n(count) });

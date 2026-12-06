@@ -32,6 +32,10 @@
     "titles": {
       "one": "{value} titel",
       "other": "{value} titels"
+    },
+    "rows": {
+      "one": "{value} rij",
+      "other": "{value} rijen"
     }
   },
   "tiles": {
@@ -159,5 +163,30 @@
     },
     "first": "Als eerste: {title}"
   },
-  "entry": "Jouw Terugblik"
+  "entry": "Jouw Terugblik",
+  "breakdown": {
+    "title": "Alles wat je hebt gekeken, geluisterd en gelezen",
+    "description": "Elke titel uit deze periode als lijst. Sorteer op elke kolom, of groepeer op serie, auteur, genre of type.",
+    "export": "CSV downloaden",
+    "groupBy": "Groeperen op",
+    "groups": {
+      "title": "Titel",
+      "series": "Serie",
+      "author": "Auteur",
+      "genre": "Genre",
+      "type": "Type",
+      "user": "Persoon"
+    },
+    "type": "Type",
+    "allTypes": "Alle types",
+    "search": "Zoek titels, series, auteurs",
+    "time": "Tijd",
+    "days": "Dagen",
+    "titles": "Titels",
+    "people": "Mensen",
+    "lastPlayed": "Laatst afgespeeld",
+    "notInLibrary": "Niet meer in de bibliotheek",
+    "empty": "Niets gevonden in deze periode.",
+    "showing": "{from}–{to} van {total}"
+  }
 }

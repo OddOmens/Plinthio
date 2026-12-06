@@ -154,6 +154,30 @@ describe('/api/stats/recap', () => {
     assert.deepEqual(r.body.compare.map((u) => u.username).sort(), ['admin', 'viewer'].sort());
   });
 
+  test('breakdown lists titles with finishes and time, and keeps people apart', async () => {
+    const own = await getJson(server.baseUrl, '/stats/breakdown?period=all', adminToken);
+    assert.equal(own.status, 200);
+    const mine = await getJson(server.baseUrl, '/stats/breakdown?period=all&userId=me', adminToken);
+    const row = mine.body.rows.find((r) => r.itemId === 'seed-00000');
+    assert.equal(row.finishes, 2);
+    assert.ok(row.seconds >= 82);
+    assert.equal(row.days, 1);
+
+    const viewer = await getJson(server.baseUrl, '/stats/breakdown?period=all', viewerToken);
+    assert.deepEqual(viewer.body.rows.map((r) => r.itemId), ['seed-00002'], 'only their own');
+    assert.equal((await getJson(server.baseUrl, '/stats/breakdown?period=all&group=user', viewerToken)).status, 403);
+    const sneaky = await getJson(server.baseUrl, '/stats/breakdown?period=all&userId=anyone', viewerToken);
+    assert.deepEqual(sneaky.body.rows.map((r) => r.itemId), ['seed-00002'], 'userId is ignored for non-admins');
+
+    const people = await getJson(server.baseUrl, '/stats/breakdown?period=all&group=user&sort=name&dir=asc', adminToken);
+    assert.deepEqual(people.body.rows.map((r) => r.name), ['admin', 'viewer']);
+    const genres = await getJson(server.baseUrl, '/stats/breakdown?period=all&group=genre', adminToken);
+    assert.deepEqual(genres.body.rows.map((r) => r.name).sort(), ['Drama', 'Mystery']);
+    assert.equal(row.episode, null, 'a movie has no episode code');
+    const search = await getJson(server.baseUrl, '/stats/breakdown?period=all&q=00002', adminToken);
+    assert.equal(search.body.total, 1);
+  });
+
   test('admin sees every account; others may not', async () => {
     assert.equal((await getJson(server.baseUrl, '/stats/recap/admin?period=all', viewerToken)).status, 403);
     const { body } = await getJson(server.baseUrl, '/stats/recap/admin?period=all', adminToken);

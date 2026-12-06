@@ -27,6 +27,9 @@
     },
     "titles": {
       "other": "{value} 作品"
+    },
+    "rows": {
+      "other": "{value} 行"
     }
   },
   "tiles": {
@@ -154,5 +157,30 @@
     },
     "first": "最初は：{title}"
   },
-  "entry": "あなたの振り返り"
+  "entry": "あなたの振り返り",
+  "breakdown": {
+    "title": "観た・聴いた・読んだもの",
+    "description": "この期間のすべての作品を一覧で表示します。どの列でも並べ替えでき、シリーズ・著者・ジャンル・種類でグループ化できます。",
+    "export": "CSV をダウンロード",
+    "groupBy": "グループ化",
+    "groups": {
+      "title": "作品",
+      "series": "シリーズ",
+      "author": "著者",
+      "genre": "ジャンル",
+      "type": "種類",
+      "user": "ユーザー"
+    },
+    "type": "種類",
+    "allTypes": "すべての種類",
+    "search": "タイトル、シリーズ、著者を検索",
+    "time": "時間",
+    "days": "日数",
+    "titles": "作品数",
+    "people": "ユーザー数",
+    "lastPlayed": "最後に再生",
+    "notInLibrary": "ライブラリにありません",
+    "empty": "この期間に一致するものはありません。",
+    "showing": "{from}–{to} / {total}"
+  }
 }

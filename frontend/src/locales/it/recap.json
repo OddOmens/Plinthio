@@ -32,6 +32,10 @@
     "titles": {
       "one": "{value} titolo",
       "other": "{value} titoli"
+    },
+    "rows": {
+      "one": "{value} riga",
+      "other": "{value} righe"
     }
   },
   "tiles": {
@@ -159,5 +163,30 @@
     },
     "first": "Per primo: {title}"
   },
-  "entry": "Il tuo Riepilogo"
+  "entry": "Il tuo Riepilogo",
+  "breakdown": {
+    "title": "Tutto ciò che hai guardato, ascoltato e letto",
+    "description": "Ogni titolo di questo periodo in un elenco. Ordina per qualsiasi colonna o raggruppa per serie, autore, genere o tipo.",
+    "export": "Scarica CSV",
+    "groupBy": "Raggruppa per",
+    "groups": {
+      "title": "Titolo",
+      "series": "Serie",
+      "author": "Autore",
+      "genre": "Genere",
+      "type": "Tipo",
+      "user": "Persona"
+    },
+    "type": "Tipo",
+    "allTypes": "Tutti i tipi",
+    "search": "Cerca titoli, serie, autori",
+    "time": "Tempo",
+    "days": "Giorni",
+    "titles": "Titoli",
+    "people": "Persone",
+    "lastPlayed": "Ultima riproduzione",
+    "notInLibrary": "Non più nella libreria",
+    "empty": "Nessun risultato in questo periodo.",
+    "showing": "{from}–{to} di {total}"
+  }
 }

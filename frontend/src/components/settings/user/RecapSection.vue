@@ -15,6 +15,8 @@
     <p v-if="!hasPlay(data.me)" class="text-sm text-muted-foreground bg-card border border-border rounded-xl p-4">{{ $t('recap.empty') }}</p>
     <StatsDashboard v-else :report="data.me" :class="loading ? 'opacity-60' : ''" />
 
+    <BreakdownTable :period="period" />
+
     <SettingsCard :title="$t('recap.settings.server')" :description="$t('recap.settings.serverDesc')">
       <StatsDashboard :report="data.server" compact />
     </SettingsCard>
@@ -48,6 +50,7 @@ import ToggleRow from '../ToggleRow.vue';
 import PeriodPicker from '../../stats/PeriodPicker.vue';
 import StatsDashboard from '../../stats/StatsDashboard.vue';
 import CompareTable from '../../stats/CompareTable.vue';
+import BreakdownTable from '../../stats/BreakdownTable.vue';
 
 const authStore = useAuthStore();
 const now = new Date();

@@ -27,6 +27,9 @@
     },
     "titles": {
       "other": "{value}개 작품"
+    },
+    "rows": {
+      "other": "{value}개 행"
     }
   },
   "tiles": {
@@ -154,5 +157,30 @@
     },
     "first": "첫 번째: {title}"
   },
-  "entry": "나의 돌아보기"
+  "entry": "나의 돌아보기",
+  "breakdown": {
+    "title": "보고, 듣고, 읽은 모든 것",
+    "description": "이 기간의 모든 작품을 목록으로 보여 줍니다. 아무 열로나 정렬하거나 시리즈, 저자, 장르, 유형별로 묶을 수 있습니다.",
+    "export": "CSV 다운로드",
+    "groupBy": "묶기 기준",
+    "groups": {
+      "title": "작품",
+      "series": "시리즈",
+      "author": "저자",
+      "genre": "장르",
+      "type": "유형",
+      "user": "사용자"
+    },
+    "type": "유형",
+    "allTypes": "모든 유형",
+    "search": "제목, 시리즈, 저자 검색",
+    "time": "시간",
+    "days": "일수",
+    "titles": "작품 수",
+    "people": "사용자 수",
+    "lastPlayed": "마지막 재생",
+    "notInLibrary": "더 이상 라이브러리에 없음",
+    "empty": "이 기간에 일치하는 항목이 없습니다.",
+    "showing": "{total}개 중 {from}–{to}"
+  }
 }

@@ -27,6 +27,9 @@
     },
     "titles": {
       "other": "{value} 部作品"
+    },
+    "rows": {
+      "other": "{value} 行"
     }
   },
   "tiles": {
@@ -154,5 +157,30 @@
     },
     "first": "首先：{title}"
   },
-  "entry": "你的回顾"
+  "entry": "你的回顾",
+  "breakdown": {
+    "title": "看过、听过、读过的全部内容",
+    "description": "以列表列出这段时间的每部作品。可按任意列排序，或按系列、作者、类型或媒体种类分组。",
+    "export": "下载 CSV",
+    "groupBy": "分组方式",
+    "groups": {
+      "title": "作品",
+      "series": "系列",
+      "author": "作者",
+      "genre": "类型",
+      "type": "媒体种类",
+      "user": "用户"
+    },
+    "type": "媒体种类",
+    "allTypes": "所有种类",
+    "search": "搜索作品、系列、作者",
+    "time": "时长",
+    "days": "天数",
+    "titles": "作品数",
+    "people": "用户数",
+    "lastPlayed": "最后播放",
+    "notInLibrary": "已不在媒体库中",
+    "empty": "这段时间没有匹配的内容。",
+    "showing": "{from}–{to}，共 {total}"
+  }
 }

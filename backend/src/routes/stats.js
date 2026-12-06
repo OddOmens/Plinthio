@@ -3,7 +3,7 @@ import { getDb } from '../config/database.js';
 import { authenticateToken, requireAdmin } from '../middleware/auth.js';
 import { handle } from '../utils/http.js';
 import { knownSql } from '../services/visibility.js';
-import { buildReport, perUserRows, resolvePeriod, yearsWithPlay, clampTz } from '../services/statsReport.js';
+import { buildReport, perUserRows, resolvePeriod, yearsWithPlay, clampTz, buildBreakdown, BREAKDOWN_GROUPS } from '../services/statsReport.js';
 
 const router = express.Router();
 
@@ -266,6 +266,58 @@ router.get('/recap/admin', requireAdmin, handle(async (req, res) => {
   for (const u of users) u.sharing = sharing.has(u.userId);
   const years = await yearsWithPlay(db, { userIds: userId ? [userId] : null, tz: p.tz });
   res.json({ report, users, years });
+}));
+
+// The history as a table: one row per title (or series, author, genre, media type, and for
+// admins account), sortable and paged. Everyone gets their own; admins get everyone's, or
+// one account's with ?userId=.
+//   group, type, q, sort (name|seconds|pages|finishes|days|titles|people|lastAt|firstAt),
+//   dir (asc|desc), offset, limit (≤ 5000, for a CSV of the whole list)
+const SORTS = ['name', 'seconds', 'pages', 'finishes', 'days', 'titles', 'people', 'lastAt', 'firstAt'];
+router.get('/breakdown', handle(async (req, res) => {
+  const p = readPeriod(req, res);
+  if (!p) return;
+  const isAdmin = req.user.role === 'admin';
+  const group = BREAKDOWN_GROUPS.includes(req.query.group) ? req.query.group : 'title';
+  if (group === 'user' && !isAdmin) return res.status(403).json({ error: 'Only admins can list by person' });
+
+  const db = await getDb();
+  let userIds = [req.user.id];
+  if (isAdmin) {
+    const wanted = typeof req.query.userId === 'string' ? req.query.userId : '';
+    if (wanted === 'me') userIds = [req.user.id];
+    else if (wanted) {
+      if (!(await db.get('SELECT 1 FROM users WHERE id = ?', [wanted]))) return res.status(404).json({ error: 'User not found' });
+      userIds = [wanted];
+    } else {
+      userIds = null;
+    }
+  }
+
+  const all = await buildBreakdown(db, {
+    userIds, ...p, group,
+    titleFilter: titleFilterFor(req.user),
+    type: typeof req.query.type === 'string' ? req.query.type : '',
+    q: typeof req.query.q === 'string' ? req.query.q : ''
+  });
+
+  const sort = SORTS.includes(req.query.sort) ? req.query.sort : 'seconds';
+  const dir = req.query.dir === 'asc' ? 1 : -1;
+  all.sort((a, b) => {
+    const x = a[sort];
+    const y = b[sort];
+    const c = typeof x === 'string' || typeof y === 'string'
+      ? String(x || '').localeCompare(String(y || ''), undefined, { sensitivity: 'base', numeric: true })
+      : (x || 0) - (y || 0);
+    return c * dir || b.seconds - a.seconds || String(a.name).localeCompare(String(b.name));
+  });
+
+  const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 50, 1), 5000);
+  const offset = Math.max(parseInt(req.query.offset, 10) || 0, 0);
+  const totals = all.reduce((t, r) => ({
+    seconds: t.seconds + r.seconds, pages: t.pages + r.pages, finishes: t.finishes + r.finishes
+  }), { seconds: 0, pages: 0, finishes: 0 });
+  res.json({ rows: all.slice(offset, offset + limit), total: all.length, totals, group, sort, dir: dir === 1 ? 'asc' : 'desc' });
 }));
 
 export default router;

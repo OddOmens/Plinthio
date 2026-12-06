@@ -42,6 +42,12 @@
       "few": "{value} tytuły",
       "many": "{value} tytułów",
       "other": "{value} tytułu"
+    },
+    "rows": {
+      "one": "{value} wiersz",
+      "few": "{value} wiersze",
+      "many": "{value} wierszy",
+      "other": "{value} wiersza"
     }
   },
   "tiles": {
@@ -169,5 +175,30 @@
     },
     "first": "Na początek: {title}"
   },
-  "entry": "Twoje Podsumowanie"
+  "entry": "Twoje Podsumowanie",
+  "breakdown": {
+    "title": "Wszystko obejrzane, wysłuchane i przeczytane",
+    "description": "Każdy tytuł z tego okresu w formie listy. Sortuj według dowolnej kolumny lub grupuj według serii, autora, gatunku albo typu.",
+    "export": "Pobierz CSV",
+    "groupBy": "Grupuj według",
+    "groups": {
+      "title": "Tytuł",
+      "series": "Seria",
+      "author": "Autor",
+      "genre": "Gatunek",
+      "type": "Typ",
+      "user": "Osoba"
+    },
+    "type": "Typ",
+    "allTypes": "Wszystkie typy",
+    "search": "Szukaj tytułów, serii, autorów",
+    "time": "Czas",
+    "days": "Dni",
+    "titles": "Tytuły",
+    "people": "Osoby",
+    "lastPlayed": "Ostatnio odtwarzane",
+    "notInLibrary": "Nie ma już w bibliotece",
+    "empty": "Nic nie pasuje w tym okresie.",
+    "showing": "{from}–{to} z {total}"
+  }
 }
