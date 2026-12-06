@@ -98,7 +98,7 @@
                 <CountUp :value="me.totals.listenSeconds" :format="hoursText" />
                 <span class="block text-white/70 text-2xl font-bold mt-1">{{ $t('recap.story.listen.label') }}</span>
               </h1>
-              <p v-if="me.byType.audiobook.finishes" class="sub rise" style="--d: 300ms">{{ $t('recap.story.listen.finished', { count: n(me.byType.audiobook.finishes) }) }}</p>
+              <p v-if="me.byType.audiobook.finishes" class="sub rise" style="--d: 300ms">{{ $t('recap.story.listen.finished', { count: me.byType.audiobook.finishes, value: n(me.byType.audiobook.finishes) }) }}</p>
               <Podium v-if="me.top.audiobooks.length" :entries="me.top.audiobooks" :title="$t('recap.story.listen.top')" square />
             </template>
 
@@ -127,7 +127,7 @@
               </div>
               <p v-if="me.totals.pages" class="sub rise" style="--d: 350ms">{{ $t('recap.story.read.stack', { height: stackHeight }) }}</p>
               <p v-if="me.totals.pages" class="sub rise" style="--d: 450ms">{{ $t('recap.story.read.time', { time: hoursText(me.totals.readSeconds) }) }}</p>
-              <p v-if="me.byType.book.finishes + me.byType.manga.finishes" class="sub rise" style="--d: 550ms">{{ $t('recap.story.read.finished', { count: n(me.byType.book.finishes + me.byType.manga.finishes) }) }}</p>
+              <p v-if="me.byType.book.finishes + me.byType.manga.finishes" class="sub rise" style="--d: 550ms">{{ $t('recap.story.read.finished', { count: me.byType.book.finishes + me.byType.manga.finishes, value: n(me.byType.book.finishes + me.byType.manga.finishes) }) }}</p>
               <Podium v-if="readTop.length" :entries="readTop" :title="$t('recap.story.read.top')" />
             </template>
 

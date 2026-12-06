@@ -150,14 +150,20 @@
     },
     "listen": {
       "kicker": "In your ears",
-      "finished": "{count} audiobooks finished",
+      "finished": {
+        "one": "{value} audiobook finished",
+        "other": "{value} audiobooks finished"
+      },
       "top": "Your most-played",
       "label": "listened"
     },
     "read": {
       "kicker": "On the page",
       "time": "{time} spent reading",
-      "finished": "{count} books and volumes finished",
+      "finished": {
+        "one": "{value} book or volume finished",
+        "other": "{value} books and volumes finished"
+      },
       "top": "What you read most",
       "label": "pages turned",
       "timeLabel": "spent reading",

@@ -168,14 +168,24 @@
     },
     "listen": {
       "kicker": "W słuchawkach",
-      "finished": "Ukończone audiobooki: {count}",
+      "finished": {
+        "one": "Ukończone audiobooki: {value}",
+        "few": "Ukończone audiobooki: {value}",
+        "many": "Ukończone audiobooki: {value}",
+        "other": "Ukończone audiobooki: {value}"
+      },
       "top": "Najczęściej słuchane",
       "label": "słuchania"
     },
     "read": {
       "kicker": "Na papierze",
       "time": "Czytanie: {time}",
-      "finished": "Ukończone książki i tomy: {count}",
+      "finished": {
+        "one": "Ukończone książki i tomy: {value}",
+        "few": "Ukończone książki i tomy: {value}",
+        "many": "Ukończone książki i tomy: {value}",
+        "other": "Ukończone książki i tomy: {value}"
+      },
       "top": "Najczęściej czytane",
       "label": "przewróconych stron",
       "timeLabel": "czytania",

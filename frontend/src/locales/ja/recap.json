@@ -141,14 +141,18 @@
     },
     "listen": {
       "kicker": "耳で",
-      "finished": "オーディオブック {count} 冊を完了",
+      "finished": {
+        "other": "オーディオブック {value} 冊を完了"
+      },
       "top": "よく聴いた作品",
       "label": "聴いた時間"
     },
     "read": {
       "kicker": "ページの上で",
       "time": "読書時間 {time}",
-      "finished": "本と巻を {count} 冊読了",
+      "finished": {
+        "other": "本と巻を {value} 冊読了"
+      },
       "top": "よく読んだ作品",
       "label": "めくったページ",
       "timeLabel": "読書時間",

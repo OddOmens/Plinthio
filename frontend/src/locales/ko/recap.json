@@ -141,14 +141,18 @@
     },
     "listen": {
       "kicker": "귓가에서",
-      "finished": "오디오북 {count}권 완료",
+      "finished": {
+        "other": "오디오북 {value}권 완료"
+      },
       "top": "가장 많이 들은 작품",
       "label": "들은 시간"
     },
     "read": {
       "kicker": "페이지 위에서",
       "time": "읽은 시간 {time}",
-      "finished": "책과 권 {count}권 완독",
+      "finished": {
+        "other": "책과 권 {value}권 완독"
+      },
       "top": "가장 많이 읽은 작품",
       "label": "넘긴 쪽수",
       "timeLabel": "읽은 시간",

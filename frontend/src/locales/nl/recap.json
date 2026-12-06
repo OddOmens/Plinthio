@@ -150,14 +150,20 @@
     },
     "listen": {
       "kicker": "In je oren",
-      "finished": "{count} luisterboeken uitgeluisterd",
+      "finished": {
+        "one": "{value} luisterboek uitgeluisterd",
+        "other": "{value} luisterboeken uitgeluisterd"
+      },
       "top": "Het meest beluisterd",
       "label": "geluisterd"
     },
     "read": {
       "kicker": "Op papier",
       "time": "{time} aan het lezen",
-      "finished": "{count} boeken en delen uitgelezen",
+      "finished": {
+        "one": "{value} boek of deel uitgelezen",
+        "other": "{value} boeken en delen uitgelezen"
+      },
       "top": "Wat je het meest las",
       "label": "pagina's omgeslagen",
       "timeLabel": "aan het lezen",

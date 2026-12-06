@@ -150,14 +150,20 @@
     },
     "listen": {
       "kicker": "Auf den Ohren",
-      "finished": "{count} Hörbücher beendet",
+      "finished": {
+        "one": "{value} Hörbuch beendet",
+        "other": "{value} Hörbücher beendet"
+      },
       "top": "Am meisten gehört",
       "label": "gehört"
     },
     "read": {
       "kicker": "Auf dem Papier",
       "time": "{time} mit Lesen verbracht",
-      "finished": "{count} Bücher und Bände beendet",
+      "finished": {
+        "one": "{value} Buch oder Band beendet",
+        "other": "{value} Bücher und Bände beendet"
+      },
       "top": "Am meisten gelesen",
       "label": "Seiten umgeblättert",
       "timeLabel": "mit Lesen verbracht",

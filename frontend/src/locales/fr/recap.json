@@ -150,14 +150,20 @@
     },
     "listen": {
       "kicker": "Dans vos oreilles",
-      "finished": "{count} livres audio terminés",
+      "finished": {
+        "one": "{value} livre audio terminé",
+        "other": "{value} livres audio terminés"
+      },
       "top": "Vos plus écoutés",
       "label": "à écouter"
     },
     "read": {
       "kicker": "Sur le papier",
       "time": "{time} de lecture",
-      "finished": "{count} livres et volumes terminés",
+      "finished": {
+        "one": "{value} livre ou volume terminé",
+        "other": "{value} livres et volumes terminés"
+      },
       "top": "Ce que vous avez le plus lu",
       "label": "pages tournées",
       "timeLabel": "de lecture",

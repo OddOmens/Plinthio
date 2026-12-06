@@ -150,14 +150,20 @@
     },
     "listen": {
       "kicker": "Nelle orecchie",
-      "finished": "{count} audiolibri completati",
+      "finished": {
+        "one": "{value} audiolibro completato",
+        "other": "{value} audiolibri completati"
+      },
       "top": "I più ascoltati",
       "label": "di ascolto"
     },
     "read": {
       "kicker": "Sulla pagina",
       "time": "{time} di lettura",
-      "finished": "{count} libri e volumi completati",
+      "finished": {
+        "one": "{value} libro o volume completato",
+        "other": "{value} libri e volumi completati"
+      },
       "top": "Quello che hai letto di più",
       "label": "pagine sfogliate",
       "timeLabel": "di lettura",

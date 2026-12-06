@@ -141,14 +141,18 @@
     },
     "listen": {
       "kicker": "耳朵里",
-      "finished": "听完 {count} 本有声书",
+      "finished": {
+        "other": "听完 {value} 本有声书"
+      },
       "top": "你听得最多的",
       "label": "收听"
     },
     "read": {
       "kicker": "书页间",
       "time": "阅读了 {time}",
-      "finished": "读完 {count} 本书和分卷",
+      "finished": {
+        "other": "读完 {value} 本书和分卷"
+      },
       "top": "你读得最多的",
       "label": "翻过的页数",
       "timeLabel": "阅读时长",
