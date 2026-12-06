@@ -24,6 +24,16 @@
     --input: 240 5.9% 90%;
     --ring: 240 5.9% 10%;
     --radius: 0.75rem;
+    /* Stats charts: watched / listened / read, and a one-hue ramp for the calendar.
+       Checked for colour-blind separation on both themes' card colour. */
+    --viz-watch: #257de0;
+    --viz-listen: #f47230;
+    --viz-read: #00b894;
+    --viz-seq-1: #cce3fd;
+    --viz-seq-2: #84b9f3;
+    --viz-seq-3: #338ced;
+    --viz-seq-4: #1b64be;
+    --viz-seq-5: #0e3d7e;
   }
 
   .dark {
@@ -46,6 +56,14 @@
     --border: 240 3.7% 15.9%;
     --input: 240 3.7% 15.9%;
     --ring: 240 4.9% 83.9%;
+    --viz-watch: #338ced;
+    --viz-listen: #e76624;
+    --viz-read: #00a888;
+    --viz-seq-1: #14345f;
+    --viz-seq-2: #1b64be;
+    --viz-seq-3: #338ced;
+    --viz-seq-4: #84b9f3;
+    --viz-seq-5: #cce3fd;
   }
 
   /* Accent Color Variants (Shadcn Theme Presets) */

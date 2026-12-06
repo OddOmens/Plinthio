@@ -21,6 +21,7 @@
       <AppearanceSection v-else-if="section === 'appearance'" />
       <ShelvesSection v-else-if="section === 'shelves'" />
       <HiddenSection v-else-if="section === 'hidden'" />
+      <RecapSection v-else-if="section === 'recap'" />
       <ActivitySection v-else-if="section === 'activity'" />
       <AppsSection v-else-if="section === 'apps'" />
     </template>
@@ -29,7 +30,7 @@
 
 <script setup>
 import { computed } from 'vue';
-import { UserRound, Lock, Palette, LayoutGrid, EyeOff, BarChart3, Plug, ShieldCheck, ArrowRight } from '@lucide/vue';
+import { UserRound, Lock, Palette, LayoutGrid, EyeOff, BarChart3, Plug, ShieldCheck, ArrowRight, Sparkles } from '@lucide/vue';
 import { useAuthStore } from '../stores/auth';
 import { t } from '../i18n';
 import SettingsLayout from '../components/settings/SettingsLayout.vue';
@@ -38,6 +39,7 @@ import SecuritySection from '../components/settings/user/SecuritySection.vue';
 import AppearanceSection from '../components/settings/user/AppearanceSection.vue';
 import ShelvesSection from '../components/settings/user/ShelvesSection.vue';
 import HiddenSection from '../components/settings/user/HiddenSection.vue';
+import RecapSection from '../components/settings/user/RecapSection.vue';
 import ActivitySection from '../components/settings/user/ActivitySection.vue';
 import AppsSection from '../components/settings/user/AppsSection.vue';
 
@@ -51,7 +53,7 @@ const groups = computed(() => [
   },
   {
     label: t('settings.nav.groups.yours'),
-    items: [item('appearance', Palette), item('shelves', LayoutGrid), item('hidden', EyeOff), item('activity', BarChart3)]
+    items: [item('appearance', Palette), item('shelves', LayoutGrid), item('hidden', EyeOff), item('recap', Sparkles), item('activity', BarChart3)]
   },
   {
     label: t('settings.nav.groups.connect'),

@@ -19,6 +19,7 @@
       <KidsSection v-else-if="section === 'kids'" :libraries="libraries" />
       <UsersSection v-else-if="section === 'users'" :users="users" @changed="loadUsers" />
       <ActivitySection v-else-if="section === 'activity'" :users="users" />
+      <StatsSection v-else-if="section === 'recap'" :users="users" />
       <AppearanceSection v-else-if="section === 'appearance'" />
       <FeaturesSection v-else-if="section === 'features'" />
       <PlaybackSection v-else-if="section === 'playback'" />
@@ -33,7 +34,7 @@
 <script setup>
 import { ref, computed, onMounted, defineAsyncComponent } from 'vue';
 import {
-  LayoutDashboard, Folder, HeartPulse, Sparkles, Baby, Users, History, Palette, ToggleRight,
+  LayoutDashboard, Folder, HeartPulse, Sparkles, Baby, Users, History, BarChart3, Palette, ToggleRight,
   MonitorPlay, RadioTower, Globe, DatabaseBackup, ScrollText, UserRound, ArrowRight
 } from '@lucide/vue';
 import api from '../api/client';
@@ -44,6 +45,7 @@ import LibrariesSection from '../components/admin/LibrariesSection.vue';
 import KidsSection from '../components/admin/KidsSection.vue';
 import UsersSection from '../components/admin/UsersSection.vue';
 import ActivitySection from '../components/admin/ActivitySection.vue';
+import StatsSection from '../components/admin/StatsSection.vue';
 import AppearanceSection from '../components/admin/AppearanceSection.vue';
 import FeaturesSection from '../components/admin/FeaturesSection.vue';
 import PlaybackSection from '../components/admin/PlaybackSection.vue';
@@ -69,7 +71,7 @@ const groups = computed(() => [
     label: t('admin.nav.groups.library'),
     items: [item('libraries', Folder), item('health', HeartPulse), item('metadata', Sparkles), item('kids', Baby)]
   },
-  { label: t('admin.nav.groups.people'), items: [item('users', Users), item('activity', History)] },
+  { label: t('admin.nav.groups.people'), items: [item('users', Users), item('activity', History), item('recap', BarChart3)] },
   {
     label: t('admin.nav.groups.settings'),
     items: [

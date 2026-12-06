@@ -325,7 +325,8 @@ async function toggleFinished() {
           duration: props.item.duration || 1,
           currentPage: props.item.total_pages || 1,
           totalPages: props.item.total_pages || 1,
-          isFinished: 1
+          isFinished: 1,
+          mark: true
         }
       : {
           currentTime: props.item.current_time || 0,
@@ -333,7 +334,8 @@ async function toggleFinished() {
           currentPage: props.item.current_page || 0,
           totalPages: props.item.total_pages || 1,
           progressPercent: props.item.progress_percent || 0,
-          isFinished: 0
+          isFinished: 0,
+          mark: true
         };
     await api.post(`/progress/${props.item.id}`, payload);
     emit('refresh');
