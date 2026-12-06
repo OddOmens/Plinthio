@@ -137,7 +137,6 @@
     },
     "watch": {
       "kicker": "Auf dem Bildschirm",
-      "finished": "{movies} Filme und {episodes} Folgen beendet",
       "top": "Am meisten geschaut",
       "label": "geschaut",
       "finishedMovies": {

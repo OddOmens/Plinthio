@@ -130,7 +130,6 @@
     },
     "watch": {
       "kicker": "화면 속에서",
-      "finished": "영화 {movies}편, 에피소드 {episodes}개 완료",
       "top": "가장 많이 본 작품",
       "label": "본 시간",
       "finishedMovies": {

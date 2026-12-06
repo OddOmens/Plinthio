@@ -137,7 +137,6 @@
     },
     "watch": {
       "kicker": "En pantalla",
-      "finished": "{movies} películas y {episodes} episodios terminados",
       "top": "Lo que más viste",
       "label": "viendo",
       "finishedMovies": {

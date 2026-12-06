@@ -137,7 +137,6 @@
     },
     "watch": {
       "kicker": "Op het scherm",
-      "finished": "{movies} films en {episodes} afleveringen uitgekeken",
       "top": "Het meest gekeken",
       "label": "gekeken",
       "finishedMovies": {

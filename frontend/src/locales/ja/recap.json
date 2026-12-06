@@ -130,7 +130,6 @@
     },
     "watch": {
       "kicker": "スクリーンで",
-      "finished": "映画 {movies} 本、エピソード {episodes} 話を完了",
       "top": "よく観た作品",
       "label": "観た時間",
       "finishedMovies": {

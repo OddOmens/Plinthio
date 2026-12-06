@@ -151,7 +151,6 @@
     },
     "watch": {
       "kicker": "Na ekranie",
-      "finished": "Ukończone filmy: {movies}, odcinki: {episodes}",
       "top": "Najczęściej oglądane",
       "label": "oglądania",
       "finishedMovies": {

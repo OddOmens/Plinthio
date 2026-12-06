@@ -137,7 +137,6 @@
     },
     "watch": {
       "kicker": "On screen",
-      "finished": "{movies} movies and {episodes} episodes finished",
       "top": "Your most-watched",
       "label": "watched",
       "finishedMovies": {

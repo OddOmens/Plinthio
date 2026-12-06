@@ -130,7 +130,6 @@
     },
     "watch": {
       "kicker": "屏幕上",
-      "finished": "看完 {movies} 部电影和 {episodes} 集剧集",
       "top": "你看得最多的",
       "label": "观看",
       "finishedMovies": {

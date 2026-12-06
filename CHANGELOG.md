@@ -16,6 +16,7 @@ the admin update banner. Add entries under **Unreleased** as you go.
 
 ### Fixed
 - **Dropdowns look the same everywhere and are readable in both themes.** With the app in dark mode on a light system (or the other way round), a dropdown's open list could show light text on a light background, and date fields had a dark calendar icon on a dark field. Lists and date pickers now follow the app's theme, and every dropdown has the same shape, arrow and spacing.
+- **Recap plays smoothly.** The cards were redrawn on every animation frame to move the progress bar, which made Recap lag on phones and slower computers; now only the bar moves. The background is lighter to draw, and the next card's covers load ahead.
 
 ## [1.12.0] - 2026-12-03
 

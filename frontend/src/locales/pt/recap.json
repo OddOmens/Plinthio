@@ -137,7 +137,6 @@
     },
     "watch": {
       "kicker": "Na tela",
-      "finished": "{movies} filmes e {episodes} episódios concluídos",
       "top": "Os mais assistidos",
       "label": "assistindo",
       "finishedMovies": {

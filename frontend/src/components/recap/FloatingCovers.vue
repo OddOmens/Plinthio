@@ -6,6 +6,7 @@
       :key="c.id + i"
       :src="coverUrl({ id: c.id }, { width: 200 })"
       alt=""
+      decoding="async"
       class="absolute rounded-xl shadow-2xl object-cover floating-cover"
       :style="c.style"
       @error="($event.target.style.display = 'none')"
@@ -49,7 +50,7 @@ const placed = computed(() => props.ids.filter(Boolean).slice(0, SPOTS.length).m
 .floating-cover {
   transform: rotate(var(--rot));
   animation: drift ease-in-out infinite alternate;
-  filter: saturate(1.1);
+  will-change: transform;
 }
 @keyframes drift {
   from { transform: translateY(-10px) rotate(var(--rot)); }

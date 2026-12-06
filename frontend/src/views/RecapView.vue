@@ -5,9 +5,9 @@
   <div class="dark fixed inset-0 z-50 bg-[#09090d] text-white select-none overflow-hidden" @keydown="onKey" tabindex="-1" ref="root">
     <!-- Moving colour blobs, tinted per card -->
     <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
-      <div class="blob blob-a" :style="{ background: palette[0] }" />
-      <div class="blob blob-b" :style="{ background: palette[1] }" />
-      <div class="blob blob-c" :style="{ background: palette[2] || palette[0] }" />
+      <div class="blob blob-a" :style="{ '--c': palette[0] }" />
+      <div class="blob blob-b" :style="{ '--c': palette[1] }" />
+      <div class="blob blob-c" :style="{ '--c': palette[2] || palette[0] }" />
       <div class="absolute inset-0 bg-[radial-gradient(transparent_40%,rgba(0,0,0,0.55))]" />
     </div>
 
@@ -15,7 +15,13 @@
     <div class="absolute top-0 inset-x-0 z-30 px-4 pt-[max(env(safe-area-inset-top),12px)]">
       <div class="flex gap-1 max-w-xl mx-auto" role="progressbar" :aria-valuenow="index + 1" :aria-valuemin="1" :aria-valuemax="slides.length || 1" :aria-label="$t('recap.story.progress', { current: index + 1, total: slides.length })">
         <div v-for="(s, i) in slides" :key="s.id" class="h-1 flex-1 rounded-full bg-white/20 overflow-hidden">
-          <div class="h-full bg-white" :style="{ width: `${i < index ? 100 : i === index ? progress * 100 : 0}%` }" />
+          <!-- The running bar is moved straight from the frame loop (setBar), not through Vue,
+               so the cards aren't redrawn 60 times a second. -->
+          <div
+            class="h-full bg-white origin-left will-change-transform"
+            :ref="(el) => { if (i === index) currentBar = el; }"
+            :style="i === index ? undefined : { transform: `scaleX(${i < index ? 1 : 0})` }"
+          />
         </div>
       </div>
       <div class="flex items-center justify-between max-w-xl mx-auto mt-3">
@@ -185,7 +191,7 @@
             <!-- Summary -->
             <template v-else-if="current.id === 'summary'">
               <p class="kicker rise">{{ me.period.kind === 'all' ? $t('recap.story.summary.kickerAll') : $t('recap.story.summary.kicker', { period: periodLabel(me.period) }) }}</p>
-              <div class="mt-4 rounded-3xl border border-white/15 bg-white/[0.06] backdrop-blur-md p-6 grid grid-cols-2 gap-x-6 gap-y-5 shadow-2xl pop" style="animation-delay: 150ms">
+              <div class="mt-4 rounded-3xl border border-white/15 bg-white/[0.08] p-6 grid grid-cols-2 gap-x-6 gap-y-5 shadow-2xl pop" style="animation-delay: 150ms">
                 <div v-if="me.top.titles[0]" class="col-span-2 flex items-center gap-4">
                   <img :src="coverUrl({ id: me.top.titles[0].itemId }, { width: 160 })" alt="" class="w-16 h-24 rounded-lg object-cover bg-white/10 shadow-lg -rotate-3" />
                   <div class="min-w-0">
@@ -227,7 +233,7 @@
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick, h } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { X, Loader2, Play, Pause, Sparkles, CalendarDays, Trophy, Flame } from '@lucide/vue';
-import { n, t } from '../i18n';
+import { n, t, list } from '../i18n';
 import { useAuthStore } from '../stores/auth';
 import { useCustomizationStore } from '../stores/customization';
 import { coverUrl } from '../utils/cover';
@@ -264,7 +270,13 @@ const reducedMotion = typeof window !== 'undefined' && window.matchMedia?.('(pre
 const userPaused = ref(!!reducedMotion);
 const holding = ref(false);
 const hidden = ref(false);
-const progress = ref(0);
+// 0..1 through the current card. Plain, not reactive: see setBar.
+let progress = 0;
+let currentBar = null;
+function setBar(value) {
+  progress = value;
+  if (currentBar) currentBar.style.transform = `scaleX(${value})`;
+}
 let downAt = 0;
 let frame = 0;
 let last = 0;
@@ -287,10 +299,11 @@ const watchFinished = computed(() => {
   const bt = me.value.byType;
   const movies = bt.movie.finishes;
   const episodes = bt.show.finishes + bt.anime.finishes;
-  if (movies && episodes) return t('recap.story.watch.finished', { movies: n(movies), episodes: n(episodes) });
-  if (movies) return t('recap.story.watch.finishedMovies', { count: movies, movies: n(movies) });
-  if (episodes) return t('recap.story.watch.finishedEpisodes', { count: episodes, episodes: n(episodes) });
-  return '';
+  // Each part pluralised on its own ("1 movie and 147 episodes").
+  const parts = [];
+  if (movies) parts.push(t('recap.story.watch.finishedMovies', { count: movies, movies: n(movies) }));
+  if (episodes) parts.push(t('recap.story.watch.finishedEpisodes', { count: episodes, episodes: n(episodes) }));
+  return list(parts);
 });
 
 const sleepNights = computed(() => Math.floor((me.value?.totals.seconds || 0) / (8 * 3600)));
@@ -343,11 +356,24 @@ const paused = computed(() => userPaused.value || holding.value || hidden.value 
 
 function go(step) {
   const next = index.value + step;
-  if (next < 0) { progress.value = 0; return; }
+  if (next < 0) { setBar(0); return; }
   if (next >= slides.value.length) return close();
   direction.value = step;
   index.value = next;
-  progress.value = 0;
+  setBar(0);
+  preloadCovers(next + 1);
+}
+
+// The next card's covers load while this one shows, so they don't pop in mid-change.
+const preloaded = new Set();
+function preloadCovers(i) {
+  for (const id of slides.value[i]?.covers || []) {
+    if (preloaded.has(id)) continue;
+    preloaded.add(id);
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = coverUrl({ id }, { width: 200 });
+  }
 }
 
 function holdStart() {
@@ -368,8 +394,8 @@ function loop(now) {
   const dt = last ? now - last : 0;
   last = now;
   if (!paused.value && slides.value.length) {
-    progress.value = Math.min(1, progress.value + dt / SLIDE_MS);
-    if (progress.value >= 1) go(1);
+    setBar(Math.min(1, progress + dt / SLIDE_MS));
+    if (progress >= 1) go(1);
   }
   frame = requestAnimationFrame(loop);
 }
@@ -392,7 +418,7 @@ async function load() {
   loading.value = true;
   failed.value = false;
   index.value = 0;
-  progress.value = 0;
+  setBar(0);
   try {
     data.value = await fetchRecap(year.value ? { period: 'year', year: year.value } : { period: 'all' });
   } catch (err) {
@@ -402,14 +428,19 @@ async function load() {
     loading.value = false;
     await nextTick();
     root.value?.focus();
+    preloadCovers(1);
   }
 }
+
+const OPTION_STYLE = { backgroundColor: '#18181b', color: '#fafafa' };
 
 // The period switcher on the first card: years with play, plus all time.
 const YearSelect = () => {
   const years = [...new Set([new Date().getFullYear(), ...(data.value?.years || [])])].sort((a, b) => b - a);
   return h('select', {
-    class: 'pointer-events-auto bg-white/10 border border-white/20 rounded-full px-4 h-9 text-sm text-white backdrop-blur',
+    // Same shape as every other dropdown; the open list is drawn dark like the story.
+    class: 'pointer-events-auto bg-black/40 border border-white/20 rounded-lg pl-3 h-9 text-sm text-white',
+    style: { colorScheme: 'dark' },
     'aria-label': t('recap.period.whichYear'),
     value: year.value ? String(year.value) : 'all',
     onClick: (e) => e.stopPropagation(),
@@ -420,8 +451,8 @@ const YearSelect = () => {
       router.replace({ query: v === 'all' ? { period: 'all' } : { year: v } });
     }
   }, [
-    ...years.map((y) => h('option', { value: String(y), class: 'text-black' }, String(y))),
-    h('option', { value: 'all', class: 'text-black' }, t('recap.period.all'))
+    ...years.map((y) => h('option', { value: String(y), style: OPTION_STYLE }, String(y))),
+    h('option', { value: 'all', style: OPTION_STYLE }, t('recap.period.all'))
   ]);
 };
 
@@ -480,16 +511,24 @@ onBeforeUnmount(() => {
   color: transparent;
 }
 
-/* Blobs drift slowly; their colour eases between cards. */
+/* Blobs drift slowly; their colour eases between cards. A soft radial gradient rather than
+   a blur filter: blurring layers this big made every frame and every card change costly.
+   Only transform animates, on its own layer. */
+@property --c {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #3b5bdb;
+}
 .blob {
   position: absolute;
   width: 70vmax;
   height: 70vmax;
   border-radius: 9999px;
-  filter: blur(90px);
-  opacity: 0.55;
-  transition: background 1.2s ease;
+  background: radial-gradient(closest-side, var(--c), transparent);
+  opacity: 0.6;
+  transition: --c 1.2s ease;
   animation: float 18s ease-in-out infinite alternate;
+  will-change: transform;
 }
 .blob-a { top: -30vmax; left: -25vmax; }
 .blob-b { bottom: -35vmax; right: -25vmax; animation-duration: 22s; animation-delay: -6s; }
