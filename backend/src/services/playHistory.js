@@ -88,7 +88,9 @@ async function addFinish(db, userId, item, at, estimated = 0) {
 // The step one save made. Pure, so tests can drive it directly.
 //   prev/next: user_progress rows (prev may be null); item: { media_type, total_pages }
 //   elapsed: seconds since prev was saved (null without prev); source: see below
-export function measureStep(prev, next, item, elapsed, source = 'player') {
+//   span: for a save made offline and sent later, the seconds between the first and last
+//         offline save (only the last is kept), so the whole stretch can count; else null
+export function measureStep(prev, next, item, elapsed, source = 'player', span = null) {
   const type = item.media_type;
   const out = { seconds: 0, pages: 0, finished: false };
 
@@ -96,7 +98,7 @@ export function measureStep(prev, next, item, elapsed, source = 'player') {
   if (next.is_finished === 1 && !wasFinished) {
     // A mark button only counts when the title was at least half done (finishing the last
     // few minutes); marking a back catalogue read isn't play.
-    out.finished = source !== 'manual' || (prev?.progress_percent || 0) >= 50;
+    out.finished = source !== 'manual' || donePercent(prev) >= 50;
   }
   if (source === 'manual' || source === 'finish-only') return out;
 
@@ -107,9 +109,10 @@ export function measureStep(prev, next, item, elapsed, source = 'player') {
     if (gain <= 0) return out;
     const rate = type === 'audiobook' ? (Number(next.playback_rate) || 1) : 1;
     const fastest = Math.max(1, rate, type === 'audiobook' ? Number(prev?.playback_rate) || 1 : 1);
+    const extra = span == null ? 0 : span;
     const allowed = gap == null
-      ? FIRST_STEP_SECONDS * fastest
-      : Math.max(FREE_STEP_SECONDS * fastest, Math.min(gap, MAX_GAP_SECONDS) * fastest + 5);
+      ? (FIRST_STEP_SECONDS + extra) * fastest
+      : Math.max(FREE_STEP_SECONDS * fastest, Math.min(gap, MAX_GAP_SECONDS + extra) * fastest + 5);
     if (gain <= allowed) out.seconds = gain / rate;
     return out;
   }
@@ -142,19 +145,51 @@ export function measureStep(prev, next, item, elapsed, source = 'player') {
     return out;
   }
 
-  if (gap == null && pageEquivalent > FIRST_STEP_PAGES) return out;
+  if (gap == null && span == null && pageEquivalent > FIRST_STEP_PAGES) return out;
   if (pages > MAX_PAGES_PER_STEP) return out;
   // The readers save on every page turn, so a big step in a few seconds is a jump.
   if (gap != null && pageEquivalent > gap + 5) return out;
   out.pages = pages;
-  out.seconds = gap == null ? Math.min(pageEquivalent * perPage, MAX_READ_GAP_SECONDS) : Math.min(gap, MAX_READ_GAP_SECONDS);
+  const readCap = MAX_READ_GAP_SECONDS + (span || 0);
+  out.seconds = gap == null ? Math.min(pageEquivalent * perPage, readCap) : Math.min(gap, readCap);
+  return out;
+}
+
+// How far through a title a progress row was, from its percent or, for audio and video, its
+// position (older audio saves left the percent at 0).
+function donePercent(row) {
+  if (!row) return 0;
+  const pct = Number(row.progress_percent) || 0;
+  const dur = Number(row.duration) || 0;
+  const byTime = dur > 0 ? ((Number(row.current_time) || 0) / dur) * 100 : 0;
+  return Math.max(pct, byTime);
+}
+
+// Spreads an amount over the UTC hours between two times by how much of each hour falls
+// inside, so an evening listened offline lands in the evening, not when it was sent.
+function spreadHours(fromMs, toMs, seconds, pages) {
+  if (!(toMs > fromMs)) return [{ hour: hourKey(toMs), seconds, pages }];
+  const out = [];
+  const total = toMs - fromMs;
+  let t = fromMs;
+  let pagesLeft = Math.round(pages);
+  while (t < toMs) {
+    const hourEnd = Math.min(toMs, Math.floor(t / 3600000) * 3600000 + 3600000);
+    const share = (hourEnd - t) / total;
+    const last = hourEnd >= toMs;
+    const p = last ? pagesLeft : Math.min(pagesLeft, Math.round(pages * share));
+    pagesLeft -= p;
+    out.push({ hour: hourKey(t), seconds: seconds * share, pages: p });
+    t = hourEnd;
+  }
   return out;
 }
 
 // source: 'player' (the apps' own players and readers), 'sync' (KOReader, Mihon),
 // 'manual' (mark finished / unread buttons), 'finish-only' (a sync that marks a long run
 // read: finishes count, pages and time don't). Never throws: stats must not break saving.
-export async function recordProgressChanges(db, snapshot, { source = 'player' } = {}) {
+//   played: { from, to } (ms) for a save made offline and sent later: when it was played.
+export async function recordProgressChanges(db, snapshot, { source = 'player', played = null } = {}) {
   try {
     const { userId, ids, before, at } = snapshot;
     if (!ids.length) return;
@@ -169,16 +204,29 @@ export async function recordProgressChanges(db, snapshot, { source = 'player' } 
       for (const r of rows) items.set(r.id, r);
     }
     const hour = hourKey(at);
-    const nowSql = new Date(at).toISOString().slice(0, 19).replace('T', ' ');
+    const endAt = played ? played.to : at;
+    const nowSql = new Date(endAt).toISOString().slice(0, 19).replace('T', ' ');
     for (const id of new Set(ids)) {
       const item = items.get(id);
       const next = after.get(id);
       if (!item || !next) continue;
       const prev = before.get(id) || null;
       const prevAt = prev ? parseSqlTime(prev.updated_at) : NaN;
-      const elapsed = Number.isFinite(prevAt) ? (at - prevAt) / 1000 : null;
-      const step = measureStep(prev, next, item, elapsed, source);
-      await addHour(db, userId, id, item.media_type, step.seconds, step.pages, hour);
+      const span = played ? (played.to - played.from) / 1000 : null;
+      let elapsed = Number.isFinite(prevAt) ? Math.max(0, endAt - prevAt) / 1000 : null;
+      // Another device may have saved since; the offline stretch itself still took its time.
+      if (played && elapsed != null) elapsed = Math.max(elapsed, span);
+      const step = measureStep(prev, next, item, elapsed, source, span);
+      if (played && (step.seconds > 0 || step.pages > 0)) {
+        // The play ran up to the last offline save, from (at the earliest) the first one or
+        // the save before going offline, whichever is later.
+        const startAt = Math.max(Number.isFinite(prevAt) && prevAt < played.from ? prevAt : -Infinity, played.to - step.seconds * 1000, played.from - 60000);
+        for (const h of spreadHours(Math.min(startAt, played.to), played.to, step.seconds, step.pages)) {
+          await addHour(db, userId, id, item.media_type, h.seconds, h.pages, h.hour);
+        }
+      } else {
+        await addHour(db, userId, id, item.media_type, step.seconds, step.pages, hour);
+      }
       if (step.finished) await addFinish(db, userId, item, nowSql);
     }
   } catch (err) {

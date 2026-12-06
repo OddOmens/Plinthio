@@ -242,6 +242,8 @@ html {
     @apply w-full h-9 bg-background border border-border rounded-lg px-3 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 focus:border-ring disabled:opacity-50 transition;
   }
   textarea.field { @apply h-auto py-2.5; }
+  /* The smaller field for filter bars (Stats). */
+  .field-sm { @apply h-8; }
   .field-label {
     @apply block text-xs font-medium text-foreground mb-1.5;
   }
@@ -308,13 +310,32 @@ html.reduce-motion *:not(.animate-spin):not(.animate-pulse)::after {
 input, select, textarea { min-width: 0; }
 input[type="checkbox"], input[type="radio"] { min-width: auto; flex-shrink: 0; }
 
-/* A select with a translucent background gets a white option list from the browser, under
-   white dark-theme text, so options carry solid theme colours. */
+/* Dropdowns, everywhere the same. The browser draws a select's open list, its arrow and a
+   date field's calendar in the page's colour scheme, so the scheme follows the app's theme,
+   not the system's: a dark app on a light system otherwise got light lists under light text.
+   Options carry solid theme colours too (a translucent select would give them none). */
+:root { color-scheme: light; }
+.dark { color-scheme: dark; }
 select option,
 select optgroup {
   background-color: hsl(var(--popover));
   color: hsl(var(--popover-foreground));
 }
+/* One arrow and its room on every single-line select (outside a layer, so it outranks the
+   padding utilities). Shape and size come from .field (rounded-lg, like buttons). A select
+   meant to read as inline text opts out with .select-plain. */
+select:not([multiple]):not([size]):not(.select-plain):not(.sr-only) {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b8b95' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  background-size: 14px 14px;
+  padding-right: 2rem;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+select:disabled { cursor: not-allowed; }
 @media (max-width: 639px) {
   input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),
   select,

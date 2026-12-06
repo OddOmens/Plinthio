@@ -1,6 +1,6 @@
 <template>
   <!-- Stats as its own page (account menu → Stats); the same as Settings → Stats. -->
-  <div class="max-w-5xl mx-auto px-4 py-6 flex flex-col gap-4 safe-top pb-32">
+  <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col gap-4 safe-top pb-32">
     <div class="flex flex-wrap items-center gap-3">
       <router-link
         to="/"

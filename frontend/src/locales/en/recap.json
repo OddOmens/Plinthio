@@ -10,7 +10,23 @@
     "month": "Month",
     "all": "All time",
     "whichYear": "Which year",
-    "whichMonth": "Which month"
+    "whichMonth": "Which month",
+    "day": "Day",
+    "range": "Range",
+    "previous": "Previous",
+    "next": "Next",
+    "whichDay": "Which day",
+    "from": "From",
+    "to": "To",
+    "quick": "Quick picks",
+    "presets": {
+      "today": "Today",
+      "last7": "Last 7 days",
+      "last30": "Last 30 days",
+      "thisMonth": "This month",
+      "thisYear": "This year",
+      "all": "All time"
+    }
   },
   "units": {
     "hours": {
@@ -49,11 +65,12 @@
     "pages": "Pages read",
     "finished": "Finished",
     "activeDays": "Active days",
-    "streak": "Longest streak"
+    "streak": "Longest streak",
+    "total": "Total time"
   },
   "charts": {
     "byMonth": "By month",
-    "byMonthDesc": "Time spent each month, by what you were doing.",
+    "byMonthDesc": "Time spent each month, by what you were doing. Click a month to open it.",
     "byHour": "Time of day",
     "byHourDesc": "When the hours happened, in your time zone.",
     "calendar": "Every day",
@@ -63,7 +80,12 @@
     "noPlay": "Nothing played",
     "tableCaption": "Hours by month",
     "month": "Month",
-    "total": "Total"
+    "total": "Total",
+    "byDay": "By day",
+    "byDayDesc": "Time spent each day, by what you were doing. Click a day to open it.",
+    "byWeekdayDesc": "Which days of the week get the most time.",
+    "day": "Day",
+    "tableCaptionDays": "Hours by day"
   },
   "top": {
     "title": "Top picks",
@@ -205,5 +227,59 @@
     "notInLibrary": "No longer in the library",
     "empty": "Nothing matches in this period.",
     "showing": "{from}–{to} of {total}"
-  }
+  },
+  "board": {
+    "customize": "Customize",
+    "done": "Done",
+    "customizeTitle": "Customize your stats",
+    "customizeDesc": "Choose which modules show and in what order. Saved to your account.",
+    "reset": "Reset",
+    "notNow": "Nothing to show for this period",
+    "moveUp": "Move {name} up",
+    "moveDown": "Move {name} down",
+    "hide": "Hide",
+    "hideNamed": "Hide {name}",
+    "allHidden": "Every module is hidden. Choose Customize to show some."
+  },
+  "modules": {
+    "overview": "Overview",
+    "activity": "Over time",
+    "calendar": "Every day",
+    "types": "By type",
+    "highlights": "Highlights",
+    "hours": "Time of day",
+    "weekdays": "Day of the week",
+    "topTitles": "Most played",
+    "topShows": "Top shows",
+    "topMovies": "Top movies",
+    "topAudiobooks": "Top audiobooks",
+    "topBooks": "Top books",
+    "topManga": "Top manga & comics",
+    "topAuthors": "Top authors",
+    "topGenres": "Top genres",
+    "replays": "Played again",
+    "history": "Everything played",
+    "server": "The whole server",
+    "compare": "Compared with others",
+    "people": "People"
+  },
+  "types": {
+    "desc": "Time, pages and finishes for each kind of title.",
+    "finished": {
+      "one": "{value} finished",
+      "other": "{value} finished"
+    }
+  },
+  "highlights": {
+    "currentStreak": "Current streak",
+    "longestStreak": "Longest streak",
+    "biggestDay": "Biggest day",
+    "titles": "Titles played",
+    "first": "First play",
+    "people": "People active"
+  },
+  "replays": {
+    "desc": "Titles finished more than once in this period."
+  },
+  "emptyPeriod": "Nothing played in this period. Try another date or a longer period."
 }

@@ -26,6 +26,18 @@ const MAX_PREFERENCE_BYTES = 64 * 1024;
 const MAX_PREFERENCE_KEYS = 500;
 const MAX_PREFERENCE_DEPTH = 8;
 
+const STATS_MODULE_ID = /^[a-z][a-zA-Z0-9-]{0,39}$/;
+const idList = (v) => Array.isArray(v) && v.length <= 60 && v.every((id) => typeof id === 'string' && STATS_MODULE_ID.test(id));
+function validStatsLayout(value) {
+  if (value === null) return true;
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  return Object.entries(value).every(([board, layout]) => ['me', 'admin'].includes(board)
+    && layout && typeof layout === 'object' && !Array.isArray(layout)
+    && Object.keys(layout).every((k) => ['hidden', 'order'].includes(k))
+    && (layout.hidden === undefined || idList(layout.hidden))
+    && (layout.order === undefined || idList(layout.order)));
+}
+
 function tooDeep(value, levels) {
   if (!value || typeof value !== 'object') return false;
   if (levels <= 0) return true;
@@ -188,6 +200,10 @@ router.patch('/preferences', handle(async (req, res) => {
   // Whether this account appears in Recap comparisons (routes/stats.js).
   if ('shareStats' in patch && typeof patch.shareStats !== 'boolean') {
     return res.status(400).json({ error: 'shareStats must be true or false' });
+  }
+  // Which Stats modules are hidden and their order, per board (frontend components/stats/StatsBoard.vue).
+  if ('statsLayout' in patch && !validStatsLayout(patch.statsLayout)) {
+    return res.status(400).json({ error: 'statsLayout must map me / admin to lists of module ids' });
   }
   if (tooDeep(patch, MAX_PREFERENCE_DEPTH)) {
     return res.status(400).json({ error: 'Preferences are nested too deeply' });

@@ -10,7 +10,23 @@
     "month": "월",
     "all": "전체 기간",
     "whichYear": "연도 선택",
-    "whichMonth": "월 선택"
+    "whichMonth": "월 선택",
+    "day": "일",
+    "range": "범위",
+    "previous": "이전",
+    "next": "다음",
+    "whichDay": "날짜 선택",
+    "from": "시작",
+    "to": "끝",
+    "quick": "빠른 선택",
+    "presets": {
+      "today": "오늘",
+      "last7": "최근 7일",
+      "last30": "최근 30일",
+      "thisMonth": "이번 달",
+      "thisYear": "올해",
+      "all": "전체 기간"
+    }
   },
   "units": {
     "hours": {
@@ -42,11 +58,12 @@
     "pages": "읽은 쪽수",
     "finished": "완료",
     "activeDays": "활동한 날",
-    "streak": "최장 연속 기록"
+    "streak": "최장 연속 기록",
+    "total": "총 시간"
   },
   "charts": {
     "byMonth": "월별",
-    "byMonthDesc": "매달 보낸 시간을 활동별로 보여 줍니다.",
+    "byMonthDesc": "매달 보낸 시간을 활동별로 보여 줍니다. 월을 클릭하면 열립니다.",
     "byHour": "시간대",
     "byHourDesc": "그 시간이 언제였는지, 내 시간대 기준으로 보여 줍니다.",
     "calendar": "매일",
@@ -56,7 +73,12 @@
     "noPlay": "재생 없음",
     "tableCaption": "월별 시간",
     "month": "월",
-    "total": "합계"
+    "total": "합계",
+    "byDay": "일별",
+    "byDayDesc": "매일 보낸 시간을 활동별로 보여 줍니다. 날짜를 클릭하면 열립니다.",
+    "byWeekdayDesc": "어느 요일에 가장 많은 시간을 보내는지 보여 줍니다.",
+    "day": "일",
+    "tableCaptionDays": "일별 시간"
   },
   "top": {
     "title": "인기 항목",
@@ -196,5 +218,58 @@
     "notInLibrary": "더 이상 라이브러리에 없음",
     "empty": "이 기간에 일치하는 항목이 없습니다.",
     "showing": "{total}개 중 {from}–{to}"
-  }
+  },
+  "board": {
+    "customize": "사용자 지정",
+    "done": "완료",
+    "customizeTitle": "통계 사용자 지정",
+    "customizeDesc": "표시할 모듈과 순서를 선택하세요. 계정에 저장됩니다.",
+    "reset": "초기화",
+    "notNow": "이 기간에 표시할 내용이 없습니다",
+    "moveUp": "{name} 위로 이동",
+    "moveDown": "{name} 아래로 이동",
+    "hide": "숨기기",
+    "hideNamed": "{name} 숨기기",
+    "allHidden": "모든 모듈이 숨겨져 있습니다. 사용자 지정을 눌러 표시할 모듈을 고르세요."
+  },
+  "modules": {
+    "overview": "개요",
+    "activity": "시간 흐름",
+    "calendar": "매일",
+    "types": "유형별",
+    "highlights": "하이라이트",
+    "hours": "시간대",
+    "weekdays": "요일",
+    "topTitles": "가장 많이 재생",
+    "topShows": "인기 시리즈",
+    "topMovies": "인기 영화",
+    "topAudiobooks": "인기 오디오북",
+    "topBooks": "인기 책",
+    "topManga": "인기 만화 및 코믹스",
+    "topAuthors": "인기 저자",
+    "topGenres": "인기 장르",
+    "replays": "다시 재생",
+    "history": "재생한 모든 것",
+    "server": "서버 전체",
+    "compare": "다른 사람과 비교",
+    "people": "사용자"
+  },
+  "types": {
+    "desc": "유형별 시간, 페이지, 완료 수.",
+    "finished": {
+      "other": "{value}개 완료"
+    }
+  },
+  "highlights": {
+    "currentStreak": "현재 연속 기록",
+    "longestStreak": "최장 연속 기록",
+    "biggestDay": "가장 많이 한 날",
+    "titles": "재생한 작품",
+    "first": "첫 재생",
+    "people": "활동한 사용자"
+  },
+  "replays": {
+    "desc": "이 기간에 두 번 이상 완료한 작품."
+  },
+  "emptyPeriod": "이 기간에 재생한 것이 없습니다. 다른 날짜나 더 긴 기간을 선택해 보세요."
 }

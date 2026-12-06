@@ -69,7 +69,7 @@
         <div class="flex-1"></div>
         <select
           v-model="statusFilter"
-          class="h-9 px-2.5 rounded-xl bg-card border border-border text-xs text-foreground"
+          class="field w-auto"
           :aria-label="$t('requests.filterByStatus')"
         >
           <option value="">{{ $t('requests.allStatuses') }}</option>

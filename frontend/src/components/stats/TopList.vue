@@ -1,7 +1,7 @@
 <template>
   <!-- A ranked list: cover, name, and how much (hours, or pages for reading). -->
   <div>
-    <h4 class="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">{{ title }}</h4>
+    <h4 v-if="title" class="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">{{ title }}</h4>
     <ol class="space-y-2">
       <li v-for="(entry, i) in entries" :key="entry.key" class="flex items-center gap-3 min-w-0">
         <span class="w-4 text-xs font-mono text-muted-foreground text-right flex-shrink-0">{{ i + 1 }}</span>
@@ -34,7 +34,7 @@ import { coverUrl } from '../../utils/cover';
 import { hoursText, countText } from '../../utils/recap';
 
 defineProps({
-  title: { type: String, required: true },
+  title: { type: String, default: '' },
   entries: { type: Array, default: () => [] },
   covers: { type: Boolean, default: true },
   link: { type: Boolean, default: true }

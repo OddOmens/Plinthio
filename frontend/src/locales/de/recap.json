@@ -10,7 +10,23 @@
     "month": "Monat",
     "all": "Gesamte Zeit",
     "whichYear": "Welches Jahr",
-    "whichMonth": "Welcher Monat"
+    "whichMonth": "Welcher Monat",
+    "day": "Tag",
+    "range": "Zeitspanne",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "whichDay": "Welcher Tag",
+    "from": "Von",
+    "to": "Bis",
+    "quick": "Schnellauswahl",
+    "presets": {
+      "today": "Heute",
+      "last7": "Letzte 7 Tage",
+      "last30": "Letzte 30 Tage",
+      "thisMonth": "Dieser Monat",
+      "thisYear": "Dieses Jahr",
+      "all": "Gesamte Zeit"
+    }
   },
   "units": {
     "hours": {
@@ -49,11 +65,12 @@
     "pages": "Gelesene Seiten",
     "finished": "Beendet",
     "activeDays": "Aktive Tage",
-    "streak": "Längste Serie"
+    "streak": "Längste Serie",
+    "total": "Gesamtzeit"
   },
   "charts": {
     "byMonth": "Nach Monat",
-    "byMonthDesc": "Zeit pro Monat, aufgeteilt nach dem, was du gemacht hast.",
+    "byMonthDesc": "Zeit pro Monat, aufgeteilt nach dem, was du gemacht hast. Klicke auf einen Monat, um ihn zu öffnen.",
     "byHour": "Tageszeit",
     "byHourDesc": "Wann die Stunden zusammenkamen, in deiner Zeitzone.",
     "calendar": "Jeder Tag",
@@ -63,7 +80,12 @@
     "noPlay": "Nichts abgespielt",
     "tableCaption": "Stunden pro Monat",
     "month": "Monat",
-    "total": "Gesamt"
+    "total": "Gesamt",
+    "byDay": "Nach Tag",
+    "byDayDesc": "Zeit pro Tag, aufgeteilt nach dem, was du gemacht hast. Klicke auf einen Tag, um ihn zu öffnen.",
+    "byWeekdayDesc": "An welchen Wochentagen die meiste Zeit zusammenkommt.",
+    "day": "Tag",
+    "tableCaptionDays": "Stunden pro Tag"
   },
   "top": {
     "title": "Favoriten",
@@ -205,5 +227,59 @@
     "notInLibrary": "Nicht mehr in der Bibliothek",
     "empty": "In diesem Zeitraum passt nichts.",
     "showing": "{from}–{to} von {total}"
-  }
+  },
+  "board": {
+    "customize": "Anpassen",
+    "done": "Fertig",
+    "customizeTitle": "Statistik anpassen",
+    "customizeDesc": "Wähle, welche Module angezeigt werden und in welcher Reihenfolge. Wird in deinem Konto gespeichert.",
+    "reset": "Zurücksetzen",
+    "notNow": "Für diesen Zeitraum gibt es nichts anzuzeigen",
+    "moveUp": "{name} nach oben verschieben",
+    "moveDown": "{name} nach unten verschieben",
+    "hide": "Ausblenden",
+    "hideNamed": "{name} ausblenden",
+    "allHidden": "Alle Module sind ausgeblendet. Wähle „Anpassen“, um welche anzuzeigen."
+  },
+  "modules": {
+    "overview": "Überblick",
+    "activity": "Im Zeitverlauf",
+    "calendar": "Jeder Tag",
+    "types": "Nach Typ",
+    "highlights": "Highlights",
+    "hours": "Tageszeit",
+    "weekdays": "Wochentag",
+    "topTitles": "Am häufigsten gespielt",
+    "topShows": "Top-Serien",
+    "topMovies": "Top-Filme",
+    "topAudiobooks": "Top-Hörbücher",
+    "topBooks": "Top-Bücher",
+    "topManga": "Top Manga & Comics",
+    "topAuthors": "Top-Autoren",
+    "topGenres": "Top-Genres",
+    "replays": "Erneut abgespielt",
+    "history": "Alles Abgespielte",
+    "server": "Der ganze Server",
+    "compare": "Im Vergleich mit anderen",
+    "people": "Personen"
+  },
+  "types": {
+    "desc": "Zeit, Seiten und Abschlüsse für jede Art von Titel.",
+    "finished": {
+      "one": "{value} beendet",
+      "other": "{value} beendet"
+    }
+  },
+  "highlights": {
+    "currentStreak": "Aktuelle Serie",
+    "longestStreak": "Längste Serie",
+    "biggestDay": "Stärkster Tag",
+    "titles": "Abgespielte Titel",
+    "first": "Erste Wiedergabe",
+    "people": "Aktive Personen"
+  },
+  "replays": {
+    "desc": "Titel, die in diesem Zeitraum mehr als einmal beendet wurden."
+  },
+  "emptyPeriod": "In diesem Zeitraum wurde nichts abgespielt. Probier ein anderes Datum oder einen längeren Zeitraum."
 }

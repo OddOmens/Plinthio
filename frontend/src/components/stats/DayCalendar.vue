@@ -8,7 +8,9 @@
           <div
             v-if="cell"
             class="w-[11px] h-[11px] rounded-[2px] outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            :class="pickable && cell.seconds ? 'cursor-pointer hover:ring-1 hover:ring-foreground/40' : ''"
             :style="{ background: cell.level ? `var(--viz-seq-${cell.level})` : 'hsl(var(--muted))' }"
+            @click="pickable && cell.seconds && emit('pick', cell.date)"
             :title="`${dayName(cell.date)}: ${cell.seconds ? hoursText(cell.seconds) : $t('recap.charts.noPlay')}`"
           />
           <div v-else class="w-[11px] h-[11px]" />
@@ -32,8 +34,11 @@ const props = defineProps({
   days: { type: Array, default: () => [] },
   // Local dates 'YYYY-MM-DD', inclusive.
   from: { type: String, required: true },
-  to: { type: String, required: true }
+  to: { type: String, required: true },
+  // Clicking a day with play emits pick('YYYY-MM-DD').
+  pickable: { type: Boolean, default: false }
 });
+const emit = defineEmits(['pick']);
 
 const cells = computed(() => {
   const byDate = new Map(props.days.map((d) => [d.date, d.seconds]));

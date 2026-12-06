@@ -69,6 +69,30 @@ describe('measureStep', () => {
     assert.equal(step.seconds, 0);
   });
 
+  test('a day and a custom range run from local midnight; bad dates are refused', () => {
+    const day = resolvePeriod({ period: 'day', year: 2026, month: 3, day: 9, tz: 60 });
+    assert.deepEqual([day.from, day.to, day.fromDate], ['2026-03-08 23:00:00', '2026-03-09 23:00:00', '2026-03-09']);
+    const range = resolvePeriod({ period: 'range', start: '2026-02-27', end: '2026-03-02' });
+    assert.deepEqual([range.from, range.to, range.days], ['2026-02-27 00:00:00', '2026-03-03 00:00:00', 4]);
+    assert.equal(resolvePeriod({ period: 'day', year: 2026, month: 2, day: 30 }), null);
+    assert.equal(resolvePeriod({ period: 'range', start: '2026-02-30', end: '2026-03-02' }), null);
+    assert.equal(resolvePeriod({ period: 'range', start: '2026-03-02', end: '2026-03-01' }), null, 'backwards');
+    assert.equal(resolvePeriod({ period: 'range', start: '2000-01-01', end: '2026-01-01' }), null, 'too long');
+  });
+
+  test('an offline stretch sent later counts in full; a plain jump does not', () => {
+    const prev = { current_time: 0, is_finished: 0 };
+    const next = { current_time: 3600, is_finished: 0 };
+    assert.equal(measureStep(prev, next, movie, 7200).seconds, 0, 'an hour in one save is a seek');
+    assert.equal(measureStep(prev, next, movie, 7200, 'player', 3500).seconds, 3600);
+  });
+
+  test('a mark button reads how far audio got from its position', () => {
+    const book = { media_type: 'audiobook' };
+    const prev = { current_time: 950, duration: 1000, progress_percent: 0, is_finished: 0 };
+    assert.equal(measureStep(prev, { current_time: 0, is_finished: 1 }, book, 60, 'manual').finished, true);
+  });
+
   test('a year runs from local midnight', () => {
     const p = resolvePeriod({ period: 'year', year: 2026, tz: -300 });
     assert.equal(p.from, '2026-01-01 05:00:00');
@@ -186,6 +210,66 @@ describe('/api/stats/recap', () => {
     const one = await getJson(server.baseUrl, `/stats/recap/admin?period=all&userId=${viewerId}`, adminToken);
     assert.equal(one.body.report.totals.watchSeconds, 12);
     assert.equal((await getJson(server.baseUrl, '/stats/recap?period=decade', adminToken)).status, 400);
+  });
+  test('a single day and a range pick out the same plays; totals match the list', async () => {
+    const now = new Date();
+    const [y, m, d] = [now.getUTCFullYear(), now.getUTCMonth() + 1, now.getUTCDate()];
+    const today = now.toISOString().slice(0, 10);
+    const all = (await getJson(server.baseUrl, '/stats/recap/admin?period=all&tz=0', adminToken)).body.report;
+    const day = (await getJson(server.baseUrl, `/stats/recap/admin?period=day&year=${y}&month=${m}&day=${d}&tz=0`, adminToken)).body.report;
+    const range = (await getJson(server.baseUrl, `/stats/recap/admin?period=range&start=${today}&end=${today}&tz=0`, adminToken)).body.report;
+    assert.equal(day.totals.seconds, all.totals.seconds);
+    assert.equal(range.totals.seconds, all.totals.seconds);
+    assert.equal(day.days[0].watch, all.totals.watchSeconds, 'days split by watch / listen / read');
+    const yesterday = new Date(now.getTime() - 86400000);
+    const before = (await getJson(server.baseUrl, `/stats/recap/admin?period=day&year=${yesterday.getUTCFullYear()}&month=${yesterday.getUTCMonth() + 1}&day=${yesterday.getUTCDate()}&tz=0`, adminToken)).body.report;
+    assert.equal(before.totals.seconds, 0);
+    assert.equal((await getJson(server.baseUrl, '/stats/recap?period=range&start=2026-01-02&end=2026-01-01', adminToken)).status, 400);
+
+    const list = (await getJson(server.baseUrl, '/stats/breakdown?period=all&tz=0&limit=5000', adminToken)).body;
+    assert.equal(list.totals.seconds, all.totals.seconds, 'the list adds up to the dashboard');
+    assert.equal(list.totals.finishes, all.totals.finishes);
+  });
+
+  test('play saved offline lands when it happened', async () => {
+    const db = await openDb(server.dataDir);
+    await db.run("UPDATE items SET duration = 100000 WHERE id = 'seed-00001'");
+    await db.close();
+    const save = (body) => sendJson(server.baseUrl, 'POST', '/progress/seed-00001', adminToken, { duration: 100000, ...body });
+    await save({ currentTime: 100 });
+    const to = Date.now() - 60000;
+    const from = to - 3600 * 1000;
+    await save({ currentTime: 3700, playedFrom: from, playedTo: to });
+    const db2 = await openDb(server.dataDir);
+    const rows = await db2.all("SELECT hour, seconds FROM play_hours WHERE item_id = 'seed-00001' AND user_id = (SELECT id FROM users WHERE username = 'admin') ORDER BY hour");
+    await db2.close();
+    const total = rows.reduce((a, r) => a + r.seconds, 0);
+    assert.ok(Math.abs(total - 3700) < 1, `the hour offline counts (got ${total})`);
+    const earliest = new Date(`${rows[0].hour.replace(' ', 'T')}Z`).getTime();
+    assert.ok(earliest <= from, 'spread back over the hour it was played');
+
+    // Made-up times are ignored: a jump with a window in the future is a seek.
+    await save({ currentTime: 9000, playedFrom: Date.now() - 1000, playedTo: Date.now() + 86400000 });
+    const db3 = await openDb(server.dataDir);
+    const after = await db3.get("SELECT SUM(seconds) AS s FROM play_hours WHERE item_id = 'seed-00001' AND user_id = (SELECT id FROM users WHERE username = 'admin')");
+    await db3.close();
+    assert.ok(Math.abs(after.s - 3700) < 1);
+  });
+
+  test('a bare finished flag (the TV mark button) is a mark, not a finish', async () => {
+    await sendJson(server.baseUrl, 'POST', '/progress/seed-00002', adminToken, { isFinished: 1 });
+    const { body } = await getJson(server.baseUrl, '/stats/breakdown?period=all&userId=me', adminToken);
+    const row = body.rows.find((r) => r.itemId === 'seed-00002');
+    assert.equal(row?.finishes || 0, 0);
+  });
+
+  test('the dashboard layout is stored per board and checked', async () => {
+    const ok = await sendJson(server.baseUrl, 'PATCH', '/users/preferences', viewerToken, { statsLayout: { me: { hidden: ['calendar'], order: ['tiles', 'activity'] } } });
+    assert.equal(ok.status, 200);
+    assert.deepEqual(ok.body.preferences.statsLayout.me.hidden, ['calendar']);
+    for (const bad of [{ other: {} }, { me: { hidden: 'calendar' } }, { me: { hidden: ['<b>'] } }, { me: { extra: [] } }, []]) {
+      assert.equal((await sendJson(server.baseUrl, 'PATCH', '/users/preferences', viewerToken, { statsLayout: bad })).status, 400, JSON.stringify(bad));
+    }
   });
 });
 

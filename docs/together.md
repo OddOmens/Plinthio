@@ -156,8 +156,16 @@ hours watched (movies, shows, anime), hours listened (audiobooks), reading time 
   and the whole server's total. Cards move on by themselves; press and hold (or the pause
   button, or Space) to stop, tap the left side to go back, or use the arrow keys. With
   reduced motion turned on in your system, cards wait for you and nothing animates.
-- **Stats** (account menu → **Stats**, or `/stats`; also Settings → Stats) has the same figures for any year, month or all time, with charts by
-  month, day and hour of the day, and top lists.
+- **Stats** (account menu → **Stats**, or `/stats`; also Settings → Stats) is a dashboard
+  of the same figures for any day, month, year, date range or all time. Quick picks (Today,
+  Last 7 days, Last 30 days, This month, This year, All time) and the arrows beside the date
+  step through periods; clicking a bar or a day in a chart opens that month or day. The
+  period stays in the address, so a reload or a shared link keeps it.
+- **Customize** (on the Stats bar) shows, hides and reorders the modules: overview, time by
+  day or month, every day, by type, highlights (streaks, biggest day, first play), time of
+  day, day of the week, the top lists, titles played again, everything played, the whole
+  server and the comparison. The eye on a module hides it too. The layout is saved to your
+  account, so it's the same on every device; Admin → Stats keeps its own.
 - **Admin → Stats** shows the whole server and every account's totals; pick a person to see
   their stats.
 - **Everything played** (under the charts in both) lists every title in the period with its
@@ -173,7 +181,8 @@ far ahead isn't time spent. Audiobook time is divided by the speed you listen at
 your time, not the book's. Reading time is the time between page turns, up to five minutes
 each, so a reader left open doesn't count as hours. KOReader and Mihon don't send reading
 time, so it's estimated from pages. **Mark as finished** and **mark read** buttons don't add
-time, and only count as a finish when the title was at least half done.
+time, and only count as a finish when the title was at least half done. Play saved while
+offline (downloads) counts when the connection returns, at the time it was played.
 
 History starts when you update to the version with Recap. On that first start Plinthio
 estimates the past from saved progress and older viewing sessions; those figures are marked

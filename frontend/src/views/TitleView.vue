@@ -1211,7 +1211,7 @@
           <span class="text-xs font-medium text-foreground">{{ $t('title.skip.through') }}</span>
           <select
             v-model="skipThroughId"
-            class="h-10 px-3 rounded-lg border border-border bg-background text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/40"
+            class="field h-10 text-sm"
           >
             <option v-for="v in orderedVolumes" :key="v.id" :value="v.id">{{ volumeLabel(v) }}{{ v.title && v.volume != null ? ` — ${v.title}` : '' }}</option>
           </select>

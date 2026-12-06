@@ -147,6 +147,18 @@ function position(value) {
 }
 const MAX_CFI = 2000;
 
+// A save made offline and sent later (frontend utils/offlineQueue.js) says when the play
+// happened: playedFrom / playedTo, ms since the epoch. Only the last 30 days, never ahead.
+const MAX_OFFLINE_MS = 30 * 86400000;
+function offlineWindow(body) {
+  const from = Number(body.playedFrom);
+  const to = Number(body.playedTo);
+  const now = Date.now();
+  if (!Number.isFinite(from) || !Number.isFinite(to) || from > to) return null;
+  if (to > now + 60000 || from < now - MAX_OFFLINE_MS) return null;
+  return { from, to: Math.min(to, now) };
+}
+
 // Only for a title the account may see, so made-up ids can't fill the database.
 router.post('/:itemId', handle(async (req, res) => {
   const userId = req.user.id;
@@ -172,8 +184,13 @@ router.post('/:itemId', handle(async (req, res) => {
     isFinished = req.body.isFinished ? 1 : 0;
     if (req.body.progressPercent !== undefined) {
       percent = Math.min(100, Math.max(0, Number(req.body.progressPercent) || 0));
-    } else {
-      percent = isFinished ? 100 : 0;
+    } else if (isFinished) {
+      percent = 100;
+    } else if (duration && duration > 0) {
+      // The audio player always sends isFinished: 0 with its position.
+      percent = Math.min(100, Math.round((currentTime / duration) * 100));
+    } else if (totalPages && totalPages > 0) {
+      percent = Math.min(100, Math.round((currentPage / totalPages) * 100));
     }
   } else if (duration && duration > 0) {
     percent = Math.min(100, Math.round((currentTime / duration) * 100));
@@ -213,8 +230,10 @@ router.post('/:itemId', handle(async (req, res) => {
     playbackRate
   ]);
 
-  // The mark buttons send mark: true, so jumping to the end isn't counted as play.
-  await recordProgressChanges(db, snap, { source: req.body.mark ? 'manual' : 'player' });
+  // The mark buttons send mark: true, so jumping to the end isn't counted as play. A bare
+  // isFinished with no position (the TV app's mark button) is a mark too.
+  const bareMark = req.body.isFinished !== undefined && req.body.currentTime === undefined && req.body.currentPage === undefined;
+  await recordProgressChanges(db, snap, { source: req.body.mark || bareMark ? 'manual' : 'player', played: offlineWindow(req.body) });
   res.json({ message: 'Progress saved', progressPercent: percent, isFinished });
 }));
 

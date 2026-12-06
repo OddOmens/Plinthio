@@ -10,7 +10,23 @@
     "month": "月",
     "all": "全部时间",
     "whichYear": "选择年份",
-    "whichMonth": "选择月份"
+    "whichMonth": "选择月份",
+    "day": "日",
+    "range": "范围",
+    "previous": "上一个",
+    "next": "下一个",
+    "whichDay": "选择日期",
+    "from": "从",
+    "to": "到",
+    "quick": "快速选择",
+    "presets": {
+      "today": "今天",
+      "last7": "最近 7 天",
+      "last30": "最近 30 天",
+      "thisMonth": "本月",
+      "thisYear": "今年",
+      "all": "全部时间"
+    }
   },
   "units": {
     "hours": {
@@ -42,11 +58,12 @@
     "pages": "已读页数",
     "finished": "已完成",
     "activeDays": "活跃天数",
-    "streak": "最长连续天数"
+    "streak": "最长连续天数",
+    "total": "总时长"
   },
   "charts": {
     "byMonth": "按月",
-    "byMonthDesc": "每个月花的时间，按你在做什么分开显示。",
+    "byMonthDesc": "每个月花的时间，按你在做什么分开显示。点击某个月即可打开。",
     "byHour": "一天中的时段",
     "byHourDesc": "这些时间发生在什么时候，按你的时区显示。",
     "calendar": "每一天",
@@ -56,7 +73,12 @@
     "noPlay": "没有播放",
     "tableCaption": "每月小时数",
     "month": "月份",
-    "total": "合计"
+    "total": "合计",
+    "byDay": "按天",
+    "byDayDesc": "每天花的时间，按你在做什么分开显示。点击某一天即可打开。",
+    "byWeekdayDesc": "一周中哪几天花的时间最多。",
+    "day": "日期",
+    "tableCaptionDays": "每天小时数"
   },
   "top": {
     "title": "最爱",
@@ -196,5 +218,58 @@
     "notInLibrary": "已不在媒体库中",
     "empty": "这段时间没有匹配的内容。",
     "showing": "{from}–{to}，共 {total}"
-  }
+  },
+  "board": {
+    "customize": "自定义",
+    "done": "完成",
+    "customizeTitle": "自定义你的统计",
+    "customizeDesc": "选择显示哪些模块以及它们的顺序。保存在你的账户中。",
+    "reset": "重置",
+    "notNow": "这段时间没有可显示的内容",
+    "moveUp": "上移 {name}",
+    "moveDown": "下移 {name}",
+    "hide": "隐藏",
+    "hideNamed": "隐藏 {name}",
+    "allHidden": "所有模块都已隐藏。点击“自定义”来显示一些模块。"
+  },
+  "modules": {
+    "overview": "概览",
+    "activity": "随时间变化",
+    "calendar": "每一天",
+    "types": "按类型",
+    "highlights": "亮点",
+    "hours": "一天中的时段",
+    "weekdays": "星期",
+    "topTitles": "播放最多",
+    "topShows": "热门剧集",
+    "topMovies": "热门电影",
+    "topAudiobooks": "热门有声书",
+    "topBooks": "热门图书",
+    "topManga": "热门漫画",
+    "topAuthors": "热门作者",
+    "topGenres": "热门类型",
+    "replays": "再次播放",
+    "history": "全部播放记录",
+    "server": "整个服务器",
+    "compare": "与他人比较",
+    "people": "用户"
+  },
+  "types": {
+    "desc": "每种作品的时长、页数和完成数。",
+    "finished": {
+      "other": "完成 {value} 部"
+    }
+  },
+  "highlights": {
+    "currentStreak": "当前连续天数",
+    "longestStreak": "最长连续天数",
+    "biggestDay": "最多的一天",
+    "titles": "播放的作品",
+    "first": "首次播放",
+    "people": "活跃用户"
+  },
+  "replays": {
+    "desc": "这段时间内完成不止一次的作品。"
+  },
+  "emptyPeriod": "这段时间没有播放任何内容。试试其他日期或更长的时间段。"
 }

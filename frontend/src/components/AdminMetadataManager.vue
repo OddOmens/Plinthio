@@ -87,7 +87,7 @@
         <select
           v-model="selectedLibraryId"
           @change="fetchItems"
-          class="bg-background border border-border rounded-lg px-2.5 py-1.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+          class="field w-auto"
         >
           <option value="">{{ $t('metadata.manager.filters.allLibraries') }}</option>
           <option v-for="lib in libraries" :key="lib.id" :value="lib.id">
@@ -98,7 +98,7 @@
         <select
           v-model="selectedMediaType"
           @change="fetchItems"
-          class="bg-background border border-border rounded-lg px-2.5 py-1.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+          class="field w-auto"
         >
           <option value="">{{ $t('metadata.manager.filters.allMediaTypes') }}</option>
           <option value="movie">{{ $t('common.mediaTypes.movie') }}</option>

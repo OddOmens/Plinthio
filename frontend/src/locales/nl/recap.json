@@ -10,7 +10,23 @@
     "month": "Maand",
     "all": "Altijd",
     "whichYear": "Welk jaar",
-    "whichMonth": "Welke maand"
+    "whichMonth": "Welke maand",
+    "day": "Dag",
+    "range": "Bereik",
+    "previous": "Vorige",
+    "next": "Volgende",
+    "whichDay": "Welke dag",
+    "from": "Van",
+    "to": "Tot",
+    "quick": "Snelkeuze",
+    "presets": {
+      "today": "Vandaag",
+      "last7": "Laatste 7 dagen",
+      "last30": "Laatste 30 dagen",
+      "thisMonth": "Deze maand",
+      "thisYear": "Dit jaar",
+      "all": "Altijd"
+    }
   },
   "units": {
     "hours": {
@@ -49,11 +65,12 @@
     "pages": "Pagina's gelezen",
     "finished": "Afgerond",
     "activeDays": "Actieve dagen",
-    "streak": "Langste reeks"
+    "streak": "Langste reeks",
+    "total": "Totale tijd"
   },
   "charts": {
     "byMonth": "Per maand",
-    "byMonthDesc": "Tijd per maand, verdeeld naar wat je deed.",
+    "byMonthDesc": "Tijd per maand, verdeeld naar wat je deed. Klik op een maand om die te openen.",
     "byHour": "Tijd van de dag",
     "byHourDesc": "Wanneer die uren waren, in jouw tijdzone.",
     "calendar": "Elke dag",
@@ -63,7 +80,12 @@
     "noPlay": "Niets afgespeeld",
     "tableCaption": "Uren per maand",
     "month": "Maand",
-    "total": "Totaal"
+    "total": "Totaal",
+    "byDay": "Per dag",
+    "byDayDesc": "Tijd per dag, verdeeld naar wat je deed. Klik op een dag om die te openen.",
+    "byWeekdayDesc": "Op welke dagen van de week de meeste tijd zit.",
+    "day": "Dag",
+    "tableCaptionDays": "Uren per dag"
   },
   "top": {
     "title": "Favorieten",
@@ -205,5 +227,59 @@
     "notInLibrary": "Niet meer in de bibliotheek",
     "empty": "Niets gevonden in deze periode.",
     "showing": "{from}–{to} van {total}"
-  }
+  },
+  "board": {
+    "customize": "Aanpassen",
+    "done": "Klaar",
+    "customizeTitle": "Je statistieken aanpassen",
+    "customizeDesc": "Kies welke modules je ziet en in welke volgorde. Wordt opgeslagen in je account.",
+    "reset": "Herstellen",
+    "notNow": "Niets te tonen voor deze periode",
+    "moveUp": "{name} omhoog",
+    "moveDown": "{name} omlaag",
+    "hide": "Verbergen",
+    "hideNamed": "{name} verbergen",
+    "allHidden": "Alle modules zijn verborgen. Kies Aanpassen om er een paar te tonen."
+  },
+  "modules": {
+    "overview": "Overzicht",
+    "activity": "In de tijd",
+    "calendar": "Elke dag",
+    "types": "Per type",
+    "highlights": "Hoogtepunten",
+    "hours": "Tijd van de dag",
+    "weekdays": "Dag van de week",
+    "topTitles": "Meest afgespeeld",
+    "topShows": "Topseries",
+    "topMovies": "Topfilms",
+    "topAudiobooks": "Topluisterboeken",
+    "topBooks": "Topboeken",
+    "topManga": "Top manga & strips",
+    "topAuthors": "Topauteurs",
+    "topGenres": "Topgenres",
+    "replays": "Opnieuw afgespeeld",
+    "history": "Alles wat is afgespeeld",
+    "server": "De hele server",
+    "compare": "Vergeleken met anderen",
+    "people": "Mensen"
+  },
+  "types": {
+    "desc": "Tijd, pagina's en afgeronde titels per soort.",
+    "finished": {
+      "one": "{value} afgerond",
+      "other": "{value} afgerond"
+    }
+  },
+  "highlights": {
+    "currentStreak": "Huidige reeks",
+    "longestStreak": "Langste reeks",
+    "biggestDay": "Drukste dag",
+    "titles": "Afgespeelde titels",
+    "first": "Eerste keer afgespeeld",
+    "people": "Actieve mensen"
+  },
+  "replays": {
+    "desc": "Titels die in deze periode meer dan eens zijn afgerond."
+  },
+  "emptyPeriod": "Niets afgespeeld in deze periode. Probeer een andere datum of een langere periode."
 }

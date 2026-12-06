@@ -192,7 +192,8 @@ router.get('/admin', requireAdmin, handle(async (req, res) => {
 }));
 
 // ─── Recap (play history: services/playHistory.js, services/statsReport.js) ───────────────
-// Query: period=year|month|all, year, month, tz (minutes east of UTC, the viewer's offset).
+// Query: period=day|month|year|range|all, year, month, day, start + end (range, YYYY-MM-DD),
+// tz (minutes east of UTC, the viewer's offset).
 
 // Titles a report may name for this viewer: what they may know about, minus their own hides.
 function titleFilterFor(user) {
@@ -202,9 +203,13 @@ function titleFilterFor(user) {
 
 function readPeriod(req, res) {
   const tz = clampTz(req.query.tz);
-  const period = resolvePeriod({ period: req.query.period || 'year', year: req.query.year, month: req.query.month, tz });
+  const q = req.query;
+  const str = (v) => (typeof v === 'string' ? v : undefined);
+  const period = resolvePeriod({
+    period: str(q.period) || 'year', year: str(q.year), month: str(q.month), day: str(q.day), start: str(q.start), end: str(q.end), tz
+  });
   if (!period) {
-    res.status(400).json({ error: 'period must be year, month or all, with a valid year and month' });
+    res.status(400).json({ error: 'period must be day, month, year, range or all, with a valid date' });
     return null;
   }
   return { tz, period };

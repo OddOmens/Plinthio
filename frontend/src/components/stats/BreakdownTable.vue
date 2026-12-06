@@ -3,6 +3,7 @@
        admins person), sortable, searchable, paged, and downloadable as CSV. -->
   <SettingsCard :title="$t('recap.breakdown.title')" :description="$t('recap.breakdown.description')" flush>
     <template #actions>
+      <slot name="actions" />
       <button type="button" class="btn btn-secondary" :disabled="!total || exporting" @click="exportCsv">
         <Download class="w-3.5 h-3.5" /> {{ $t('recap.breakdown.export') }}
       </button>
@@ -10,11 +11,11 @@
 
     <div class="px-4 sm:px-5 py-3 flex flex-wrap items-center gap-2 border-b border-border">
       <label class="sr-only" for="breakdown-group">{{ $t('recap.breakdown.groupBy') }}</label>
-      <select id="breakdown-group" v-model="group" class="field w-auto h-8 text-xs">
+      <select id="breakdown-group" v-model="group" class="field field-sm w-auto">
         <option v-for="g in groups" :key="g" :value="g">{{ $t(`recap.breakdown.groups.${g}`) }}</option>
       </select>
       <label class="sr-only" for="breakdown-type">{{ $t('recap.breakdown.type') }}</label>
-      <select id="breakdown-type" v-model="type" class="field w-auto h-8 text-xs">
+      <select id="breakdown-type" v-model="type" class="field field-sm w-auto">
         <option value="">{{ $t('recap.breakdown.allTypes') }}</option>
         <option v-for="ty in MEDIA_TYPE_ORDER" :key="ty" :value="ty">{{ mediaTypeLabel(ty) }}</option>
       </select>
@@ -132,7 +133,7 @@ import { periodParams, hoursText, countText } from '../../utils/recap';
 import SettingsCard from '../settings/SettingsCard.vue';
 
 const props = defineProps({
-  // { period, year, month } as from PeriodPicker.
+  // As from PeriodPicker (utils/recap.js periodParams).
   period: { type: Object, required: true },
   // Admin only: '' = everyone, or an account id.
   userId: { type: String, default: '' },

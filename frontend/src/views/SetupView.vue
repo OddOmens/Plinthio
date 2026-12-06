@@ -202,11 +202,11 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pr-7">
               <div>
                 <label class="block text-xs font-medium mb-1">{{ $t('setup.libraries.name') }}</label>
-                <input v-model="lib.name" type="text" :placeholder="$t('setup.libraries.namePlaceholder')" class="w-full h-10 bg-background border border-border rounded-lg px-3 text-sm focus:outline-none focus:ring-1 focus:ring-ring" />
+                <input v-model="lib.name" type="text" :placeholder="$t('setup.libraries.namePlaceholder')" class="field h-10 text-sm" />
               </div>
               <div>
                 <label class="block text-xs font-medium mb-1">{{ $t('setup.libraries.type') }}</label>
-                <select v-model="lib.type" class="w-full h-10 bg-background border border-border rounded-lg px-3 text-sm focus:outline-none focus:ring-1 focus:ring-ring">
+                <select v-model="lib.type" class="field h-10 text-sm">
                   <option v-for="type in LIBRARY_TYPES" :key="type" :value="type">{{ $t(`setup.libraries.types.${type}`) }}</option>
                 </select>
               </div>
@@ -231,18 +231,18 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pr-7">
               <div>
                 <label class="block text-xs font-medium mb-1">{{ $t('common.username') }}</label>
-                <input v-model="member.username" type="text" :placeholder="$t('setup.household.usernamePlaceholder')" autocomplete="off" class="w-full h-10 bg-background border border-border rounded-lg px-3 text-sm focus:outline-none focus:ring-1 focus:ring-ring" />
+                <input v-model="member.username" type="text" :placeholder="$t('setup.household.usernamePlaceholder')" autocomplete="off" class="field h-10 text-sm" />
               </div>
               <div>
                 <label class="block text-xs font-medium mb-1">{{ $t('setup.household.role') }}</label>
-                <select v-model="member.role" class="w-full h-10 bg-background border border-border rounded-lg px-3 text-sm focus:outline-none focus:ring-1 focus:ring-ring">
+                <select v-model="member.role" class="field h-10 text-sm">
                   <option v-for="role in ['viewer', 'editor', 'admin']" :key="role" :value="role">{{ $t(`setup.household.roles.${role}`) }}</option>
                 </select>
               </div>
             </div>
             <div class="pr-7">
               <label class="block text-xs font-medium mb-1">{{ $t('setup.household.password') }}</label>
-              <input v-model="member.password" type="password" autocomplete="new-password" :placeholder="$t('setup.household.passwordPlaceholder')" class="w-full h-10 bg-background border border-border rounded-lg px-3 text-sm focus:outline-none focus:ring-1 focus:ring-ring" />
+              <input v-model="member.password" type="password" autocomplete="new-password" :placeholder="$t('setup.household.passwordPlaceholder')" class="field h-10 text-sm" />
               <p v-if="member.password && member.password.length < 8" class="text-xs text-amber-500 mt-1">
                 {{ $t('setup.household.tooShort') }}
               </p>

@@ -10,7 +10,23 @@
     "month": "Mois",
     "all": "Depuis toujours",
     "whichYear": "Quelle année",
-    "whichMonth": "Quel mois"
+    "whichMonth": "Quel mois",
+    "day": "Jour",
+    "range": "Plage",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "whichDay": "Quel jour",
+    "from": "Du",
+    "to": "Au",
+    "quick": "Raccourcis",
+    "presets": {
+      "today": "Aujourd'hui",
+      "last7": "7 derniers jours",
+      "last30": "30 derniers jours",
+      "thisMonth": "Ce mois-ci",
+      "thisYear": "Cette année",
+      "all": "Depuis toujours"
+    }
   },
   "units": {
     "hours": {
@@ -49,11 +65,12 @@
     "pages": "Pages lues",
     "finished": "Terminés",
     "activeDays": "Jours actifs",
-    "streak": "Plus longue série"
+    "streak": "Plus longue série",
+    "total": "Temps total"
   },
   "charts": {
     "byMonth": "Par mois",
-    "byMonthDesc": "Le temps passé chaque mois, selon ce que vous faisiez.",
+    "byMonthDesc": "Le temps passé chaque mois, selon ce que vous faisiez. Cliquez sur un mois pour l'ouvrir.",
     "byHour": "Moment de la journée",
     "byHourDesc": "Quand ces heures ont eu lieu, dans votre fuseau horaire.",
     "calendar": "Chaque jour",
@@ -63,7 +80,12 @@
     "noPlay": "Aucune lecture",
     "tableCaption": "Heures par mois",
     "month": "Mois",
-    "total": "Total"
+    "total": "Total",
+    "byDay": "Par jour",
+    "byDayDesc": "Le temps passé chaque jour, selon ce que vous faisiez. Cliquez sur un jour pour l'ouvrir.",
+    "byWeekdayDesc": "Les jours de la semaine qui comptent le plus de temps.",
+    "day": "Jour",
+    "tableCaptionDays": "Heures par jour"
   },
   "top": {
     "title": "Vos favoris",
@@ -205,5 +227,59 @@
     "notInLibrary": "N'est plus dans la bibliothèque",
     "empty": "Aucun résultat sur cette période.",
     "showing": "{from}–{to} sur {total}"
-  }
+  },
+  "board": {
+    "customize": "Personnaliser",
+    "done": "Terminé",
+    "customizeTitle": "Personnaliser vos statistiques",
+    "customizeDesc": "Choisissez les modules affichés et leur ordre. Enregistré dans votre compte.",
+    "reset": "Réinitialiser",
+    "notNow": "Rien à afficher pour cette période",
+    "moveUp": "Monter {name}",
+    "moveDown": "Descendre {name}",
+    "hide": "Masquer",
+    "hideNamed": "Masquer {name}",
+    "allHidden": "Tous les modules sont masqués. Choisissez Personnaliser pour en afficher."
+  },
+  "modules": {
+    "overview": "Vue d'ensemble",
+    "activity": "Au fil du temps",
+    "calendar": "Chaque jour",
+    "types": "Par type",
+    "highlights": "Temps forts",
+    "hours": "Moment de la journée",
+    "weekdays": "Jour de la semaine",
+    "topTitles": "Les plus consultés",
+    "topShows": "Top séries",
+    "topMovies": "Top films",
+    "topAudiobooks": "Top livres audio",
+    "topBooks": "Top livres",
+    "topManga": "Top mangas et BD",
+    "topAuthors": "Top auteurs",
+    "topGenres": "Top genres",
+    "replays": "Terminés plusieurs fois",
+    "history": "Tout l'historique",
+    "server": "Tout le serveur",
+    "compare": "Comparé aux autres",
+    "people": "Personnes"
+  },
+  "types": {
+    "desc": "Temps, pages et titres terminés pour chaque type de titre.",
+    "finished": {
+      "one": "{value} terminé",
+      "other": "{value} terminés"
+    }
+  },
+  "highlights": {
+    "currentStreak": "Série en cours",
+    "longestStreak": "Plus longue série",
+    "biggestDay": "Jour record",
+    "titles": "Titres consultés",
+    "first": "Première lecture",
+    "people": "Personnes actives"
+  },
+  "replays": {
+    "desc": "Titres terminés plus d'une fois sur cette période."
+  },
+  "emptyPeriod": "Rien sur cette période. Essayez une autre date ou une période plus longue."
 }

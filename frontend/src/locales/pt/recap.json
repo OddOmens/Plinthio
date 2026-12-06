@@ -10,7 +10,23 @@
     "month": "Mês",
     "all": "Desde sempre",
     "whichYear": "Qual ano",
-    "whichMonth": "Qual mês"
+    "whichMonth": "Qual mês",
+    "day": "Dia",
+    "range": "Intervalo",
+    "previous": "Anterior",
+    "next": "Próximo",
+    "whichDay": "Qual dia",
+    "from": "De",
+    "to": "Até",
+    "quick": "Atalhos",
+    "presets": {
+      "today": "Hoje",
+      "last7": "Últimos 7 dias",
+      "last30": "Últimos 30 dias",
+      "thisMonth": "Este mês",
+      "thisYear": "Este ano",
+      "all": "Desde sempre"
+    }
   },
   "units": {
     "hours": {
@@ -49,11 +65,12 @@
     "pages": "Páginas lidas",
     "finished": "Concluídos",
     "activeDays": "Dias ativos",
-    "streak": "Maior sequência"
+    "streak": "Maior sequência",
+    "total": "Tempo total"
   },
   "charts": {
     "byMonth": "Por mês",
-    "byMonthDesc": "Tempo de cada mês, pelo que você estava fazendo.",
+    "byMonthDesc": "Tempo de cada mês, pelo que você estava fazendo. Clique em um mês para abri-lo.",
     "byHour": "Hora do dia",
     "byHourDesc": "Quando essas horas aconteceram, no seu fuso horário.",
     "calendar": "Todos os dias",
@@ -63,7 +80,12 @@
     "noPlay": "Nada reproduzido",
     "tableCaption": "Horas por mês",
     "month": "Mês",
-    "total": "Total"
+    "total": "Total",
+    "byDay": "Por dia",
+    "byDayDesc": "Tempo de cada dia, pelo que você estava fazendo. Clique em um dia para abri-lo.",
+    "byWeekdayDesc": "Quais dias da semana recebem mais tempo.",
+    "day": "Dia",
+    "tableCaptionDays": "Horas por dia"
   },
   "top": {
     "title": "Destaques",
@@ -205,5 +227,59 @@
     "notInLibrary": "Não está mais na biblioteca",
     "empty": "Nada corresponde neste período.",
     "showing": "{from}–{to} de {total}"
-  }
+  },
+  "board": {
+    "customize": "Personalizar",
+    "done": "Concluir",
+    "customizeTitle": "Personalize suas estatísticas",
+    "customizeDesc": "Escolha quais módulos aparecem e em que ordem. Salvo na sua conta.",
+    "reset": "Redefinir",
+    "notNow": "Nada para mostrar neste período",
+    "moveUp": "Mover {name} para cima",
+    "moveDown": "Mover {name} para baixo",
+    "hide": "Ocultar",
+    "hideNamed": "Ocultar {name}",
+    "allHidden": "Todos os módulos estão ocultos. Escolha Personalizar para mostrar alguns."
+  },
+  "modules": {
+    "overview": "Visão geral",
+    "activity": "Ao longo do tempo",
+    "calendar": "Todos os dias",
+    "types": "Por tipo",
+    "highlights": "Marcos",
+    "hours": "Hora do dia",
+    "weekdays": "Dia da semana",
+    "topTitles": "Mais reproduzidos",
+    "topShows": "Séries mais assistidas",
+    "topMovies": "Filmes mais assistidos",
+    "topAudiobooks": "Audiolivros mais ouvidos",
+    "topBooks": "Livros mais lidos",
+    "topManga": "Mangás e quadrinhos mais lidos",
+    "topAuthors": "Autores principais",
+    "topGenres": "Gêneros principais",
+    "replays": "Reproduzidos de novo",
+    "history": "Tudo o que foi reproduzido",
+    "server": "O servidor inteiro",
+    "compare": "Comparado com outros",
+    "people": "Pessoas"
+  },
+  "types": {
+    "desc": "Tempo, páginas e títulos concluídos de cada tipo.",
+    "finished": {
+      "one": "{value} concluído",
+      "other": "{value} concluídos"
+    }
+  },
+  "highlights": {
+    "currentStreak": "Sequência atual",
+    "longestStreak": "Maior sequência",
+    "biggestDay": "Dia mais ativo",
+    "titles": "Títulos reproduzidos",
+    "first": "Primeira reprodução",
+    "people": "Pessoas ativas"
+  },
+  "replays": {
+    "desc": "Títulos concluídos mais de uma vez neste período."
+  },
+  "emptyPeriod": "Nada reproduzido neste período. Tente outra data ou um período mais longo."
 }

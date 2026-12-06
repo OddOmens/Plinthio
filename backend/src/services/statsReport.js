@@ -24,24 +24,61 @@ function localToUtc(y, m, d, tz) {
   return new Date(ms).toISOString().slice(0, 19).replace('T', ' ');
 }
 
-// period: 'year' | 'month' | 'all'. Returns null for a malformed request.
-export function resolvePeriod({ period = 'year', year, month, tz = 0 } = {}, now = new Date()) {
+const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+// 'YYYY-MM-DD' → [y, m, d] for a real calendar date, else null.
+function parseDate(value) {
+  const m = DATE_RE.exec(String(value || ''));
+  if (!m) return null;
+  const [y, mo, d] = m.slice(1).map(Number);
+  const t = new Date(Date.UTC(y, mo - 1, d));
+  if (y < 1970 || t.getUTCFullYear() !== y || t.getUTCMonth() !== mo - 1 || t.getUTCDate() !== d) return null;
+  return [y, mo, d];
+}
+const isoDate = (y, m, d) => new Date(Date.UTC(y, m - 1, d)).toISOString().slice(0, 10);
+// The longest custom range: about ten years.
+const MAX_RANGE_DAYS = 3700;
+
+// period: 'year' | 'month' | 'day' | 'range' | 'all'. Returns null for a malformed request.
+//   day: year, month, day; range: start and end ('YYYY-MM-DD', local, both included).
+// Every kind carries fromDate/toDate (local, inclusive) except 'all'.
+export function resolvePeriod({ period = 'year', year, month, day, start, end, tz = 0 } = {}, now = new Date()) {
   const localNow = new Date(now.getTime() + tz * 60000);
   const thisYear = localNow.getUTCFullYear();
   if (period === 'all') {
     return { kind: 'all', from: '0000-01-01 00:00:00', to: '9999-12-31 23:59:59', label: 'all' };
   }
+  if (period === 'range') {
+    const a = parseDate(start);
+    const b = parseDate(end);
+    if (!a || !b) return null;
+    const days = (Date.UTC(b[0], b[1] - 1, b[2]) - Date.UTC(a[0], a[1] - 1, a[2])) / 86400000;
+    if (days < 0 || days > MAX_RANGE_DAYS) return null;
+    return {
+      kind: 'range', fromDate: isoDate(...a), toDate: isoDate(...b), days: days + 1,
+      from: localToUtc(a[0], a[1], a[2], tz), to: localToUtc(b[0], b[1], b[2] + 1, tz),
+      label: `${isoDate(...a)}..${isoDate(...b)}`
+    };
+  }
   const y = year === undefined || year === '' ? thisYear : Number(year);
   if (!Number.isInteger(y) || y < 1970 || y > 9999) return null;
-  if (period === 'month') {
+  if (period === 'month' || period === 'day') {
     const m = month === undefined || month === '' ? localNow.getUTCMonth() + 1 : Number(month);
     if (!Number.isInteger(m) || m < 1 || m > 12) return null;
-    const ny = m === 12 ? y + 1 : y;
-    const nm = m === 12 ? 1 : m + 1;
-    return { kind: 'month', year: y, month: m, from: localToUtc(y, m, 1, tz), to: localToUtc(ny, nm, 1, tz), label: `${y}-${pad(m)}` };
+    const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    if (period === 'day') {
+      const d = day === undefined || day === '' ? localNow.getUTCDate() : Number(day);
+      if (!Number.isInteger(d) || d < 1 || d > last) return null;
+      const date = isoDate(y, m, d);
+      return { kind: 'day', year: y, month: m, day: d, fromDate: date, toDate: date, days: 1, from: localToUtc(y, m, d, tz), to: localToUtc(y, m, d + 1, tz), label: date };
+    }
+    return {
+      kind: 'month', year: y, month: m, fromDate: isoDate(y, m, 1), toDate: isoDate(y, m, last), days: last,
+      from: localToUtc(y, m, 1, tz), to: localToUtc(y, m + 1, 1, tz), label: `${y}-${pad(m)}`
+    };
   }
   if (period !== 'year') return null;
-  return { kind: 'year', year: y, from: localToUtc(y, 1, 1, tz), to: localToUtc(y + 1, 1, 1, tz), label: String(y) };
+  const days = (Date.UTC(y + 1, 0, 1) - Date.UTC(y, 0, 1)) / 86400000;
+  return { kind: 'year', year: y, fromDate: `${y}-01-01`, toDate: `${y}-12-31`, days, from: localToUtc(y, 1, 1, tz), to: localToUtc(y + 1, 1, 1, tz), label: String(y) };
 }
 
 function userFilter(userIds, alias) {
@@ -187,17 +224,19 @@ export async function buildReport(db, { userIds = null, period, tz = 0, titleFil
   for (const r of dayRows) {
     const cat = CATEGORY[r.media_type];
     if (!cat) continue;
-    if (!dayMap.has(r.day)) dayMap.set(r.day, { date: r.day, seconds: 0, pages: 0 });
+    if (!dayMap.has(r.day)) dayMap.set(r.day, { date: r.day, seconds: 0, pages: 0, ...emptyCats() });
     const d = dayMap.get(r.day);
     d.seconds += r.seconds || 0;
     d.pages += r.pages || 0;
+    d[cat] += r.seconds || 0;
     const m = r.day.slice(0, 7);
     if (!monthMap.has(m)) monthMap.set(m, { month: m, ...emptyCats(), pages: 0 });
     const mm = monthMap.get(m);
     mm[cat] += r.seconds || 0;
     mm.pages += r.pages || 0;
   }
-  const days = [...dayMap.values()].map((d) => ({ ...d, seconds: Math.round(d.seconds) })).sort((a, b) => a.date.localeCompare(b.date));
+  const days = [...dayMap.values()]
+    .map((d) => ({ ...d, seconds: Math.round(d.seconds), watch: Math.round(d.watch), listen: Math.round(d.listen), read: Math.round(d.read) })).sort((a, b) => a.date.localeCompare(b.date));
 
   let months;
   if (period.kind === 'year') {

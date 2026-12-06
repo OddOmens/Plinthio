@@ -6,11 +6,110 @@ import { t, n, d } from '../i18n';
 // The viewer's offset in minutes east of UTC; the server buckets days and hours with it.
 export const tzOffset = () => -new Date().getTimezoneOffset();
 
-export function periodParams({ period = 'year', year, month } = {}) {
+// A period is { period: 'day' | 'month' | 'year' | 'range' | 'all', year, month, day, start, end }
+// (start / end: 'YYYY-MM-DD', for a range). Dates are the viewer's local calendar.
+export function periodParams({ period = 'year', year, month, day, start, end } = {}) {
   const params = { period, tz: tzOffset() };
+  if (period === 'range') return { ...params, start, end };
   if (period !== 'all' && year) params.year = year;
-  if (period === 'month' && month) params.month = month;
+  if ((period === 'month' || period === 'day') && month) params.month = month;
+  if (period === 'day' && day) params.day = day;
   return params;
+}
+
+const pad2 = (v) => String(v).padStart(2, '0');
+// Local date → 'YYYY-MM-DD'.
+export const isoDay = (date) => `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
+const fromIso = (s) => {
+  const [y, m, d] = s.split('-').map(Number);
+  return new Date(y, m - 1, d);
+};
+const addDays = (date, days) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+
+export function dayPeriod(date) {
+  return { period: 'day', year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate() };
+}
+
+// Quick picks for the filter bar, newest-first by size.
+export const PRESETS = ['today', 'last7', 'last30', 'thisMonth', 'thisYear', 'all'];
+export function presetPeriod(key, now = new Date()) {
+  const base = { year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() };
+  switch (key) {
+    case 'today': return { ...base, period: 'day' };
+    case 'last7': return { ...base, period: 'range', start: isoDay(addDays(now, -6)), end: isoDay(now) };
+    case 'last30': return { ...base, period: 'range', start: isoDay(addDays(now, -29)), end: isoDay(now) };
+    case 'thisMonth': return { ...base, period: 'month' };
+    case 'all': return { ...base, period: 'all' };
+    default: return { ...base, period: 'year' };
+  }
+}
+
+export function samePeriod(a, b) {
+  if (!a || !b || a.period !== b.period) return false;
+  switch (a.period) {
+    case 'all': return true;
+    case 'range': return a.start === b.start && a.end === b.end;
+    case 'day': return a.year === b.year && a.month === b.month && a.day === b.day;
+    case 'month': return a.year === b.year && a.month === b.month;
+    default: return a.year === b.year;
+  }
+}
+
+// The period before (-1) or after (+1): the previous day, month or year, or a range of the
+// same length just before or after.
+export function shiftPeriod(p, step) {
+  if (p.period === 'day') return { ...p, ...dayPeriod(addDays(new Date(p.year, p.month - 1, p.day), step)) };
+  if (p.period === 'month') {
+    const d = new Date(p.year, p.month - 1 + step, 1);
+    return { ...p, year: d.getFullYear(), month: d.getMonth() + 1 };
+  }
+  if (p.period === 'year') return { ...p, year: p.year + step };
+  if (p.period === 'range' && p.start && p.end) {
+    const len = Math.round((fromIso(p.end) - fromIso(p.start)) / 86400000) + 1;
+    return { ...p, start: isoDay(addDays(fromIso(p.start), len * step)), end: isoDay(addDays(fromIso(p.end), len * step)) };
+  }
+  return p;
+}
+
+// Whether the period reaches past today (so "next" would be all future).
+export function periodEndsAfterToday(p, now = new Date()) {
+  const today = isoDay(now);
+  if (p.period === 'all') return true;
+  if (p.period === 'range') return (p.end || '') >= today;
+  if (p.period === 'day') return isoDay(new Date(p.year, p.month - 1, p.day)) >= today;
+  if (p.period === 'month') return isoDay(new Date(p.year, p.month, 0)) >= today;
+  return p.year >= now.getFullYear();
+}
+
+// The URL query for a period (Stats page), and back.
+export function periodQuery(p) {
+  const q = { period: p.period };
+  if (p.period === 'range') return { ...q, start: p.start, end: p.end };
+  if (p.period !== 'all') q.year = String(p.year);
+  if (p.period === 'month' || p.period === 'day') q.month = String(p.month);
+  if (p.period === 'day') q.day = String(p.day);
+  return q;
+}
+export function periodFromQuery(query, now = new Date()) {
+  const base = presetPeriod('thisYear', now);
+  const kind = query?.period;
+  const int = (v, lo, hi) => {
+    const x = Number(v);
+    return Number.isInteger(x) && x >= lo && x <= hi ? x : null;
+  };
+  const date = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? String(v) : null);
+  if (kind === 'all') return { ...base, period: 'all' };
+  if (kind === 'range') {
+    const start = date(query.start);
+    const end = date(query.end);
+    return start && end && start <= end ? { ...base, period: 'range', start, end } : base;
+  }
+  if (!['day', 'month', 'year'].includes(kind)) return base;
+  const year = int(query.year, 1970, 9999) ?? base.year;
+  const month = int(query.month, 1, 12) ?? base.month;
+  const last = new Date(year, month, 0).getDate();
+  const day = int(query.day, 1, last) ?? Math.min(base.day, last);
+  return { ...base, period: kind, year, month, day };
 }
 
 export async function fetchRecap(period) {
@@ -65,9 +164,21 @@ export function dayName(date) {
   return d(new Date(`${date}T12:00:00Z`), { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
 }
 
+// A server period (report.period, with `kind`) or a picker one (with `period`) as words.
 export function periodLabel(period) {
-  if (!period || period.kind === 'all') return t('recap.period.all');
-  if (period.kind === 'month') return monthName(period.label, true);
+  const kind = period?.kind || period?.period;
+  if (!period || kind === 'all') return t('recap.period.all');
+  if (kind === 'month') return monthName(`${period.year}-${pad2(period.month)}`, true);
+  if (kind === 'day') return d(new Date(Date.UTC(period.year, period.month - 1, period.day, 12)), { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  if (kind === 'range') {
+    const start = period.fromDate || period.start;
+    const end = period.toDate || period.end;
+    if (!start || !end) return '';
+    const opts = { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' };
+    const a = new Date(`${start}T12:00:00Z`);
+    const b = new Date(`${end}T12:00:00Z`);
+    return start === end ? d(a, opts) : `${d(a, opts)} – ${d(b, opts)}`;
+  }
   return String(period.year);
 }
 
