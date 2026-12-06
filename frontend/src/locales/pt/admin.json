@@ -37,6 +37,10 @@
         "label": "Atividade",
         "desc": "Logins e o que está sendo reproduzido"
       },
+      "recap": {
+        "label": "Estatísticas",
+        "desc": "O que cada pessoa reproduziu"
+      },
       "appearance": {
         "label": "Aparência",
         "desc": "Padrões, nome, CSS personalizado"

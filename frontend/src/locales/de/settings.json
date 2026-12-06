@@ -11,6 +11,7 @@
     "appearance": { "label": "Darstellung", "desc": "Farbe, Navigation, Breite, Pausenbildschirm" },
     "shelves": { "label": "Regale", "desc": "Medientypen, Startseite, Ansichten" },
     "hidden": { "label": "Ausgeblendet", "desc": "Ausgeblendete Bibliotheken und Titel" },
+    "recap": { "label": "Statistik", "desc": "Dein Rückblick und was du abgespielt hast" },
     "activity": { "label": "Aktivität", "desc": "Deine Statistiken und Anmeldungen" },
     "apps": { "label": "Apps & API-Schlüssel", "desc": "Mihon, KOReader, OPDS, Skripte" }
   },

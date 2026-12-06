@@ -1,0 +1,158 @@
+{
+  "categories": {
+    "watch": "視聴",
+    "listen": "リスニング",
+    "read": "読書"
+  },
+  "period": {
+    "label": "期間",
+    "year": "年",
+    "month": "月",
+    "all": "全期間",
+    "whichYear": "年を選択",
+    "whichMonth": "月を選択"
+  },
+  "units": {
+    "hours": {
+      "other": "{value} 時間"
+    },
+    "days": {
+      "other": "{value} 日"
+    },
+    "pages": {
+      "other": "{value} ページ"
+    },
+    "times": {
+      "other": "{value} 回"
+    },
+    "titles": {
+      "other": "{value} 作品"
+    }
+  },
+  "tiles": {
+    "watched": "視聴",
+    "listened": "リスニング",
+    "read": "読書",
+    "pages": "読んだページ",
+    "finished": "完了",
+    "activeDays": "利用した日数",
+    "streak": "最長連続日数"
+  },
+  "charts": {
+    "byMonth": "月別",
+    "byMonthDesc": "各月の時間を、何をしていたか別に表示します。",
+    "byHour": "時間帯",
+    "byHourDesc": "その時間がいつだったか（あなたのタイムゾーン）。",
+    "calendar": "毎日",
+    "calendarDesc": "色が濃い日ほど再生が多かった日です。",
+    "less": "少",
+    "more": "多",
+    "noPlay": "再生なし",
+    "tableCaption": "月別の時間",
+    "month": "月",
+    "total": "合計"
+  },
+  "top": {
+    "title": "トップ",
+    "shows": "番組",
+    "movies": "映画",
+    "audiobooks": "オーディオブック",
+    "books": "本",
+    "manga": "マンガ・コミック",
+    "authors": "著者",
+    "genres": "ジャンル",
+    "titles": "よく再生した作品",
+    "finishedTimes": "{count} 回完了"
+  },
+  "estimated": "このうち {percent} は再生履歴の記録が始まる前の分を推定したもので、おおよその値です。",
+  "empty": "この期間にはまだ何も再生していません。何か観たり、聴いたり、読んだりするとここに表示されます。",
+  "failed": "統計を読み込めませんでした。少し待ってからもう一度お試しください。",
+  "settings": {
+    "title": "統計",
+    "description": "観た・聴いた・読んだ量を、年別・月別・全期間で表示します。",
+    "openRecap": "振り返りを開く",
+    "share": "他の人と比べる",
+    "shareDesc": "合計（時間とページ数のみ、作品名は含みません）を、この設定をオンにしたこのサーバーの他の人に公開し、その人たちの合計も見られます。",
+    "compareTitle": "他の人との比較",
+    "compareDesc": "「他の人と比べる」をオンにした人だけが表示されます。",
+    "server": "サーバー全体",
+    "serverDesc": "あなたを含む、このサーバーの全員の合計です。名前は表示されません。"
+  },
+  "admin": {
+    "title": "統計",
+    "description": "サーバーの全員が再生したものと、ユーザーごとの合計です。",
+    "everyone": "全員",
+    "people": "ユーザー",
+    "peopleDesc": "この期間のアカウントごとの合計です。選ぶとその人の統計を表示します。",
+    "person": "ユーザー",
+    "sharing": "共有",
+    "nobody": "この期間に何かを再生した人はいません。"
+  },
+  "story": {
+    "close": "振り返りを閉じる",
+    "next": "次へ",
+    "previous": "前へ",
+    "progress": "カード {current} / {total}",
+    "intro": {
+      "kicker": "{server} でのあなたの {period}",
+      "kickerAll": "{server} でのあなたの時間",
+      "headline": "ライブラリと過ごした時間は {time}。",
+      "sub": "観て、聴いて、読んで、{days} 分です。",
+      "titles": "{titles}にわたって。"
+    },
+    "watch": {
+      "kicker": "スクリーンで",
+      "headline": "{time} 視聴",
+      "finished": "映画 {movies} 本、エピソード {episodes} 話を完了",
+      "top": "よく観た作品"
+    },
+    "listen": {
+      "kicker": "耳で",
+      "headline": "{time} リスニング",
+      "finished": "オーディオブック {count} 冊を完了",
+      "top": "よく聴いた作品"
+    },
+    "read": {
+      "kicker": "ページの上で",
+      "headline": "{pages}をめくりました",
+      "time": "読書時間 {time}",
+      "finished": "本と巻を {count} 冊読了",
+      "top": "よく読んだ作品"
+    },
+    "genres": {
+      "kicker": "あなたの好み",
+      "headline": "何度も戻ってきたのは {genre}"
+    },
+    "rhythm": {
+      "kicker": "あなたのリズム",
+      "busiestMonth": "いちばん多かった月は {month}",
+      "biggestDay": "いちばん多かった日：{date}、{time}",
+      "streak": "最長連続：{days}",
+      "persona": {
+        "morning": "朝型：朝があなたの時間でした",
+        "afternoon": "午後の常連",
+        "evening": "夜にのんびり派",
+        "night": "夜ふかし派：ほとんどが日が暮れてからでした"
+      }
+    },
+    "replays": {
+      "kicker": "リピート",
+      "headline": "何度でも楽しんだ作品"
+    },
+    "server": {
+      "kicker": "{server} の全員",
+      "headline": "みんなで：{time}",
+      "people": "{count} 人が何かを再生しました",
+      "share": "そのうち {percent} があなたです",
+      "compare": "比較をオンにした人の中で"
+    },
+    "summary": {
+      "kicker": "あなたの {period} の振り返り",
+      "kickerAll": "あなたの振り返り",
+      "topTitle": "トップ作品",
+      "topGenre": "トップジャンル"
+    },
+    "first": "最初は：{title}"
+  },
+  "entry": "あなたの振り返り"
+}

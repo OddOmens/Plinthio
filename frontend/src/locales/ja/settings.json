@@ -11,6 +11,7 @@
     "appearance": { "label": "外観", "desc": "カラー、ナビゲーション、幅、一時停止画面" },
     "shelves": { "label": "本棚", "desc": "メディアの種類、開始ページ、表示" },
     "hidden": { "label": "非表示", "desc": "非表示にしたライブラリとタイトル" },
+    "recap": { "label": "統計", "desc": "あなたの振り返りと再生した作品" },
     "activity": { "label": "アクティビティ", "desc": "統計とサインイン履歴" },
     "apps": { "label": "アプリと API キー", "desc": "Mihon、KOReader、OPDS、スクリプト" }
   },

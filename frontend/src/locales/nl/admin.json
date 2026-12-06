@@ -37,6 +37,10 @@
         "label": "Activiteit",
         "desc": "Inlogs en wat er wordt afgespeeld"
       },
+      "recap": {
+        "label": "Statistieken",
+        "desc": "Wat iedereen heeft afgespeeld, per persoon"
+      },
       "appearance": {
         "label": "Uiterlijk",
         "desc": "Standaarden, naam, eigen CSS"

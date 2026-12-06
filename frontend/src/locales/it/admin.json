@@ -37,6 +37,10 @@
         "label": "Attività",
         "desc": "Accessi e cosa si sta riproducendo"
       },
+      "recap": {
+        "label": "Statistiche",
+        "desc": "Cosa ha riprodotto ciascuno, per persona"
+      },
       "appearance": {
         "label": "Aspetto",
         "desc": "Predefiniti, nome, CSS personalizzato"

@@ -1,0 +1,163 @@
+{
+  "categories": {
+    "watch": "Regardé",
+    "listen": "Écouté",
+    "read": "Lu"
+  },
+  "period": {
+    "label": "Période",
+    "year": "Année",
+    "month": "Mois",
+    "all": "Depuis toujours",
+    "whichYear": "Quelle année",
+    "whichMonth": "Quel mois"
+  },
+  "units": {
+    "hours": {
+      "one": "{value} heure",
+      "other": "{value} heures"
+    },
+    "days": {
+      "one": "{value} jour",
+      "other": "{value} jours"
+    },
+    "pages": {
+      "one": "{value} page",
+      "other": "{value} pages"
+    },
+    "times": {
+      "one": "{value} fois",
+      "other": "{value} fois"
+    },
+    "titles": {
+      "one": "{value} titre",
+      "other": "{value} titres"
+    }
+  },
+  "tiles": {
+    "watched": "Regardé",
+    "listened": "Écouté",
+    "read": "Lecture",
+    "pages": "Pages lues",
+    "finished": "Terminés",
+    "activeDays": "Jours actifs",
+    "streak": "Plus longue série"
+  },
+  "charts": {
+    "byMonth": "Par mois",
+    "byMonthDesc": "Le temps passé chaque mois, selon ce que vous faisiez.",
+    "byHour": "Moment de la journée",
+    "byHourDesc": "Quand ces heures ont eu lieu, dans votre fuseau horaire.",
+    "calendar": "Chaque jour",
+    "calendarDesc": "Plus un jour est foncé, plus il y a eu de lecture.",
+    "less": "Moins",
+    "more": "Plus",
+    "noPlay": "Aucune lecture",
+    "tableCaption": "Heures par mois",
+    "month": "Mois",
+    "total": "Total"
+  },
+  "top": {
+    "title": "Vos favoris",
+    "shows": "Séries",
+    "movies": "Films",
+    "audiobooks": "Livres audio",
+    "books": "Livres",
+    "manga": "Mangas et BD",
+    "authors": "Auteurs",
+    "genres": "Genres",
+    "titles": "Les plus consultés",
+    "finishedTimes": "terminé {count}×"
+  },
+  "estimated": "Une partie ({percent}) est estimée à partir de la période avant l'historique de lecture, c'est donc approximatif.",
+  "empty": "Rien pour l'instant sur cette période. Regardez, écoutez ou lisez quelque chose et cela apparaîtra ici.",
+  "failed": "Impossible de charger les statistiques. Réessayez dans un instant.",
+  "settings": {
+    "title": "Statistiques",
+    "description": "Combien vous avez regardé, écouté et lu, par année, par mois ou depuis toujours.",
+    "openRecap": "Ouvrir votre Récap",
+    "share": "Se comparer aux autres",
+    "shareDesc": "Montrez vos totaux (heures et pages, jamais les titres) aux autres personnes de ce serveur qui ont aussi activé cette option, et voyez les leurs.",
+    "compareTitle": "Comparé aux autres",
+    "compareDesc": "Seules les personnes ayant activé « Se comparer aux autres » apparaissent.",
+    "server": "Tout le serveur",
+    "serverDesc": "Tout le monde sur ce serveur, vous compris. Sans noms."
+  },
+  "admin": {
+    "title": "Statistiques",
+    "description": "Ce que tout le monde a regardé, écouté ou lu sur le serveur, et les totaux de chaque personne.",
+    "everyone": "Tout le monde",
+    "people": "Personnes",
+    "peopleDesc": "Totaux de chaque compte sur cette période. Choisissez-en un pour voir ses statistiques.",
+    "person": "Personne",
+    "sharing": "Partage",
+    "nobody": "Personne n'a rien regardé, écouté ni lu sur cette période."
+  },
+  "story": {
+    "close": "Fermer le Récap",
+    "next": "Suivant",
+    "previous": "Précédent",
+    "progress": "Carte {current} sur {total}",
+    "intro": {
+      "kicker": "Votre {period} sur {server}",
+      "kickerAll": "Votre temps sur {server}",
+      "headline": "Vous avez passé {time} avec votre bibliothèque.",
+      "sub": "Soit {days} à regarder, écouter et lire.",
+      "titles": "Sur {titles}."
+    },
+    "watch": {
+      "kicker": "À l'écran",
+      "headline": "{time} regardées",
+      "finished": "{movies} films et {episodes} épisodes terminés",
+      "top": "Vos plus regardés"
+    },
+    "listen": {
+      "kicker": "Dans vos oreilles",
+      "headline": "{time} écoutées",
+      "finished": "{count} livres audio terminés",
+      "top": "Vos plus écoutés"
+    },
+    "read": {
+      "kicker": "Sur le papier",
+      "headline": "{pages} tournées",
+      "time": "{time} de lecture",
+      "finished": "{count} livres et volumes terminés",
+      "top": "Ce que vous avez le plus lu"
+    },
+    "genres": {
+      "kicker": "Vos goûts",
+      "headline": "Vous êtes souvent revenu à {genre}"
+    },
+    "rhythm": {
+      "kicker": "Votre rythme",
+      "busiestMonth": "{month} a été votre plus gros mois",
+      "biggestDay": "Plus grosse journée : {date}, {time}",
+      "streak": "Plus longue série : {days} d'affilée",
+      "persona": {
+        "morning": "Lève-tôt : le matin, c'était votre moment",
+        "afternoon": "Habitué de l'après-midi",
+        "evening": "Détente du soir",
+        "night": "Oiseau de nuit : l'essentiel s'est passé après la tombée de la nuit"
+      }
+    },
+    "replays": {
+      "kicker": "En boucle",
+      "headline": "Ceux dont vous ne vous lassiez pas"
+    },
+    "server": {
+      "kicker": "Tout le monde sur {server}",
+      "headline": "Ensemble : {time}",
+      "people": "{count} personnes ont regardé, écouté ou lu quelque chose",
+      "share": "Vous en représentez {percent}",
+      "compare": "Parmi ceux qui se comparent"
+    },
+    "summary": {
+      "kicker": "Votre Récap {period}",
+      "kickerAll": "Votre Récap",
+      "topTitle": "Titre phare",
+      "topGenre": "Genre phare"
+    },
+    "first": "Pour commencer : {title}"
+  },
+  "entry": "Votre Récap"
+}

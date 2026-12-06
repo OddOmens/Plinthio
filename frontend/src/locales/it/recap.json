@@ -1,0 +1,163 @@
+{
+  "categories": {
+    "watch": "Guardato",
+    "listen": "Ascoltato",
+    "read": "Letto"
+  },
+  "period": {
+    "label": "Periodo",
+    "year": "Anno",
+    "month": "Mese",
+    "all": "Da sempre",
+    "whichYear": "Quale anno",
+    "whichMonth": "Quale mese"
+  },
+  "units": {
+    "hours": {
+      "one": "{value} ora",
+      "other": "{value} ore"
+    },
+    "days": {
+      "one": "{value} giorno",
+      "other": "{value} giorni"
+    },
+    "pages": {
+      "one": "{value} pagina",
+      "other": "{value} pagine"
+    },
+    "times": {
+      "one": "{value} volta",
+      "other": "{value} volte"
+    },
+    "titles": {
+      "one": "{value} titolo",
+      "other": "{value} titoli"
+    }
+  },
+  "tiles": {
+    "watched": "Guardato",
+    "listened": "Ascoltato",
+    "read": "Lettura",
+    "pages": "Pagine lette",
+    "finished": "Completati",
+    "activeDays": "Giorni attivi",
+    "streak": "Serie più lunga"
+  },
+  "charts": {
+    "byMonth": "Per mese",
+    "byMonthDesc": "Il tempo di ogni mese, diviso per quello che stavi facendo.",
+    "byHour": "Ora del giorno",
+    "byHourDesc": "Quando sono passate quelle ore, nel tuo fuso orario.",
+    "calendar": "Ogni giorno",
+    "calendarDesc": "I giorni più scuri hanno avuto più riproduzione.",
+    "less": "Meno",
+    "more": "Più",
+    "noPlay": "Niente riprodotto",
+    "tableCaption": "Ore per mese",
+    "month": "Mese",
+    "total": "Totale"
+  },
+  "top": {
+    "title": "I preferiti",
+    "shows": "Serie",
+    "movies": "Film",
+    "audiobooks": "Audiolibri",
+    "books": "Libri",
+    "manga": "Manga e fumetti",
+    "authors": "Autori",
+    "genres": "Generi",
+    "titles": "I più riprodotti",
+    "finishedTimes": "completato {count}×"
+  },
+  "estimated": "Una parte ({percent}) è stimata dal periodo prima che venisse salvata la cronologia, quindi è approssimativa.",
+  "empty": "Ancora niente in questo periodo. Guarda, ascolta o leggi qualcosa e apparirà qui.",
+  "failed": "Impossibile caricare le statistiche. Riprova tra un attimo.",
+  "settings": {
+    "title": "Statistiche",
+    "description": "Quanto hai guardato, ascoltato e letto, per anno, per mese o da sempre.",
+    "openRecap": "Apri il tuo Riepilogo",
+    "share": "Confronta con gli altri",
+    "shareDesc": "Mostra i tuoi totali (ore e pagine, mai i titoli) agli altri su questo server che l'hanno attivato, e vedi i loro.",
+    "compareTitle": "A confronto con gli altri",
+    "compareDesc": "Sono elencate solo le persone che hanno attivato “Confronta con gli altri”.",
+    "server": "Tutto il server",
+    "serverDesc": "Tutti su questo server insieme, te compreso. Senza nomi."
+  },
+  "admin": {
+    "title": "Statistiche",
+    "description": "Cosa hanno riprodotto tutti sul server e i totali di ogni persona.",
+    "everyone": "Tutti",
+    "people": "Persone",
+    "peopleDesc": "Totali di ogni account in questo periodo. Scegline uno per vedere le sue statistiche.",
+    "person": "Persona",
+    "sharing": "Condivide",
+    "nobody": "Nessuno ha riprodotto niente in questo periodo."
+  },
+  "story": {
+    "close": "Chiudi Riepilogo",
+    "next": "Avanti",
+    "previous": "Indietro",
+    "progress": "Scheda {current} di {total}",
+    "intro": {
+      "kicker": "Il tuo {period} su {server}",
+      "kickerAll": "Il tuo tempo su {server}",
+      "headline": "Hai passato {time} con la tua libreria.",
+      "sub": "Sono {days} tra guardare, ascoltare e leggere.",
+      "titles": "Su {titles}."
+    },
+    "watch": {
+      "kicker": "Sullo schermo",
+      "headline": "{time} di visione",
+      "finished": "{movies} film e {episodes} episodi completati",
+      "top": "I più guardati"
+    },
+    "listen": {
+      "kicker": "Nelle orecchie",
+      "headline": "{time} di ascolto",
+      "finished": "{count} audiolibri completati",
+      "top": "I più ascoltati"
+    },
+    "read": {
+      "kicker": "Sulla pagina",
+      "headline": "{pages} sfogliate",
+      "time": "{time} di lettura",
+      "finished": "{count} libri e volumi completati",
+      "top": "Quello che hai letto di più"
+    },
+    "genres": {
+      "kicker": "I tuoi gusti",
+      "headline": "Sei tornato spesso a {genre}"
+    },
+    "rhythm": {
+      "kicker": "Il tuo ritmo",
+      "busiestMonth": "{month} è stato il tuo mese più intenso",
+      "biggestDay": "Giorno più intenso: {date}, {time}",
+      "streak": "Serie più lunga: {days} di fila",
+      "persona": {
+        "morning": "Mattiniero: il mattino era il tuo momento",
+        "afternoon": "Habitué del pomeriggio",
+        "evening": "Relax serale",
+        "night": "Nottambulo: quasi tutto è successo dopo il tramonto"
+      }
+    },
+    "replays": {
+      "kicker": "A ripetizione",
+      "headline": "Alcuni di cui non ti stancavi mai"
+    },
+    "server": {
+      "kicker": "Tutti su {server}",
+      "headline": "Insieme: {time}",
+      "people": "{count} persone hanno riprodotto qualcosa",
+      "share": "Tu eri il {percent}",
+      "compare": "Tra chi si confronta"
+    },
+    "summary": {
+      "kicker": "Il tuo Riepilogo {period}",
+      "kickerAll": "Il tuo Riepilogo",
+      "topTitle": "Titolo preferito",
+      "topGenre": "Genere preferito"
+    },
+    "first": "Per primo: {title}"
+  },
+  "entry": "Il tuo Riepilogo"
+}

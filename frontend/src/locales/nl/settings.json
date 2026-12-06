@@ -26,6 +26,10 @@
       "label": "Verborgen",
       "desc": "Bibliotheken en titels die je hebt verborgen"
     },
+    "recap": {
+      "label": "Statistieken",
+      "desc": "Je Terugblik en wat je hebt afgespeeld"
+    },
     "activity": {
       "label": "Activiteit",
       "desc": "Je statistieken en aanmeldingen"

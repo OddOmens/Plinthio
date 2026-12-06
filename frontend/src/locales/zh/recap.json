@@ -1,0 +1,158 @@
+{
+  "categories": {
+    "watch": "观看",
+    "listen": "收听",
+    "read": "阅读"
+  },
+  "period": {
+    "label": "时间段",
+    "year": "年",
+    "month": "月",
+    "all": "全部时间",
+    "whichYear": "选择年份",
+    "whichMonth": "选择月份"
+  },
+  "units": {
+    "hours": {
+      "other": "{value} 小时"
+    },
+    "days": {
+      "other": "{value} 天"
+    },
+    "pages": {
+      "other": "{value} 页"
+    },
+    "times": {
+      "other": "{value} 次"
+    },
+    "titles": {
+      "other": "{value} 部作品"
+    }
+  },
+  "tiles": {
+    "watched": "观看",
+    "listened": "收听",
+    "read": "阅读",
+    "pages": "已读页数",
+    "finished": "已完成",
+    "activeDays": "活跃天数",
+    "streak": "最长连续天数"
+  },
+  "charts": {
+    "byMonth": "按月",
+    "byMonthDesc": "每个月花的时间，按你在做什么分开显示。",
+    "byHour": "一天中的时段",
+    "byHourDesc": "这些时间发生在什么时候，按你的时区显示。",
+    "calendar": "每一天",
+    "calendarDesc": "颜色越深，当天播放越多。",
+    "less": "少",
+    "more": "多",
+    "noPlay": "没有播放",
+    "tableCaption": "每月小时数",
+    "month": "月份",
+    "total": "合计"
+  },
+  "top": {
+    "title": "最爱",
+    "shows": "剧集",
+    "movies": "电影",
+    "audiobooks": "有声书",
+    "books": "图书",
+    "manga": "漫画",
+    "authors": "作者",
+    "genres": "类型",
+    "titles": "播放最多",
+    "finishedTimes": "完成 {count} 次"
+  },
+  "estimated": "其中一部分（{percent}）是根据开始记录播放历史之前的数据估算的，仅供参考。",
+  "empty": "这段时间还没有播放任何内容。看点、听点或读点什么，就会显示在这里。",
+  "failed": "无法加载统计。请稍后再试。",
+  "settings": {
+    "title": "统计",
+    "description": "你看了、听了、读了多少，可按年、按月或全部时间查看。",
+    "openRecap": "打开你的回顾",
+    "share": "与他人比较",
+    "shareDesc": "把你的总数（只有小时和页数，绝不包含作品名称）展示给这台服务器上同样开启此项的人，并查看他们的总数。",
+    "compareTitle": "与他人比较",
+    "compareDesc": "只列出开启了“与他人比较”的人。",
+    "server": "整个服务器",
+    "serverDesc": "这台服务器上所有人的合计，包括你。不显示名字。"
+  },
+  "admin": {
+    "title": "统计",
+    "description": "服务器上每个人播放了什么，以及每个人的总数。",
+    "everyone": "所有人",
+    "people": "用户",
+    "peopleDesc": "这段时间每个账户的总数。选择一个查看其统计。",
+    "person": "用户",
+    "sharing": "共享",
+    "nobody": "这段时间没有人播放任何内容。"
+  },
+  "story": {
+    "close": "关闭回顾",
+    "next": "下一张",
+    "previous": "上一张",
+    "progress": "第 {current} 张，共 {total} 张",
+    "intro": {
+      "kicker": "你在 {server} 的 {period}",
+      "kickerAll": "你在 {server} 的时光",
+      "headline": "你和你的媒体库共度了 {time}。",
+      "sub": "相当于 {days} 的观看、收听和阅读。",
+      "titles": "涵盖 {titles}。"
+    },
+    "watch": {
+      "kicker": "屏幕上",
+      "headline": "观看了 {time}",
+      "finished": "看完 {movies} 部电影和 {episodes} 集剧集",
+      "top": "你看得最多的"
+    },
+    "listen": {
+      "kicker": "耳朵里",
+      "headline": "收听了 {time}",
+      "finished": "听完 {count} 本有声书",
+      "top": "你听得最多的"
+    },
+    "read": {
+      "kicker": "书页间",
+      "headline": "翻过了 {pages}",
+      "time": "阅读了 {time}",
+      "finished": "读完 {count} 本书和分卷",
+      "top": "你读得最多的"
+    },
+    "genres": {
+      "kicker": "你的口味",
+      "headline": "你总是回到 {genre}"
+    },
+    "rhythm": {
+      "kicker": "你的节奏",
+      "busiestMonth": "{month}是你最投入的一个月",
+      "biggestDay": "最投入的一天：{date}，{time}",
+      "streak": "最长连续：{days}",
+      "persona": {
+        "morning": "早起鸟：早上是你的时间",
+        "afternoon": "午后常客",
+        "evening": "晚间放松派",
+        "night": "夜猫子：大多发生在天黑以后"
+      }
+    },
+    "replays": {
+      "kicker": "单曲循环",
+      "headline": "有些你百看不厌"
+    },
+    "server": {
+      "kicker": "{server} 上的所有人",
+      "headline": "一共：{time}",
+      "people": "{count} 人播放过内容",
+      "share": "其中 {percent} 是你",
+      "compare": "在参与比较的人中"
+    },
+    "summary": {
+      "kicker": "你的 {period} 回顾",
+      "kickerAll": "你的回顾",
+      "topTitle": "最爱作品",
+      "topGenre": "最爱类型"
+    },
+    "first": "首先：{title}"
+  },
+  "entry": "你的回顾"
+}

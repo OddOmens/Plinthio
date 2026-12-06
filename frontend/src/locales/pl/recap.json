@@ -1,0 +1,173 @@
+{
+  "categories": {
+    "watch": "Obejrzane",
+    "listen": "Wysłuchane",
+    "read": "Przeczytane"
+  },
+  "period": {
+    "label": "Okres",
+    "year": "Rok",
+    "month": "Miesiąc",
+    "all": "Od początku",
+    "whichYear": "Który rok",
+    "whichMonth": "Który miesiąc"
+  },
+  "units": {
+    "hours": {
+      "one": "{value} godzina",
+      "few": "{value} godziny",
+      "many": "{value} godzin",
+      "other": "{value} godziny"
+    },
+    "days": {
+      "one": "{value} dzień",
+      "few": "{value} dni",
+      "many": "{value} dni",
+      "other": "{value} dnia"
+    },
+    "pages": {
+      "one": "{value} strona",
+      "few": "{value} strony",
+      "many": "{value} stron",
+      "other": "{value} strony"
+    },
+    "times": {
+      "one": "{value} raz",
+      "few": "{value} razy",
+      "many": "{value} razy",
+      "other": "{value} razy"
+    },
+    "titles": {
+      "one": "{value} tytuł",
+      "few": "{value} tytuły",
+      "many": "{value} tytułów",
+      "other": "{value} tytułu"
+    }
+  },
+  "tiles": {
+    "watched": "Oglądanie",
+    "listened": "Słuchanie",
+    "read": "Czytanie",
+    "pages": "Przeczytane strony",
+    "finished": "Ukończone",
+    "activeDays": "Aktywne dni",
+    "streak": "Najdłuższa seria"
+  },
+  "charts": {
+    "byMonth": "Według miesięcy",
+    "byMonthDesc": "Czas w każdym miesiącu, według rodzaju aktywności.",
+    "byHour": "Pora dnia",
+    "byHourDesc": "Kiedy upłynęły te godziny, w Twojej strefie czasowej.",
+    "calendar": "Każdy dzień",
+    "calendarDesc": "Ciemniejsze dni to więcej odtwarzania.",
+    "less": "Mniej",
+    "more": "Więcej",
+    "noPlay": "Nic nie odtworzono",
+    "tableCaption": "Godziny w miesiącach",
+    "month": "Miesiąc",
+    "total": "Razem"
+  },
+  "top": {
+    "title": "Ulubione",
+    "shows": "Seriale",
+    "movies": "Filmy",
+    "audiobooks": "Audiobooki",
+    "books": "Książki",
+    "manga": "Mangi i komiksy",
+    "authors": "Autorzy",
+    "genres": "Gatunki",
+    "titles": "Najczęściej odtwarzane",
+    "finishedTimes": "ukończono {count}×"
+  },
+  "estimated": "Część z tego ({percent}) jest szacowana z okresu sprzed zapisywania historii odtwarzania, więc to wartość przybliżona.",
+  "empty": "W tym okresie nic jeszcze nie odtworzono. Obejrzyj, posłuchaj lub przeczytaj coś, a pojawi się tutaj.",
+  "failed": "Nie udało się wczytać statystyk. Spróbuj ponownie za chwilę.",
+  "settings": {
+    "title": "Statystyki",
+    "description": "Ile czasu na oglądanie, słuchanie i czytanie – w roku, miesiącu lub od początku.",
+    "openRecap": "Otwórz swoje Podsumowanie",
+    "share": "Porównuj z innymi",
+    "shareDesc": "Pokaż swoje sumy (godziny i strony, nigdy tytuły) innym na tym serwerze, którzy też to włączyli, i zobacz ich wyniki.",
+    "compareTitle": "W porównaniu z innymi",
+    "compareDesc": "Widoczne są tylko osoby, które włączyły „Porównuj z innymi”.",
+    "server": "Cały serwer",
+    "serverDesc": "Wszyscy na tym serwerze razem, łącznie z Tobą. Bez imion."
+  },
+  "admin": {
+    "title": "Statystyki",
+    "description": "Co odtwarzali wszyscy na serwerze i sumy dla każdej osoby.",
+    "everyone": "Wszyscy",
+    "people": "Osoby",
+    "peopleDesc": "Sumy dla każdego konta w tym okresie. Wybierz jedno, aby zobaczyć jego statystyki.",
+    "person": "Osoba",
+    "sharing": "Udostępnia",
+    "nobody": "W tym okresie nikt niczego nie odtwarzał."
+  },
+  "story": {
+    "close": "Zamknij Podsumowanie",
+    "next": "Dalej",
+    "previous": "Wstecz",
+    "progress": "Karta {current} z {total}",
+    "intro": {
+      "kicker": "Twój {period} na {server}",
+      "kickerAll": "Twój czas na {server}",
+      "headline": "Twoja biblioteka: {time} razem.",
+      "sub": "To {days} oglądania, słuchania i czytania.",
+      "titles": "Łącznie {titles}."
+    },
+    "watch": {
+      "kicker": "Na ekranie",
+      "headline": "Oglądanie: {time}",
+      "finished": "Ukończone filmy: {movies}, odcinki: {episodes}",
+      "top": "Najczęściej oglądane"
+    },
+    "listen": {
+      "kicker": "W słuchawkach",
+      "headline": "Słuchanie: {time}",
+      "finished": "Ukończone audiobooki: {count}",
+      "top": "Najczęściej słuchane"
+    },
+    "read": {
+      "kicker": "Na papierze",
+      "headline": "Przewrócone strony: {pages}",
+      "time": "Czytanie: {time}",
+      "finished": "Ukończone książki i tomy: {count}",
+      "top": "Najczęściej czytane"
+    },
+    "genres": {
+      "kicker": "Twój gust",
+      "headline": "Gatunek, do którego wracasz najczęściej: {genre}"
+    },
+    "rhythm": {
+      "kicker": "Twój rytm",
+      "busiestMonth": "Najbardziej intensywny miesiąc: {month}",
+      "biggestDay": "Najbardziej intensywny dzień: {date}, {time}",
+      "streak": "Najdłuższa seria: {days} z rzędu",
+      "persona": {
+        "morning": "Ranny ptaszek: poranki były Twoją porą",
+        "afternoon": "Stały bywalec popołudni",
+        "evening": "Wieczorny relaks",
+        "night": "Nocny marek: najwięcej działo się po zmroku"
+      }
+    },
+    "replays": {
+      "kicker": "Na powtórce",
+      "headline": "Tego nigdy dość"
+    },
+    "server": {
+      "kicker": "Wszyscy na {server}",
+      "headline": "Razem: {time}",
+      "people": "Osoby, które coś odtwarzały: {count}",
+      "share": "Twój udział: {percent}",
+      "compare": "Wśród osób, które się porównują"
+    },
+    "summary": {
+      "kicker": "Twoje Podsumowanie: {period}",
+      "kickerAll": "Twoje Podsumowanie",
+      "topTitle": "Najlepszy tytuł",
+      "topGenre": "Najlepszy gatunek"
+    },
+    "first": "Na początek: {title}"
+  },
+  "entry": "Twoje Podsumowanie"
+}

@@ -26,6 +26,10 @@
       "label": "Nascosti",
       "desc": "Librerie e titoli che hai nascosto"
     },
+    "recap": {
+      "label": "Statistiche",
+      "desc": "Il tuo Riepilogo e cosa hai riprodotto"
+    },
     "activity": {
       "label": "Attività",
       "desc": "Le tue statistiche e i tuoi accessi"

@@ -1,0 +1,163 @@
+{
+  "categories": {
+    "watch": "Gekeken",
+    "listen": "Geluisterd",
+    "read": "Gelezen"
+  },
+  "period": {
+    "label": "Periode",
+    "year": "Jaar",
+    "month": "Maand",
+    "all": "Altijd",
+    "whichYear": "Welk jaar",
+    "whichMonth": "Welke maand"
+  },
+  "units": {
+    "hours": {
+      "one": "{value} uur",
+      "other": "{value} uur"
+    },
+    "days": {
+      "one": "{value} dag",
+      "other": "{value} dagen"
+    },
+    "pages": {
+      "one": "{value} pagina",
+      "other": "{value} pagina's"
+    },
+    "times": {
+      "one": "{value} keer",
+      "other": "{value} keer"
+    },
+    "titles": {
+      "one": "{value} titel",
+      "other": "{value} titels"
+    }
+  },
+  "tiles": {
+    "watched": "Gekeken",
+    "listened": "Geluisterd",
+    "read": "Lezen",
+    "pages": "Pagina's gelezen",
+    "finished": "Afgerond",
+    "activeDays": "Actieve dagen",
+    "streak": "Langste reeks"
+  },
+  "charts": {
+    "byMonth": "Per maand",
+    "byMonthDesc": "Tijd per maand, verdeeld naar wat je deed.",
+    "byHour": "Tijd van de dag",
+    "byHourDesc": "Wanneer die uren waren, in jouw tijdzone.",
+    "calendar": "Elke dag",
+    "calendarDesc": "Hoe donkerder de dag, hoe meer er werd afgespeeld.",
+    "less": "Minder",
+    "more": "Meer",
+    "noPlay": "Niets afgespeeld",
+    "tableCaption": "Uren per maand",
+    "month": "Maand",
+    "total": "Totaal"
+  },
+  "top": {
+    "title": "Favorieten",
+    "shows": "Series",
+    "movies": "Films",
+    "audiobooks": "Luisterboeken",
+    "books": "Boeken",
+    "manga": "Manga & strips",
+    "authors": "Auteurs",
+    "genres": "Genres",
+    "titles": "Meest afgespeeld",
+    "finishedTimes": "{count}× afgerond"
+  },
+  "estimated": "Een deel hiervan ({percent}) is geschat uit de tijd voordat de afspeelgeschiedenis werd bijgehouden, dus het is bij benadering.",
+  "empty": "Nog niets afgespeeld in deze periode. Kijk, luister of lees iets en het verschijnt hier.",
+  "failed": "De statistieken konden niet worden geladen. Probeer het zo opnieuw.",
+  "settings": {
+    "title": "Statistieken",
+    "description": "Hoeveel je hebt gekeken, geluisterd en gelezen, per jaar, per maand of altijd.",
+    "openRecap": "Je Terugblik openen",
+    "share": "Vergelijken met anderen",
+    "shareDesc": "Laat je totalen (uren en pagina's, nooit titels) zien aan anderen op deze server die dit ook hebben aangezet, en zie die van hen.",
+    "compareTitle": "Vergeleken met anderen",
+    "compareDesc": "Alleen mensen die ‘Vergelijken met anderen’ hebben aangezet, staan hier.",
+    "server": "De hele server",
+    "serverDesc": "Iedereen op deze server samen, jij ook. Zonder namen."
+  },
+  "admin": {
+    "title": "Statistieken",
+    "description": "Wat iedereen op de server heeft afgespeeld, en de totalen per persoon.",
+    "everyone": "Iedereen",
+    "people": "Mensen",
+    "peopleDesc": "Totalen per account in deze periode. Kies er een om de statistieken te zien.",
+    "person": "Persoon",
+    "sharing": "Deelt",
+    "nobody": "Niemand heeft in deze periode iets afgespeeld."
+  },
+  "story": {
+    "close": "Terugblik sluiten",
+    "next": "Volgende",
+    "previous": "Vorige",
+    "progress": "Kaart {current} van {total}",
+    "intro": {
+      "kicker": "Jouw {period} op {server}",
+      "kickerAll": "Jouw tijd op {server}",
+      "headline": "Je hebt {time} met je bibliotheek doorgebracht.",
+      "sub": "Dat is {days} kijken, luisteren en lezen.",
+      "titles": "Verdeeld over {titles}."
+    },
+    "watch": {
+      "kicker": "Op het scherm",
+      "headline": "{time} gekeken",
+      "finished": "{movies} films en {episodes} afleveringen uitgekeken",
+      "top": "Het meest gekeken"
+    },
+    "listen": {
+      "kicker": "In je oren",
+      "headline": "{time} geluisterd",
+      "finished": "{count} luisterboeken uitgeluisterd",
+      "top": "Het meest beluisterd"
+    },
+    "read": {
+      "kicker": "Op papier",
+      "headline": "{pages} omgeslagen",
+      "time": "{time} aan het lezen",
+      "finished": "{count} boeken en delen uitgelezen",
+      "top": "Wat je het meest las"
+    },
+    "genres": {
+      "kicker": "Jouw smaak",
+      "headline": "Je kwam steeds terug bij {genre}"
+    },
+    "rhythm": {
+      "kicker": "Jouw ritme",
+      "busiestMonth": "{month} was je drukste maand",
+      "biggestDay": "Drukste dag: {date}, {time}",
+      "streak": "Langste reeks: {days} achter elkaar",
+      "persona": {
+        "morning": "Vroege vogel: de ochtend was jouw moment",
+        "afternoon": "Middagvaste",
+        "evening": "Avondontspanner",
+        "night": "Nachtuil: het meeste gebeurde na het donker"
+      }
+    },
+    "replays": {
+      "kicker": "Op herhaling",
+      "headline": "Hier kreeg je geen genoeg van"
+    },
+    "server": {
+      "kicker": "Iedereen op {server}",
+      "headline": "Samen: {time}",
+      "people": "{count} mensen speelden iets af",
+      "share": "Jij was {percent} daarvan",
+      "compare": "Onder wie vergelijkt"
+    },
+    "summary": {
+      "kicker": "Jouw Terugblik {period}",
+      "kickerAll": "Jouw Terugblik",
+      "topTitle": "Toptitel",
+      "topGenre": "Topgenre"
+    },
+    "first": "Als eerste: {title}"
+  },
+  "entry": "Jouw Terugblik"
+}

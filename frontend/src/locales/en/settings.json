@@ -11,6 +11,7 @@
     "appearance": { "label": "Appearance", "desc": "Colour, navigation, width, pause screen" },
     "shelves": { "label": "Shelves", "desc": "Media types, start page, views" },
     "hidden": { "label": "Hidden", "desc": "Libraries and titles you've hidden" },
+    "recap": { "label": "Stats", "desc": "Your Recap and what you've played" },
     "activity": { "label": "Activity", "desc": "Your stats and sign-ins" },
     "apps": { "label": "Apps & API keys", "desc": "Mihon, KOReader, OPDS, scripts" }
   },
