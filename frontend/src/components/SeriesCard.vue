@@ -87,14 +87,48 @@
     </div>
 
     <div class="mt-2.5 px-1 flex flex-col flex-1">
-      <h3
-        class="text-sm font-semibold text-foreground truncate leading-snug"
-        :title="series.name"
-      >
-        {{ series.name }}
-      </h3>
+      <div class="flex items-start justify-between gap-1.5">
+        <h3
+          class="text-sm font-semibold text-foreground truncate leading-snug flex-1"
+          :title="series.name"
+        >
+          {{ series.name }}
+        </h3>
+        <!-- Menu: hide the series, or everything by its author, for this account. -->
+        <div class="relative" @click.stop @keydown.enter.stop>
+          <button
+            type="button"
+            @click="showMenu = !showMenu"
+            class="w-9 h-9 -mr-1 -my-1.5 text-muted-foreground hover:text-foreground rounded-lg hover:bg-muted/70 flex items-center justify-center transition opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 focus-visible:opacity-100 active:scale-95"
+            :aria-label="$t('shelf.card.optionsFor', { title: series.name })"
+            :title="$t('shelf.card.options')"
+            aria-haspopup="menu"
+            :aria-expanded="String(showMenu)"
+          >
+            <MoreVertical class="w-4 h-4" />
+          </button>
+          <ActionSheet
+            v-model:open="showMenu"
+            :title="series.name"
+            :label="$t('shelf.card.optionsFor', { title: series.name })"
+            dropdown-class="top-8 w-52"
+            v-slot="{ itemClass }"
+          >
+            <div class="py-0.5">
+              <button type="button" @click="hideWhole('series')" :class="[itemClass, 'text-destructive']">
+                <EyeOff class="w-4 h-4" />
+                <span>{{ vocab.hideSeries }}</span>
+              </button>
+              <button v-if="hideableCreator" type="button" @click="hideWhole('author')" :class="[itemClass, 'text-destructive']">
+                <EyeOff class="w-4 h-4" />
+                <span>{{ vocab.hideCreator }}</span>
+              </button>
+            </div>
+          </ActionSheet>
+        </div>
+      </div>
       <p class="text-xs text-muted-foreground truncate mt-0.5">
-        {{ realCreator(series.author, series.name) || vocab.series }}
+        {{ creator || vocab.series }}
       </p>
       <!-- One line, always: on a narrow phone card the count gives way to the progress (the
            poster's badge already shows the count) instead of both wrapping into a jumble. -->
@@ -114,7 +148,9 @@
 <script setup>
 import { placeholderCover } from '../utils/placeholder';
 import { ref, computed } from 'vue';
-import { BookImage, Layers, BookCheck, Headphones, Book, Tv, Film, Sparkles, FolderMinus } from '@lucide/vue';
+import { BookImage, Layers, BookCheck, Headphones, Book, Tv, Film, Sparkles, FolderMinus, MoreVertical, EyeOff } from '@lucide/vue';
+import ActionSheet from './ActionSheet.vue';
+import { useHiding } from '../composables/useHiding';
 import { vocabFor, realCreator } from '../utils/mediaVocab';
 import { coverUrl as buildCoverUrl } from '../utils/cover';
 
@@ -133,7 +169,17 @@ const vocab = computed(() => vocabFor(mediaType.value));
 const typeIcon = computed(() => TYPE_ICONS[mediaType.value] || Layers);
 const countLabel = computed(() => vocab.value.count(props.series.volumes.length));
 
-defineEmits(['select', 'remove']);
+const emit = defineEmits(['select', 'remove', 'hidden']);
+
+const creator = computed(() => realCreator(props.series.author, props.series.name));
+const hideableCreator = computed(() => !!creator.value && creator.value.toLowerCase() !== String(props.series.name || '').toLowerCase());
+const showMenu = ref(false);
+const hiding = useHiding();
+async function hideWhole(kind) {
+  showMenu.value = false;
+  const done = kind === 'series' ? await hiding.hideSeries(props.series.name) : await hiding.hideAuthor(props.series.author);
+  if (done) emit('hidden');
+}
 
 const imgLoaded = ref(false);
 

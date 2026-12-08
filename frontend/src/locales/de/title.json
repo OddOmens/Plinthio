@@ -209,6 +209,7 @@
     "noThanks": "Nein danke"
   },
   "actions": {
+    "hideTitle": "Nur für dich ausblenden; rückgängig unter Einstellungen → Ausgeblendet",
     "more": "Weitere Aktionen",
     "watchTogether": "Gemeinsam ansehen",
     "watchTogetherTitle": "Gemeinsam mit Leuten an anderen Orten ansehen",

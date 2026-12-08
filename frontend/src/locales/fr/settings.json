@@ -10,7 +10,7 @@
     "security": { "label": "Sécurité", "desc": "Mot de passe, double authentification, appareils" },
     "appearance": { "label": "Apparence", "desc": "Couleur, navigation, largeur, écran de pause" },
     "shelves": { "label": "Étagères", "desc": "Types de médias, page d'accueil, vues" },
-    "hidden": { "label": "Masqués", "desc": "Bibliothèques et titres que vous avez masqués" },
+    "hidden": { "label": "Masqués", "desc": "Bibliothèques, séries, auteurs et titres que vous avez masqués" },
     "recap": { "label": "Statistiques", "desc": "Votre Récap et ce que vous avez regardé, écouté ou lu" },
     "activity": { "label": "Activité", "desc": "Vos statistiques et connexions" },
     "apps": { "label": "Applis et clés d'API", "desc": "Mihon, KOReader, OPDS, scripts" }
@@ -138,6 +138,22 @@
     }
   },
   "hidden": {
+    "series": {
+      "title": "Séries masquées",
+      "desc": "Les séries que vous avez masquées, dans toutes les bibliothèques sauf indication contraire. Les nouveaux titres restent masqués.",
+      "empty": "Aucune série masquée. Masquez-en une depuis sa carte ou sa page."
+    },
+    "authors": {
+      "title": "Auteurs masqués",
+      "desc": "Les auteurs que vous avez masqués. Leurs nouveaux titres restent masqués.",
+      "empty": "Aucun auteur masqué. Masquez-en un depuis une carte ou la page d'un titre."
+    },
+    "ruleCount": {
+      "one": "{count} titre",
+      "other": "{count} titres"
+    },
+    "onlyIn": "Uniquement dans {library}",
+    "allLibraries": "Toutes les bibliothèques",
     "title": "Masqués",
     "description": "Ce que vous préférez ne pas voir. Seul votre compte change, et vous pouvez tout réafficher à tout moment.",
     "libraries": {

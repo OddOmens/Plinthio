@@ -212,6 +212,7 @@
     "noThanks": "Non merci"
   },
   "actions": {
+    "hideTitle": "Masquer pour vous seul ; annulez dans Réglages → Masqués",
     "more": "Plus d'actions",
     "watchTogether": "Regarder ensemble",
     "watchTogetherTitle": "Regarder ce titre ensemble avec des personnes à distance",

@@ -1,6 +1,8 @@
 {
   "anyCreator": "Twórca",
   "manga": {
+    "hideSeries": "Ukryj serię",
+    "hideCreator": "Ukryj autora",
     "unit": "Tom",
     "units": "Tomy",
     "short": "T.",
@@ -20,6 +22,8 @@
     "progress": "Przeczytano {count}/{total}"
   },
   "book": {
+    "hideSeries": "Ukryj serię",
+    "hideCreator": "Ukryj autora",
     "unit": "Książka",
     "units": "Książki",
     "short": "Tom",
@@ -39,6 +43,8 @@
     "progress": "Przeczytano {count}/{total}"
   },
   "audiobook": {
+    "hideSeries": "Ukryj serię",
+    "hideCreator": "Ukryj autora",
     "unit": "Książka",
     "units": "Książki",
     "short": "Tom",
@@ -58,6 +64,8 @@
     "progress": "Wysłuchano {count}/{total}"
   },
   "show": {
+    "hideSeries": "Ukryj serial",
+    "hideCreator": "Ukryj twórcę",
     "unit": "Odcinek",
     "units": "Odcinki",
     "short": "Odc.",
@@ -78,6 +86,8 @@
     "progress": "Obejrzano {count}/{total}"
   },
   "anime": {
+    "hideSeries": "Ukryj anime",
+    "hideCreator": "Ukryj studio",
     "unit": "Odcinek",
     "units": "Odcinki",
     "short": "Odc.",
@@ -98,6 +108,8 @@
     "progress": "Obejrzano {count}/{total}"
   },
   "movie": {
+    "hideSeries": "Ukryj kolekcję",
+    "hideCreator": "Ukryj reżysera",
     "unit": "Film",
     "units": "Filmy",
     "short": "Część",

@@ -1,6 +1,8 @@
 {
   "anyCreator": "Criador",
   "manga": {
+    "hideSeries": "Ocultar série",
+    "hideCreator": "Ocultar autor",
     "unit": "Volume",
     "units": "Volumes",
     "short": "Vol.",
@@ -21,6 +23,8 @@
     }
   },
   "book": {
+    "hideSeries": "Ocultar série",
+    "hideCreator": "Ocultar autor",
     "unit": "Livro",
     "units": "Livros",
     "short": "Livro",
@@ -41,6 +45,8 @@
     }
   },
   "audiobook": {
+    "hideSeries": "Ocultar série",
+    "hideCreator": "Ocultar autor",
     "unit": "Livro",
     "units": "Livros",
     "short": "Livro",
@@ -61,6 +67,8 @@
     }
   },
   "show": {
+    "hideSeries": "Ocultar série",
+    "hideCreator": "Ocultar criador",
     "unit": "Episódio",
     "units": "Episódios",
     "short": "Ep.",
@@ -82,6 +90,8 @@
     }
   },
   "anime": {
+    "hideSeries": "Ocultar anime",
+    "hideCreator": "Ocultar estúdio",
     "unit": "Episódio",
     "units": "Episódios",
     "short": "Ep.",
@@ -103,6 +113,8 @@
     }
   },
   "movie": {
+    "hideSeries": "Ocultar coleção",
+    "hideCreator": "Ocultar diretor",
     "unit": "Filme",
     "units": "Filmes",
     "short": "Parte",

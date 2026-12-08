@@ -225,6 +225,7 @@
     "noThanks": "Nie, dziękuję"
   },
   "actions": {
+    "hideTitle": "Ukryj tylko dla siebie; cofniesz to w Ustawienia → Ukryte",
     "more": "Więcej działań",
     "watchTogether": "Oglądaj razem",
     "watchTogetherTitle": "Obejrzyj to razem z osobami w innych miejscach",

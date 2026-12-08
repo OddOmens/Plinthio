@@ -1,6 +1,8 @@
 {
   "anyCreator": "Autore",
   "manga": {
+    "hideSeries": "Nascondi serie",
+    "hideCreator": "Nascondi autore",
     "unit": "Volume",
     "units": "Volumi",
     "short": "Vol.",
@@ -21,6 +23,8 @@
     }
   },
   "book": {
+    "hideSeries": "Nascondi serie",
+    "hideCreator": "Nascondi autore",
     "unit": "Libro",
     "units": "Libri",
     "short": "Libro",
@@ -41,6 +45,8 @@
     }
   },
   "audiobook": {
+    "hideSeries": "Nascondi serie",
+    "hideCreator": "Nascondi autore",
     "unit": "Libro",
     "units": "Libri",
     "short": "Libro",
@@ -61,6 +67,8 @@
     }
   },
   "show": {
+    "hideSeries": "Nascondi serie",
+    "hideCreator": "Nascondi ideatore",
     "unit": "Episodio",
     "units": "Episodi",
     "short": "Ep.",
@@ -82,6 +90,8 @@
     }
   },
   "anime": {
+    "hideSeries": "Nascondi anime",
+    "hideCreator": "Nascondi studio",
     "unit": "Episodio",
     "units": "Episodi",
     "short": "Ep.",
@@ -103,6 +113,8 @@
     }
   },
   "movie": {
+    "hideSeries": "Nascondi saga",
+    "hideCreator": "Nascondi regista",
     "unit": "Film",
     "units": "Film",
     "short": "Parte",

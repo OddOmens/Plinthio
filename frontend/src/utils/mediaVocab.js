@@ -3,7 +3,7 @@
 // spreading a vocab object freezes today's wording.
 import { t } from '../i18n';
 
-const FIELDS = ['unit', 'units', 'short', 'verb', 'verbing', 'done', 'creator', 'series'];
+const FIELDS = ['unit', 'units', 'short', 'verb', 'verbing', 'done', 'creator', 'series', 'hideSeries', 'hideCreator'];
 
 function makeVocab(mediaType) {
   const vocab = {

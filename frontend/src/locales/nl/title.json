@@ -209,6 +209,7 @@
     "noThanks": "Nee, bedankt"
   },
   "actions": {
+    "hideTitle": "Alleen voor jou verbergen; ongedaan maken via Instellingen → Verborgen",
     "more": "Meer acties",
     "watchTogether": "Samen kijken",
     "watchTogetherTitle": "Bekijk dit samen met mensen op andere plekken",

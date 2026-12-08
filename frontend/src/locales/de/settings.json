@@ -10,7 +10,7 @@
     "security": { "label": "Sicherheit", "desc": "Passwort, Zwei-Faktor, Geräte" },
     "appearance": { "label": "Darstellung", "desc": "Farbe, Navigation, Breite, Pausenbildschirm" },
     "shelves": { "label": "Regale", "desc": "Medientypen, Startseite, Ansichten" },
-    "hidden": { "label": "Ausgeblendet", "desc": "Ausgeblendete Bibliotheken und Titel" },
+    "hidden": { "label": "Ausgeblendet", "desc": "Ausgeblendete Bibliotheken, Reihen, Autoren und Titel" },
     "recap": { "label": "Statistik", "desc": "Dein Rückblick und was du abgespielt hast" },
     "activity": { "label": "Aktivität", "desc": "Deine Statistiken und Anmeldungen" },
     "apps": { "label": "Apps & API-Schlüssel", "desc": "Mihon, KOReader, OPDS, Skripte" }
@@ -138,6 +138,22 @@
     }
   },
   "hidden": {
+    "series": {
+      "title": "Ausgeblendete Reihen",
+      "desc": "Reihen, die du ausgeblendet hast, in allen Bibliotheken, sofern nicht anders angegeben. Neue Titel darin bleiben ausgeblendet.",
+      "empty": "Keine ausgeblendeten Reihen. Blende eine über ihre Karte oder Seite aus."
+    },
+    "authors": {
+      "title": "Ausgeblendete Autoren",
+      "desc": "Autoren, die du ausgeblendet hast. Neue Titel von ihnen bleiben ausgeblendet.",
+      "empty": "Keine ausgeblendeten Autoren. Blende einen über eine Karte oder Titelseite aus."
+    },
+    "ruleCount": {
+      "one": "{count} Titel",
+      "other": "{count} Titel"
+    },
+    "onlyIn": "Nur in {library}",
+    "allLibraries": "Alle Bibliotheken",
     "title": "Ausgeblendet",
     "description": "Was du lieber nicht sehen möchtest. Das betrifft nur dein Konto, und du kannst alles jederzeit zurückholen.",
     "libraries": {

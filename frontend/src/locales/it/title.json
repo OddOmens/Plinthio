@@ -209,6 +209,7 @@
     "noThanks": "No, grazie"
   },
   "actions": {
+    "hideTitle": "Nascondi solo per te; annulla in Impostazioni → Nascosti",
     "more": "Altre azioni",
     "watchTogether": "Guarda insieme",
     "watchTogetherTitle": "Guardalo insieme a persone che si trovano altrove",

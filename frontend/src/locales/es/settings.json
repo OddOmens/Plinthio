@@ -10,7 +10,7 @@
     "security": { "label": "Seguridad", "desc": "Contraseña, verificación en dos pasos, dispositivos" },
     "appearance": { "label": "Apariencia", "desc": "Color, navegación, ancho, pantalla de pausa" },
     "shelves": { "label": "Estanterías", "desc": "Tipos de medios, página de inicio, vistas" },
-    "hidden": { "label": "Ocultos", "desc": "Bibliotecas y títulos que has ocultado" },
+    "hidden": { "label": "Ocultos", "desc": "Bibliotecas, series, autores y títulos que has ocultado" },
     "recap": { "label": "Estadísticas", "desc": "Tu Resumen y lo que has reproducido" },
     "activity": { "label": "Actividad", "desc": "Tus estadísticas e inicios de sesión" },
     "apps": { "label": "Apps y claves de API", "desc": "Mihon, KOReader, OPDS, scripts" }
@@ -138,6 +138,22 @@
     }
   },
   "hidden": {
+    "series": {
+      "title": "Series ocultas",
+      "desc": "Series que has ocultado, en todas las bibliotecas salvo que se indique otra cosa. Los títulos nuevos siguen ocultos.",
+      "empty": "No hay series ocultas. Oculta una desde su tarjeta o su página."
+    },
+    "authors": {
+      "title": "Autores ocultos",
+      "desc": "Autores que has ocultado. Sus títulos nuevos siguen ocultos.",
+      "empty": "No hay autores ocultos. Oculta uno desde una tarjeta o la página de un título."
+    },
+    "ruleCount": {
+      "one": "{count} título",
+      "other": "{count} títulos"
+    },
+    "onlyIn": "Solo en {library}",
+    "allLibraries": "Todas las bibliotecas",
     "title": "Ocultos",
     "description": "Lo que prefieres no ver. Solo cambia tu cuenta y puedes recuperar cualquier cosa cuando quieras.",
     "libraries": {

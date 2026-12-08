@@ -209,6 +209,7 @@
     "noThanks": "No thanks"
   },
   "actions": {
+    "hideTitle": "Hide it for you only; undo in Settings → Hidden",
     "more": "More actions",
     "watchTogether": "Watch Together",
     "watchTogetherTitle": "Watch this together with people in other places",

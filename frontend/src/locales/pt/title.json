@@ -209,6 +209,7 @@
     "noThanks": "Não, obrigado"
   },
   "actions": {
+    "hideTitle": "Ocultar só para você; desfaça em Configurações → Ocultos",
     "more": "Mais ações",
     "watchTogether": "Assistir juntos",
     "watchTogetherTitle": "Assistir junto com pessoas em outros lugares",
