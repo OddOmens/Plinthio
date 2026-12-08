@@ -24,7 +24,7 @@
     },
     "hidden": {
       "label": "Verborgen",
-      "desc": "Bibliotheken en titels die je hebt verborgen"
+      "desc": "Bibliotheken, reeksen, auteurs en titels die je hebt verborgen"
     },
     "recap": {
       "label": "Statistieken",
@@ -207,6 +207,22 @@
     }
   },
   "hidden": {
+    "series": {
+      "title": "Verborgen reeksen",
+      "desc": "Reeksen die je hebt verborgen, in elke bibliotheek tenzij anders vermeld. Nieuwe titels erin blijven verborgen.",
+      "empty": "Geen verborgen reeksen. Verberg er een via de kaart of pagina."
+    },
+    "authors": {
+      "title": "Verborgen auteurs",
+      "desc": "Auteurs die je hebt verborgen. Nieuwe titels van hen blijven verborgen.",
+      "empty": "Geen verborgen auteurs. Verberg er een via een kaart of titelpagina."
+    },
+    "ruleCount": {
+      "one": "{count} titel",
+      "other": "{count} titels"
+    },
+    "onlyIn": "Alleen in {library}",
+    "allLibraries": "Alle bibliotheken",
     "title": "Verborgen",
     "description": "Wat je liever niet ziet. Alleen je eigen account verandert, en je kunt alles altijd terughalen.",
     "libraries": {

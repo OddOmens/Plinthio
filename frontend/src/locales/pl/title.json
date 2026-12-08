@@ -225,6 +225,10 @@
     "noThanks": "Nie, dziękuję"
   },
   "actions": {
+    "hideSeries": "Ukryj serię",
+    "hideShow": "Ukryj serial",
+    "hideAuthor": "Ukryj autora",
+    "hideTitle": "Ukryj tylko dla siebie; cofniesz to w Ustawienia → Ukryte",
     "more": "Więcej działań",
     "watchTogether": "Oglądaj razem",
     "watchTogetherTitle": "Obejrzyj to razem z osobami w innych miejscach",

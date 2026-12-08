@@ -142,5 +142,19 @@
     "newFolder": "New Custom Folder",
     "placeholder": "e.g. Favorites, Bedtime...",
     "adding": "Adding..."
+  },
+  "hiding": {
+    "series": {
+      "menu": "Hide Series",
+      "confirmTitle": "Hide {name}?",
+      "confirmMessage": "Everything in {name} disappears from your shelves, search and apps, in every library, including titles added later. Only your account changes; bring it back in Settings → Hidden."
+    },
+    "author": {
+      "menu": "Hide Author",
+      "confirmTitle": "Hide everything by {name}?",
+      "confirmMessage": "Every title by {name} disappears from your shelves, search and apps, in every library, including titles added later. Only your account changes; bring it back in Settings → Hidden."
+    },
+    "confirm": "Hide",
+    "failed": "Couldn't hide that. Try again."
   }
 }

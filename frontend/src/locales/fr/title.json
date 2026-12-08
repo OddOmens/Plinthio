@@ -212,6 +212,10 @@
     "noThanks": "Non merci"
   },
   "actions": {
+    "hideSeries": "Masquer la série",
+    "hideShow": "Masquer la série",
+    "hideAuthor": "Masquer l'auteur",
+    "hideTitle": "Masquer pour vous seul ; annulez dans Réglages → Masqués",
     "more": "Plus d'actions",
     "watchTogether": "Regarder ensemble",
     "watchTogetherTitle": "Regarder ce titre ensemble avec des personnes à distance",

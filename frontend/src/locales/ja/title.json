@@ -201,6 +201,10 @@
     "noThanks": "結構です"
   },
   "actions": {
+    "hideSeries": "シリーズを非表示",
+    "hideShow": "番組を非表示",
+    "hideAuthor": "著者を非表示",
+    "hideTitle": "あなただけ非表示にします。設定 → 非表示で元に戻せます",
     "more": "その他の操作",
     "watchTogether": "一緒に見る",
     "watchTogetherTitle": "離れた場所にいる人と一緒に見る",

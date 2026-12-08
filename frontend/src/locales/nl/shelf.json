@@ -142,5 +142,19 @@
     "newFolder": "Nieuwe eigen map",
     "placeholder": "bijv. Favorieten, Voor het slapengaan...",
     "adding": "Toevoegen..."
+  },
+  "hiding": {
+    "series": {
+      "menu": "Reeks verbergen",
+      "confirmTitle": "{name} verbergen?",
+      "confirmMessage": "Alles uit {name} verdwijnt uit je planken, zoekresultaten en apps, in elke bibliotheek, ook titels die later worden toegevoegd. Alleen je eigen account verandert; zet het terug via Instellingen → Verborgen."
+    },
+    "author": {
+      "menu": "Auteur verbergen",
+      "confirmTitle": "Alles van {name} verbergen?",
+      "confirmMessage": "Elke titel van {name} verdwijnt uit je planken, zoekresultaten en apps, in elke bibliotheek, ook titels die later worden toegevoegd. Alleen je eigen account verandert; zet het terug via Instellingen → Verborgen."
+    },
+    "confirm": "Verbergen",
+    "failed": "Dat kon niet worden verborgen. Probeer het opnieuw."
   }
 }

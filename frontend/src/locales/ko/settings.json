@@ -10,7 +10,7 @@
     "security": { "label": "보안", "desc": "비밀번호, 2단계 인증, 기기" },
     "appearance": { "label": "모양", "desc": "색상, 내비게이션, 너비, 일시정지 화면" },
     "shelves": { "label": "책장", "desc": "미디어 유형, 시작 페이지, 보기" },
-    "hidden": { "label": "숨김", "desc": "숨긴 라이브러리와 작품" },
+    "hidden": { "label": "숨김", "desc": "숨긴 라이브러리, 시리즈, 저자, 작품" },
     "recap": { "label": "통계", "desc": "나의 돌아보기와 재생한 항목" },
     "activity": { "label": "활동", "desc": "통계와 로그인 기록" },
     "apps": { "label": "앱 및 API 키", "desc": "Mihon, KOReader, OPDS, 스크립트" }
@@ -138,6 +138,21 @@
     }
   },
   "hidden": {
+    "series": {
+      "title": "숨긴 시리즈",
+      "desc": "숨긴 시리즈입니다. 따로 표시가 없으면 모든 라이브러리에 적용됩니다. 새 작품도 계속 숨겨집니다.",
+      "empty": "숨긴 시리즈가 없습니다. 카드나 페이지에서 숨길 수 있습니다."
+    },
+    "authors": {
+      "title": "숨긴 저자",
+      "desc": "숨긴 저자입니다. 새 작품도 계속 숨겨집니다.",
+      "empty": "숨긴 저자가 없습니다. 카드나 작품 페이지에서 숨길 수 있습니다."
+    },
+    "ruleCount": {
+      "other": "작품 {count}개"
+    },
+    "onlyIn": "{library}에서만",
+    "allLibraries": "모든 라이브러리",
     "title": "숨김",
     "description": "보고 싶지 않은 것을 숨겨요. 내 계정에만 적용되며, 언제든 다시 표시할 수 있어요.",
     "libraries": {

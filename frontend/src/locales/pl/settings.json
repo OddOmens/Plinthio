@@ -24,7 +24,7 @@
     },
     "hidden": {
       "label": "Ukryte",
-      "desc": "Ukryte biblioteki i tytuły"
+      "desc": "Ukryte biblioteki, serie, autorzy i tytuły"
     },
     "recap": {
       "label": "Statystyki",
@@ -207,6 +207,24 @@
     }
   },
   "hidden": {
+    "series": {
+      "title": "Ukryte serie",
+      "desc": "Serie, które ukryłeś, we wszystkich bibliotekach, chyba że podano inaczej. Nowe tytuły w nich pozostają ukryte.",
+      "empty": "Brak ukrytych serii. Ukryj serię z jej karty lub strony."
+    },
+    "authors": {
+      "title": "Ukryci autorzy",
+      "desc": "Autorzy, których ukryłeś. Ich nowe tytuły pozostają ukryte.",
+      "empty": "Brak ukrytych autorów. Ukryj autora z karty lub strony tytułu."
+    },
+    "ruleCount": {
+      "one": "{count} tytuł",
+      "few": "{count} tytuły",
+      "many": "{count} tytułów",
+      "other": "{count} tytułu"
+    },
+    "onlyIn": "Tylko w {library}",
+    "allLibraries": "Wszystkie biblioteki",
     "title": "Ukryte",
     "description": "To, czego wolisz nie widzieć. Zmienia się tylko twoje konto i wszystko możesz w każdej chwili przywrócić.",
     "libraries": {

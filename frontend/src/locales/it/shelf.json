@@ -145,5 +145,19 @@
     "newFolder": "Nuova cartella personale",
     "placeholder": "es. Preferiti, Prima di dormire...",
     "adding": "Aggiunta..."
+  },
+  "hiding": {
+    "series": {
+      "menu": "Nascondi serie",
+      "confirmTitle": "Nascondere {name}?",
+      "confirmMessage": "Tutto ciò che fa parte di {name} sparisce dai tuoi scaffali, dalla ricerca e dalle tue app, in tutte le librerie, compresi i titoli aggiunti in seguito. Cambia solo il tuo account; ripristinalo in Impostazioni → Nascosti."
+    },
+    "author": {
+      "menu": "Nascondi autore",
+      "confirmTitle": "Nascondere tutto di {name}?",
+      "confirmMessage": "Ogni titolo di {name} sparisce dai tuoi scaffali, dalla ricerca e dalle tue app, in tutte le librerie, compresi quelli aggiunti in seguito. Cambia solo il tuo account; ripristinalo in Impostazioni → Nascosti."
+    },
+    "confirm": "Nascondi",
+    "failed": "Impossibile nasconderlo. Riprova."
   }
 }

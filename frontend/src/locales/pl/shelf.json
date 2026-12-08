@@ -157,5 +157,19 @@
     "newFolder": "Nowy własny folder",
     "placeholder": "np. Ulubione, Na dobranoc...",
     "adding": "Dodawanie..."
+  },
+  "hiding": {
+    "series": {
+      "menu": "Ukryj serię",
+      "confirmTitle": "Ukryć {name}?",
+      "confirmMessage": "Wszystko z {name} zniknie z twoich półek, wyszukiwania i aplikacji, we wszystkich bibliotekach, także tytuły dodane później. Zmienia się tylko twoje konto; przywrócisz to w Ustawienia → Ukryte."
+    },
+    "author": {
+      "menu": "Ukryj autora",
+      "confirmTitle": "Ukryć wszystko autorstwa {name}?",
+      "confirmMessage": "Każdy tytuł autorstwa {name} zniknie z twoich półek, wyszukiwania i aplikacji, we wszystkich bibliotekach, także tytuły dodane później. Zmienia się tylko twoje konto; przywrócisz to w Ustawienia → Ukryte."
+    },
+    "confirm": "Ukryj",
+    "failed": "Nie udało się tego ukryć. Spróbuj ponownie."
   }
 }

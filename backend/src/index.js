@@ -49,6 +49,7 @@ import healthRoutes from './routes/health.js';
 import kidsRoutes from './routes/kids.js';
 import systemRoutes from './routes/system.js';
 import ratingRoutes from './routes/ratings.js';
+import hiddenRoutes from './routes/hidden.js';
 import networkRoutes from './routes/network.js';
 import { noteProxyHeaders, noteTailscale } from './services/network.js';
 import { warmThumbnailCache } from './services/thumbnails.js';
@@ -258,6 +259,7 @@ app.use('/api/live', liveRoutes);
 app.use('/api/activity', activityRoutes);
 app.use('/api/series', seriesRoutes);
 app.use('/api/ratings', ratingRoutes);
+app.use('/api/hidden', hiddenRoutes);
 // OPDS readers fetch pages one at a time, so the media limiter.
 app.use('/api/opds', mediaLimiter, opdsRoutes);
 

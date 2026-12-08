@@ -27,6 +27,33 @@
     </div>
   </SettingsCard>
 
+  <!-- Hidden series and authors: titles added to them later stay hidden too. -->
+  <SettingsCard
+    v-for="group in ruleGroups"
+    :key="group.kind"
+    flush
+    :title="$t(`settings.hidden.${group.kind}.title`)"
+    :description="$t(`settings.hidden.${group.kind}.desc`)"
+  >
+    <p v-if="loading" class="py-6 text-center text-xs text-muted-foreground">{{ $t('common.loading') }}</p>
+    <p v-else-if="failed" class="py-6 text-center text-xs text-muted-foreground">{{ $t('common.loadFailed') }}</p>
+    <p v-else-if="group.rules.length === 0" class="px-4 sm:px-5 py-4 text-xs text-muted-foreground">{{ $t(`settings.hidden.${group.kind}.empty`) }}</p>
+    <ul v-else class="divide-y divide-border" :data-testid="`hidden-${group.kind}`">
+      <li v-for="rule in group.rules" :key="rule.id" class="px-4 sm:px-5 py-3 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-foreground truncate">{{ rule.name }}</p>
+          <p class="text-[12px] text-muted-foreground truncate">
+            {{ $t('settings.hidden.ruleCount', { count: rule.count }) }}
+            · {{ rule.libraryName ? $t('settings.hidden.onlyIn', { library: rule.libraryName }) : $t('settings.hidden.allLibraries') }}
+          </p>
+        </div>
+        <button @click="unhideRule(group.kind, rule)" class="btn btn-secondary flex-shrink-0">
+          <Eye class="w-3.5 h-3.5" /> {{ $t('settings.hidden.unhide') }}
+        </button>
+      </li>
+    </ul>
+  </SettingsCard>
+
   <SettingsCard flush :title="$t('settings.hidden.titles.title')" :description="$t('settings.hidden.titles.desc')">
     <p v-if="loading" class="py-10 text-center text-xs text-muted-foreground">{{ $t('common.loading') }}</p>
     <p v-else-if="failed" class="py-10 text-center text-xs text-muted-foreground">{{ $t('common.loadFailed') }}</p>
@@ -65,6 +92,12 @@ const authStore = useAuthStore();
 const dialog = useDialogStore();
 const save = useSaveStatus();
 const hiddenItems = ref([]);
+const hiddenSeries = ref([]);
+const hiddenAuthors = ref([]);
+const ruleGroups = computed(() => [
+  { kind: 'series', rules: hiddenSeries.value },
+  { kind: 'authors', rules: hiddenAuthors.value }
+]);
 const loading = ref(true);
 const failed = ref(false);
 const libraries = ref([]);
@@ -91,8 +124,11 @@ onMounted(async () => {
     })
     .catch((err) => console.warn('Could not load libraries:', err));
   try {
-    const res = await api.get('/items/hidden');
-    hiddenItems.value = res.data.hiddenItems || [];
+    // The same picture the phone and desktop apps sync from.
+    const res = await api.get('/hidden');
+    hiddenItems.value = res.data.titles || [];
+    hiddenSeries.value = res.data.series || [];
+    hiddenAuthors.value = res.data.authors || [];
   } catch (err) {
     console.warn('Could not load hidden titles:', err);
     failed.value = true;
@@ -115,9 +151,19 @@ function setHideKids(value) {
   setPreference('hideKids', value);
 }
 
+async function unhideRule(kind, rule) {
+  const list = kind === 'series' ? hiddenSeries : hiddenAuthors;
+  try {
+    await api.delete(`/hidden/${kind}/${rule.id}`);
+    list.value = list.value.filter((r) => r.id !== rule.id);
+  } catch (err) {
+    dialog.alert(err.response?.data?.error || t('settings.hidden.unhideFailed'));
+  }
+}
+
 async function unhideItem(item) {
   try {
-    await api.post(`/items/${item.id}/unhide`);
+    await api.delete(`/hidden/titles/${item.id}`);
     hiddenItems.value = hiddenItems.value.filter((i) => i.id !== item.id);
   } catch (err) {
     dialog.alert(err.response?.data?.error || t('settings.hidden.unhideFailed'));

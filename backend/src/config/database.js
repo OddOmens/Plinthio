@@ -757,6 +757,22 @@ async function initSchema(db) {
     CREATE INDEX IF NOT EXISTS idx_play_finishes_user ON play_finishes(user_id, finished_at);
     CREATE INDEX IF NOT EXISTS idx_play_finishes_at ON play_finishes(finished_at);
   `);
+  // Personal hides by series or author (services/visibility.js). library_id '' = every library.
+  // Names match case-insensitively, so "the expanse" and "The Expanse" are one rule.
+  await db.exec(`
+    CREATE TABLE IF NOT EXISTS user_hidden_rules (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL,
+      kind TEXT NOT NULL CHECK (kind IN ('series', 'author')),
+      library_id TEXT NOT NULL DEFAULT '',
+      value TEXT NOT NULL,
+      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_hidden_rules_unique
+      ON user_hidden_rules(user_id, kind, library_id, value COLLATE NOCASE);
+  `);
+
   const { backfillPlayHistory } = await import('../services/playHistory.js');
   await backfillPlayHistory(db);
 

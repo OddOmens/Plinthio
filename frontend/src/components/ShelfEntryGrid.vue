@@ -10,6 +10,7 @@
         :removable="inCustomFolder"
         @select="$emit('open-series', entry)"
         @remove="$emit('remove-from-folder', entry.volumes)"
+        @hidden="$emit('refresh')"
       />
       <BookCard
         v-else

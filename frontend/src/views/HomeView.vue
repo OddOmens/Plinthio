@@ -223,6 +223,7 @@
                 class="h-full"
                 :series="entry"
                 @select="openSeriesView"
+                @hidden="refreshShelf"
               />
               <BookCard
                 v-else

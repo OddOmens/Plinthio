@@ -67,14 +67,14 @@ function extraFilmSql(user, alias, hiddenFilms) {
     ))`;
 }
 
-// The user's own hides (hiddenLibraries, hideKids). hideKids is ignored for Kids Mode accounts.
+// The user's own hides (hidden series and authors, hiddenLibraries, hideKids). hideKids is ignored for Kids Mode accounts.
 export const LIBRARY_ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
 export const MAX_HIDDEN_LIBRARIES = 200;
 
 function personalSql(user, alias) {
+  let sql = hiddenRulesSql(user, alias);
   const prefs = user?.preferences;
-  if (!prefs || typeof prefs !== 'object') return '';
-  let sql = '';
+  if (!prefs || typeof prefs !== 'object') return sql;
 
   // User-controlled JSON: validate ids again before interpolating them into SQL.
   const hidden = Array.isArray(prefs.hiddenLibraries)
@@ -93,6 +93,23 @@ function personalSql(user, alias) {
       )`;
   }
   return sql;
+}
+
+// The user's hidden series and authors (user_hidden_rules). The user id is server-made, but
+// it's checked again before going into SQL; the names stay in the table, never in the SQL.
+const USER_ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
+
+function hiddenRulesSql(user, alias) {
+  if (!user || typeof user.id !== 'string' || !USER_ID_PATTERN.test(user.id)) return '';
+  return ` AND NOT EXISTS (
+      SELECT 1 FROM user_hidden_rules hr
+      WHERE hr.user_id = '${user.id}'
+        AND hr.library_id IN ('', ${alias}.library_id)
+        AND (
+          (hr.kind = 'series' AND ${alias}.series IS NOT NULL AND hr.value = ${alias}.series COLLATE NOCASE)
+          OR (hr.kind = 'author' AND ${alias}.author IS NOT NULL AND hr.value = ${alias}.author COLLATE NOCASE)
+        )
+    )`;
 }
 
 // SQL fragment for "may this account know the title exists": restrictions plus (non-admins)

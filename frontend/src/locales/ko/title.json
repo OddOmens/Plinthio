@@ -201,6 +201,10 @@
     "noThanks": "괜찮아요"
   },
   "actions": {
+    "hideSeries": "시리즈 숨기기",
+    "hideShow": "프로그램 숨기기",
+    "hideAuthor": "저자 숨기기",
+    "hideTitle": "나에게만 숨깁니다. 설정 → 숨김에서 되돌릴 수 있습니다",
     "more": "작업 더 보기",
     "watchTogether": "함께 보기",
     "watchTogetherTitle": "다른 곳에 있는 사람들과 함께 보기",

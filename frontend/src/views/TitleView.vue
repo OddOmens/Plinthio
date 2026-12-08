@@ -1365,8 +1365,10 @@ import {
   Archive,
   Undo2,
   X,
-  MoreHorizontal
+  MoreHorizontal,
+  EyeOff
 } from '@lucide/vue';
+import { useHiding } from '../composables/useHiding';
 import { useDownloadsStore } from '../stores/downloads';
 
 const route = useRoute();
@@ -1710,9 +1712,38 @@ const heroActions = computed(() => {
       disabled: k.via === 'library' || (k.via === 'series' && s.standalone) || kidsBusy.value, run: toggleKids
     });
   }
+  // Hide the whole series, or everything by this author, for this account only.
+  if (hideSeriesName.value) {
+    actions.push({
+      key: 'hide-series', label: t(isVideoType.value ? 'title.actions.hideShow' : 'title.actions.hideSeries'), title: t('title.actions.hideTitle'),
+      icon: EyeOff, iconClass: 'text-muted-foreground', run: () => hideWhole('series')
+    });
+  }
+  if (shownCreator.value) {
+    actions.push({
+      key: 'hide-author', label: t('title.actions.hideAuthor'), title: t('title.actions.hideTitle'),
+      icon: EyeOff, iconClass: 'text-muted-foreground', run: () => hideWhole('author')
+    });
+  }
   return actions;
 });
 const phoneMenuActions = computed(() => heroActions.value.filter((a) => !a.onPhone));
+
+// The series this page is (or that its title belongs to), for "Hide series".
+const hideSeriesName = computed(() => {
+  const s = series.value;
+  if (!s) return null;
+  if (isSingle.value) return single.value?.series || null;
+  return s.standalone ? null : s.name;
+});
+const hiding = useHiding();
+async function hideWhole(kind) {
+  const done = kind === 'series'
+    ? await hiding.hideSeries(hideSeriesName.value)
+    : await hiding.hideAuthor(shownCreator.value);
+  // The page's titles are now hidden from this account, so there's nothing left to show here.
+  if (done) goBackToType();
+}
 
 // ─── Converted copy ──────────────────────────────────────────────────────────
 // A video's converted-copy status (GET /media/video/:id/compat), polled while pending.

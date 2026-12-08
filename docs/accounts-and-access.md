@@ -69,6 +69,12 @@ Rules:
 
 - **Anyone** can hide a title from their own shelves: the ⋯ menu on its card → Hide.
   **Settings → Hidden** brings it back.
+- **Anyone** can hide a whole series, or everything by one author: the ⋯ menu on a card →
+  **Hide Series** or **Hide Author**, or the same buttons on a title or series page. It covers
+  every library (a series hidden in Books is hidden in Audiobooks too) and titles added later.
+  Names match whatever the capitalisation. An author is matched by the author field exactly,
+  so a book credited to two people together isn't hidden by hiding one of them.
+  **Settings → Hidden** lists them with how many titles each hides, and brings them back.
 - **Anyone** can hide whole libraries from themselves in **Settings → Hidden**: one switch
   per library. Someone who only wants films switches off everything but Movies; someone
   else keeps Movies and Shows. It changes only their own account.
@@ -79,7 +85,7 @@ Rules:
   `POST /api/items/<id>/hide` with `{"global": true}`, and undo it with
   `POST /api/items/<id>/unhide` with `{"global": true}`.
 
-A hidden title, or anything in a hidden library, is also left out of search, Continue, lists
+A hidden title, series or author, or anything in a hidden library, is also left out of search, Continue, lists
 and the reading apps, and refused when opened by direct link.
 
 Hiding is a personal choice, not a restriction: the person can switch a library back on

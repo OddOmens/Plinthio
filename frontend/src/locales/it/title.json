@@ -209,6 +209,10 @@
     "noThanks": "No, grazie"
   },
   "actions": {
+    "hideSeries": "Nascondi serie",
+    "hideShow": "Nascondi serie",
+    "hideAuthor": "Nascondi autore",
+    "hideTitle": "Nascondi solo per te; annulla in Impostazioni → Nascosti",
     "more": "Altre azioni",
     "watchTogether": "Guarda insieme",
     "watchTogetherTitle": "Guardalo insieme a persone che si trovano altrove",

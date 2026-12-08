@@ -10,7 +10,7 @@
     "security": { "label": "Security", "desc": "Password, two-factor, devices" },
     "appearance": { "label": "Appearance", "desc": "Colour, navigation, width, pause screen" },
     "shelves": { "label": "Shelves", "desc": "Media types, start page, views" },
-    "hidden": { "label": "Hidden", "desc": "Libraries and titles you've hidden" },
+    "hidden": { "label": "Hidden", "desc": "Libraries, series, authors and titles you've hidden" },
     "recap": { "label": "Stats", "desc": "Your Recap and what you've played" },
     "activity": { "label": "Activity", "desc": "Your stats and sign-ins" },
     "apps": { "label": "Apps & API keys", "desc": "Mihon, KOReader, OPDS, scripts" }
@@ -138,6 +138,22 @@
     }
   },
   "hidden": {
+    "series": {
+      "title": "Hidden series",
+      "desc": "Series you've hidden, in every library unless it says otherwise. New titles in them stay hidden.",
+      "empty": "No hidden series. Hide one from its card or page."
+    },
+    "authors": {
+      "title": "Hidden authors",
+      "desc": "Authors you've hidden. New titles by them stay hidden.",
+      "empty": "No hidden authors. Hide one from a card or title page."
+    },
+    "ruleCount": {
+      "one": "{count} title",
+      "other": "{count} titles"
+    },
+    "onlyIn": "Only in {library}",
+    "allLibraries": "All libraries",
     "title": "Hidden",
     "description": "What you'd rather not see. Only your account changes, and anything can come back any time.",
     "libraries": {

@@ -24,7 +24,7 @@
     },
     "hidden": {
       "label": "Nascosti",
-      "desc": "Librerie e titoli che hai nascosto"
+      "desc": "Librerie, serie, autori e titoli che hai nascosto"
     },
     "recap": {
       "label": "Statistiche",
@@ -207,6 +207,22 @@
     }
   },
   "hidden": {
+    "series": {
+      "title": "Serie nascoste",
+      "desc": "Le serie che hai nascosto, in tutte le librerie salvo diversa indicazione. I nuovi titoli restano nascosti.",
+      "empty": "Nessuna serie nascosta. Nascondine una dalla sua scheda o pagina."
+    },
+    "authors": {
+      "title": "Autori nascosti",
+      "desc": "Gli autori che hai nascosto. I loro nuovi titoli restano nascosti.",
+      "empty": "Nessun autore nascosto. Nascondine uno da una scheda o dalla pagina di un titolo."
+    },
+    "ruleCount": {
+      "one": "{count} titolo",
+      "other": "{count} titoli"
+    },
+    "onlyIn": "Solo in {library}",
+    "allLibraries": "Tutte le librerie",
     "title": "Nascosti",
     "description": "Quello che preferisci non vedere. Cambia solo il tuo account e puoi ripristinare tutto quando vuoi.",
     "libraries": {

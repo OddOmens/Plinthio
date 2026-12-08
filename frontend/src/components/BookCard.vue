@@ -162,13 +162,31 @@
                 <EyeOff class="w-4 h-4" />
                 <span>{{ $t('shelf.card.hide') }}</span>
               </button>
+              <button
+                v-if="item.series"
+                type="button"
+                @click="hideWhole('series')"
+                :class="[itemClass, 'text-destructive']"
+              >
+                <EyeOff class="w-4 h-4" />
+                <span>{{ $t('shelf.hiding.series.menu') }}</span>
+              </button>
+              <button
+                v-if="creator"
+                type="button"
+                @click="hideWhole('author')"
+                :class="[itemClass, 'text-destructive']"
+              >
+                <EyeOff class="w-4 h-4" />
+                <span>{{ $t('shelf.hiding.author.menu') }}</span>
+              </button>
             </div>
           </ActionSheet>
         </div>
       </div>
 
       <p class="text-xs text-muted-foreground truncate mt-1">
-        {{ realCreator(item.author, item.title) || vocabFor(item.media_type).typeSingular }}
+        {{ creator || vocabFor(item.media_type).typeSingular }}
       </p>
 
       <!-- Details footer (duration, pages, or format) -->
@@ -230,6 +248,7 @@ import {
 } from '@lucide/vue';
 import { useDownloadsStore } from '../stores/downloads';
 import { realCreator, vocabFor } from '../utils/mediaVocab';
+import { useHiding } from '../composables/useHiding';
 import { t, te, n } from '../i18n';
 
 const props = defineProps({
@@ -342,6 +361,16 @@ async function toggleFinished() {
   } catch (err) {
     console.error('Failed to update progress:', err);
   }
+}
+
+// The real author, not a placeholder ("Unknown Author") or the title repeated.
+const creator = computed(() => realCreator(props.item.author, props.item.title));
+const hiding = useHiding();
+
+async function hideWhole(kind) {
+  showMenu.value = false;
+  const done = kind === 'series' ? await hiding.hideSeries(props.item.series) : await hiding.hideAuthor(props.item.author);
+  if (done) emit('refresh');
 }
 
 async function hideItem() {

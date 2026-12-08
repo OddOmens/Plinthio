@@ -75,6 +75,7 @@ items table is created.
 | `user_progress` | Per user + item: time or page, percent, finished, skipped, EPUB CFI, playback rate |
 | `kosync_progress` | KOReader's raw positions per user + document hash |
 | `item_visibility` | Hidden titles (`user_id` NULL = hidden for everyone) |
+| `user_hidden_rules` | Series and authors one account has hidden (`library_id` empty = every library) |
 | `kids_titles` | Series or single titles in Kids Mode |
 | `bookmarks`, `user_ratings` | Bookmarks and notes, star ratings |
 | `collections`, `collection_items`, `list_external_entries` | Custom folders and Lists (library items and outside titles) |

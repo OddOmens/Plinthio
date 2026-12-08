@@ -151,5 +151,19 @@
     "newFolder": "Nouveau dossier personnalisé",
     "placeholder": "ex. Favoris, Avant de dormir…",
     "adding": "Ajout…"
+  },
+  "hiding": {
+    "series": {
+      "menu": "Masquer la série",
+      "confirmTitle": "Masquer {name} ?",
+      "confirmMessage": "Tout ce qui fait partie de {name} disparaît de vos étagères, de la recherche et de vos applis, dans toutes les bibliothèques, y compris les titres ajoutés plus tard. Seul votre compte change ; rétablissez-le dans Réglages → Masqués."
+    },
+    "author": {
+      "menu": "Masquer l'auteur",
+      "confirmTitle": "Masquer tout ce qui est de {name} ?",
+      "confirmMessage": "Chaque titre de {name} disparaît de vos étagères, de la recherche et de vos applis, dans toutes les bibliothèques, y compris les titres ajoutés plus tard. Seul votre compte change ; rétablissez-le dans Réglages → Masqués."
+    },
+    "confirm": "Masquer",
+    "failed": "Impossible de masquer cet élément. Réessayez."
   }
 }
