@@ -1,6 +1,8 @@
 {
   "anyCreator": "创作者",
   "manga": {
+    "hideSeries": "隐藏系列",
+    "hideCreator": "隐藏作者",
     "unit": "卷",
     "units": "分卷",
     "short": "卷",
@@ -17,6 +19,8 @@
     "progress": "已读{count}/{total}"
   },
   "book": {
+    "hideSeries": "隐藏系列",
+    "hideCreator": "隐藏作者",
     "unit": "本",
     "units": "书籍",
     "short": "本",
@@ -33,6 +37,8 @@
     "progress": "已读{count}/{total}"
   },
   "audiobook": {
+    "hideSeries": "隐藏系列",
+    "hideCreator": "隐藏作者",
     "unit": "本",
     "units": "有声书",
     "short": "本",
@@ -49,6 +55,8 @@
     "progress": "已听{count}/{total}"
   },
   "show": {
+    "hideSeries": "隐藏剧集",
+    "hideCreator": "隐藏主创",
     "unit": "集",
     "units": "分集",
     "short": "集",
@@ -66,6 +74,8 @@
     "progress": "已看{count}/{total}"
   },
   "anime": {
+    "hideSeries": "隐藏动画",
+    "hideCreator": "隐藏制作公司",
     "unit": "集",
     "units": "分集",
     "short": "集",
@@ -83,6 +93,8 @@
     "progress": "已看{count}/{total}"
   },
   "movie": {
+    "hideSeries": "隐藏合集",
+    "hideCreator": "隐藏导演",
     "unit": "部",
     "units": "电影",
     "short": "部",

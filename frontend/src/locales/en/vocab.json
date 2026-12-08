@@ -1,6 +1,8 @@
 {
   "anyCreator": "Creator",
   "manga": {
+    "hideSeries": "Hide Series",
+    "hideCreator": "Hide Author",
     "unit": "Volume",
     "units": "Volumes",
     "short": "Vol",
@@ -18,6 +20,8 @@
     "progress": "{count}/{total} read"
   },
   "book": {
+    "hideSeries": "Hide Series",
+    "hideCreator": "Hide Author",
     "unit": "Book",
     "units": "Books",
     "short": "Book",
@@ -35,6 +39,8 @@
     "progress": "{count}/{total} read"
   },
   "audiobook": {
+    "hideSeries": "Hide Series",
+    "hideCreator": "Hide Author",
     "unit": "Book",
     "units": "Books",
     "short": "Book",
@@ -52,6 +58,8 @@
     "progress": "{count}/{total} listened"
   },
   "show": {
+    "hideSeries": "Hide Show",
+    "hideCreator": "Hide Creator",
     "unit": "Episode",
     "units": "Episodes",
     "short": "Ep",
@@ -70,6 +78,8 @@
     "progress": "{count}/{total} watched"
   },
   "anime": {
+    "hideSeries": "Hide Anime",
+    "hideCreator": "Hide Studio",
     "unit": "Episode",
     "units": "Episodes",
     "short": "Ep",
@@ -88,6 +98,8 @@
     "progress": "{count}/{total} watched"
   },
   "movie": {
+    "hideSeries": "Hide Collection",
+    "hideCreator": "Hide Director",
     "unit": "Movie",
     "units": "Movies",
     "short": "Part",

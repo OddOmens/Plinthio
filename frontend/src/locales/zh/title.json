@@ -201,9 +201,6 @@
     "noThanks": "不用了"
   },
   "actions": {
-    "hideSeries": "隐藏系列",
-    "hideShow": "隐藏剧集",
-    "hideAuthor": "隐藏作者",
     "hideTitle": "仅对你隐藏；可在设置 → 已隐藏中撤销",
     "more": "更多操作",
     "watchTogether": "一起看",

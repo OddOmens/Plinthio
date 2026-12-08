@@ -145,12 +145,10 @@
   },
   "hiding": {
     "series": {
-      "menu": "Ocultar série",
       "confirmTitle": "Ocultar {name}?",
       "confirmMessage": "Tudo de {name} some das suas estantes, da busca e dos seus apps, em todas as bibliotecas, incluindo títulos adicionados depois. Só a sua conta muda; traga de volta em Configurações → Ocultos."
     },
     "author": {
-      "menu": "Ocultar autor",
       "confirmTitle": "Ocultar tudo de {name}?",
       "confirmMessage": "Cada título de {name} some das suas estantes, da busca e dos seus apps, em todas as bibliotecas, incluindo os adicionados depois. Só a sua conta muda; traga de volta em Configurações → Ocultos."
     },

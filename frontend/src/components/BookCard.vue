@@ -169,16 +169,16 @@
                 :class="[itemClass, 'text-destructive']"
               >
                 <EyeOff class="w-4 h-4" />
-                <span>{{ $t('shelf.hiding.series.menu') }}</span>
+                <span>{{ vocabFor(item.media_type).hideSeries }}</span>
               </button>
               <button
-                v-if="creator"
+                v-if="hideableCreator"
                 type="button"
                 @click="hideWhole('author')"
                 :class="[itemClass, 'text-destructive']"
               >
                 <EyeOff class="w-4 h-4" />
-                <span>{{ $t('shelf.hiding.author.menu') }}</span>
+                <span>{{ vocabFor(item.media_type).hideCreator }}</span>
               </button>
             </div>
           </ActionSheet>
@@ -365,6 +365,8 @@ async function toggleFinished() {
 
 // The real author, not a placeholder ("Unknown Author") or the title repeated.
 const creator = computed(() => realCreator(props.item.author, props.item.title));
+// A show's episodes often name the show as their creator: hiding the series covers that.
+const hideableCreator = computed(() => !!creator.value && creator.value.toLowerCase() !== String(props.item.series || '').toLowerCase());
 const hiding = useHiding();
 
 async function hideWhole(kind) {

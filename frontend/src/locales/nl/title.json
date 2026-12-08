@@ -209,9 +209,6 @@
     "noThanks": "Nee, bedankt"
   },
   "actions": {
-    "hideSeries": "Reeks verbergen",
-    "hideShow": "Serie verbergen",
-    "hideAuthor": "Auteur verbergen",
     "hideTitle": "Alleen voor jou verbergen; ongedaan maken via Instellingen → Verborgen",
     "more": "Meer acties",
     "watchTogether": "Samen kijken",

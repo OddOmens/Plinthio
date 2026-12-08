@@ -140,12 +140,10 @@
   },
   "hiding": {
     "series": {
-      "menu": "隐藏系列",
       "confirmTitle": "隐藏{name}？",
       "confirmMessage": "{name}中的所有作品都会从你所有资料库的书架、搜索和应用中消失，包括以后添加的作品。只影响你的账户；可在设置 → 已隐藏中恢复。"
     },
     "author": {
-      "menu": "隐藏作者",
       "confirmTitle": "隐藏{name}的全部作品？",
       "confirmMessage": "{name}的每部作品都会从你所有资料库的书架、搜索和应用中消失，包括以后添加的作品。只影响你的账户；可在设置 → 已隐藏中恢复。"
     },

@@ -209,9 +209,6 @@
     "noThanks": "Não, obrigado"
   },
   "actions": {
-    "hideSeries": "Ocultar série",
-    "hideShow": "Ocultar série",
-    "hideAuthor": "Ocultar autor",
     "hideTitle": "Ocultar só para você; desfaça em Configurações → Ocultos",
     "more": "Mais ações",
     "watchTogether": "Assistir juntos",

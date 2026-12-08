@@ -154,12 +154,10 @@
   },
   "hiding": {
     "series": {
-      "menu": "Ocultar serie",
       "confirmTitle": "¿Ocultar {name}?",
       "confirmMessage": "Todo lo de {name} desaparece de tus estanterías, la búsqueda y tus apps, en todas las bibliotecas, incluidos los títulos que se añadan después. Solo cambia tu cuenta; recupéralo en Ajustes → Ocultos."
     },
     "author": {
-      "menu": "Ocultar autor",
       "confirmTitle": "¿Ocultar todo de {name}?",
       "confirmMessage": "Cada título de {name} desaparece de tus estanterías, la búsqueda y tus apps, en todas las bibliotecas, incluidos los que se añadan después. Solo cambia tu cuenta; recupéralo en Ajustes → Ocultos."
     },

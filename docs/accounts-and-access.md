@@ -70,7 +70,9 @@ Rules:
 - **Anyone** can hide a title from their own shelves: the ⋯ menu on its card → Hide.
   **Settings → Hidden** brings it back.
 - **Anyone** can hide a whole series, or everything by one author: the ⋯ menu on a card →
-  **Hide Series** or **Hide Author**, or the same buttons on a title or series page. It covers
+  **Hide Series** or **Hide Author**, or the same buttons on a title or series page. For TV it's
+  **Hide Show** / **Hide Creator**, for anime **Hide Anime** / **Hide Studio**, and for movies
+  **Hide Collection** / **Hide Director**. It covers
   every library (a series hidden in Books is hidden in Audiobooks too) and titles added later.
   Names match whatever the capitalisation. An author is matched by the author field exactly,
   so a book credited to two people together isn't hidden by hiding one of them.

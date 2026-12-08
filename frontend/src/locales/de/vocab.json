@@ -1,6 +1,8 @@
 {
   "anyCreator": "Urheber",
   "manga": {
+    "hideSeries": "Reihe ausblenden",
+    "hideCreator": "Autor ausblenden",
     "unit": "Band",
     "units": "Bände",
     "short": "Bd.",
@@ -18,6 +20,8 @@
     "progress": "{count}/{total} gelesen"
   },
   "book": {
+    "hideSeries": "Reihe ausblenden",
+    "hideCreator": "Autor ausblenden",
     "unit": "Buch",
     "units": "Bücher",
     "short": "Buch",
@@ -35,6 +39,8 @@
     "progress": "{count}/{total} gelesen"
   },
   "audiobook": {
+    "hideSeries": "Reihe ausblenden",
+    "hideCreator": "Autor ausblenden",
     "unit": "Buch",
     "units": "Bücher",
     "short": "Buch",
@@ -52,6 +58,8 @@
     "progress": "{count}/{total} gehört"
   },
   "show": {
+    "hideSeries": "Serie ausblenden",
+    "hideCreator": "Schöpfer ausblenden",
     "unit": "Folge",
     "units": "Folgen",
     "short": "Folge",
@@ -70,6 +78,8 @@
     "progress": "{count}/{total} gesehen"
   },
   "anime": {
+    "hideSeries": "Anime ausblenden",
+    "hideCreator": "Studio ausblenden",
     "unit": "Folge",
     "units": "Folgen",
     "short": "Folge",
@@ -88,6 +98,8 @@
     "progress": "{count}/{total} gesehen"
   },
   "movie": {
+    "hideSeries": "Filmreihe ausblenden",
+    "hideCreator": "Regie ausblenden",
     "unit": "Film",
     "units": "Filme",
     "short": "Teil",

@@ -117,11 +117,11 @@
             <div class="py-0.5">
               <button type="button" @click="hideWhole('series')" :class="[itemClass, 'text-destructive']">
                 <EyeOff class="w-4 h-4" />
-                <span>{{ $t('shelf.hiding.series.menu') }}</span>
+                <span>{{ vocab.hideSeries }}</span>
               </button>
-              <button v-if="creator" type="button" @click="hideWhole('author')" :class="[itemClass, 'text-destructive']">
+              <button v-if="hideableCreator" type="button" @click="hideWhole('author')" :class="[itemClass, 'text-destructive']">
                 <EyeOff class="w-4 h-4" />
-                <span>{{ $t('shelf.hiding.author.menu') }}</span>
+                <span>{{ vocab.hideCreator }}</span>
               </button>
             </div>
           </ActionSheet>
@@ -172,6 +172,7 @@ const countLabel = computed(() => vocab.value.count(props.series.volumes.length)
 const emit = defineEmits(['select', 'remove', 'hidden']);
 
 const creator = computed(() => realCreator(props.series.author, props.series.name));
+const hideableCreator = computed(() => !!creator.value && creator.value.toLowerCase() !== String(props.series.name || '').toLowerCase());
 const showMenu = ref(false);
 const hiding = useHiding();
 async function hideWhole(kind) {

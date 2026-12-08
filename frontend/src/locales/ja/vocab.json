@@ -1,6 +1,8 @@
 {
   "anyCreator": "制作者",
   "manga": {
+    "hideSeries": "シリーズを非表示",
+    "hideCreator": "著者を非表示",
     "unit": "巻",
     "units": "巻",
     "short": "巻",
@@ -19,6 +21,8 @@
     }
   },
   "book": {
+    "hideSeries": "シリーズを非表示",
+    "hideCreator": "著者を非表示",
     "unit": "本",
     "units": "本",
     "short": "巻",
@@ -37,6 +41,8 @@
     }
   },
   "audiobook": {
+    "hideSeries": "シリーズを非表示",
+    "hideCreator": "著者を非表示",
     "unit": "本",
     "units": "本",
     "short": "巻",
@@ -55,6 +61,8 @@
     }
   },
   "show": {
+    "hideSeries": "番組を非表示",
+    "hideCreator": "制作者を非表示",
     "unit": "エピソード",
     "units": "エピソード",
     "short": "話",
@@ -74,6 +82,8 @@
     }
   },
   "anime": {
+    "hideSeries": "アニメを非表示",
+    "hideCreator": "スタジオを非表示",
     "unit": "エピソード",
     "units": "エピソード",
     "short": "話",
@@ -93,6 +103,8 @@
     }
   },
   "movie": {
+    "hideSeries": "コレクションを非表示",
+    "hideCreator": "監督を非表示",
     "unit": "映画",
     "units": "映画",
     "short": "パート",

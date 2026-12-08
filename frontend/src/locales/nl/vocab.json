@@ -1,6 +1,8 @@
 {
   "anyCreator": "Maker",
   "manga": {
+    "hideSeries": "Reeks verbergen",
+    "hideCreator": "Auteur verbergen",
     "unit": "Deel",
     "units": "Delen",
     "short": "Dl.",
@@ -18,6 +20,8 @@
     "progress": "{count}/{total} gelezen"
   },
   "book": {
+    "hideSeries": "Reeks verbergen",
+    "hideCreator": "Auteur verbergen",
     "unit": "Boek",
     "units": "Boeken",
     "short": "Boek",
@@ -35,6 +39,8 @@
     "progress": "{count}/{total} gelezen"
   },
   "audiobook": {
+    "hideSeries": "Reeks verbergen",
+    "hideCreator": "Auteur verbergen",
     "unit": "Boek",
     "units": "Boeken",
     "short": "Boek",
@@ -52,6 +58,8 @@
     "progress": "{count}/{total} beluisterd"
   },
   "show": {
+    "hideSeries": "Serie verbergen",
+    "hideCreator": "Maker verbergen",
     "unit": "Aflevering",
     "units": "Afleveringen",
     "short": "Afl.",
@@ -70,6 +78,8 @@
     "progress": "{count}/{total} bekeken"
   },
   "anime": {
+    "hideSeries": "Anime verbergen",
+    "hideCreator": "Studio verbergen",
     "unit": "Aflevering",
     "units": "Afleveringen",
     "short": "Afl.",
@@ -88,6 +98,8 @@
     "progress": "{count}/{total} bekeken"
   },
   "movie": {
+    "hideSeries": "Collectie verbergen",
+    "hideCreator": "Regisseur verbergen",
     "unit": "Film",
     "units": "Films",
     "short": "Deel",

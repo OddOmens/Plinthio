@@ -12,7 +12,7 @@ the admin update banner. Add entries under **Unreleased** as you go.
 ## [1.14.0] - 2026-12-08
 
 ### Added
-- **Hide a whole series, or everything by an author.** If someone else on the server loves a series you don't want to see, open the ⋯ menu on its card (or the buttons on its page) and choose **Hide Series** or **Hide Author**. Everything in it disappears from your shelves, search, Continue and reading apps, in every library, Books and Audiobooks alike, and titles added later stay hidden. Only your account changes; **Settings → Hidden** lists what you've hidden and brings it back. To see only some kinds of media, switch whole libraries off on the same page. Apps can sync all of this from `GET /api/hidden`. See [Hiding titles and libraries](docs/accounts-and-access.md#hiding-titles-and-libraries).
+- **Hide a whole series, or everything by an author.** If someone else on the server loves a series you don't want to see, open the ⋯ menu on its card (or the buttons on its page) and choose **Hide Series** or **Hide Author**. It works for every kind of media: book, audiobook and manga series and authors, TV shows and their creators, anime and their studios, movie collections and directors. Everything in it disappears from your shelves, search, Continue and reading apps, in every library, Books and Audiobooks alike, and titles added later stay hidden. Only your account changes; **Settings → Hidden** lists what you've hidden and brings it back. To see only some kinds of media, switch whole libraries off on the same page. Apps can sync all of this from `GET /api/hidden`. See [Hiding titles and libraries](docs/accounts-and-access.md#hiding-titles-and-libraries).
 
 ## [1.13.0] - 2026-12-06
 

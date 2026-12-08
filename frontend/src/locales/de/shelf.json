@@ -148,12 +148,10 @@
   },
   "hiding": {
     "series": {
-      "menu": "Reihe ausblenden",
       "confirmTitle": "{name} ausblenden?",
       "confirmMessage": "Alles aus {name} verschwindet aus deinen Regalen, der Suche und deinen Apps, in allen Bibliotheken, auch später hinzugefügte Titel. Das betrifft nur dein Konto; unter Einstellungen → Ausgeblendet holst du es zurück."
     },
     "author": {
-      "menu": "Autor ausblenden",
       "confirmTitle": "Alles von {name} ausblenden?",
       "confirmMessage": "Jeder Titel von {name} verschwindet aus deinen Regalen, der Suche und deinen Apps, in allen Bibliotheken, auch später hinzugefügte Titel. Das betrifft nur dein Konto; unter Einstellungen → Ausgeblendet holst du es zurück."
     },

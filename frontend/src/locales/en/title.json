@@ -209,9 +209,6 @@
     "noThanks": "No thanks"
   },
   "actions": {
-    "hideSeries": "Hide series",
-    "hideShow": "Hide show",
-    "hideAuthor": "Hide author",
     "hideTitle": "Hide it for you only; undo in Settings → Hidden",
     "more": "More actions",
     "watchTogether": "Watch Together",

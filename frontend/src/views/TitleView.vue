@@ -1715,13 +1715,13 @@ const heroActions = computed(() => {
   // Hide the whole series, or everything by this author, for this account only.
   if (hideSeriesName.value) {
     actions.push({
-      key: 'hide-series', label: t(isVideoType.value ? 'title.actions.hideShow' : 'title.actions.hideSeries'), title: t('title.actions.hideTitle'),
+      key: 'hide-series', label: vocab.value.hideSeries, title: t('title.actions.hideTitle'),
       icon: EyeOff, iconClass: 'text-muted-foreground', run: () => hideWhole('series')
     });
   }
-  if (shownCreator.value) {
+  if (shownCreator.value && shownCreator.value.toLowerCase() !== String(hideSeriesName.value || '').toLowerCase()) {
     actions.push({
-      key: 'hide-author', label: t('title.actions.hideAuthor'), title: t('title.actions.hideTitle'),
+      key: 'hide-author', label: vocab.value.hideCreator, title: t('title.actions.hideTitle'),
       icon: EyeOff, iconClass: 'text-muted-foreground', run: () => hideWhole('author')
     });
   }

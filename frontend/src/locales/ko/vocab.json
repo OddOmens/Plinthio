@@ -1,6 +1,8 @@
 {
   "anyCreator": "제작자",
   "manga": {
+    "hideSeries": "시리즈 숨기기",
+    "hideCreator": "저자 숨기기",
     "unit": "권",
     "units": "권",
     "short": "권",
@@ -19,6 +21,8 @@
     }
   },
   "book": {
+    "hideSeries": "시리즈 숨기기",
+    "hideCreator": "저자 숨기기",
     "unit": "책",
     "units": "책",
     "short": "권",
@@ -37,6 +41,8 @@
     }
   },
   "audiobook": {
+    "hideSeries": "시리즈 숨기기",
+    "hideCreator": "저자 숨기기",
     "unit": "책",
     "units": "책",
     "short": "권",
@@ -55,6 +61,8 @@
     }
   },
   "show": {
+    "hideSeries": "프로그램 숨기기",
+    "hideCreator": "크리에이터 숨기기",
     "unit": "에피소드",
     "units": "에피소드",
     "short": "화",
@@ -74,6 +82,8 @@
     }
   },
   "anime": {
+    "hideSeries": "애니메이션 숨기기",
+    "hideCreator": "스튜디오 숨기기",
     "unit": "에피소드",
     "units": "에피소드",
     "short": "화",
@@ -93,6 +103,8 @@
     }
   },
   "movie": {
+    "hideSeries": "컬렉션 숨기기",
+    "hideCreator": "감독 숨기기",
     "unit": "영화",
     "units": "영화",
     "short": "파트",
