@@ -22,6 +22,8 @@ import libraryRoutes from './routes/libraries.js';
 import itemRoutes from './routes/items.js';
 import editionRoutes from './routes/editions.js';
 import queueRoutes from './routes/queue.js';
+import podcastRoutes from './routes/podcasts.js';
+import readingRoutes, { initHardcoverSync } from './routes/reading.js';
 import mediaRoutes from './routes/media.js';
 import videoRoutes from './routes/video.js';
 import progressRoutes from './routes/progress.js';
@@ -57,6 +59,7 @@ import { noteProxyHeaders, noteTailscale } from './services/network.js';
 import { warmThumbnailCache } from './services/thumbnails.js';
 import { initBackupScheduler } from './services/backup.js';
 import { initAutoScan } from './services/autoScan.js';
+import { initPodcastRefresh } from './services/podcasts.js';
 import { backfillMovieCredits } from './services/credits.js';
 import { sweepHlsCache } from './services/hls.js';
 import { initCompat } from './services/compat.js';
@@ -243,6 +246,8 @@ app.use('/api/items', editionRoutes);
 app.use('/api/items', itemRoutes);
 app.use('/api/progress', progressRoutes);
 app.use('/api/queue', queueRoutes);
+app.use('/api/podcasts', podcastRoutes);
+app.use('/api/reading', readingRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/admin/logs', logRoutes);
 app.use('/api/admin/health', healthRoutes);
@@ -347,6 +352,8 @@ async function start() {
 
     // Periodic re-scan plus a filesystem watcher where supported.
     initAutoScan();
+    initPodcastRefresh();
+    initHardcoverSync();
 
     // Watch parties: drop ones everyone has left, release anyone stuck buffering.
     startPartySweeper();

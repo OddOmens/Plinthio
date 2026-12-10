@@ -11,7 +11,7 @@
 // again. This module never imports config/database.js (that module imports this one).
 
 export const WATCH_TYPES = ['movie', 'show', 'anime'];
-export const LISTEN_TYPES = ['audiobook'];
+export const LISTEN_TYPES = ['audiobook', 'podcast'];
 export const READ_TYPES = ['book', 'manga'];
 const TIMED = new Set([...WATCH_TYPES, ...LISTEN_TYPES]);
 
@@ -107,8 +107,8 @@ export function measureStep(prev, next, item, elapsed, source = 'player', span =
   if (TIMED.has(type)) {
     const gain = (Number(next.current_time) || 0) - (Number(prev?.current_time) || 0);
     if (gain <= 0) return out;
-    const rate = type === 'audiobook' ? (Number(next.playback_rate) || 1) : 1;
-    const fastest = Math.max(1, rate, type === 'audiobook' ? Number(prev?.playback_rate) || 1 : 1);
+    const rate = LISTEN_TYPES.includes(type) ? (Number(next.playback_rate) || 1) : 1;
+    const fastest = Math.max(1, rate, LISTEN_TYPES.includes(type) ? Number(prev?.playback_rate) || 1 : 1);
     const extra = span == null ? 0 : span;
     const allowed = gap == null
       ? (FIRST_STEP_SECONDS + extra) * fastest

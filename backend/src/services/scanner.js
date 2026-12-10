@@ -17,7 +17,7 @@ import { markArrivedRequests } from './requestAutomation.js';
 import { findCoverInFolder, looksLikeImage } from '../utils/imageFile.js';
 import { parseMediaTitle } from './titleCleaner.js';
 import { classifyExtras } from './extras.js';
-import { BOOK_META_VERSION } from './bookMetadata.js';
+import { BOOK_META_VERSION, sidecarMtime } from './bookMetadata.js';
 import { getLibraryRoots, realPathInRoots } from '../utils/libraryPath.js';
 import { probeFormatName, isScriptFormat } from './probe.js';
 import { queueNewVideos } from './compat.js';
@@ -29,7 +29,7 @@ const VIDEO_MEDIA_TYPES = ['movie', 'show', 'anime'];
 
 const AUDIO_EXTS = new Set(['.m4b', '.mp3', '.m4a', '.flac', '.aac', '.ogg']);
 const MANGA_EXTS = new Set(['.cbz', '.zip', '.cbr', '.rar', '.cb7', '.7z']);
-const BOOK_EXTS = new Set(['.epub', '.pdf']);
+const BOOK_EXTS = new Set(['.epub', '.pdf', '.mobi', '.azw', '.azw3', '.fb2']);
 
 // Per-library lock so the same library isn't walked twice at once (double inserts, prune races).
 const scanningLibraryIds = new Set();
@@ -85,7 +85,7 @@ export async function scanLibrary(libraryId) {
     const extras = classifyExtras(files, library.path, library.type);
 
     // Snapshot to detect renamed/moved files rather than adding duplicates.
-    const dbItemsBefore = await db.all('SELECT id, path, file_size, format, total_pages, cover_path, media_type, title, author, series, volume, offloaded_at, book_meta_version, tmdb_id, imdb_id, tvdb_id, file_ids, audio_parts FROM items WHERE library_id = ?', [libraryId]);
+    const dbItemsBefore = await db.all('SELECT id, path, file_size, format, total_pages, cover_path, media_type, title, author, series, volume, offloaded_at, book_meta_version, opf_mtime, tmdb_id, imdb_id, tvdb_id, file_ids, audio_parts FROM items WHERE library_id = ?', [libraryId]);
     // An unmounted drive leaves an empty mount point; refuse rather than mark everything missing.
     if (files.length === 0 && dbItemsBefore.length > 0) {
       throw new PlinthioError(
@@ -104,7 +104,8 @@ export async function scanLibrary(libraryId) {
 
     // An audiobook in parts is one title: its first part stands for it and plays a joined copy
     // (services/joinedAudio.js). The other parts aren't titles, so rows they had go missing.
-    const partGroups = await findPartGroups(files);
+    // Podcast episodes are separate titles, however alike their names.
+    const partGroups = library.type === 'podcasts' ? new Map() : await findPartGroups(files);
     const laterParts = new Set();
     for (const [first, group] of [...partGroups]) {
       try {
@@ -204,6 +205,11 @@ export async function scanLibrary(libraryId) {
         if (BOOK_EXTS.has(ext) && existing.media_type === 'book' && (existing.book_meta_version || 0) < BOOK_META_VERSION) {
           await refreshBookMetadata(db, itemId, filePath);
         }
+        // Edited in Calibre since the last scan: Calibre's metadata.opf is the record.
+        if (BOOK_EXTS.has(ext) && existing.media_type === 'book') {
+          const mtime = sidecarMtime(filePath);
+          if (mtime && mtime !== existing.opf_mtime) await applyCalibreEdits(db, itemId, filePath, existing.opf_mtime == null);
+        }
         if (VIDEO_EXTS.has(ext) && VIDEO_MEDIA_TYPES.includes(existing.media_type)) {
           if (await applyFileIds(db, existing, idsOnDisk(filePath))) identified++;
         }
@@ -224,7 +230,10 @@ export async function scanLibrary(libraryId) {
         }
       }
 
-      if (AUDIO_EXTS.has(ext)) {
+      if (AUDIO_EXTS.has(ext) && library.type === 'podcasts') {
+        mediaType = 'podcast';
+        meta = await podcastEpisodeMeta(db, library, filePath, await extractAudiobookMetadata(filePath, itemId));
+      } else if (AUDIO_EXTS.has(ext)) {
         mediaType = 'audiobook';
         meta = await extractAudiobookMetadata(filePath, itemId);
         if (group) {
@@ -312,6 +321,7 @@ export async function scanLibrary(libraryId) {
           ]
         );
         if (mediaType === 'book') await saveBookFields(db, itemId, meta);
+        if (mediaType === 'podcast') await savePodcastFields(db, itemId, meta);
         if (await applyFileIds(db, { ...existing, title: meta.title, author: meta.author }, onDisk)) identified++;
         updated++;
         changedIds.push(itemId);
@@ -348,6 +358,7 @@ export async function scanLibrary(libraryId) {
           ]
         );
         if (mediaType === 'book') await saveBookFields(db, itemId, meta);
+        if (mediaType === 'podcast') await savePodcastFields(db, itemId, meta);
         if (await applyFileIds(db, { id: itemId, title: meta.title, author: meta.author }, onDisk)) identified++;
         added++;
         changedIds.push(itemId);
@@ -514,7 +525,8 @@ async function saveBookFields(db, itemId, meta) {
     `UPDATE items SET
        description = COALESCE(description, ?), publisher = COALESCE(publisher, ?),
        release_date = COALESCE(release_date, ?), language = COALESCE(language, ?),
-       isbn = COALESCE(isbn, ?), genres = COALESCE(genres, ?), book_meta_version = ?
+       isbn = COALESCE(isbn, ?), genres = COALESCE(genres, ?), book_meta_version = ?,
+       custom_fields = COALESCE(?, custom_fields), opf_mtime = COALESCE(?, opf_mtime)
      WHERE id = ?`,
     [
       meta.description || null,
@@ -524,8 +536,73 @@ async function saveBookFields(db, itemId, meta) {
       meta.isbn || null,
       meta.genres?.length ? meta.genres.join(', ') : null,
       BOOK_META_VERSION,
+      meta.customFields?.length ? JSON.stringify(meta.customFields) : null,
+      meta.sidecarMtime || null,
       itemId
     ]
+  );
+}
+
+// A metadata.opf that changed since it was last read (Calibre rewrites it on each edit): its
+// fields replace the book's, so Calibre stays the place they're edited. `firstRead`: an
+// opf seen for the first time on an existing book only fills gaps, like any re-read.
+async function applyCalibreEdits(db, itemId, filePath, firstRead) {
+  let meta;
+  try {
+    meta = await extractBookMetadata(filePath, itemId, { writeCover: false });
+  } catch (err) {
+    logger.warn('scan', `Could not re-read Calibre metadata for ${oneLine(filePath)}: ${oneLine(err.message)}`);
+    return;
+  }
+  if (firstRead) {
+    await saveBookFields(db, itemId, meta);
+    return;
+  }
+  const set = (value) => (value === undefined || value === null || value === '' ? null : value);
+  await db.run(
+    `UPDATE items SET
+       title = COALESCE(?, title), author = COALESCE(?, author), series = COALESCE(?, series), volume = COALESCE(?, volume),
+       description = COALESCE(?, description), publisher = COALESCE(?, publisher), release_date = COALESCE(?, release_date),
+       language = COALESCE(?, language), isbn = COALESCE(?, isbn), genres = COALESCE(?, genres),
+       custom_fields = ?, opf_mtime = ?, updated_at = CURRENT_TIMESTAMP
+     WHERE id = ?`,
+    [
+      set(meta.rawTitle ? meta.title : null), meta.author === 'Unknown Author' ? null : set(meta.author), set(meta.series), meta.series ? set(meta.volume) : null,
+      set(meta.description), set(meta.publisher), set(meta.releaseDate), set(meta.language), set(meta.isbn),
+      meta.genres?.length ? meta.genres.join(', ') : null,
+      meta.customFields?.length ? JSON.stringify(meta.customFields) : null,
+      meta.sidecarMtime || null,
+      itemId
+    ]
+  );
+  logger.info('scan', `Updated "${oneLine(meta.title || itemId)}" from its Calibre metadata.opf`);
+}
+
+// A podcast episode: the feed Plinthio downloaded it from names it, its show and date; an
+// episode added by hand is named by its tags, under the folder it's in.
+async function podcastEpisodeMeta(db, library, filePath, meta) {
+  const episode = await db.get(`
+    SELECT e.title, e.published_at, e.description, f.title AS feed_title, f.author AS feed_author
+    FROM podcast_episodes e JOIN podcast_feeds f ON f.id = e.feed_id
+    WHERE e.file_path = ?
+  `, [filePath]);
+  const relative = path.relative(library.path, filePath).split(path.sep);
+  const folder = relative.length > 1 ? relative[0] : null;
+  return {
+    ...meta,
+    title: episode?.title || meta.title,
+    series: episode?.feed_title || folder || meta.series || null,
+    author: episode?.feed_author || (meta.author !== 'Unknown Author' ? meta.author : null) || 'Unknown',
+    volume: null,
+    releaseDate: episode?.published_at || null,
+    description: episode?.description || null
+  };
+}
+
+async function savePodcastFields(db, itemId, meta) {
+  await db.run(
+    'UPDATE items SET release_date = COALESCE(?, release_date), description = COALESCE(?, description) WHERE id = ?',
+    [meta.releaseDate || null, meta.description || null, itemId]
   );
 }
 
@@ -781,7 +858,7 @@ function walkDirectory(dir, libraryType, results, visitedRealPaths = new Set(), 
       walkDirectory(fullPath, libraryType, results, visitedRealPaths, roots, skipped);
     } else if (isFile) {
       const ext = path.extname(entry.name).toLowerCase();
-      if (libraryType === 'audiobooks' && AUDIO_EXTS.has(ext)) {
+      if ((libraryType === 'audiobooks' || libraryType === 'podcasts') && AUDIO_EXTS.has(ext)) {
         results.push(fullPath);
       } else if (libraryType === 'manga' && MANGA_EXTS.has(ext)) {
         results.push(fullPath);

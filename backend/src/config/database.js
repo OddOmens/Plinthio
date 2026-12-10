@@ -51,14 +51,14 @@ async function initSchema(db) {
       role TEXT NOT NULL DEFAULT 'viewer', -- 'admin' | 'editor' (can edit shared metadata) | 'viewer'
       avatar TEXT,
       expires_at DATETIME,
-      preferences TEXT DEFAULT '{"enabledMediaTypes":["audiobook","manga","book","show","movie","anime"],"defaultView":"all"}',
+      preferences TEXT DEFAULT '{"enabledMediaTypes":["audiobook","manga","book","show","movie","anime","podcast"],"defaultView":"all"}',
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
       updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
     );
   `);
 
   await addColumns(db, 'users', [
-    `preferences TEXT DEFAULT '{"enabledMediaTypes":["audiobook","manga","book","show","movie","anime"],"defaultView":"all"}'`,
+    `preferences TEXT DEFAULT '{"enabledMediaTypes":["audiobook","manga","book","show","movie","anime","podcast"],"defaultView":"all"}'`,
     'avatar TEXT',
     'expires_at DATETIME'
   ]);
@@ -372,6 +372,20 @@ async function initSchema(db) {
     if (updated > 0) {
       console.log(`Backfilled video media types into ${updated} existing user preference(s).`);
     }
+  }
+
+  // Podcasts arrived after people had chosen their media types: add them once, like video was.
+  const podcastBackfill = await db.get("SELECT value FROM settings WHERE key = 'media_types_podcast_backfill'");
+  if (!podcastBackfill) {
+    for (const user of await db.all('SELECT id, preferences FROM users')) {
+      let prefs;
+      try { prefs = user.preferences ? JSON.parse(user.preferences) : {}; } catch (e) { continue; }
+      if (!Array.isArray(prefs.enabledMediaTypes) || prefs.enabledMediaTypes.includes('podcast')) continue;
+      prefs.enabledMediaTypes = [...prefs.enabledMediaTypes, 'podcast'];
+      await db.run('UPDATE users SET preferences = ? WHERE id = ?', [JSON.stringify(prefs), user.id]);
+    }
+    await db.run(`INSERT INTO settings (key, value) VALUES ('media_types_podcast_backfill', 'done')
+      ON CONFLICT(key) DO UPDATE SET value = excluded.value`);
   }
 
   await db.exec(`
@@ -795,7 +809,9 @@ async function initSchema(db) {
   // chapters_override: chapters an editor fixed by hand or loaded from Audible, used instead
   // of the file's own ({ source, asin?, chapters: [{ title, start, end }] }).
   // custom_fields: Calibre custom columns from metadata.opf ([{ label, name, value }]).
-  await addColumns(db, 'items', ['chapters_override TEXT', 'custom_fields TEXT']);
+  // opf_mtime: when the Calibre metadata.opf beside a book was last read, so an edit made in
+  // Calibre afterwards is picked up by the next scan.
+  await addColumns(db, 'items', ['chapters_override TEXT', 'custom_fields TEXT', 'opf_mtime REAL']);
 
   // Up Next: each person's queue of audiobooks (and podcast episodes) to play after this one.
   await db.exec(`
@@ -832,7 +848,7 @@ async function initSchema(db) {
       image_url TEXT,
       folder TEXT NOT NULL,
       auto_download INTEGER NOT NULL DEFAULT 1,
-      keep_latest INTEGER NOT NULL DEFAULT 0,
+      initial_episodes INTEGER NOT NULL DEFAULT 3,
       last_checked_at DATETIME,
       last_error TEXT,
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
