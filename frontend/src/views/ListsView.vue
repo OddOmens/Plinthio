@@ -71,7 +71,10 @@
                 <ListOrdered class="w-8 h-8" />
               </div>
             </div>
-            <p class="mt-2 text-sm font-semibold text-foreground truncate group-hover:underline">{{ list.name }}</p>
+            <p class="mt-2 text-sm font-semibold text-foreground truncate group-hover:underline flex items-center gap-1">
+              <Wand2 v-if="list.type === 'smart'" class="w-3.5 h-3.5 text-primary flex-shrink-0" :aria-label="$t('features.smart.badge')" />
+              <span class="truncate">{{ list.name }}</span>
+            </p>
             <p class="text-xs text-muted-foreground">{{ $t('lists.titleCount', { count: list.item_count }) }}</p>
           </button>
 
@@ -104,6 +107,9 @@
               <Plus class="w-6 h-6" />
               <span class="text-sm font-medium">{{ $t('lists.newList') }}</span>
             </button>
+            <button type="button" class="mt-2 self-start text-xs font-medium text-primary hover:underline flex items-center gap-1" @click="smartEditor = { list: null }">
+              <Wand2 class="w-3.5 h-3.5" /> {{ $t('features.smart.newButton') }}
+            </button>
             <p v-if="!lists.length && !creatingOpen && !error" class="mt-2 text-xs text-muted-foreground">
               {{ $t(`lists.noLists.${currentCategory.id}`) }}
             </p>
@@ -133,6 +139,28 @@
           </div>
           <div class="flex items-center gap-2">
             <button
+              v-if="openListInfo"
+              type="button"
+              @click="togglePinned"
+              class="h-9 px-3 rounded-xl text-sm font-medium flex items-center gap-1.5 transition"
+              :class="openListInfo.pinned_home ? 'bg-primary/15 text-primary' : 'bg-secondary text-secondary-foreground hover:bg-secondary/80'"
+              :aria-pressed="String(!!openListInfo.pinned_home)"
+              :title="$t('features.home.showOnHomeHint')"
+            >
+              <Pin class="w-4 h-4" />
+              <span class="hidden sm:inline">{{ openListInfo.pinned_home ? $t('features.home.onHome') : $t('features.home.showOnHome') }}</span>
+            </button>
+            <button
+              v-if="isSmart"
+              type="button"
+              @click="smartEditor = { list: openListInfo }"
+              class="h-9 px-3 rounded-xl text-sm font-medium flex items-center gap-1.5 transition bg-secondary text-secondary-foreground hover:bg-secondary/80"
+            >
+              <Wand2 class="w-4 h-4" />
+              {{ $t('features.smart.editRules') }}
+            </button>
+            <button
+              v-if="!isSmart"
               type="button"
               @click="showSearch = !showSearch"
               class="h-9 px-3 rounded-xl text-sm font-medium flex items-center gap-1.5 transition"
@@ -152,7 +180,9 @@
           </div>
         </div>
 
-        <div v-if="showSearch" class="rounded-2xl border border-border bg-card p-4">
+        <p v-if="isSmart" class="text-xs text-muted-foreground -mt-3">{{ $t('features.smart.liveHint') }}</p>
+
+        <div v-if="showSearch && !isSmart" class="rounded-2xl border border-border bg-card p-4">
           <ExternalTitleSearch :search-types="openCategory.searchTypes">
             <template #action="{ result, mediaType }">
               <span v-if="inList(result)" class="h-8 px-3 rounded-lg text-xs font-medium text-muted-foreground flex items-center gap-1">
@@ -214,7 +244,7 @@
               </span>
 
               <!-- Order and remove: on hover with a mouse, always on a phone -->
-              <div class="absolute bottom-0 inset-x-0 p-1.5 flex items-center justify-between gap-1 bg-gradient-to-t from-black/70 to-transparent sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100 transition">
+              <div v-if="!isSmart" class="absolute bottom-0 inset-x-0 p-1.5 flex items-center justify-between gap-1 bg-gradient-to-t from-black/70 to-transparent sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100 transition">
                 <div class="flex gap-1">
                   <button type="button" :aria-label="$t('lists.moveEarlier')" :title="$t('lists.moveEarlier')" @click.prevent.stop="move(index, -1)" :disabled="index === 0 || reordering" class="entry-btn"><ChevronLeft class="w-4 h-4" /></button>
                   <button type="button" :aria-label="$t('lists.moveLater')" :title="$t('lists.moveLater')" @click.prevent.stop="move(index, 1)" :disabled="index === entries.length - 1 || reordering" class="entry-btn"><ChevronRight class="w-4 h-4" /></button>
@@ -241,6 +271,13 @@
         </div>
       </template>
     </main>
+    <SmartListEditor
+      v-if="smartEditor"
+      :list="smartEditor.list"
+      :category="category"
+      @close="smartEditor = null"
+      @saved="smartSaved"
+    />
   </div>
 </template>
 
@@ -249,8 +286,9 @@ import { ref, computed, watch, onMounted, nextTick } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import {
   ListOrdered, ChevronLeft, ChevronRight, X, ArrowLeft, Plus, Check, Trash2, Send, Inbox, ImageOff,
-  Film, Tv, Sparkles, BookOpen, Headphones
+  Film, Tv, Sparkles, BookOpen, Headphones, Wand2, Pin
 } from '@lucide/vue';
+import SmartListEditor from '../components/features/SmartListEditor.vue';
 import api from '../api/client';
 import { coverUrl as buildCoverUrl } from '../utils/cover';
 import { externalTitlePayload, SOURCE_LABELS } from '../utils/externalTitle';
@@ -329,9 +367,12 @@ async function loadLists() {
   loading.value = true;
   error.value = '';
   try {
-    const res = await api.get('/collections', { params: { type: 'readlist', category: category.value } });
+    const [plain, smart] = await Promise.all([
+      api.get('/collections', { params: { type: 'readlist', category: category.value } }),
+      api.get('/collections', { params: { type: 'smart', category: category.value } })
+    ]);
     if (id !== requestId) return;
-    lists.value = res.data.collections || [];
+    lists.value = [...(smart.data.collections || []), ...(plain.data.collections || [])];
   } catch (err) {
     if (id !== requestId) return;
     // Not the last category's lists under this one's tab.
@@ -404,6 +445,25 @@ async function loadEntries(listId) {
 async function refreshEntries() {
   const res = await api.get(`/collections/${openListId.value}`);
   entries.value = res.data.entries || [];
+}
+
+// Smart lists: their rules pick the titles, so there's nothing to add, order or remove by hand.
+const smartEditor = ref(null);
+const isSmart = computed(() => openListInfo.value?.type === 'smart');
+function smartSaved(saved) {
+  if (openListId.value && saved?.id === openListId.value) loadEntries(openListId.value);
+  else if (saved?.id) openList(saved.id);
+  else loadLists();
+}
+async function togglePinned() {
+  const list = openListInfo.value;
+  if (!list) return;
+  try {
+    const res = await api.put(`/collections/${list.id}`, { pinnedHome: !list.pinned_home });
+    openListInfo.value = { ...list, pinned_home: !!res.data.collection?.pinned_home };
+  } catch (err) {
+    error.value = err.response?.data?.error || err.message;
+  }
 }
 
 async function deleteList() {

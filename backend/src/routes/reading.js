@@ -300,10 +300,12 @@ export async function syncHardcover(db, userId) {
   let sent = 0;
   let unknown = 0;
   let lastError = null;
-  for (const b of books.slice(0, 200)) {
+  // Up to 200 calls a run; books already sent as they are now don't count toward that.
+  const stampOf = (b) => `${b.is_finished ? 'read' : 'reading'}:${b.rating || 0}`;
+  const pending = books.filter((b) => settings.synced[b.id] !== stampOf(b));
+  for (const b of pending.slice(0, 200)) {
     const status = b.is_finished ? 'read' : 'reading';
-    const stamp = `${status}:${b.rating || 0}`;
-    if (settings.synced[b.id] === stamp) continue;
+    const stamp = stampOf(b);
     try {
       if (await hardcoverPushBook(row.token, { isbn: b.isbn, status, rating: b.rating })) {
         settings.synced[b.id] = stamp;

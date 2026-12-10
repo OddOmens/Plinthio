@@ -52,7 +52,7 @@
       <!-- Quick Action Overlay on Hover -->
       <div class="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
         <div class="w-11 h-11 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-lg">
-          <Play v-if="item.media_type === 'audiobook' || item.media_type === 'show' || item.media_type === 'movie' || item.media_type === 'anime'" class="w-5 h-5 fill-current ml-0.5" />
+          <Play v-if="item.media_type === 'audiobook' || item.media_type === 'podcast' || item.media_type === 'show' || item.media_type === 'movie' || item.media_type === 'anime'" class="w-5 h-5 fill-current ml-0.5" />
           <Book v-else-if="!item.is_finished && !hasProgress" class="w-5 h-5" />
           <BookOpen v-else class="w-5 h-5" />
         </div>
@@ -191,7 +191,7 @@
 
       <!-- Details footer (duration, pages, or format) -->
       <div class="mt-auto pt-2 flex items-center justify-between text-xs text-muted-foreground">
-        <span v-if="item.media_type === 'audiobook' && item.duration" class="font-mono">
+        <span v-if="(item.media_type === 'audiobook' || item.media_type === 'podcast') && item.duration" class="font-mono">
           {{ formatDuration(item.duration) }}
         </span>
         <span v-else-if="item.total_pages" class="font-mono">
@@ -223,6 +223,7 @@ import { useCustomizationStore } from '../stores/customization';
 import { coverUrl as buildCoverUrl } from '../utils/cover';
 import {
   Headphones,
+  Podcast,
   FileImage,
   Book,
   Play,
@@ -311,6 +312,7 @@ const typeLabel = computed(() => {
 const badgeIcon = computed(() => {
   switch (props.item.media_type) {
     case 'audiobook': return Headphones;
+    case 'podcast': return Podcast;
     case 'manga': return FileImage;
     case 'show': return Tv;
     case 'movie': return Film;

@@ -36,6 +36,18 @@ export function bookFileUrl(id) {
   return `/api/media/book/${id}/file?token=${getMediaToken()}`;
 }
 
+// MOBI, AZW3 and FB2 open in the EPUB reader: the server hands over a converted copy.
+export const CONVERTED_FORMATS = ['mobi', 'azw', 'azw3', 'fb2'];
+export function readsAsEpub(item) {
+  const format = String(item?.format || '').toLowerCase();
+  return format === 'epub' || CONVERTED_FORMATS.includes(format);
+}
+export function epubFileUrl(item) {
+  return CONVERTED_FORMATS.includes(String(item?.format || '').toLowerCase())
+    ? `/api/media/book/${item.id}/epub?token=${getMediaToken()}`
+    : bookFileUrl(item.id);
+}
+
 // The server's intro clip; `version` changes whenever an admin uploads a new one.
 export function introUrl(version) {
   const params = new URLSearchParams({ v: version || '1' });

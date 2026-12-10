@@ -416,7 +416,7 @@ function formatSize(bytes) {
 }
 // The raw media type ("book") in the reader's language, lower case like the rest of the line.
 function mediaTypeWord(type) {
-  return ['movie', 'show', 'anime', 'manga', 'book', 'audiobook'].includes(type) ? t(`admin.health.mediaTypes.${type}`) : type;
+  return ['movie', 'show', 'anime', 'manga', 'book', 'audiobook', 'podcast'].includes(type) ? t(`admin.health.mediaTypes.${type}`) : type;
 }
 const GroupRow = defineComponent({
   props: { group: Object, offloaded: Boolean },

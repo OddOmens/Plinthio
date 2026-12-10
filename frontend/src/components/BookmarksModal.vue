@@ -22,7 +22,7 @@
         <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-2">
           <span class="text-xs font-semibold text-muted-foreground uppercase tracking-wider">{{ $t('reader.bookmarksModal.newBookmark') }}</span>
           <span class="text-[12px] text-muted-foreground font-mono">
-            {{ item.media_type === 'audiobook' ? $t('reader.bookmarksModal.timestampHint') : $t('reader.bookmarksModal.pageNumber') }}
+            {{ ['audiobook', 'podcast'].includes(item.media_type) ? $t('reader.bookmarksModal.timestampHint') : $t('reader.bookmarksModal.pageNumber') }}
           </span>
         </div>
 
@@ -30,7 +30,7 @@
           <div class="flex gap-2">
             <input
               v-model="newPositionInput"
-              :placeholder="item.media_type === 'audiobook' ? $t('reader.bookmarksModal.timestampPlaceholder') : $t('reader.bookmarksModal.pagePlaceholder')"
+              :placeholder="['audiobook', 'podcast'].includes(item.media_type) ? $t('reader.bookmarksModal.timestampPlaceholder') : $t('reader.bookmarksModal.pagePlaceholder')"
               required
               class="w-28 sm:w-36 flex-shrink-0 bg-background border border-border rounded-md px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring font-mono"
             />
@@ -98,7 +98,7 @@
                 class="px-2 py-1 rounded bg-secondary hover:bg-secondary/80 text-secondary-foreground text-xs font-medium transition flex items-center gap-1 border border-border"
                 :title="$t('reader.bookmarksModal.jumpTooltip')"
               >
-                <Play v-if="item.media_type === 'audiobook'" class="w-3 h-3" />
+                <Play v-if="['audiobook', 'podcast'].includes(item.media_type)" class="w-3 h-3" />
                 <BookOpen v-else class="w-3 h-3" />
                 <span>{{ $t('reader.bookmarksModal.jump') }}</span>
               </button>
@@ -166,7 +166,7 @@ function parsePositionInput(val) {
 }
 
 function formatPosition(sec) {
-  if (props.item?.media_type === 'audiobook') {
+  if (['audiobook', 'podcast'].includes(props.item?.media_type)) {
     const s = Math.floor(sec || 0);
     const hrs = Math.floor(s / 3600);
     const mins = Math.floor((s % 3600) / 60);
@@ -236,7 +236,7 @@ async function deleteBookmark(id) {
 }
 
 function jumpToBookmark(bm) {
-  if (props.item.media_type === 'audiobook') {
+  if (['audiobook', 'podcast'].includes(props.item.media_type)) {
     if (player.currentItem?.id !== props.item.id) {
       player.playItem(props.item);
     }

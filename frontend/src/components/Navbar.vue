@@ -176,6 +176,7 @@ import { t } from '../i18n';
 import {
   
   Headphones,
+  Podcast,
   FileImage,
   Book,
   Search,
@@ -210,6 +211,7 @@ const tab = (value, icon) => ({
 const allTabs = [
   tab('all', Layers),
   tab('audiobook', Headphones),
+  tab('podcast', Podcast),
   tab('manga', FileImage),
   tab('book', Book),
   tab('show', Tv),

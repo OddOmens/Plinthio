@@ -28,7 +28,9 @@ export const usePlayerStore = defineStore('player', {
     sleepEndsAt: null,
     sleepRemaining: 0,
     sleepChapterEnd: null,
-    chapters: []
+    chapters: [],
+    // Up Next (server-side, shared with the iOS app): what plays when this one ends.
+    upNext: []
   }),
 
   getters: {
@@ -61,10 +63,13 @@ export const usePlayerStore = defineStore('player', {
         this.duration = audio.duration || 0;
       });
 
-      audio.addEventListener('ended', () => {
+      audio.addEventListener('ended', async () => {
         this.isPlaying = false;
-        this.saveProgress(true);
+        const ended = this.currentItem?.id;
+        await this.saveProgress(true);
         viewSession.close();
+        // On to the next title in Up Next, if there is one.
+        await this.playNextFromQueue(ended);
       });
 
       audio.addEventListener('play', () => {
@@ -87,6 +92,8 @@ export const usePlayerStore = defineStore('player', {
       this.initAudio();
       const isNewItem = this.currentItem?.id !== item.id;
       this.currentItem = item;
+      // What's playing isn't "up next" any more.
+      if (this.upNext.some((q) => q.id === item.id)) this.removeFromQueue(item.id).catch(() => {});
 
       const token = getMediaToken();
       const streamUrl = `/api/media/stream/${item.id}?token=${token}`;
@@ -124,6 +131,52 @@ export const usePlayerStore = defineStore('player', {
         console.warn('Auto-playback blocked or error:', err);
       });
       this.updateMediaSession();
+    },
+
+    async loadQueue() {
+      try {
+        const res = await api.get('/queue');
+        this.upNext = res.data.items || [];
+      } catch (err) {
+        // Keep what we had.
+      }
+      return this.upNext;
+    },
+
+    // `next`: play it after the current title rather than at the end.
+    async addToQueue(item, { next = false } = {}) {
+      const res = await api.post('/queue', { itemId: item.id, next });
+      this.upNext = res.data.items || [];
+    },
+
+    async removeFromQueue(itemId) {
+      const res = await api.delete(`/queue/${itemId}`);
+      this.upNext = res.data.items || [];
+    },
+
+    async reorderQueue(itemIds) {
+      const res = await api.put('/queue', { itemIds });
+      this.upNext = res.data.items || [];
+    },
+
+    async clearQueue() {
+      await api.delete('/queue');
+      this.upNext = [];
+    },
+
+    // Takes the first title off Up Next and plays it from where it was left.
+    async playNextFromQueue(after = null) {
+      try {
+        const res = await api.post('/queue/pop', after ? { after } : {});
+        const next = res.data.item;
+        await this.loadQueue();
+        if (!next) return false;
+        this.playItem(next, next.is_finished ? 0 : null);
+        return true;
+      } catch (err) {
+        console.warn('Could not play the next title:', err.message);
+        return false;
+      }
     },
 
     togglePlay() {

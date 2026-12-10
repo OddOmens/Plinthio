@@ -20,7 +20,7 @@ function makeVocab(mediaType) {
 }
 
 const VOCAB = Object.fromEntries(
-  ['manga', 'book', 'audiobook', 'show', 'anime', 'movie'].map((type) => [type, makeVocab(type)])
+  ['manga', 'book', 'audiobook', 'podcast', 'show', 'anime', 'movie'].map((type) => [type, makeVocab(type)])
 );
 
 export function vocabFor(mediaType) {
@@ -28,8 +28,9 @@ export function vocabFor(mediaType) {
 }
 
 export const VIDEO_TYPES = ['movie', 'show', 'anime'];
+export const isListen = (mediaType) => mediaType === 'audiobook' || mediaType === 'podcast';
 export const isVideo = (mediaType) => VIDEO_TYPES.includes(mediaType);
-export const isTimeBased = (mediaType) => mediaType === 'audiobook' || isVideo(mediaType);
+export const isTimeBased = (mediaType) => mediaType === 'audiobook' || mediaType === 'podcast' || isVideo(mediaType);
 
 // The "Creator" shelf view's label for the type being browsed ("All" mixes them).
 export function creatorLabel(mediaType) {
