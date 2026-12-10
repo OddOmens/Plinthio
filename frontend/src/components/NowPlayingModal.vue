@@ -401,7 +401,8 @@ async function readCompanion() {
   switching.value = true;
   try {
     if (player.isPlaying) player.togglePlay();
-    await player.saveProgress(true);
+    // Saves the place only; true would mark the audiobook finished.
+    await player.saveProgress();
     const res = await api.post(`/items/${item.id}/companion/handoff`);
     close();
     router.push({ path: `/title/${res.data.companionId}`, query: { open: '1' } });

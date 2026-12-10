@@ -159,7 +159,8 @@ export const useDownloadsStore = defineStore('downloads', {
         if (kind === 'file') {
           await this.putMedia(cache, id, `/api/media/book/${id}/file`, {}, signal);
           if (CONVERTED_FORMATS.includes((item.format || '').toLowerCase())) {
-            await this.putMedia(cache, id, `/api/media/book/${id}/epub`, {}, signal);
+            // Only where the server can convert; the file itself is saved either way.
+            await this.putMedia(cache, id, `/api/media/book/${id}/epub`, {}, signal).catch(() => {});
           }
         } else if (kind === 'audio') {
           await this.putMedia(cache, id, `/api/media/stream/${id}`, {}, signal);

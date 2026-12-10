@@ -177,8 +177,10 @@ app.use((req, res, next) => {
 // Fills in a status-based error code for responses that don't name one.
 app.use('/api', attachErrorCodes);
 
-// Redact `?token=` from the access log.
-morgan.token('url', (req) => (req.originalUrl || req.url).replace(/([?&]token=)[^&]+/i, '$1[REDACTED]'));
+// Redact `?token=`, and the Kobo device token that sits in the path, from the access log.
+morgan.token('url', (req) => (req.originalUrl || req.url)
+  .replace(/([?&]token=)[^&]+/i, '$1[REDACTED]')
+  .replace(/^(\/kobo\/)[^/?]+/i, '$1[REDACTED]'));
 morgan.token('client', clientAddress);
 app.use(morgan(ACCESS_LOG_FORMAT));
 

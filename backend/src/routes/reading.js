@@ -122,7 +122,9 @@ router.get('/export.csv', handle(async (req, res) => {
     SELECT i.id, i.title, i.author, i.isbn, ci.added_at FROM collection_items ci
     JOIN collections c ON c.id = ci.collection_id JOIN items i ON i.id = ci.item_id
     WHERE c.user_id = ? AND c.category IN ('read', 'listen')
-  `, [req.user.id]);
+    AND NOT EXISTS (SELECT 1 FROM item_visibility v WHERE v.item_id = i.id AND (v.user_id = ? OR v.user_id IS NULL))
+    ${accessSql(req.user, 'i', { includeOffloaded: true })}
+  `, [req.user.id, req.user.id]);
 
   const date = (v) => (v ? String(v).slice(0, 10).replace(/-/g, '/') : '');
   const header = ['Title', 'Author', 'ISBN', 'ISBN13', 'My Rating', 'Publisher', 'Number of Pages', 'Year Published', 'Date Read', 'Date Added', 'Bookshelves', 'Exclusive Shelf', 'Binding'];

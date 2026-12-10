@@ -124,8 +124,10 @@ device.use(handle(async (req, res, next) => {
   const db = await getDb();
   const row = await db.get('SELECT * FROM kobo_devices WHERE token = ?', [hash(req.params.token)]);
   if (!row) return sendError(req, res, 'P115');
-  const user = await db.get('SELECT id, username, role, expires_at, max_age_rating, allow_unrated, kids_mode, remote_access FROM users WHERE id = ?', [row.user_id]);
+  const user = await db.get('SELECT id, username, role, preferences, expires_at, max_age_rating, allow_unrated, kids_mode, remote_access FROM users WHERE id = ?', [row.user_id]);
   if (!user) return sendError(req, res, 'P115');
+  // Personal hides (hidden libraries, series, authors) apply on the Kobo too.
+  try { user.preferences = user.preferences ? JSON.parse(user.preferences) : {}; } catch { user.preferences = {}; }
   if (user.expires_at && new Date(user.expires_at).getTime() <= Date.now()) return sendError(req, res, 'P103');
   if (await blockedByNetwork(req, res, user)) return;
   req.user = user;
@@ -147,7 +149,9 @@ async function deviceBooks(db, req) {
     if (list?.type === 'smart') {
       const { parseStoredRules, evaluateRules } = await import('../services/smartCollections.js');
       const rules = parseStoredRules(list.rules);
-      const rows = rules ? await evaluateRules(db, rules, user) : [];
+      // Every ebook the rules match, in a fixed order: the list's cap counts every type, and a
+      // shuffled order would swap the device's books on each sync.
+      const rows = rules ? await evaluateRules(db, { ...rules, sort: rules.sort === 'random' ? 'title' : rules.sort }, user, { deviceScope: true }) : [];
       const ids = rows.map((r) => r.id);
       scope = ids.length ? ` AND i.id IN (${ids.map(() => '?').join(',')})` : ' AND 0';
       params.push(...ids);
@@ -399,7 +403,8 @@ async function sendCover(req, res) {
   if (!thumb || !fs.existsSync(thumb)) return res.status(404).end();
   res.setHeader('Content-Type', 'image/jpeg');
   res.setHeader('Cache-Control', 'private, max-age=86400');
-  fs.createReadStream(thumb).pipe(res);
+  // The cache sweep can remove the file between the check and the open.
+  fs.createReadStream(thumb).on('error', () => { if (!res.headersSent) res.status(404); res.end(); }).pipe(res);
 }
 device.get('/:imageId/:width/:height/:grey/image.jpg', handle(sendCover));
 device.get('/:imageId/:width/:height/:quality/:grey/image.jpg', handle(sendCover));

@@ -74,6 +74,7 @@ describe('podcast feed parsing', () => {
     assert.equal(parseDuration('abc'), null);
     assert.equal(safeName('A/B: "C"?.'), 'A B C');
     assert.equal(safeName('..'), 'Untitled');
+    assert.equal(safeName('@Home with Friends'), 'Home with Friends', 'the scanner skips names starting with @');
     assert.equal(safeName('../../etc/passwd'), 'etc passwd');
   });
 });

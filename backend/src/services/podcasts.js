@@ -154,7 +154,8 @@ export function safeName(name, fallback = 'Untitled') {
     .replace(/(^|\s)\.+(?=\s|$)/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
-    .replace(/^\.+/, '')
+    // The scanner skips names starting with a dot or @ (Synology's @eaDir and the like).
+    .replace(/^[.@\s]+/, '')
     .replace(/[. ]+$/, '')
     .slice(0, 120)
     .trim();
@@ -350,6 +351,8 @@ let timer = null;
 // Every few hours, re-read every followed feed (one at a time).
 export function initPodcastRefresh() {
   if (timer) return;
+  // A download cut short by a restart left its episode 'downloading': try it again.
+  getDb().then((db) => db.run("UPDATE podcast_episodes SET status = 'failed', error = 'Interrupted' WHERE status = 'downloading'")).catch(() => {});
   const tick = async () => {
     const db = await getDb();
     const feeds = await db.all('SELECT id FROM podcast_feeds');

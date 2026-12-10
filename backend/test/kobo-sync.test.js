@@ -59,6 +59,10 @@ describe('Kobo sync', () => {
     assert.ok(!endpoint.endsWith(row.token), 'only the hash is kept');
     const res = await fetch(`${server.baseUrl}/kobo/${'0'.repeat(48)}/v1/initialization`);
     assert.equal(res.status, 401);
+    const secret = endpoint.split('/kobo/')[1];
+    await fetch(`${endpoint}/v1/initialization`);
+    assert.ok(!server.output().includes(secret), 'the device token never reaches the access log');
+    assert.ok(server.output().includes('/kobo/[REDACTED]/v1/initialization'));
     const listed = await call(server.baseUrl, token, 'GET', '/kobo/devices');
     assert.equal(listed.body.devices.length, 1);
     assert.equal(listed.body.devices[0].name, 'Libra');

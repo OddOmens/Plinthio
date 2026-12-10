@@ -43,6 +43,8 @@ export const SMART_SORTS = ['title', 'added', 'release', 'recent', 'rating', 'du
 export const PROGRESS_STATES = ['unread', 'in_progress', 'finished', 'skipped'];
 export const MAX_CONDITIONS = 20;
 export const MAX_LIMIT = 500;
+// What a Kobo may receive from one smart list.
+const DEVICE_LIMIT = 20000;
 
 const NO_VALUE_OPS = new Set(['isSet', 'isNotSet']);
 
@@ -204,16 +206,18 @@ const ORDER_BY = {
 
 // The titles a smart list holds right now, for `user`. Rows carry the same fields as the
 // shelf's (GET /items), ready for shapeItems.
-export async function evaluateRules(db, rules, user, { limit: capLimit } = {}) {
+// deviceScope (a Kobo): only books, with no overall cap beyond the list's own limit.
+export async function evaluateRules(db, rules, user, { limit: capLimit, deviceScope = false } = {}) {
   const params = [user.id, user.id, user.id];
   const where = [];
   for (const c of rules.conditions) where.push(conditionSql(c, params, user.id));
   const joiner = rules.match === 'any' ? ' OR ' : ' AND ';
   const filter = where.length ? ` AND (${where.join(joiner)})` : '';
 
-  const limit = Math.min(rules.limit || MAX_LIMIT, capLimit || MAX_LIMIT);
+  const ceiling = deviceScope ? DEVICE_LIMIT : MAX_LIMIT;
+  const limit = Math.min(rules.limit || ceiling, capLimit || ceiling);
   // perSeries picks after the query, so fetch generously and trim.
-  const fetchLimit = rules.perSeries ? Math.min(limit * 40, 5000) : limit;
+  const fetchLimit = rules.perSeries ? Math.min(limit * 40, Math.max(5000, limit)) : limit;
   const rows = await db.all(`
     SELECT
       i.id, i.library_id, i.title, i.author, i.series, i.volume, i.path, i.cover_path,
@@ -229,7 +233,7 @@ export async function evaluateRules(db, rules, user, { limit: capLimit } = {}) {
     WHERE NOT EXISTS (
       SELECT 1 FROM item_visibility v WHERE v.item_id = i.id AND (v.user_id = ? OR v.user_id IS NULL)
     )${accessSql(user, 'i')}
-    AND i.extra_type IS NULL${filter}
+    AND i.extra_type IS NULL${deviceScope ? " AND i.media_type = 'book'" : ''}${filter}
     ORDER BY ${ORDER_BY[rules.sort] || ORDER_BY.title}
     LIMIT ?
   `, [...params, fetchLimit]);

@@ -378,11 +378,18 @@ export function libraryFileBeside(filePath, roots, category = 'scan') {
 // (same base name counts as one, e.g. "Dune.epub" and "Dune.pdf").
 // When the metadata.opf beside a book last changed (ms), or null: Calibre rewrites it on every
 // edit, so a newer one is re-read.
+// Only for a folder of one book, the same rule readSidecarOpf follows.
 export function sidecarMtime(filePath) {
   const dir = path.dirname(filePath);
   try {
-    const name = fs.readdirSync(dir).find((n) => n.toLowerCase() === 'metadata.opf');
-    return name ? fs.statSync(path.join(dir, name)).mtimeMs : null;
+    const names = fs.readdirSync(dir);
+    const name = names.find((n) => n.toLowerCase() === 'metadata.opf');
+    if (!name) return null;
+    const books = new Set(names
+      .filter((n) => !n.startsWith('.') && EBOOK_EXTS.has(path.extname(n).toLowerCase()))
+      .map((n) => path.basename(n, path.extname(n)).toLowerCase()));
+    if (books.size > 1) return null;
+    return fs.statSync(path.join(dir, name)).mtimeMs;
   } catch {
     return null;
   }
