@@ -11,7 +11,7 @@
           type="button"
           role="radio"
           :aria-checked="String(modelValue.period === kind)"
-          class="px-2.5 h-7 rounded-md text-xs font-medium transition"
+          class="px-2.5 h-7 rounded-md text-xs font-medium whitespace-nowrap transition"
           :class="modelValue.period === kind ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'"
           @click="setKind(kind)"
         >{{ $t(`recap.period.${kind}`) }}</button>

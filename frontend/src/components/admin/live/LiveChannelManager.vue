@@ -153,7 +153,7 @@
               :aria-pressed="String(!!ch.pinned)"
               :aria-label="$t('admin.liveTv.channels.pinAria', { name: ch.name })"
               :title="pinTitle(ch)"
-              :class="['inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border text-[12px] font-medium transition', ch.pinned ? 'border-primary/40 bg-primary/10 text-primary hover:bg-primary/15' : 'border-border bg-background text-foreground hover:bg-muted']"
+              :class="['inline-flex items-center gap-1.5 h-8 px-3 rounded-lg whitespace-nowrap border text-[12px] font-medium transition', ch.pinned ? 'border-primary/40 bg-primary/10 text-primary hover:bg-primary/15' : 'border-border bg-background text-foreground hover:bg-muted']"
             >
               <component :is="ch.pinned ? Check : Pin" class="w-3.5 h-3.5" />
               {{ $t('admin.liveTv.channels.alwaysShow') }}
@@ -165,7 +165,7 @@
               @click="checkNow(ch)"
               :disabled="checking.has(ch.id)"
               :aria-label="$t('admin.liveTv.channels.checkNowAria', { name: ch.name })"
-              class="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-border bg-background text-foreground text-[12px] font-medium transition hover:bg-muted disabled:opacity-60"
+              class="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg whitespace-nowrap border border-border bg-background text-foreground text-[12px] font-medium transition hover:bg-muted disabled:opacity-60"
             >
               <Loader2 v-if="checking.has(ch.id)" class="w-3.5 h-3.5 animate-spin" />
               <Activity v-else class="w-3.5 h-3.5" />
