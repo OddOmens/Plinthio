@@ -213,9 +213,12 @@ const authLimiter = rateLimit({
   skip: (req) => req.method === 'GET' || ['/refresh', '/media-token', '/me', '/device/poll'].includes(req.path)
 });
 
+// Requests per minute per address across the API. API_RATE_LIMIT raises it (the browser tests
+// send their whole run from one address); anything that isn't a positive whole number keeps 600.
+const apiRateLimit = /^[1-9]\d*$/.test(process.env.API_RATE_LIMIT || '') ? Number(process.env.API_RATE_LIMIT) : 600;
 const apiLimiter = rateLimit({
   windowMs: 60 * 1000,
-  max: 600,
+  max: apiRateLimit,
   standardHeaders: true,
   legacyHeaders: false
 });
