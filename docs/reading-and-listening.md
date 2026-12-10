@@ -76,10 +76,22 @@ The player stays at the bottom of the screen while you browse. Tap it for the fu
 - **Chapters:** chapter list, previous and next chapter. Headphone and lock-screen skip
   buttons move by chapter when there are chapters, and by 30 seconds otherwise.
 - **±15 s** buttons in the player.
-- **Speed:** 0.75× to 2.5×, remembered per book and across devices.
+- **Speed:** 0.5× to 4×, remembered per book and across devices.
+- **Up Next:** **Up Next** on an audiobook's or episode's page adds it to your queue (**Play Next** puts it first). When a title ends, the next one starts where you left it. The queue is in Now Playing, where you can reorder it, and follows your account to every device.
+- **Linked ebook:** when the library has the ebook of what's playing, the book button in Now Playing opens it at the same place.
+- **Chapters:** editors can fix a book's chapters with **Chapters** on its page: type start times and titles, add one at the current position, or **Find on Audible** to take Audible's chapters (shift them by a few seconds if the intro differs). The file isn't changed, and **Use the file's chapters** goes back.
 - **Sleep timer:** 15, 30, 45 or 60 minutes, or the end of the chapter. It fades out over
   the last 10 seconds.
 - **Lock screen and Control Center:** cover, title and controls on phones.
+
+## Reading and listening to the same book
+
+When a books library and an audiobooks library both hold a title, with the same title and
+author (or the same ISBN), Plinthio links the two editions after each scan. The ebook's page
+then has **Listen** and the audiobook's **Read the ebook**: either carries your place across,
+by how far through you are, and starts the audiobook at the beginning of a chapter that began
+moments before. Editors can link or unlink editions by hand with **Link edition**, and **Match
+all** there links every pair it can find. An unlinked pair isn't linked again automatically.
 
 ## Progress
 

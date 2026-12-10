@@ -20,6 +20,10 @@ import rateLimit from 'express-rate-limit';
 import authRoutes from './routes/auth.js';
 import libraryRoutes from './routes/libraries.js';
 import itemRoutes from './routes/items.js';
+import editionRoutes from './routes/editions.js';
+import queueRoutes from './routes/queue.js';
+import podcastRoutes from './routes/podcasts.js';
+import readingRoutes, { initHardcoverSync } from './routes/reading.js';
 import mediaRoutes from './routes/media.js';
 import videoRoutes from './routes/video.js';
 import progressRoutes from './routes/progress.js';
@@ -45,6 +49,7 @@ import { attachErrorCodes, errorCatalog, sendError } from './errors.js';
 import opdsRoutes from './routes/opds.js';
 import { komgaV1, komgaV2 } from './routes/komga.js';
 import kosyncRoutes from './routes/kosync.js';
+import { manage as koboManage, device as koboDevice } from './routes/kobo.js';
 import healthRoutes from './routes/health.js';
 import kidsRoutes from './routes/kids.js';
 import systemRoutes from './routes/system.js';
@@ -55,6 +60,7 @@ import { noteProxyHeaders, noteTailscale } from './services/network.js';
 import { warmThumbnailCache } from './services/thumbnails.js';
 import { initBackupScheduler } from './services/backup.js';
 import { initAutoScan } from './services/autoScan.js';
+import { initPodcastRefresh } from './services/podcasts.js';
 import { backfillMovieCredits } from './services/credits.js';
 import { sweepHlsCache } from './services/hls.js';
 import { initCompat } from './services/compat.js';
@@ -171,8 +177,10 @@ app.use((req, res, next) => {
 // Fills in a status-based error code for responses that don't name one.
 app.use('/api', attachErrorCodes);
 
-// Redact `?token=` from the access log.
-morgan.token('url', (req) => (req.originalUrl || req.url).replace(/([?&]token=)[^&]+/i, '$1[REDACTED]'));
+// Redact `?token=`, and the Kobo device token that sits in the path, from the access log.
+morgan.token('url', (req) => (req.originalUrl || req.url)
+  .replace(/([?&]token=)[^&]+/i, '$1[REDACTED]')
+  .replace(/^(\/kobo\/)[^/?]+/i, '$1[REDACTED]'));
 morgan.token('client', clientAddress);
 app.use(morgan(ACCESS_LOG_FORMAT));
 
@@ -191,6 +199,8 @@ app.use('/api/media', mediaLimiter, mediaRoutes);
 app.use('/api/v1', mediaLimiter, komgaV1);
 app.use('/api/v2', mediaLimiter, komgaV2);
 app.use('/api/kosync', mediaLimiter, kosyncRoutes);
+// Kobo e-readers, signed in by the device token in the path (routes/kobo.js).
+app.use('/kobo/:token', mediaLimiter, koboDevice);
 
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -203,9 +213,12 @@ const authLimiter = rateLimit({
   skip: (req) => req.method === 'GET' || ['/refresh', '/media-token', '/me', '/device/poll'].includes(req.path)
 });
 
+// Requests per minute per address across the API. API_RATE_LIMIT raises it (the browser tests
+// send their whole run from one address); anything that isn't a positive whole number keeps 600.
+const apiRateLimit = /^[1-9]\d*$/.test(process.env.API_RATE_LIMIT || '') ? Number(process.env.API_RATE_LIMIT) : 600;
 const apiLimiter = rateLimit({
   windowMs: 60 * 1000,
-  max: 600,
+  max: apiRateLimit,
   standardHeaders: true,
   legacyHeaders: false
 });
@@ -237,8 +250,13 @@ app.use('/api/auth', authLimiter, authRoutes);
 app.get('/api/settings/backup', backupLimiter);
 app.use(['/api/settings/backup/create', '/api/settings/backup/copy'], backupLimiter);
 app.use('/api/libraries', libraryRoutes);
+app.use('/api/items', editionRoutes);
 app.use('/api/items', itemRoutes);
 app.use('/api/progress', progressRoutes);
+app.use('/api/queue', queueRoutes);
+app.use('/api/podcasts', podcastRoutes);
+app.use('/api/reading', readingRoutes);
+app.use('/api/kobo', koboManage);
 app.use('/api/users', userRoutes);
 app.use('/api/admin/logs', logRoutes);
 app.use('/api/admin/health', healthRoutes);
@@ -343,6 +361,8 @@ async function start() {
 
     // Periodic re-scan plus a filesystem watcher where supported.
     initAutoScan();
+    initPodcastRefresh();
+    initHardcoverSync();
 
     // Watch parties: drop ones everyone has left, release anyone stuck buffering.
     startPartySweeper();

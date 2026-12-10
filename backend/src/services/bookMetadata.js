@@ -1,4 +1,5 @@
 import fs from 'fs';
+import { readOtherEbookMeta } from './ebookFormats.js';
 import path from 'path';
 import sax from 'sax';
 import AdmZip from 'adm-zip';
@@ -17,7 +18,7 @@ import { oneLine } from './logger.js';
 // EPUB 3 uses different forms (cover-image, belongs-to-collection, refining <meta>s); both are read.
 
 // Bump to make the scanner re-read books once, filling only still-empty fields.
-export const BOOK_META_VERSION = 1;
+export const BOOK_META_VERSION = 2;
 
 const MAX_DESCRIPTION = 6000;
 
@@ -307,8 +308,38 @@ export function parseOpf(xml) {
     genres,
     series: series ? decodeEntities(series).trim() || null : null,
     seriesIndex,
+    customFields: calibreCustomFields(named),
     coverHref: cover?.href ? decodeURIComponent(cover.href.split('#')[0]) : null
   };
+}
+
+const MAX_CUSTOM_FIELDS = 30;
+const MAX_CUSTOM_VALUE = 500;
+
+// Calibre's custom columns: <meta name="calibre:user_metadata:#mood" content="{…JSON…}"/>,
+// each with its display name and value. → [{ label: 'mood', name: 'Mood', value: 'Cosy' }].
+// Empty columns and comments-type ones (long HTML) are left out.
+export function calibreCustomFields(named) {
+  const fields = [];
+  for (const [key, raw] of Object.entries(named)) {
+    if (!key.startsWith('calibre:user_metadata:#') || fields.length >= MAX_CUSTOM_FIELDS) continue;
+    let column;
+    try { column = JSON.parse(raw); } catch { continue; }
+    if (!column || typeof column !== 'object') continue;
+    const label = key.slice('calibre:user_metadata:#'.length);
+    const datatype = column.datatype;
+    let value = column['#value#'];
+    if (value === null || value === undefined || value === '' || datatype === 'comments' || datatype === 'composite') continue;
+    if (Array.isArray(value)) value = value.filter((v) => v !== null && v !== '').join(', ');
+    else if (datatype === 'bool') value = value ? 'Yes' : 'No';
+    else if (datatype === 'rating') value = `${Number(value) / 2} / 5`;
+    else if (datatype === 'datetime') value = String(value).slice(0, 10);
+    else if (datatype === 'series' && column['#extra#'] != null) value = `${value} #${column['#extra#']}`;
+    value = String(value).trim();
+    if (!value || value.startsWith('0101-01-01')) continue;
+    fields.push({ label, name: String(column.name || label).slice(0, 100), value: value.slice(0, MAX_CUSTOM_VALUE) });
+  }
+  return fields.sort((a, b) => a.name.localeCompare(b.name));
 }
 
 const comparable = (s) => String(s || '').toLowerCase().replace(/^the\s+/, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -345,6 +376,25 @@ export function libraryFileBeside(filePath, roots, category = 'scan') {
 
 // Parsed metadata.opf from the book's folder, only when the folder holds a single book
 // (same base name counts as one, e.g. "Dune.epub" and "Dune.pdf").
+// When the metadata.opf beside a book last changed (ms), or null: Calibre rewrites it on every
+// edit, so a newer one is re-read.
+// Only for a folder of one book, the same rule readSidecarOpf follows.
+export function sidecarMtime(filePath) {
+  const dir = path.dirname(filePath);
+  try {
+    const names = fs.readdirSync(dir);
+    const name = names.find((n) => n.toLowerCase() === 'metadata.opf');
+    if (!name) return null;
+    const books = new Set(names
+      .filter((n) => !n.startsWith('.') && EBOOK_EXTS.has(path.extname(n).toLowerCase()))
+      .map((n) => path.basename(n, path.extname(n)).toLowerCase()));
+    if (books.size > 1) return null;
+    return fs.statSync(path.join(dir, name)).mtimeMs;
+  } catch {
+    return null;
+  }
+}
+
 export function readSidecarOpf(filePath, { roots } = {}) {
   const dir = path.dirname(filePath);
   let names;
@@ -411,6 +461,10 @@ export function readEpubOpf(filePath) {
 export async function readBookMetadata(filePath, { pdfInfo = null } = {}) {
   const ext = path.extname(filePath).toLowerCase();
   let embedded = null;
+  if (['.mobi', '.azw', '.azw3', '.fb2'].includes(ext)) {
+    const other = readOtherEbookMeta(filePath);
+    if (other) embedded = { ...other, authors: other.author ? [other.author] : [], seriesIndex: other.volume ?? null };
+  }
   if (ext === '.epub') {
     try {
       embedded = readEpubOpf(filePath);
@@ -459,6 +513,8 @@ export async function readBookMetadata(filePath, { pdfInfo = null } = {}) {
     language: pick('language'),
     isbn: pick('isbn'),
     genres: pick('genres') || [],
+    customFields: sidecar?.customFields?.length ? sidecar.customFields : (embedded?.customFields || []),
+    sidecarMtime: sidecarMtime(filePath),
     totalPages: pdf?.pages || 0,
     coverData: embedded?.coverData || null
   };

@@ -302,7 +302,8 @@
       "anime": "动画",
       "books": "书籍",
       "manga": "漫画",
-      "audiobooks": "有声书"
+      "audiobooks": "有声书",
+      "podcasts": "播客"
     },
     "autoScan": {
       "title": "自动扫描",
@@ -1172,7 +1173,8 @@
       "anime": "动画",
       "manga": "漫画",
       "book": "书籍",
-      "audiobook": "有声书"
+      "audiobook": "有声书",
+      "podcast": "播客"
     },
     "couldNotRun": "无法运行健康检查",
     "groupSeason": "{name}第{season}季",

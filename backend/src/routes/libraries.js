@@ -13,7 +13,7 @@ import { knownSql, isLimitedAccount } from '../services/visibility.js';
 const router = express.Router();
 
 // Library types the scanner can walk (walkDirectory); shared with the setup wizard in auth.js.
-export const LIBRARY_TYPES = ['audiobooks', 'manga', 'books', 'shows', 'movies', 'anime'];
+export const LIBRARY_TYPES = ['audiobooks', 'manga', 'books', 'shows', 'movies', 'anime', 'podcasts'];
 
 router.use(authenticateToken);
 

@@ -115,5 +115,24 @@
     "entry": "Part {number}",
     "allDone": "All watched",
     "progress": "{count}/{total} watched"
+  },
+  "podcast": {
+    "hideSeries": "Hide Shows",
+    "hideCreator": "Hide Hosts",
+    "unit": "Episode",
+    "units": "Episodes",
+    "short": "Ep",
+    "verb": "Listen",
+    "verbing": "Listening",
+    "done": "Listened",
+    "creator": "Host",
+    "series": "Podcast",
+    "count": {
+      "one": "{count} episode",
+      "other": "{count} episodes"
+    },
+    "entry": "Episode {number}",
+    "allDone": "All listened",
+    "progress": "{count}/{total} listened"
   }
 }

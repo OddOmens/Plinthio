@@ -109,5 +109,23 @@
     "entry": "第{number}部",
     "allDone": "全部已看",
     "progress": "已看{count}/{total}"
+  },
+  "podcast": {
+    "hideSeries": "隐藏节目",
+    "hideCreator": "隐藏主播",
+    "unit": "集",
+    "units": "单集",
+    "short": "集",
+    "verb": "收听",
+    "verbing": "收听中",
+    "done": "已听",
+    "creator": "主播",
+    "series": "播客",
+    "count": {
+      "other": "{count}集"
+    },
+    "entry": "第{number}集",
+    "allDone": "全部已听",
+    "progress": "已听{count}/{total}"
   }
 }

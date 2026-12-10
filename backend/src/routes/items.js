@@ -11,6 +11,7 @@ import { getFilmCollection } from '../services/collections.js';
 import { ITEM_ID_RE } from '../utils/ids.js';
 import { snapshotProgress, recordProgressChanges } from '../services/playHistory.js';
 import { joinedFileFor } from '../services/joinedAudio.js';
+import { companionIdFor, visibleItem } from '../services/companions.js';
 
 const router = express.Router();
 
@@ -566,15 +567,25 @@ router.get('/:id/chapters', handle(async (req, res) => {
     return res.status(400).json({ error: 'Invalid item id' });
   }
   const db = await getDb();
-  const item = await db.get('SELECT id, path, file_size, chapters_json, audio_parts FROM items WHERE id = ?', [req.params.id]);
+  const item = await db.get('SELECT id, path, file_size, chapters_json, chapters_override, audio_parts FROM items WHERE id = ?', [req.params.id]);
   if (!item || await isItemHiddenForUser(db, item.id, req.user)) {
     return res.status(404).json({ error: 'Item not found' });
+  }
+
+  // Chapters an editor fixed (by hand or from Audible) win over the file's.
+  try {
+    const override = item.chapters_override ? JSON.parse(item.chapters_override) : null;
+    if (Array.isArray(override?.chapters)) {
+      return res.json({ chapters: override.chapters, source: override.source || 'manual', asin: override.asin || null });
+    }
+  } catch (e) {
+    // Unreadable override: use the file's.
   }
 
   try {
     const cached = item.chapters_json ? JSON.parse(item.chapters_json) : null;
     if (cached && cached.fileSize === item.file_size && Array.isArray(cached.chapters)) {
-      return res.json({ chapters: cached.chapters });
+      return res.json({ chapters: cached.chapters, source: 'file' });
     }
   } catch (e) {
     // Corrupt cache: re-probe.
@@ -586,7 +597,7 @@ router.get('/:id/chapters', handle(async (req, res) => {
     JSON.stringify({ fileSize: item.file_size, chapters }),
     item.id
   ]);
-  res.json({ chapters });
+  res.json({ chapters, source: 'file' });
 }));
 
 router.get('/:id', handle(async (req, res) => {
@@ -616,6 +627,16 @@ router.get('/:id', handle(async (req, res) => {
   }
 
   await shapeItem(db, item, req.user);
+  delete item.chapters_override;
+  // The linked ebook or audiobook edition, if this person can see it.
+  const companionId = await companionIdFor(db, item.id);
+  const companion = companionId ? await visibleItem(db, companionId, req.user) : null;
+  item.companion = companion ? { id: companion.id, title: companion.title, media_type: companion.media_type, format: companion.format, duration: companion.duration } : null;
+  try {
+    item.custom_fields = item.custom_fields ? JSON.parse(item.custom_fields) : [];
+  } catch (e) {
+    item.custom_fields = [];
+  }
   res.json({ item });
 }));
 

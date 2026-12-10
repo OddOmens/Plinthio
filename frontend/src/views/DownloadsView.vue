@@ -123,7 +123,7 @@ import api from '../api/client';
 import { useDownloadsStore } from '../stores/downloads';
 import { usePlayerStore } from '../stores/player';
 import { useDialogStore } from '../stores/dialog';
-import { coverUrl, bookFileUrl } from '../utils/cover';
+import { coverUrl, bookFileUrl, readsAsEpub } from '../utils/cover';
 import { ArrowLeft, WifiOff, Download, Trash2, Play, BookOpen, Headphones, FileImage, Book } from '@lucide/vue';
 import { t, n } from '../i18n';
 
@@ -212,7 +212,7 @@ async function openEntry(entry) {
     player.playItem(item);
   } else if (entry.kind === 'pages') {
     activeManga.value = item;
-  } else if ((item.format || '').toLowerCase() === 'epub') {
+  } else if (readsAsEpub(item)) {
     activeEpub.value = item;
   } else {
     window.open(bookFileUrl(item.id), '_blank');

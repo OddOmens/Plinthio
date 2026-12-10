@@ -82,6 +82,13 @@ const routes = [
     meta: { requiresAuth: true }
   },
   {
+    // Following podcasts and their episodes (editors manage, everyone can browse).
+    path: '/podcasts',
+    name: 'podcasts',
+    component: () => import('../views/PodcastsView.vue'),
+    meta: { requiresAuth: true }
+  },
+  {
     path: '/downloads',
     name: 'downloads',
     component: DownloadsView,

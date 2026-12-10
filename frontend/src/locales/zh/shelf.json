@@ -7,6 +7,7 @@
     "watching": "继续观看",
     "all": "继续",
     "audiobook": "继续收听",
+    "podcast": "继续收听播客",
     "manga": "继续看漫画",
     "book": "继续阅读",
     "movie": "继续看电影",
@@ -16,6 +17,7 @@
   "sectionTitle": {
     "results": "“{query}”的搜索结果",
     "audiobook": "有声书",
+    "podcast": "播客",
     "manga": "漫画",
     "book": "电子书和文档",
     "movie": "电影",

@@ -17,6 +17,7 @@ import { activeIntroFile } from '../services/intro.js';
 import { ITEM_ID_RE } from '../utils/ids.js';
 import { requireLibraryFile } from '../utils/libraryPath.js';
 import { joinedFileFor } from '../services/joinedAudio.js';
+import { ensureEpub, CONVERTIBLE_FORMATS } from '../services/ebookFormats.js';
 
 // Reading a book/comic/audiobook file: a disconnected drive or unreadable file is P302/P301,
 // anything else the generic P000.
@@ -278,6 +279,31 @@ router.get('/book/:id/file', authenticateToken, async (req, res) => {
     res.setHeader('Content-Type', contentType);
     res.setHeader('Content-Disposition', `inline; filename="${encodeURIComponent(item.title)}.${item.format}"`);
     streamFile(res, filePath);
+  } catch (err) {
+    mediaFileError(req, res, err);
+  }
+});
+
+// The book as EPUB: the file itself for an EPUB, else a copy converted with ebook-convert
+// (MOBI, AZW, AZW3, FB2), made on first request and kept. P313 when there's no converter.
+router.get('/book/:id/epub', authenticateToken, async (req, res) => {
+  if (!ITEM_ID_RE.test(req.params.id)) {
+    return res.status(400).json({ error: 'Invalid item id' });
+  }
+  try {
+    const db = await getDb();
+    const item = await db.get('SELECT id, path, title, format, file_size FROM items WHERE id = ?', [req.params.id]);
+    if (!item || await isItemHiddenForUser(db, req.params.id, req.user)) return sendError(req, res, 'P300');
+    const filePath = await requireLibraryFile(req, res, item.path);
+    if (!filePath) return;
+    let epub = filePath;
+    if (item.format !== 'epub') {
+      if (!CONVERTIBLE_FORMATS.has(item.format)) return sendError(req, res, 'P001', { message: 'This book is not in a format that converts to EPUB' });
+      epub = await ensureEpub(item, filePath);
+    }
+    res.setHeader('Content-Type', 'application/epub+zip');
+    res.setHeader('Content-Disposition', `inline; filename="${encodeURIComponent(item.title)}.epub"`);
+    streamFile(res, epub);
   } catch (err) {
     mediaFileError(req, res, err);
   }

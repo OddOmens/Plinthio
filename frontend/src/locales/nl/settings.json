@@ -37,6 +37,10 @@
     "apps": {
       "label": "Apps & API-sleutels",
       "desc": "Mihon, KOReader, OPDS, scripts"
+    },
+    "sync": {
+      "label": "Sync en geschiedenis",
+      "desc": "Kobo, Hardcover, Goodreads, jaardoel"
     }
   },
   "layout": {
@@ -87,6 +91,10 @@
     "audiobook": {
       "label": "Luisterboeken",
       "desc": "Gesproken woord en hoorspelen"
+    },
+    "podcast": {
+      "label": "Podcasts",
+      "desc": "Programma's die je volgt, gedownload als afleveringen"
     }
   },
   "format": {

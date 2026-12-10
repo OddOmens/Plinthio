@@ -138,6 +138,12 @@
       "meaning": "A sign-in code shown by a TV or another device works once, for ten minutes. This one was mistyped, has already been used, or has run out.",
       "fix": "Check the code against the one on the TV. If it has expired, choose \"New code\" on the TV and enter that one."
     },
+    "P115": {
+      "title": "Kobo device not recognised",
+      "message": "This Kobo is not linked to an account on this server",
+      "meaning": "The address a Kobo e-reader syncs with carries a device token, and this server has no device with that token: it was removed, or the address was mistyped.",
+      "fix": "In Settings → Sync & history → Kobo, add the device again and copy its new address into the Kobo's `api_endpoint` setting."
+    },
     "P200": {
       "title": "Library folder not found",
       "message": "Library folder not found",
@@ -161,6 +167,24 @@
       "message": "That path is not a folder",
       "meaning": "The library path points at a file rather than a directory.",
       "fix": "Choose the folder that contains your media."
+    },
+    "P204": {
+      "title": "Not a podcast feed",
+      "message": "That address is not a podcast feed",
+      "meaning": "The address answered, but with something other than an RSS feed with audio episodes (a web page, or a feed with no enclosures).",
+      "fix": "Copy the feed address (it usually ends in `/feed`, `/rss` or `.xml`) from the podcast's website or its page on a podcast directory, not the page itself."
+    },
+    "P205": {
+      "title": "Could not fetch the podcast feed",
+      "message": "Could not fetch the podcast feed",
+      "meaning": "The server could not download the feed or an episode: the address did not answer, refused, or took too long.",
+      "fix": "Check the address opens in a browser, and that the Plinthio server can reach the internet. Plinthio tries again at the next refresh."
+    },
+    "P206": {
+      "title": "Podcast already followed",
+      "message": "This library already follows that podcast",
+      "meaning": "The feed address is already in this podcasts library.",
+      "fix": "Open the podcast in the library instead. To start over, unfollow it first."
     },
     "P300": {
       "title": "Media not found",
@@ -240,6 +264,18 @@
       "meaning": "This account asked for a converted copy, but the server only lets admins start conversions.",
       "fix": "Ask an admin, or have them switch on \"Let everyone ask for a copy\" in Admin → Playback → Converted copies."
     },
+    "P313": {
+      "title": "No ebook converter",
+      "message": "This server has no ebook converter, so it can't open this format in the reader",
+      "meaning": "MOBI, AZW3 and FB2 books are read by converting them to EPUB with Calibre's `ebook-convert`, and the server can't find it.",
+      "fix": "Install Calibre on the server, or set `EBOOK_CONVERT_PATH` to its `ebook-convert` (see Books → Other formats in the docs). The book can still be downloaded, or read in KOReader."
+    },
+    "P314": {
+      "title": "Ebook conversion failed",
+      "message": "This book could not be converted to EPUB",
+      "meaning": "`ebook-convert` ran but did not produce an EPUB: the file may be damaged or DRM-protected.",
+      "fix": "Admins see the converter's message with the error. DRM-protected books can't be converted. Try opening the file in Calibre on a computer."
+    },
     "P350": {
       "title": "Browser cannot play this format",
       "message": "This browser cannot play this video",
@@ -288,6 +324,18 @@
       "meaning": "An admin switched off the only source for this kind of title, so it is not searched or matched.",
       "fix": "Turn the source back on in Admin → Metadata → Sources, or fill the details in by hand."
     },
+    "P405": {
+      "title": "No chapters found",
+      "message": "No chapters were found for this audiobook",
+      "meaning": "Audnexus (the Audible catalog service Plinthio asks) has no chapter list for that ASIN, or the ASIN is not an Audible one.",
+      "fix": "Check the ASIN on the book's Audible page (it starts with B0 or is its ISBN-10). Chapters can also be typed in by hand in Edit chapters."
+    },
+    "P406": {
+      "title": "Hardcover refused the request",
+      "message": "Hardcover did not accept the request",
+      "meaning": "Plinthio could not update your Hardcover account: the token was refused (it expires after a year), or Hardcover did not answer.",
+      "fix": "Copy a new API token from hardcover.app → Settings → API and save it in Settings → Sync & history → Hardcover."
+    },
     "P500": {
       "title": "List not found",
       "message": "List not found",
@@ -335,6 +383,24 @@
       "message": "Could not connect to Seerr",
       "meaning": "Approved requests are set to be sent to a Seerr server, and Plinthio could not use it: the address did not answer, what answered was not Seerr, or Seerr refused the API key.",
       "fix": "Check the address and API key under Admin → Features → Requests. The address must be one the Plinthio server itself can reach: inside Docker, `localhost` is the Plinthio container, not the machine it runs on."
+    },
+    "P508": {
+      "title": "Smart list rules not valid",
+      "message": "The smart list's rules are not valid",
+      "meaning": "A rule names a field or comparison Plinthio doesn't know, or has a missing or out-of-range value. The message says which rule.",
+      "fix": "Fix the rule named in the message. If the web app sent it, reload the page in case an old version is cached."
+    },
+    "P509": {
+      "title": "Import file not understood",
+      "message": "That file could not be imported",
+      "meaning": "The file is not a Goodreads-style CSV export (the format Goodreads, StoryGraph, Hardcover and BookOrbit can export), or it has none of the columns Plinthio reads.",
+      "fix": "Export your library as CSV from the other app and upload that file unchanged. Its first row must name the columns (Title, Author, My Rating, Exclusive Shelf…)."
+    },
+    "P510": {
+      "title": "Already linked",
+      "message": "One of these titles is already linked to another edition",
+      "meaning": "An ebook can have one companion audiobook, and an audiobook one ebook.",
+      "fix": "Unlink the current companion on the title's page first, then link the new one."
     },
     "P600": {
       "title": "Watch parties are turned off",

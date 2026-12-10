@@ -11,7 +11,8 @@ never renames, moves or writes into them.
 | --- | --- | --- |
 | Audiobooks | `.m4b` `.mp3` `.m4a` `.flac` `.aac` `.ogg` | Audiobooks, played in the app's audio player |
 | Manga | `.cbz` `.zip` `.cbr` `.rar` `.cb7` `.7z` | Manga, read right-to-left by default |
-| Books | `.epub` `.pdf`, plus audiobook and comic files | Books. EPUBs open in the book reader; PDFs and comic archives open in the page reader, left-to-right |
+| Podcasts | `.mp3` `.m4a` and other audio | Podcast episodes, newest first. Follow shows on the **Podcasts** page; see [Podcasts](#podcasts) |
+| Books | `.epub` `.pdf` `.mobi` `.azw` `.azw3` `.fb2`, plus audiobook and comic files | Books. EPUBs open in the book reader; PDFs and comic archives open in the page reader, left-to-right |
 | Movies | `.mp4` `.mkv` `.webm` `.avi` `.mov` | Movies, grouped into collections where TMDB has one |
 | Shows | the same video formats | TV shows, by season and episode |
 | Anime | the same video formats | Anime, laid out like shows |
@@ -61,6 +62,15 @@ Manga/
   `cover.jpg`/`folder.jpg` next to it, else its first page. Pages are rendered on the server
   when first read and then cached.
 
+- **MOBI, AZW, AZW3 and FB2:** title, author, description, publisher, language, ISBN and
+  cover are read from the file. They open in the book reader through an EPUB copy made by
+  Calibre's `ebook-convert` (kept in the data folder's `cache/converted/`). Without Calibre
+  installed they can still be downloaded. The Docker image doesn't include Calibre; on a bare-metal
+  install, put `ebook-convert` on the `PATH` or set `EBOOK_CONVERT_PATH`.
+- **Calibre custom columns** (`#mycolumn`) in `metadata.opf` show on the title page.
+  When Calibre rewrites `metadata.opf`, the next scan takes its fields again, so changes made
+  in Calibre arrive without a full rescan.
+
 A rescan only fills fields that are empty, so your edits and metadata matches stay. Books
 added before Plinthio read all of this get their empty fields filled on the next scan.
 
@@ -96,6 +106,18 @@ is converted to AAC. The joined file is made again when a part is added, removed
 and removed an hour after its book is gone. It takes about as much space as the parts.
 
 Books of a series kept in one folder, each with its own title, stay separate books.
+
+### Podcasts
+
+Add a library of the **Podcasts** type, then follow shows on the **Podcasts** page (the
+Podcasts tab on the shelf, **Manage podcasts**). Paste a show's RSS feed address: Plinthio
+makes a folder for it in the library, saves its artwork, and downloads the newest episodes
+(3 unless you choose otherwise; older ones are listed and can be downloaded any time). It
+checks every feed for new episodes every six hours and downloads them when **Download new
+episodes automatically** is on. Unfollowing stops the checks; downloaded episodes stay.
+
+Audio files you put in a podcasts library yourself, one folder per show, are picked up too.
+Feeds on private network addresses are refused unless `PODCAST_ALLOW_PRIVATE_HOSTS=true`.
 
 ### Movies
 

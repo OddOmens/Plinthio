@@ -304,7 +304,8 @@
       "anime": "Anime",
       "books": "Livros",
       "manga": "Mangás e quadrinhos",
-      "audiobooks": "Audiolivros"
+      "audiobooks": "Audiolivros",
+      "podcasts": "Podcasts"
     },
     "autoScan": {
       "title": "Verificação automática",
@@ -1201,7 +1202,8 @@
       "anime": "anime",
       "manga": "mangá",
       "book": "livro",
-      "audiobook": "audiolivro"
+      "audiobook": "audiolivro",
+      "podcast": "podcast"
     },
     "couldNotRun": "Não foi possível executar a verificação de saúde",
     "groupSeason": "{name}, temporada {season}",

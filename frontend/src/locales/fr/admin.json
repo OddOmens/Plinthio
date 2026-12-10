@@ -304,7 +304,8 @@
       "anime": "Animes",
       "books": "Livres",
       "manga": "Mangas et BD",
-      "audiobooks": "Livres audio"
+      "audiobooks": "Livres audio",
+      "podcasts": "Podcasts"
     },
     "autoScan": {
       "title": "Analyse automatique",
@@ -1201,7 +1202,8 @@
       "anime": "anime",
       "manga": "manga",
       "book": "livre",
-      "audiobook": "livre audio"
+      "audiobook": "livre audio",
+      "podcast": "podcast"
     },
     "couldNotRun": "Impossible de lancer la vérification",
     "groupSeason": "{name}, saison {season}",

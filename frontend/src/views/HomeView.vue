@@ -78,6 +78,39 @@
       </section>
       </template>
 
+      <!-- Lists and smart lists pinned to Home (Lists → Show on Home) -->
+      <template v-if="!searchQuery && !filtersActive && groupBy === 'series'">
+        <section v-for="shelf in shownHomeShelves" :key="`shelf-${shelf.collection.id}`" class="shelf-fade-in flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-semibold tracking-tight text-foreground flex items-center gap-1.5">
+              <component :is="shelf.collection.type === 'smart' ? Wand2 : ListOrdered" class="w-4 h-4 text-muted-foreground" />
+              {{ shelf.collection.name }}
+            </h2>
+            <router-link :to="{ path: '/lists', query: { list: shelf.collection.id } }" class="text-xs text-muted-foreground hover:text-foreground">
+              {{ $t('features.home.seeAll') }}
+            </router-link>
+          </div>
+          <div class="flex gap-3 sm:gap-4 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
+            <div v-for="item in shelf.items" :key="item.id" class="w-32 sm:w-40 flex-shrink-0">
+              <BookCard
+                :item="item"
+                @select="handleItemSelect"
+                @refresh="refreshShelf"
+                @add-to-folder="openAddToFolderModal"
+                @open-bookmarks="openBookmarksModal"
+                @edit-metadata="openMetadataModal"
+              />
+            </div>
+          </div>
+        </section>
+      </template>
+
+      <!-- Podcasts: editors follow and manage feeds -->
+      <router-link v-if="activeType === 'podcast' && authStore.isEditor" to="/podcasts"
+        class="self-start h-9 px-3 rounded-xl bg-secondary text-secondary-foreground hover:bg-secondary/80 text-sm font-medium flex items-center gap-2 transition">
+        <Podcast class="w-4 h-4" /> {{ $t('features.podcasts.manage') }}
+      </router-link>
+
       <!-- Main shelf -->
       <section class="flex flex-col gap-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -439,7 +472,10 @@ import {
   MonitorPlay,
   X,
   WifiOff,
-  AlertCircle
+  AlertCircle,
+  Wand2,
+  Podcast,
+  ListOrdered
 } from '@lucide/vue';
 
 const authStore = useAuthStore();
@@ -578,7 +614,7 @@ watch(groupingModes, (newModes) => {
 });
 
 // One whole message per category, so each language can say "continue reading" its own way.
-const CONTINUE_TYPES = ['audiobook', 'manga', 'book', 'movie', 'show', 'anime'];
+const CONTINUE_TYPES = ['audiobook', 'podcast', 'manga', 'book', 'movie', 'show', 'anime'];
 const continueTitle = computed(() =>
   t(`shelf.continue.${CONTINUE_TYPES.includes(activeType.value) ? activeType.value : 'all'}`)
 );
@@ -593,6 +629,26 @@ const displayedContinueItems = computed(() => {
 });
 
 // The rows above the shelf: the person's order, and which they've hidden (Settings → Shelves).
+// Pinned lists, filtered to the type being browsed; an empty one stays off Home.
+const homeShelves = ref([]);
+async function fetchHomeShelves() {
+  try {
+    const res = await api.get('/collections/home');
+    homeShelves.value = res.data.shelves || [];
+  } catch {
+    homeShelves.value = [];
+  }
+}
+const shownHomeShelves = computed(() => {
+  const enabled = authStore.user?.preferences?.enabledMediaTypes || ALL_MEDIA_TYPES;
+  return homeShelves.value
+    .map((shelf) => ({
+      ...shelf,
+      items: shelf.items.filter((i) => enabled.includes(i.media_type) && (activeType.value === 'all' || i.media_type === activeType.value))
+    }))
+    .filter((shelf) => shelf.items.length);
+});
+
 const homeRowIds = computed(() => homeRowOrder(authStore.user?.preferences?.homeRows));
 // (The Live TV row has its own switch, preferences.liveTv.showOnHome, which it reads itself.)
 const hiddenRows = computed(() => hiddenHomeRows(authStore.user?.preferences?.homeRows));
@@ -617,6 +673,7 @@ const sectionTitle = computed(() => {
   if (searchQuery.value) return t('shelf.sectionTitle.results', { query: searchQuery.value });
   switch (activeType.value) {
     case 'audiobook': return t('shelf.sectionTitle.audiobook');
+    case 'podcast': return t('shelf.sectionTitle.podcast');
     case 'manga': return t('shelf.sectionTitle.manga');
     case 'book': return t('shelf.sectionTitle.book');
     case 'movie': return t('shelf.sectionTitle.movie');
@@ -990,6 +1047,7 @@ function refreshShelf() {
   loadFilterSettings();
   fetchLibraryItems();
   fetchContinueItems();
+  fetchHomeShelves();
   if (groupBy.value === 'custom_folder') {
     loadCustomFolders();
   }
@@ -1053,6 +1111,7 @@ onMounted(() => {
   loadFilterSettings();
   fetchLibraryItems();
   fetchContinueItems();
+  fetchHomeShelves();
   // Prefetch the title page chunk while idle so the first tap doesn't wait.
   const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500));
   idle(() => import('./TitleView.vue').catch(() => {}));

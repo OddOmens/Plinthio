@@ -1,0 +1,255 @@
+{
+  "home": {
+    "showOnHome": "Show on Home",
+    "onHome": "On Home",
+    "showOnHomeHint": "Show this list as a row on your Home page",
+    "seeAll": "See all"
+  },
+  "smart": {
+    "badge": "Smart list",
+    "newButton": "New smart list",
+    "newTitle": "New smart list",
+    "editTitle": "Edit smart list",
+    "editRules": "Edit rules",
+    "intro": "A smart list fills itself from rules and updates as your library and reading change.",
+    "liveHint": "This list updates by itself from its rules.",
+    "name": "Name",
+    "namePlaceholder": "Unread sci-fi, Short listens…",
+    "matchSentence": "Include titles that match {choice} of these rules",
+    "matchAll": "all",
+    "matchAny": "any",
+    "field": "Field",
+    "operator": "Condition",
+    "addRule": "Add rule",
+    "sort": "Sort by",
+    "limit": "Most titles",
+    "noLimit": "No limit",
+    "perSeries": "One title per series",
+    "previewHint": "Checking the library…",
+    "matches": {
+      "one": "{count} title matches",
+      "other": "{count} titles match"
+    },
+    "fields": {
+      "mediaType": "Type",
+      "progress": "Progress",
+      "author": "Author",
+      "narrator": "Narrator",
+      "title": "Title",
+      "series": "Series",
+      "genre": "Genre",
+      "publisher": "Publisher",
+      "language": "Language",
+      "format": "Format",
+      "library": "Library",
+      "rating": "My rating",
+      "durationHours": "Length",
+      "pages": "Pages",
+      "releaseYear": "Release year",
+      "addedWithinDays": "Added",
+      "readWithinDays": "Opened",
+      "companion": "Linked edition",
+      "inList": "In list"
+    },
+    "ops": {
+      "is": "is",
+      "isNot": "is not",
+      "contains": "contains",
+      "notContains": "doesn't contain",
+      "isSet": "is set",
+      "isNotSet": "is not set",
+      "gte": "at least",
+      "lte": "at most"
+    },
+    "progress": {
+      "unread": "Not started",
+      "in_progress": "In progress",
+      "finished": "Finished",
+      "skipped": "Skipped"
+    },
+    "sorts": {
+      "title": "Title",
+      "added": "Recently added",
+      "release": "Newest release",
+      "recent": "Recently opened",
+      "rating": "My rating",
+      "duration": "Shortest first",
+      "random": "Shuffle"
+    },
+    "units": {
+      "hours": "hours",
+      "days": "days ago",
+      "stars": "stars"
+    }
+  },
+  "queue": {
+    "title": "Up Next",
+    "add": "Up Next",
+    "addTitle": "Add to the end of Up Next",
+    "queued": "In Up Next",
+    "removeTitle": "Remove from Up Next",
+    "playNext": "Play Next",
+    "playNextTitle": "Play right after what's playing now",
+    "playNow": "Play now",
+    "empty": "Nothing queued. Add audiobooks or episodes from their page and they'll play one after another.",
+    "clear": "Clear",
+    "clearTitle": "Clear Up Next?",
+    "clearMessage": "Every title will be taken off Up Next. Your progress stays.",
+    "moveUp": "Move up",
+    "moveDown": "Move down"
+  },
+  "editions": {
+    "listen": "Listen",
+    "read": "Read the ebook",
+    "switchTitle": "Carry on from {percent} in the other edition",
+    "link": "Link edition",
+    "linkTitle": "Linked edition",
+    "linkIntroBook": "Link this ebook with its audiobook to switch between reading and listening at the same place.",
+    "linkIntroAudio": "Link this audiobook with its ebook to switch between listening and reading at the same place.",
+    "linkedTo": "Linked to",
+    "unlink": "Unlink",
+    "searchBooks": "Search ebooks…",
+    "searchAudio": "Search audiobooks…",
+    "noResults": "No titles found.",
+    "matchAll": "Match all",
+    "matchAllHint": "Link every ebook and audiobook pair with the same title and author.",
+    "matched": {
+      "one": "Linked {count} pair.",
+      "other": "Linked {count} pairs."
+    }
+  },
+  "chapters": {
+    "short": "Chapters",
+    "title": "Edit chapters",
+    "intro": "Fix missing or wrong chapter markers. Your changes are kept on the server; the file isn't touched.",
+    "sourceAudible": "Using Audible's chapters.",
+    "sourceManual": "Using chapters typed here.",
+    "start": "Start",
+    "chapterTitle": "Chapter title",
+    "defaultTitle": "Chapter {number}",
+    "add": "Add chapter",
+    "addHere": "Add at current position",
+    "badTime": "Chapter {number} needs a start time like 1:02:03.",
+    "reset": "Use the file's chapters",
+    "findAudible": "Find on Audible",
+    "pickMatch": "Which of these is this audiobook?",
+    "noMatches": "Audible didn't find this title. Enter its ASIN instead.",
+    "asinPlaceholder": "ASIN, such as B0036S4B2G",
+    "useAsin": "Look up",
+    "previewCount": {
+      "one": "Audible has {count} chapter for this book.",
+      "other": "Audible has {count} chapters for this book."
+    },
+    "durationDiff": "Audible's edition differs in length from this file by {seconds} seconds. Shift the chapters if they're off.",
+    "offset": "Shift by (seconds)",
+    "useThese": "Use these chapters"
+  },
+  "podcasts": {
+    "title": "Podcasts",
+    "intro": "Follow shows by their feed address. New episodes download into your podcasts library by themselves.",
+    "manage": "Manage podcasts",
+    "url": "Feed address",
+    "urlPlaceholder": "https://example.com/feed.xml",
+    "library": "Library",
+    "follow": "Follow",
+    "initial": "Download the newest episodes now:",
+    "noLibrary": "Add a library of the Podcasts type in Admin → Libraries first.",
+    "empty": "No podcasts followed yet.",
+    "counts": "{downloaded} of {total} downloaded",
+    "refresh": "Check for new episodes",
+    "unfollow": "Unfollow",
+    "unfollowTitle": "Unfollow this podcast?",
+    "unfollowMessage": "Plinthio will stop checking \"{title}\" for new episodes. Downloaded episodes stay in the library.",
+    "autoDownload": "Download new episodes automatically",
+    "downloadAll": "Download all",
+    "downloadAllMessage": "Download every episode still waiting? Older episodes skipped when you followed the show can be included too.",
+    "includeOlder": "Include older ones",
+    "onlyWaiting": "Only waiting ones",
+    "download": "Download episode",
+    "open": "Open episode",
+    "status": {
+      "new": "Waiting",
+      "downloading": "Downloading",
+      "downloaded": "Downloaded",
+      "failed": "Download failed",
+      "skipped": "Not downloaded"
+    }
+  },
+  "sync": {
+    "title": "Sync & history",
+    "description": "Send books to a Kobo, keep Hardcover up to date, bring your history from Goodreads or StoryGraph, and set a goal for the year."
+  },
+  "goal": {
+    "title": "{year} reading goal",
+    "description": "Books, audiobooks and manga you finish this year count toward it.",
+    "booksProgress": "{done} of {goal} books",
+    "hoursProgress": "{done} of {goal} hours",
+    "ahead": {
+      "one": "{count} book ahead",
+      "other": "{count} books ahead"
+    },
+    "behind": {
+      "one": "{count} book behind",
+      "other": "{count} books behind"
+    },
+    "none": {
+      "one": "No goal set. {count} title finished so far this year.",
+      "other": "No goal set. {count} titles finished so far this year."
+    },
+    "booksLabel": "Books",
+    "hoursLabel": "Hours",
+    "finishedList": {
+      "one": "{count} finished this year",
+      "other": "{count} finished this year"
+    }
+  },
+  "kobo": {
+    "title": "Kobo",
+    "description": "Sync books and reading progress with a Kobo e-reader, with no cable and no Kobo account.",
+    "name": "Device name",
+    "namePlaceholder": "Living room Kobo",
+    "add": "Add Kobo",
+    "addressTitle": "Your Kobo's sync address",
+    "addressHowTo": "Connect the Kobo to a computer, open .kobo/Kobo/Kobo eReader.conf, and in the [OneStoreServices] section set api_endpoint to this address. Eject the Kobo and sync.",
+    "addressOnce": "This address is shown only once and works like a password. Remove the device here to stop it.",
+    "lastSeen": "Last synced {when}",
+    "neverSeen": "Not synced yet",
+    "whichBooks": "Books to send",
+    "allBooks": "All ebooks",
+    "resync": "Send everything again",
+    "resyncDone": "The next sync sends every book again.",
+    "removeTitle": "Remove this Kobo?",
+    "removeMessage": "\"{name}\" will stop syncing. Books already on it stay there.",
+    "noConverter": "Only EPUB books are sent. Install Calibre on the server to send MOBI, AZW3 and FB2 too."
+  },
+  "hardcover": {
+    "title": "Hardcover",
+    "description": "Send the books you finish, and your ratings, to your Hardcover account.",
+    "howTo": "On hardcover.app open Settings → API access, copy your token and paste it here.",
+    "token": "Hardcover API token",
+    "tokenPlaceholder": "Paste your token",
+    "connect": "Connect",
+    "connectedAs": "Connected as {name}",
+    "lastSync": {
+      "one": "Last sync {when} · {count} book sent",
+      "other": "Last sync {when} · {count} books sent"
+    },
+    "notSynced": "Not synced yet. Plinthio syncs every few hours.",
+    "result": "Sent {sent}; {unknown} not found on Hardcover.",
+    "syncNow": "Sync now",
+    "disconnect": "Disconnect"
+  },
+  "history": {
+    "title": "Import and export",
+    "description": "Bring your shelves and ratings from Goodreads or StoryGraph (their CSV export), or download yours in the same format.",
+    "export": "Download CSV",
+    "chooseFile": "Import a CSV…",
+    "import": "Import",
+    "previewSummary": "{rows} rows, {matched} in your library: {finished} to mark finished, {rated} ratings, {wantToRead} for your Want to Read list.",
+    "doneSummary": "Imported. {matched} of {rows} matched: {finished} marked finished, {rated} rated, {wantToRead} added to Want to Read.",
+    "unmatched": {
+      "one": "{count} title isn't in your library",
+      "other": "{count} titles aren't in your library"
+    }
+  }
+}

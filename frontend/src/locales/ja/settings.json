@@ -13,7 +13,8 @@
     "hidden": { "label": "非表示", "desc": "非表示にしたライブラリ、シリーズ、著者、作品" },
     "recap": { "label": "統計", "desc": "あなたの振り返りと再生した作品" },
     "activity": { "label": "アクティビティ", "desc": "統計とサインイン履歴" },
-    "apps": { "label": "アプリと API キー", "desc": "Mihon、KOReader、OPDS、スクリプト" }
+    "apps": { "label": "アプリと API キー", "desc": "Mihon、KOReader、OPDS、スクリプト" },
+    "sync": { "label": "同期と履歴", "desc": "Kobo、Hardcover、Goodreads、年間目標" }
   },
   "layout": {
     "backTo": "{title}に戻る",
@@ -45,7 +46,8 @@
     "anime": { "label": "アニメ", "desc": "アニメシリーズと映画" },
     "book": { "label": "本", "desc": "EPUB、PDF、テキスト" },
     "manga": { "label": "マンガ・コミック", "desc": "CBZ、CBR、グラフィックノベル" },
-    "audiobook": { "label": "オーディオブック", "desc": "朗読とオーディオドラマ" }
+    "audiobook": { "label": "オーディオブック", "desc": "朗読とオーディオドラマ" },
+    "podcast": { "label": "ポッドキャスト", "desc": "フォロー中の番組をエピソードとしてダウンロード" }
   },
   "format": {
     "size": "{value} {unit}",

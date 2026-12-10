@@ -48,7 +48,8 @@
     "anime": "Anime",
     "manga": "Manga",
     "book": "Buch",
-    "audiobook": "Hörbuch"
+    "audiobook": "Hörbuch",
+    "podcast": "Podcast"
   },
   "mediaTypes": {
     "movie": "Filme",
@@ -56,6 +57,7 @@
     "anime": "Anime",
     "manga": "Manga",
     "book": "Bücher",
-    "audiobook": "Hörbücher"
+    "audiobook": "Hörbücher",
+    "podcast": "Podcasts"
   }
 }

@@ -302,7 +302,8 @@
       "anime": "애니메이션",
       "books": "책",
       "manga": "만화·코믹스",
-      "audiobooks": "오디오북"
+      "audiobooks": "오디오북",
+      "podcasts": "팟캐스트"
     },
     "autoScan": {
       "title": "자동 스캔",
@@ -1172,7 +1173,8 @@
       "anime": "애니메이션",
       "manga": "만화",
       "book": "책",
-      "audiobook": "오디오북"
+      "audiobook": "오디오북",
+      "podcast": "팟캐스트"
     },
     "couldNotRun": "상태 점검을 실행할 수 없어요",
     "groupSeason": "{name}, 시즌 {season}",

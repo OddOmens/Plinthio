@@ -1292,6 +1292,9 @@
       @close="showMetadataModal = false"
       @applied="handleMetadataApplied"
     />
+
+    <ChapterEditor v-if="chapterEditorItem" :item="chapterEditorItem" @close="chapterEditorItem = null" />
+    <EditionLinkModal v-if="editionLinkItem" :item="editionLinkItem" @close="editionLinkItem = null" @changed="loadCompanion" />
   </div>
 </template>
 
@@ -1313,7 +1316,7 @@ const VideoPlayer = defineAsyncComponent(() => import('../components/VideoPlayer
 // as a user gesture, or browsers mute it.
 import IntroSequence from '../components/IntroSequence.vue';
 import { usePlayerStore } from '../stores/player';
-import { vocabFor, entryLabel, isTimeBased, isVideo, realCreator } from '../utils/mediaVocab';
+import { vocabFor, entryLabel, isTimeBased, isVideo, isListen, realCreator } from '../utils/mediaVocab';
 import { downloadKind } from '../stores/downloads';
 const BookmarksModal = defineAsyncComponent(() => import('../components/BookmarksModal.vue'));
 const MetadataSearchModal = defineAsyncComponent(() => import('../components/MetadataSearchModal.vue'));
@@ -1321,8 +1324,10 @@ import RatingBar from '../components/RatingBar.vue';
 import MissingFilmAction from '../components/MissingFilmAction.vue';
 import AvailabilityBadge from '../components/AvailabilityBadge.vue';
 import AddToListButton from '../components/AddToListButton.vue';
+import ChapterEditor from '../components/features/ChapterEditor.vue';
+import EditionLinkModal from '../components/features/EditionLinkModal.vue';
 import { startParty } from '../utils/party';
-import { coverUrl as buildCoverUrl, stillUrl, bookFileUrl } from '../utils/cover';
+import { coverUrl as buildCoverUrl, stillUrl, bookFileUrl, readsAsEpub } from '../utils/cover';
 import { t, te, n, d, relative, languageName } from '../i18n';
 import I18nT from '../i18n/I18nT.vue';
 import { formatClock } from '../utils/time';
@@ -1366,7 +1371,13 @@ import {
   Undo2,
   X,
   MoreHorizontal,
-  EyeOff
+  EyeOff,
+  ListPlus,
+  ListStart,
+  Link2,
+  Headphones,
+  BookOpenText,
+  ListTree
 } from '@lucide/vue';
 import { useHiding } from '../composables/useHiding';
 import { useDownloadsStore } from '../stores/downloads';
@@ -1668,6 +1679,32 @@ const heroActions = computed(() => {
       icon: Download, iconClass: 'text-muted-foreground', run: downloadUnread
     });
   }
+  // Up Next (listening queue), the other edition of the same book, and chapter fixes.
+  const it = single.value;
+  if (it && isListen(it.media_type)) {
+    const queued = player.upNext.some((q) => q.id === it.id);
+    actions.push(queued
+      ? { key: 'queue', label: t('features.queue.queued'), title: t('features.queue.removeTitle'), icon: CheckCircle2, iconClass: 'text-emerald-500', run: () => player.removeFromQueue(it.id) }
+      : { key: 'queue', label: t('features.queue.add'), title: t('features.queue.addTitle'), icon: ListPlus, iconClass: 'text-muted-foreground', run: () => queueTitle(it, false) });
+    if (!queued && player.currentItem && player.currentItem.id !== it.id) {
+      actions.push({ key: 'queue-next', label: t('features.queue.playNext'), title: t('features.queue.playNextTitle'), icon: ListStart, iconClass: 'text-muted-foreground', run: () => queueTitle(it, true) });
+    }
+  }
+  if (it && companion.value?.companion) {
+    const other = companion.value.companion;
+    const toAudio = isListen(other.media_type);
+    actions.push({
+      key: 'companion', label: toAudio ? t('features.editions.listen') : t('features.editions.read'),
+      title: t('features.editions.switchTitle', { percent: n(Math.round(companion.value.fromPercent || 0) / 100, { style: 'percent' }) }),
+      icon: toAudio ? Headphones : BookOpenText, iconClass: 'text-primary', disabled: switching.value, run: switchEdition, onPhone: true
+    });
+  }
+  if (it && authStore.isEditor && ['book', 'audiobook'].includes(it.media_type)) {
+    actions.push({ key: 'edition', label: t('features.editions.link'), title: t('features.editions.linkTitle'), icon: Link2, iconClass: 'text-muted-foreground', run: () => { editionLinkItem.value = it; } });
+  }
+  if (it && authStore.isEditor && isListen(it.media_type)) {
+    actions.push({ key: 'chapters', label: t('features.chapters.short'), title: t('features.chapters.title'), icon: ListTree, iconClass: 'text-muted-foreground', run: () => { chapterEditorItem.value = it; } });
+  }
   if (authStore.isEditor) {
     actions.push({
       key: 'metadata', label: t('title.actions.editMetadata'),
@@ -1897,6 +1934,8 @@ const singleFacts = computed(() => {
   if (it.file_size) facts.push({ label: t('title.facts.fileSize'), value: formatFileSize(it.file_size) });
   if (series.value?.libraryName) facts.push({ label: t('title.facts.library'), value: series.value.libraryName });
   if (it.progress_updated_at) facts.push({ label: t('title.facts.lastOpened'), value: formatDate(it.progress_updated_at) });
+  // Calibre's custom columns, as the library's metadata.opf has them.
+  for (const field of customFields.value) facts.push({ label: field.name, value: field.value });
   return facts;
 });
 
@@ -1908,7 +1947,8 @@ const mediaType = computed(() =>
 const vocab = computed(() => vocabFor(mediaType.value));
 // Whole sentences per media type (title.typed) so each language can phrase them properly.
 const MEDIA_TYPES = ['manga', 'book', 'audiobook', 'show', 'anime', 'movie'];
-const typeKey = computed(() => (MEDIA_TYPES.includes(mediaType.value) ? mediaType.value : 'book'));
+// Podcasts share the audiobook phrasing (listen, mark listened).
+const typeKey = computed(() => (mediaType.value === 'podcast' ? 'audiobook' : MEDIA_TYPES.includes(mediaType.value) ? mediaType.value : 'book'));
 function typed(key, params) {
   return t(`title.typed.${key}.${typeKey.value}`, params);
 }
@@ -2671,7 +2711,7 @@ function openVolumeReader(vol) {
     return;
   }
   const kind = downloadKind(vol);
-  if (vol.media_type === 'audiobook') {
+  if (vol.media_type === 'audiobook' || vol.media_type === 'podcast') {
     player.playItem(vol);
   } else if (isVideo(vol.media_type)) {
     // Pressing Play: the opening sequence first, if the admin has one on. (The player's own
@@ -2680,7 +2720,7 @@ function openVolumeReader(vol) {
     activeVideoItem.value = vol;
   } else if (kind === 'pages') {
     activeReadingItem.value = vol;
-  } else if ((vol.format || '').toLowerCase() === 'epub') {
+  } else if (readsAsEpub(vol)) {
     activeEpubItem.value = vol;
   } else {
     window.open(bookFileUrl(vol.id), '_blank');
@@ -2804,6 +2844,72 @@ watch(() => [route.params.seriesName, route.params.id], () => {
   fetchSeriesData();
 });
 
+// ─── Editions, chapters and Up Next ─────────────────────────────────────────
+const chapterEditorItem = ref(null);
+const editionLinkItem = ref(null);
+const companion = ref(null);
+const customFields = ref([]);
+const switching = ref(false);
+let companionRequest = 0;
+async function loadCompanion() {
+  const id = ++companionRequest;
+  const it = single.value;
+  companion.value = null;
+  customFields.value = [];
+  if (!it || !['book', 'audiobook'].includes(it.media_type)) return;
+  try {
+    // The series page's copy of a title has neither; the item's own route has both.
+    const [comp, full] = await Promise.all([
+      api.get(`/items/${it.id}/companion`),
+      it.media_type === 'book' ? api.get(`/items/${it.id}`) : Promise.resolve(null)
+    ]);
+    if (id !== companionRequest) return;
+    companion.value = comp.data;
+    const fields = full?.data?.item?.custom_fields;
+    customFields.value = Array.isArray(fields) ? fields : [];
+  } catch {
+    if (id === companionRequest) companion.value = null;
+  }
+}
+watch(() => single.value?.id, loadCompanion, { immediate: true });
+
+async function queueTitle(item, next) {
+  try {
+    await player.addToQueue(item, { next });
+  } catch (err) {
+    dialog.alert(err.response?.data?.error || err.message);
+  }
+}
+
+// Carries the place across (the server maps it) and opens the other edition there.
+async function switchEdition() {
+  const it = single.value;
+  if (!it || !companion.value?.companion) return;
+  switching.value = true;
+  try {
+    const res = await api.post(`/items/${it.id}/companion/handoff`);
+    const other = companion.value.companion;
+    if (isListen(other.media_type)) {
+      player.playItem({ ...other, current_time: res.data.position.seconds }, res.data.position.seconds);
+    } else {
+      if (player.currentItem?.id === it.id && player.isPlaying) player.togglePlay();
+      openVolumeReader({ ...other, progress_percent: res.data.position.percent, current_page_cfi: null, is_finished: 0 });
+    }
+  } catch (err) {
+    dialog.alert(err.response?.data?.error || err.message);
+  } finally {
+    switching.value = false;
+  }
+}
+
+// /title/:id?open=1 (from the player's "Read the ebook") opens the reader once the page loads.
+watch(() => [single.value?.id, route.query.open], ([id, open]) => {
+  if (!id || !open) return;
+  const it = single.value;
+  router.replace({ query: { ...route.query, open: undefined } });
+  openVolumeReader(it);
+});
+
 // ─── Kids Mode (editors) ─────────────────────────────────────────────────────
 // A series is added as a whole; a standalone title on its own.
 const kidsStatus = ref(null);
@@ -2857,6 +2963,7 @@ watch(() => single.value?.id, loadCompat, { immediate: true });
 
 onMounted(() => {
   fetchSeriesData();
+  if (!player.upNext.length) player.loadQueue();
 });
 </script>
 

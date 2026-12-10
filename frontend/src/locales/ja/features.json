@@ -1,0 +1,246 @@
+{
+  "home": {
+    "showOnHome": "ホームに表示",
+    "onHome": "ホームに表示中",
+    "showOnHomeHint": "このリストをホームページの 1 行として表示します",
+    "seeAll": "すべて表示"
+  },
+  "smart": {
+    "badge": "スマートリスト",
+    "newButton": "新しいスマートリスト",
+    "newTitle": "新しいスマートリスト",
+    "editTitle": "スマートリストを編集",
+    "editRules": "ルールを編集",
+    "intro": "スマートリストはルールに沿って自動で作品が入り、ライブラリや読書状況の変化に合わせて更新されます。",
+    "liveHint": "このリストはルールに沿って自動で更新されます。",
+    "name": "名前",
+    "namePlaceholder": "未読の SF、短めのオーディオブック…",
+    "matchSentence": "これらのルールの{choice}に一致する作品を含める",
+    "matchAll": "すべて",
+    "matchAny": "いずれか",
+    "field": "項目",
+    "operator": "条件",
+    "addRule": "ルールを追加",
+    "sort": "並べ替え",
+    "limit": "最大作品数",
+    "noLimit": "上限なし",
+    "perSeries": "シリーズごとに 1 作品",
+    "previewHint": "ライブラリを確認中…",
+    "matches": {
+      "other": "{count}作品が一致"
+    },
+    "fields": {
+      "mediaType": "種類",
+      "progress": "進捗",
+      "author": "著者",
+      "narrator": "ナレーター",
+      "title": "タイトル",
+      "series": "シリーズ",
+      "genre": "ジャンル",
+      "publisher": "出版社",
+      "language": "言語",
+      "format": "形式",
+      "library": "ライブラリ",
+      "rating": "自分の評価",
+      "durationHours": "長さ",
+      "pages": "ページ数",
+      "releaseYear": "発売年",
+      "addedWithinDays": "追加日",
+      "readWithinDays": "最後に開いた日",
+      "companion": "リンクされた版",
+      "inList": "リスト"
+    },
+    "ops": {
+      "is": "等しい",
+      "isNot": "等しくない",
+      "contains": "含む",
+      "notContains": "含まない",
+      "isSet": "設定あり",
+      "isNotSet": "未設定",
+      "gte": "以上",
+      "lte": "以下"
+    },
+    "progress": {
+      "unread": "未開始",
+      "in_progress": "進行中",
+      "finished": "完了",
+      "skipped": "スキップ"
+    },
+    "sorts": {
+      "title": "タイトル",
+      "added": "最近追加した順",
+      "release": "発売日が新しい順",
+      "recent": "最近開いた順",
+      "rating": "自分の評価",
+      "duration": "短い順",
+      "random": "シャッフル"
+    },
+    "units": {
+      "hours": "時間",
+      "days": "日前",
+      "stars": "星"
+    }
+  },
+  "queue": {
+    "title": "再生キュー",
+    "add": "キューに追加",
+    "addTitle": "再生キューの最後に追加",
+    "queued": "キューに追加済み",
+    "removeTitle": "再生キューから削除",
+    "playNext": "次に再生",
+    "playNextTitle": "再生中の作品のすぐ後に再生",
+    "playNow": "今すぐ再生",
+    "empty": "キューは空です。オーディオブックやエピソードのページから追加すると、順番に再生されます。",
+    "clear": "クリア",
+    "clearTitle": "再生キューをクリアしますか？",
+    "clearMessage": "すべての作品が再生キューから外れます。進捗はそのまま残ります。",
+    "moveUp": "上へ移動",
+    "moveDown": "下へ移動"
+  },
+  "editions": {
+    "listen": "聴く",
+    "read": "電子書籍を読む",
+    "switchTitle": "もう一方の版で{percent}から続ける",
+    "link": "版をリンク",
+    "linkTitle": "リンクされた版",
+    "linkIntroBook": "この電子書籍をオーディオブックとリンクすると、同じ位置で読書と再生を切り替えられます。",
+    "linkIntroAudio": "このオーディオブックを電子書籍とリンクすると、同じ位置で再生と読書を切り替えられます。",
+    "linkedTo": "リンク先",
+    "unlink": "リンクを解除",
+    "searchBooks": "電子書籍を検索…",
+    "searchAudio": "オーディオブックを検索…",
+    "noResults": "作品が見つかりません。",
+    "matchAll": "すべて照合",
+    "matchAllHint": "タイトルと著者が同じ電子書籍とオーディオブックの組をすべてリンクします。",
+    "matched": {
+      "other": "{count}組をリンクしました。"
+    }
+  },
+  "chapters": {
+    "short": "チャプター",
+    "title": "チャプターを編集",
+    "intro": "欠けている、または間違っているチャプターマーカーを修正します。変更はサーバーに保存され、ファイル自体は変更されません。",
+    "sourceAudible": "Audible のチャプターを使用中です。",
+    "sourceManual": "ここで入力したチャプターを使用中です。",
+    "start": "開始",
+    "chapterTitle": "チャプター名",
+    "defaultTitle": "チャプター{number}",
+    "add": "チャプターを追加",
+    "addHere": "現在の位置に追加",
+    "badTime": "チャプター{number}には 1:02:03 のような開始時間が必要です。",
+    "reset": "ファイルのチャプターを使う",
+    "findAudible": "Audible で探す",
+    "pickMatch": "このオーディオブックはどれですか？",
+    "noMatches": "Audible でこの作品が見つかりませんでした。代わりに ASIN を入力してください。",
+    "asinPlaceholder": "ASIN（例: B0036S4B2G）",
+    "useAsin": "検索",
+    "previewCount": {
+      "other": "Audible にはこの本のチャプターが{count}個あります。"
+    },
+    "durationDiff": "Audible の版はこのファイルと長さが{seconds}秒異なります。チャプターがずれている場合はシフトしてください。",
+    "offset": "シフト量（秒）",
+    "useThese": "このチャプターを使う"
+  },
+  "podcasts": {
+    "title": "ポッドキャスト",
+    "intro": "フィードのアドレスで番組をフォローします。新しいエピソードはポッドキャストライブラリに自動でダウンロードされます。",
+    "manage": "ポッドキャストを管理",
+    "url": "フィードのアドレス",
+    "urlPlaceholder": "https://example.com/feed.xml",
+    "library": "ライブラリ",
+    "follow": "フォロー",
+    "initial": "最新のエピソードを今すぐダウンロード:",
+    "noLibrary": "先に 管理 → ライブラリ でポッドキャスト タイプのライブラリを追加してください。",
+    "empty": "まだフォロー中のポッドキャストはありません。",
+    "counts": "{total}件中{downloaded}件ダウンロード済み",
+    "refresh": "新しいエピソードを確認",
+    "unfollow": "フォロー解除",
+    "unfollowTitle": "このポッドキャストのフォローを解除しますか？",
+    "unfollowMessage": "Plinthio は「{title}」の新しいエピソードを確認しなくなります。ダウンロード済みのエピソードはライブラリに残ります。",
+    "autoDownload": "新しいエピソードを自動でダウンロード",
+    "downloadAll": "すべてダウンロード",
+    "downloadAllMessage": "待機中のエピソードをすべてダウンロードしますか？フォロー時にスキップされた古いエピソードも含めることができます。",
+    "includeOlder": "古いものも含める",
+    "onlyWaiting": "待機中のみ",
+    "download": "エピソードをダウンロード",
+    "open": "エピソードを開く",
+    "status": {
+      "new": "待機中",
+      "downloading": "ダウンロード中",
+      "downloaded": "ダウンロード済み",
+      "failed": "ダウンロード失敗",
+      "skipped": "未ダウンロード"
+    }
+  },
+  "sync": {
+    "title": "同期と履歴",
+    "description": "Kobo に本を送ったり、Hardcover を最新に保ったり、Goodreads や StoryGraph から履歴を取り込んだり、年間目標を設定したりできます。"
+  },
+  "goal": {
+    "title": "{year}年の読書目標",
+    "description": "今年読み終えた本、オーディオブック、マンガがカウントされます。",
+    "booksProgress": "{goal}冊中{done}冊",
+    "hoursProgress": "{goal}時間中{done}時間",
+    "ahead": {
+      "other": "{count}冊先行"
+    },
+    "behind": {
+      "other": "{count}冊遅れ"
+    },
+    "none": {
+      "other": "目標は未設定です。今年はこれまでに{count}作品を完了しました。"
+    },
+    "booksLabel": "冊数",
+    "hoursLabel": "時間",
+    "finishedList": {
+      "other": "今年{count}作品を完了"
+    }
+  },
+  "kobo": {
+    "title": "Kobo",
+    "description": "ケーブルも Kobo アカウントも使わずに、本と読書の進捗を Kobo 電子書籍リーダーと同期します。",
+    "name": "デバイス名",
+    "namePlaceholder": "リビングの Kobo",
+    "add": "Kobo を追加",
+    "addressTitle": "Kobo の同期アドレス",
+    "addressHowTo": "Kobo をパソコンに接続して .kobo/Kobo/Kobo eReader.conf を開き、[OneStoreServices] セクションの api_endpoint にこのアドレスを設定します。Kobo を取り出して同期してください。",
+    "addressOnce": "このアドレスは一度しか表示されず、パスワードのように機能します。無効にするには、ここでデバイスを削除してください。",
+    "lastSeen": "最終同期: {when}",
+    "neverSeen": "まだ同期していません",
+    "whichBooks": "送る本",
+    "allBooks": "すべての電子書籍",
+    "resync": "すべて再送信",
+    "resyncDone": "次回の同期ですべての本を再送信します。",
+    "removeTitle": "この Kobo を削除しますか？",
+    "removeMessage": "「{name}」は同期されなくなります。すでに入っている本はそのまま残ります。",
+    "noConverter": "送信されるのは EPUB の本だけです。MOBI、AZW3、FB2 も送るには、サーバーに Calibre をインストールしてください。"
+  },
+  "hardcover": {
+    "title": "Hardcover",
+    "description": "読み終えた本と評価を Hardcover アカウントに送信します。",
+    "howTo": "hardcover.app で Settings → API access を開き、トークンをコピーしてここに貼り付けてください。",
+    "token": "Hardcover API トークン",
+    "tokenPlaceholder": "トークンを貼り付け",
+    "connect": "接続",
+    "connectedAs": "{name} として接続中",
+    "lastSync": {
+      "other": "最終同期: {when} · {count}冊を送信"
+    },
+    "notSynced": "まだ同期していません。Plinthio は数時間ごとに同期します。",
+    "result": "{sent}件を送信、{unknown}件は Hardcover で見つかりませんでした。",
+    "syncNow": "今すぐ同期",
+    "disconnect": "接続を解除"
+  },
+  "history": {
+    "title": "インポートとエクスポート",
+    "description": "Goodreads や StoryGraph から本棚と評価を取り込んだり（各サービスの CSV エクスポート）、自分のデータを同じ形式でダウンロードしたりできます。",
+    "export": "CSV をダウンロード",
+    "chooseFile": "CSV をインポート…",
+    "import": "インポート",
+    "previewSummary": "{rows}行、うちライブラリにあるもの{matched}件: 完了にする{finished}件、評価{rated}件、「Want to Read」リストへ{wantToRead}件。",
+    "doneSummary": "インポートしました。{rows}件中{matched}件が一致: {finished}件を完了に、{rated}件を評価、{wantToRead}件を「Want to Read」に追加しました。",
+    "unmatched": {
+      "other": "{count}作品はライブラリにありません"
+    }
+  }
+}

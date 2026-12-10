@@ -138,6 +138,12 @@
       "meaning": "Een inlogcode die een tv of een ander apparaat toont, werkt één keer en tien minuten lang. Deze is verkeerd getypt, al gebruikt of verlopen.",
       "fix": "Vergelijk de code met die op de tv. Is hij verlopen, kies dan 'Nieuwe code' op de tv en voer die in."
     },
+    "P115": {
+      "title": "Kobo-apparaat niet herkend",
+      "message": "Deze Kobo is niet gekoppeld aan een account op deze server",
+      "meaning": "Het adres waarmee een Kobo-e-reader synchroniseert bevat een apparaattoken, en deze server heeft geen apparaat met dat token: het is verwijderd, of het adres is verkeerd getypt.",
+      "fix": "Voeg het apparaat opnieuw toe in Instellingen → Sync en geschiedenis → Kobo en kopieer het nieuwe adres naar de instelling `api_endpoint` van de Kobo."
+    },
     "P200": {
       "title": "Bibliotheekmap niet gevonden",
       "message": "Bibliotheekmap niet gevonden",
@@ -161,6 +167,24 @@
       "message": "Dat pad is geen map",
       "meaning": "Het bibliotheekpad verwijst naar een bestand in plaats van een map.",
       "fix": "Kies de map waarin je media staat."
+    },
+    "P204": {
+      "title": "Geen podcastfeed",
+      "message": "Dat adres is geen podcastfeed",
+      "meaning": "Het adres antwoordde, maar met iets anders dan een RSS-feed met audioafleveringen (een webpagina, of een feed zonder bijlagen).",
+      "fix": "Kopieer het feedadres (dat eindigt meestal op `/feed`, `/rss` of `.xml`) van de website van de podcast of zijn pagina in een podcastgids, niet de pagina zelf."
+    },
+    "P205": {
+      "title": "Podcastfeed kon niet worden opgehaald",
+      "message": "De podcastfeed kon niet worden opgehaald",
+      "meaning": "De server kon de feed of een aflevering niet downloaden: het adres antwoordde niet, weigerde of deed er te lang over.",
+      "fix": "Controleer of het adres opent in een browser en of de Plinthio-server het internet kan bereiken. Plinthio probeert het bij de volgende verversing opnieuw."
+    },
+    "P206": {
+      "title": "Podcast wordt al gevolgd",
+      "message": "Deze bibliotheek volgt die podcast al",
+      "meaning": "Het feedadres staat al in deze podcastbibliotheek.",
+      "fix": "Open de podcast in plaats daarvan in de bibliotheek. Wil je opnieuw beginnen, ontvolg hem dan eerst."
     },
     "P300": {
       "title": "Media niet gevonden",
@@ -240,6 +264,18 @@
       "meaning": "Dit account vroeg om een omgezette kopie, maar de server laat alleen admins omzettingen starten.",
       "fix": "Vraag het een admin, of laat die 'Iedereen mag een kopie aanvragen' aanzetten bij Admin → Afspelen → Omgezette kopieën."
     },
+    "P313": {
+      "title": "Geen e-bookconverter",
+      "message": "Deze server heeft geen e-bookconverter en kan dit formaat dus niet openen in de lezer",
+      "meaning": "MOBI-, AZW3- en FB2-boeken worden gelezen door ze met `ebook-convert` van Calibre naar EPUB om te zetten, en de server kan dat niet vinden.",
+      "fix": "Installeer Calibre op de server, of zet `EBOOK_CONVERT_PATH` op de `ebook-convert` ervan (zie Boeken → Andere formaten in de documentatie). Het boek kan nog steeds worden gedownload of in KOReader worden gelezen."
+    },
+    "P314": {
+      "title": "E-book omzetten mislukt",
+      "message": "Dit boek kon niet naar EPUB worden omgezet",
+      "meaning": "`ebook-convert` draaide, maar maakte geen EPUB: het bestand is mogelijk beschadigd of met DRM beveiligd.",
+      "fix": "Admins zien de melding van de converter bij de fout. Boeken met DRM kunnen niet worden omgezet. Probeer het bestand op een computer in Calibre te openen."
+    },
     "P350": {
       "title": "Browser kan dit formaat niet afspelen",
       "message": "Deze browser kan deze video niet afspelen",
@@ -288,6 +324,18 @@
       "meaning": "Een beheerder heeft de enige bron voor dit soort titel uitgezet, dus er wordt niet gezocht of gekoppeld.",
       "fix": "Zet de bron weer aan in Admin → Metadata → Bronnen, of vul de gegevens met de hand in."
     },
+    "P405": {
+      "title": "Geen hoofdstukken gevonden",
+      "message": "Er zijn geen hoofdstukken gevonden voor dit luisterboek",
+      "meaning": "Audnexus (de Audible-catalogusdienst die Plinthio raadpleegt) heeft geen hoofdstukkenlijst voor die ASIN, of de ASIN is niet van Audible.",
+      "fix": "Controleer de ASIN op de Audible-pagina van het boek (die begint met B0 of is het ISBN-10). Hoofdstukken kun je ook zelf invoeren via Hoofdstukken bewerken."
+    },
+    "P406": {
+      "title": "Hardcover weigerde het verzoek",
+      "message": "Hardcover accepteerde het verzoek niet",
+      "meaning": "Plinthio kon je Hardcover-account niet bijwerken: het token werd geweigerd (het verloopt na een jaar), of Hardcover antwoordde niet.",
+      "fix": "Kopieer een nieuw API-token via hardcover.app → Settings → API en sla het op in Instellingen → Sync en geschiedenis → Hardcover."
+    },
     "P500": {
       "title": "Lijst niet gevonden",
       "message": "Lijst niet gevonden",
@@ -335,6 +383,24 @@
       "message": "Kon geen verbinding maken met Seerr",
       "meaning": "Geaccepteerde verzoeken worden naar een Seerr-server gestuurd, en Plinthio kon die niet gebruiken: het adres antwoordde niet, wat antwoordde was geen Seerr, of Seerr weigerde de API-sleutel.",
       "fix": "Controleer het adres en de API-sleutel onder Admin → Functies → Verzoeken. Het adres moet bereikbaar zijn voor de Plinthio-server zelf: binnen Docker is `localhost` de Plinthio-container, niet de machine waarop die draait."
+    },
+    "P508": {
+      "title": "Regels van slimme lijst ongeldig",
+      "message": "De regels van de slimme lijst zijn ongeldig",
+      "meaning": "Een regel noemt een veld of vergelijking die Plinthio niet kent, of heeft een ontbrekende of ongeldige waarde. De melding zegt welke regel.",
+      "fix": "Corrigeer de regel die in de melding staat. Kwam hij uit de web-app, herlaad dan de pagina voor het geval er een oude versie in de cache zit."
+    },
+    "P509": {
+      "title": "Importbestand niet begrepen",
+      "message": "Dat bestand kon niet worden geïmporteerd",
+      "meaning": "Het bestand is geen CSV-export in Goodreads-stijl (het formaat dat Goodreads, StoryGraph, Hardcover en BookOrbit kunnen exporteren), of het heeft geen van de kolommen die Plinthio leest.",
+      "fix": "Exporteer je bibliotheek als CSV vanuit de andere app en upload dat bestand ongewijzigd. De eerste rij moet de kolommen benoemen (Title, Author, My Rating, Exclusive Shelf…)."
+    },
+    "P510": {
+      "title": "Al gekoppeld",
+      "message": "Een van deze titels is al gekoppeld aan een andere editie",
+      "meaning": "Een e-book kan één bijbehorend luisterboek hebben, en een luisterboek één e-book.",
+      "fix": "Ontkoppel eerst de huidige gekoppelde editie op de pagina van de titel en koppel daarna de nieuwe."
     },
     "P600": {
       "title": "Watchparty's staan uit",

@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia';
 import { getMediaToken } from '../utils/mediaToken';
-import { coverUrl } from '../utils/cover';
+import { coverUrl, CONVERTED_FORMATS } from '../utils/cover';
 import { t } from '../i18n';
 
 // Offline downloads: files go into the worker's 'plinthio-offline' cache under token-free keys
@@ -48,7 +48,7 @@ function offlineKey(path, params = {}) {
 
 export function downloadKind(item) {
   if (!item) return null;
-  if (item.media_type === 'audiobook') return 'audio';
+  if (item.media_type === 'audiobook' || item.media_type === 'podcast') return 'audio';
   if (item.media_type === 'manga') return 'pages';
   if (item.media_type === 'book') {
     // Comic archives and PDFs (rendered to images server-side) read page-by-page.
@@ -158,6 +158,10 @@ export const useDownloadsStore = defineStore('downloads', {
 
         if (kind === 'file') {
           await this.putMedia(cache, id, `/api/media/book/${id}/file`, {}, signal);
+          if (CONVERTED_FORMATS.includes((item.format || '').toLowerCase())) {
+            // Only where the server can convert; the file itself is saved either way.
+            await this.putMedia(cache, id, `/api/media/book/${id}/epub`, {}, signal).catch(() => {});
+          }
         } else if (kind === 'audio') {
           await this.putMedia(cache, id, `/api/media/stream/${id}`, {}, signal);
           await this.putJson(cache, `/api/items/${id}/chapters`, signal);

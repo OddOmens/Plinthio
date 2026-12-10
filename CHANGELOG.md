@@ -9,6 +9,21 @@ the admin update banner. Add entries under **Unreleased** as you go.
 
 ## [Unreleased]
 
+### Added
+- **Smart lists.** A list can fill itself from rules: unread fantasy under ten hours, manga added this month, audiobooks narrated by someone you like, books with no audiobook yet. Combine rules on type, progress, author, narrator, series, genre, publisher, language, format, library, your rating, length, pages, release year, when it was added or opened, and other lists; sort, shuffle, cap it, or keep one title per series. It updates by itself. **New smart list** is under the lists on any tab. See [Smart lists](docs/together.md#smart-lists).
+- **Lists on Home.** **Show on Home** on any list or smart list puts it on your Home page as a row.
+- **Read and listen to the same book.** When the library has both the ebook and the audiobook of a title, Plinthio links them, and **Listen** / **Read the ebook** carries your place from one to the other. Editors can link or unlink editions by hand. See [Reading and listening to the same book](docs/reading-and-listening.md#reading-and-listening-to-the-same-book).
+- **Up Next.** Queue audiobooks and podcast episodes; when one ends the next starts. The queue is in Now Playing and follows your account.
+- **Fix an audiobook's chapters.** Editors can type chapters in, or take Audible's (by search or ASIN, with a shift for a different intro). The file isn't changed.
+- **Podcasts.** A new **Podcasts** library type: follow shows by their feed, and new episodes download by themselves every six hours. See [Podcasts](docs/libraries.md#podcasts).
+- **MOBI, AZW3 and FB2 books.** Their metadata and covers are read, and they open in the book reader (and go to a Kobo) when Calibre's `ebook-convert` is installed (`EBOOK_CONVERT_PATH`).
+- **Calibre libraries stay in step.** Changes made in Calibre are picked up on the next scan, and Calibre's custom columns show on the title page.
+- **Kobo sync.** Point a Kobo e-reader at Plinthio and books and reading progress sync over Wi-Fi, with no Kobo account. Send everything, or one list. See [Kobo](docs/sync-apps.md#kobo-built-in-sync).
+- **Hardcover sync, and Goodreads/StoryGraph import and export.** In **Settings → Sync & history**: send finished books and ratings to Hardcover, import a Goodreads or StoryGraph CSV (finished dates, ratings, and a Want to Read list), and download your history in the same format.
+- **A yearly reading goal**, in **Settings → Sync & history** and on Stats, with how far ahead or behind you are.
+- **Faster and slower listening:** audiobook speed now goes from 0.5× to 4×.
+- **Error codes** P115, P204–P206, P313, P314, P405, P406 and P508–P510 for the new features.
+
 ## [1.14.0] - 2026-12-08
 
 ### Added

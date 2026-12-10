@@ -7,6 +7,7 @@
     "watching": "Continue Watching",
     "all": "Continue",
     "audiobook": "Continue Audiobooks",
+    "podcast": "Continue Podcasts",
     "manga": "Continue Manga",
     "book": "Continue Books",
     "movie": "Continue Movies",
@@ -16,6 +17,7 @@
   "sectionTitle": {
     "results": "Results for \"{query}\"",
     "audiobook": "Audiobooks",
+    "podcast": "Podcasts",
     "manga": "Manga & Comics",
     "book": "eBooks & Documents",
     "movie": "Movies",

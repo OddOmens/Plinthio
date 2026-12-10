@@ -304,7 +304,8 @@
       "anime": "Anime",
       "books": "Boeken",
       "manga": "Manga & strips",
-      "audiobooks": "Luisterboeken"
+      "audiobooks": "Luisterboeken",
+      "podcasts": "Podcasts"
     },
     "autoScan": {
       "title": "Automatisch scannen",
@@ -1201,7 +1202,8 @@
       "anime": "anime",
       "manga": "manga",
       "book": "boek",
-      "audiobook": "luisterboek"
+      "audiobook": "luisterboek",
+      "podcast": "podcast"
     },
     "couldNotRun": "Kon de gezondheidscontrole niet uitvoeren",
     "groupSeason": "{name}, seizoen {season}",

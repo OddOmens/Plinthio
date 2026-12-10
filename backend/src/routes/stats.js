@@ -47,7 +47,8 @@ router.get('/me', handle(async (req, res) => {
     book: { media_type: 'book', count: 0 },
     movie: { media_type: 'movie', count: 0 },
     show: { media_type: 'show', count: 0 },
-    anime: { media_type: 'anime', count: 0 }
+    anime: { media_type: 'anime', count: 0 },
+    podcast: { media_type: 'podcast', count: 0 }
   };
   for (const row of typeBreakdown) {
     if (userBreakdownMap[row.media_type]) {
@@ -162,6 +163,7 @@ router.get('/admin', requireAdmin, handle(async (req, res) => {
       avg_bytes: 0
     }
   };
+  typeMap.podcast = { ...typeMap.audiobook, media_type: 'podcast' };
 
   for (const row of detailedByType) {
     if (typeMap[row.media_type]) {

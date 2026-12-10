@@ -57,6 +57,17 @@ at the end of the sidebar).
 - Move titles earlier or later with the arrows on each poster.
 - A searched title you don't have can be **requested** straight from the list.
 - The old `/read-lists` address redirects to the Read tab.
+- **Show on Home** on a list's page puts it on your Home page as a row.
+
+### Smart lists
+
+**New smart list** (under the lists on any tab) makes a list that fills itself from rules:
+type, progress, author, narrator, series, genre, publisher, language, format, library, your
+rating, length, pages, release year, when it was added or last opened, whether it has a
+linked edition, and whether it's in another list. Match all of the rules or any of them,
+sort (including shuffle), cap the number of titles, and keep one title per series (the next
+one to read). The editor shows what matches as you type. A smart list updates by itself as
+the library and your reading change, can be on Home, and can choose what a Kobo receives.
 
 ## Requests
 

@@ -99,6 +99,9 @@ const server = spawn(process.execPath, ['src/index.js'], {
     HOST: '127.0.0.1',
     HTTPS_PORT: '',
     UPDATE_CHECK: 'false',
+    // The whole run comes from one address, faster than any person; the default 600 a minute
+    // would start refusing the last tests.
+    API_RATE_LIMIT: '5000',
     NODE_ENV: 'production'
   }
 });

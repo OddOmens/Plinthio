@@ -18,6 +18,7 @@
         <Sparkles class="w-3.5 h-3.5" /> {{ $t('recap.settings.openRecap') }}
       </router-link>
     </div>
+    <ReadingGoalCard />
     <RecapSection standalone />
   </div>
 </template>
@@ -25,4 +26,5 @@
 <script setup>
 import { ArrowLeft, Sparkles } from '@lucide/vue';
 import RecapSection from '../components/settings/user/RecapSection.vue';
+import ReadingGoalCard from '../components/features/ReadingGoalCard.vue';
 </script>

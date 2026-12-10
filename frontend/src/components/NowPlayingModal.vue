@@ -18,8 +18,32 @@
 
       <div class="flex items-center gap-1">
       <button
+        v-if="companion"
+        type="button"
+        @click="readCompanion"
+        :disabled="switching"
+        class="p-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition disabled:opacity-50"
+        :title="$t('features.editions.read')"
+        :aria-label="$t('features.editions.read')"
+      >
+        <BookOpenText class="w-5 h-5" />
+      </button>
+      <button
+        type="button"
+        @click="showUpNext = !showUpNext; showChapters = false; showBookmarksDrawer = false"
+        :class="[
+          'p-2 rounded-full transition flex items-center gap-1.5',
+          showUpNext ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+        ]"
+        :title="$t('features.queue.title')"
+        :aria-label="$t('features.queue.title')"
+      >
+        <ListMusic class="w-5 h-5" />
+        <span v-if="player.upNext.length" class="text-[11px] font-bold font-mono">{{ player.upNext.length }}</span>
+      </button>
+      <button
         v-if="player.chapters.length"
-        @click="showChapters = !showChapters; showBookmarksDrawer = false"
+        @click="showChapters = !showChapters; showBookmarksDrawer = false; showUpNext = false"
         :class="[
           'p-2 rounded-full transition',
           showChapters
@@ -32,7 +56,7 @@
         <ListOrdered class="w-5 h-5" />
       </button>
       <button
-        @click="showBookmarksDrawer = !showBookmarksDrawer; showChapters = false"
+        @click="showBookmarksDrawer = !showBookmarksDrawer; showChapters = false; showUpNext = false"
         :class="[
           'p-2 rounded-full transition flex items-center gap-1.5',
           showBookmarksDrawer
@@ -50,8 +74,10 @@
     </header>
 
     <main class="flex-1 overflow-y-auto flex flex-col items-center justify-center p-4 sm:p-6 max-w-lg mx-auto w-full gap-3 sm:gap-6 my-auto">
+      <UpNextPanel v-if="showUpNext" @close="showUpNext = false" />
+
       <!-- Bookmarks drawer -->
-      <div v-if="showBookmarksDrawer" class="w-full flex-1 flex flex-col gap-4 max-h-[600px] overflow-hidden bg-card border border-border rounded-2xl p-5 shadow-2xl">
+      <div v-else-if="showBookmarksDrawer" class="w-full flex-1 flex flex-col gap-4 max-h-[600px] overflow-hidden bg-card border border-border rounded-2xl p-5 shadow-2xl">
         <div class="flex items-center justify-between border-b border-border pb-3">
           <div class="flex items-center gap-2">
             <Bookmark class="w-4 h-4 text-primary" />
@@ -333,8 +359,12 @@ import {
   Trash2,
   ListOrdered,
   SkipBack,
-  SkipForward
+  SkipForward,
+  ListMusic,
+  BookOpenText
 } from '@lucide/vue';
+import { useRouter } from 'vue-router';
+import UpNextPanel from './features/UpNextPanel.vue';
 
 const props = defineProps({
   isOpen: { type: Boolean, default: false }
@@ -347,6 +377,41 @@ const dialog = useDialogStore();
 
 const showBookmarksDrawer = ref(false);
 const showChapters = ref(false);
+const showUpNext = ref(false);
+
+// The ebook edition of what's playing, if the library links one: opens it at the same place.
+const router = useRouter();
+const companion = ref(null);
+const switching = ref(false);
+let companionRequest = 0;
+watch(() => player.currentItem?.id, async (id) => {
+  const request = ++companionRequest;
+  companion.value = null;
+  if (!id || player.currentItem?.media_type !== 'audiobook') return;
+  try {
+    const res = await api.get(`/items/${id}/companion`);
+    if (request === companionRequest) companion.value = res.data.companion;
+  } catch {
+    // No link, or offline: no button.
+  }
+}, { immediate: true });
+async function readCompanion() {
+  const item = player.currentItem;
+  if (!item || !companion.value) return;
+  switching.value = true;
+  try {
+    if (player.isPlaying) player.togglePlay();
+    // Saves the place only; true would mark the audiobook finished.
+    await player.saveProgress();
+    const res = await api.post(`/items/${item.id}/companion/handoff`);
+    close();
+    router.push({ path: `/title/${res.data.companionId}`, query: { open: '1' } });
+  } catch (err) {
+    dialog.alert(err.response?.data?.error || err.message);
+  } finally {
+    switching.value = false;
+  }
+}
 const chapterListEl = ref(null);
 
 const sleepOptions = computed(() => (

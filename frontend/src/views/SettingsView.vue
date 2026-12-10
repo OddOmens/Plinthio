@@ -24,13 +24,14 @@
       <RecapSection v-else-if="section === 'recap'" />
       <ActivitySection v-else-if="section === 'activity'" />
       <AppsSection v-else-if="section === 'apps'" />
+      <SyncSection v-else-if="section === 'sync'" />
     </template>
   </SettingsLayout>
 </template>
 
 <script setup>
 import { computed } from 'vue';
-import { UserRound, Lock, Palette, LayoutGrid, EyeOff, BarChart3, Plug, ShieldCheck, ArrowRight, Sparkles } from '@lucide/vue';
+import { UserRound, Lock, Palette, LayoutGrid, EyeOff, BarChart3, Plug, ShieldCheck, ArrowRight, Sparkles, RefreshCcw } from '@lucide/vue';
 import { useAuthStore } from '../stores/auth';
 import { t } from '../i18n';
 import SettingsLayout from '../components/settings/SettingsLayout.vue';
@@ -42,6 +43,7 @@ import HiddenSection from '../components/settings/user/HiddenSection.vue';
 import RecapSection from '../components/settings/user/RecapSection.vue';
 import ActivitySection from '../components/settings/user/ActivitySection.vue';
 import AppsSection from '../components/settings/user/AppsSection.vue';
+import SyncSection from '../components/settings/user/SyncSection.vue';
 
 const authStore = useAuthStore();
 
@@ -57,7 +59,7 @@ const groups = computed(() => [
   },
   {
     label: t('settings.nav.groups.connect'),
-    items: [item('apps', Plug)]
+    items: [item('apps', Plug), item('sync', RefreshCcw)]
   }
 ]);
 

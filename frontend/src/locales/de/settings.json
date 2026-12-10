@@ -13,7 +13,8 @@
     "hidden": { "label": "Ausgeblendet", "desc": "Ausgeblendete Bibliotheken, Reihen, Autoren und Titel" },
     "recap": { "label": "Statistik", "desc": "Dein Rückblick und was du abgespielt hast" },
     "activity": { "label": "Aktivität", "desc": "Deine Statistiken und Anmeldungen" },
-    "apps": { "label": "Apps & API-Schlüssel", "desc": "Mihon, KOReader, OPDS, Skripte" }
+    "apps": { "label": "Apps & API-Schlüssel", "desc": "Mihon, KOReader, OPDS, Skripte" },
+    "sync": { "label": "Sync & Verlauf", "desc": "Kobo, Hardcover, Goodreads, Jahresziel" }
   },
   "layout": {
     "backTo": "Zurück zu {title}",
@@ -45,7 +46,8 @@
     "anime": { "label": "Anime", "desc": "Anime-Serien und -Filme" },
     "book": { "label": "Bücher", "desc": "EPUB, PDF und Text" },
     "manga": { "label": "Manga & Comics", "desc": "CBZ, CBR und Graphic Novels" },
-    "audiobook": { "label": "Hörbücher", "desc": "Gesprochenes Wort und Hörspiele" }
+    "audiobook": { "label": "Hörbücher", "desc": "Gesprochenes Wort und Hörspiele" },
+    "podcast": { "label": "Podcasts", "desc": "Sendungen, denen du folgst, als Folgen heruntergeladen" }
   },
   "format": {
     "size": "{value} {unit}",

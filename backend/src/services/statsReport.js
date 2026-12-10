@@ -4,7 +4,7 @@
 
 import { WATCH_TYPES, LISTEN_TYPES, READ_TYPES } from './playHistory.js';
 
-export const MEDIA_TYPES = ['movie', 'show', 'anime', 'audiobook', 'book', 'manga'];
+export const MEDIA_TYPES = ['movie', 'show', 'anime', 'audiobook', 'podcast', 'book', 'manga'];
 const CATEGORY = Object.fromEntries([
   ...WATCH_TYPES.map((t) => [t, 'watch']),
   ...LISTEN_TYPES.map((t) => [t, 'listen']),

@@ -121,5 +121,25 @@
     "progress": {
       "other": "{count}/{total} 시청함"
     }
+  },
+  "podcast": {
+    "hideSeries": "프로그램 숨기기",
+    "hideCreator": "진행자 숨기기",
+    "unit": "에피소드",
+    "units": "에피소드",
+    "short": "화",
+    "verb": "듣기",
+    "verbing": "듣는 중",
+    "done": "들음",
+    "creator": "진행자",
+    "series": "팟캐스트",
+    "count": {
+      "other": "에피소드 {count}개"
+    },
+    "entry": "에피소드 {number}",
+    "allDone": "모두 들음",
+    "progress": {
+      "other": "{count}/{total} 들음"
+    }
   }
 }
