@@ -154,6 +154,12 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 **What to do:** Check the code against the one on the TV. If it has expired, choose "New code" on the TV and enter that one.
 
+### P115: Kobo device not recognised
+
+*HTTP 401.* The address a Kobo e-reader syncs with carries a device token, and this server has no device with that token: it was removed, or the address was mistyped.
+
+**What to do:** In Settings → Sync apps → Kobo, add the device again and copy its new address into the Kobo's `api_endpoint` setting.
+
 ## Libraries & scanning
 
 ### P200: Library folder not found
@@ -179,6 +185,24 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 *HTTP 400.* The library path points at a file rather than a directory.
 
 **What to do:** Choose the folder that contains your media.
+
+### P204: Not a podcast feed
+
+*HTTP 400.* The address answered, but with something other than an RSS feed with audio episodes (a web page, or a feed with no enclosures).
+
+**What to do:** Copy the feed address (it usually ends in `/feed`, `/rss` or `.xml`) from the podcast's website or its page on a podcast directory, not the page itself.
+
+### P205: Could not fetch the podcast feed
+
+*HTTP 502.* The server could not download the feed or an episode: the address did not answer, refused, or took too long.
+
+**What to do:** Check the address opens in a browser, and that the Plinthio server can reach the internet. Plinthio tries again at the next refresh.
+
+### P206: Podcast already followed
+
+*HTTP 409.* The feed address is already in this podcasts library.
+
+**What to do:** Open the podcast in the library instead. To start over, unfollow it first.
 
 ## Playback
 
@@ -260,6 +284,18 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 **What to do:** Ask an admin, or have them switch on "Let everyone ask for a copy" in Admin → Playback → Converted copies.
 
+### P313: No ebook converter
+
+*HTTP 503.* MOBI, AZW3 and FB2 books are read by converting them to EPUB with Calibre's `ebook-convert`, and the server can't find it.
+
+**What to do:** Install Calibre on the server, or set `EBOOK_CONVERT_PATH` to its `ebook-convert` (see Books → Other formats in the docs). The book can still be downloaded, or read in KOReader.
+
+### P314: Ebook conversion failed
+
+*HTTP 500.* `ebook-convert` ran but did not produce an EPUB: the file may be damaged or DRM-protected.
+
+**What to do:** Admins see the converter's message with the error. DRM-protected books can't be converted. Try opening the file in Calibre on a computer.
+
 ### P350: Browser cannot play this format
 
 *app.* The browser rejected the stream even after the server converted it.
@@ -310,6 +346,18 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 **What to do:** Turn the source back on in Admin → Metadata → Sources, or fill the details in by hand.
 
+### P405: No chapters found
+
+*HTTP 404.* Audnexus (the Audible catalog service Plinthio asks) has no chapter list for that ASIN, or the ASIN is not an Audible one.
+
+**What to do:** Check the ASIN on the book's Audible page (it starts with B0 or is its ISBN-10). Chapters can also be typed in by hand in Edit chapters.
+
+### P406: Hardcover refused the request
+
+*HTTP 502.* Plinthio could not update your Hardcover account: the token was refused (it expires after a year), or Hardcover did not answer.
+
+**What to do:** Copy a new API token from hardcover.app → Settings → API and save it in Settings → Sync apps → Hardcover.
+
 ## Lists & requests
 
 ### P500: List not found
@@ -359,6 +407,24 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 *HTTP 502.* Approved requests are set to be sent to a Seerr server, and Plinthio could not use it: the address did not answer, what answered was not Seerr, or Seerr refused the API key.
 
 **What to do:** Check the address and API key under Admin → Features → Requests. The address must be one the Plinthio server itself can reach: inside Docker, `localhost` is the Plinthio container, not the machine it runs on.
+
+### P508: Smart list rules not valid
+
+*HTTP 400.* A rule names a field or comparison Plinthio doesn't know, or has a missing or out-of-range value. The message says which rule.
+
+**What to do:** Fix the rule named in the message. If the web app sent it, reload the page in case an old version is cached.
+
+### P509: Import file not understood
+
+*HTTP 400.* The file is not a Goodreads-style CSV export (the format Goodreads, StoryGraph, Hardcover and BookOrbit can export), or it has none of the columns Plinthio reads.
+
+**What to do:** Export your library as CSV from the other app and upload that file unchanged. Its first row must name the columns (Title, Author, My Rating, Exclusive Shelf…).
+
+### P510: Already linked
+
+*HTTP 409.* An ebook can have one companion audiobook, and an audiobook one ebook.
+
+**What to do:** Unlink the current companion on the title's page first, then link the new one.
 
 ## Watch parties
 

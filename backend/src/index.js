@@ -49,6 +49,7 @@ import { attachErrorCodes, errorCatalog, sendError } from './errors.js';
 import opdsRoutes from './routes/opds.js';
 import { komgaV1, komgaV2 } from './routes/komga.js';
 import kosyncRoutes from './routes/kosync.js';
+import { manage as koboManage, device as koboDevice } from './routes/kobo.js';
 import healthRoutes from './routes/health.js';
 import kidsRoutes from './routes/kids.js';
 import systemRoutes from './routes/system.js';
@@ -196,6 +197,8 @@ app.use('/api/media', mediaLimiter, mediaRoutes);
 app.use('/api/v1', mediaLimiter, komgaV1);
 app.use('/api/v2', mediaLimiter, komgaV2);
 app.use('/api/kosync', mediaLimiter, kosyncRoutes);
+// Kobo e-readers, signed in by the device token in the path (routes/kobo.js).
+app.use('/kobo/:token', mediaLimiter, koboDevice);
 
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -248,6 +251,7 @@ app.use('/api/progress', progressRoutes);
 app.use('/api/queue', queueRoutes);
 app.use('/api/podcasts', podcastRoutes);
 app.use('/api/reading', readingRoutes);
+app.use('/api/kobo', koboManage);
 app.use('/api/users', userRoutes);
 app.use('/api/admin/logs', logRoutes);
 app.use('/api/admin/health', healthRoutes);
