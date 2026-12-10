@@ -40,9 +40,13 @@ troubleshooting and the API in depth.
 
 ### 📚 Books
 * EPUB reader: paged or scrolling, fonts, sizes, sepia/dark themes, search inside the book, bookmarks and notes.
+* **MOBI, AZW3 and FB2** are read for their metadata and open in the same reader when Calibre's `ebook-convert` is installed. Calibre libraries stay in step: edits in Calibre, custom columns included, come through on the next scan.
+* **Read and listen:** an ebook and its audiobook are linked automatically, and you can switch between them at the same place.
 
 ### 🎧 Audiobooks
-* `.m4b` `.mp3` `.m4a` `.flac` `.aac` `.ogg`, chapters, per-book speed (0.75–2.5×), sleep timer (including end of chapter, with fade-out), lock-screen controls.
+* `.m4b` `.mp3` `.m4a` `.flac` `.aac` `.ogg`, chapters, per-book speed (0.5–4×), sleep timer (including end of chapter, with fade-out), lock-screen controls.
+* **Up Next** queue, and **chapter fixing**: type chapters in, or take Audible's.
+* **Podcasts:** follow a show by its feed, and new episodes download into a podcasts library.
 
 ### 🎬 Movies, shows and anime
 * **Direct play** whenever the browser can (including HEVC on Chrome, Edge and Safari), **direct stream** (video copied, audio converted) for MKV and surround audio, and **transcoding** only when needed — on Intel QuickSync/VAAPI or NVIDIA NVENC when available. HLS with real seeking, adaptive quality, audio track switching, embedded and sidecar subtitles.
@@ -55,6 +59,7 @@ troubleshooting and the API in depth.
 * One shelf model for every type: **Alphabetical**, **Creator**, **Disk Folders** and **Custom Folders**, always one card per series; every title opens a detail page first.
 * Automatic scanning (schedule + file watcher), moved-file detection, and **missing files kept** (hidden, progress intact) until an admin removes them.
 * Metadata from MangaDex, Google Books, Open Library and TMDB, single or in bulk; cover uploads; **Library Health** checks.
+* **Smart lists** that fill themselves from rules (unread fantasy under 10 hours, recently added manga…), and any list can be a row on Home.
 * **Lists** mixing library titles and anything found on TMDB/MangaDex/Google Books/Open Library; **requests** with a review queue; **ratings** (yours, the server's, TMDB's).
 
 ### 👪 Accounts
@@ -63,6 +68,7 @@ troubleshooting and the API in depth.
 ### 📱 Apps and sync
 * Installable **PWA** with **offline downloads** for books, comics, PDFs and audiobooks.
 * **Mihon** (Komga extension + tracker), **KOReader** progress sync, and **OPDS** readers — all signing in with a per-app API key.
+* **Kobo sync** with no cable or Kobo account, **Hardcover** sync, Goodreads and StoryGraph **CSV import and export**, and a yearly **reading goal**.
 
 ### 🛠️ Running it
 * One container, SQLite, no other services. x86-64 and ARM images, semantic versioning, an update banner, and an automatic database backup before every upgrade.

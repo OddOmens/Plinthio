@@ -47,6 +47,8 @@ the compose-level ones.
 | `TMDB_API_KEY` | none | TMDB key used when none is set in the app. A key saved in the app wins. Release images also have a built-in key (`PLINTHIO_BUILTIN_TMDB_KEY`), used when neither is set |
 | `GOOGLE_BOOKS_API_KEY` | none | Google Books key for book metadata, used when none is set in the app. Optional: without one, Google Books uses its shared keyless allowance |
 | `COMICVINE_API_KEY` | none | Comic Vine key for comics metadata, used when none is set in the app. Comic Vine isn't asked without one |
+| `EBOOK_CONVERT_PATH` | `ebook-convert` on the `PATH` | Calibre's converter, used to open MOBI, AZW3 and FB2 books in the reader and send them to a Kobo. Without it those books can only be downloaded |
+| `PODCAST_ALLOW_PRIVATE_HOSTS` | off | `true` lets podcast feeds and episodes come from private network addresses (a feed served on your own network). Off, they're refused, so a feed address can't be used to reach other machines on your network |
 | `UPDATE_CHECK` | on | `false` stops the twice-daily check for new releases, and with it the admin update banner |
 | `UPDATE_CHECK_URL` | GitHub releases API | Where the update check looks. For testing |
 | `APP_VERSION` | from `package.json` | Overrides the reported version. For development builds |

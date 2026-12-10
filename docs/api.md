@@ -87,7 +87,10 @@ response respects hidden titles, missing files, content limits and Kids Mode for
 | `POST /libraries` · `DELETE /libraries/:id` · `POST /libraries/:id/scan` · `GET /libraries/browse` | A | Manage libraries and scans |
 | `PATCH /libraries/:id` `{ kidsAllowed, ignoreMissingMetadata }` | E | Kids Mode for a whole library; stop flagging its missing posters and details |
 | `GET /items` | V | Visible titles. Filters: `libraryId`, `mediaType`, `author`, `series`, `search`, `progress` (`unread`, `in_progress`, `finished`, `skipped`), `genre`, `addedWithinDays`, `sort`, `limit`, `offset` |
-| `GET /items/:id` · `/items/:id/extras` · `/credits` · `/collection` · `/chapters` | V | One title, its extras, TMDB credits and facts, its collection, audiobook or video chapters |
+| `GET /items/:id` · `/items/:id/extras` · `/credits` · `/collection` · `/chapters` | V | One title, its extras, TMDB credits and facts, its collection, audiobook or video chapters. A title gives `companion` (its linked edition's id and type) and `custom_fields` (Calibre columns); chapters give `source` (`file`, `manual`, `audible`) |
+| `GET /items/:id/companion` · `POST /items/:id/companion/handoff` `{ percent? }` | V | The linked ebook or audiobook, with the mapped position; carry your place to it |
+| `PUT /items/:id/companion` `{ itemId }` · `DELETE /items/:id/companion` · `POST /items/companions/match` | E | Link, unlink, link every matching pair. P510 when either is already linked |
+| `PUT /items/:id/chapters` `{ chapters: [{ title, start }] }` · `DELETE /items/:id/chapters` · `POST /items/:id/chapters/audible` `{ asin?, region?, offset?, preview? }` | E | Fix an audiobook's chapters. Without an ASIN, Audible matches to pick from. P405 when none are found |
 | `GET /items/series` · `/items/series/:name?library=&type=` | V | Series list and one series (volumes, counts, next volume) |
 | `POST /items/series/:name/mark-read` · `/mark-unread` | V | Whole series |
 | `GET /items/genres` · `/items/authors` · `/items/folders` | V | Filter data and disk folders |
@@ -125,6 +128,7 @@ response respects hidden titles, missing files, content limits and Kids Mode for
 | `GET /media/stream/:id` | Audio, with byte ranges |
 | `GET /media/manga/:id/pages` · `/media/manga/:id/page/:index` | Page list and page images (0-based) for comics, manga and PDFs |
 | `GET /media/book/:id/file` | The EPUB or PDF file itself |
+| `GET /media/book/:id/epub` | The book as EPUB: the file itself, or a copy converted from MOBI, AZW3 or FB2 (P313 without a converter, P314 when it fails) |
 | `GET /media/video/:id/playback-info?clientHevc=&videoCodecs=` | Mode (direct, remux, transcode), tracks, qualities. Apps that aren't browsers send `videoCodecs`, the full list of video codecs the device decodes (`h264`, `hevc`, `av1`, `vp9`, `vp8`, comma-separated); anything else is converted. `compatCopy: true` means a converted copy will be played: add `copy=1` to the stream and HLS URLs. `compat` is the copy's state (below) |
 | `GET /media/video/:id/stream?copy=` | Direct play, with byte ranges |
 | `GET /media/video/:id/hls/master.m3u8?audio=&clientHevc=&videoCodecs=&copy=` (+ variant playlists and segments, which carry the same query) · `POST …/hls/stop` | HLS |
@@ -139,6 +143,15 @@ response respects hidden titles, missing files, content limits and Kids Mode for
 | Route | Who | |
 | --- | --- | --- |
 | `/collections…` | V | Custom folders and Lists: create, add library or outside titles, reorder, remove |
+| `POST /collections` `{ type: 'smart', name, category, rules, pinnedHome }` · `PUT /collections/:id` `{ name, description, rules, pinnedHome, homePosition }` | V | Smart lists: `rules` is `{ match: all\|any, conditions: [{ field, op, value }], sort, limit, perSeries }` (fields and operators in `backend/src/services/smartCollections.js`). P508 for rules that aren't valid |
+| `POST /collections/smart/preview` `{ rules }` · `GET /collections/home` | V | What rules match (`{ count, items }`, first 60); the lists pinned to Home with their first titles |
+| `GET /queue` · `POST /queue` `{ itemId, next }` · `PUT /queue` `{ itemIds }` · `POST /queue/pop` `{ after }` · `DELETE /queue/:itemId` · `DELETE /queue` | V | Up Next (audiobooks and podcast episodes, up to 500) |
+| `GET /podcasts` · `GET /podcasts/:id` | V | Followed shows, and one show's episodes |
+| `POST /podcasts` `{ libraryId, url, initialEpisodes, autoDownload }` · `PUT /podcasts/:id` · `POST /podcasts/:id/refresh` · `POST /podcasts/:id/download` · `POST /podcasts/:id/episodes/:episodeId/download` · `DELETE /podcasts/:id` | E | Follow, check, download, unfollow. P204–P206 |
+| `GET /reading/goal?year=` · `PUT /reading/goal` `{ year, books, hours }` | V | Yearly goal and progress |
+| `GET /reading/export.csv` · `POST /reading/import` (multipart `file`, `dryRun`) | V | Goodreads-style CSV out and in. P509 for a file that isn't one |
+| `GET/PUT/DELETE /reading/hardcover` · `POST /reading/hardcover/sync` | V | Hardcover token and sync. P406 when Hardcover refuses |
+| `GET/POST /kobo/devices` · `PUT/DELETE /kobo/devices/:id` · `POST /kobo/devices/:id/resync` | V | Kobo devices. The sync address is returned once by `POST` |
 | `GET /requests` · `POST /requests` · `DELETE /requests/:id` | V | Your requests. A new one comes back `accepted_pending` (with `auto_accepted: 1`) when the server accepts yours automatically, or `accepted_added` when the title is already in the library. `auto_added_at` is set on a request a library scan marked as added |
 | `GET /requests/pending-count` · `PATCH /requests/:id` | E | Review queue. With `?scope=all`, `GET /requests` also gives `forwarding` (`seerr` or `null`) and, on each request, `forward_state` (`sent`, `exists`, `failed`), `forward_reason`, `forward_detail`, `forward_ref`, `can_forward` and `will_forward` (approving it would send it on) |
 | `POST /requests/:id/forward` | E | Send an accepted request to Seerr again (after a failure, or one accepted before Seerr was set up). P507 when no Seerr server is set up |
@@ -188,3 +201,4 @@ response respects hidden titles, missing files, content limits and Kids Mode for
 | `/api/opds` | OPDS 1.2 catalog with OPDS-PSE page streaming (HTTP Basic, key as password) |
 | `/api/v1`, `/api/v2` | Komga-compatible subset for Mihon. See [Reading apps](sync-apps.md) and `backend/src/routes/komga.js` for the exact list |
 | `/api/kosync` | KOReader progress sync protocol |
+| `/kobo/<device token>/v1/…` | Kobo store sync protocol for [Kobo devices](sync-apps.md#kobo-built-in-sync) |
