@@ -138,6 +138,12 @@
       "meaning": "Um código de login mostrado por uma TV ou outro dispositivo funciona uma vez, por dez minutos. Este foi digitado errado, já foi usado ou expirou.",
       "fix": "Compare o código com o da TV. Se ele expirou, escolha \"Novo código\" na TV e digite esse."
     },
+    "P115": {
+      "title": "Dispositivo Kobo não reconhecido",
+      "message": "Este Kobo não está vinculado a nenhuma conta neste servidor",
+      "meaning": "O endereço com que um leitor Kobo sincroniza traz um token de dispositivo, e este servidor não tem nenhum dispositivo com esse token: ele foi removido ou o endereço foi digitado errado.",
+      "fix": "Em Configurações → Sincronização e histórico → Kobo, adicione o dispositivo de novo e copie o novo endereço dele para a configuração `api_endpoint` do Kobo."
+    },
     "P200": {
       "title": "Pasta da biblioteca não encontrada",
       "message": "Pasta da biblioteca não encontrada",
@@ -161,6 +167,24 @@
       "message": "Esse caminho não é uma pasta",
       "meaning": "O caminho da biblioteca aponta para um arquivo, não para um diretório.",
       "fix": "Escolha a pasta que contém sua mídia."
+    },
+    "P204": {
+      "title": "Não é um feed de podcast",
+      "message": "Esse endereço não é um feed de podcast",
+      "meaning": "O endereço respondeu, mas com algo que não é um feed RSS com episódios de áudio (uma página da web ou um feed sem anexos).",
+      "fix": "Copie o endereço do feed (ele geralmente termina em `/feed`, `/rss` ou `.xml`) do site do podcast ou da página dele em um diretório de podcasts, e não a própria página."
+    },
+    "P205": {
+      "title": "Não foi possível buscar o feed do podcast",
+      "message": "Não foi possível buscar o feed do podcast",
+      "meaning": "O servidor não conseguiu baixar o feed ou um episódio: o endereço não respondeu, recusou a conexão ou demorou demais.",
+      "fix": "Verifique se o endereço abre em um navegador e se o servidor do Plinthio consegue acessar a internet. O Plinthio tenta de novo na próxima atualização."
+    },
+    "P206": {
+      "title": "Podcast já seguido",
+      "message": "Esta biblioteca já segue esse podcast",
+      "meaning": "O endereço do feed já está nesta biblioteca de podcasts.",
+      "fix": "Abra o podcast na biblioteca. Para recomeçar, deixe de segui-lo primeiro."
     },
     "P300": {
       "title": "Mídia não encontrada",
@@ -240,6 +264,18 @@
       "meaning": "Esta conta pediu uma cópia convertida, mas o servidor só deixa administradores iniciarem conversões.",
       "fix": "Peça a um administrador, ou peça que ele ative \"Permitir que todos peçam uma cópia\" em Administração → Reprodução → Cópias convertidas."
     },
+    "P313": {
+      "title": "Nenhum conversor de e-books",
+      "message": "Este servidor não tem conversor de e-books, então não consegue abrir este formato no leitor",
+      "meaning": "Livros MOBI, AZW3 e FB2 são lidos convertendo-os para EPUB com o `ebook-convert` do Calibre, e o servidor não o encontra.",
+      "fix": "Instale o Calibre no servidor ou defina `EBOOK_CONVERT_PATH` como o `ebook-convert` dele (veja Livros → Outros formatos na documentação). O livro ainda pode ser baixado ou lido no KOReader."
+    },
+    "P314": {
+      "title": "Falha na conversão do e-book",
+      "message": "Não foi possível converter este livro para EPUB",
+      "meaning": "O `ebook-convert` foi executado, mas não gerou um EPUB: o arquivo pode estar danificado ou protegido por DRM.",
+      "fix": "Os administradores veem a mensagem do conversor junto com o erro. Livros protegidos por DRM não podem ser convertidos. Tente abrir o arquivo no Calibre em um computador."
+    },
     "P350": {
       "title": "O navegador não reproduz este formato",
       "message": "Este navegador não consegue reproduzir este vídeo",
@@ -288,6 +324,18 @@
       "meaning": "Um administrador desativou a única fonte para este tipo de título, por isso ele não é buscado nem correspondido.",
       "fix": "Ative a fonte novamente em Administração → Metadados → Fontes ou preencha os detalhes manualmente."
     },
+    "P405": {
+      "title": "Nenhum capítulo encontrado",
+      "message": "Nenhum capítulo foi encontrado para este audiolivro",
+      "meaning": "O Audnexus (o serviço de catálogo da Audible que o Plinthio consulta) não tem lista de capítulos para esse ASIN, ou o ASIN não é da Audible.",
+      "fix": "Confira o ASIN na página do livro na Audible (ele começa com B0 ou é o ISBN-10 dele). Os capítulos também podem ser digitados à mão em Editar capítulos."
+    },
+    "P406": {
+      "title": "O Hardcover recusou a solicitação",
+      "message": "O Hardcover não aceitou a solicitação",
+      "meaning": "O Plinthio não conseguiu atualizar sua conta do Hardcover: o token foi recusado (ele expira após um ano) ou o Hardcover não respondeu.",
+      "fix": "Copie um novo token de API em hardcover.app → Settings → API e salve-o em Configurações → Sincronização e histórico → Hardcover."
+    },
     "P500": {
       "title": "Lista não encontrada",
       "message": "Lista não encontrada",
@@ -335,6 +383,24 @@
       "message": "Não foi possível conectar ao Seerr",
       "meaning": "Os pedidos aceitos estão configurados para serem enviados a um servidor Seerr, e o Plinthio não conseguiu usá-lo: o endereço não respondeu, o que respondeu não era o Seerr ou o Seerr recusou a chave de API.",
       "fix": "Confira o endereço e a chave de API em Administração → Recursos → Pedidos. O endereço precisa ser alcançável pelo próprio servidor do Plinthio: dentro do Docker, `localhost` é o contêiner do Plinthio, não a máquina em que ele roda."
+    },
+    "P508": {
+      "title": "Regras da lista inteligente inválidas",
+      "message": "As regras da lista inteligente não são válidas",
+      "meaning": "Uma regra cita um campo ou uma comparação que o Plinthio não conhece, ou tem um valor ausente ou fora do intervalo. A mensagem diz qual regra.",
+      "fix": "Corrija a regra citada na mensagem. Se foi o app web que a enviou, recarregue a página caso uma versão antiga esteja em cache."
+    },
+    "P509": {
+      "title": "Arquivo de importação não reconhecido",
+      "message": "Não foi possível importar esse arquivo",
+      "meaning": "O arquivo não é uma exportação CSV no estilo do Goodreads (o formato que Goodreads, StoryGraph, Hardcover e BookOrbit conseguem exportar), ou não tem nenhuma das colunas que o Plinthio lê.",
+      "fix": "Exporte sua biblioteca como CSV no outro app e envie esse arquivo sem alterações. A primeira linha dele precisa nomear as colunas (Title, Author, My Rating, Exclusive Shelf…)."
+    },
+    "P510": {
+      "title": "Já vinculado",
+      "message": "Um destes títulos já está vinculado a outra edição",
+      "meaning": "Um e-book pode ter um audiolivro associado, e um audiolivro, um e-book.",
+      "fix": "Primeiro desvincule a edição associada atual na página do título e depois vincule a nova."
     },
     "P600": {
       "title": "As sessões conjuntas estão desativadas",

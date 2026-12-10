@@ -121,5 +121,25 @@
     "progress": {
       "other": "{count}/{total}視聴済み"
     }
+  },
+  "podcast": {
+    "hideSeries": "番組を非表示",
+    "hideCreator": "ホストを非表示",
+    "unit": "エピソード",
+    "units": "エピソード",
+    "short": "話",
+    "verb": "聴く",
+    "verbing": "再生",
+    "done": "再生済み",
+    "creator": "ホスト",
+    "series": "ポッドキャスト",
+    "count": {
+      "other": "{count}エピソード"
+    },
+    "entry": "エピソード{number}",
+    "allDone": "すべて再生済み",
+    "progress": {
+      "other": "{count}/{total}再生済み"
+    }
   }
 }

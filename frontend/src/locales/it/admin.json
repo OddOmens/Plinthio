@@ -304,7 +304,8 @@
       "anime": "Anime",
       "books": "Libri",
       "manga": "Manga e fumetti",
-      "audiobooks": "Audiolibri"
+      "audiobooks": "Audiolibri",
+      "podcasts": "Podcast"
     },
     "autoScan": {
       "title": "Scansione automatica",
@@ -1201,7 +1202,8 @@
       "anime": "anime",
       "manga": "manga",
       "book": "libro",
-      "audiobook": "audiolibro"
+      "audiobook": "audiolibro",
+      "podcast": "podcast"
     },
     "couldNotRun": "Impossibile eseguire il controllo dello stato",
     "groupSeason": "{name}, stagione {season}",

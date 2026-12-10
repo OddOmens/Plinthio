@@ -133,5 +133,27 @@
       "one": "{count}/{total} vu",
       "other": "{count}/{total} vus"
     }
+  },
+  "podcast": {
+    "hideSeries": "Masquer les émissions",
+    "hideCreator": "Masquer les animateurs",
+    "unit": "Épisode",
+    "units": "Épisodes",
+    "short": "Ép.",
+    "verb": "Écouter",
+    "verbing": "Écoute",
+    "done": "Écouté",
+    "creator": "Animateur",
+    "series": "Podcast",
+    "count": {
+      "one": "{count} épisode",
+      "other": "{count} épisodes"
+    },
+    "entry": "Épisode {number}",
+    "allDone": "Tout écouté",
+    "progress": {
+      "one": "{count}/{total} écouté",
+      "other": "{count}/{total} écoutés"
+    }
   }
 }

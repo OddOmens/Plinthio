@@ -1,0 +1,246 @@
+{
+  "home": {
+    "showOnHome": "在首页显示",
+    "onHome": "已在首页",
+    "showOnHomeHint": "在首页上以一行显示此清单",
+    "seeAll": "查看全部"
+  },
+  "smart": {
+    "badge": "智能清单",
+    "newButton": "新建智能清单",
+    "newTitle": "新建智能清单",
+    "editTitle": "编辑智能清单",
+    "editRules": "编辑规则",
+    "intro": "智能清单会根据规则自动填充，并随着你的媒体库和阅读情况变化而更新。",
+    "liveHint": "此清单会根据规则自动更新。",
+    "name": "名称",
+    "namePlaceholder": "未读科幻、短篇有声书…",
+    "matchSentence": "包含符合以下{choice}规则的作品",
+    "matchAll": "全部",
+    "matchAny": "任一",
+    "field": "字段",
+    "operator": "条件",
+    "addRule": "添加规则",
+    "sort": "排序方式",
+    "limit": "最多作品数",
+    "noLimit": "不限",
+    "perSeries": "每个系列一部作品",
+    "previewHint": "正在检查媒体库…",
+    "matches": {
+      "other": "{count}部作品符合"
+    },
+    "fields": {
+      "mediaType": "类型",
+      "progress": "进度",
+      "author": "作者",
+      "narrator": "朗读者",
+      "title": "标题",
+      "series": "系列",
+      "genre": "类别",
+      "publisher": "出版社",
+      "language": "语言",
+      "format": "格式",
+      "library": "媒体库",
+      "rating": "我的评分",
+      "durationHours": "时长",
+      "pages": "页数",
+      "releaseYear": "发行年份",
+      "addedWithinDays": "添加时间",
+      "readWithinDays": "打开时间",
+      "companion": "关联版本",
+      "inList": "所在清单"
+    },
+    "ops": {
+      "is": "是",
+      "isNot": "不是",
+      "contains": "包含",
+      "notContains": "不包含",
+      "isSet": "已设置",
+      "isNotSet": "未设置",
+      "gte": "至少",
+      "lte": "至多"
+    },
+    "progress": {
+      "unread": "未开始",
+      "in_progress": "进行中",
+      "finished": "已完成",
+      "skipped": "已跳过"
+    },
+    "sorts": {
+      "title": "标题",
+      "added": "最近添加",
+      "release": "最新发行",
+      "recent": "最近打开",
+      "rating": "我的评分",
+      "duration": "最短优先",
+      "random": "随机"
+    },
+    "units": {
+      "hours": "小时",
+      "days": "天前",
+      "stars": "星"
+    }
+  },
+  "queue": {
+    "title": "播放队列",
+    "add": "加入队列",
+    "addTitle": "添加到播放队列末尾",
+    "queued": "已在队列中",
+    "removeTitle": "从播放队列中移除",
+    "playNext": "下一个播放",
+    "playNextTitle": "在当前播放内容之后立即播放",
+    "playNow": "立即播放",
+    "empty": "队列为空。在有声书或单集的页面上添加后，它们会依次播放。",
+    "clear": "清空",
+    "clearTitle": "清空播放队列？",
+    "clearMessage": "所有作品都将移出播放队列。你的进度会保留。",
+    "moveUp": "上移",
+    "moveDown": "下移"
+  },
+  "editions": {
+    "listen": "收听",
+    "read": "阅读电子书",
+    "switchTitle": "在另一个版本中从 {percent} 继续",
+    "link": "关联版本",
+    "linkTitle": "关联版本",
+    "linkIntroBook": "将这本电子书与其有声书关联，即可在同一位置切换阅读和收听。",
+    "linkIntroAudio": "将这本有声书与其电子书关联，即可在同一位置切换收听和阅读。",
+    "linkedTo": "已关联到",
+    "unlink": "取消关联",
+    "searchBooks": "搜索电子书…",
+    "searchAudio": "搜索有声书…",
+    "noResults": "未找到作品。",
+    "matchAll": "全部匹配",
+    "matchAllHint": "关联所有标题和作者相同的电子书与有声书。",
+    "matched": {
+      "other": "已关联 {count} 对。"
+    }
+  },
+  "chapters": {
+    "short": "章节",
+    "title": "编辑章节",
+    "intro": "修正缺失或错误的章节标记。你的更改保存在服务器上，不会改动文件。",
+    "sourceAudible": "正在使用 Audible 的章节。",
+    "sourceManual": "正在使用此处输入的章节。",
+    "start": "开始",
+    "chapterTitle": "章节标题",
+    "defaultTitle": "第{number}章",
+    "add": "添加章节",
+    "addHere": "在当前位置添加",
+    "badTime": "第{number}章需要一个开始时间，例如 1:02:03。",
+    "reset": "使用文件中的章节",
+    "findAudible": "在 Audible 上查找",
+    "pickMatch": "以下哪一本是这本有声书？",
+    "noMatches": "Audible 没有找到这部作品。请改为输入它的 ASIN。",
+    "asinPlaceholder": "ASIN，例如 B0036S4B2G",
+    "useAsin": "查询",
+    "previewCount": {
+      "other": "Audible 上这本书有 {count} 个章节。"
+    },
+    "durationDiff": "Audible 版本与此文件的时长相差 {seconds} 秒。如果章节不准，请平移章节。",
+    "offset": "平移（秒）",
+    "useThese": "使用这些章节"
+  },
+  "podcasts": {
+    "title": "播客",
+    "intro": "通过订阅源地址关注节目。新单集会自动下载到你的播客媒体库。",
+    "manage": "管理播客",
+    "url": "订阅源地址",
+    "urlPlaceholder": "https://example.com/feed.xml",
+    "library": "媒体库",
+    "follow": "关注",
+    "initial": "立即下载最新单集：",
+    "noLibrary": "请先在“管理 → 媒体库”中添加一个播客类型的媒体库。",
+    "empty": "还没有关注任何播客。",
+    "counts": "已下载 {downloaded}/{total}",
+    "refresh": "检查新单集",
+    "unfollow": "取消关注",
+    "unfollowTitle": "取消关注此播客？",
+    "unfollowMessage": "Plinthio 将不再检查“{title}”的新单集。已下载的单集会保留在媒体库中。",
+    "autoDownload": "自动下载新单集",
+    "downloadAll": "全部下载",
+    "downloadAllMessage": "下载所有仍在等待的单集？也可以包含关注节目时跳过的较早单集。",
+    "includeOlder": "包含较早的",
+    "onlyWaiting": "仅等待中的",
+    "download": "下载单集",
+    "open": "打开单集",
+    "status": {
+      "new": "等待中",
+      "downloading": "下载中",
+      "downloaded": "已下载",
+      "failed": "下载失败",
+      "skipped": "未下载"
+    }
+  },
+  "sync": {
+    "title": "同步与历史",
+    "description": "将图书发送到 Kobo、让 Hardcover 保持最新、从 Goodreads 或 StoryGraph 导入你的历史记录，并设定年度目标。"
+  },
+  "goal": {
+    "title": "{year} 年阅读目标",
+    "description": "你今年读完的图书、有声书和漫画都会计入。",
+    "booksProgress": "{done}/{goal} 本书",
+    "hoursProgress": "{done}/{goal} 小时",
+    "ahead": {
+      "other": "领先 {count} 本"
+    },
+    "behind": {
+      "other": "落后 {count} 本"
+    },
+    "none": {
+      "other": "未设定目标。今年到目前为止已完成 {count} 部作品。"
+    },
+    "booksLabel": "图书",
+    "hoursLabel": "小时",
+    "finishedList": {
+      "other": "今年已完成 {count} 部"
+    }
+  },
+  "kobo": {
+    "title": "Kobo",
+    "description": "无需数据线和 Kobo 帐户，即可与 Kobo 阅读器同步图书和阅读进度。",
+    "name": "设备名称",
+    "namePlaceholder": "客厅的 Kobo",
+    "add": "添加 Kobo",
+    "addressTitle": "你的 Kobo 的同步地址",
+    "addressHowTo": "将 Kobo 连接到电脑，打开 .kobo/Kobo/Kobo eReader.conf，在 [OneStoreServices] 部分中将 api_endpoint 设置为此地址。弹出 Kobo 并同步。",
+    "addressOnce": "此地址只显示一次，作用相当于密码。在此处移除设备即可使其失效。",
+    "lastSeen": "上次同步：{when}",
+    "neverSeen": "尚未同步",
+    "whichBooks": "要发送的图书",
+    "allBooks": "所有电子书",
+    "resync": "全部重新发送",
+    "resyncDone": "下次同步时会重新发送所有图书。",
+    "removeTitle": "移除此 Kobo？",
+    "removeMessage": "“{name}”将停止同步。已在设备上的图书会保留。",
+    "noConverter": "只发送 EPUB 图书。在服务器上安装 Calibre 后，也可以发送 MOBI、AZW3 和 FB2。"
+  },
+  "hardcover": {
+    "title": "Hardcover",
+    "description": "将你读完的图书和评分发送到你的 Hardcover 帐户。",
+    "howTo": "在 hardcover.app 上打开 Settings → API access，复制你的令牌并粘贴到这里。",
+    "token": "Hardcover API 令牌",
+    "tokenPlaceholder": "粘贴你的令牌",
+    "connect": "连接",
+    "connectedAs": "已连接为 {name}",
+    "lastSync": {
+      "other": "上次同步：{when} · 已发送 {count} 本书"
+    },
+    "notSynced": "尚未同步。Plinthio 每隔几小时同步一次。",
+    "result": "已发送 {sent} 本；{unknown} 本在 Hardcover 上未找到。",
+    "syncNow": "立即同步",
+    "disconnect": "断开连接"
+  },
+  "history": {
+    "title": "导入和导出",
+    "description": "从 Goodreads 或 StoryGraph 导入你的书架和评分（使用它们的 CSV 导出文件），或以相同格式下载你的数据。",
+    "export": "下载 CSV",
+    "chooseFile": "导入 CSV…",
+    "import": "导入",
+    "previewSummary": "共 {rows} 行，其中 {matched} 部在你的媒体库中：{finished} 部将标记为已完成，{rated} 条评分，{wantToRead} 部加入“Want to Read”清单。",
+    "doneSummary": "已导入。{rows} 行中匹配了 {matched} 部：{finished} 部已标记为已完成，{rated} 部已评分，{wantToRead} 部已加入“Want to Read”。",
+    "unmatched": {
+      "other": "{count} 部作品不在你的媒体库中"
+    }
+  }
+}

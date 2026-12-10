@@ -138,6 +138,12 @@
       "meaning": "Un code de connexion affiché par un téléviseur ou un autre appareil fonctionne une seule fois, pendant dix minutes. Celui-ci a été mal saisi, a déjà servi ou a expiré.",
       "fix": "Comparez le code avec celui du téléviseur. S'il a expiré, choisissez « Nouveau code » sur le téléviseur et saisissez celui-là."
     },
+    "P115": {
+      "title": "Appareil Kobo non reconnu",
+      "message": "Cette Kobo n'est liée à aucun compte sur ce serveur",
+      "meaning": "L'adresse avec laquelle une liseuse Kobo se synchronise contient un jeton d'appareil, et ce serveur n'a aucun appareil avec ce jeton : il a été supprimé, ou l'adresse a été mal saisie.",
+      "fix": "Dans Paramètres → Synchro et historique → Kobo, ajoutez de nouveau l'appareil et copiez sa nouvelle adresse dans le réglage `api_endpoint` de la Kobo."
+    },
     "P200": {
       "title": "Dossier de bibliothèque introuvable",
       "message": "Dossier de bibliothèque introuvable",
@@ -161,6 +167,24 @@
       "message": "Ce chemin n'est pas un dossier",
       "meaning": "Le chemin de la bibliothèque pointe vers un fichier et non vers un dossier.",
       "fix": "Choisissez le dossier qui contient vos médias."
+    },
+    "P204": {
+      "title": "Pas un flux de podcast",
+      "message": "Cette adresse n'est pas un flux de podcast",
+      "meaning": "L'adresse a répondu, mais avec autre chose qu'un flux RSS contenant des épisodes audio (une page web, ou un flux sans pièces jointes audio).",
+      "fix": "Copiez l'adresse du flux (elle se termine généralement par `/feed`, `/rss` ou `.xml`) depuis le site du podcast ou sa page dans un annuaire de podcasts, et non l'adresse de la page elle-même."
+    },
+    "P205": {
+      "title": "Impossible de récupérer le flux du podcast",
+      "message": "Impossible de récupérer le flux du podcast",
+      "meaning": "Le serveur n'a pas pu télécharger le flux ou un épisode : l'adresse n'a pas répondu, a refusé la connexion ou a mis trop de temps.",
+      "fix": "Vérifiez que l'adresse s'ouvre dans un navigateur et que le serveur Plinthio a accès à Internet. Plinthio réessaiera à la prochaine actualisation."
+    },
+    "P206": {
+      "title": "Podcast déjà suivi",
+      "message": "Cette bibliothèque suit déjà ce podcast",
+      "meaning": "L'adresse du flux figure déjà dans cette bibliothèque de podcasts.",
+      "fix": "Ouvrez plutôt le podcast dans la bibliothèque. Pour repartir de zéro, cessez d'abord de le suivre."
     },
     "P300": {
       "title": "Média introuvable",
@@ -240,6 +264,18 @@
       "meaning": "Ce compte a demandé une copie convertie, mais le serveur ne laisse que les administrateurs lancer des conversions.",
       "fix": "Demandez à un administrateur, ou faites-lui activer « Autoriser tout le monde à demander une copie » dans Administration → Lecture → Copies converties."
     },
+    "P313": {
+      "title": "Aucun convertisseur de livres numériques",
+      "message": "Ce serveur n'a pas de convertisseur de livres numériques, il ne peut donc pas ouvrir ce format dans la liseuse",
+      "meaning": "Les livres MOBI, AZW3 et FB2 sont lus après conversion en EPUB avec `ebook-convert` de Calibre, et le serveur ne le trouve pas.",
+      "fix": "Installez Calibre sur le serveur, ou faites pointer `EBOOK_CONVERT_PATH` vers son `ebook-convert` (voir Livres → Autres formats dans la documentation). Le livre peut toujours être téléchargé, ou lu dans KOReader."
+    },
+    "P314": {
+      "title": "Échec de la conversion du livre",
+      "message": "Ce livre n'a pas pu être converti en EPUB",
+      "meaning": "`ebook-convert` s'est exécuté mais n'a pas produit d'EPUB : le fichier est peut-être endommagé ou protégé par DRM.",
+      "fix": "Les administrateurs voient le message du convertisseur avec l'erreur. Les livres protégés par DRM ne peuvent pas être convertis. Essayez d'ouvrir le fichier dans Calibre sur un ordinateur."
+    },
     "P350": {
       "title": "Le navigateur ne peut pas lire ce format",
       "message": "Ce navigateur ne peut pas lire cette vidéo",
@@ -288,6 +324,18 @@
       "meaning": "Un administrateur a désactivé la seule source pour ce type de titre : il n'est donc ni recherché ni associé.",
       "fix": "Réactivez la source dans Administration → Métadonnées → Sources, ou saisissez les détails à la main."
     },
+    "P405": {
+      "title": "Aucun chapitre trouvé",
+      "message": "Aucun chapitre n'a été trouvé pour ce livre audio",
+      "meaning": "Audnexus (le service de catalogue Audible qu'interroge Plinthio) n'a pas de liste de chapitres pour cet ASIN, ou l'ASIN n'est pas un ASIN Audible.",
+      "fix": "Vérifiez l'ASIN sur la page Audible du livre (il commence par B0 ou correspond à son ISBN-10). Les chapitres peuvent aussi être saisis à la main dans Modifier les chapitres."
+    },
+    "P406": {
+      "title": "Hardcover a refusé la requête",
+      "message": "Hardcover n'a pas accepté la requête",
+      "meaning": "Plinthio n'a pas pu mettre à jour votre compte Hardcover : le jeton a été refusé (il expire au bout d'un an), ou Hardcover n'a pas répondu.",
+      "fix": "Copiez un nouveau jeton d'API depuis hardcover.app → Settings → API et enregistrez-le dans Paramètres → Synchro et historique → Hardcover."
+    },
     "P500": {
       "title": "Liste introuvable",
       "message": "Liste introuvable",
@@ -335,6 +383,24 @@
       "message": "Connexion à Seerr impossible",
       "meaning": "Les demandes acceptées doivent être envoyées à un serveur Seerr, et Plinthio n'a pas pu l'utiliser : l'adresse n'a pas répondu, ce qui a répondu n'était pas Seerr, ou Seerr a refusé la clé API.",
       "fix": "Vérifiez l'adresse et la clé API dans Administration → Fonctionnalités → Demandes. L'adresse doit être joignable par le serveur Plinthio lui-même : dans Docker, `localhost` désigne le conteneur Plinthio, pas la machine qui l'héberge."
+    },
+    "P508": {
+      "title": "Règles de liste intelligente non valides",
+      "message": "Les règles de la liste intelligente ne sont pas valides",
+      "meaning": "Une règle désigne un champ ou une comparaison que Plinthio ne connaît pas, ou a une valeur manquante ou hors limites. Le message indique quelle règle.",
+      "fix": "Corrigez la règle indiquée dans le message. Si c'est l'application web qui l'a envoyée, rechargez la page au cas où une ancienne version serait en cache."
+    },
+    "P509": {
+      "title": "Fichier d'import non reconnu",
+      "message": "Ce fichier n'a pas pu être importé",
+      "meaning": "Le fichier n'est pas un export CSV au format Goodreads (le format que Goodreads, StoryGraph, Hardcover et BookOrbit savent exporter), ou il ne contient aucune des colonnes que lit Plinthio.",
+      "fix": "Exportez votre bibliothèque en CSV depuis l'autre application et importez ce fichier sans le modifier. Sa première ligne doit nommer les colonnes (Title, Author, My Rating, Exclusive Shelf…)."
+    },
+    "P510": {
+      "title": "Déjà lié",
+      "message": "L'un de ces titres est déjà lié à une autre édition",
+      "meaning": "Un livre numérique peut avoir un seul livre audio associé, et un livre audio un seul livre numérique.",
+      "fix": "Déliez d'abord l'édition associée actuelle sur la page du titre, puis liez la nouvelle."
     },
     "P600": {
       "title": "Les soirées de visionnage sont désactivées",

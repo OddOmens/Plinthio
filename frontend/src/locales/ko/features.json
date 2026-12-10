@@ -1,0 +1,246 @@
+{
+  "home": {
+    "showOnHome": "홈에 표시",
+    "onHome": "홈에 표시 중",
+    "showOnHomeHint": "이 목록을 홈 페이지에 한 줄로 표시해요",
+    "seeAll": "모두 보기"
+  },
+  "smart": {
+    "badge": "스마트 목록",
+    "newButton": "새 스마트 목록",
+    "newTitle": "새 스마트 목록",
+    "editTitle": "스마트 목록 편집",
+    "editRules": "규칙 편집",
+    "intro": "스마트 목록은 규칙에 따라 저절로 채워지고, 라이브러리와 독서 기록이 바뀌면 함께 업데이트돼요.",
+    "liveHint": "이 목록은 규칙에 따라 저절로 업데이트돼요.",
+    "name": "이름",
+    "namePlaceholder": "안 읽은 SF, 짧은 오디오북…",
+    "matchSentence": "이 규칙 중 {choice}에 맞는 작품 포함",
+    "matchAll": "모두",
+    "matchAny": "하나 이상",
+    "field": "필드",
+    "operator": "조건",
+    "addRule": "규칙 추가",
+    "sort": "정렬 기준",
+    "limit": "최대 작품 수",
+    "noLimit": "제한 없음",
+    "perSeries": "시리즈당 작품 하나",
+    "previewHint": "라이브러리 확인 중…",
+    "matches": {
+      "other": "작품 {count}개 일치"
+    },
+    "fields": {
+      "mediaType": "유형",
+      "progress": "진행 상황",
+      "author": "저자",
+      "narrator": "내레이터",
+      "title": "제목",
+      "series": "시리즈",
+      "genre": "장르",
+      "publisher": "출판사",
+      "language": "언어",
+      "format": "형식",
+      "library": "라이브러리",
+      "rating": "내 평점",
+      "durationHours": "길이",
+      "pages": "페이지",
+      "releaseYear": "출시 연도",
+      "addedWithinDays": "추가됨",
+      "readWithinDays": "열어 봄",
+      "companion": "연결된 판",
+      "inList": "목록"
+    },
+    "ops": {
+      "is": "같음",
+      "isNot": "같지 않음",
+      "contains": "포함",
+      "notContains": "포함하지 않음",
+      "isSet": "값 있음",
+      "isNotSet": "값 없음",
+      "gte": "이상",
+      "lte": "이하"
+    },
+    "progress": {
+      "unread": "시작 안 함",
+      "in_progress": "진행 중",
+      "finished": "완료",
+      "skipped": "건너뜀"
+    },
+    "sorts": {
+      "title": "제목",
+      "added": "최근 추가순",
+      "release": "최신 출시순",
+      "recent": "최근 열어 본 순",
+      "rating": "내 평점",
+      "duration": "짧은 순",
+      "random": "무작위"
+    },
+    "units": {
+      "hours": "시간",
+      "days": "일 전",
+      "stars": "별"
+    }
+  },
+  "queue": {
+    "title": "재생 대기열",
+    "add": "대기열에 추가",
+    "addTitle": "재생 대기열 맨 끝에 추가",
+    "queued": "대기열에 있음",
+    "removeTitle": "재생 대기열에서 삭제",
+    "playNext": "다음에 재생",
+    "playNextTitle": "지금 재생 중인 항목 바로 다음에 재생",
+    "playNow": "지금 재생",
+    "empty": "대기열이 비어 있어요. 오디오북이나 에피소드 페이지에서 추가하면 차례대로 재생돼요.",
+    "clear": "비우기",
+    "clearTitle": "재생 대기열을 비울까요?",
+    "clearMessage": "모든 작품이 재생 대기열에서 빠져요. 진행 상황은 그대로 남아요.",
+    "moveUp": "위로 이동",
+    "moveDown": "아래로 이동"
+  },
+  "editions": {
+    "listen": "듣기",
+    "read": "전자책 읽기",
+    "switchTitle": "다른 판에서 {percent}부터 계속하기",
+    "link": "판 연결",
+    "linkTitle": "연결된 판",
+    "linkIntroBook": "이 전자책을 오디오북과 연결하면 같은 위치에서 읽기와 듣기를 오갈 수 있어요.",
+    "linkIntroAudio": "이 오디오북을 전자책과 연결하면 같은 위치에서 듣기와 읽기를 오갈 수 있어요.",
+    "linkedTo": "연결 대상",
+    "unlink": "연결 해제",
+    "searchBooks": "전자책 검색…",
+    "searchAudio": "오디오북 검색…",
+    "noResults": "작품을 찾을 수 없어요.",
+    "matchAll": "모두 맞추기",
+    "matchAllHint": "제목과 저자가 같은 전자책과 오디오북 쌍을 모두 연결해요.",
+    "matched": {
+      "other": "{count}쌍을 연결했어요."
+    }
+  },
+  "chapters": {
+    "short": "챕터",
+    "title": "챕터 편집",
+    "intro": "빠지거나 잘못된 챕터 표시를 고쳐요. 변경 사항은 서버에 저장되고, 파일은 그대로 유지돼요.",
+    "sourceAudible": "Audible 챕터를 사용 중이에요.",
+    "sourceManual": "여기서 입력한 챕터를 사용 중이에요.",
+    "start": "시작",
+    "chapterTitle": "챕터 제목",
+    "defaultTitle": "챕터 {number}",
+    "add": "챕터 추가",
+    "addHere": "현재 위치에 추가",
+    "badTime": "챕터 {number}에는 1:02:03 같은 시작 시간이 필요해요.",
+    "reset": "파일의 챕터 사용",
+    "findAudible": "Audible에서 찾기",
+    "pickMatch": "이 중 어느 것이 이 오디오북인가요?",
+    "noMatches": "Audible에서 이 작품을 찾지 못했어요. 대신 ASIN을 입력하세요.",
+    "asinPlaceholder": "ASIN(예: B0036S4B2G)",
+    "useAsin": "조회",
+    "previewCount": {
+      "other": "Audible에 이 책의 챕터가 {count}개 있어요."
+    },
+    "durationDiff": "Audible 판은 이 파일과 길이가 {seconds}초 달라요. 챕터가 어긋나면 이동하세요.",
+    "offset": "이동(초)",
+    "useThese": "이 챕터 사용"
+  },
+  "podcasts": {
+    "title": "팟캐스트",
+    "intro": "피드 주소로 프로그램을 팔로우하세요. 새 에피소드는 팟캐스트 라이브러리에 저절로 다운로드돼요.",
+    "manage": "팟캐스트 관리",
+    "url": "피드 주소",
+    "urlPlaceholder": "https://example.com/feed.xml",
+    "library": "라이브러리",
+    "follow": "팔로우",
+    "initial": "최신 에피소드를 지금 다운로드:",
+    "noLibrary": "먼저 관리 → 라이브러리에서 팟캐스트 유형의 라이브러리를 추가하세요.",
+    "empty": "아직 팔로우하는 팟캐스트가 없어요.",
+    "counts": "{total}개 중 {downloaded}개 다운로드됨",
+    "refresh": "새 에피소드 확인",
+    "unfollow": "팔로우 취소",
+    "unfollowTitle": "이 팟캐스트의 팔로우를 취소할까요?",
+    "unfollowMessage": "Plinthio가 더 이상 '{title}'의 새 에피소드를 확인하지 않아요. 다운로드한 에피소드는 라이브러리에 남아요.",
+    "autoDownload": "새 에피소드 자동 다운로드",
+    "downloadAll": "모두 다운로드",
+    "downloadAllMessage": "대기 중인 에피소드를 모두 다운로드할까요? 팔로우할 때 건너뛴 이전 에피소드도 포함할 수 있어요.",
+    "includeOlder": "이전 에피소드 포함",
+    "onlyWaiting": "대기 중인 것만",
+    "download": "에피소드 다운로드",
+    "open": "에피소드 열기",
+    "status": {
+      "new": "대기 중",
+      "downloading": "다운로드 중",
+      "downloaded": "다운로드됨",
+      "failed": "다운로드 실패",
+      "skipped": "다운로드 안 함"
+    }
+  },
+  "sync": {
+    "title": "동기화 및 기록",
+    "description": "Kobo로 책을 보내고, Hardcover를 최신 상태로 유지하고, Goodreads나 StoryGraph에서 기록을 가져오고, 올해 목표를 정하세요."
+  },
+  "goal": {
+    "title": "{year}년 독서 목표",
+    "description": "올해 완료한 책, 오디오북, 만화가 목표에 포함돼요.",
+    "booksProgress": "{goal}권 중 {done}권",
+    "hoursProgress": "{goal}시간 중 {done}시간",
+    "ahead": {
+      "other": "{count}권 앞서는 중"
+    },
+    "behind": {
+      "other": "{count}권 뒤처지는 중"
+    },
+    "none": {
+      "other": "목표가 없어요. 올해 지금까지 작품 {count}개를 완료했어요."
+    },
+    "booksLabel": "책",
+    "hoursLabel": "시간",
+    "finishedList": {
+      "other": "올해 {count}개 완료"
+    }
+  },
+  "kobo": {
+    "title": "Kobo",
+    "description": "케이블도 Kobo 계정도 없이 Kobo 전자책 리더와 책과 독서 진행 상황을 동기화해요.",
+    "name": "기기 이름",
+    "namePlaceholder": "거실 Kobo",
+    "add": "Kobo 추가",
+    "addressTitle": "Kobo 동기화 주소",
+    "addressHowTo": "Kobo를 컴퓨터에 연결하고 .kobo/Kobo/Kobo eReader.conf를 연 다음, [OneStoreServices] 섹션에서 api_endpoint를 이 주소로 설정하세요. Kobo를 꺼내고 동기화하세요.",
+    "addressOnce": "이 주소는 한 번만 표시되며 비밀번호처럼 작동해요. 사용을 중지하려면 여기서 기기를 삭제하세요.",
+    "lastSeen": "마지막 동기화: {when}",
+    "neverSeen": "아직 동기화 안 됨",
+    "whichBooks": "보낼 책",
+    "allBooks": "모든 전자책",
+    "resync": "모두 다시 보내기",
+    "resyncDone": "다음 동기화 때 모든 책을 다시 보내요.",
+    "removeTitle": "이 Kobo를 삭제할까요?",
+    "removeMessage": "'{name}'의 동기화가 중지돼요. 이미 기기에 있는 책은 그대로 남아요.",
+    "noConverter": "EPUB 책만 보내요. MOBI, AZW3, FB2도 보내려면 서버에 Calibre를 설치하세요."
+  },
+  "hardcover": {
+    "title": "Hardcover",
+    "description": "완료한 책과 평점을 Hardcover 계정으로 보내요.",
+    "howTo": "hardcover.app에서 Settings → API access를 열고 토큰을 복사해 여기에 붙여 넣으세요.",
+    "token": "Hardcover API 토큰",
+    "tokenPlaceholder": "토큰 붙여 넣기",
+    "connect": "연결",
+    "connectedAs": "{name}(으)로 연결됨",
+    "lastSync": {
+      "other": "마지막 동기화: {when} · 책 {count}권 보냄"
+    },
+    "notSynced": "아직 동기화 안 됨. Plinthio는 몇 시간마다 동기화해요.",
+    "result": "{sent}개 보냄, {unknown}개는 Hardcover에서 찾지 못함.",
+    "syncNow": "지금 동기화",
+    "disconnect": "연결 해제"
+  },
+  "history": {
+    "title": "가져오기 및 내보내기",
+    "description": "Goodreads나 StoryGraph에서 책장과 평점을 가져오거나(CSV 내보내기 파일), 내 데이터를 같은 형식으로 다운로드하세요.",
+    "export": "CSV 다운로드",
+    "chooseFile": "CSV 가져오기…",
+    "import": "가져오기",
+    "previewSummary": "{rows}행 중 {matched}개가 라이브러리에 있어요: 완료 표시 {finished}개, 평점 {rated}개, 'Want to Read' 목록에 {wantToRead}개.",
+    "doneSummary": "가져왔어요. {rows}개 중 {matched}개 일치: {finished}개 완료 표시, {rated}개 평점, {wantToRead}개 'Want to Read'에 추가.",
+    "unmatched": {
+      "other": "작품 {count}개가 라이브러리에 없어요"
+    }
+  }
+}

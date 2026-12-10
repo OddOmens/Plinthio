@@ -304,7 +304,8 @@
       "anime": "Anime",
       "books": "Bücher",
       "manga": "Manga & Comics",
-      "audiobooks": "Hörbücher"
+      "audiobooks": "Hörbücher",
+      "podcasts": "Podcasts"
     },
     "autoScan": {
       "title": "Automatisches Scannen",
@@ -1201,7 +1202,8 @@
       "anime": "Anime",
       "manga": "Manga",
       "book": "Buch",
-      "audiobook": "Hörbuch"
+      "audiobook": "Hörbuch",
+      "podcast": "Podcast"
     },
     "couldNotRun": "Die Zustandsprüfung konnte nicht ausgeführt werden",
     "groupSeason": "{name}, Staffel {season}",

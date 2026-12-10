@@ -37,6 +37,10 @@
     "apps": {
       "label": "App e chiavi API",
       "desc": "Mihon, KOReader, OPDS, script"
+    },
+    "sync": {
+      "label": "Sincronizzazione e cronologia",
+      "desc": "Kobo, Hardcover, Goodreads, obiettivo annuale"
     }
   },
   "layout": {
@@ -87,6 +91,10 @@
     "audiobook": {
       "label": "Audiolibri",
       "desc": "Letture ad alta voce e radiodrammi"
+    },
+    "podcast": {
+      "label": "Podcast",
+      "desc": "I programmi che segui, scaricati come episodi"
     }
   },
   "format": {

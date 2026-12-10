@@ -7,6 +7,7 @@
     "watching": "Verder kijken",
     "all": "Verdergaan",
     "audiobook": "Verder luisteren",
+    "podcast": "Verder met podcasts",
     "manga": "Verder met manga",
     "book": "Verder lezen",
     "movie": "Verder met films",
@@ -16,6 +17,7 @@
   "sectionTitle": {
     "results": "Resultaten voor ‘{query}’",
     "audiobook": "Luisterboeken",
+    "podcast": "Podcasts",
     "manga": "Manga & strips",
     "book": "E-books & documenten",
     "movie": "Films",

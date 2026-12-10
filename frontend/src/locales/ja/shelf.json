@@ -7,6 +7,7 @@
     "watching": "続きを見る",
     "all": "続きから",
     "audiobook": "続きを聴く",
+    "podcast": "ポッドキャストの続きを聴く",
     "manga": "続きを読む",
     "book": "続きを読む",
     "movie": "続きを見る",
@@ -16,6 +17,7 @@
   "sectionTitle": {
     "results": "「{query}」の検索結果",
     "audiobook": "オーディオブック",
+    "podcast": "ポッドキャスト",
     "manga": "マンガ・コミック",
     "book": "電子書籍・ドキュメント",
     "movie": "映画",

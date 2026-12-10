@@ -115,5 +115,24 @@
     "entry": "Deel {number}",
     "allDone": "Alles bekeken",
     "progress": "{count}/{total} bekeken"
+  },
+  "podcast": {
+    "hideSeries": "Programma's verbergen",
+    "hideCreator": "Presentatoren verbergen",
+    "unit": "Aflevering",
+    "units": "Afleveringen",
+    "short": "Afl.",
+    "verb": "Luisteren",
+    "verbing": "Luisteren",
+    "done": "Beluisterd",
+    "creator": "Presentator",
+    "series": "Podcast",
+    "count": {
+      "one": "{count} aflevering",
+      "other": "{count} afleveringen"
+    },
+    "entry": "Aflevering {number}",
+    "allDone": "Alles beluisterd",
+    "progress": "{count}/{total} beluisterd"
   }
 }

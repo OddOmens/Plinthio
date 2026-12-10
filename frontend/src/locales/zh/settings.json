@@ -37,6 +37,10 @@
     "apps": {
       "label": "应用和 API 密钥",
       "desc": "Mihon、KOReader、OPDS、脚本"
+    },
+    "sync": {
+      "label": "同步与历史",
+      "desc": "Kobo、Hardcover、Goodreads、年度目标"
     }
   },
   "layout": {
@@ -87,6 +91,10 @@
     "audiobook": {
       "label": "有声书",
       "desc": "有声读物和广播剧"
+    },
+    "podcast": {
+      "label": "播客",
+      "desc": "你关注的节目，按单集下载"
     }
   },
   "format": {

@@ -1,0 +1,255 @@
+{
+  "home": {
+    "showOnHome": "Tonen op Start",
+    "onHome": "Op Start",
+    "showOnHomeHint": "Deze lijst als rij op je startpagina tonen",
+    "seeAll": "Alles bekijken"
+  },
+  "smart": {
+    "badge": "Slimme lijst",
+    "newButton": "Nieuwe slimme lijst",
+    "newTitle": "Nieuwe slimme lijst",
+    "editTitle": "Slimme lijst bewerken",
+    "editRules": "Regels bewerken",
+    "intro": "Een slimme lijst vult zichzelf op basis van regels en verandert mee met je bibliotheek en wat je leest.",
+    "liveHint": "Deze lijst werkt zichzelf bij op basis van de regels.",
+    "name": "Naam",
+    "namePlaceholder": "Ongelezen sciencefiction, korte luisterboeken…",
+    "matchSentence": "Titels opnemen die voldoen aan {choice} van deze regels",
+    "matchAll": "alle",
+    "matchAny": "een",
+    "field": "Veld",
+    "operator": "Voorwaarde",
+    "addRule": "Regel toevoegen",
+    "sort": "Sorteren op",
+    "limit": "Maximaal aantal titels",
+    "noLimit": "Geen limiet",
+    "perSeries": "Eén titel per serie",
+    "previewHint": "Bibliotheek controleren…",
+    "matches": {
+      "one": "{count} titel voldoet",
+      "other": "{count} titels voldoen"
+    },
+    "fields": {
+      "mediaType": "Type",
+      "progress": "Voortgang",
+      "author": "Auteur",
+      "narrator": "Verteller",
+      "title": "Titel",
+      "series": "Serie",
+      "genre": "Genre",
+      "publisher": "Uitgever",
+      "language": "Taal",
+      "format": "Formaat",
+      "library": "Bibliotheek",
+      "rating": "Mijn beoordeling",
+      "durationHours": "Lengte",
+      "pages": "Pagina's",
+      "releaseYear": "Verschijningsjaar",
+      "addedWithinDays": "Toegevoegd",
+      "readWithinDays": "Geopend",
+      "companion": "Gekoppelde editie",
+      "inList": "In lijst"
+    },
+    "ops": {
+      "is": "is",
+      "isNot": "is niet",
+      "contains": "bevat",
+      "notContains": "bevat niet",
+      "isSet": "is ingevuld",
+      "isNotSet": "is niet ingevuld",
+      "gte": "minstens",
+      "lte": "hoogstens"
+    },
+    "progress": {
+      "unread": "Niet begonnen",
+      "in_progress": "Bezig",
+      "finished": "Uit",
+      "skipped": "Overgeslagen"
+    },
+    "sorts": {
+      "title": "Titel",
+      "added": "Recent toegevoegd",
+      "release": "Nieuwste uitgave",
+      "recent": "Recent geopend",
+      "rating": "Mijn beoordeling",
+      "duration": "Kortste eerst",
+      "random": "Willekeurig"
+    },
+    "units": {
+      "hours": "uur",
+      "days": "dagen geleden",
+      "stars": "sterren"
+    }
+  },
+  "queue": {
+    "title": "Hierna",
+    "add": "Hierna",
+    "addTitle": "Achteraan in de wachtrij zetten",
+    "queued": "In de wachtrij",
+    "removeTitle": "Uit de wachtrij halen",
+    "playNext": "Hierna afspelen",
+    "playNextTitle": "Direct na wat nu speelt afspelen",
+    "playNow": "Nu afspelen",
+    "empty": "Niets in de wachtrij. Voeg luisterboeken of afleveringen toe vanaf hun pagina, dan spelen ze na elkaar af.",
+    "clear": "Wissen",
+    "clearTitle": "Wachtrij wissen?",
+    "clearMessage": "Alle titels worden uit de wachtrij gehaald. Je voortgang blijft bewaard.",
+    "moveUp": "Omhoog",
+    "moveDown": "Omlaag"
+  },
+  "editions": {
+    "listen": "Luisteren",
+    "read": "E-book lezen",
+    "switchTitle": "Verder vanaf {percent} in de andere editie",
+    "link": "Editie koppelen",
+    "linkTitle": "Gekoppelde editie",
+    "linkIntroBook": "Koppel dit e-book aan het luisterboek om op dezelfde plek te wisselen tussen lezen en luisteren.",
+    "linkIntroAudio": "Koppel dit luisterboek aan het e-book om op dezelfde plek te wisselen tussen luisteren en lezen.",
+    "linkedTo": "Gekoppeld aan",
+    "unlink": "Ontkoppelen",
+    "searchBooks": "E-books zoeken…",
+    "searchAudio": "Luisterboeken zoeken…",
+    "noResults": "Geen titels gevonden.",
+    "matchAll": "Alles koppelen",
+    "matchAllHint": "Elk paar e-book en luisterboek met dezelfde titel en auteur koppelen.",
+    "matched": {
+      "one": "{count} paar gekoppeld.",
+      "other": "{count} paren gekoppeld."
+    }
+  },
+  "chapters": {
+    "short": "Hoofdstukken",
+    "title": "Hoofdstukken bewerken",
+    "intro": "Herstel ontbrekende of verkeerde hoofdstukmarkeringen. Je wijzigingen worden op de server bewaard; het bestand blijft onaangeroerd.",
+    "sourceAudible": "Hoofdstukken van Audible worden gebruikt.",
+    "sourceManual": "Hier ingevoerde hoofdstukken worden gebruikt.",
+    "start": "Begin",
+    "chapterTitle": "Hoofdstuktitel",
+    "defaultTitle": "Hoofdstuk {number}",
+    "add": "Hoofdstuk toevoegen",
+    "addHere": "Toevoegen op huidige positie",
+    "badTime": "Hoofdstuk {number} heeft een begintijd nodig zoals 1:02:03.",
+    "reset": "Hoofdstukken van het bestand gebruiken",
+    "findAudible": "Zoeken op Audible",
+    "pickMatch": "Welke hiervan is dit luisterboek?",
+    "noMatches": "Audible heeft deze titel niet gevonden. Voer in plaats daarvan de ASIN in.",
+    "asinPlaceholder": "ASIN, bijvoorbeeld B0036S4B2G",
+    "useAsin": "Opzoeken",
+    "previewCount": {
+      "one": "Audible heeft {count} hoofdstuk voor dit boek.",
+      "other": "Audible heeft {count} hoofdstukken voor dit boek."
+    },
+    "durationDiff": "De Audible-editie verschilt {seconds} seconden in lengte van dit bestand. Verschuif de hoofdstukken als ze niet kloppen.",
+    "offset": "Verschuiven met (seconden)",
+    "useThese": "Deze hoofdstukken gebruiken"
+  },
+  "podcasts": {
+    "title": "Podcasts",
+    "intro": "Volg programma's via hun feedadres. Nieuwe afleveringen worden vanzelf gedownload naar je podcastbibliotheek.",
+    "manage": "Podcasts beheren",
+    "url": "Feedadres",
+    "urlPlaceholder": "https://example.com/feed.xml",
+    "library": "Bibliotheek",
+    "follow": "Volgen",
+    "initial": "Download nu de nieuwste afleveringen:",
+    "noLibrary": "Voeg eerst een bibliotheek van het type Podcasts toe in Admin → Bibliotheken.",
+    "empty": "Je volgt nog geen podcasts.",
+    "counts": "{downloaded} van {total} gedownload",
+    "refresh": "Zoeken naar nieuwe afleveringen",
+    "unfollow": "Ontvolgen",
+    "unfollowTitle": "Deze podcast ontvolgen?",
+    "unfollowMessage": "Plinthio zoekt niet langer naar nieuwe afleveringen van '{title}'. Gedownloade afleveringen blijven in de bibliotheek.",
+    "autoDownload": "Nieuwe afleveringen automatisch downloaden",
+    "downloadAll": "Alles downloaden",
+    "downloadAllMessage": "Alle afleveringen downloaden die nog wachten? Oudere afleveringen die werden overgeslagen toen je het programma ging volgen, kunnen ook mee.",
+    "includeOlder": "Oudere ook",
+    "onlyWaiting": "Alleen wachtende",
+    "download": "Aflevering downloaden",
+    "open": "Aflevering openen",
+    "status": {
+      "new": "Wacht",
+      "downloading": "Bezig met downloaden",
+      "downloaded": "Gedownload",
+      "failed": "Downloaden mislukt",
+      "skipped": "Niet gedownload"
+    }
+  },
+  "sync": {
+    "title": "Sync en geschiedenis",
+    "description": "Stuur boeken naar een Kobo, houd Hardcover bij, haal je geschiedenis op uit Goodreads of StoryGraph en stel een doel voor het jaar."
+  },
+  "goal": {
+    "title": "Leesdoel {year}",
+    "description": "Boeken, luisterboeken en manga die je dit jaar uitleest of uitluistert, tellen mee.",
+    "booksProgress": "{done} van {goal} boeken",
+    "hoursProgress": "{done} van {goal} uur",
+    "ahead": {
+      "one": "{count} boek voor",
+      "other": "{count} boeken voor"
+    },
+    "behind": {
+      "one": "{count} boek achter",
+      "other": "{count} boeken achter"
+    },
+    "none": {
+      "one": "Geen doel ingesteld. Dit jaar tot nu toe {count} titel uit.",
+      "other": "Geen doel ingesteld. Dit jaar tot nu toe {count} titels uit."
+    },
+    "booksLabel": "Boeken",
+    "hoursLabel": "Uren",
+    "finishedList": {
+      "one": "{count} uit dit jaar",
+      "other": "{count} uit dit jaar"
+    }
+  },
+  "kobo": {
+    "title": "Kobo",
+    "description": "Synchroniseer boeken en leesvoortgang met een Kobo-e-reader, zonder kabel en zonder Kobo-account.",
+    "name": "Apparaatnaam",
+    "namePlaceholder": "Kobo in de woonkamer",
+    "add": "Kobo toevoegen",
+    "addressTitle": "Sync-adres van je Kobo",
+    "addressHowTo": "Sluit de Kobo aan op een computer, open .kobo/Kobo/Kobo eReader.conf en zet in de sectie [OneStoreServices] api_endpoint op dit adres. Werp de Kobo uit en synchroniseer.",
+    "addressOnce": "Dit adres wordt maar één keer getoond en werkt als een wachtwoord. Verwijder het apparaat hier om het te stoppen.",
+    "lastSeen": "Laatst gesynchroniseerd {when}",
+    "neverSeen": "Nog niet gesynchroniseerd",
+    "whichBooks": "Te versturen boeken",
+    "allBooks": "Alle e-books",
+    "resync": "Alles opnieuw versturen",
+    "resyncDone": "De volgende synchronisatie verstuurt alle boeken opnieuw.",
+    "removeTitle": "Deze Kobo verwijderen?",
+    "removeMessage": "'{name}' synchroniseert niet meer. Boeken die er al op staan, blijven daar.",
+    "noConverter": "Alleen EPUB-boeken worden verstuurd. Installeer Calibre op de server om ook MOBI, AZW3 en FB2 te versturen."
+  },
+  "hardcover": {
+    "title": "Hardcover",
+    "description": "Stuur de boeken die je uitleest, en je beoordelingen, naar je Hardcover-account.",
+    "howTo": "Open op hardcover.app Settings → API access, kopieer je token en plak het hier.",
+    "token": "Hardcover-API-token",
+    "tokenPlaceholder": "Plak je token",
+    "connect": "Verbinden",
+    "connectedAs": "Verbonden als {name}",
+    "lastSync": {
+      "one": "Laatste sync {when} · {count} boek verstuurd",
+      "other": "Laatste sync {when} · {count} boeken verstuurd"
+    },
+    "notSynced": "Nog niet gesynchroniseerd. Plinthio synchroniseert om de paar uur.",
+    "result": "{sent} verstuurd; {unknown} niet gevonden op Hardcover.",
+    "syncNow": "Nu synchroniseren",
+    "disconnect": "Verbinding verbreken"
+  },
+  "history": {
+    "title": "Importeren en exporteren",
+    "description": "Haal je planken en beoordelingen op uit Goodreads of StoryGraph (hun CSV-export), of download die van jou in hetzelfde formaat.",
+    "export": "CSV downloaden",
+    "chooseFile": "Een CSV importeren…",
+    "import": "Importeren",
+    "previewSummary": "{rows} rijen, {matched} in je bibliotheek: {finished} als uit markeren, {rated} beoordelingen, {wantToRead} voor je lijst 'Want to Read'.",
+    "doneSummary": "Geïmporteerd. {matched} van {rows} gekoppeld: {finished} als uit gemarkeerd, {rated} beoordeeld, {wantToRead} toegevoegd aan 'Want to Read'.",
+    "unmatched": {
+      "one": "{count} titel staat niet in je bibliotheek",
+      "other": "{count} titels staan niet in je bibliotheek"
+    }
+  }
+}

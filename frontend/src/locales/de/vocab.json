@@ -115,5 +115,24 @@
     "entry": "Teil {number}",
     "allDone": "Alles gesehen",
     "progress": "{count}/{total} gesehen"
+  },
+  "podcast": {
+    "hideSeries": "Sendungen ausblenden",
+    "hideCreator": "Moderation ausblenden",
+    "unit": "Folge",
+    "units": "Folgen",
+    "short": "Folge",
+    "verb": "Hören",
+    "verbing": "Hören",
+    "done": "Gehört",
+    "creator": "Moderation",
+    "series": "Podcast",
+    "count": {
+      "one": "{count} Folge",
+      "other": "{count} Folgen"
+    },
+    "entry": "Folge {number}",
+    "allDone": "Alles gehört",
+    "progress": "{count}/{total} gehört"
   }
 }

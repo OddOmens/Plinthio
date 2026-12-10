@@ -7,6 +7,7 @@
     "watching": "이어서 보기",
     "all": "이어하기",
     "audiobook": "이어서 듣기",
+    "podcast": "팟캐스트 이어서 듣기",
     "manga": "이어서 읽기",
     "book": "이어서 읽기",
     "movie": "이어서 보기",
@@ -16,6 +17,7 @@
   "sectionTitle": {
     "results": "\"{query}\" 검색 결과",
     "audiobook": "오디오북",
+    "podcast": "팟캐스트",
     "manga": "만화 및 코믹스",
     "book": "전자책 및 문서",
     "movie": "영화",

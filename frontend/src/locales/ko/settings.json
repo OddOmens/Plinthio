@@ -13,7 +13,8 @@
     "hidden": { "label": "숨김", "desc": "숨긴 라이브러리, 시리즈, 저자, 작품" },
     "recap": { "label": "통계", "desc": "나의 돌아보기와 재생한 항목" },
     "activity": { "label": "활동", "desc": "통계와 로그인 기록" },
-    "apps": { "label": "앱 및 API 키", "desc": "Mihon, KOReader, OPDS, 스크립트" }
+    "apps": { "label": "앱 및 API 키", "desc": "Mihon, KOReader, OPDS, 스크립트" },
+    "sync": { "label": "동기화 및 기록", "desc": "Kobo, Hardcover, Goodreads, 연간 목표" }
   },
   "layout": {
     "backTo": "{title}(으)로 돌아가기",
@@ -45,7 +46,8 @@
     "anime": { "label": "애니메이션", "desc": "애니메이션 시리즈와 영화" },
     "book": { "label": "도서", "desc": "EPUB, PDF, 텍스트" },
     "manga": { "label": "만화 및 코믹스", "desc": "CBZ, CBR, 그래픽 노블" },
-    "audiobook": { "label": "오디오북", "desc": "낭독과 오디오 드라마" }
+    "audiobook": { "label": "오디오북", "desc": "낭독과 오디오 드라마" },
+    "podcast": { "label": "팟캐스트", "desc": "팔로우하는 프로그램을 에피소드로 다운로드" }
   },
   "format": {
     "size": "{value} {unit}",

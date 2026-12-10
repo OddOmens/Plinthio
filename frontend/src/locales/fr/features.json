@@ -1,0 +1,255 @@
+{
+  "home": {
+    "showOnHome": "Afficher sur l'accueil",
+    "onHome": "Sur l'accueil",
+    "showOnHomeHint": "Afficher cette liste en rangée sur votre page d'accueil",
+    "seeAll": "Tout voir"
+  },
+  "smart": {
+    "badge": "Liste intelligente",
+    "newButton": "Nouvelle liste intelligente",
+    "newTitle": "Nouvelle liste intelligente",
+    "editTitle": "Modifier la liste intelligente",
+    "editRules": "Modifier les règles",
+    "intro": "Une liste intelligente se remplit d'elle-même à partir de règles et évolue avec votre bibliothèque et vos lectures.",
+    "liveHint": "Cette liste se met à jour d'elle-même à partir de ses règles.",
+    "name": "Nom",
+    "namePlaceholder": "SF non lue, écoutes courtes…",
+    "matchSentence": "Inclure les titres qui respectent {choice} de ces règles",
+    "matchAll": "toutes",
+    "matchAny": "au moins une",
+    "field": "Champ",
+    "operator": "Condition",
+    "addRule": "Ajouter une règle",
+    "sort": "Trier par",
+    "limit": "Nombre max. de titres",
+    "noLimit": "Sans limite",
+    "perSeries": "Un titre par série",
+    "previewHint": "Vérification de la bibliothèque…",
+    "matches": {
+      "one": "{count} titre correspond",
+      "other": "{count} titres correspondent"
+    },
+    "fields": {
+      "mediaType": "Type",
+      "progress": "Progression",
+      "author": "Auteur",
+      "narrator": "Narrateur",
+      "title": "Titre",
+      "series": "Série",
+      "genre": "Genre",
+      "publisher": "Éditeur",
+      "language": "Langue",
+      "format": "Format",
+      "library": "Bibliothèque",
+      "rating": "Ma note",
+      "durationHours": "Durée",
+      "pages": "Pages",
+      "releaseYear": "Année de sortie",
+      "addedWithinDays": "Ajouté",
+      "readWithinDays": "Ouvert",
+      "companion": "Édition liée",
+      "inList": "Dans la liste"
+    },
+    "ops": {
+      "is": "est",
+      "isNot": "n'est pas",
+      "contains": "contient",
+      "notContains": "ne contient pas",
+      "isSet": "est renseigné",
+      "isNotSet": "n'est pas renseigné",
+      "gte": "au moins",
+      "lte": "au plus"
+    },
+    "progress": {
+      "unread": "Pas commencé",
+      "in_progress": "En cours",
+      "finished": "Terminé",
+      "skipped": "Ignoré"
+    },
+    "sorts": {
+      "title": "Titre",
+      "added": "Ajoutés récemment",
+      "release": "Sortie la plus récente",
+      "recent": "Ouverts récemment",
+      "rating": "Ma note",
+      "duration": "Plus courts d'abord",
+      "random": "Aléatoire"
+    },
+    "units": {
+      "hours": "heures",
+      "days": "jours",
+      "stars": "étoiles"
+    }
+  },
+  "queue": {
+    "title": "À suivre",
+    "add": "À suivre",
+    "addTitle": "Ajouter à la fin de la file À suivre",
+    "queued": "Dans À suivre",
+    "removeTitle": "Retirer de À suivre",
+    "playNext": "Lire ensuite",
+    "playNextTitle": "Lire juste après ce qui est en cours",
+    "playNow": "Lire maintenant",
+    "empty": "Rien en file d'attente. Ajoutez des livres audio ou des épisodes depuis leur page et ils seront lus les uns après les autres.",
+    "clear": "Vider",
+    "clearTitle": "Vider À suivre ?",
+    "clearMessage": "Tous les titres seront retirés de À suivre. Votre progression est conservée.",
+    "moveUp": "Monter",
+    "moveDown": "Descendre"
+  },
+  "editions": {
+    "listen": "Écouter",
+    "read": "Lire le livre numérique",
+    "switchTitle": "Reprendre à {percent} dans l'autre édition",
+    "link": "Lier une édition",
+    "linkTitle": "Édition liée",
+    "linkIntroBook": "Liez ce livre numérique à son livre audio pour passer de la lecture à l'écoute au même endroit.",
+    "linkIntroAudio": "Liez ce livre audio à son livre numérique pour passer de l'écoute à la lecture au même endroit.",
+    "linkedTo": "Lié à",
+    "unlink": "Délier",
+    "searchBooks": "Rechercher des livres numériques…",
+    "searchAudio": "Rechercher des livres audio…",
+    "noResults": "Aucun titre trouvé.",
+    "matchAll": "Tout associer",
+    "matchAllHint": "Lier chaque paire livre numérique / livre audio ayant le même titre et le même auteur.",
+    "matched": {
+      "one": "{count} paire liée.",
+      "other": "{count} paires liées."
+    }
+  },
+  "chapters": {
+    "short": "Chapitres",
+    "title": "Modifier les chapitres",
+    "intro": "Corrigez les marqueurs de chapitre manquants ou erronés. Vos modifications sont conservées sur le serveur ; le fichier n'est pas modifié.",
+    "sourceAudible": "Chapitres d'Audible utilisés.",
+    "sourceManual": "Chapitres saisis ici utilisés.",
+    "start": "Début",
+    "chapterTitle": "Titre du chapitre",
+    "defaultTitle": "Chapitre {number}",
+    "add": "Ajouter un chapitre",
+    "addHere": "Ajouter à la position actuelle",
+    "badTime": "Le chapitre {number} a besoin d'une heure de début comme 1:02:03.",
+    "reset": "Utiliser les chapitres du fichier",
+    "findAudible": "Chercher sur Audible",
+    "pickMatch": "Lequel de ces livres est ce livre audio ?",
+    "noMatches": "Audible n'a pas trouvé ce titre. Saisissez plutôt son ASIN.",
+    "asinPlaceholder": "ASIN, par exemple B0036S4B2G",
+    "useAsin": "Rechercher",
+    "previewCount": {
+      "one": "Audible a {count} chapitre pour ce livre.",
+      "other": "Audible a {count} chapitres pour ce livre."
+    },
+    "durationDiff": "La durée de l'édition Audible diffère de {seconds} secondes de celle de ce fichier. Décalez les chapitres s'ils ne tombent pas juste.",
+    "offset": "Décaler de (secondes)",
+    "useThese": "Utiliser ces chapitres"
+  },
+  "podcasts": {
+    "title": "Podcasts",
+    "intro": "Suivez des émissions grâce à l'adresse de leur flux. Les nouveaux épisodes se téléchargent d'eux-mêmes dans votre bibliothèque de podcasts.",
+    "manage": "Gérer les podcasts",
+    "url": "Adresse du flux",
+    "urlPlaceholder": "https://example.com/feed.xml",
+    "library": "Bibliothèque",
+    "follow": "Suivre",
+    "initial": "Télécharger maintenant les épisodes les plus récents :",
+    "noLibrary": "Ajoutez d'abord une bibliothèque de type Podcasts dans Administration → Bibliothèques.",
+    "empty": "Aucun podcast suivi pour l'instant.",
+    "counts": "{downloaded} sur {total} téléchargés",
+    "refresh": "Chercher de nouveaux épisodes",
+    "unfollow": "Ne plus suivre",
+    "unfollowTitle": "Ne plus suivre ce podcast ?",
+    "unfollowMessage": "Plinthio ne cherchera plus de nouveaux épisodes de « {title} ». Les épisodes téléchargés restent dans la bibliothèque.",
+    "autoDownload": "Télécharger automatiquement les nouveaux épisodes",
+    "downloadAll": "Tout télécharger",
+    "downloadAllMessage": "Télécharger tous les épisodes encore en attente ? Les épisodes plus anciens ignorés quand vous avez suivi l'émission peuvent aussi être inclus.",
+    "includeOlder": "Inclure les plus anciens",
+    "onlyWaiting": "Seulement ceux en attente",
+    "download": "Télécharger l'épisode",
+    "open": "Ouvrir l'épisode",
+    "status": {
+      "new": "En attente",
+      "downloading": "Téléchargement",
+      "downloaded": "Téléchargé",
+      "failed": "Échec du téléchargement",
+      "skipped": "Non téléchargé"
+    }
+  },
+  "sync": {
+    "title": "Synchro et historique",
+    "description": "Envoyez des livres vers une Kobo, tenez Hardcover à jour, importez votre historique depuis Goodreads ou StoryGraph et fixez-vous un objectif pour l'année."
+  },
+  "goal": {
+    "title": "Objectif de lecture {year}",
+    "description": "Les livres, livres audio et mangas que vous terminez cette année comptent.",
+    "booksProgress": "{done} livres sur {goal}",
+    "hoursProgress": "{done} heures sur {goal}",
+    "ahead": {
+      "one": "{count} livre d'avance",
+      "other": "{count} livres d'avance"
+    },
+    "behind": {
+      "one": "{count} livre de retard",
+      "other": "{count} livres de retard"
+    },
+    "none": {
+      "one": "Aucun objectif fixé. {count} titre terminé cette année pour l'instant.",
+      "other": "Aucun objectif fixé. {count} titres terminés cette année pour l'instant."
+    },
+    "booksLabel": "Livres",
+    "hoursLabel": "Heures",
+    "finishedList": {
+      "one": "{count} terminé cette année",
+      "other": "{count} terminés cette année"
+    }
+  },
+  "kobo": {
+    "title": "Kobo",
+    "description": "Synchronisez les livres et la progression de lecture avec une liseuse Kobo, sans câble ni compte Kobo.",
+    "name": "Nom de l'appareil",
+    "namePlaceholder": "Kobo du salon",
+    "add": "Ajouter une Kobo",
+    "addressTitle": "Adresse de synchronisation de votre Kobo",
+    "addressHowTo": "Branchez la Kobo à un ordinateur, ouvrez .kobo/Kobo/Kobo eReader.conf et, dans la section [OneStoreServices], donnez à api_endpoint cette adresse. Éjectez la Kobo et synchronisez.",
+    "addressOnce": "Cette adresse n'est affichée qu'une fois et fonctionne comme un mot de passe. Supprimez l'appareil ici pour la désactiver.",
+    "lastSeen": "Dernière synchro {when}",
+    "neverSeen": "Pas encore synchronisée",
+    "whichBooks": "Livres à envoyer",
+    "allBooks": "Tous les livres numériques",
+    "resync": "Tout renvoyer",
+    "resyncDone": "La prochaine synchro renverra tous les livres.",
+    "removeTitle": "Supprimer cette Kobo ?",
+    "removeMessage": "« {name} » ne sera plus synchronisée. Les livres déjà présents dessus y restent.",
+    "noConverter": "Seuls les livres EPUB sont envoyés. Installez Calibre sur le serveur pour envoyer aussi les MOBI, AZW3 et FB2."
+  },
+  "hardcover": {
+    "title": "Hardcover",
+    "description": "Envoyez les livres que vous terminez, et vos notes, vers votre compte Hardcover.",
+    "howTo": "Sur hardcover.app, ouvrez Settings → API access, copiez votre jeton et collez-le ici.",
+    "token": "Jeton d'API Hardcover",
+    "tokenPlaceholder": "Collez votre jeton",
+    "connect": "Connecter",
+    "connectedAs": "Connecté en tant que {name}",
+    "lastSync": {
+      "one": "Dernière synchro {when} · {count} livre envoyé",
+      "other": "Dernière synchro {when} · {count} livres envoyés"
+    },
+    "notSynced": "Pas encore synchronisé. Plinthio synchronise toutes les quelques heures.",
+    "result": "{sent} envoyés ; {unknown} introuvables sur Hardcover.",
+    "syncNow": "Synchroniser maintenant",
+    "disconnect": "Déconnecter"
+  },
+  "history": {
+    "title": "Import et export",
+    "description": "Importez vos étagères et vos notes depuis Goodreads ou StoryGraph (leur export CSV), ou téléchargez les vôtres dans le même format.",
+    "export": "Télécharger le CSV",
+    "chooseFile": "Importer un CSV…",
+    "import": "Importer",
+    "previewSummary": "{rows} lignes, dont {matched} dans votre bibliothèque : {finished} à marquer comme terminés, {rated} notes, {wantToRead} pour votre liste « Want to Read ».",
+    "doneSummary": "Import terminé. {matched} sur {rows} associés : {finished} marqués comme terminés, {rated} notés, {wantToRead} ajoutés à « Want to Read ».",
+    "unmatched": {
+      "one": "{count} titre n'est pas dans votre bibliothèque",
+      "other": "{count} titres ne sont pas dans votre bibliothèque"
+    }
+  }
+}

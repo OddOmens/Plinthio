@@ -308,7 +308,8 @@
       "anime": "Anime",
       "books": "Książki",
       "manga": "Manga i komiksy",
-      "audiobooks": "Audiobooki"
+      "audiobooks": "Audiobooki",
+      "podcasts": "Podcasty"
     },
     "autoScan": {
       "title": "Automatyczne skanowanie",
@@ -1259,7 +1260,8 @@
       "anime": "anime",
       "manga": "manga",
       "book": "książka",
-      "audiobook": "audiobook"
+      "audiobook": "audiobook",
+      "podcast": "podcast"
     },
     "couldNotRun": "Nie udało się sprawdzić kondycji",
     "groupSeason": "{name}, sezon {season}",

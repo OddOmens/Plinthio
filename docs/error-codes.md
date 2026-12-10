@@ -158,7 +158,7 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 *HTTP 401.* The address a Kobo e-reader syncs with carries a device token, and this server has no device with that token: it was removed, or the address was mistyped.
 
-**What to do:** In Settings → Sync apps → Kobo, add the device again and copy its new address into the Kobo's `api_endpoint` setting.
+**What to do:** In Settings → Sync & history → Kobo, add the device again and copy its new address into the Kobo's `api_endpoint` setting.
 
 ## Libraries & scanning
 
@@ -356,7 +356,7 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 *HTTP 502.* Plinthio could not update your Hardcover account: the token was refused (it expires after a year), or Hardcover did not answer.
 
-**What to do:** Copy a new API token from hardcover.app → Settings → API and save it in Settings → Sync apps → Hardcover.
+**What to do:** Copy a new API token from hardcover.app → Settings → API and save it in Settings → Sync & history → Hardcover.
 
 ## Lists & requests
 

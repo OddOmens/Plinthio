@@ -142,7 +142,7 @@
       "title": "Kobo device not recognised",
       "message": "This Kobo is not linked to an account on this server",
       "meaning": "The address a Kobo e-reader syncs with carries a device token, and this server has no device with that token: it was removed, or the address was mistyped.",
-      "fix": "In Settings → Sync apps → Kobo, add the device again and copy its new address into the Kobo's `api_endpoint` setting."
+      "fix": "In Settings → Sync & history → Kobo, add the device again and copy its new address into the Kobo's `api_endpoint` setting."
     },
     "P200": {
       "title": "Library folder not found",
@@ -334,7 +334,7 @@
       "title": "Hardcover refused the request",
       "message": "Hardcover did not accept the request",
       "meaning": "Plinthio could not update your Hardcover account: the token was refused (it expires after a year), or Hardcover did not answer.",
-      "fix": "Copy a new API token from hardcover.app → Settings → API and save it in Settings → Sync apps → Hardcover."
+      "fix": "Copy a new API token from hardcover.app → Settings → API and save it in Settings → Sync & history → Hardcover."
     },
     "P500": {
       "title": "List not found",
