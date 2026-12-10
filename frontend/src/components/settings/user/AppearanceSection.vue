@@ -19,7 +19,7 @@
           :options="languageOptions"
           :model-value="languageChoice"
           @update:model-value="setPersonalLanguage"
-          grid-class="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-2 2xl:grid-cols-4 gap-2.5"
+          size="short"
         />
       </SettingsCard>
       <!-- Subtitles are the person's own too: what someone needs to follow a film isn't the admin's call. -->
@@ -29,7 +29,7 @@
           :options="subtitleModes"
           :model-value="subtitleMode"
           @update:model-value="setSubtitles({ mode: $event })"
-          grid-class="grid grid-cols-1 sm:grid-cols-3 xl:grid-cols-1 2xl:grid-cols-3 gap-2.5"
+          size="wide"
         />
         <div v-if="subtitleMode === 'on'" class="mt-3">
           <label for="my-subtitle-language" class="field-label">{{ $t('appearance.subtitles.language') }}</label>
@@ -66,7 +66,7 @@
           @hover="hoverAppearance(card, $event)"
           :disabled="!card.allowed"
           :swatches="card.swatches"
-          :grid-class="card.grid"
+          :size="card.size"
         />
       </SettingsCard>
 
@@ -82,7 +82,7 @@
           :options="THEME_MODE_OPTIONS"
           :model-value="themeStore.mode"
           @update:model-value="themeStore.setMode($event)"
-          grid-class="grid grid-cols-1 sm:grid-cols-3 xl:grid-cols-1 2xl:grid-cols-3 gap-2.5"
+          size="wide"
         />
       </SettingsCard>
       <SettingsCard :title="$t('appearance.cards.textSize.title')" :description="$t('appearance.cards.textSize.desc')">
@@ -91,7 +91,7 @@
           :options="TEXT_SIZE_OPTIONS"
           :model-value="themeStore.textSize"
           @update:model-value="themeStore.setTextSize($event)"
-          grid-class="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-2 2xl:grid-cols-4 gap-2.5"
+          size="short"
         />
       </SettingsCard>
       <SettingsCard :title="$t('appearance.cards.font.title')" :description="$t('appearance.cards.font.desc')">
@@ -108,7 +108,7 @@
           :options="POSTER_SIZE_OPTIONS"
           :model-value="themeStore.posterSize"
           @update:model-value="themeStore.setPosterSize($event)"
-          grid-class="grid grid-cols-1 sm:grid-cols-3 xl:grid-cols-1 2xl:grid-cols-3 gap-2.5"
+          size="wide"
         />
       </SettingsCard>
       <SettingsCard :title="$t('appearance.cards.motion.title')">
@@ -165,7 +165,7 @@ const appearanceCards = computed(() => {
       desc: t('appearance.cards.accent.desc'),
       serverValue: customizationStore.accentTheme || 'zinc',
       options: ACCENT_OPTIONS,
-      swatches: true, grid: 'grid grid-cols-4 sm:grid-cols-8 xl:grid-cols-4 2xl:grid-cols-8 gap-2.5'
+      swatches: true, size: 'swatch'
     },
     {
       field: 'layoutMode', key: 'layoutMode', title: t('appearance.cards.layout.title'), preview: 'shelf',

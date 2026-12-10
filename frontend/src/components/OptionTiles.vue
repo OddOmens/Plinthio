@@ -1,7 +1,10 @@
 <template>
   <!-- A row of choice tiles (accent colours, layouts, page widths, pause screens), used by
        both Admin → Appearance and Settings → Appearance so they look the same. -->
-  <div role="radiogroup" :aria-label="label" :class="gridClass">
+  <!-- Columns come from the room the tiles actually have, not the window: the Text size
+       setting grows the sidebars too, so a window-width breakpoint would still squeeze four
+       tiles into a row that only has room for two. -->
+  <div role="radiogroup" :aria-label="label" class="grid gap-2.5" :style="gridStyle">
     <button
       v-for="opt in options"
       :key="opt.id"
@@ -14,7 +17,7 @@
       @pointerleave="$emit('hover', undefined)"
       :class="[
         'rounded-xl border transition text-left',
-        swatches ? 'p-3 flex flex-col items-center gap-2 text-center' : 'p-3.5 flex items-start gap-3',
+        swatches ? 'p-3 flex flex-col items-center gap-2 text-center' : (size === 'short' ? 'px-3 py-3 flex items-start gap-2.5' : 'p-3.5 flex items-start gap-3'),
         modelValue === opt.id ? 'border-primary ring-2 ring-primary/20 bg-muted/40' : 'border-border hover:bg-muted/20',
         disabled ? 'opacity-50 cursor-not-allowed' : 'active:scale-95'
       ]"
@@ -39,7 +42,7 @@
       <span v-else-if="opt.sample" aria-hidden="true" class="w-7 h-5 flex items-center justify-center font-semibold text-muted-foreground flex-shrink-0 leading-none" :class="opt.sample" :style="opt.fontFamily ? { fontFamily: opt.fontFamily } : null">Aa</span>
 
       <div class="min-w-0">
-        <span class="text-xs text-foreground block" :class="swatches ? '' : 'font-semibold'">{{ opt.label }}</span>
+        <span class="text-xs text-foreground block break-words" :class="swatches ? '' : 'font-semibold'">{{ opt.label }}</span>
         <span v-if="opt.desc && !swatches" class="text-[12px] text-muted-foreground">{{ opt.desc }}</span>
       </div>
     </button>
@@ -47,6 +50,11 @@
 </template>
 
 <script setup>
+import { computed } from 'vue';
+
+// Narrowest a tile may get before the row drops a column, in rem so it grows with the text.
+const TILE_MIN = { swatch: 4.5, short: 6, wide: 12 };
+
 const props = defineProps({
   // [{ id, label, desc?, swatch?, diagram?, icon?, sample?, fontFamily? }]
   options: { type: Array, required: true },
@@ -55,8 +63,13 @@ const props = defineProps({
   disabled: { type: Boolean, default: false },
   // Colour dots in a compact grid, rather than tiles with a description.
   swatches: { type: Boolean, default: false },
-  gridClass: { type: String, default: 'grid grid-cols-1 sm:grid-cols-2 gap-3' }
+  // swatch: colour dots; short: one or two words (languages, text sizes); wide: tiles with a
+  // description underneath.
+  size: { type: String, default: 'wide' }
 });
+const gridStyle = computed(() => ({
+  gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${TILE_MIN[props.size] || TILE_MIN.wide}rem), 1fr))`
+}));
 const emit = defineEmits(['update:modelValue', 'hover']);
 
 function choose(id) {
