@@ -100,3 +100,29 @@ export async function fetchAudibleDetails(result) {
     return result;
   }
 }
+
+// Audible's chapter list for an ASIN, from Audnexus: [{ title, start, end }] in seconds, plus
+// the runtime, so a caller can warn when the file is a different cut (abridged, other intro).
+export async function fetchAudibleChapters(asin, { region = 'us' } = {}) {
+  const code = String(asin || '').trim().toUpperCase();
+  if (!/^[A-Z0-9]{10}$/.test(code)) return null;
+  const regionCode = AUDIBLE_REGIONS[region] ? region : 'us';
+  let data;
+  try {
+    data = await fetchJson(`https://api.audnex.us/books/${encodeURIComponent(code)}/chapters?region=${regionCode}`, { cacheMs: CACHE_MS });
+  } catch (err) {
+    if (err.status === 404 || err.status === 400) return null;
+    throw err;
+  }
+  const raw = Array.isArray(data?.chapters) ? data.chapters : [];
+  const runtime = Number(data?.runtimeLengthMs) / 1000 || null;
+  const chapters = raw
+    .map((c, index) => {
+      const start = Number(c.startOffsetMs) / 1000;
+      const length = Number(c.lengthMs) / 1000;
+      return { index, title: String(c.title || '').trim() || `Chapter ${index + 1}`, start, end: start + length };
+    })
+    .filter((c) => Number.isFinite(c.start) && Number.isFinite(c.end) && c.end > c.start);
+  if (!chapters.length) return null;
+  return { asin: code, region: regionCode, runtime, chapters };
+}

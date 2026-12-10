@@ -388,6 +388,11 @@ export async function scanLibrary(libraryId) {
     // New ids clear a film's cached credits, so they're looked up again along with new films'.
     if (library.type === 'movies' && (added || identified)) backfillMovieCredits().catch(() => {});
     queueNewVideos(db, changedIds);
+    // Ebooks and audiobooks of the same story become linked editions.
+    if (['books', 'audiobooks'].includes(library.type)) {
+      const { autoMatchCompanions } = await import('./companions.js');
+      await autoMatchCompanions(db).catch((err) => logger.warn('scan', `Could not link ebook and audiobook editions: ${err.message}`));
+    }
     // A request for something this scan found is done.
     await markArrivedRequests(db).catch((err) => logger.warn('scan', `Could not check requests against the library: ${err.message}`));
     // `removed` counts titles newly marked missing, not deleted.

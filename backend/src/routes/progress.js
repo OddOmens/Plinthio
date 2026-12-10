@@ -170,7 +170,7 @@ router.post('/:itemId', handle(async (req, res) => {
   const cfi = typeof req.body.cfi === 'string' && req.body.cfi.length <= MAX_CFI ? req.body.cfi : null;
   // Optional; only the audio player sends it. Clamped to what the player offers.
   const rate = Number(req.body.playbackRate);
-  const playbackRate = Number.isFinite(rate) && rate >= 0.5 && rate <= 3 ? rate : null;
+  const playbackRate = Number.isFinite(rate) && rate >= 0.5 && rate <= 4 ? rate : null;
 
   const db = await getDb();
   if (!(await canKnowItem(db, itemId, req.user))) {

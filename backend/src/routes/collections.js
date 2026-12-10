@@ -8,6 +8,7 @@ import { shapeItems, shapeItem } from '../services/itemView.js';
 import { accessSql, knownSql } from '../services/visibility.js';
 import { LIST_CATEGORIES, categoryForMediaType } from '../config/mediaTypes.js';
 import { matchLibraryTitles, latestRequestStatuses } from '../services/listMatching.js';
+import { validateRules, evaluateRules, parseStoredRules, RulesError } from '../services/smartCollections.js';
 
 const router = express.Router();
 
@@ -35,6 +36,17 @@ router.get('/', handle(async (req, res) => {
       GROUP BY c.id
       ORDER BY c.name ASC
     `, params);
+
+  // Smart lists hold no rows: their size and artwork come from running their rules.
+  for (const c of collections) {
+    if (c.type !== 'smart') continue;
+    c.rules = parseStoredRules(c.rules);
+    const rows = c.rules ? await evaluateRules(db, c.rules, req.user) : [];
+    c.item_count = rows.length;
+    c.sample_item_id = rows[0]?.id || null;
+    c.previews = rows.slice(0, 4).map((r) => ({ item: { id: r.id, updated_at: r.updated_at, cover_path: r.cover_path, offloaded: false } }));
+  }
+  for (const c of collections) c.pinned_home = !!c.pinned_home;
 
   // Card artwork: library items give an id (+ updated_at to version the URL), external a URL.
   if (type === 'readlist' && collections.length) {
@@ -163,29 +175,149 @@ router.post('/', async (req, res) => {
   if (!name || !name.trim()) {
     return res.status(400).json({ error: 'Folder name is required' });
   }
-  if (type && !['collection', 'readlist'].includes(type)) {
-    return res.status(400).json({ error: 'Type must be collection or readlist' });
+  if (type && !['collection', 'readlist', 'smart'].includes(type)) {
+    return res.status(400).json({ error: 'Type must be collection, readlist or smart' });
   }
-  // Older clients send no category; theirs were reading orders.
-  const category = type === 'readlist' ? (req.body.category || 'read') : null;
+  if (String(name).trim().length > 200) {
+    return sendError(req, res, 'P001', { message: 'The name is too long (200 characters at most)' });
+  }
+  // Older clients send no category; theirs were reading orders. A smart list's category only
+  // says which Lists tab shows it: its rules pick the titles.
+  const category = type === 'readlist' || type === 'smart' ? (req.body.category || 'read') : null;
   if (category && !LIST_CATEGORIES[category]) {
     return res.status(400).json({ error: `Category must be one of: ${Object.keys(LIST_CATEGORIES).join(', ')}` });
+  }
+  let rules = null;
+  if (type === 'smart') {
+    try {
+      rules = validateRules(req.body.rules || {});
+    } catch (err) {
+      if (err instanceof RulesError) return sendError(req, res, 'P508', { message: err.message });
+      throw err;
+    }
   }
 
   try {
     const db = await getDb();
     const id = crypto.randomUUID();
     await db.run(
-      `INSERT INTO collections (id, user_id, name, description, type, category) VALUES (?, ?, ?, ?, ?, ?)`,
-      [id, userId, name.trim(), (description || '').trim(), type || 'collection', category]
+      `INSERT INTO collections (id, user_id, name, description, type, category, rules, pinned_home) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      [id, userId, String(name).trim(), String(description || '').trim(), type || 'collection', category, rules ? JSON.stringify(rules) : null, req.body.pinnedHome === true ? 1 : 0]
     );
 
     const collection = await db.get('SELECT * FROM collections WHERE id = ?', [id]);
+    collection.rules = rules;
+    collection.pinned_home = !!collection.pinned_home;
     res.status(201).json({ message: 'Folder created', collection });
   } catch (err) {
     serverError(req, res, err);
   }
 });
+
+// What a smart list's rules would hold, while they're being edited. Nothing is saved.
+router.post('/smart/preview', handle(async (req, res) => {
+  let rules;
+  try {
+    rules = validateRules(req.body.rules || {});
+  } catch (err) {
+    if (err instanceof RulesError) return sendError(req, res, 'P508', { message: err.message });
+    throw err;
+  }
+  const db = await getDb();
+  const all = await evaluateRules(db, rules, req.user);
+  const items = all.slice(0, 60);
+  await shapeItems(db, items, req.user);
+  res.json({ count: all.length, items });
+}));
+
+// Lists and smart lists pinned to Home, in their Home order, each with its first titles.
+router.get('/home', handle(async (req, res) => {
+  const db = await getDb();
+  const lists = await db.all(`
+    SELECT * FROM collections WHERE user_id = ? AND pinned_home = 1
+    ORDER BY COALESCE(home_position, 1e9) ASC, name COLLATE NOCASE ASC
+  `, [req.user.id]);
+  const perList = Math.min(Math.max(parseInt(req.query.limit, 10) || 20, 1), 60);
+  const shelves = [];
+  for (const list of lists) {
+    let items;
+    if (list.type === 'smart') {
+      list.rules = parseStoredRules(list.rules);
+      items = list.rules ? await evaluateRules(db, list.rules, req.user, { limit: perList }) : [];
+    } else {
+      items = await db.all(`
+        SELECT i.*, p.current_time, p.current_page, p.progress_percent, p.is_finished,
+          p.cfi as current_page_cfi, COALESCE(p.is_skipped, 0) as is_skipped
+        FROM collection_items ci
+        JOIN items i ON ci.item_id = i.id
+        LEFT JOIN user_progress p ON i.id = p.item_id AND p.user_id = ?
+        WHERE ci.collection_id = ?
+        AND NOT EXISTS (
+          SELECT 1 FROM item_visibility v WHERE v.item_id = i.id AND (v.user_id = ? OR v.user_id IS NULL)
+        )${accessSql(req.user, 'i')}
+        ORDER BY ci.position ASC, ci.added_at ASC
+        LIMIT ?
+      `, [req.user.id, list.id, req.user.id, perList]);
+    }
+    await shapeItems(db, items, req.user);
+    list.pinned_home = true;
+    shelves.push({ collection: list, items });
+  }
+  res.json({ shelves });
+}));
+
+// Rename, describe, change a smart list's rules, or pin a list to Home.
+router.put('/:id', handle(async (req, res) => {
+  const db = await getDb();
+  const collection = await db.get('SELECT * FROM collections WHERE id = ? AND user_id = ?', [req.params.id, req.user.id]);
+  if (!collection) return sendError(req, res, 'P500', { message: 'Folder or list not found' });
+
+  const sets = [];
+  const params = [];
+  if (req.body.name !== undefined) {
+    const name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
+    if (!name) return sendError(req, res, 'P001', { message: 'A name is required' });
+    if (name.length > 200) return sendError(req, res, 'P001', { message: 'The name is too long (200 characters at most)' });
+    sets.push('name = ?');
+    params.push(name);
+  }
+  if (req.body.description !== undefined) {
+    sets.push('description = ?');
+    params.push(String(req.body.description || '').trim().slice(0, 2000));
+  }
+  if (req.body.rules !== undefined) {
+    if (collection.type !== 'smart') return sendError(req, res, 'P508', { message: 'Only a smart list has rules' });
+    try {
+      sets.push('rules = ?');
+      params.push(JSON.stringify(validateRules(req.body.rules)));
+    } catch (err) {
+      if (err instanceof RulesError) return sendError(req, res, 'P508', { message: err.message });
+      throw err;
+    }
+  }
+  if (req.body.pinnedHome !== undefined) {
+    sets.push('pinned_home = ?');
+    params.push(req.body.pinnedHome ? 1 : 0);
+    if (req.body.pinnedHome && !collection.pinned_home && req.body.homePosition === undefined) {
+      const last = await db.get('SELECT COALESCE(MAX(home_position), -1) + 1 AS next FROM collections WHERE user_id = ? AND pinned_home = 1', [req.user.id]);
+      sets.push('home_position = ?');
+      params.push(last.next);
+    }
+  }
+  if (req.body.homePosition !== undefined) {
+    const pos = Number(req.body.homePosition);
+    if (!Number.isInteger(pos) || pos < 0 || pos > 10000) return sendError(req, res, 'P001', { message: 'homePosition must be a whole number' });
+    sets.push('home_position = ?');
+    params.push(pos);
+  }
+  if (!sets.length) return sendError(req, res, 'P001', { message: 'Nothing to change' });
+
+  await db.run(`UPDATE collections SET ${sets.join(', ')}, updated_at = CURRENT_TIMESTAMP WHERE id = ?`, [...params, collection.id]);
+  const updated = await db.get('SELECT * FROM collections WHERE id = ?', [collection.id]);
+  updated.pinned_home = !!updated.pinned_home;
+  if (updated.type === 'smart') updated.rules = parseStoredRules(updated.rules);
+  res.json({ collection: updated });
+}));
 
 router.get('/:id', handle(async (req, res) => {
   const userId = req.user.id;
@@ -195,6 +327,18 @@ router.get('/:id', handle(async (req, res) => {
   const collection = await db.get('SELECT * FROM collections WHERE id = ? AND user_id = ?', [id, userId]);
   if (!collection) {
     return sendError(req, res, 'P500', { message: 'Folder or list not found' });
+  }
+  collection.pinned_home = !!collection.pinned_home;
+
+  if (collection.type === 'smart') {
+    collection.rules = parseStoredRules(collection.rules);
+    const rows = collection.rules ? await evaluateRules(db, collection.rules, req.user) : [];
+    await shapeItems(db, rows, req.user);
+    return res.json({
+      collection,
+      items: rows,
+      entries: rows.map((item, position) => ({ kind: 'item', id: item.id, position, item }))
+    });
   }
 
   const items = await db.all(`
@@ -270,6 +414,9 @@ router.post('/:id/items', handle(async (req, res) => {
   const collection = await db.get('SELECT id, type, category FROM collections WHERE id = ? AND user_id = ?', [id, userId]);
   if (!collection) {
     return sendError(req, res, 'P500', { message: 'Folder or list not found' });
+  }
+  if (collection.type === 'smart') {
+    return sendError(req, res, 'P508', { message: 'A smart list picks its own titles: change its rules instead' });
   }
 
   // Reject unknown or hidden ids, or they'd sit unseen in collection_items forever.
@@ -448,6 +595,7 @@ router.get('/for-item/:itemId', handle(async (req, res) => {
       FROM collections c
       LEFT JOIN collection_items ci ON c.id = ci.collection_id AND ci.item_id = ?
       WHERE c.user_id = ?
+      AND COALESCE(c.type, 'collection') <> 'smart'
       AND (c.category IS NULL OR c.category = ?)
       ORDER BY COALESCE(c.type, 'collection') ASC, c.name ASC
     `, [itemId, userId, category]);

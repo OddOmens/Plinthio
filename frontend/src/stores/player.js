@@ -12,7 +12,7 @@ let sleepTicker = null;
 let onMetadata = null;
 // Last stretch of a timed sleep fades the volume down instead of cutting off mid-sentence.
 const SLEEP_FADE_SECONDS = 10;
-export const PLAYBACK_SPEEDS = [0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.5];
+export const PLAYBACK_SPEEDS = [0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0, 3.5, 4.0];
 const viewSession = useViewSession();
 
 export const usePlayerStore = defineStore('player', {

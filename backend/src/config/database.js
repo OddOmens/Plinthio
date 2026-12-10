@@ -773,6 +773,122 @@ async function initSchema(db) {
       ON user_hidden_rules(user_id, kind, library_id, value COLLATE NOCASE);
   `);
 
+  // Smart lists: collections with type='smart' hold rules (JSON, services/smartCollections.js)
+  // instead of items. pinned_home / home_position: any list or smart list shown as a Home row.
+  await addColumns(db, 'collections', ['rules TEXT', 'pinned_home INTEGER DEFAULT 0', 'home_position INTEGER']);
+
+  // An ebook and its audiobook, linked so either opens the other at the same place
+  // (services/companions.js). One companion per item. No item FK, like user_progress: a
+  // re-scan keeps the path-derived ids, so a link survives it. source: 'auto' | 'manual'.
+  // A manual unlink is remembered as source 'unlinked' so the matcher doesn't redo it.
+  await db.exec(`
+    CREATE TABLE IF NOT EXISTS item_companions (
+      book_id TEXT NOT NULL,
+      audio_id TEXT NOT NULL,
+      source TEXT NOT NULL DEFAULT 'auto',
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      PRIMARY KEY (book_id, audio_id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_companions_audio ON item_companions(audio_id);
+  `);
+
+  // chapters_override: chapters an editor fixed by hand or loaded from Audible, used instead
+  // of the file's own ({ source, asin?, chapters: [{ title, start, end }] }).
+  // custom_fields: Calibre custom columns from metadata.opf ([{ label, name, value }]).
+  await addColumns(db, 'items', ['chapters_override TEXT', 'custom_fields TEXT']);
+
+  // Up Next: each person's queue of audiobooks (and podcast episodes) to play after this one.
+  await db.exec(`
+    CREATE TABLE IF NOT EXISTS listen_queue (
+      user_id TEXT NOT NULL,
+      item_id TEXT NOT NULL,
+      position INTEGER NOT NULL DEFAULT 0,
+      added_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      PRIMARY KEY (user_id, item_id),
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+    CREATE TABLE IF NOT EXISTS reading_goals (
+      user_id TEXT NOT NULL,
+      year INTEGER NOT NULL,
+      books INTEGER,
+      hours REAL,
+      updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      PRIMARY KEY (user_id, year),
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+  `);
+
+  // Podcasts (services/podcasts.js): feeds a podcasts library follows, and their episodes.
+  // Downloaded episodes are ordinary files in the library folder, which the scanner turns
+  // into items; file_path ties an episode to its file.
+  await db.exec(`
+    CREATE TABLE IF NOT EXISTS podcast_feeds (
+      id TEXT PRIMARY KEY,
+      library_id TEXT NOT NULL,
+      url TEXT NOT NULL,
+      title TEXT,
+      author TEXT,
+      description TEXT,
+      image_url TEXT,
+      folder TEXT NOT NULL,
+      auto_download INTEGER NOT NULL DEFAULT 1,
+      keep_latest INTEGER NOT NULL DEFAULT 0,
+      last_checked_at DATETIME,
+      last_error TEXT,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (library_id) REFERENCES libraries(id) ON DELETE CASCADE
+    );
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_podcast_feeds_url ON podcast_feeds(library_id, url);
+    CREATE TABLE IF NOT EXISTS podcast_episodes (
+      id TEXT PRIMARY KEY,
+      feed_id TEXT NOT NULL,
+      guid TEXT NOT NULL,
+      title TEXT,
+      description TEXT,
+      published_at TEXT,
+      audio_url TEXT,
+      duration REAL,
+      file_path TEXT,
+      status TEXT NOT NULL DEFAULT 'new', -- new | downloading | downloaded | failed | skipped
+      error TEXT,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (feed_id) REFERENCES podcast_feeds(id) ON DELETE CASCADE
+    );
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_podcast_episodes_guid ON podcast_episodes(feed_id, guid);
+  `);
+
+  // Outside services a person connects (Hardcover). token is a secret: never returned by the API.
+  // Kobo devices sign in with a per-person token in the URL (routes/kobo.js); kobo_synced
+  // remembers what each device was last sent so a sync only sends changes.
+  await db.exec(`
+    CREATE TABLE IF NOT EXISTS user_integrations (
+      user_id TEXT NOT NULL,
+      service TEXT NOT NULL,
+      token TEXT,
+      settings TEXT,
+      last_sync_at DATETIME,
+      last_error TEXT,
+      PRIMARY KEY (user_id, service),
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+    CREATE TABLE IF NOT EXISTS kobo_devices (
+      token TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL,
+      name TEXT,
+      collection_id TEXT,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      last_seen_at DATETIME,
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+    CREATE TABLE IF NOT EXISTS kobo_synced (
+      token TEXT NOT NULL,
+      item_id TEXT NOT NULL,
+      synced_at TEXT NOT NULL,
+      PRIMARY KEY (token, item_id),
+      FOREIGN KEY (token) REFERENCES kobo_devices(token) ON DELETE CASCADE
+    );
+  `);
+
   const { backfillPlayHistory } = await import('../services/playHistory.js');
   await backfillPlayHistory(db);
 
