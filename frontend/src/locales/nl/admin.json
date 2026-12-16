@@ -305,7 +305,8 @@
       "books": "Boeken",
       "manga": "Manga & strips",
       "audiobooks": "Luisterboeken",
-      "podcasts": "Podcasts"
+      "podcasts": "Podcasts",
+      "music": "Muziek"
     },
     "autoScan": {
       "title": "Automatisch scannen",

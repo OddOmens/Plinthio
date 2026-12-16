@@ -303,7 +303,8 @@
       "books": "書籍",
       "manga": "マンガ・コミック",
       "audiobooks": "オーディオブック",
-      "podcasts": "ポッドキャスト"
+      "podcasts": "ポッドキャスト",
+      "music": "音楽"
     },
     "autoScan": {
       "title": "自動スキャン",

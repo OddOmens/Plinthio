@@ -309,7 +309,8 @@
       "books": "Książki",
       "manga": "Manga i komiksy",
       "audiobooks": "Audiobooki",
-      "podcasts": "Podcasty"
+      "podcasts": "Podcasty",
+      "music": "Muzyka"
     },
     "autoScan": {
       "title": "Automatyczne skanowanie",

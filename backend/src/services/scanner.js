@@ -24,6 +24,7 @@ import { queueNewVideos } from './compat.js';
 import { findPartGroups, buildJoined, sweepJoined, joinedFileFor } from './joinedAudio.js';
 import { VIDEO_EXTS } from './subtitles.js';
 import { fileProviderIds, hasProviderIdTag, stripProviderIdTags } from './providerIds.js';
+import { MUSIC_EXTS, extractMusicMetadata, saveMusicFields, rebuildMusicIndex } from './music.js';
 
 const VIDEO_MEDIA_TYPES = ['movie', 'show', 'anime'];
 
@@ -105,7 +106,8 @@ export async function scanLibrary(libraryId) {
     // An audiobook in parts is one title: its first part stands for it and plays a joined copy
     // (services/joinedAudio.js). The other parts aren't titles, so rows they had go missing.
     // Podcast episodes are separate titles, however alike their names.
-    const partGroups = library.type === 'podcasts' ? new Map() : await findPartGroups(files);
+    // Music: every file is its own track (an album is many files, not one book in parts).
+    const partGroups = ['podcasts', 'music'].includes(library.type) ? new Map() : await findPartGroups(files);
     const laterParts = new Set();
     for (const [first, group] of [...partGroups]) {
       try {
@@ -221,7 +223,7 @@ export async function scanLibrary(libraryId) {
 
       // Refuse playlists/scripts disguised as media (ffmpeg would open whatever they list).
       // Only text-looking files are probed, since real media is binary.
-      if ((AUDIO_EXTS.has(ext) || VIDEO_EXTS.has(ext)) && startsLikeText(filePath)) {
+      if ((AUDIO_EXTS.has(ext) || MUSIC_EXTS.has(ext) || VIDEO_EXTS.has(ext)) && startsLikeText(filePath)) {
         const format = await probeFormatName(filePath);
         if (format === '' || isScriptFormat(format)) {
           logger.warn('scan', `Skipped "${filePath}": it is a playlist or script, not a media file`);
@@ -230,7 +232,10 @@ export async function scanLibrary(libraryId) {
         }
       }
 
-      if (AUDIO_EXTS.has(ext) && library.type === 'podcasts') {
+      if (library.type === 'music' && MUSIC_EXTS.has(ext)) {
+        mediaType = 'music';
+        meta = await extractMusicMetadata(filePath, itemId, { libraryPath: library.path });
+      } else if (AUDIO_EXTS.has(ext) && library.type === 'podcasts') {
         mediaType = 'podcast';
         meta = await podcastEpisodeMeta(db, library, filePath, await extractAudiobookMetadata(filePath, itemId));
       } else if (AUDIO_EXTS.has(ext)) {
@@ -322,6 +327,7 @@ export async function scanLibrary(libraryId) {
         );
         if (mediaType === 'book') await saveBookFields(db, itemId, meta);
         if (mediaType === 'podcast') await savePodcastFields(db, itemId, meta);
+        if (mediaType === 'music') await saveMusicFields(db, itemId, meta);
         if (await applyFileIds(db, { ...existing, title: meta.title, author: meta.author }, onDisk)) identified++;
         updated++;
         changedIds.push(itemId);
@@ -359,6 +365,7 @@ export async function scanLibrary(libraryId) {
         );
         if (mediaType === 'book') await saveBookFields(db, itemId, meta);
         if (mediaType === 'podcast') await savePodcastFields(db, itemId, meta);
+        if (mediaType === 'music') await saveMusicFields(db, itemId, meta);
         if (await applyFileIds(db, { id: itemId, title: meta.title, author: meta.author }, onDisk)) identified++;
         added++;
         changedIds.push(itemId);
@@ -366,6 +373,10 @@ export async function scanLibrary(libraryId) {
     }
 
     await applyExtras(db, libraryId, extras);
+    if (library.type === 'music') {
+      const index = await rebuildMusicIndex(db, libraryId);
+      logger.info('scan', `Music in "${library.name}": ${index.tracks} tracks, ${index.albums} albums, ${index.artists} artists`);
+    }
     await unifySeriesSpellings(db, libraryId);
 
     // Gone files are marked missing, not deleted, so progress and custom art survive a slow
@@ -699,7 +710,8 @@ async function isLegacyFrame(item) {
  */
 async function backfillArtwork(db, library) {
   const items = await db.all(
-    'SELECT id, path, title, series, media_type, duration, cover_path, cover_source, extra_type, tmdb_id FROM items WHERE library_id = ?',
+    // Music reads its art (embedded or folder) with the tags, shared per album (services/music.js).
+    "SELECT id, path, title, series, media_type, duration, cover_path, cover_source, extra_type, tmdb_id FROM items WHERE library_id = ? AND media_type != 'music'",
     [library.id]
   );
 
@@ -858,7 +870,9 @@ function walkDirectory(dir, libraryType, results, visitedRealPaths = new Set(), 
       walkDirectory(fullPath, libraryType, results, visitedRealPaths, roots, skipped);
     } else if (isFile) {
       const ext = path.extname(entry.name).toLowerCase();
-      if ((libraryType === 'audiobooks' || libraryType === 'podcasts') && AUDIO_EXTS.has(ext)) {
+      if (libraryType === 'music') {
+        if (MUSIC_EXTS.has(ext)) results.push(fullPath);
+      } else if ((libraryType === 'audiobooks' || libraryType === 'podcasts') && AUDIO_EXTS.has(ext)) {
         results.push(fullPath);
       } else if (libraryType === 'manga' && MANGA_EXTS.has(ext)) {
         results.push(fullPath);

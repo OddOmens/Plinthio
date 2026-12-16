@@ -208,7 +208,9 @@
       "author": "저자",
       "genre": "장르",
       "type": "유형",
-      "user": "사용자"
+      "user": "사용자",
+      "album": "앨범",
+      "artist": "아티스트"
     },
     "type": "유형",
     "allTypes": "모든 유형",
@@ -255,7 +257,8 @@
     "history": "재생한 모든 것",
     "server": "서버 전체",
     "compare": "다른 사람과 비교",
-    "people": "사용자"
+    "people": "사용자",
+    "music": "음악"
   },
   "types": {
     "desc": "유형별 시간, 페이지, 완료 수.",

@@ -2,7 +2,7 @@
 
 # Plinthio
 
-> **The all-in-one self-hosted media server and PWA for Audiobooks, Manga & Comics, Books, Movies, TV Shows, and Anime.**
+> **The all-in-one self-hosted media server and PWA for Audiobooks, Manga & Comics, Books, Music, Movies, TV Shows, and Anime.**
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)](docker/docker-compose.yml)
@@ -48,8 +48,13 @@ troubleshooting and the API in depth.
 * **Up Next** queue, and **chapter fixing**: type chapters in, or take Audible's.
 * **Podcasts:** follow a show by its feed, and new episodes download into a podcasts library.
 
+### 🎵 Music
+* Albums, artists, songs and genres from your files' tags (FLAC, MP3, AAC, Opus, ALAC, WAV and more), multi-disc albums and compilations, featured artists.
+* A queue with play next, shuffle and repeat, **Instant Mix** from any song, album, artist or genre, lock-screen controls, and files played as they are (converted only when a device can't play them).
+* Plays count the scrobbling way, and feed **Stats** and **Recap**: top songs, artists, albums and the song you had on repeat.
+
 ### 🎬 Movies, shows and anime
-* **Direct play** whenever the browser can (including HEVC on Chrome, Edge and Safari), **direct stream** (video copied, audio converted) for MKV and surround audio, and **transcoding** only when needed — on Intel QuickSync/VAAPI or NVIDIA NVENC when available. HLS with real seeking, adaptive quality, audio track switching, embedded and sidecar subtitles.
+* **Direct play** whenever the browser can (including HEVC on Chrome, Edge and Safari), **direct stream** (video copied, audio converted) for MKV and surround audio, and **transcoding** only when needed — on Intel QuickSync/VAAPI or NVIDIA NVENC when available, up to 4K, with HDR tone mapped to SDR. HLS where you can seek anywhere at once, adaptive quality, audio track switching, Dolby audio passed through to the apps, embedded, sidecar and burned-in Blu-ray/DVD subtitles.
 * Title pages with cast & crew, seasons with episode stills, movie collections (with the films you don't have, requestable), and extras (trailers, featurettes) kept off the shelf.
 * **Skip buttons** with per-person amounts (5 s to 5 min), **pause screens** (Details, Cinematic with TMDB facts, Bedtime clock), scrub previews, skip intro/credits, up-next, Chromecast and AirPlay.
 * **Watch parties:** watch together from different places, in sync, with chat.

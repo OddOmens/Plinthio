@@ -305,7 +305,8 @@
       "books": "Livres",
       "manga": "Mangas et BD",
       "audiobooks": "Livres audio",
-      "podcasts": "Podcasts"
+      "podcasts": "Podcasts",
+      "music": "Musique"
     },
     "autoScan": {
       "title": "Analyse automatique",

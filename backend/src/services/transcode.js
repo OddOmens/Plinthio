@@ -65,12 +65,21 @@ function runFfprobe(filePath) {
   });
 }
 
+export function hdrKind(stream) {
+  if (!stream) return null;
+  if ((stream.side_data_list || []).some((d) => /dovi|dolby vision/i.test(d.side_data_type || ''))) return 'dolbyvision';
+  if (stream.color_transfer === 'smpte2084') return 'hdr10';
+  if (stream.color_transfer === 'arib-std-b67') return 'hlg';
+  return null;
+}
+
 /**
  * Direct, remux or transcode. Cached per item and capabilities since it runs on every open.
- * @param {{ clientHevc?: boolean, videoCodecs?: string[] | null }} [caps] - videoCodecs replaces the browser defaults
+ * @param {{ clientHevc?: boolean, videoCodecs?: string[] | null, audioCodecs?: string[] | null }} [caps] - videoCodecs/audioCodecs replace the browser defaults
  */
 export async function getPlaybackInfo(itemId, filePath, caps = {}) {
-  const cacheKey = `${itemId}:${caps.videoCodecs ? caps.videoCodecs.join('+') : (caps.clientHevc ? 'hevc' : 'base')}`;
+  const cacheKey = `${itemId}:${caps.videoCodecs ? caps.videoCodecs.join('+') : (caps.clientHevc ? 'hevc' : 'base')}` +
+    (caps.audioCodecs ? `:${caps.audioCodecs.join('+')}` : '');
   if (probeCache.has(cacheKey)) return probeCache.get(cacheKey);
 
   const BROWSER_VIDEO_CODECS = caps.videoCodecs
@@ -96,7 +105,9 @@ export async function getPlaybackInfo(itemId, filePath, caps = {}) {
     }
 
     const videoOk = videoStream ? BROWSER_VIDEO_CODECS.has(videoStream.codec_name) : true;
-    const audioOk = audioStream ? BROWSER_AUDIO_CODECS.has(audioStream.codec_name) : true;
+    // Apps list the audio they decode (?audioCodecs=), so Dolby audio plays without conversion.
+    const clientAudio = caps.audioCodecs ? new Set(caps.audioCodecs) : BROWSER_AUDIO_CODECS;
+    const audioOk = audioStream ? clientAudio.has(audioStream.codec_name) : true;
     // ffprobe reports WebM and MKV alike; a .webm with only WebM codecs plays as-is.
     const isWebm = container === 'matroska,webm' && /\.webm$/i.test(filePath) &&
       (!videoStream || WEBM_VIDEO_CODECS.has(videoStream.codec_name)) &&
@@ -124,6 +135,8 @@ export async function getPlaybackInfo(itemId, filePath, caps = {}) {
       // Used by services/compat.js for converted copies.
       tenBitH264,
       interlaced: ['tt', 'bb', 'tb', 'bt'].includes(videoStream?.field_order),
+      // HDR10, HLG or Dolby Vision: an H.264 conversion is tone mapped to SDR.
+      hdr: hdrKind(videoStream),
       audioCodec: audioStream?.codec_name || null,
       width: videoStream?.width || 0,
       height: videoStream?.height || 0,

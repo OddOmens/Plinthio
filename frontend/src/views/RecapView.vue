@@ -95,11 +95,49 @@
               <p class="kicker rise">{{ $t('recap.story.listen.kicker') }}</p>
               <SoundWave class="mt-4 rise" style="--d: 80ms" />
               <h1 class="headline rise" style="--d: 160ms">
-                <CountUp :value="me.totals.listenSeconds" :format="hoursText" />
+                <CountUp :value="spokenSeconds" :format="hoursText" />
                 <span class="block text-white/70 text-2xl font-bold mt-1">{{ $t('recap.story.listen.label') }}</span>
               </h1>
               <p v-if="me.byType.audiobook.finishes" class="sub rise" style="--d: 300ms">{{ $t('recap.story.listen.finished', { count: me.byType.audiobook.finishes, value: n(me.byType.audiobook.finishes) }) }}</p>
-              <Podium v-if="me.top.audiobooks.length" :entries="me.top.audiobooks" :title="$t('recap.story.listen.top')" square />
+              <Podium v-if="me.top.audiobooks.length" :entries="me.top.audiobooks" :title="$t('recap.story.listen.top')" :square="true" />
+            </template>
+
+            <!-- Music -->
+            <template v-else-if="current.id === 'music'">
+              <p class="kicker rise">{{ $t('music.recap.kicker') }}</p>
+              <SoundWave class="mt-4 rise" style="--d: 80ms" />
+              <h1 class="headline rise" style="--d: 160ms">
+                <CountUp :value="me.music.seconds" :format="hoursText" />
+                <span class="block text-white/70 text-2xl font-bold mt-1">{{ $t('music.recap.label') }}</span>
+              </h1>
+              <p class="sub rise" style="--d: 300ms">{{ $t('music.recap.plays', { plays: $t('music.count.plays', { count: me.music.plays, value: n(me.music.plays) }), songs: $t('music.count.songs', { count: me.music.songs, value: n(me.music.songs) }) }) }}</p>
+              <p v-if="me.music.mostPlayed" class="sub rise" style="--d: 420ms">{{ $t('music.recap.onRepeat', { title: me.music.mostPlayed.title, count: me.music.mostPlayed.plays }) }}</p>
+              <Podium v-if="me.music.top.songs.length" :entries="me.music.top.songs" :title="$t('music.recap.topSongs')" :square="true" :plays="true" />
+            </template>
+
+            <!-- Artists -->
+            <template v-else-if="current.id === 'artists'">
+              <p class="kicker rise">{{ $t('music.recap.artistsKicker') }}</p>
+              <h1 class="headline !text-4xl rise" style="--d: 120ms">{{ $t('music.recap.topArtist', { artist: me.music.top.artists[0].title }) }}</h1>
+              <p class="sub rise" style="--d: 250ms">{{ $t('music.recap.artistCount', { count: me.music.artists, value: n(me.music.artists) }) }}</p>
+              <ol class="mt-6 space-y-2">
+                <li v-for="(a, i) in me.music.top.artists" :key="a.key" class="relative rounded-lg overflow-hidden rise" :style="{ '--d': `${400 + i * 120}ms` }">
+                  <div class="absolute inset-y-0 left-0 bar-grow bg-white/12" :style="{ width: `${(a.finishes / me.music.top.artists[0].finishes) * 100}%`, animationDelay: `${500 + i * 120}ms` }" />
+                  <div class="relative flex items-center gap-3 px-3 py-2">
+                    <span class="w-5 font-mono text-white/50">{{ i + 1 }}</span>
+                    <span class="flex-1 truncate font-semibold">{{ a.title }}</span>
+                    <span class="font-mono text-sm">{{ $t('music.count.plays', { count: a.finishes, value: n(a.finishes) }) }}</span>
+                  </div>
+                </li>
+              </ol>
+              <div v-if="me.music.top.albums[0]" class="mt-6 flex items-center gap-4 pop" style="animation-delay: 1100ms">
+                <img :src="coverUrl({ id: me.music.top.albums[0].itemId }, { width: 200 })" alt="" class="w-20 aspect-square rounded-xl object-cover bg-white/10 shadow-2xl rotate-2" />
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold uppercase tracking-widest text-white/60">{{ $t('music.recap.topAlbum') }}</p>
+                  <p class="text-lg font-bold line-clamp-2">{{ me.music.top.albums[0].title }}</p>
+                  <p v-if="me.music.top.albums[0].artist" class="text-sm text-white/70 truncate">{{ me.music.top.albums[0].artist }}</p>
+                </div>
+              </div>
             </template>
 
             <!-- Read -->
@@ -211,6 +249,13 @@
                   <p class="label">{{ $t('recap.tiles.pages') }}</p>
                   <CountUp :value="me.totals.pages" :format="(v) => n(Math.round(v))" class="block text-2xl font-black" :delay="300" />
                 </div>
+                <div v-if="me.music?.top.songs[0]" class="col-span-2 flex items-center gap-4">
+                  <img :src="coverUrl({ id: me.music.top.songs[0].itemId }, { width: 120 })" alt="" class="w-12 h-12 rounded-lg object-cover bg-white/10 shadow-lg rotate-3" />
+                  <div class="min-w-0">
+                    <p class="label">{{ $t('music.recap.summarySong') }}</p>
+                    <p class="text-lg font-bold truncate">{{ me.music.top.songs[0].title }}<span v-if="me.music.top.songs[0].artist" class="font-normal text-white/70"> · {{ me.music.top.songs[0].artist }}</span></p>
+                  </div>
+                </div>
                 <div v-if="me.top.genres[0]">
                   <p class="label">{{ $t('recap.story.summary.topGenre') }}</p>
                   <p class="text-xl font-bold truncate">{{ me.top.genres[0].title }}</p>
@@ -306,6 +351,10 @@ const watchFinished = computed(() => {
   return list(parts);
 });
 
+// Audiobooks and podcasts; music has cards of its own.
+const spokenSeconds = computed(() => Math.max(0, (me.value?.totals.listenSeconds || 0) - (me.value?.music?.seconds || 0)));
+const musicPlayed = computed(() => (me.value?.music?.plays || 0) > 0);
+
 const sleepNights = computed(() => Math.floor((me.value?.totals.seconds || 0) / (8 * 3600)));
 
 // A page is about 0.1 mm of paper.
@@ -340,7 +389,9 @@ const slides = computed(() => {
   if (!hasPlay(r)) return [];
   const list = [{ id: 'intro', palette: ['#3b5bdb', '#9c36b5', '#1971c2'], covers: topCovers(r.top.titles) }];
   if (r.totals.watchSeconds >= 60) list.push({ id: 'watch', palette: ['#1c7ed6', '#3b5bdb', '#0b7285'] });
-  if (r.totals.listenSeconds >= 60) list.push({ id: 'listen', palette: ['#e8590c', '#c2255c', '#f08c00'] });
+  if (spokenSeconds.value >= 60) list.push({ id: 'listen', palette: ['#e8590c', '#c2255c', '#f08c00'] });
+  if (musicPlayed.value) list.push({ id: 'music', palette: ['#d6336c', '#7048e8', '#f76707'], covers: topCovers(r.music.top.songs) });
+  if (musicPlayed.value && r.music.top.artists.length) list.push({ id: 'artists', palette: ['#7048e8', '#1098ad', '#d6336c'], covers: topCovers(r.music.top.albums) });
   if (r.totals.readSeconds >= 60 || r.totals.pages > 0) list.push({ id: 'read', palette: ['#0ca678', '#2b8a3e', '#0b7285'] });
   if (r.top.genres.length >= 2) list.push({ id: 'genres', palette: ['#c2255c', '#f08c00', '#9c36b5'] });
   if (busiestMonth.value || dayPart.value) list.push({ id: 'rhythm', palette: ['#364fc7', '#1864ab', '#5f3dc4'] });
@@ -459,7 +510,9 @@ const YearSelect = () => {
 // #1 big with a glow, the rest in a row beneath, each popping in.
 const Podium = (props) => {
   const [first, ...rest] = props.entries.slice(0, 5);
-  const amount = (e) => (e.pages > 0 && e.seconds < 60 ? countText('pages', e.pages) : hoursText(e.seconds));
+  const amount = (e) => (props.plays
+    ? t('music.count.plays', { count: e.finishes, value: n(e.finishes) })
+    : e.pages > 0 && e.seconds < 60 ? countText('pages', e.pages) : hoursText(e.seconds));
   const ratio = props.square ? 'aspect-square' : 'aspect-[2/3]';
   return h('div', { class: 'mt-7' }, [
     h('p', { class: 'text-xs font-semibold uppercase tracking-widest text-white/60 mb-3 rise', style: '--d: 350ms' }, props.title),
@@ -484,7 +537,7 @@ const Podium = (props) => {
     ]))) : null
   ]);
 };
-Podium.props = ['title', 'entries', 'square'];
+Podium.props = ['title', 'entries', 'square', 'plays'];
 
 watch(() => [route.query.year, route.query.period], load);
 onMounted(() => {

@@ -4,7 +4,10 @@
 
 import { WATCH_TYPES, LISTEN_TYPES, READ_TYPES } from './playHistory.js';
 
-export const MEDIA_TYPES = ['movie', 'show', 'anime', 'audiobook', 'podcast', 'book', 'manga'];
+export const MEDIA_TYPES = ['movie', 'show', 'anime', 'audiobook', 'podcast', 'music', 'book', 'manga'];
+// A song's finishes are its plays (routes/music.js): counted apart from titles finished, which
+// a few albums would otherwise outnumber.
+const PLAY_TYPES = new Set(['music']);
 const CATEGORY = Object.fromEntries([
   ...WATCH_TYPES.map((t) => [t, 'watch']),
   ...LISTEN_TYPES.map((t) => [t, 'listen']),
@@ -148,7 +151,8 @@ function rank(rows, keyOf, titleOf, limit = 5) {
   }
   return [...groups.values()]
     // Under a minute with no pages is a brush past, not a pick.
-    .filter((g) => g.seconds >= 60 || g.pages > 0)
+    // (A song is short, so one counted play is enough.)
+    .filter((g) => g.seconds >= 60 || g.pages > 0 || (g.mediaType === 'music' && g.finishes > 0))
     .sort((a, b) => b.seconds - a.seconds || b.pages - a.pages || b.finishes - a.finishes)
     .slice(0, limit)
     .map(({ best, ...g }) => ({ ...g, seconds: Math.round(g.seconds) }));
@@ -184,7 +188,7 @@ export async function buildReport(db, { userIds = null, period, tz = 0, titleFil
   `, [...range, ...fUsers.params]);
 
   const byType = Object.fromEntries(MEDIA_TYPES.map((t) => [t, { seconds: 0, pages: 0, finishes: 0, titles: 0, finishedTitles: 0 }]));
-  const totals = { seconds: 0, pages: 0, finishes: 0, titles: 0, estimatedSeconds: 0, ...Object.fromEntries(Object.entries(emptyCats()).map(([k]) => [`${k}Seconds`, 0])) };
+  const totals = { seconds: 0, pages: 0, finishes: 0, plays: 0, titles: 0, estimatedSeconds: 0, ...Object.fromEntries(Object.entries(emptyCats()).map(([k]) => [`${k}Seconds`, 0])) };
   for (const r of byTypeRows) {
     const t = byType[r.media_type];
     if (!t) continue;
@@ -202,7 +206,8 @@ export async function buildReport(db, { userIds = null, period, tz = 0, titleFil
     if (!t) continue;
     t.finishes = r.finishes || 0;
     t.finishedTitles = r.titles || 0;
-    totals.finishes += t.finishes;
+    if (PLAY_TYPES.has(r.media_type)) totals.plays += t.finishes;
+    else totals.finishes += t.finishes;
   }
   totals.estimatedSeconds = Math.round(totals.estimatedSeconds);
   totals.estimatedShare = totals.seconds > 0 ? Math.round((totals.estimatedSeconds / totals.seconds) * 100) / 100 : 0;
@@ -286,7 +291,7 @@ export async function buildReport(db, { userIds = null, period, tz = 0, titleFil
   // Per-title figures, only for titles the viewer may know about.
   const itemRows = await db.all(`
     SELECT h.item_id, MAX(h.media_type) AS media_type, SUM(h.seconds) AS seconds, SUM(h.pages) AS pages,
-           i.title, i.series, i.author, i.genres, i.extra_type,
+           i.title, i.series, i.author, i.genres, i.extra_type, i.album_id, i.artists,
            (SELECT COUNT(*) FROM play_finishes f WHERE f.item_id = h.item_id AND f.finished_at >= ? AND f.finished_at < ?${fUsers.sql}) AS finishes
     FROM play_hours h
     JOIN items i ON i.id = h.item_id
@@ -294,7 +299,10 @@ export async function buildReport(db, { userIds = null, period, tz = 0, titleFil
     GROUP BY h.item_id
   `, [...range, ...fUsers.params, ...range, ...users.params]);
 
-  const rows = itemRows.filter((r) => !r.extra_type).map((r) => ({ ...r, seconds: r.seconds || 0, pages: r.pages || 0 }));
+  const allRows = itemRows.filter((r) => !r.extra_type).map((r) => ({ ...r, seconds: r.seconds || 0, pages: r.pages || 0 }));
+  // Songs have their own section below; the title, genre and replay lists are about titles.
+  const rows = allRows.filter((r) => !PLAY_TYPES.has(r.media_type));
+  const songRows = allRows.filter((r) => r.media_type === 'music');
   const ofTypes = (types) => rows.filter((r) => types.includes(r.media_type));
   const byTitle = (r) => r.item_id;
   const titleName = (r) => r.title;
@@ -316,7 +324,7 @@ export async function buildReport(db, { userIds = null, period, tz = 0, titleFil
     SELECT f.item_id, MAX(f.media_type) AS media_type, COUNT(*) AS finishes, i.title
     FROM play_finishes f
     JOIN items i ON i.id = f.item_id
-    WHERE f.finished_at >= ? AND f.finished_at < ?${fUsers.sql}${titleFilter}
+    WHERE f.finished_at >= ? AND f.finished_at < ?${fUsers.sql}${titleFilter} AND f.media_type != 'music'
     GROUP BY f.item_id
     HAVING COUNT(*) > 1
     ORDER BY finishes DESC, MAX(f.finished_at) DESC
@@ -332,7 +340,50 @@ export async function buildReport(db, { userIds = null, period, tz = 0, titleFil
   `, [...range, ...users.params]);
   report.first = first ? { itemId: first.item_id, title: first.title, mediaType: first.media_type, at: first.hour } : null;
 
+  report.music = musicSection(songRows, byType.music);
   return report;
+}
+
+// Recap's music: time and plays, how many songs, artists and albums, and the top of each.
+// An artist is a track's own artist (the featured one too), so a compilation credits the
+// people on it, not "Various Artists".
+function musicSection(songRows, totals) {
+  const artistsOf = (r) => {
+    const names = splitList(r.artists);
+    return (names.length ? names : splitList(r.author)).slice(0, 3);
+  };
+  const artistSet = new Set();
+  const albumSet = new Set();
+  for (const r of songRows) {
+    for (const a of artistsOf(r)) artistSet.add(a.toLowerCase());
+    if (r.album_id) albumSet.add(r.album_id);
+  }
+  // Music is ranked by plays (time only breaks ties): a long song isn't a favourite for being long.
+  const byPlays = (list, limit) => list.sort((a, b) => b.finishes - a.finishes || b.seconds - a.seconds).slice(0, limit);
+  const songs = byPlays(rank(songRows, (r) => r.item_id, (r) => r.title, Infinity), 10)
+    .map((g) => {
+      const r = songRows.find((x) => x.item_id === g.key);
+      return { ...g, artist: r ? (artistsOf(r)[0] || null) : null, album: r?.series || null };
+    });
+  const albums = byPlays(rank(songRows.filter((r) => r.album_id), (r) => r.album_id, (r) => r.series || r.title, Infinity), 5)
+    .map((g) => {
+      const r = songRows.find((x) => x.album_id === g.key);
+      return { ...g, albumId: g.key, artist: r?.author || null };
+    });
+  const artists = byPlays(rank(songRows, (r) => artistsOf(r).map((a) => a.toLowerCase()), (r, key) => artistsOf(r).find((a) => a.toLowerCase() === key) || key, Infinity), 5);
+  const genres = rank(songRows, (r) => splitList(r.genres).slice(0, 4).map((g) => g.toLowerCase()), (r, key) => splitList(r.genres).find((g) => g.toLowerCase() === key) || key, 5);
+  const mostPlayed = [...songRows].sort((a, b) => b.finishes - a.finishes || b.seconds - a.seconds)[0];
+  return {
+    seconds: totals?.seconds || 0,
+    plays: totals?.finishes || 0,
+    songs: songRows.length,
+    artists: artistSet.size,
+    albums: albumSet.size,
+    mostPlayed: mostPlayed && mostPlayed.finishes > 1
+      ? { itemId: mostPlayed.item_id, title: mostPlayed.title, artist: artistsOf(mostPlayed)[0] || null, plays: mostPlayed.finishes }
+      : null,
+    top: { songs, albums, artists, genres }
+  };
 }
 
 // One row per account with play in the period: totals by category, pages and finishes.
@@ -346,14 +397,16 @@ export async function perUserRows(db, { period, userIds = null }) {
   `, [period.from, period.to, ...users.params]);
   const fUsers = userFilter(userIds, 'f');
   const finishes = await db.all(`
-    SELECT f.user_id, COUNT(*) AS finishes FROM play_finishes f
+    SELECT f.user_id, SUM(CASE WHEN f.media_type = 'music' THEN 0 ELSE 1 END) AS finishes,
+           SUM(CASE WHEN f.media_type = 'music' THEN 1 ELSE 0 END) AS plays
+    FROM play_finishes f
     WHERE f.finished_at >= ? AND f.finished_at < ?${fUsers.sql}
     GROUP BY f.user_id
   `, [period.from, period.to, ...fUsers.params]);
 
   const map = new Map();
   const row = (id) => {
-    if (!map.has(id)) map.set(id, { userId: id, seconds: 0, watchSeconds: 0, listenSeconds: 0, readSeconds: 0, pages: 0, finishes: 0 });
+    if (!map.has(id)) map.set(id, { userId: id, seconds: 0, watchSeconds: 0, listenSeconds: 0, readSeconds: 0, musicSeconds: 0, pages: 0, finishes: 0, plays: 0 });
     return map.get(id);
   };
   for (const r of hours) {
@@ -361,10 +414,11 @@ export async function perUserRows(db, { period, userIds = null }) {
     if (!cat) continue;
     const u = row(r.user_id);
     u[`${cat}Seconds`] += r.seconds || 0;
+    if (r.media_type === 'music') u.musicSeconds += r.seconds || 0;
     u.seconds += r.seconds || 0;
     u.pages += r.pages || 0;
   }
-  for (const r of finishes) row(r.user_id).finishes = r.finishes;
+  for (const r of finishes) Object.assign(row(r.user_id), { finishes: r.finishes || 0, plays: r.plays || 0 });
   if (map.size) {
     const ids = [...map.keys()];
     const names = await db.all(`SELECT id, username, avatar FROM users WHERE id IN (${ids.map(() => '?').join(',')})`, ids);
@@ -372,7 +426,7 @@ export async function perUserRows(db, { period, userIds = null }) {
   }
   return [...map.values()]
     .filter((u) => u.username)
-    .map((u) => ({ ...u, seconds: Math.round(u.seconds), watchSeconds: Math.round(u.watchSeconds), listenSeconds: Math.round(u.listenSeconds), readSeconds: Math.round(u.readSeconds) }))
+    .map((u) => ({ ...u, seconds: Math.round(u.seconds), watchSeconds: Math.round(u.watchSeconds), listenSeconds: Math.round(u.listenSeconds), readSeconds: Math.round(u.readSeconds), musicSeconds: Math.round(u.musicSeconds) }))
     .sort((a, b) => b.seconds - a.seconds || b.pages - a.pages);
 }
 
@@ -398,12 +452,18 @@ function episodeCode(x) {
   return `S${pad(season)}E${pad(episode)}`;
 }
 
-export const BREAKDOWN_GROUPS = ['title', 'series', 'author', 'genre', 'type', 'user'];
+// album and artist are for music: an album by its id, an artist by a track's own artists.
+export const BREAKDOWN_GROUPS = ['title', 'series', 'author', 'genre', 'type', 'user', 'album', 'artist'];
 
 // One row per title (or series, author, genre, media type, account) with time, pages,
 // finishes, days played and first/last played. Titles gone from the library still count,
 // under the name they had when finished (or "deleted"), unless titleFilter limits them.
 //   group: one of BREAKDOWN_GROUPS; type: a media type or ''; q: search text
+function trackArtists(x) {
+  const names = splitList(x.artists);
+  return names.length ? names : splitList(x.author);
+}
+
 export async function buildBreakdown(db, { userIds = null, period, tz = 0, titleFilter = '', group = 'title', type = '', q = '' }) {
   const shift = `${tz >= 0 ? '+' : ''}${tz} minutes`;
   const users = userFilter(userIds, 'h');
@@ -416,7 +476,7 @@ export async function buildBreakdown(db, { userIds = null, period, tz = 0, title
   const join = titleFilter ? 'JOIN items i ON i.id = x.item_id' : 'LEFT JOIN items i ON i.id = x.item_id';
 
   const hours = await db.all(`
-    SELECT x.*, i.title, i.series, i.author, i.genres, i.extra_type, i.volume FROM (
+    SELECT x.*, i.title, i.series, i.author, i.genres, i.extra_type, i.volume, i.album_id, i.artists FROM (
       SELECT h.user_id, h.item_id, MAX(h.media_type) AS media_type, SUM(h.seconds) AS seconds, SUM(h.pages) AS pages,
              MIN(h.hour) AS first_at, MAX(h.hour) AS last_at,
              GROUP_CONCAT(DISTINCT date(h.hour, ?)) AS days
@@ -428,7 +488,7 @@ export async function buildBreakdown(db, { userIds = null, period, tz = 0, title
   `, [shift, ...range, ...users.params, ...typeParam]);
 
   const finishes = await db.all(`
-    SELECT x.*, i.title, i.series, i.author, i.genres, i.extra_type, i.volume FROM (
+    SELECT x.*, i.title, i.series, i.author, i.genres, i.extra_type, i.volume, i.album_id, i.artists FROM (
       SELECT f.user_id, f.item_id, MAX(f.media_type) AS media_type, COUNT(*) AS finishes,
              MAX(f.item_title) AS snapshot_title, MIN(f.finished_at) AS first_at, MAX(f.finished_at) AS last_at
       FROM play_finishes f
@@ -446,6 +506,7 @@ export async function buildBreakdown(db, { userIds = null, period, tz = 0, title
       recs.set(k, {
         userId: r.user_id, itemId: r.item_id, mediaType: r.media_type, title: r.title || r.snapshot_title || null,
         series: r.series, author: r.author, genres: r.genres, extra: !!r.extra_type, inLibrary: r.title != null, volume: r.volume,
+        albumId: r.album_id || null, artists: r.artists || null,
         seconds: 0, pages: 0, finishes: 0, days: new Set(), firstAt: null, lastAt: null
       });
     }
@@ -483,6 +544,8 @@ export async function buildBreakdown(db, { userIds = null, period, tz = 0, title
       case 'genre': return splitList(x.genres).map((g) => `g:${g.toLowerCase()}`);
       case 'type': return [`t:${x.mediaType}`];
       case 'user': return [`u:${x.userId}`];
+      case 'album': return x.albumId ? [`al:${x.albumId}`] : (x.series ? [`s:${x.series}`] : []);
+      case 'artist': return trackArtists(x).map((a) => `ar:${a.toLowerCase()}`);
       default: return [`i:${x.itemId}`];
     }
   };
@@ -493,6 +556,8 @@ export async function buildBreakdown(db, { userIds = null, period, tz = 0, title
       case 'genre': return splitList(x.genres).find((g) => `g:${g.toLowerCase()}` === key);
       case 'type': return x.mediaType;
       case 'user': return names.get(x.userId) || null;
+      case 'album': return x.series || x.title;
+      case 'artist': return trackArtists(x).find((a) => `ar:${a.toLowerCase()}` === key);
       default: return x.title;
     }
   };

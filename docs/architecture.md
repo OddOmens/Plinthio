@@ -45,7 +45,8 @@ docs/               This documentation
 | `externalMetadata.js` | MangaDex, Google Books, Open Library, TMDB search and details |
 | `credits.js`, `collections.js`, `ratings.js` | TMDB credits, facts and collections (cached on the item), rating settings and world scores |
 | `artwork.js`, `thumbnails.js`, `videoFrame.js` | Covers from folders, TMDB or frames; WebP thumbnails; episode stills |
-| `hls.js`, `transcode.js`, `hwaccel.js` | Playback decisions, HLS remux and transcode jobs, hardware detection and testing, encode caps |
+| `hls.js`, `transcode.js`, `hwaccel.js` | Playback decisions, HLS remux and transcode jobs, hardware detection and testing, encode caps. A transcode is served as a VOD playlist; ffmpeg runs write segments into `run-NNNNN/` folders (one per starting segment, keyframes forced every 3 s, `frag_discont` keeping the title's own times), and a segment no run has made starts a new run there |
+| `music.js` | Music tags (`music-metadata`), shared album covers under `covers/music/`, and the album/artist index: `album_id` on songs, `music_artists` and `music_track_artists`, rebuilt after each scan of a music library |
 | `compat.js` | Converted copies: the background queue (`compat_copies` table) that turns video some devices can't decode into H.264 MP4s under `compat/`, the size limit, and replacing originals |
 | `subtitles.js`, `chapters.js`, `trickplay.js` | Subtitle tracks and VTT, chapter probing, scrub preview sheets |
 | `party.js` | In-memory watch parties and their server-sent event streams; `dropUser` and a periodic re-check end the streams of revoked or restricted accounts |
@@ -73,6 +74,8 @@ items table is created.
 | `items` | One row per file: title, series, volume (episodes encode season + episode/1000), format, pages or duration, metadata, cover, `extra_type`/`extra_of`, `missing_since`, TMDB id and cached `credits_json`, KOReader hashes |
 | `series_settings` | Per library + series: display name, reading direction, age rating |
 | `user_progress` | Per user + item: time or page, percent, finished, skipped, EPUB CFI, playback rate |
+| `music_artists`, `music_track_artists` | Artists (id `ar` + MD5 of the lower-cased name) and which songs they're on, as album or track artist |
+| `music_plays` | One row per play of a song: position, seconds listened, whether it counted (half the song or four minutes). A counted play also goes into `play_finishes`, and listening into `play_hours` |
 | `kosync_progress` | KOReader's raw positions per user + document hash |
 | `item_visibility` | Hidden titles (`user_id` NULL = hidden for everyone) |
 | `user_hidden_rules` | Series and authors one account has hidden (`library_id` empty = every library) |

@@ -47,7 +47,8 @@
     "book": { "label": "本", "desc": "EPUB、PDF、テキスト" },
     "manga": { "label": "マンガ・コミック", "desc": "CBZ、CBR、グラフィックノベル" },
     "audiobook": { "label": "オーディオブック", "desc": "朗読とオーディオドラマ" },
-    "podcast": { "label": "ポッドキャスト", "desc": "フォロー中の番組をエピソードとしてダウンロード" }
+    "podcast": { "label": "ポッドキャスト", "desc": "フォロー中の番組をエピソードとしてダウンロード" },
+    "music": { "label": "音楽", "desc": "アルバム、アーティスト、曲" }
   },
   "format": {
     "size": "{value} {unit}",

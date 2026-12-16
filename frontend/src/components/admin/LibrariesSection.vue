@@ -157,7 +157,7 @@
 
 <script setup>
 import { ref, computed, watch, nextTick, onMounted } from 'vue';
-import { Plus, RefreshCw, Trash2, FolderOpen, Baby, Headphones, Podcast, FileImage, Book, Film, Tv, Sparkles, X, TriangleAlert } from '@lucide/vue';
+import { Plus, RefreshCw, Trash2, FolderOpen, Baby, Headphones, Podcast, FileImage, Book, Film, Tv, Sparkles, X, TriangleAlert, Music2 } from '@lucide/vue';
 import api from '../../api/client';
 import { useDialogStore } from '../../stores/dialog';
 import { useSaveStatus } from '../../composables/useSaveStatus';
@@ -185,7 +185,8 @@ const LIBRARY_TYPES = [
   libraryType('books', '.epub, .pdf', Book),
   libraryType('manga', '.cbz, .cbr, .zip', FileImage),
   libraryType('audiobooks', '.m4b, .mp3', Headphones),
-  libraryType('podcasts', '.mp3, .m4a', Podcast)
+  libraryType('podcasts', '.mp3, .m4a', Podcast),
+  libraryType('music', '.flac, .mp3, .m4a, .ogg', Music2)
 ];
 const libraryIcon = (type) => LIBRARY_TYPES.find((x) => x.id === type)?.icon || Book;
 const libraryTypeLabel = (type) => LIBRARY_TYPES.find((x) => x.id === type)?.label || type;
@@ -294,6 +295,7 @@ function useFolder(path) {
   const guess = [
     [/manga|comic/, 'manga'],
     [/podcast/, 'podcasts'],
+    [/music|songs|albums/, 'music'],
     [/audio/, 'audiobooks'],
     [/book|ebook|epub/, 'books'],
     [/anime/, 'anime'],

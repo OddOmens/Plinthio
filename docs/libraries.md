@@ -16,6 +16,7 @@ never renames, moves or writes into them.
 | Movies | `.mp4` `.mkv` `.webm` `.avi` `.mov` | Movies, grouped into collections where TMDB has one |
 | Shows | the same video formats | TV shows, by season and episode |
 | Anime | the same video formats | Anime, laid out like shows |
+| Music | `.flac` `.mp3` `.m4a` `.aac` `.ogg` `.opus` `.wav` `.aiff` `.alac` `.wma` `.wv` `.ape` | Albums, artists and songs on the **Music** pages; see [Music](#music) |
 
 Comic archives are identified by their contents, not their extension. A `.cbr` that's
 really a zip, which is very common, opens fine. Pages inside archives are sorted naturally
@@ -118,6 +119,45 @@ episodes automatically** is on. Unfollowing stops the checks; downloaded episode
 
 Audio files you put in a podcasts library yourself, one folder per show, are picked up too.
 Feeds on private network addresses are refused unless `PODCAST_ALLOW_PRIVATE_HOSTS=true`.
+
+### Music
+
+Add a library of the **Music** type pointing at your music folder. Any layout works; the usual
+one is a folder per artist with a folder per album:
+
+```
+Music/
+  Nova/
+    Skyline (2021)/
+      CD1/01 - Dawn.flac
+      CD2/01 - Dusk.flac
+      cover.jpg
+  Compilations/Summer Mix/01 - Song.mp3
+```
+
+- **Tags come first.** Title, artist, album artist, album, track and disc numbers, year,
+  genres, composer, MusicBrainz ids and ReplayGain are read from each file. Without tags, the
+  file name (`03 - Title`) and the album folder are used.
+- **Albums** are grouped by album artist and album name, so two albums called *Greatest Hits*
+  stay apart, and `CD1`/`CD2` folders make one album. An album with several main artists
+  and no album artist, or one tagged as a compilation, is filed under **Various Artists**.
+- **Artists:** a song's own artists are split on `;`, `/`, `feat.`, `ft.` and `featuring`
+  (never on `&` or `,`, which belong to names like *Simon & Garfunkel*). Album artists get a
+  page with their albums, and featured artists list the albums they **appear on**.
+- **Covers:** art embedded in a file is used, or a `cover.jpg`, `folder.jpg` or `front.jpg`
+  in the album folder (or its parent, for disc folders). Songs without art show their
+  album's.
+- **Playing:** files play as they are when the browser or device can play them (MP3, AAC,
+  FLAC, Opus, Vorbis, WAV). Anything else (WMA, APE, WavPack, ALAC in a browser) is
+  converted to AAC once and kept. Apps can ask for a lower bitrate on mobile data.
+- **Plays:** a song counts as played once half of it, or four minutes, has been heard, the
+  usual scrobbling rule. Skipping ahead doesn't count. Plays show in **Stats** and **Recap**
+  (top songs, artists, albums and genres) and drive *Your most played* and *Rediscover* on the
+  Music home page. Songs aren't "finished" titles, so they don't change those counts.
+- **Instant Mix:** from any song, album, artist or genre, a shuffled mix of songs that share
+  its artists and genres, a few per album at most.
+
+Songs are kept off the other shelves (Home, search, Continue); they live on the Music pages.
 
 ### Movies
 

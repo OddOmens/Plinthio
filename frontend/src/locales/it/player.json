@@ -69,7 +69,10 @@
       "P351": "Connessione al server persa. Controlla la rete e premi Riprova.",
       "P352": "L'accesso ai contenuti è scaduto e non è stato possibile rinnovarlo. Ricarica la pagina, oppure esci e accedi di nuovo.",
       "failed": "Riproduzione non riuscita."
-    }
+    },
+    "speed": "Velocità",
+    "burnIn": "nell'immagine",
+    "burnInHint": "Questi sottotitoli sono immagini, quindi il server li disegna nel video. La riproduzione riparte dallo stesso punto."
   },
   "pause": {
     "youreWatching": "Stai guardando",

@@ -59,7 +59,8 @@
       "books": "책 및 PDF",
       "shows": "TV 프로그램",
       "movies": "영화",
-      "anime": "애니메이션"
+      "anime": "애니메이션",
+      "music": "음악"
     }
   },
   "household": {

@@ -59,7 +59,8 @@
       "books": "Livros e PDFs",
       "shows": "Séries de TV",
       "movies": "Filmes",
-      "anime": "Anime"
+      "anime": "Anime",
+      "music": "Música"
     }
   },
   "household": {

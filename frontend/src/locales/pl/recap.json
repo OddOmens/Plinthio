@@ -241,7 +241,9 @@
       "author": "Autor",
       "genre": "Gatunek",
       "type": "Typ",
-      "user": "Osoba"
+      "user": "Osoba",
+      "album": "Album",
+      "artist": "Wykonawca"
     },
     "type": "Typ",
     "allTypes": "Wszystkie typy",
@@ -288,7 +290,8 @@
     "history": "Wszystko odtworzone",
     "server": "Cały serwer",
     "compare": "W porównaniu z innymi",
-    "people": "Osoby"
+    "people": "Osoby",
+    "music": "Muzyka"
   },
   "types": {
     "desc": "Czas, strony i ukończone tytuły dla każdego rodzaju.",

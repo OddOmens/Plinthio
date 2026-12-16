@@ -219,7 +219,9 @@
       "author": "Auteur",
       "genre": "Genre",
       "type": "Type",
-      "user": "Persoon"
+      "user": "Persoon",
+      "album": "Album",
+      "artist": "Artiest"
     },
     "type": "Type",
     "allTypes": "Alle types",
@@ -266,7 +268,8 @@
     "history": "Alles wat is afgespeeld",
     "server": "De hele server",
     "compare": "Vergeleken met anderen",
-    "people": "Mensen"
+    "people": "Mensen",
+    "music": "Muziek"
   },
   "types": {
     "desc": "Tijd, pagina's en afgeronde titels per soort.",

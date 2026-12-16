@@ -208,7 +208,9 @@
       "author": "作者",
       "genre": "类型",
       "type": "媒体种类",
-      "user": "用户"
+      "user": "用户",
+      "album": "专辑",
+      "artist": "艺人"
     },
     "type": "媒体种类",
     "allTypes": "所有种类",
@@ -255,7 +257,8 @@
     "history": "全部播放记录",
     "server": "整个服务器",
     "compare": "与他人比较",
-    "people": "用户"
+    "people": "用户",
+    "music": "音乐"
   },
   "types": {
     "desc": "每种作品的时长、页数和完成数。",

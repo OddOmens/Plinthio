@@ -1,4 +1,4 @@
-import { Podcast, Headphones, FileImage, Book, Film, Tv, Sparkles } from '@lucide/vue';
+import { Podcast, Headphones, FileImage, Book, Film, Tv, Sparkles, Music2 } from '@lucide/vue';
 import { t, d, n } from '../i18n';
 
 // Media type labels/icons and date, size and duration formatting for Settings and Admin.
@@ -15,9 +15,10 @@ export const MEDIA_TYPE_INFO = {
   book: mediaType('book', Book),
   manga: mediaType('manga', FileImage),
   audiobook: mediaType('audiobook', Headphones),
-  podcast: mediaType('podcast', Podcast)
+  podcast: mediaType('podcast', Podcast),
+  music: mediaType('music', Music2)
 };
-export const MEDIA_TYPE_ORDER = ['movie', 'show', 'anime', 'book', 'manga', 'audiobook', 'podcast'];
+export const MEDIA_TYPE_ORDER = ['movie', 'show', 'anime', 'book', 'manga', 'audiobook', 'podcast', 'music'];
 
 export const mediaTypeLabel = (type) => MEDIA_TYPE_INFO[type]?.label || type;
 export const mediaTypeIcon = (type) => MEDIA_TYPE_INFO[type]?.icon || Book;

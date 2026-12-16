@@ -57,7 +57,10 @@
       "P351": "Verbindung zum Server verloren. Prüfe dein Netzwerk und tippe auf „Erneut versuchen“.",
       "P352": "Dein Medienzugriff ist abgelaufen und konnte nicht erneuert werden. Lade die Seite neu oder melde dich ab und wieder an.",
       "failed": "Wiedergabe fehlgeschlagen."
-    }
+    },
+    "speed": "Tempo",
+    "burnIn": "im Bild",
+    "burnInHint": "Diese Untertitel sind Bilder, deshalb zeichnet der Server sie ins Video ein. Die Wiedergabe startet an derselben Stelle neu."
   },
   "pause": {
     "youreWatching": "Du schaust",

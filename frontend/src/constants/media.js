@@ -2,7 +2,7 @@
 // library type shows up without anyone changing settings.
 import { t } from '../i18n';
 
-export const ALL_MEDIA_TYPES = ['audiobook', 'podcast', 'manga', 'book', 'show', 'movie', 'anime'];
+export const ALL_MEDIA_TYPES = ['audiobook', 'podcast', 'manga', 'book', 'show', 'movie', 'anime', 'music'];
 
 // List categories and their media types. `searchTypes` are what "add from search" queries;
 // audiobooks have no provider, so Listen searches books. Mirrors backend config/mediaTypes.js.
@@ -29,7 +29,8 @@ export const MEDIA_TYPE_LABELS = {
   get book() { return t('common.mediaType.book'); },
   get manga() { return t('common.mediaType.manga'); },
   get audiobook() { return t('common.mediaType.audiobook'); },
-  get podcast() { return t('common.mediaType.podcast'); }
+  get podcast() { return t('common.mediaType.podcast'); },
+  get music() { return t('common.mediaType.music'); }
 };
 
 const status = (id, tone) => ({ tone, get label() { return t(`lists.requestStatus.${id}`); } });

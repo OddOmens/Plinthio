@@ -49,7 +49,8 @@
     "manga": "漫画",
     "book": "书籍",
     "audiobook": "有声书",
-    "podcast": "播客"
+    "podcast": "播客",
+    "music": "音乐"
   },
   "mediaTypes": {
     "movie": "电影",
@@ -58,6 +59,7 @@
     "manga": "漫画",
     "book": "书籍",
     "audiobook": "有声书",
-    "podcast": "播客"
+    "podcast": "播客",
+    "music": "音乐"
   }
 }

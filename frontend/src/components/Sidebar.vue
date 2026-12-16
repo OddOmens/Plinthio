@@ -33,7 +33,7 @@
       <button
         v-for="tab in visibleMediaTabs"
         :key="tab.value"
-        @click="$emit('filter-type', tab.value)"
+        @click="choose(tab.value)"
         :class="[
           'h-11 px-3.5 rounded-xl text-sm font-medium transition-all flex items-center gap-3 text-left',
           activeType === tab.value
@@ -123,7 +123,7 @@
       <button
         v-for="tab in visibleMediaTabs"
         :key="tab.value"
-        @click="$emit('filter-type', tab.value)"
+        @click="choose(tab.value)"
         :class="[
           'h-8.5 sm:h-9 px-3 sm:px-3.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5 sm:gap-2 flex-shrink-0 active:scale-95',
           activeType === tab.value
@@ -206,7 +206,7 @@
         <button
           v-for="tab in visibleMediaTabs"
           :key="tab.value"
-          @click="$emit('filter-type', tab.value); mobileOpen = false"
+          @click="choose(tab.value); mobileOpen = false"
           :class="[
             'h-12 px-3.5 rounded-xl text-base font-medium transition-all flex items-center gap-3 text-left',
             activeType === tab.value
@@ -253,7 +253,7 @@
 <script setup>
 import AppLogo from './AppLogo.vue';
 import { ref, computed } from 'vue';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { useAuthStore } from '../stores/auth';
 import { ALL_MEDIA_TYPES } from '../constants/media';
 import { useCustomizationStore } from '../stores/customization';
@@ -274,7 +274,8 @@ import {
   Film,
   Sparkles,
   ListOrdered,
-  RadioTower
+  RadioTower,
+  Music2
 } from '@lucide/vue';
 
 defineProps({
@@ -282,7 +283,7 @@ defineProps({
   searchQuery: { type: String, default: '' }
 });
 
-defineEmits(['filter-type', 'update:searchQuery', 'open-preferences']);
+const emit = defineEmits(['filter-type', 'update:searchQuery', 'open-preferences']);
 
 const authStore = useAuthStore();
 const customizationStore = useCustomizationStore();
@@ -306,13 +307,21 @@ const allTabs = [
   tab('book', Book),
   tab('show', Tv),
   tab('movie', Film),
-  tab('anime', Sparkles)
+  tab('anime', Sparkles),
+  tab('music', Music2)
 ];
 
 const visibleMediaTabs = computed(() => {
   const enabled = authStore.user?.preferences?.enabledMediaTypes || ALL_MEDIA_TYPES;
   return allTabs.filter(tab => tab.value === 'all' || enabled.includes(tab.value));
 });
+
+// Music has its own pages (albums, artists, a queue) rather than a shelf filter.
+const navRouter = useRouter();
+function choose(value) {
+  if (value === 'music') navRouter.push('/music');
+  else emit('filter-type', value);
+}
 </script>
 
 <style scoped>

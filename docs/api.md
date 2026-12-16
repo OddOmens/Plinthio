@@ -129,14 +129,32 @@ response respects hidden titles, missing files, content limits and Kids Mode for
 | `GET /media/manga/:id/pages` · `/media/manga/:id/page/:index` | Page list and page images (0-based) for comics, manga and PDFs |
 | `GET /media/book/:id/file` | The EPUB or PDF file itself |
 | `GET /media/book/:id/epub` | The book as EPUB: the file itself, or a copy converted from MOBI, AZW3 or FB2 (P313 without a converter, P314 when it fails) |
-| `GET /media/video/:id/playback-info?clientHevc=&videoCodecs=` | Mode (direct, remux, transcode), tracks, qualities. Apps that aren't browsers send `videoCodecs`, the full list of video codecs the device decodes (`h264`, `hevc`, `av1`, `vp9`, `vp8`, comma-separated); anything else is converted. `compatCopy: true` means a converted copy will be played: add `copy=1` to the stream and HLS URLs. `compat` is the copy's state (below) |
+| `GET /media/video/:id/playback-info?clientHevc=&videoCodecs=&audioCodecs=&audioChannels=` | Mode (direct, remux, transcode), tracks, qualities. Apps that aren't browsers send `videoCodecs`, the full list of video codecs the device decodes (`h264`, `hevc`, `av1`, `vp9`, `vp8`, comma-separated); anything else is converted. `audioCodecs` (`aac`, `ac3`, `eac3`, `mp3`, `flac`, `alac`, …) and `audioChannels` (1–8) do the same for audio: AAC, AC-3, E-AC-3, MP3, FLAC and ALAC the device plays are copied, the rest becomes AAC with up to that many channels (at most 5.1). `hdr` is `hdr10`, `hlg`, `dolbyvision` or null (conversions are tone mapped to SDR). `transcodeQualities` lists every size a conversion offers. `burnInSubtitles: [{ index, codec, language, title, forced }]` are picture subtitles, which can only be drawn into the picture (`burn=` below). `compatCopy: true` means a converted copy will be played: add `copy=1` to the stream and HLS URLs. `compat` is the copy's state (below) |
 | `GET /media/video/:id/stream?copy=` | Direct play, with byte ranges |
-| `GET /media/video/:id/hls/master.m3u8?audio=&clientHevc=&videoCodecs=&copy=` (+ variant playlists and segments, which carry the same query) · `POST …/hls/stop` | HLS |
+| `GET /media/video/:id/hls/master.m3u8?audio=&burn=&clientHevc=&videoCodecs=&audioCodecs=&audioChannels=&copy=` (+ variant playlists and segments, which carry the same query) · `POST …/hls/stop` | HLS. Variant playlists are `hls/<quality>-a<audio>[-s<burn>]/media.m3u8`, e.g. `1080p-a1` or `720p-a0-s2`; `burn=N` draws picture subtitle `N` in and always converts. A conversion's playlist lists the whole title (VOD) from the start, so any segment can be asked for: the server converts from there. Qualities: `2160p` and `1440p` (hardware encoding only), `1080p`, `720p`, `480p`, or `source` for a remux |
 | `GET /media/video/:id/compat` · `POST` · `DELETE` (A) | A title's [converted copy](administration.md#converted-copies): `{ status: none\|queued\|running\|done\|failed, progress, error, errorCode, eligible, canRequest }`. `POST` queues one (202), or tries a failed one again; admins, or everyone when the admin allows it (P312 otherwise). P310 when the video needs no copy, P311 at the size limit. `DELETE` cancels a conversion or deletes the copy |
 | `GET /media/video/:id/subtitles/:track.vtt` | Subtitles as WebVTT |
 | `GET /media/video/:id/trickplay/index.json` · `sheet_N.jpg` | Scrub previews (index is 204 when the file has none) |
 | `GET /media/video/:id/markers` · `PUT` (E) | Intro and credits ranges |
+| `GET /media/music/:id/stream?bitrate=&codecs=` | A song: the file with byte ranges when `codecs` (default `mp3,aac,flac,opus,vorbis,pcm`) includes its codec and no lower `bitrate` (96–320 kbps) is asked for; otherwise AAC in M4A, converted once and kept. `X-Plinthio-Play-Method: direct\|transcode` says which. `GET …/info` is the same decision as JSON |
 | `GET /media/live/:id/index.m3u8` (+ the signed `p?u=…&s=…` links inside it) · `GET /media/live/:id/logo` | Live TV channel stream and logo, through the server |
+
+### Music
+
+Songs are items with `media_type: "music"`; these routes give the album and artist view of them.
+Albums are `al…` ids, artists `ar…`. Covers come from `/media/cover/:coverId`.
+
+| Route | |
+| --- | --- |
+| `GET /music/home` | `{ counts, recentlyAdded, recentlyPlayed, mostPlayed, rediscover, topArtists }` for this account |
+| `GET /music/albums?libraryId=&q=&genre=&artistId=&sort=&offset=&limit=` | `{ items, hasMore }`. `sort`: `title`, `artist`, `added`, `released`, `played`, `plays`, `random` |
+| `GET /music/albums/:id` | `{ album, tracks }`, tracks in disc and track order (`:id` may be a song's id) |
+| `GET /music/artists?all=1` · `GET /music/artists/:id` · `GET /music/artists/by-name?name=` | Album artists (`all=1` adds featured artists); one artist: `{ artist, albums, appearsOn, topTracks }` |
+| `GET /music/artists/:id/tracks` | Every song by an artist |
+| `GET /music/tracks?sort=&genre=&played=1&offset=&limit=` · `GET /music/genres` · `GET /music/search?q=` | Songs, genres with counts, and search across artists, albums and songs |
+| `GET /music/mix?seed=` | Instant Mix: `seed` is a song id, `al…`, `ar…` or `genre:<name>` |
+| `POST /music/plays` | `{ itemId, playId, event: start\|progress\|stop, position, at?, listened? }`. Report while playing (every 10–30 s, and on pause, skip and end). `playId` is the client's id for one play of the song (8–64 letters, digits, `-`, `_`; a new one for each replay). A play counts at half the song or four minutes. `at` (ms) is when a queued report was made; a play first reported a minute or more late counts its `listened` seconds. Returns `{ playId, counted, listened, threshold, playCount }` |
+| `GET /music/plays/recent` | This account's last plays |
 
 ### Lists, requests, parties
 

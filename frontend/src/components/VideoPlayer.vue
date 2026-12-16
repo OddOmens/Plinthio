@@ -101,9 +101,9 @@
         </button>
       </div>
 
-      <div v-if="subtitles.length > 0">
+      <div v-if="subtitles.length > 0 || burnInTracks.length > 0">
         <p class="text-[12px] font-semibold uppercase tracking-wider text-white/50 mb-1.5">{{ $t('player.video.subtitles') }}</p>
-        <button @click="setSubtitle(null)" :class="menuItemClass(selectedSubtitle === null)">
+        <button @click="setSubtitle(null)" :class="menuItemClass(selectedSubtitle === null && selectedBurn === null)">
           {{ $t('common.off') }}
         </button>
         <button
@@ -114,9 +114,25 @@
         >
           {{ subtitleLabel(track) }}
         </button>
+        <button
+          v-for="track in burnInTracks"
+          :key="`burn-${track.index}`"
+          @click="setBurnIn(track.index)"
+          :class="menuItemClass(selectedBurn === track.index)"
+          :title="$t('player.video.burnInHint')"
+        >
+          {{ subtitleLabel(track) }} · {{ $t('player.video.burnIn') }}
+        </button>
       </div>
 
-      <p v-if="qualities.length <= 1 && audioTracks.length <= 1 && subtitles.length === 0"
+      <div>
+        <p class="text-[12px] font-semibold uppercase tracking-wider text-white/50 mb-1.5">{{ $t('player.video.speed') }}</p>
+        <div class="flex flex-wrap gap-1">
+          <button v-for="rate in PLAYBACK_RATES" :key="rate" type="button" @click="setPlaybackRate(rate)" :class="skipChipClass(playbackRate === rate)">{{ $t('player.audio.rate', { rate: n(rate) }) }}</button>
+        </div>
+      </div>
+
+      <p v-if="qualities.length <= 1 && audioTracks.length <= 1 && subtitles.length === 0 && burnInTracks.length === 0"
          class="text-xs text-white/50">
         {{ $t('player.video.noAlternateTracks') }}
       </p>
@@ -414,7 +430,7 @@ import RatingBar from './RatingBar.vue';
 import PauseScreen from './PauseScreen.vue';
 import { useAuthStore } from '../stores/auth';
 import { useCustomizationStore } from '../stores/customization';
-import { t, locale, languageName } from '../i18n';
+import { t, n, locale, languageName } from '../i18n';
 import { languageCode, isLanguage } from '../utils/languages';
 import { formatClock } from '../utils/time';
 import { isVideo } from '../utils/mediaVocab';
@@ -480,6 +496,15 @@ const subtitles = ref([]);
 const selectedQuality = ref(-1); // -1 = let hls.js pick by bandwidth
 const selectedAudioTrack = ref(0);
 const selectedSubtitle = ref(null);
+// Picture subtitles (Blu-ray PGS, DVD) can't be shown as text; the server draws the chosen one
+// into a converted picture instead (?burn=), which means going through HLS.
+const burnInTracks = ref([]);
+const selectedBurn = ref(null);
+// The sizes on offer as the title plays, and once a drawn-in subtitle makes it a conversion.
+let baseQualities = [];
+let transcodeQualities = [];
+const PLAYBACK_RATES = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
+const playbackRate = ref(1);
 
 // Skip intro/credits
 const markers = ref([]);
@@ -516,7 +541,7 @@ const streamUrl = computed(() => {
   const codecs = clientVideoCodecs();
   const extra = `${codecs ? `&videoCodecs=${codecs}` : ''}${useCompatCopy.value ? '&copy=1' : ''}`;
   return isTranscoding.value
-    ? `${base}/hls/master.m3u8?audio=${selectedAudioTrack.value}&token=${mediaToken.value}${hevc}${extra}`
+    ? `${base}/hls/master.m3u8?audio=${selectedAudioTrack.value}&token=${mediaToken.value}${hevc}${extra}${selectedBurn.value != null ? `&burn=${selectedBurn.value}` : ''}`
     : `${base}/stream?token=${mediaToken.value}${useCompatCopy.value ? '&copy=1' : ''}`;
 });
 
@@ -601,6 +626,35 @@ function setAudioTrack(index) {
 function setSubtitle(trackId) {
   selectedSubtitle.value = trackId;
   settingsOpen.value = false;
+  if (selectedBurn.value != null) setBurnIn(null);
+}
+
+// Reloads the stream at the same spot with (or without) a subtitle drawn into the picture.
+function setBurnIn(index) {
+  settingsOpen.value = false;
+  if (index === selectedBurn.value) return;
+  selectedBurn.value = index;
+  qualities.value = index != null ? transcodeQualities : baseQualities;
+  selectedQuality.value = -1;
+  if (index != null) {
+    selectedSubtitle.value = null;
+    if (!isTranscoding.value) playbackMode.value = 'remux';
+  }
+  const resumeAt = videoTime.value;
+  preparing.value = true;
+  attachStream();
+  const video = videoEl.value;
+  if (!video) return;
+  video.addEventListener('loadedmetadata', () => {
+    video.currentTime = resumeAt;
+    video.playbackRate = playbackRate.value;
+    video.play().catch(() => {});
+  }, { once: true });
+}
+
+function setPlaybackRate(rate) {
+  playbackRate.value = rate;
+  if (videoEl.value) videoEl.value.playbackRate = rate;
 }
 
 // ── Subtitles by default, and the language question ─────────────────────────────────────
@@ -996,6 +1050,8 @@ function onLoadedMetadata() {
   const video = videoEl.value;
   if (!video) return;
   preparing.value = false;
+  // A new source starts at normal speed; keep the one chosen.
+  video.playbackRate = playbackRate.value;
 
   // A growing HLS event-playlist can under-report its own duration while ffmpeg is still
   // encoding, so the server-provided probe/scan duration is the reliable total.
@@ -1254,6 +1310,9 @@ async function start() {
     qualities.value = info.qualities || [];
     audioTracks.value = info.audioTracks || [];
     subtitles.value = info.subtitles || [];
+    burnInTracks.value = info.burnInSubtitles || [];
+    baseQualities = qualities.value;
+    transcodeQualities = info.transcodeQualities || qualities.value;
 
     // Default to a forced track if the file marks one (typically foreign-language signs).
     const forced = subtitles.value.find((track) => track.forced);

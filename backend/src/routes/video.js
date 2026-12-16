@@ -12,8 +12,11 @@ import {
 } from '../services/compat.js';
 import {
   getOrStartJob, waitForPlaylist, waitForSegment, touchJob,
-  buildLadder, parseProfile, formatProfile, stopItemJobs
+  buildLadder, parseProfile, formatProfile, stopItemJobs, rungFor,
+  parseClientAudio, audioPlan, audioCodecString, jobDirFor, runningJobFor,
+  findSegment, findInit, vodPlaylist, segmentCount
 } from '../services/hls.js';
+import { getActiveHwaccel } from '../services/hwaccel.js';
 import { listSubtitleTracks, getSubtitleVtt } from '../services/subtitles.js';
 import { generateTrickplay, getTrickplayIndex, getSheetPath } from '../services/trickplay.js';
 import { sendRangedFile, streamFile } from '../utils/fileStream.js';
@@ -94,18 +97,42 @@ function refuseUnprobed(req, res, info) {
   return true;
 }
 
-// Client codecs: ?clientHevc=1 from browsers, ?videoCodecs=h264,hevc (full list) from apps.
+// Client codecs: ?clientHevc=1 from browsers; apps send full lists: ?videoCodecs=h264,hevc,
+// ?audioCodecs=aac,ac3,eac3 and ?audioChannels=6.
 function clientCaps(req, { hevc = false } = {}) {
   return {
     clientHevc: hevc || req.query.clientHevc === '1',
-    videoCodecs: parseClientVideoCodecs(req.query.videoCodecs)
+    videoCodecs: parseClientVideoCodecs(req.query.videoCodecs),
+    ...parseClientAudio(req.query.audioCodecs, req.query.audioChannels)
   };
+}
+
+// Picture subtitles (PGS, VobSub, DVB) can't become WebVTT; they can be drawn into the
+// picture of a conversion instead (?burn=N on the master playlist, profile suffix -sN).
+const PICTURE_SUBTITLE_CODECS = new Set(['hdmv_pgs_subtitle', 'dvd_subtitle', 'dvb_subtitle', 'xsub']);
+function burnInTracks(info) {
+  return (info.subtitleTracks || [])
+    .filter((track) => PICTURE_SUBTITLE_CODECS.has(track.codec))
+    .map((track) => ({
+      index: track.index, codec: track.codec, language: track.language, title: track.title, forced: track.forced
+    }));
+}
+
+function parseBurn(raw, info) {
+  if (raw == null || raw === '') return null;
+  const n = parseInt(raw, 10);
+  return burnInTracks(info).some((t) => t.index === n) ? n : undefined;
+}
+
+// The 1440p and 2160p rungs need a hardware encoder.
+async function ladderFor(info, mode = info.mode) {
+  return buildLadder({ ...info, mode }, { hw: !!(await getActiveHwaccel()) });
 }
 
 // Query passed on to playlist URLs so later requests are judged the same and can sign in.
 function carriedQuery(req) {
   const params = [];
-  for (const name of ['token', 'clientHevc', 'videoCodecs', 'copy']) {
+  for (const name of ['token', 'clientHevc', 'videoCodecs', 'audioCodecs', 'audioChannels', 'copy']) {
     if (typeof req.query[name] === 'string' && req.query[name]) params.push(`${name}=${encodeURIComponent(req.query[name])}`);
   }
   return params.length ? `?${params.join('&')}` : '';
@@ -142,8 +169,11 @@ router.get('/:id/playback-info', authenticateToken, async (req, res) => {
     res.json({
       ...info,
       itemDuration: resolved.item.duration || info.duration || 0,
-      qualities: buildLadder(info).map((rung) => ({ name: rung.name, height: rung.height })),
+      qualities: (await ladderFor(info)).map((rung) => ({ name: rung.name, height: rung.height })),
+      // Every rung a conversion can offer (for picking a quality on a title that plays directly).
+      transcodeQualities: (await ladderFor(info, 'transcode')).map((rung) => ({ name: rung.name, height: rung.height })),
       subtitles: await listSubtitleTracks(fileInfo, resolved.namePath),
+      burnInSubtitles: burnInTracks(fileInfo),
       compat: await compatFor(db, req, fileInfo)
     });
   } catch (err) {
@@ -224,13 +254,18 @@ router.get('/:id/subtitles/:trackId.vtt', authenticateToken, async (req, res) =>
   }
 });
 
-// Remux/transcode goes out as on-disk HLS (services/hls.js) for real segment seeking.
-// The URL profile ("720p-a0") names a quality rung and an audio track.
-async function resolveHlsJob(req, res, profileParam) {
+// Remux/transcode goes out as on-disk HLS (services/hls.js). The URL profile ("720p-a0",
+// "720p-a0-s3") names a quality rung, an audio track and a picture subtitle to draw in.
+// Returns what the job would be, without starting it; null after answering an error.
+async function resolveHlsPlan(req, res, profileParam) {
   const resolved = await resolvePlayableItem(req, res);
   if (!resolved) return null;
 
   const parsed = profileParam ? parseProfile(profileParam) : null;
+  if (profileParam && !parsed) {
+    sendError(req, res, 'P306', { message: 'Unknown playback profile', status: 404 });
+    return null;
+  }
   const isSourceRemux = parsed ? (parsed.quality === 'source') : (req.query.mode === 'remux');
 
   // Remux profiles ('source-aN') and clientHevc=1 are judged with HEVC support on.
@@ -240,17 +275,19 @@ async function resolveHlsJob(req, res, profileParam) {
   const filePath = copy ? copy.path : resolved.filePath;
   const info = await getPlaybackInfo(copy ? compatProbeId(req.params.id) : req.params.id, filePath, caps);
   if (refuseUnprobed(req, res, info)) return null;
-  const mode = (isSourceRemux || info.mode === 'remux') ? 'remux' : 'transcode';
-  const ladder = buildLadder({ ...info, mode });
+
+  const burn = parsed?.burn ?? null;
+  if (burn != null && (isSourceRemux || !burnInTracks(info).some((t) => t.index === burn))) {
+    sendError(req, res, 'P306', { message: 'Unknown subtitle track', status: 404 });
+    return null;
+  }
+  // Drawing subtitles in means converting the picture, whatever the source.
+  const mode = burn != null ? 'transcode' : ((isSourceRemux || info.mode === 'remux') ? 'remux' : 'transcode');
+  const ladder = await ladderFor(info, mode);
 
   let quality = isSourceRemux ? 'source' : ladder[0].name;
   let audioTrack = 0;
-
-  if (profileParam) {
-    if (!parsed) {
-      sendError(req, res, 'P306', { message: 'Unknown playback profile', status: 404 });
-      return null;
-    }
+  if (parsed) {
     if (!isSourceRemux && !ladder.some((rung) => rung.name === parsed.quality)) {
       sendError(req, res, 'P306', { message: 'Unknown playback profile', status: 404 });
       return null;
@@ -264,16 +301,24 @@ async function resolveHlsJob(req, res, profileParam) {
     audioTrack = parsed.audioTrack;
   }
 
-  const audioTranscode = !info.audioOk;
-  return getOrStartJob(req.params.id, filePath, {
+  const opts = {
     userId: req.user.id,
     mode,
     quality,
     audioTrack,
-    audioTranscode,
+    burn,
+    // The chosen track's audio, judged on its own (a DTS second track converts even when the
+    // first is AAC).
+    audio: audioPlan(info.audioTracks?.[audioTrack] || { codec: info.audioCodec }, caps),
+    hdr: info.hdr,
     videoCodec: info.videoCodec,
     variant: copy && mode === 'remux' ? 'copy' : null
-  });
+  };
+  return { itemId: req.params.id, filePath, info, opts, dir: jobDirFor(req.params.id, opts) };
+}
+
+async function startPlan(plan, startSegment = 0) {
+  return getOrStartJob(plan.itemId, plan.filePath, { ...plan.opts, startSegment });
 }
 
 router.get('/:id/hls/master.m3u8', authenticateToken, async (req, res) => {
@@ -286,24 +331,33 @@ router.get('/:id/hls/master.m3u8', authenticateToken, async (req, res) => {
     const info = copy
       ? await getPlaybackInfo(compatProbeId(req.params.id), copy.path, caps)
       : await getPlaybackInfo(req.params.id, resolved.filePath, caps);
-    const ladder = buildLadder(info);
     const audioTrack = Math.max(0, parseInt(req.query.audio, 10) || 0);
+    const burn = parseBurn(req.query.burn, info);
+    if (burn === undefined) return sendError(req, res, 'P306', { message: 'Unknown subtitle track', status: 404 });
+    const mode = burn != null ? 'transcode' : info.mode;
+    const ladder = await ladderFor(info, mode);
 
     const tokenQuery = carriedQuery(req);
 
     // Advertised sizes follow the source's aspect ratio, not 16:9.
     const aspect = info.width && info.height ? info.width / info.height : 16 / 9;
-    const codecStr = (info.mode === 'remux' && info.videoCodec === 'hevc')
-      ? 'hvc1.1.6.L93.B0,mp4a.40.2'
-      : 'avc1.640028,mp4a.40.2';
+    const audio = audioPlan(info.audioTracks?.[audioTrack] || { codec: info.audioCodec }, caps);
+    const audioStr = audio.copy ? audioCodecString(audio.codec) : 'mp4a.40.2';
+    const remux = mode === 'remux';
+    // Copied HDR keeps its range; conversions are tone mapped to SDR.
+    const range = remux && info.hdr ? (info.hdr === 'hlg' ? ',VIDEO-RANGE=HLG' : ',VIDEO-RANGE=PQ') : '';
 
-    const lines = ['#EXTM3U', '#EXT-X-VERSION:7'];
+    const lines = ['#EXTM3U', '#EXT-X-VERSION:7', '#EXT-X-INDEPENDENT-SEGMENTS'];
     for (const rung of ladder) {
       // HLS wants even dimensions, matching the scaler's own -2 rounding.
-      const width = Math.round(rung.height * aspect / 2) * 2;
-      const resolution = rung.height ? `,RESOLUTION=${width}x${rung.height}` : '';
-      lines.push(`#EXT-X-STREAM-INF:BANDWIDTH=${rung.bitrate * 1000}${resolution},CODECS="${codecStr}"`);
-      lines.push(`${formatProfile(rung.name, audioTrack)}/media.m3u8${tokenQuery}`);
+      const height = rung.height || info.height;
+      const width = Math.round(height * aspect / 2) * 2;
+      const resolution = height ? `,RESOLUTION=${width}x${height}` : '';
+      const videoStr = remux
+        ? (info.videoCodec === 'hevc' ? 'hvc1.1.6.L93.B0' : 'avc1.640028')
+        : `avc1.${rungFor(rung.name)?.level || '640028'}`;
+      lines.push(`#EXT-X-STREAM-INF:BANDWIDTH=${rung.bitrate * 1000}${resolution},CODECS="${videoStr},${audioStr}"${range}`);
+      lines.push(`${formatProfile(rung.name, audioTrack, burn)}/media.m3u8${tokenQuery}`);
     }
 
     res.setHeader('Content-Type', 'application/vnd.apple.mpegurl');
@@ -316,21 +370,32 @@ router.get('/:id/hls/master.m3u8', authenticateToken, async (req, res) => {
 
 router.get('/:id/hls/:profile/media.m3u8', authenticateToken, async (req, res) => {
   try {
-    const job = await resolveHlsJob(req, res, req.params.profile);
-    if (!job) return;
-    touchJob(job, req.user.id);
+    const plan = await resolveHlsPlan(req, res, req.params.profile);
+    if (!plan) return;
+    const q = carriedQuery(req);
 
+    res.setHeader('Content-Type', 'application/vnd.apple.mpegurl');
+    res.setHeader('Cache-Control', 'no-store');
+
+    // A conversion is listed whole, so the player can seek anywhere: segments are made when
+    // asked for (see the segment route). Nothing starts until the first segment is requested.
+    const duration = plan.info.duration || 0;
+    if (plan.opts.mode === 'transcode' && duration > 0) {
+      const running = runningJobFor(plan.dir, req.user.id);
+      if (running) touchJob(running, req.user.id);
+      return res.send(vodPlaylist(duration, q));
+    }
+
+    // A remux (or a conversion of unknown length) grows as ffmpeg writes it.
+    const job = await startPlan(plan, 0);
+    touchJob(job, req.user.id);
     const ready = await waitForPlaylist(job);
     if (!ready) {
       return sendError(req, res, 'P305');
     }
 
-    res.setHeader('Content-Type', 'application/vnd.apple.mpegurl');
-    res.setHeader('Cache-Control', 'no-store');
-
     // Segment URIs carry the token and client capabilities, or native players get 401/404.
     let playlist = fs.readFileSync(job.playlistPath, 'utf8');
-    const q = carriedQuery(req);
     if (q) playlist = playlist.replace(/(init\.mp4|seg_\d{5}\.m4s)/g, `$1${q}`);
     res.send(playlist);
   } catch (err) {
@@ -340,24 +405,60 @@ router.get('/:id/hls/:profile/media.m3u8', authenticateToken, async (req, res) =
 
 const SEGMENT_FILE_RE = /^(init\.mp4|seg_\d{5}\.m4s)$/;
 
+function sendSegment(res, name, file) {
+  res.setHeader('Content-Type', name === 'init.mp4' ? 'video/mp4' : 'video/iso.segment');
+  res.setHeader('Cache-Control', 'private, max-age=31536000, immutable');
+  streamFile(res, file);
+}
+
 router.get('/:id/hls/:profile/:segmentFile', authenticateToken, async (req, res) => {
   try {
-    if (!SEGMENT_FILE_RE.test(req.params.segmentFile)) {
+    const name = req.params.segmentFile;
+    if (!SEGMENT_FILE_RE.test(name)) {
       return sendError(req, res, 'P306', { message: 'Invalid segment name' });
     }
 
-    const job = await resolveHlsJob(req, res, req.params.profile);
-    if (!job) return;
-    touchJob(job, req.user.id);
+    const plan = await resolveHlsPlan(req, res, req.params.profile);
+    if (!plan) return;
 
-    const segmentPath = await waitForSegment(job, req.params.segmentFile);
+    if (plan.opts.mode === 'transcode') {
+      const running = runningJobFor(plan.dir, req.user.id);
+      if (running) touchJob(running, req.user.id);
+
+      if (name === 'init.mp4') {
+        const ready = findInit(plan.dir, running?.runDir);
+        if (ready) return sendSegment(res, name, ready);
+      } else {
+        const index = parseInt(name.slice(4, 9), 10);
+        const duration = plan.info.duration || 0;
+        if (duration > 0 && index >= segmentCount(duration)) {
+          return res.status(404).json({ error: 'Segment not available' });
+        }
+        // Made by an earlier run (or this one): served from disk, no encoding.
+        const done = findSegment(plan.dir, index);
+        if (done) return sendSegment(res, name, done);
+        // Otherwise the running encode waits for it, or a new one starts there.
+        const job = await startPlan(plan, index);
+        touchJob(job, req.user.id);
+        const file = await waitForSegment(job, name);
+        if (!file) return res.status(404).json({ error: 'Segment not available' });
+        return sendSegment(res, name, file);
+      }
+      // No init yet: the running encode's, or start one from the beginning.
+      const job = running || await startPlan(plan, 0);
+      touchJob(job, req.user.id);
+      const file = await waitForSegment(job, name);
+      if (!file) return res.status(404).json({ error: 'Segment not available' });
+      return sendSegment(res, name, file);
+    }
+
+    const job = await startPlan(plan, 0);
+    touchJob(job, req.user.id);
+    const segmentPath = await waitForSegment(job, name);
     if (!segmentPath) {
       return res.status(404).json({ error: 'Segment not available' });
     }
-
-    res.setHeader('Content-Type', req.params.segmentFile === 'init.mp4' ? 'video/mp4' : 'video/iso.segment');
-    res.setHeader('Cache-Control', 'private, max-age=31536000, immutable');
-    streamFile(res, segmentPath);
+    sendSegment(res, name, segmentPath);
   } catch (err) {
     playbackError(req, res, err, 'Could not load segment');
   }

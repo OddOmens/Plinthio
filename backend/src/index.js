@@ -23,6 +23,8 @@ import itemRoutes from './routes/items.js';
 import editionRoutes from './routes/editions.js';
 import queueRoutes from './routes/queue.js';
 import podcastRoutes from './routes/podcasts.js';
+import musicRoutes from './routes/music.js';
+import musicMediaRoutes from './routes/musicMedia.js';
 import readingRoutes, { initHardcoverSync } from './routes/reading.js';
 import mediaRoutes from './routes/media.js';
 import videoRoutes from './routes/video.js';
@@ -194,6 +196,7 @@ const mediaLimiter = rateLimit({
 app.use('/api/media/video', mediaLimiter, videoRoutes);
 // Live TV streams: a playlist every few seconds plus every segment, like video.
 app.use('/api/media/live', mediaLimiter, liveMediaRoutes);
+app.use('/api/media/music', mediaLimiter, musicMediaRoutes);
 app.use('/api/media', mediaLimiter, mediaRoutes);
 // Komga (Mihon) and KOReader sync: Mihon fetches pages one by one, so the media limiter.
 app.use('/api/v1', mediaLimiter, komgaV1);
@@ -255,6 +258,7 @@ app.use('/api/items', itemRoutes);
 app.use('/api/progress', progressRoutes);
 app.use('/api/queue', queueRoutes);
 app.use('/api/podcasts', podcastRoutes);
+app.use('/api/music', musicRoutes);
 app.use('/api/reading', readingRoutes);
 app.use('/api/kobo', koboManage);
 app.use('/api/users', userRoutes);

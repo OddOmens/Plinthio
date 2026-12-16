@@ -1,0 +1,130 @@
+{
+  "title": "Musique",
+  "search": "Rechercher des titres, albums et artistes",
+  "failed": "Impossible de charger la musique. Réessayez dans un instant.",
+  "noResults": "Aucun résultat pour « {query} ».",
+  "nothingHere": "Rien ici pour l'instant.",
+  "albumMissing": "Cet album n'est plus disponible.",
+  "artistMissing": "Cet artiste n'est plus disponible.",
+  "unknownSong": "Morceau sans titre",
+  "unknownArtist": "Artiste inconnu",
+  "album": "Album",
+  "artist": "Artiste",
+  "disc": "Disque {number}",
+  "lossless": "Sans perte",
+  "popular": "Les plus écoutés",
+  "appearsOn": "Apparaît sur",
+  "play": "Lire",
+  "playAll": "Tout lire",
+  "playNamed": "Lire {name}",
+  "shuffle": "Aléatoire",
+  "shuffleAll": "Tout lire en aléatoire",
+  "playNext": "Lire ensuite",
+  "addToQueue": "Ajouter à la file d'attente",
+  "startMix": "Lancer un mix",
+  "mixOf": "Mix de {name}",
+  "goToAlbum": "Aller à l'album",
+  "goToArtist": "Aller à l'artiste",
+  "moreFor": "Plus pour {name}",
+  "previous": "Précédent",
+  "next": "Suivant",
+  "mute": "Couper le son",
+  "unmute": "Rétablir le son",
+  "volume": "Volume",
+  "position": "Position dans le morceau",
+  "closePlayer": "Fermer le lecteur de musique",
+  "sortBy": "Trier par",
+  "includeFeatured": "Inclure les artistes invités",
+  "clearGenre": "Afficher tous les genres",
+  "libraryCounts": "{songs} sur {albums}",
+  "tabs": {
+    "home": "Accueil",
+    "albums": "Albums",
+    "artists": "Artistes",
+    "songs": "Morceaux",
+    "genres": "Genres"
+  },
+  "sort": {
+    "title": "Titre",
+    "artist": "Artiste",
+    "added": "Ajouts récents",
+    "released": "Année de sortie",
+    "played": "Écoutés récemment",
+    "plays": "Les plus écoutés",
+    "random": "Aléatoire"
+  },
+  "repeat": {
+    "off": "Répétition désactivée",
+    "all": "Répétition de la file d'attente",
+    "one": "Répétition de ce morceau"
+  },
+  "queue": {
+    "title": "File d'attente",
+    "clear": "Vider « À suivre »",
+    "moveUp": "Monter {name}",
+    "moveDown": "Descendre {name}",
+    "remove": "Retirer {name} de la file d'attente"
+  },
+  "home": {
+    "recentlyPlayed": "Écoutés récemment",
+    "mostPlayed": "Vos plus écoutés",
+    "recentlyAdded": "Nouveautés de la bibliothèque",
+    "topArtists": "Vos artistes",
+    "rediscover": "À redécouvrir",
+    "rediscoverDesc": "Des morceaux que vous avez beaucoup écoutés, puis laissés de côté."
+  },
+  "empty": {
+    "title": "Pas encore de musique",
+    "admin": "Ajoutez une bibliothèque de type Musique dans Administration → Bibliothèques, en la faisant pointer vers un dossier d'albums. Les tags sont lus dans les fichiers ; les pochettes viennent des fichiers ou d'un cover.jpg placé à côté.",
+    "user": "Il n'y a pas encore de musique sur ce serveur, ou aucune n'est partagée avec vous."
+  },
+  "count": {
+    "songs": {
+      "one": "{value} morceau",
+      "other": "{value} morceaux"
+    },
+    "albums": {
+      "one": "{value} album",
+      "other": "{value} albums"
+    },
+    "plays": {
+      "one": "{value} écoute",
+      "other": "{value} écoutes"
+    }
+  },
+  "length": {
+    "minutes": {
+      "one": "{value} min",
+      "other": "{value} min"
+    },
+    "hours": "{hours} h {minutes} min"
+  },
+  "stats": {
+    "desc": "Morceaux, artistes et albums par nombre d'écoutes. Un morceau compte dès que la moitié, ou quatre minutes, a été écoutée.",
+    "time": "Temps d'écoute",
+    "plays": "Écoutes",
+    "songs": "Morceaux",
+    "artists": "Artistes",
+    "albums": "Albums",
+    "topSongs": "Top morceaux",
+    "topArtists": "Top artistes",
+    "topAlbums": "Top albums",
+    "topGenres": "Genres",
+    "onRepeat": "En boucle : {title}, {count}."
+  },
+  "recap": {
+    "kicker": "Votre bande-son",
+    "label": "de musique",
+    "plays": "{plays} sur {songs}.",
+    "onRepeat": "Un morceau que vous ne pouviez plus arrêter : {title}, {count} fois.",
+    "topSongs": "Vos morceaux phares",
+    "artistsKicker": "Dans vos enceintes",
+    "topArtist": "{artist} était votre artiste phare.",
+    "artistCount": {
+      "one": "{value} artiste en tout.",
+      "other": "{value} artistes en tout."
+    },
+    "topAlbum": "Album phare",
+    "summarySong": "Morceau phare"
+  }
+}

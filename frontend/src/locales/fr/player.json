@@ -57,7 +57,10 @@
       "P351": "Connexion au serveur perdue. Vérifiez votre réseau et appuyez sur Réessayer.",
       "P352": "Votre accès aux médias a expiré et n'a pas pu être renouvelé. Rechargez la page, ou déconnectez-vous puis reconnectez-vous.",
       "failed": "La lecture a échoué."
-    }
+    },
+    "speed": "Vitesse",
+    "burnIn": "incrustés",
+    "burnInHint": "Ces sous-titres sont des images, le serveur les incruste donc dans la vidéo. La lecture reprend au même endroit."
   },
   "pause": {
     "youreWatching": "Vous regardez",

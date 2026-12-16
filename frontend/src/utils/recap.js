@@ -196,5 +196,5 @@ export function persona(hours = []) {
 }
 
 export function hasPlay(report) {
-  return !!report && ((report.totals?.seconds || 0) > 0 || (report.totals?.pages || 0) > 0 || (report.totals?.finishes || 0) > 0);
+  return !!report && ((report.totals?.seconds || 0) > 0 || (report.totals?.pages || 0) > 0 || (report.totals?.finishes || 0) > 0 || (report.totals?.plays || 0) > 0);
 }

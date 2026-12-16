@@ -95,6 +95,10 @@
     "podcast": {
       "label": "Podcast",
       "desc": "I programmi che segui, scaricati come episodi"
+    },
+    "music": {
+      "label": "Musica",
+      "desc": "Album, artisti e brani"
     }
   },
   "format": {
