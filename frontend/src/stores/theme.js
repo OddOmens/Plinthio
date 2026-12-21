@@ -6,7 +6,9 @@ import { defineStore } from 'pinia';
 // Text size scales the root font size, and with it everything sized in rem: text, spacing
 // and controls together, like the browser's own zoom. The build emits pixel text sizes in
 // rem (postcss.config.js) so they follow too.
-export const TEXT_SIZES = { small: 87.5, default: 100, large: 112.5, xlarge: 125 };
+// Steps of one pixel of body text each way (16px root: 15, 16, 17, 18), so each size is a
+// nudge rather than a jump; browser zoom is there for anyone who needs more.
+export const TEXT_SIZES = { small: 93.75, default: 100, large: 106.25, xlarge: 112.5 };
 // 'system' follows the device's light or dark setting as it changes.
 export const THEME_MODES = ['system', 'light', 'dark'];
 // How many posters sit in a row (assets/main.css: --poster-cols).

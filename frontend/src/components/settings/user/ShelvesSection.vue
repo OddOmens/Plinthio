@@ -28,7 +28,7 @@
       :label="$t('settings.shelves.startOn.title')"
       :options="startupOptions"
       v-model="prefs.defaultView"
-      grid-class="grid grid-cols-2 sm:grid-cols-4 2xl:grid-cols-7 gap-2.5"
+      size="short"
     />
   </SettingsCard>
 

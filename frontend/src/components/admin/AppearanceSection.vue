@@ -22,7 +22,7 @@
           :options="languageOptions"
           :model-value="store.defaultLanguage"
           @update:model-value="setting.set({ defaultLanguage: $event })"
-          grid-class="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-2 2xl:grid-cols-4 gap-2.5"
+          size="short"
         />
       </SettingsCard>
 
@@ -48,7 +48,7 @@
           @update:model-value="setting.set({ [card.field]: $event })"
           @hover="hoverDefault(card, $event)"
           :swatches="card.swatches"
-          :grid-class="card.grid"
+          :size="card.size"
         />
       </SettingsCard>
 
@@ -136,7 +136,7 @@ const personalCards = computed(() => [
   {
     key: 'accentColor', field: 'accentTheme', title: t('appearance.cards.accent.title'), preview: 'shelf',
     desc: t('admin.appearance.cards.accent'),
-    options: ACCENT_OPTIONS, swatches: true, grid: 'grid grid-cols-4 sm:grid-cols-8 xl:grid-cols-4 2xl:grid-cols-8 gap-2.5'
+    options: ACCENT_OPTIONS, swatches: true, size: 'swatch'
   },
   { key: 'layoutMode', field: 'layoutMode', title: t('appearance.cards.layout.title'), preview: 'shelf', desc: t('appearance.cards.layout.desc'), options: LAYOUT_OPTIONS },
   { key: 'pageWidth', field: 'pageWidth', title: t('appearance.cards.pageWidth.title'), preview: 'shelf', desc: t('admin.appearance.cards.pageWidth'), options: PAGE_WIDTH_OPTIONS },

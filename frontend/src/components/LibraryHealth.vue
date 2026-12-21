@@ -13,13 +13,13 @@
 
     <p v-if="error" class="text-xs text-destructive bg-destructive/10 border border-destructive/30 rounded-lg px-3 py-2">{{ error }}</p>
 
-    <div v-if="loading && !report" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+    <div v-if="loading && !report" class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,8.5rem),1fr))] gap-3">
       <div v-for="n in 6" :key="n" class="h-20 rounded-xl bg-muted/50 animate-pulse" />
     </div>
 
     <template v-if="report">
       <!-- Summary tiles: each one jumps to its section -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,8.5rem),1fr))] gap-3">
         <a
           v-for="tile in tiles"
           :key="tile.key"

@@ -24,6 +24,9 @@ the admin update banner. Add entries under **Unreleased** as you go.
 - **Faster and slower listening:** audiobook speed now goes from 0.5× to 4×.
 - **Error codes** P115, P204–P206, P313, P314, P405, P406 and P508–P510 for the new features.
 
+### Fixed
+- **Text size.** Large and Extra large are gentler steps (17px and 18px text instead of 18px and 20px), and settings tiles, Stats, Admin → Health, Live TV and the library and activity lists no longer let words run out of their boxes at the bigger sizes.
+
 ## [1.14.0] - 2026-12-08
 
 ### Added

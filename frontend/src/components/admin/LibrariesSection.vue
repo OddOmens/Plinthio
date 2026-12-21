@@ -14,7 +14,7 @@
         <div class="w-10 h-10 rounded-lg bg-muted flex items-center justify-center flex-shrink-0">
           <component :is="libraryIcon(lib.type)" class="w-5 h-5 text-muted-foreground" />
         </div>
-        <div class="min-w-0 flex-1">
+        <div class="min-w-0 flex-1 basis-40">
           <p class="text-xs font-semibold text-foreground truncate flex items-center gap-2">
             {{ lib.name }}
             <span v-if="lib.kids_allowed" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-sky-500/15 text-sky-500"><Baby class="w-2.5 h-2.5" /> {{ $t('admin.libraries.kids') }}</span>

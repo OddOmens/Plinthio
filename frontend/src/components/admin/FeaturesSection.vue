@@ -58,7 +58,7 @@
       :options="autoAcceptOptions"
       :model-value="autoAccept"
       @update:model-value="setAutoAccept"
-      grid-class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"
+      size="wide"
     />
     <p class="field-hint mt-3">{{ $t('admin.features.requests.autoAccept.hint') }}</p>
 

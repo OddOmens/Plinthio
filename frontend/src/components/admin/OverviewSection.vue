@@ -6,9 +6,9 @@
     <div class="w-10 h-10 rounded-xl bg-muted flex items-center justify-center flex-shrink-0">
       <AppLogo class="w-5 h-5" />
     </div>
-    <div class="min-w-0 flex-1">
+    <div class="min-w-0 flex-1 basis-48">
       <p class="text-sm font-semibold text-foreground">Plinthio {{ updateInfo?.current || '…' }}</p>
-      <p class="text-xs text-muted-foreground mt-0.5">
+      <p class="text-xs text-muted-foreground mt-0.5 break-words">
         <template v-if="updateInfo && !updateInfo.enabled">{{ $t('admin.overview.checksOff') }}</template>
         <template v-else-if="updateInfo?.updateAvailable">
           <span class="text-primary font-medium">{{ $t('admin.overview.available', { version: updateInfo.latest }) }}</span>
