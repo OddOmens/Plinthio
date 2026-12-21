@@ -3,6 +3,7 @@ import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import { getDb } from '../config/database.js';
+import { config } from '../config/env.js';
 import { authenticateToken, requireAdmin, requireEditor } from '../middleware/auth.js';
 import { scanLibrary } from '../services/scanner.js';
 import { logger, oneLine, oneLineError } from '../services/logger.js';
@@ -21,20 +22,43 @@ export function resolveLibraryPath(inputPath) {
   let p = inputPath.trim();
   if (fs.existsSync(p)) return p;
 
-  // Map a host path like /media/<user>/Database... to /media
-  const hostMatch = p.match(/^\/media\/[^/]+\/Database\d*(\/.*)?$/i);
-  if (hostMatch) {
-    const relative = hostMatch[1] || '';
-    const containerPath = path.join('/media', relative);
-    if (fs.existsSync(containerPath)) return containerPath;
+  // Map a host path like /media/<user>/Database... to /media (Docker only)
+  if (config.mediaRoot === '/media') {
+    const hostMatch = p.match(/^\/media\/[^/]+\/Database\d*(\/.*)?$/i);
+    if (hostMatch) {
+      const relative = hostMatch[1] || '';
+      const containerPath = path.join('/media', relative);
+      if (fs.existsSync(containerPath)) return containerPath;
+    }
   }
 
-  // Also test prepending /media if user typed just "Books" or "/Books"
-  const mediaSub = path.join('/media', p.replace(/^\//, ''));
+  // A Windows path with a drive letter means exactly that place.
+  if (process.platform === 'win32' && /^[a-z]:/i.test(p)) return p;
+
+  // Also look under the media folder when the user typed just "Books" or "/Books"
+  const mediaSub = path.join(config.mediaRoot, p.replace(/^[\\/]+/, ''));
   if (fs.existsSync(mediaSub)) return mediaSub;
 
   return p;
 }
+
+// The picker's "computer" level on Windows, above the drive roots.
+export const DRIVES_DIR = ':drives';
+
+function windowsDrives() {
+  const drives = [];
+  // A: and B: are floppy letters; probing an empty one can stall.
+  for (let code = 67; code <= 90; code++) {
+    const root = `${String.fromCharCode(code)}:\\`;
+    try {
+      if (fs.statSync(root).isDirectory()) drives.push({ name: root.slice(0, 2), path: root });
+    } catch (e) { /* no such drive, or an empty card reader */ }
+  }
+  return drives;
+}
+
+// Folders a person never keeps media in, at the top of a Windows drive.
+const WINDOWS_SYSTEM_FOLDERS = new Set(['$recycle.bin', 'system volume information', 'recovery', 'config.msi', '$windows.~bt', '$windows.~ws']);
 
 // Restricted accounts get only libraries they can see something in, counted by what they can
 // see: a library's name and size reveal what's being kept from them.
@@ -57,21 +81,39 @@ router.get('/', handle(async (req, res) => {
 }));
 
 // Shared with the setup wizard's folder picker in auth.js.
+// currentDir is the folder shown, parentDir the one Up goes to (null at the top), and
+// separator what the picker joins a new folder name with.
 export function listMediaDirectories(dir) {
-  const targetDir = dir ? resolveLibraryPath(dir) : '/media';
-  if (!fs.existsSync(targetDir)) {
-    return { currentDir: targetDir, directories: [] };
+  const info = { separator: path.sep, mediaRoot: config.mediaRoot, install: config.install };
+  if (process.platform === 'win32' && dir === DRIVES_DIR) {
+    return { ...info, currentDir: DRIVES_DIR, parentDir: null, directories: windowsDrives() };
   }
 
-  const directories = fs.readdirSync(targetDir, { withFileTypes: true })
-    .filter(e => e.isDirectory() && !e.name.startsWith('.'))
+  const targetDir = dir ? resolveLibraryPath(dir) : config.mediaRoot;
+  const up = path.dirname(targetDir);
+  const parentDir = up !== targetDir ? up : (process.platform === 'win32' ? DRIVES_DIR : null);
+  if (!fs.existsSync(targetDir)) {
+    return { ...info, currentDir: targetDir, parentDir, directories: [] };
+  }
+
+  let entries;
+  try {
+    entries = fs.readdirSync(targetDir, { withFileTypes: true });
+  } catch (err) {
+    // A protected system folder: show it empty rather than failing the picker.
+    if (err.code === 'EPERM' || err.code === 'EACCES') return { ...info, currentDir: targetDir, parentDir, directories: [] };
+    throw err;
+  }
+  const directories = entries
+    .filter(e => e.isDirectory() && !e.name.startsWith('.')
+      && !(process.platform === 'win32' && (e.name.startsWith('$') || WINDOWS_SYSTEM_FOLDERS.has(e.name.toLowerCase()))))
     .map(e => ({
       name: e.name,
       path: path.join(targetDir, e.name)
     }))
     .sort((a, b) => a.name.localeCompare(b.name));
 
-  return { currentDir: targetDir, directories };
+  return { ...info, currentDir: targetDir, parentDir, directories };
 }
 
 router.get('/browse', requireAdmin, handle(async (req, res) => {
@@ -94,7 +136,9 @@ router.post('/', requireAdmin, async (req, res) => {
 
   if (!fs.existsSync(resolvedPath)) {
     return sendError(req, res, 'P200', {
-      message: `Directory not found: "${libPath}". In Docker, your media folder is mounted at "/media" (e.g., "/media/Books" or "/media/Manga").`
+      message: config.install === 'app'
+        ? `Directory not found: "${libPath}". Use the full path of a folder on this computer, or Browse to pick one.`
+        : `Directory not found: "${libPath}". In Docker, your media folder is mounted at "/media" (e.g., "/media/Books" or "/media/Manga").`
     });
   }
 

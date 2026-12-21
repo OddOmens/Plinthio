@@ -24,16 +24,22 @@ function fifo(name) {
 
 // The ffmpeg processes this test process has started and not yet lost — counted from the
 // process table, so an encoder the job map has forgotten about still shows up.
+// `ps -A -o` works with both Linux's and macOS's ps (macOS has no --ppid, and shows comm as a path).
 function ffmpegChildren() {
   try {
-    return execFileSync('ps', ['--ppid', String(process.pid), '-o', 'comm=,stat='], { encoding: 'utf8' })
+    return execFileSync('ps', ['-A', '-o', 'ppid=,stat=,comm='], { encoding: 'utf8' })
       .split('\n')
-      .filter((line) => /^ffmpeg\b/.test(line.trim()) && !/\bZ/.test(line.trim().split(/\s+/)[1] || ''))
+      .map((line) => line.trim().split(/\s+/))
+      .filter(([ppid, stat, ...comm]) => Number(ppid) === process.pid && !/Z/.test(stat || '')
+        && path.basename(comm.join(' ')) === 'ffmpeg')
       .length;
   } catch (e) {
-    return 0; // ps prints nothing and exits 1 when there are no children
+    return 0;
   }
 }
+
+// Named pipes (mkfifo) stand in for videos, which Windows doesn't have.
+const noFifos = process.platform === 'win32' && 'needs named pipes (mkfifo)';
 
 async function waitForChildren(count) {
   const deadline = Date.now() + 5000;
@@ -46,7 +52,7 @@ async function waitForChildren(count) {
 
 const start = (item, quality, userId) => getOrStartJob(item, fifo(`${item}-${quality}`), { mode: 'transcode', quality, userId });
 
-describe('video conversion limits', () => {
+describe('video conversion limits', { skip: noFifos }, () => {
   const items = ['a'.repeat(32), 'b'.repeat(32), 'c'.repeat(32), 'd'.repeat(32)];
 
   before(async () => {
@@ -78,7 +84,7 @@ describe('video conversion limits', () => {
   });
 });
 
-describe('parallel starts', () => {
+describe('parallel starts', { skip: noFifos }, () => {
   const ids = Array.from({ length: 12 }, (_, i) => String(i).padStart(2, '0').repeat(16));
   const stopAll = async () => {
     for (const item of [...ids, 'a'.repeat(32), 'b'.repeat(32), 'c'.repeat(32), 'd'.repeat(32)]) stopItemJobs(item);

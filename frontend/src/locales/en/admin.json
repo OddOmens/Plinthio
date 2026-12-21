@@ -351,7 +351,8 @@
       "whatsInIt": "What's in it",
       "adding": "Adding…",
       "addAndScan": "Add and scan",
-      "pickerTitle": "Choose the library folder"
+      "pickerTitle": "Choose the library folder",
+      "folderHintApp": "Any folder on this computer, for example {path}."
     },
     "scanResult": {
       "title": "Scanned {name}",
@@ -884,7 +885,8 @@
     "creators": {
       "one": "{number} creator",
       "other": "{number} creators"
-    }
+    },
+    "updateApp": "Install the new Plinthio Server app from the release notes page."
   },
   "playback": {
     "title": "Playback",
@@ -1262,6 +1264,7 @@
     "newFolderPlaceholder": "e.g. Plinthio Backups",
     "useNew": "Use new folder",
     "useThis": "Use this folder",
-    "couldNotOpen": "Couldn't open that folder"
+    "couldNotOpen": "Couldn't open that folder",
+    "thisComputer": "This computer"
   }
 }

@@ -182,8 +182,8 @@
         <div v-if="form.libraries.length === 0" class="border-2 border-dashed border-border rounded-2xl p-8 text-center text-muted-foreground">
           <Folder class="w-9 h-9 mx-auto mb-2 opacity-40" />
           <p class="text-sm font-medium">{{ $t('setup.libraries.empty') }}</p>
-          <I18nT keypath="setup.libraries.dockerHint" tag="p" class="text-xs mt-1">
-            <template #path><code class="font-mono">/media</code></template>
+          <I18nT :keypath="serverPaths.install === 'app' ? 'setup.libraries.appHint' : 'setup.libraries.dockerHint'" tag="p" class="text-xs mt-1">
+            <template #path><code class="font-mono">{{ serverPaths.install === 'app' ? serverPaths.example : '/media' }}</code></template>
           </I18nT>
           <button type="button" @click="addLibraryRow" class="mt-3 text-sm text-primary hover:underline font-medium">
             {{ $t('setup.libraries.addNow') }}
@@ -213,7 +213,7 @@
             </div>
             <div>
               <label class="block text-xs font-medium mb-1">{{ $t('setup.libraries.path') }}</label>
-              <input v-model="lib.path" type="text" placeholder="/media/yourname/Database1/Books" class="w-full h-10 bg-background border border-border rounded-lg px-3 text-sm font-mono focus:outline-none focus:ring-1 focus:ring-ring" />
+              <input v-model="lib.path" type="text" :placeholder="serverPaths.install === 'app' ? serverPaths.example : '/media/yourname/Database1/Books'" class="w-full h-10 bg-background border border-border rounded-lg px-3 text-sm font-mono focus:outline-none focus:ring-1 focus:ring-ring" />
             </div>
           </div>
         </div>
@@ -436,6 +436,17 @@ const router = useRouter();
 const authStore = useAuthStore();
 const themeStore = useThemeStore();
 const customizationStore = useCustomizationStore();
+
+// How the server was installed and where its media folder is: the Mac and Windows server app
+// takes any folder on the computer, Docker sees media under /media.
+const serverPaths = reactive({ install: 'docker', example: '' });
+api.get('/auth/setup/browse').then((res) => {
+  if (res.data?.install !== 'app') return;
+  const sep = res.data.separator || '/';
+  const root = String(res.data.mediaRoot || '');
+  serverPaths.install = 'app';
+  serverPaths.example = `${root.endsWith(sep) ? root.slice(0, -sep.length) : root}${sep}Books`;
+}).catch(() => { /* the Docker wording stays */ });
 
 const step = ref(1);
 const loading = ref(false);

@@ -39,6 +39,7 @@
     "dismissLabel": "关闭 {version} 更新提示",
     "dismissTitle": "在下个版本之前不再提示",
     "where": "在运行 Plinthio 的机器上，于 {file} 所在的文件夹中执行：",
-    "backup": "新版本启动前，你的数据库会自动备份到 {folder}。"
+    "backup": "新版本启动前，你的数据库会自动备份到 {folder}。",
+    "appHow": "从发布页面下载新的 Plinthio Server，直接覆盖安装。你的资料库和设置都会保留。"
   }
 }

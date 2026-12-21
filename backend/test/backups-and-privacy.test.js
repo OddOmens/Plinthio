@@ -161,7 +161,8 @@ describe('reading notes are private, and backups keep them', () => {
     assert.equal(on.body.copyServerKey, true);
     assert.equal((await copy()).status, 200);
     assert.equal(fs.readFileSync(secret, 'utf8'), 'secret-for-the-copy-test');
-    assert.equal(fs.statSync(secret).mode & 0o777, 0o600);
+    // Windows has no Unix permission bits; the copy is private through its folder's ACL there.
+    if (process.platform !== 'win32') assert.equal(fs.statSync(secret).mode & 0o777, 0o600);
 
     // Turned off again: the copy already there is
     // left alone and no longer refreshed, and the settings and the folder check both say so.
@@ -181,7 +182,7 @@ describe('reading notes are private, and backups keep them', () => {
     assert.equal((await getJson(server.baseUrl, '/settings/backup/config', adminToken)).body.serverKeyAtDestination, false);
   });
 
-  test("an unreachable destination doesn't stop the backup, and says why", async () => {
+  test("an unreachable destination doesn't stop the backup, and says why", { skip: process.platform === 'win32' && 'chmod cannot make a folder read-only on Windows' }, async () => {
     const { body: cfg } = await getJson(server.baseUrl, '/settings/backup/config', adminToken);
     fs.chmodSync(path.join(cfg.destination, 'database'), 0o555);
     fs.chmodSync(cfg.destination, 0o555);

@@ -72,6 +72,7 @@
     "addFolder": "Map toevoegen",
     "empty": "Nog geen mappen.",
     "dockerHint": "In Docker staan je media onder {path}.",
+    "appHint": "Kies een willekeurige map op deze computer, bijvoorbeeld {path}.",
     "addNow": "+ Nu een bibliotheekmap toevoegen",
     "name": "Naam van bibliotheek",
     "namePlaceholder": "bijv. Mijn luisterboeken",

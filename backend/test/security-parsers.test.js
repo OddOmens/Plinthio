@@ -237,7 +237,9 @@ Block =
   });
 });
 
-describe('7z archives: unpacking', () => {
+// The fake 7-Zip here is a shell script, which Windows can't run; the real 7-Zip suite
+// (security-parsers-7z.test.js) runs there instead.
+describe('7z archives: unpacking', { skip: process.platform === 'win32' && 'the fake 7-Zip is a shell script' }, () => {
   const cacheDir = path.join(config.cacheDir, 'archives');
   const leftovers = () => (fs.existsSync(cacheDir) ? fs.readdirSync(cacheDir) : []);
   const ranWith = () => fs.readFileSync(fakeLog, 'utf8').trim().split('\n').map((l) => JSON.parse(l));

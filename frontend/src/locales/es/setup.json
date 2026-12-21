@@ -48,6 +48,7 @@
     "addFolder": "Añadir carpeta",
     "empty": "Todavía no hay carpetas.",
     "dockerHint": "En Docker, tu contenido está en {path}.",
+    "appHint": "Elige cualquier carpeta de este equipo, por ejemplo {path}.",
     "addNow": "+ Añadir ahora una carpeta de biblioteca",
     "name": "Nombre de la biblioteca",
     "namePlaceholder": "p. ej. Mis audiolibros",

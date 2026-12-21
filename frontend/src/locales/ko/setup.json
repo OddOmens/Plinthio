@@ -48,6 +48,7 @@
     "addFolder": "폴더 추가",
     "empty": "아직 폴더가 없어요.",
     "dockerHint": "Docker에서는 미디어가 {path} 아래에 있어요.",
+    "appHint": "이 컴퓨터의 아무 폴더나 고르세요(예: {path}).",
     "addNow": "+ 지금 라이브러리 폴더 추가",
     "name": "라이브러리 이름",
     "namePlaceholder": "예: 내 오디오북",

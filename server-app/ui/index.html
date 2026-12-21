@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Plinthio Server</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <img src="logo.svg" alt="" width="44" height="44" />
+      <div>
+        <h1>Plinthio Server</h1>
+        <p class="muted" id="version"></p>
+      </div>
+    </header>
+
+    <section class="card status" id="status-card" data-state="starting">
+      <div class="status-line">
+        <span class="dot" aria-hidden="true"></span>
+        <strong id="state-text">Starting…</strong>
+      </div>
+      <p class="muted" id="message" hidden></p>
+      <button type="button" class="primary" id="open">Open Plinthio</button>
+    </section>
+
+    <section class="card">
+      <h2>Addresses</h2>
+      <dl>
+        <dt>On this computer</dt>
+        <dd><code id="local-url">—</code></dd>
+        <dt>On your other devices</dt>
+        <dd><code id="lan-url">—</code></dd>
+      </dl>
+      <p class="hint">Use the second address in the Plinthio apps for iPhone, iPad, Apple TV and Mac, or in any browser on your home network.</p>
+    </section>
+
+    <section class="card">
+      <h2>Settings</h2>
+      <label class="row">
+        <span>
+          Start when I log in
+          <small class="muted">Runs in the background, so your library is there whenever this computer is on.</small>
+        </span>
+        <input type="checkbox" id="autostart" role="switch" />
+      </label>
+      <form class="row" id="port-form">
+        <label for="port">Port</label>
+        <span class="port-field">
+          <input id="port" type="number" min="1024" max="65535" inputmode="numeric" />
+          <button type="submit" id="port-save">Change</button>
+        </span>
+      </form>
+      <p class="hint error" id="port-error" hidden></p>
+    </section>
+
+    <section class="card">
+      <h2>Data</h2>
+      <p class="muted small">Your database, covers and settings. Your media folders are only read, never changed.</p>
+      <p><code id="data-dir" class="wrap">—</code></p>
+      <div class="buttons">
+        <button type="button" id="data">Show data folder</button>
+        <button type="button" id="logs">Show log</button>
+        <button type="button" id="restart">Restart server</button>
+      </div>
+    </section>
+
+    <p class="hint center">Closing this window keeps the server running. Quit it from the <span id="where">menu bar</span> icon.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

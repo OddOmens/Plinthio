@@ -10,7 +10,7 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "nodemon src/index.js",
-    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "test": "node --test --test-concurrency=1 --import ./test/support/platform.js test/*.test.js",
     "docs:errors": "node scripts/gen-error-docs.js"
   },
   "dependencies": {

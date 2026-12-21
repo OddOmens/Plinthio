@@ -351,7 +351,8 @@
       "whatsInIt": "Wat erin staat",
       "adding": "Toevoegen…",
       "addAndScan": "Toevoegen en scannen",
-      "pickerTitle": "Kies de bibliotheekmap"
+      "pickerTitle": "Kies de bibliotheekmap",
+      "folderHintApp": "Elke map op deze computer, bijvoorbeeld {path}."
     },
     "scanResult": {
       "title": "{name} gescand",
@@ -884,7 +885,8 @@
     "creators": {
       "one": "{number} maker",
       "other": "{number} makers"
-    }
+    },
+    "updateApp": "Installeer de nieuwe Plinthio Server-app via de pagina met release-opmerkingen."
   },
   "playback": {
     "title": "Afspelen",
@@ -1262,6 +1264,7 @@
     "newFolderPlaceholder": "bijv. Plinthio Back-ups",
     "useNew": "Nieuwe map gebruiken",
     "useThis": "Deze map gebruiken",
-    "couldNotOpen": "Kon die map niet openen"
+    "couldNotOpen": "Kon die map niet openen",
+    "thisComputer": "Deze computer"
   }
 }

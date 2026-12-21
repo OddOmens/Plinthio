@@ -72,6 +72,7 @@
     "addFolder": "Aggiungi cartella",
     "empty": "Ancora nessuna cartella.",
     "dockerHint": "In Docker, i tuoi contenuti sono in {path}.",
+    "appHint": "Scegli qualsiasi cartella di questo computer, ad esempio {path}.",
     "addNow": "+ Aggiungi ora una cartella della libreria",
     "name": "Nome della libreria",
     "namePlaceholder": "es. I miei audiolibri",

@@ -4,7 +4,9 @@
 
 - A machine that runs Docker: a Linux box, NAS or mini PC, a Mac, or Windows with Docker
   Desktop. Images are published for x86-64 and ARM (Raspberry Pi 4/5, Apple Silicon, most NAS
-  boxes).
+  boxes). **On a Mac or Windows PC, the [Plinthio Server app](server-app.md) is easier:** no
+  Docker, and hardware transcoding and the home-network rules work there, which they can't
+  under Docker Desktop.
 - Your media in folders Docker can read. Plinthio never writes to your media folders. It
   only reads them.
 - Optional: a free [TMDB](https://www.themoviedb.org/settings/api) API key. It gives movies,

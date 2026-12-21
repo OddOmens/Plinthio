@@ -351,7 +351,8 @@
       "whatsInIt": "Qué contiene",
       "adding": "Añadiendo…",
       "addAndScan": "Añadir y escanear",
-      "pickerTitle": "Elige la carpeta de la biblioteca"
+      "pickerTitle": "Elige la carpeta de la biblioteca",
+      "folderHintApp": "Cualquier carpeta de este equipo, por ejemplo {path}."
     },
     "scanResult": {
       "title": "{name} escaneada",
@@ -884,7 +885,8 @@
     "creators": {
       "one": "{number} creador",
       "other": "{number} creadores"
-    }
+    },
+    "updateApp": "Instala la nueva app Plinthio Server desde la página de notas de la versión."
   },
   "playback": {
     "title": "Reproducción",
@@ -1262,6 +1264,7 @@
     "newFolderPlaceholder": "p. ej. Copias de Plinthio",
     "useNew": "Usar la carpeta nueva",
     "useThis": "Usar esta carpeta",
-    "couldNotOpen": "No se pudo abrir esa carpeta"
+    "couldNotOpen": "No se pudo abrir esa carpeta",
+    "thisComputer": "Este equipo"
   }
 }

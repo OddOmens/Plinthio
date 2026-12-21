@@ -468,6 +468,15 @@ function handleShutdown(servers) {
   };
   process.on('SIGTERM', () => shutdown('SIGTERM'));
   process.on('SIGINT', () => shutdown('SIGINT'));
+
+  // The Mac and Windows server app runs this process and keeps a pipe to its stdin open.
+  // Windows has no SIGTERM, so the app asks for a clean stop by closing the pipe; and if the
+  // app itself dies, the pipe closes too, so no orphaned server keeps holding the port.
+  if (process.env.PLINTHIO_INSTALL === 'app' && process.env.PLINTHIO_STOP_ON_STDIN_CLOSE === '1') {
+    process.stdin.on('end', () => shutdown('app closed'));
+    process.stdin.on('error', () => shutdown('app closed'));
+    process.stdin.resume();
+  }
 }
 
 // An unhandled rejection would otherwise crash the server; log it and keep serving.

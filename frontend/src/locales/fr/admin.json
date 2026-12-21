@@ -351,7 +351,8 @@
       "whatsInIt": "Contenu",
       "adding": "Ajout…",
       "addAndScan": "Ajouter et analyser",
-      "pickerTitle": "Choisir le dossier de la bibliothèque"
+      "pickerTitle": "Choisir le dossier de la bibliothèque",
+      "folderHintApp": "N’importe quel dossier de cet ordinateur, par exemple {path}."
     },
     "scanResult": {
       "title": "{name} analysée",
@@ -884,7 +885,8 @@
     "creators": {
       "one": "{number} créateur",
       "other": "{number} créateurs"
-    }
+    },
+    "updateApp": "Installez la nouvelle app Plinthio Server depuis la page des notes de version."
   },
   "playback": {
     "title": "Lecture",
@@ -1262,6 +1264,7 @@
     "newFolderPlaceholder": "ex. Sauvegardes Plinthio",
     "useNew": "Utiliser le nouveau dossier",
     "useThis": "Utiliser ce dossier",
-    "couldNotOpen": "Impossible d'ouvrir ce dossier"
+    "couldNotOpen": "Impossible d'ouvrir ce dossier",
+    "thisComputer": "Cet ordinateur"
   }
 }

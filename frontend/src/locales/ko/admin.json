@@ -349,7 +349,8 @@
       "whatsInIt": "콘텐츠 종류",
       "adding": "추가 중…",
       "addAndScan": "추가 후 스캔",
-      "pickerTitle": "라이브러리 폴더 선택"
+      "pickerTitle": "라이브러리 폴더 선택",
+      "folderHintApp": "이 컴퓨터의 아무 폴더나 됩니다(예: {path})."
     },
     "scanResult": {
       "title": "{name} 스캔 완료",
@@ -864,7 +865,8 @@
     },
     "creators": {
       "other": "제작자 {number}명"
-    }
+    },
+    "updateApp": "릴리스 노트 페이지에서 새 Plinthio Server 앱을 설치하세요."
   },
   "playback": {
     "title": "재생",
@@ -1224,6 +1226,7 @@
     "newFolderPlaceholder": "예: Plinthio Backups",
     "useNew": "새 폴더 사용",
     "useThis": "이 폴더 사용",
-    "couldNotOpen": "그 폴더를 열 수 없어요"
+    "couldNotOpen": "그 폴더를 열 수 없어요",
+    "thisComputer": "이 컴퓨터"
   }
 }

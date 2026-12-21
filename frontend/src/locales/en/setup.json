@@ -48,6 +48,7 @@
     "addFolder": "Add folder",
     "empty": "No folders yet.",
     "dockerHint": "In Docker, your media is under {path}.",
+    "appHint": "Pick any folder on this computer, for example {path}.",
     "addNow": "+ Add a library folder now",
     "name": "Library name",
     "namePlaceholder": "e.g. My Audiobooks",

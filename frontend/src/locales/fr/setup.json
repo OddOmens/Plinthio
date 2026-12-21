@@ -48,6 +48,7 @@
     "addFolder": "Ajouter un dossier",
     "empty": "Aucun dossier pour l'instant.",
     "dockerHint": "Avec Docker, vos médias se trouvent sous {path}.",
+    "appHint": "Choisissez n’importe quel dossier de cet ordinateur, par exemple {path}.",
     "addNow": "+ Ajouter un dossier de bibliothèque",
     "name": "Nom de la bibliothèque",
     "namePlaceholder": "ex. Mes livres audio",
