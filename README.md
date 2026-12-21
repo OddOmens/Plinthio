@@ -9,8 +9,12 @@
 [![Node.js](https://img.shields.io/badge/Node.js-v24-green?logo=node.js)](https://nodejs.org)
 [![Release](https://img.shields.io/github/v/release/OddOmens/Plinthio)](https://github.com/OddOmens/Plinthio/releases/latest)
 [![Vue 3](https://img.shields.io/badge/Vue.js-3.5-4FC08D?logo=vuedotjs&logoColor=white)](https://vuejs.org)
+[![Download on the App Store](https://img.shields.io/badge/App_Store-iPhone_·_iPad_·_Mac_·_Apple_TV-0D96F6?logo=apple&logoColor=white)](https://apps.apple.com/us/app/plinthio-media-viewer/id6821776680)
 
-**Plinthio brings everything together in a single Docker container with an installable, mobile-first Progressive Web App (PWA).**
+**Plinthio brings everything together in a single Docker container with an installable, mobile-first Progressive Web App (PWA)**, plus free native apps for
+[iPhone, iPad, Mac and Apple TV](https://apps.apple.com/us/app/plinthio-media-viewer/id6821776680).
+
+<p align="center"><img src="docs/screenshots/home.webp" alt="Plinthio's Home page: Continue Watching with Metropolis, The Beverly Hillbillies and Sintel, and a Continue row of audiobooks, books and a comic" width="100%" /></p>
 
 ## 💭 Why I wanted this
 
@@ -24,6 +28,46 @@ make it highly customizable for the person using it.
 
 Is it perfect? By no means. It's a passion project, one I wanted to exist, and I'm sharing it
 in case others want to explore it too.
+
+---
+
+## 📸 Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/movie.webp" alt="A movie's title page with backdrop, poster, TMDB rating, progress and details" /><br /><sub><b>Title pages</b> with artwork, cast and crew, ratings and where you left off</sub></td>
+    <td width="50%"><img src="docs/screenshots/movies.webp" alt="The Movies shelf: a grid of film posters" /><br /><sub><b>Movies and shows</b>, one shelf model for every kind of media</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/books.webp" alt="The Books shelf: a grid of book covers with reading progress" /><br /><sub><b>Books</b> with progress, finished badges and creator, folder or custom views</sub></td>
+    <td width="50%"><img src="docs/screenshots/book-reader.webp" alt="The EPUB reader showing two columns of Pride and Prejudice" /><br /><sub><b>EPUB reader</b>: paged or scrolling, fonts, themes, search, bookmarks and notes</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/screenshots/comic-reader.webp" alt="The comic reader showing a Little Nemo in Slumberland Sunday page" /><br /><sub><b>Comic and manga reader</b>: right-to-left, left-to-right or webtoon scrolling, single or double pages</sub></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/screenshots/phone-home.webp" alt="Plinthio's Home page on a phone" width="30%" />&nbsp;
+  <img src="docs/screenshots/phone-player.webp" alt="The audiobook player on a phone, with chapters, speed and sleep timer" width="30%" />&nbsp;
+  <img src="docs/screenshots/phone-comic.webp" alt="The comic reader on a phone" width="30%" />
+</p>
+<p align="center"><sub>The installable web app on a phone: Home, the audiobook player and the comic reader.</sub></p>
+
+<sub>The demo library uses public-domain and openly licensed works: films and shows with artwork from TMDB,
+<i>Little Nemo in Slumberland</i> by Winsor McCay (1905–1906, via Wikimedia Commons), and book covers drawn for the demo.</sub>
+
+---
+
+## 📱 Apps
+
+| | |
+| --- | --- |
+| **iPhone, iPad, Mac and Apple TV** | [**Plinthio: Media Viewer**](https://apps.apple.com/us/app/plinthio-media-viewer/id6821776680) on the App Store, free. A native player for movies, shows, comics, manga, books and audiobooks: sign in to your Plinthio server, download for offline, and use family controls. A TV signs in with a code, no password typing. Needs iOS, iPadOS, macOS (Apple silicon) or tvOS 27 or later; it also runs on Apple Vision Pro. |
+| **Any phone, tablet or computer** | The installable web app (PWA) your server serves at `http://<your-server>:8088`: open it in a browser and use **Add to Home Screen** or **Install**. |
+| **E-readers and reading apps** | Kobo, KOReader, Mihon and any OPDS reader, see [Apps and sync](#-apps-and-sync) below. |
+
+<p><a href="https://apps.apple.com/us/app/plinthio-media-viewer/id6821776680"><img src="https://img.shields.io/badge/Download_on_the-App_Store-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Download on the App Store" height="40" /></a></p>
 
 ---
 
@@ -64,8 +108,11 @@ troubleshooting and the API in depth.
 
 ### 👪 Accounts
 * Admin / editor / viewer roles, enforced server-side. Content limits (Everyone/Teen/Mature, unrated on or off), **Kids Mode** (only what's been made kids-safe), expiring guest accounts, activity and sign-in history.
+* **Hide a series or an author** just for yourself, without touching anyone else's shelves.
+* **Recap and Stats:** hours watched and listened, reading time and pages, every title finished, on a dashboard you can arrange, plus a full play history.
 
 ### 📱 Apps and sync
+* Native **[iPhone, iPad, Mac and Apple TV app](https://apps.apple.com/us/app/plinthio-media-viewer/id6821776680)**, free on the App Store; TVs sign in with a code instead of a password.
 * Installable **PWA** with **offline downloads** for books, comics, PDFs and audiobooks.
 * **Mihon** (Komga extension + tracker), **KOReader** progress sync, and **OPDS** readers — all signing in with a per-app API key.
 * **Kobo sync** with no cable or Kobo account, **Hardcover** sync, Goodreads and StoryGraph **CSV import and export**, and a yearly **reading goal**.
