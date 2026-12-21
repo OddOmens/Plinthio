@@ -80,7 +80,9 @@ jobs:
           - { os: macos-15, name: macOS, bundles: 'app,dmg' }
           - { os: windows-latest, name: Windows, bundles: nsis }
     env:
-      APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+      # Not APPLE_SIGNING_IDENTITY itself: Tauri reads that, and an empty one (no secret) would
+      # replace the ad hoc identity in tauri.conf.json instead of falling back to it.
+      SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -117,7 +119,7 @@ jobs:
         run: node server-app/scripts/prepare-bundle.mjs
 
       - name: Import the Developer ID certificate (macOS, when set up)
-        if: runner.os == 'macOS' && env.APPLE_SIGNING_IDENTITY != ''
+        if: runner.os == 'macOS' && env.SIGNING_IDENTITY != ''
         env:
           APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
           APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
@@ -134,7 +136,7 @@ jobs:
           rm "$RUNNER_TEMP/cert.p12"
 
       - name: Sign the bundled programs (macOS, when set up)
-        if: runner.os == 'macOS' && env.APPLE_SIGNING_IDENTITY != ''
+        if: runner.os == 'macOS' && env.SIGNING_IDENTITY != ''
         # Notarization needs every program and library inside the app signed with the
         # Developer ID and the hardened runtime. Node also needs JIT and to load the native
         # modules (sqlite3, sharp), which are signed with the same identity.
@@ -143,9 +145,9 @@ jobs:
             while IFS= read -r -d '' f; do
               if file "$f" | grep -q 'Mach-O'; then
                 if [ "$(basename "$f")" = node ] && [ "$(basename "$(dirname "$f")")" = node ]; then
-                  codesign --force --timestamp --options runtime --entitlements server-app/src-tauri/node.entitlements --sign "$APPLE_SIGNING_IDENTITY" "$f"
+                  codesign --force --timestamp --options runtime --entitlements server-app/src-tauri/node.entitlements --sign "$SIGNING_IDENTITY" "$f"
                 else
-                  codesign --force --timestamp --options runtime --sign "$APPLE_SIGNING_IDENTITY" "$f"
+                  codesign --force --timestamp --options runtime --sign "$SIGNING_IDENTITY" "$f"
                 fi
               fi
             done
@@ -156,7 +158,10 @@ jobs:
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-        run: npm ci && npx tauri build --bundles ${{ matrix.bundles }}
+        shell: bash
+        run: |
+          if [ -n "$SIGNING_IDENTITY" ]; then export APPLE_SIGNING_IDENTITY="$SIGNING_IDENTITY"; fi
+          npm ci && npx tauri build --bundles ${{ matrix.bundles }}
 
       - name: Install it and run the smoke test (macOS)
         if: runner.os == 'macOS'
