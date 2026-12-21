@@ -245,6 +245,7 @@ fn resolve_paths(app: &AppHandle, data_dir: PathBuf, log_dir: PathBuf) -> tauri:
         data_dir,
         log_dir,
         media_root: app.path().home_dir()?,
+        tmdb_key_file: res.join("builtin-tmdb-key"),
     })
 }
 

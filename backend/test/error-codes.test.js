@@ -45,7 +45,8 @@ describe('error code catalog', () => {
   });
 
   test('docs/error-codes.md is up to date (run `npm run docs:errors`)', () => {
-    const committed = fs.readFileSync(path.join(repoRoot, 'docs/error-codes.md'), 'utf8');
+    // A Windows checkout may turn the line endings into CRLF; the text is what matters.
+    const committed = fs.readFileSync(path.join(repoRoot, 'docs/error-codes.md'), 'utf8').replace(/\r\n/g, '\n');
     assert.equal(committed, renderErrorDocs());
   });
 });
@@ -144,7 +145,7 @@ describe('error responses carry codes', () => {
     assert.equal(body.code, 'P200');
   });
 
-  test('unreadable library folder → P202', { skip: process.getuid?.() === 0 && 'root can read anything' }, async () => {
+  test('unreadable library folder → P202', { skip: (process.getuid?.() === 0 && 'root can read anything') || (process.platform === 'win32' && 'chmod cannot lock a folder on Windows') }, async () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'plinthio-locked-'));
     const db = await open({ filename: path.join(server.dataDir, 'plinthio.sqlite'), driver: sqlite3.Database });
     await db.run('PRAGMA busy_timeout = 5000');

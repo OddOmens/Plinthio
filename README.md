@@ -93,7 +93,7 @@ troubleshooting and the API in depth.
 * **Podcasts:** follow a show by its feed, and new episodes download into a podcasts library.
 
 ### 🎬 Movies, shows and anime
-* **Direct play** whenever the browser can (including HEVC on Chrome, Edge and Safari), **direct stream** (video copied, audio converted) for MKV and surround audio, and **transcoding** only when needed — on Intel QuickSync/VAAPI or NVIDIA NVENC when available. HLS with real seeking, adaptive quality, audio track switching, embedded and sidecar subtitles.
+* **Direct play** whenever the browser can (including HEVC on Chrome, Edge and Safari), **direct stream** (video copied, audio converted) for MKV and surround audio, and **transcoding** only when needed — on Intel QuickSync/VAAPI, NVIDIA NVENC, AMD AMF or Apple VideoToolbox when available. HLS with real seeking, adaptive quality, audio track switching, embedded and sidecar subtitles.
 * Title pages with cast & crew, seasons with episode stills, movie collections (with the films you don't have, requestable), and extras (trailers, featurettes) kept off the shelf.
 * **Skip buttons** with per-person amounts (5 s to 5 min), **pause screens** (Details, Cinematic with TMDB facts, Bedtime clock), scrub previews, skip intro/credits, up-next, Chromecast and AirPlay.
 * **Watch parties:** watch together from different places, in sync, with chat.
@@ -119,6 +119,7 @@ troubleshooting and the API in depth.
 
 ### 🛠️ Running it
 * One container, SQLite, no other services. x86-64 and ARM images, semantic versioning, an update banner, and an automatic database backup before every upgrade.
+* Or no container at all: the **Plinthio Server** app runs it on a Mac or Windows PC from the menu bar or system tray.
 * Error codes (P###) on every error, documented in [docs/error-codes.md](docs/error-codes.md).
 * Everything the app does is a REST API you can script against with an API key: [docs/api.md](docs/api.md).
 * Customise the server name, accent colour, layout, sign-in notice and CSS from the UI: [docs/configuration.md](docs/configuration.md).
@@ -150,7 +151,16 @@ Plinthio is built for trusted-network self-hosting (your home, and people you in
 
 ---
 
-## 🚀 Install (Docker)
+## 🚀 Install
+
+### On a Mac or Windows PC
+
+Download **Plinthio Server** from the [latest release](https://github.com/OddOmens/Plinthio/releases/latest)
+(`…-macOS.dmg` for Apple silicon Macs, `…-Windows-setup.exe` for Windows 10/11), install it and open
+it. It runs the server from the menu bar or system tray and opens the setup wizard in your browser,
+with no Docker or command line needed. Details: [docs/server-app.md](docs/server-app.md).
+
+### With Docker (Linux, NAS, or any computer with Docker)
 
 You only need Docker, no need to clone the repo. The image is
 `ghcr.io/oddomens/plinthio`, published for x86-64 and ARM (Raspberry Pi 4/5, Apple Silicon,

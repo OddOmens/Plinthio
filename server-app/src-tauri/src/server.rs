@@ -51,6 +51,8 @@ pub struct Paths {
     pub data_dir: PathBuf,
     pub log_dir: PathBuf,
     pub media_root: PathBuf,
+    /// The release build's built-in TMDB key file, if it has one.
+    pub tmdb_key_file: PathBuf,
 }
 
 enum Control {
@@ -320,6 +322,11 @@ fn spawn(paths: &Paths, port: u16) -> Result<Child, String> {
         .stderr(Stdio::from(err));
     if let Some(converter) = calibre() {
         cmd.env("EBOOK_CONVERT_PATH", converter);
+    }
+    if let Ok(key) = fs::read_to_string(&paths.tmdb_key_file) {
+        if !key.trim().is_empty() {
+            cmd.env("PLINTHIO_BUILTIN_TMDB_KEY", key.trim());
+        }
     }
     #[cfg(windows)]
     {

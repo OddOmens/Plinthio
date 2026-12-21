@@ -516,8 +516,15 @@ async function replaceOriginal(db, row) {
     const why = { readonly: 'the media folder is read-only', link: 'it is a link to a file elsewhere', exists: 'another file already has that name' }[reason] || reason;
     logger.warn('media', `Could not replace "${item.title}" with its converted copy: ${why}`);
   };
-  // Links aren't replaced; the copy keeps being served from compat.
-  if (file.realPath !== original) return giveUp('link');
+  // Links aren't replaced; the copy keeps being served from compat. Only the file itself
+  // counts: a library under a linked folder (macOS's /var is /private/var) is replaced in place.
+  let linked;
+  try {
+    linked = fs.lstatSync(original).isSymbolicLink();
+  } catch {
+    return;
+  }
+  if (linked) return giveUp('link');
 
   const dir = path.dirname(original);
   const base = path.basename(original, path.extname(original));

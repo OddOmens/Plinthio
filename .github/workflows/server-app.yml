@@ -36,6 +36,7 @@ jobs:
   backend-tests:
     name: Backend tests (${{ matrix.name }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
     permissions:
       contents: read
     strategy:
@@ -69,6 +70,7 @@ jobs:
   build:
     name: Build and test (${{ matrix.name }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
     permissions:
       contents: read
     strategy:
@@ -109,6 +111,9 @@ jobs:
         run: npm ci && npm run build
 
       - name: Bundle Node, the server and the media tools
+        timeout-minutes: 25
+        env:
+          TMDB_BUILTIN_KEY: ${{ secrets.TMDB_BUILTIN_KEY }}
         run: node server-app/scripts/prepare-bundle.mjs
 
       - name: Import the Developer ID certificate (macOS, when set up)
@@ -155,6 +160,7 @@ jobs:
 
       - name: Install it and run the smoke test (macOS)
         if: runner.os == 'macOS'
+        timeout-minutes: 20
         run: |
           DMG=$(ls server-app/src-tauri/target/release/bundle/dmg/*.dmg | head -1)
           MOUNT=$(hdiutil attach -nobrowse -readonly "$DMG" | awk -F'\t' '/\/Volumes\//{print $NF}')
@@ -166,6 +172,7 @@ jobs:
 
       - name: Install it and run the smoke test (Windows)
         if: runner.os == 'Windows'
+        timeout-minutes: 20
         shell: pwsh
         run: |
           $installer = Get-ChildItem server-app/src-tauri/target/release/bundle/nsis/*-setup.exe | Select-Object -First 1

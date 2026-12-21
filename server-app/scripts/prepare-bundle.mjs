@@ -142,6 +142,10 @@ function bundleServer() {
   fs.rmSync(path.join(backend, 'node_modules', '.bin'), { recursive: true, force: true });
   copy(dist, path.join(out, 'app', 'frontend', 'dist'));
   copy(path.join(repo, 'LICENSE'), path.join(out, 'LICENSE.txt'));
+  // Release builds carry the same built-in TMDB key as the Docker image (TMDB_BUILTIN_KEY, a
+  // CI secret; see RELEASING.md). Like the image's, anyone with the app can read it.
+  const tmdb = (process.env.TMDB_BUILTIN_KEY || '').trim();
+  if (tmdb) fs.writeFileSync(path.join(out, 'builtin-tmdb-key'), tmdb);
   copy(path.join(repo, 'THIRD_PARTY_NOTICES.md'), path.join(out, 'THIRD_PARTY_NOTICES.md'));
 }
 
@@ -169,29 +173,77 @@ async function bundleTools() {
     + 'licensed under the GNU General Public License version 3. Source: https://github.com/jellyfin/jellyfin-ffmpeg\n');
 }
 
-// There is no portable poppler for macOS, so take Homebrew's and make it self-contained:
-// dylibbundler copies the libraries it needs into tools/lib and points the programs at them.
+// There is no portable poppler for macOS, so take Homebrew's and make it self-contained: copy
+// every non-system library it loads (and theirs, recursively) into tools/lib, and point the
+// programs and libraries at those copies. Done here with otool and install_name_tool rather
+// than a helper, so nothing can stop and wait for an answer in CI.
 function bundleMacPoppler() {
   const brew = ['/opt/homebrew/bin/brew', '/usr/local/bin/brew'].find((p) => fs.existsSync(p));
   if (!brew) throw new Error('Homebrew is needed on macOS to bundle poppler');
-  run(brew, ['install', '--quiet', 'poppler', 'dylibbundler']);
+  run(brew, ['install', '--quiet', 'poppler'], { env: { ...process.env, HOMEBREW_NO_AUTO_UPDATE: '1', HOMEBREW_NO_INSTALL_CLEANUP: '1' }, stdio: ['ignore', 'inherit', 'inherit'] });
   const prefix = execFileSync(brew, ['--prefix'], { encoding: 'utf8' }).trim();
   const bin = path.join(out, 'tools', 'bin');
-  for (const prog of ['pdfinfo', 'pdftoppm']) copy(path.join(prefix, 'bin', prog), path.join(bin, prog));
   const lib = path.join(out, 'tools', 'lib');
   fs.mkdirSync(lib, { recursive: true });
-  run(path.join(prefix, 'bin', 'dylibbundler'), [
-    '-of', '-cd', '-b',
-    '-x', path.join(bin, 'pdfinfo'), '-x', path.join(bin, 'pdftoppm'),
-    '-d', lib, '-p', '@executable_path/../lib/'
-  ]);
-  // Rewriting load paths breaks the signatures; Apple silicon refuses to run unsigned code,
-  // so sign everything again (ad hoc here; a Developer ID signs over this when releasing).
-  for (const f of [...fs.readdirSync(lib).map((n) => path.join(lib, n)), path.join(bin, 'pdfinfo'), path.join(bin, 'pdftoppm')]) {
-    run('codesign', ['--force', '--sign', '-', f]);
+
+  const isSystem = (dep) => dep.startsWith('/usr/lib/') || dep.startsWith('/System/');
+  const deps = (file) => execFileSync('otool', ['-L', file], { encoding: 'utf8' })
+    .split('\n').slice(1).map((l) => l.trim().split(' (')[0]).filter(Boolean);
+  // Where a load command points: absolute, or @loader_path/@rpath relative to the real file.
+  const locate = (dep, from) => {
+    if (dep.startsWith('/')) return dep;
+    const name = dep.replace(/^@(rpath|loader_path|executable_path)\//, '');
+    for (const dir of [path.dirname(fs.realpathSync(from)), path.join(prefix, 'lib')]) {
+      const candidate = path.join(dir, name);
+      if (fs.existsSync(candidate)) return candidate;
+    }
+    throw new Error(`cannot find ${dep} (needed by ${from})`);
+  };
+
+  const copied = new Map(); // real source path -> bundled file name
+  const programs = ['pdfinfo', 'pdftoppm'].map((prog) => {
+    const target = path.join(bin, prog);
+    copy(path.join(prefix, 'bin', prog), target);
+    return { file: target, source: path.join(prefix, 'bin', prog), isProgram: true };
+  });
+  const queue = [...programs];
+  const fixups = [];
+  while (queue.length) {
+    const item = queue.shift();
+    const changes = [];
+    for (const dep of deps(item.source)) {
+      if (isSystem(dep)) continue;
+      const real = fs.realpathSync(locate(dep, item.source));
+      // A library's first otool line is its own id.
+      if (!item.isProgram && path.basename(real) === path.basename(item.source) && real === fs.realpathSync(item.source)) continue;
+      const name = path.basename(real);
+      if (!copied.has(real)) {
+        copied.set(real, name);
+        const dest = path.join(lib, name);
+        copy(real, dest);
+        fs.chmodSync(dest, 0o755);
+        queue.push({ file: dest, source: real, isProgram: false });
+      }
+      changes.push([dep, item.isProgram ? `@executable_path/../lib/${name}` : `@loader_path/${name}`]);
+    }
+    fixups.push({ ...item, changes });
   }
-  const cellar = execFileSync(brew, ['--prefix', 'poppler'], { encoding: 'utf8' }).trim();
-  const license = path.join(cellar, 'COPYING');
+  for (const { file, changes, isProgram } of fixups) {
+    const args = [];
+    if (!isProgram) args.push('-id', `@loader_path/${path.basename(file)}`);
+    for (const [from, to] of changes) args.push('-change', from, to);
+    if (args.length) execFileSync('install_name_tool', [...args, file], { stdio: ['ignore', 'ignore', 'inherit'] });
+  }
+  // Rewriting load paths breaks signatures, and Apple silicon refuses unsigned code: sign
+  // again, ad hoc here (a Developer ID signs over this when releasing).
+  for (const { file } of fixups) execFileSync('codesign', ['--force', '--sign', '-', file], { stdio: 'ignore' });
+  log(`poppler: ${copied.size} libraries bundled`);
+  // Nothing may still point outside the bundle.
+  for (const { file } of fixups) {
+    const outside = deps(file).filter((d) => !isSystem(d) && !d.startsWith('@'));
+    if (outside.length) throw new Error(`${path.basename(file)} still loads ${outside.join(', ')}`);
+  }
+  const license = path.join(execFileSync(brew, ['--prefix', 'poppler'], { encoding: 'utf8' }).trim(), 'COPYING');
   if (fs.existsSync(license)) copy(license, path.join(out, 'tools', 'licenses', 'poppler.txt'));
 }
 
