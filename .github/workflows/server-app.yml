@@ -80,9 +80,10 @@ jobs:
           - { os: macos-15, name: macOS, bundles: 'app,dmg' }
           - { os: windows-latest, name: Windows, bundles: nsis }
     env:
-      # Not APPLE_SIGNING_IDENTITY itself: Tauri reads that, and an empty one (no secret) would
-      # replace the ad hoc identity in tauri.conf.json instead of falling back to it.
-      SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+      # Whether the Mac app can be signed with the Developer ID and notarized (secrets in
+      # RELEASING.md). The secrets themselves are only handed to the steps that use them.
+      HAS_APPLE_CERT: ${{ secrets.APPLE_CERTIFICATE != '' && 'yes' || '' }}
+      HAS_NOTARY_KEY: ${{ secrets.APPLE_API_KEY_P8 != '' && 'yes' || '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -119,7 +120,7 @@ jobs:
         run: node server-app/scripts/prepare-bundle.mjs
 
       - name: Import the Developer ID certificate (macOS, when set up)
-        if: runner.os == 'macOS' && env.SIGNING_IDENTITY != ''
+        if: runner.os == 'macOS' && env.HAS_APPLE_CERT == 'yes'
         env:
           APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
           APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
@@ -134,9 +135,20 @@ jobs:
           security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
           security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
           rm "$RUNNER_TEMP/cert.p12"
+          # The identity ("Developer ID Application: Name (TEAMID)") is read from the
+          # certificate, so it needs no secret of its own. It isn't secret: it's in every
+          # signed app. An App Store ("Apple Distribution") certificate can't sign downloads.
+          IDENTITY=$(security find-identity -v -p codesigning "$KEYCHAIN" | sed -n 's/.*"\(Developer ID Application: .*\)"/\1/p' | head -1)
+          if [ -z "$IDENTITY" ]; then
+            echo "::error::APPLE_CERTIFICATE is not a Developer ID Application certificate. Found:"
+            security find-identity -v -p codesigning "$KEYCHAIN"
+            exit 1
+          fi
+          echo "Signing as: $IDENTITY"
+          echo "SIGNING_IDENTITY=$IDENTITY" >> "$GITHUB_ENV"
 
       - name: Sign the bundled programs (macOS, when set up)
-        if: runner.os == 'macOS' && env.SIGNING_IDENTITY != ''
+        if: runner.os == 'macOS' && env.HAS_APPLE_CERT == 'yes'
         # Notarization needs every program and library inside the app signed with the
         # Developer ID and the hardened runtime. Node also needs JIT and to load the native
         # modules (sqlite3, sharp), which are signed with the same identity.
@@ -155,18 +167,22 @@ jobs:
       - name: Build the app
         working-directory: server-app
         env:
-          NOTARY_ID: ${{ secrets.APPLE_ID }}
-          NOTARY_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
-          NOTARY_TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          NOTARY_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          NOTARY_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          NOTARY_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
         shell: bash
-        # Tauri signs and notarizes when these are set, even to empty strings, so only set them
-        # when the secrets exist.
+        # Tauri signs and notarizes when its APPLE_* variables are set, even to empty strings,
+        # so they're only set when the secrets exist. Notarization uses an App Store Connect
+        # API key, not an Apple ID: it can only do developer tasks and can be revoked alone.
         run: |
           if [ -n "$SIGNING_IDENTITY" ]; then export APPLE_SIGNING_IDENTITY="$SIGNING_IDENTITY"; fi
-          if [ -n "$NOTARY_ID" ] && [ -n "$NOTARY_PASSWORD" ] && [ -n "$NOTARY_TEAM" ]; then
-            export APPLE_ID="$NOTARY_ID" APPLE_PASSWORD="$NOTARY_PASSWORD" APPLE_TEAM_ID="$NOTARY_TEAM"
+          if [ -n "$SIGNING_IDENTITY" ] && [ -n "$NOTARY_ISSUER" ] && [ -n "$NOTARY_KEY_ID" ] && [ -n "$NOTARY_KEY_P8" ]; then
+            KEY_FILE="$RUNNER_TEMP/AuthKey_$NOTARY_KEY_ID.p8"
+            printf '%s\n' "$NOTARY_KEY_P8" > "$KEY_FILE"
+            export APPLE_API_ISSUER="$NOTARY_ISSUER" APPLE_API_KEY="$NOTARY_KEY_ID" APPLE_API_KEY_PATH="$KEY_FILE"
           fi
           npm ci && npx tauri build --bundles ${{ matrix.bundles }}
+          rm -f "$RUNNER_TEMP"/AuthKey_*.p8
 
       - name: Install it and run the smoke test (macOS)
         if: runner.os == 'macOS'
@@ -177,6 +193,11 @@ jobs:
           cp -R "$MOUNT/Plinthio Server.app" /Applications/
           hdiutil detach "$MOUNT"
           codesign --verify --deep --strict --verbose=2 "/Applications/Plinthio Server.app"
+          if [ "$HAS_APPLE_CERT" = yes ] && [ "$HAS_NOTARY_KEY" = yes ]; then
+            # What macOS checks when someone opens a downloaded copy: Developer ID, notarized.
+            spctl --assess --type execute --verbose=4 "/Applications/Plinthio Server.app"
+            xcrun stapler validate "/Applications/Plinthio Server.app"
+          fi
           EXE=$(ls "/Applications/Plinthio Server.app/Contents/MacOS/" | head -1)
           node server-app/scripts/smoke-test.mjs --app "/Applications/Plinthio Server.app/Contents/MacOS/$EXE" --tools server-app/bundle/tools
 
