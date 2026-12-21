@@ -235,6 +235,14 @@ jobs:
             sleep 30
           done
           VERSION="${TAG#v}"
-          find installers -type f -name '*.dmg' -exec cp {} "Plinthio-Server-$VERSION-macOS.dmg" \;
-          find installers -type f -name '*-setup.exe' -exec cp {} "Plinthio-Server-$VERSION-Windows-setup.exe" \;
-          gh release upload "$TAG" --repo "$REPO" --clobber Plinthio-Server-*
+          mkdir out
+          find installers -type f -name '*.dmg' -exec cp {} "out/Plinthio-Server-$VERSION-macOS.dmg" \;
+          find installers -type f -name '*-setup.exe' -exec cp {} "out/Plinthio-Server-$VERSION-Windows-setup.exe" \;
+          [ -f "out/Plinthio-Server-$VERSION-macOS.dmg" ] && [ -f "out/Plinthio-Server-$VERSION-Windows-setup.exe" ]
+          # The same files under names without the version, so a download page can link to
+          # https://github.com/OddOmens/Plinthio/releases/latest/download/Plinthio-Server-macOS.dmg
+          # (and -Windows-setup.exe) and always get the newest release.
+          cp "out/Plinthio-Server-$VERSION-macOS.dmg" out/Plinthio-Server-macOS.dmg
+          cp "out/Plinthio-Server-$VERSION-Windows-setup.exe" out/Plinthio-Server-Windows-setup.exe
+          (cd out && sha256sum Plinthio-Server-* > Plinthio-Server-SHA256SUMS.txt && cat Plinthio-Server-SHA256SUMS.txt)
+          gh release upload "$TAG" --repo "$REPO" --clobber out/*
