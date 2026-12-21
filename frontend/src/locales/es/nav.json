@@ -45,6 +45,7 @@
     "dismissLabel": "Descartar el aviso de la actualización {version}",
     "dismissTitle": "Descartar hasta la próxima versión",
     "where": "En el equipo donde se ejecuta Plinthio, en la carpeta con tu {file}:",
-    "backup": "Tu base de datos se copia automáticamente en {folder} antes de que arranque la nueva versión."
+    "backup": "Tu base de datos se copia automáticamente en {folder} antes de que arranque la nueva versión.",
+    "appHow": "Descarga el nuevo Plinthio Server desde la página de la versión e instálalo sobre este. Tu biblioteca y tus ajustes se conservan."
   }
 }

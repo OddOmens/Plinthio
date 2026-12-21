@@ -68,5 +68,11 @@ export const config = {
   corsOrigin: parseCorsOrigin(process.env.CORS_ORIGIN),
   trustProxy: parseTrustProxy(process.env.TRUST_PROXY),
   // Idle lifetime of an on-disk HLS cache entry before sweepHlsCache deletes it.
-  hlsCacheMaxAgeHours: parseInt(process.env.HLS_CACHE_MAX_AGE_HOURS || '24', 10)
+  hlsCacheMaxAgeHours: parseInt(process.env.HLS_CACHE_MAX_AGE_HOURS || '24', 10),
+  // Where the folder picker starts and short library paths ("Books") are looked for. Docker
+  // mounts media at /media; the Mac and Windows server app sets the user's home folder.
+  mediaRoot: path.resolve(process.env.MEDIA_ROOT || '/media'),
+  // How this server was installed: 'docker' (the image and source installs) or 'app' (the
+  // Plinthio Server app for macOS and Windows). Decides the update and folder instructions.
+  install: process.env.PLINTHIO_INSTALL === 'app' ? 'app' : 'docker'
 };

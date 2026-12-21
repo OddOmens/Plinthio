@@ -42,6 +42,7 @@
     "dismissLabel": "Hinweis zum Update {version} ausblenden",
     "dismissTitle": "Bis zur nächsten Version ausblenden",
     "where": "Auf dem Rechner, auf dem Plinthio läuft, im Ordner mit deiner {file}:",
-    "backup": "Deine Datenbank wird automatisch in {folder} gesichert, bevor die neue Version startet."
+    "backup": "Deine Datenbank wird automatisch in {folder} gesichert, bevor die neue Version startet.",
+    "appHow": "Lade den neuen Plinthio Server von der Release-Seite herunter und installiere ihn über diesen. Deine Bibliothek und Einstellungen bleiben erhalten."
   }
 }

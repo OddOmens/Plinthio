@@ -349,7 +349,8 @@
       "whatsInIt": "内容类型",
       "adding": "添加中…",
       "addAndScan": "添加并扫描",
-      "pickerTitle": "选择媒体库文件夹"
+      "pickerTitle": "选择媒体库文件夹",
+      "folderHintApp": "此电脑上的任意文件夹，例如 {path}。"
     },
     "scanResult": {
       "title": "已扫描{name}",
@@ -864,7 +865,8 @@
     },
     "creators": {
       "other": "{number}位创作者"
-    }
+    },
+    "updateApp": "请从版本说明页面安装新的 Plinthio Server 应用。"
   },
   "playback": {
     "title": "播放",
@@ -1224,6 +1226,7 @@
     "newFolderPlaceholder": "例如：Plinthio备份",
     "useNew": "使用新文件夹",
     "useThis": "使用此文件夹",
-    "couldNotOpen": "无法打开该文件夹"
+    "couldNotOpen": "无法打开该文件夹",
+    "thisComputer": "此电脑"
   }
 }

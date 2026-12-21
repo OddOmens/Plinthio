@@ -349,7 +349,8 @@
       "whatsInIt": "内容",
       "adding": "追加中…",
       "addAndScan": "追加してスキャン",
-      "pickerTitle": "ライブラリのフォルダを選択"
+      "pickerTitle": "ライブラリのフォルダを選択",
+      "folderHintApp": "このコンピュータ上の任意のフォルダ（例: {path}）。"
     },
     "scanResult": {
       "title": "{name}をスキャンしました",
@@ -864,7 +865,8 @@
     },
     "creators": {
       "other": "{number}クリエイター"
-    }
+    },
+    "updateApp": "リリースノートのページから新しい Plinthio Server アプリをインストールしてください。"
   },
   "playback": {
     "title": "再生",
@@ -1224,6 +1226,7 @@
     "newFolderPlaceholder": "例：Plinthio Backups",
     "useNew": "新しいフォルダを使う",
     "useThis": "このフォルダを使う",
-    "couldNotOpen": "そのフォルダを開けませんでした"
+    "couldNotOpen": "そのフォルダを開けませんでした",
+    "thisComputer": "このコンピュータ"
   }
 }

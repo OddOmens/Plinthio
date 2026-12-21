@@ -48,6 +48,7 @@
     "addFolder": "フォルダーを追加",
     "empty": "まだフォルダーがありません。",
     "dockerHint": "Docker では、メディアは {path} の下にあります。",
+    "appHint": "このコンピュータ上の任意のフォルダを選べます（例: {path}）。",
     "addNow": "+ 今すぐライブラリフォルダーを追加",
     "name": "ライブラリ名",
     "namePlaceholder": "例：マイオーディオブック",

@@ -11,10 +11,10 @@
       </div>
 
       <div class="px-5 pb-2 flex items-center gap-2">
-        <button type="button" @click="goUp" :disabled="current === '/'" :aria-label="$t('admin.folderPicker.up')" class="w-9 h-9 flex-shrink-0 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted disabled:opacity-40 transition">
+        <button type="button" @click="goUp" :disabled="parentDir === null" :aria-label="$t('admin.folderPicker.up')" class="w-9 h-9 flex-shrink-0 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted disabled:opacity-40 transition">
           <ArrowUp class="w-4 h-4" />
         </button>
-        <code class="flex-1 min-w-0 truncate text-xs text-foreground bg-muted rounded-lg px-2.5 py-2" :title="current">{{ current }}</code>
+        <code class="flex-1 min-w-0 truncate text-xs text-foreground bg-muted rounded-lg px-2.5 py-2" :title="shownPath">{{ shownPath }}</code>
       </div>
 
       <div class="flex-1 min-h-[12rem] overflow-y-auto px-3 pb-2">
@@ -45,7 +45,7 @@
         />
         <div class="flex justify-end gap-2 pt-1">
           <button type="button" @click="$emit('close')" class="h-9 px-3.5 rounded-md bg-secondary text-secondary-foreground text-xs font-medium">{{ $t('common.cancel') }}</button>
-          <button type="button" @click="choose" class="h-9 px-3.5 rounded-md bg-primary text-primary-foreground text-xs font-medium">{{ newFolder.trim() ? $t('admin.folderPicker.useNew') : $t('admin.folderPicker.useThis') }}</button>
+          <button type="button" @click="choose" :disabled="current === DRIVES_DIR" class="disabled:opacity-40 h-9 px-3.5 rounded-md bg-primary text-primary-foreground text-xs font-medium">{{ newFolder.trim() ? $t('admin.folderPicker.useNew') : $t('admin.folderPicker.useThis') }}</button>
         </div>
       </div>
     </div>
@@ -60,13 +60,20 @@ import { t } from '../i18n';
 
 const props = defineProps({
   open: { type: Boolean, default: false },
-  start: { type: String, default: '/media' },
+  // Empty: the server's media folder (/media in Docker, your home folder in the server app).
+  start: { type: String, default: '' },
   title: { type: String, default: '' }
 });
 const heading = computed(() => props.title || t('admin.folderPicker.title'));
 const emit = defineEmits(['close', 'select']);
 
-const current = ref('/');
+const current = ref('');
+// Where Up goes; null at the top. Comes from the server, which knows its own path style
+// (C:\Media on Windows) and, on Windows, lists the drives above a drive's root.
+const parentDir = ref(null);
+const separator = ref('/');
+const DRIVES_DIR = ':drives';
+const shownPath = computed(() => current.value === DRIVES_DIR ? t('admin.folderPicker.thisComputer') : current.value);
 const entries = ref([]);
 const loading = ref(false);
 const error = ref('');
@@ -83,6 +90,14 @@ async function browse(dir) {
     if (id !== requestId) return;
     current.value = res.data.currentDir || dir;
     entries.value = res.data.directories || [];
+    separator.value = res.data.separator || '/';
+    // Older servers don't send parentDir: work it out from a Unix path.
+    if ('parentDir' in res.data) {
+      parentDir.value = res.data.parentDir;
+    } else {
+      const parts = current.value.split('/').filter(Boolean);
+      parentDir.value = parts.length ? `/${parts.slice(0, -1).join('/')}` : null;
+    }
   } catch (err) {
     if (id !== requestId) return;
     error.value = err.response?.data?.error || t('admin.folderPicker.couldNotOpen');
@@ -92,20 +107,21 @@ async function browse(dir) {
 }
 
 function goUp() {
-  const parts = current.value.split('/').filter(Boolean);
-  parts.pop();
-  browse(`/${parts.join('/')}`);
+  if (parentDir.value !== null) browse(parentDir.value);
 }
 
 function choose() {
-  const sub = newFolder.value.trim().replace(/^\/+|\/+$/g, '');
-  const base = current.value.replace(/\/+$/, '');
-  emit('select', sub ? `${base}/${sub}` : (current.value || '/'));
+  // "This computer" (the Windows drive list) isn't a folder to keep media in.
+  if (current.value === DRIVES_DIR) return;
+  const sep = separator.value;
+  const sub = newFolder.value.trim().replace(/^[\\/]+|[\\/]+$/g, '');
+  const base = current.value.endsWith(sep) ? current.value.slice(0, -sep.length) : current.value;
+  emit('select', sub ? `${base}${sep}${sub}` : (current.value || '/'));
 }
 
 watch(() => props.open, (open) => {
   if (!open) return;
   newFolder.value = '';
-  browse(props.start || '/media');
+  browse(props.start || '');
 }, { immediate: true });
 </script>

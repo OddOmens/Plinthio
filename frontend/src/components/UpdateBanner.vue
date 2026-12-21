@@ -41,7 +41,10 @@
         </button>
       </div>
 
-      <div v-if="showHow" class="basis-full min-w-0 w-full pb-1.5 flex flex-col gap-1.5">
+      <div v-if="showHow && status.install === 'app'" class="basis-full min-w-0 w-full pb-1.5">
+        <p class="opacity-90">{{ $t('nav.update.appHow') }}</p>
+      </div>
+      <div v-else-if="showHow" class="basis-full min-w-0 w-full pb-1.5 flex flex-col gap-1.5">
         <I18nT keypath="nav.update.where" tag="p" class="opacity-90">
           <template #file><code>docker-compose.yml</code></template>
         </I18nT>

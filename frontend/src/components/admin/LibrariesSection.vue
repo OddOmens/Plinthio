@@ -92,13 +92,13 @@
       <div>
         <label for="lib-path" class="field-label">{{ $t('admin.libraries.addDialog.folder') }}</label>
         <div class="flex gap-2">
-          <input id="lib-path" v-model="newLib.path" required placeholder="/media/Books" class="field font-mono flex-1 min-w-0" />
+          <input id="lib-path" v-model="newLib.path" required :placeholder="pathExample" class="field font-mono flex-1 min-w-0" />
           <button type="button" @click="showPicker = true" class="btn btn-secondary flex-shrink-0">
             <FolderOpen class="w-3.5 h-3.5" /> {{ $t('admin.libraries.addDialog.browse') }}
           </button>
         </div>
-        <I18nT keypath="admin.libraries.addDialog.folderHint" tag="p" class="field-hint">
-          <template #path><code class="bg-muted px-1 rounded font-mono">/media</code></template>
+        <I18nT :keypath="serverInstall === 'app' ? 'admin.libraries.addDialog.folderHintApp' : 'admin.libraries.addDialog.folderHint'" tag="p" class="field-hint">
+          <template #path><code class="bg-muted px-1 rounded font-mono">{{ serverInstall === 'app' ? pathExample : '/media' }}</code></template>
         </I18nT>
         <div v-if="discoveredFolders.length" class="mt-2 flex flex-wrap gap-1.5">
           <button
@@ -269,6 +269,9 @@ const showAdd = ref(false);
 const showPicker = ref(false);
 const adding = ref(false);
 const discoveredFolders = ref([]);
+// From the browse answer: 'app' for the Mac and Windows server app, where any folder works.
+const serverInstall = ref('docker');
+const pathExample = ref('/media/Books');
 const newLib = ref({ name: '', path: '', type: 'movies' });
 
 async function openAddLibrary() {
@@ -280,6 +283,12 @@ async function openAddLibrary() {
     // Folders already used by a library aren't offered again.
     const used = new Set(props.libraries.map((l) => l.path));
     discoveredFolders.value = (res.data.directories || []).filter((d) => !used.has(d.path));
+    if (res.data.install === 'app') {
+      const sep = res.data.separator || '/';
+      const root = String(res.data.mediaRoot || '');
+      serverInstall.value = 'app';
+      pathExample.value = `${root.endsWith(sep) ? root.slice(0, -sep.length) : root}${sep}Books`;
+    }
   } catch (err) {
     discoveredFolders.value = [];
   }

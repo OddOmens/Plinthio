@@ -39,6 +39,7 @@
     "dismissLabel": "Melding over update {version} sluiten",
     "dismissTitle": "Verbergen tot de volgende versie",
     "where": "Op de machine waarop Plinthio draait, in de map met je {file}:",
-    "backup": "Er wordt automatisch een back-up van je database gemaakt in {folder} voordat de nieuwe versie start."
+    "backup": "Er wordt automatisch een back-up van je database gemaakt in {folder} voordat de nieuwe versie start.",
+    "appHow": "Download de nieuwe Plinthio Server van de releasepagina en installeer hem over deze heen. Je bibliotheek en instellingen blijven bewaard."
   }
 }

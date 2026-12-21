@@ -351,7 +351,8 @@
       "whatsInIt": "O que tem nela",
       "adding": "Adicionando…",
       "addAndScan": "Adicionar e verificar",
-      "pickerTitle": "Escolha a pasta da biblioteca"
+      "pickerTitle": "Escolha a pasta da biblioteca",
+      "folderHintApp": "Qualquer pasta deste computador, por exemplo {path}."
     },
     "scanResult": {
       "title": "{name} verificada",
@@ -884,7 +885,8 @@
     "creators": {
       "one": "{number} criador",
       "other": "{number} criadores"
-    }
+    },
+    "updateApp": "Instale o novo app Plinthio Server pela página de notas da versão."
   },
   "playback": {
     "title": "Reprodução",
@@ -1262,6 +1264,7 @@
     "newFolderPlaceholder": "ex.: Backups do Plinthio",
     "useNew": "Usar nova pasta",
     "useThis": "Usar esta pasta",
-    "couldNotOpen": "Não foi possível abrir essa pasta"
+    "couldNotOpen": "Não foi possível abrir essa pasta",
+    "thisComputer": "Este computador"
   }
 }

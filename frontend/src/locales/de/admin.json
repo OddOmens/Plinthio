@@ -351,7 +351,8 @@
       "whatsInIt": "Inhalt",
       "adding": "Wird hinzugefügt…",
       "addAndScan": "Hinzufügen und scannen",
-      "pickerTitle": "Bibliotheksordner wählen"
+      "pickerTitle": "Bibliotheksordner wählen",
+      "folderHintApp": "Jeder Ordner auf diesem Computer, zum Beispiel {path}."
     },
     "scanResult": {
       "title": "{name} gescannt",
@@ -884,7 +885,8 @@
     "creators": {
       "one": "{number} Urheber",
       "other": "{number} Urheber"
-    }
+    },
+    "updateApp": "Installiere die neue Plinthio-Server-App von der Seite mit den Versionshinweisen."
   },
   "playback": {
     "title": "Wiedergabe",
@@ -1262,6 +1264,7 @@
     "newFolderPlaceholder": "z. B. Plinthio Backups",
     "useNew": "Neuen Ordner verwenden",
     "useThis": "Diesen Ordner verwenden",
-    "couldNotOpen": "Der Ordner konnte nicht geöffnet werden"
+    "couldNotOpen": "Der Ordner konnte nicht geöffnet werden",
+    "thisComputer": "Dieser Computer"
   }
 }

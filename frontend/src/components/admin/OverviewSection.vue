@@ -12,7 +12,8 @@
         <template v-if="updateInfo && !updateInfo.enabled">{{ $t('admin.overview.checksOff') }}</template>
         <template v-else-if="updateInfo?.updateAvailable">
           <span class="text-primary font-medium">{{ $t('admin.overview.available', { version: updateInfo.latest }) }}</span>
-          <I18nT keypath="admin.overview.updateWith">
+          <template v-if="updateInfo.install === 'app'">{{ $t('admin.overview.updateApp') }}</template>
+          <I18nT v-else keypath="admin.overview.updateWith">
             <template #command><code class="bg-muted px-1 rounded">docker compose pull &amp;&amp; docker compose up -d</code></template>
           </I18nT>
         </template>

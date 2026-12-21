@@ -355,7 +355,8 @@
       "whatsInIt": "Zawartość",
       "adding": "Dodawanie…",
       "addAndScan": "Dodaj i skanuj",
-      "pickerTitle": "Wybierz folder biblioteki"
+      "pickerTitle": "Wybierz folder biblioteki",
+      "folderHintApp": "Dowolny folder na tym komputerze, na przykład {path}."
     },
     "scanResult": {
       "title": "Przeskanowano {name}",
@@ -924,7 +925,8 @@
       "few": "{number} twórców",
       "many": "{number} twórców",
       "other": "{number} twórcy"
-    }
+    },
+    "updateApp": "Zainstaluj nową aplikację Plinthio Server ze strony z informacjami o wydaniu."
   },
   "playback": {
     "title": "Odtwarzanie",
@@ -1338,6 +1340,7 @@
     "newFolderPlaceholder": "np. Kopie Plinthio",
     "useNew": "Użyj nowego folderu",
     "useThis": "Użyj tego folderu",
-    "couldNotOpen": "Nie udało się otworzyć tego folderu"
+    "couldNotOpen": "Nie udało się otworzyć tego folderu",
+    "thisComputer": "Ten komputer"
   }
 }

@@ -48,6 +48,7 @@
     "addFolder": "Ordner hinzufügen",
     "empty": "Noch keine Ordner.",
     "dockerHint": "In Docker liegen deine Medien unter {path}.",
+    "appHint": "Wähle einen beliebigen Ordner auf diesem Computer, zum Beispiel {path}.",
     "addNow": "+ Jetzt einen Bibliotheksordner hinzufügen",
     "name": "Name der Bibliothek",
     "namePlaceholder": "z. B. Meine Hörbücher",

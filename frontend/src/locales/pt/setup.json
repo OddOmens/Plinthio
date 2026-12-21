@@ -48,6 +48,7 @@
     "addFolder": "Adicionar pasta",
     "empty": "Nenhuma pasta ainda.",
     "dockerHint": "No Docker, sua mídia fica em {path}.",
+    "appHint": "Escolha qualquer pasta deste computador, por exemplo {path}.",
     "addNow": "+ Adicionar uma pasta de biblioteca agora",
     "name": "Nome da biblioteca",
     "namePlaceholder": "ex.: Meus audiolivros",

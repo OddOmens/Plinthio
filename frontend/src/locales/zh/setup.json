@@ -72,6 +72,7 @@
     "addFolder": "添加文件夹",
     "empty": "还没有文件夹。",
     "dockerHint": "在 Docker 中，你的媒体位于 {path}。",
+    "appHint": "选择此电脑上的任意文件夹，例如 {path}。",
     "addNow": "+立即添加媒体库文件夹",
     "name": "媒体库名称",
     "namePlaceholder": "例如：我的有声书",

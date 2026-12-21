@@ -39,6 +39,7 @@
     "dismissLabel": "Dismiss the {version} update notice",
     "dismissTitle": "Dismiss until the next version",
     "where": "On the machine running Plinthio, in the folder with your {file}:",
-    "backup": "Your database is backed up to {folder} automatically before the new version starts."
+    "backup": "Your database is backed up to {folder} automatically before the new version starts.",
+    "appHow": "Download the new Plinthio Server from the release page and install it over this one. Your library and settings are kept."
   }
 }
