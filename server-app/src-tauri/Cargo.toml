@@ -1,6 +1,6 @@
 [package]
 name = "plinthio-server"
-version = "1.15.0"
+version = "1.16.0"
 description = "Plinthio Server for macOS and Windows"
 authors = ["Odd Omens LLC"]
 license = "AGPL-3.0-only"

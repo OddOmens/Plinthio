@@ -9,10 +9,15 @@ the admin update banner. Add entries under **Unreleased** as you go.
 
 ## [Unreleased]
 
+## [1.16.0] - 2026-12-21
+
 ### Added
 - **Plinthio Server for macOS and Windows.** Run the Plinthio server on a Mac (Apple silicon) or a Windows PC with nothing else to install: no Docker and no command line. It's the same server, with Node.js, ffmpeg, poppler and 7-Zip inside the app, and it lives in the menu bar or system tray with a small window for its addresses, the port, starting at login, the data folder and the log. It restarts the server if it stops, and every device in the home uses it like any other Plinthio server. Installers are attached to each release from now on. See [Plinthio Server for macOS and Windows](docs/server-app.md).
 - **Hardware transcoding with Apple VideoToolbox and AMD AMF,** for the Mac and Windows app. On Windows, NVIDIA and Intel QuickSync are found as well.
 - **Folder picking that suits the computer.** Browse follows the server's own kind of paths (`C:\Media\Books` on Windows) and lists the drives above a drive's top folder. The update notice and folder hints explain the app's way when the server runs in it.
+
+### Fixed
+- **Replacing an original with its converted copy** (Admin → Playback) did nothing for a library inside a linked folder, or reached through a short Windows folder name. It works there now.
 
 ## [1.15.0] - 2026-12-21
 
