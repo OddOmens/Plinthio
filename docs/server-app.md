@@ -13,7 +13,10 @@ exactly as it would a server on Linux.
 
 ## Install
 
-Download it from the [latest release](https://github.com/OddOmens/Plinthio/releases/latest):
+Download it from the [latest release](https://github.com/OddOmens/Plinthio/releases/latest), or
+directly: [Mac](https://github.com/OddOmens/Plinthio/releases/latest/download/Plinthio-Server-macOS.dmg) ·
+[Windows](https://github.com/OddOmens/Plinthio/releases/latest/download/Plinthio-Server-Windows-setup.exe)
+(checksums in `Plinthio-Server-SHA256SUMS.txt` on the release).
 
 - **Mac:** `Plinthio-Server-<version>-macOS.dmg`. Open it and drag **Plinthio Server** to
   **Applications**, then open it from there. If macOS says it can't check the app for
