@@ -9,6 +9,8 @@ the admin update banner. Add entries under **Unreleased** as you go.
 
 ## [Unreleased]
 
+## [1.15.0] - 2026-12-21
+
 ### Added
 - **Smart lists.** A list can fill itself from rules: unread fantasy under ten hours, manga added this month, audiobooks narrated by someone you like, books with no audiobook yet. Combine rules on type, progress, author, narrator, series, genre, publisher, language, format, library, your rating, length, pages, release year, when it was added or opened, and other lists; sort, shuffle, cap it, or keep one title per series. It updates by itself. **New smart list** is under the lists on any tab. See [Smart lists](docs/together.md#smart-lists).
 - **Lists on Home.** **Show on Home** on any list or smart list puts it on your Home page as a row.
@@ -26,6 +28,9 @@ the admin update banner. Add entries under **Unreleased** as you go.
 
 ### Fixed
 - **Text size.** Large and Extra large are gentler steps (17px and 18px text instead of 18px and 20px), and settings tiles, Stats, Admin → Health, Live TV and the library and activity lists no longer let words run out of their boxes at the bigger sizes.
+
+### Security
+- Updated libraries, including a new major version of the one that sets the server's security headers. The headers Plinthio sends are unchanged, and nothing needs doing when you upgrade.
 
 ## [1.14.0] - 2026-12-08
 
