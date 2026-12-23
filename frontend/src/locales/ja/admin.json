@@ -5,7 +5,7 @@
       "server": "サーバー",
       "library": "ライブラリ",
       "people": "ユーザー",
-      "settings": "設定",
+      "settings": "サーバー設定",
       "system": "システム"
     },
     "items": {
@@ -23,7 +23,7 @@
       },
       "metadata": {
         "label": "メタデータ",
-        "desc": "TMDBキーとタイトルの照合"
+        "desc": "ソースのオン/オフ、TMDB・Google Books・Comic Vine のキー、ホームビデオ、タイトルの編集"
       },
       "kids": {
         "label": "キッズモード",
@@ -43,15 +43,15 @@
       },
       "appearance": {
         "label": "外観",
-        "desc": "デフォルト、名前、カスタムCSS"
+        "desc": "サーバーの見た目、各自が変更できる項目、名前、カスタムCSS"
       },
       "features": {
         "label": "機能",
-        "desc": "棚の表示、評価、ウォッチパーティー"
+        "desc": "棚の表示、評価、未所持の映画、ウォッチパーティー、リクエストと Seerr"
       },
       "playback": {
         "label": "再生",
-        "desc": "ハードウェアアクセラレーション、オープニング"
+        "desc": "字幕、ハードウェアアクセラレーション、変換済みコピー、オープニング"
       },
       "liveTv": {
         "label": "ライブTV",

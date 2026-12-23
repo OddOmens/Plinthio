@@ -1,0 +1,24 @@
+{
+  "label": "設定を検索",
+  "clear": "検索をクリア",
+  "shortcut": "/ キーで検索",
+  "results": {
+    "other": "{count} 件"
+  },
+  "empty": "「{query}」に一致する設定はありません。",
+  "emptyHint": "パスワード、ダーク、字幕、バックアップなど、別の言葉で試してください。",
+  "elsewhere": {
+    "admin": "管理",
+    "settings": "個人設定"
+  },
+  "cards": {
+    "surface": "背景の色",
+    "cardStyle": "ライブラリのカードのスタイル",
+    "navigation": "サイドバーと上部バー",
+    "totals": "合計",
+    "version": "バージョンとアップデート",
+    "libraryFolders": "ライブラリのフォルダー",
+    "metadataEditor": "タイトルの編集と照合",
+    "accounts": "アカウントと役割"
+  }
+}

@@ -16,23 +16,23 @@
     },
     "appearance": {
       "label": "Wygląd",
-      "desc": "Kolor, nawigacja, szerokość, ekran pauzy"
+      "desc": "Jasny lub ciemny, kolory, nawigacja, rozmiar tekstu, język"
     },
     "shelves": {
       "label": "Półki",
-      "desc": "Typy mediów, strona startowa, widoki"
+      "desc": "Typy mediów, strona startowa, rzędy, widoki"
     },
     "hidden": {
       "label": "Ukryte",
       "desc": "Ukryte biblioteki, serie, autorzy i tytuły"
     },
     "recap": {
-      "label": "Statystyki",
-      "desc": "Twoje Podsumowanie i to, co odtwarzasz"
+      "label": "Statystyki i Podsumowanie",
+      "desc": "Wykresy tego, co odtwarzasz, i twoje roczne Podsumowanie"
     },
     "activity": {
-      "label": "Aktywność",
-      "desc": "Twoje statystyki i logowania"
+      "label": "Logowania i historia",
+      "desc": "Twoje ostatnie logowania i to, co otwierasz"
     },
     "apps": {
       "label": "Aplikacje i klucze API",
@@ -253,7 +253,7 @@
     "unhideFailed": "Nie udało się przywrócić tego tytułu"
   },
   "activity": {
-    "title": "Aktywność",
+    "title": "Logowania i historia",
     "description": "Co czytasz, oglądasz i czego słuchasz oraz twoje ostatnie logowania.",
     "recent": "Ostatnia aktywność",
     "tiles": {

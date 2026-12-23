@@ -16,23 +16,23 @@
     },
     "appearance": {
       "label": "Aspetto",
-      "desc": "Colore, navigazione, larghezza, schermata di pausa"
+      "desc": "Chiaro o scuro, colori, navigazione, dimensione del testo, lingua"
     },
     "shelves": {
       "label": "Scaffali",
-      "desc": "Tipi di contenuto, pagina iniziale, viste"
+      "desc": "Tipi di contenuto, pagina iniziale, righe, viste"
     },
     "hidden": {
       "label": "Nascosti",
       "desc": "Librerie, serie, autori e titoli che hai nascosto"
     },
     "recap": {
-      "label": "Statistiche",
-      "desc": "Il tuo Riepilogo e cosa hai riprodotto"
+      "label": "Statistiche e Riepilogo",
+      "desc": "Grafici di cosa hai riprodotto e il tuo Riepilogo dell'anno"
     },
     "activity": {
-      "label": "Attività",
-      "desc": "Le tue statistiche e i tuoi accessi"
+      "label": "Accessi e cronologia",
+      "desc": "I tuoi accessi recenti e cosa hai aperto"
     },
     "apps": {
       "label": "App e chiavi API",
@@ -251,7 +251,7 @@
     "unhideFailed": "Impossibile mostrare di nuovo quel titolo"
   },
   "activity": {
-    "title": "Attività",
+    "title": "Accessi e cronologia",
     "description": "Cosa hai letto, guardato e ascoltato, e i tuoi accessi recenti.",
     "recent": "Attività recente",
     "tiles": {

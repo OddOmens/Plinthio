@@ -16,23 +16,23 @@
     },
     "appearance": {
       "label": "Weergave",
-      "desc": "Kleur, navigatie, breedte, pauzescherm"
+      "desc": "Licht of donker, kleuren, navigatie, tekstgrootte, taal"
     },
     "shelves": {
       "label": "Planken",
-      "desc": "Mediatypen, startpagina, weergaven"
+      "desc": "Mediatypen, startpagina, rijen, weergaven"
     },
     "hidden": {
       "label": "Verborgen",
       "desc": "Bibliotheken, reeksen, auteurs en titels die je hebt verborgen"
     },
     "recap": {
-      "label": "Statistieken",
-      "desc": "Je Terugblik en wat je hebt afgespeeld"
+      "label": "Statistieken & Terugblik",
+      "desc": "Grafieken van wat je hebt afgespeeld, en je jaarlijkse Terugblik"
     },
     "activity": {
-      "label": "Activiteit",
-      "desc": "Je statistieken en aanmeldingen"
+      "label": "Aanmeldingen & geschiedenis",
+      "desc": "Je recente aanmeldingen en wat je hebt geopend"
     },
     "apps": {
       "label": "Apps & API-sleutels",
@@ -251,7 +251,7 @@
     "unhideFailed": "Kon die titel niet weer zichtbaar maken"
   },
   "activity": {
-    "title": "Activiteit",
+    "title": "Aanmeldingen & geschiedenis",
     "description": "Wat je hebt gelezen, bekeken en beluisterd, en je recente aanmeldingen.",
     "recent": "Recente activiteit",
     "tiles": {

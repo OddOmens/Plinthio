@@ -5,7 +5,7 @@
       "server": "Serwer",
       "library": "Biblioteka",
       "people": "Osoby",
-      "settings": "Ustawienia",
+      "settings": "Ustawienia serwera",
       "system": "System"
     },
     "items": {
@@ -23,7 +23,7 @@
       },
       "metadata": {
         "label": "Metadane",
-        "desc": "Klucz TMDB i dopasowywanie tytułów"
+        "desc": "Włączanie źródeł, klucze TMDB, Google Books i Comic Vine, domowe nagrania, edycja tytułów"
       },
       "kids": {
         "label": "Tryb dziecięcy",
@@ -43,15 +43,15 @@
       },
       "appearance": {
         "label": "Wygląd",
-        "desc": "Domyślne ustawienia, nazwa, własny CSS"
+        "desc": "Wygląd serwera, co inni mogą zmienić, nazwa, własny CSS"
       },
       "features": {
         "label": "Funkcje",
-        "desc": "Widoki półki, oceny, wspólne seanse"
+        "desc": "Widoki półki, oceny, brakujące filmy, wspólne seanse, prośby i Seerr"
       },
       "playback": {
         "label": "Odtwarzanie",
-        "desc": "Akceleracja sprzętowa, czołówka"
+        "desc": "Napisy, akceleracja sprzętowa, przekonwertowane kopie, czołówka"
       },
       "liveTv": {
         "label": "TV na żywo",

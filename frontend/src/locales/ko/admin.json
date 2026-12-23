@@ -5,7 +5,7 @@
       "server": "서버",
       "library": "라이브러리",
       "people": "사람",
-      "settings": "설정",
+      "settings": "서버 설정",
       "system": "시스템"
     },
     "items": {
@@ -23,7 +23,7 @@
       },
       "metadata": {
         "label": "메타데이터",
-        "desc": "TMDB 키와 제목 매칭"
+        "desc": "소스 켜기/끄기, TMDB·Google Books·Comic Vine 키, 홈 비디오, 제목 편집"
       },
       "kids": {
         "label": "키즈 모드",
@@ -43,15 +43,15 @@
       },
       "appearance": {
         "label": "모양",
-        "desc": "기본값, 이름, 사용자 지정 CSS"
+        "desc": "서버 모양, 각자 바꿀 수 있는 항목, 이름, 사용자 지정 CSS"
       },
       "features": {
         "label": "기능",
-        "desc": "책장 보기, 평점, 워치 파티"
+        "desc": "책장 보기, 평점, 없는 영화, 워치 파티, 요청 및 Seerr"
       },
       "playback": {
         "label": "재생",
-        "desc": "하드웨어 가속, 오프닝 클립"
+        "desc": "자막, 하드웨어 가속, 변환된 사본, 오프닝 클립"
       },
       "liveTv": {
         "label": "실시간 TV",

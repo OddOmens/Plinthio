@@ -1,0 +1,25 @@
+{
+  "label": "Instelling zoeken",
+  "clear": "Zoekopdracht wissen",
+  "shortcut": "Druk op / om te zoeken",
+  "results": {
+    "one": "{count} resultaat",
+    "other": "{count} resultaten"
+  },
+  "empty": "Niets gevonden voor ‘{query}’.",
+  "emptyHint": "Probeer een ander woord, zoals wachtwoord, donker, ondertiteling of back-up.",
+  "elsewhere": {
+    "admin": "Admin",
+    "settings": "Je instellingen"
+  },
+  "cards": {
+    "surface": "Vlakkleuren",
+    "cardStyle": "Stijl van de kaarten",
+    "navigation": "Zijbalk en bovenbalk",
+    "totals": "Je totalen",
+    "version": "Versie en updates",
+    "libraryFolders": "Bibliotheekmappen",
+    "metadataEditor": "Titels bewerken en koppelen",
+    "accounts": "Accounts en rollen"
+  }
+}

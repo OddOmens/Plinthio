@@ -2,7 +2,7 @@
   <SectionHeader :title="$t('admin.playback.title')" :description="$t('admin.playback.description')" />
 
   <!-- Whether subtitles start switched on. Each person can choose their own in Settings. -->
-  <SettingsCard :title="$t('admin.playback.subtitles.title')" :description="$t('admin.playback.subtitles.desc')">
+  <SettingsCard id="playback-subtitles" :title="$t('admin.playback.subtitles.title')" :description="$t('admin.playback.subtitles.desc')">
     <template #actions><SaveStatus :status="subtitleSetting.status.value" :message="subtitleSetting.message.value" /></template>
     <ToggleRow
       :label="$t('admin.playback.subtitles.on.label')"
@@ -25,14 +25,12 @@
     </div>
   </SettingsCard>
 
-  <SettingsCard :title="$t('admin.playback.hwaccel.title')" :description="$t('admin.playback.hwaccel.desc')">
+  <SettingsCard id="playback-hardware" :title="$t('admin.playback.hwaccel.title')" :description="$t('admin.playback.hwaccel.desc')">
     <template #actions><SaveStatus :status="save.status.value" :message="save.message.value" /></template>
     <div class="flex flex-col gap-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="text-xs font-semibold text-foreground">{{ $t('admin.playback.hwaccel.found') }}</span>
-        <span :class="['text-[11px] font-mono uppercase tracking-wide px-2 py-0.5 rounded-full border', transcoding.detected ? 'text-emerald-600 dark:text-emerald-400 border-emerald-500/30 bg-emerald-500/10' : 'text-muted-foreground border-border bg-muted/40']">
-          {{ transcoding.detected || $t('admin.playback.hwaccel.noneCpu') }}
-        </span>
+        <StatusPill :on="!!transcoding.detected">{{ transcoding.detected || $t('admin.playback.hwaccel.noneCpu') }}</StatusPill>
       </div>
       <div>
         <label for="hwaccel" class="field-label">{{ $t('admin.playback.hwaccel.use') }}</label>
@@ -83,7 +81,7 @@
     </div>
   </SettingsCard>
 
-  <SettingsCard :title="$t('admin.playback.copies.title')" :description="$t('admin.playback.copies.desc')">
+  <SettingsCard id="playback-converted" :title="$t('admin.playback.copies.title')" :description="$t('admin.playback.copies.desc')">
     <template #actions><SaveStatus :status="copiesSave.status.value" :message="copiesSave.message.value" /></template>
     <div class="flex flex-col gap-4">
       <div>
@@ -175,7 +173,7 @@
     </div>
   </SettingsCard>
 
-  <SettingsCard :title="$t('admin.playback.intro.title')" :description="$t('admin.playback.intro.desc')">
+  <SettingsCard id="playback-intro" :title="$t('admin.playback.intro.title')" :description="$t('admin.playback.intro.desc')">
     <template #actions><SaveStatus :status="introSave.status.value" :message="introSave.message.value" /></template>
     <div class="flex flex-col sm:flex-row gap-4">
       <div class="sm:w-64 flex-shrink-0">
@@ -252,19 +250,21 @@ import SectionHeader from '../settings/SectionHeader.vue';
 import SettingsCard from '../settings/SettingsCard.vue';
 import ToggleRow from '../settings/ToggleRow.vue';
 import SaveStatus from '../settings/SaveStatus.vue';
+import StatusPill from '../settings/StatusPill.vue';
 import I18nT from '../../i18n/I18nT.vue';
 import { t, n, languageName } from '../../i18n';
 import { SUBTITLE_LANGUAGES } from '../../utils/languages';
 
+const props = defineProps({
+  libraries: { type: Array, default: () => [] }
+});
 const store = useCustomizationStore();
 const dialog = useDialogStore();
 
-// ─── Subtitles by default ─────────────────────────────────────────────────
 const subtitleSetting = useServerSetting();
 // Named in the admin's own language.
 const subtitleLanguages = computed(() => SUBTITLE_LANGUAGES.map((code) => ({ code, name: languageName(code) })));
 
-// ─── Hardware acceleration ────────────────────────────────────────────────
 const save = useSaveStatus();
 const transcoding = ref({ preference: 'auto', detected: null, available: [] });
 const testing = ref(false);
@@ -298,12 +298,11 @@ async function runHwaccelTest() {
   }
 }
 
-// ─── Converted copies ─────────────────────────────────────────────────────────
 const copiesSave = useSaveStatus();
 const copies = ref({ maxGb: 50, quality: 'balanced', maxHeight: 0, allowUsers: false, autoConvert: false, replaceOriginal: false, usedBytes: 0, discovery: null, copies: [] });
 const copiesLimit = ref(50);
 const copiesLibrary = ref('');
-const videoLibraries = ref([]);
+const videoLibraries = computed(() => props.libraries.filter((lib) => ['movies', 'shows', 'anime'].includes(lib.type)));
 const queueing = ref(false);
 let copiesTimer = null;
 
@@ -406,7 +405,6 @@ function copyStatus(copy) {
   return t('admin.playback.copies.status.done', { size: formatBytes(copy.size) });
 }
 
-// ─── Opening sequence ─────────────────────────────────────────────────────
 const introSave = useServerSetting();
 const saveIntro = (patch) => introSave.set(patch);
 const introFileInput = ref(null);
@@ -457,7 +455,6 @@ async function removeIntro() {
 }
 
 onMounted(async () => {
-  store.fetchCustomization();
   try {
     const res = await api.get('/settings/transcoding');
     transcoding.value = res.data;
@@ -471,12 +468,6 @@ onMounted(async () => {
     const moving = list.some((copy) => copy.status === 'queued' || copy.status === 'running' || (replaceOriginal && copy.status === 'done' && !copy.replaceError));
     if (discovery || moving) loadCopies();
   }, 4000);
-  try {
-    const res = await api.get('/libraries');
-    videoLibraries.value = (res.data.libraries || res.data || []).filter((lib) => ['movies', 'shows', 'anime'].includes(lib.type));
-  } catch (err) {
-    console.warn('Could not load libraries:', err);
-  }
 });
 
 onUnmounted(() => clearInterval(copiesTimer));

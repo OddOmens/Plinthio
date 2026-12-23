@@ -1,0 +1,25 @@
+{
+  "label": "Find a setting",
+  "clear": "Clear search",
+  "shortcut": "Press / to search",
+  "results": {
+    "one": "{count} match",
+    "other": "{count} matches"
+  },
+  "empty": "Nothing matches “{query}”.",
+  "emptyHint": "Try another word, like password, dark, subtitles or backup.",
+  "elsewhere": {
+    "admin": "Admin",
+    "settings": "Your settings"
+  },
+  "cards": {
+    "surface": "Surface colours",
+    "cardStyle": "Library card style",
+    "navigation": "Sidebar and top bar",
+    "totals": "Your totals",
+    "version": "Version and updates",
+    "libraryFolders": "Library folders",
+    "metadataEditor": "Edit and match titles",
+    "accounts": "Accounts and roles"
+  }
+}

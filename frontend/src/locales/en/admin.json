@@ -5,7 +5,7 @@
       "server": "Server",
       "library": "Library",
       "people": "People",
-      "settings": "Settings",
+      "settings": "Server settings",
       "system": "System"
     },
     "items": {
@@ -23,7 +23,7 @@
       },
       "metadata": {
         "label": "Metadata",
-        "desc": "TMDB key and matching titles"
+        "desc": "Sources on or off, TMDB, Google Books and Comic Vine keys, home videos, editing titles"
       },
       "kids": {
         "label": "Kids Mode",
@@ -43,15 +43,15 @@
       },
       "appearance": {
         "label": "Appearance",
-        "desc": "Defaults, name, custom CSS"
+        "desc": "Server look, what people can change, name, custom CSS"
       },
       "features": {
         "label": "Features",
-        "desc": "Shelf views, ratings, watch parties"
+        "desc": "Shelf views, ratings, missing films, watch parties, requests and Seerr"
       },
       "playback": {
         "label": "Playback",
-        "desc": "Hardware acceleration, opening clip"
+        "desc": "Subtitles, hardware acceleration, converted copies, opening clip"
       },
       "liveTv": {
         "label": "Live TV",

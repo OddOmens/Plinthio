@@ -8,11 +8,11 @@
     },
     "profile": { "label": "Profil", "desc": "Dein Bild und deine Rolle" },
     "security": { "label": "Sicherheit", "desc": "Passwort, Zwei-Faktor, Geräte" },
-    "appearance": { "label": "Darstellung", "desc": "Farbe, Navigation, Breite, Pausenbildschirm" },
-    "shelves": { "label": "Regale", "desc": "Medientypen, Startseite, Ansichten" },
+    "appearance": { "label": "Darstellung", "desc": "Hell oder dunkel, Farben, Navigation, Textgröße, Sprache" },
+    "shelves": { "label": "Regale", "desc": "Medientypen, Startseite, Reihen, Ansichten" },
     "hidden": { "label": "Ausgeblendet", "desc": "Ausgeblendete Bibliotheken, Reihen, Autoren und Titel" },
-    "recap": { "label": "Statistik", "desc": "Dein Rückblick und was du abgespielt hast" },
-    "activity": { "label": "Aktivität", "desc": "Deine Statistiken und Anmeldungen" },
+    "recap": { "label": "Statistik & Rückblick", "desc": "Diagramme zu dem, was du abgespielt hast, und dein Jahresrückblick" },
+    "activity": { "label": "Anmeldungen & Verlauf", "desc": "Deine letzten Anmeldungen und was du geöffnet hast" },
     "apps": { "label": "Apps & API-Schlüssel", "desc": "Mihon, KOReader, OPDS, Skripte" },
     "sync": { "label": "Sync & Verlauf", "desc": "Kobo, Hardcover, Goodreads, Jahresziel" }
   },
@@ -176,7 +176,7 @@
     "unhideFailed": "Der Titel konnte nicht wieder eingeblendet werden"
   },
   "activity": {
-    "title": "Aktivität",
+    "title": "Anmeldungen & Verlauf",
     "description": "Was du gelesen, geschaut und gehört hast, und deine letzten Anmeldungen.",
     "recent": "Letzte Aktivität",
     "tiles": {

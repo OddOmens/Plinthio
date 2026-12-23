@@ -5,7 +5,7 @@
     </button>
   </SectionHeader>
 
-  <SettingsCard flush>
+  <SettingsCard id="users-list" flush>
     <ul class="divide-y divide-border">
       <li v-for="u in users" :key="u.id">
         <button type="button" @click="openEditUser(u)" class="w-full px-4 sm:px-5 py-3 flex items-center gap-3 text-left hover:bg-muted/40 transition" :aria-label="$t('admin.users.editAria', { name: u.username })">

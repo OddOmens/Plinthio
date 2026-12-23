@@ -5,7 +5,7 @@
       "server": "Server",
       "library": "Bibliotheek",
       "people": "Mensen",
-      "settings": "Instellingen",
+      "settings": "Serverinstellingen",
       "system": "Systeem"
     },
     "items": {
@@ -23,7 +23,7 @@
       },
       "metadata": {
         "label": "Metadata",
-        "desc": "TMDB-sleutel en titels koppelen"
+        "desc": "Bronnen aan of uit, sleutels voor TMDB, Google Books en Comic Vine, thuisvideo's, titels bewerken"
       },
       "kids": {
         "label": "Kindermodus",
@@ -43,15 +43,15 @@
       },
       "appearance": {
         "label": "Uiterlijk",
-        "desc": "Standaarden, naam, eigen CSS"
+        "desc": "Uiterlijk van de server, wat anderen mogen wijzigen, naam, eigen CSS"
       },
       "features": {
         "label": "Functies",
-        "desc": "Plankweergaven, beoordelingen, watchparty's"
+        "desc": "Plankweergaven, beoordelingen, ontbrekende films, watchparty's, verzoeken en Seerr"
       },
       "playback": {
         "label": "Afspelen",
-        "desc": "Hardwareversnelling, openingsclip"
+        "desc": "Ondertiteling, hardwareversnelling, omgezette kopieën, openingsclip"
       },
       "liveTv": {
         "label": "Live tv",

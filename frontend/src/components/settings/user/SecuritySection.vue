@@ -1,7 +1,7 @@
 <template>
   <SectionHeader :title="$t('settings.security.title')" :description="$t('settings.security.description')" />
 
-  <SettingsCard :title="$t('common.password')" :description="$t('settings.security.password.desc')">
+  <SettingsCard id="security-password" :title="$t('common.password')" :description="$t('settings.security.password.desc')">
     <form @submit.prevent="changePassword" class="flex flex-col gap-3 max-w-sm">
       <div>
         <label for="current-password" class="field-label">{{ $t('settings.security.password.current') }}</label>
@@ -24,11 +24,11 @@
     </form>
   </SettingsCard>
 
-  <SettingsCard id="two-factor" class="scroll-mt-24" :title="$t('settings.security.twoFactor.title')" :description="$t('settings.security.twoFactor.desc')">
+  <SettingsCard id="security-two-factor" :title="$t('settings.security.twoFactor.title')" :description="$t('settings.security.twoFactor.desc')">
     <TwoFactorSetup />
   </SettingsCard>
 
-  <SettingsCard :title="$t('settings.security.devices.title')" :description="$t('settings.security.devices.desc')">
+  <SettingsCard id="security-devices" :title="$t('settings.security.devices.title')" :description="$t('settings.security.devices.desc')">
     <button @click="signOutEverywhere" :disabled="signingOutEverywhere" class="btn btn-danger">
       <LogOut class="w-3.5 h-3.5" />
       {{ signingOutEverywhere ? $t('settings.security.devices.signingOut') : $t('settings.security.devices.signOutAll') }}

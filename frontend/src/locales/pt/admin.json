@@ -5,7 +5,7 @@
       "server": "Servidor",
       "library": "Biblioteca",
       "people": "Pessoas",
-      "settings": "Configurações",
+      "settings": "Configurações do servidor",
       "system": "Sistema"
     },
     "items": {
@@ -23,7 +23,7 @@
       },
       "metadata": {
         "label": "Metadados",
-        "desc": "Chave do TMDB e correspondência de títulos"
+        "desc": "Fontes ligadas ou não, chaves do TMDB, Google Books e Comic Vine, vídeos caseiros, edição de títulos"
       },
       "kids": {
         "label": "Modo infantil",
@@ -43,15 +43,15 @@
       },
       "appearance": {
         "label": "Aparência",
-        "desc": "Padrões, nome, CSS personalizado"
+        "desc": "Aparência do servidor, o que cada um pode mudar, nome, CSS personalizado"
       },
       "features": {
         "label": "Recursos",
-        "desc": "Visualizações da estante, avaliações, sessões conjuntas"
+        "desc": "Visualizações da estante, avaliações, filmes ausentes, sessões conjuntas, pedidos e Seerr"
       },
       "playback": {
         "label": "Reprodução",
-        "desc": "Aceleração por hardware, vinheta de abertura"
+        "desc": "Legendas, aceleração por hardware, cópias convertidas, vinheta de abertura"
       },
       "liveTv": {
         "label": "TV ao vivo",

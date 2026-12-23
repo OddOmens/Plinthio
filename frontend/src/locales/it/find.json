@@ -1,0 +1,25 @@
+{
+  "label": "Trova un'impostazione",
+  "clear": "Cancella ricerca",
+  "shortcut": "Premi / per cercare",
+  "results": {
+    "one": "{count} risultato",
+    "other": "{count} risultati"
+  },
+  "empty": "Nessun risultato per «{query}».",
+  "emptyHint": "Prova un'altra parola, come password, scuro, sottotitoli o backup.",
+  "elsewhere": {
+    "admin": "Amministrazione",
+    "settings": "Le tue impostazioni"
+  },
+  "cards": {
+    "surface": "Colori delle superfici",
+    "cardStyle": "Stile delle schede",
+    "navigation": "Barra laterale e barra in alto",
+    "totals": "I tuoi totali",
+    "version": "Versione e aggiornamenti",
+    "libraryFolders": "Cartelle delle librerie",
+    "metadataEditor": "Modifica e abbina i titoli",
+    "accounts": "Account e ruoli"
+  }
+}

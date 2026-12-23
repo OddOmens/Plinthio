@@ -5,7 +5,7 @@
     </button>
   </SectionHeader>
 
-  <SettingsCard flush>
+  <SettingsCard id="libraries-list" flush>
     <p v-if="!libraries.length" class="py-12 px-6 text-center text-xs text-muted-foreground">
       {{ $t('admin.libraries.empty') }}
     </p>
@@ -35,7 +35,7 @@
     </ul>
   </SettingsCard>
 
-  <SettingsCard :title="$t('admin.libraries.autoScan.title')" :description="$t('admin.libraries.autoScan.desc')">
+  <SettingsCard id="libraries-auto-scan" :title="$t('admin.libraries.autoScan.title')" :description="$t('admin.libraries.autoScan.desc')">
     <template #actions><SaveStatus :status="scanSave.status.value" :message="scanSave.message.value" /></template>
     <div class="divide-y divide-border">
       <ToggleRow v-model="autoScan.enabled" :label="$t('admin.libraries.autoScan.scheduled.label')" :description="$t('admin.libraries.autoScan.scheduled.desc')" />

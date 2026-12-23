@@ -8,11 +8,11 @@
     },
     "profile": { "label": "Profil", "desc": "Votre photo et votre rôle" },
     "security": { "label": "Sécurité", "desc": "Mot de passe, double authentification, appareils" },
-    "appearance": { "label": "Apparence", "desc": "Couleur, navigation, largeur, écran de pause" },
-    "shelves": { "label": "Étagères", "desc": "Types de médias, page d'accueil, vues" },
+    "appearance": { "label": "Apparence", "desc": "Clair ou sombre, couleurs, navigation, taille du texte, langue" },
+    "shelves": { "label": "Étagères", "desc": "Types de médias, page d'accueil, rangées, vues" },
     "hidden": { "label": "Masqués", "desc": "Bibliothèques, séries, auteurs et titres que vous avez masqués" },
-    "recap": { "label": "Statistiques", "desc": "Votre Récap et ce que vous avez regardé, écouté ou lu" },
-    "activity": { "label": "Activité", "desc": "Vos statistiques et connexions" },
+    "recap": { "label": "Statistiques et Récap", "desc": "Graphiques de ce que vous avez regardé, écouté ou lu, et votre Récap de l'année" },
+    "activity": { "label": "Connexions et historique", "desc": "Vos connexions récentes et ce que vous avez ouvert" },
     "apps": { "label": "Applis et clés d'API", "desc": "Mihon, KOReader, OPDS, scripts" },
     "sync": { "label": "Synchro et historique", "desc": "Kobo, Hardcover, Goodreads, objectif annuel" }
   },
@@ -176,7 +176,7 @@
     "unhideFailed": "Impossible de réafficher ce titre"
   },
   "activity": {
-    "title": "Activité",
+    "title": "Connexions et historique",
     "description": "Ce que vous avez lu, regardé et écouté, et vos connexions récentes.",
     "recent": "Activité récente",
     "tiles": {

@@ -8,11 +8,11 @@
     },
     "profile": { "label": "프로필", "desc": "사진과 역할" },
     "security": { "label": "보안", "desc": "비밀번호, 2단계 인증, 기기" },
-    "appearance": { "label": "모양", "desc": "색상, 내비게이션, 너비, 일시정지 화면" },
-    "shelves": { "label": "책장", "desc": "미디어 유형, 시작 페이지, 보기" },
+    "appearance": { "label": "모양", "desc": "라이트/다크, 색상, 내비게이션, 글자 크기, 언어" },
+    "shelves": { "label": "책장", "desc": "미디어 유형, 시작 페이지, 홈 줄, 보기" },
     "hidden": { "label": "숨김", "desc": "숨긴 라이브러리, 시리즈, 저자, 작품" },
-    "recap": { "label": "통계", "desc": "나의 돌아보기와 재생한 항목" },
-    "activity": { "label": "활동", "desc": "통계와 로그인 기록" },
+    "recap": { "label": "통계 및 돌아보기", "desc": "재생한 항목의 차트와 연간 돌아보기" },
+    "activity": { "label": "로그인 및 기록", "desc": "최근 로그인과 열어 본 항목" },
     "apps": { "label": "앱 및 API 키", "desc": "Mihon, KOReader, OPDS, 스크립트" },
     "sync": { "label": "동기화 및 기록", "desc": "Kobo, Hardcover, Goodreads, 연간 목표" }
   },
@@ -175,7 +175,7 @@
     "unhideFailed": "숨김을 해제하지 못했어요"
   },
   "activity": {
-    "title": "활동",
+    "title": "로그인 및 기록",
     "description": "읽고, 보고, 들은 기록과 최근 로그인이에요.",
     "recent": "최근 활동",
     "tiles": {
