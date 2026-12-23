@@ -111,14 +111,17 @@ const mediaCount = (type) => {
 };
 
 function browseRows() {
-  const media = mediaTabs.value.map((tab) => ({
-    key: `media:${tab.value}`,
-    type: tab.value,
-    icon: tab.icon,
-    label: tab.label,
-    count: mediaCount(tab.value),
-    active: props.activeType === tab.value && !shelfScoped.value
-  }));
+  // Types with nothing on this server for this person stay out, unless one is open.
+  const media = mediaTabs.value
+    .map((tab) => ({
+      key: `media:${tab.value}`,
+      type: tab.value,
+      icon: tab.icon,
+      label: tab.label,
+      count: mediaCount(tab.value),
+      active: props.activeType === tab.value && !shelfScoped.value
+    }))
+    .filter((row) => row.type === 'all' || row.count !== 0 || props.activeType === row.type);
   const places = placeTabs.value.map((tab) => ({
     key: `place:${tab.id}`,
     to: tab.to,
