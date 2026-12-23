@@ -7,7 +7,7 @@
         <span class="w-4 text-xs font-mono text-muted-foreground text-right flex-shrink-0">{{ i + 1 }}</span>
         <img
           v-if="covers && entry.itemId"
-          :src="coverUrl({ id: entry.itemId }, { width: 80 })"
+          :src="coverUrl(reportCover(entry), { width: 80 })"
           alt=""
           loading="lazy"
           class="w-8 h-11 rounded object-cover bg-muted flex-shrink-0"
@@ -31,7 +31,7 @@
 
 <script setup>
 import { coverUrl } from '../../utils/cover';
-import { hoursText, countText } from '../../utils/recap';
+import { hoursText, countText, reportCover } from '../../utils/recap';
 
 defineProps({
   title: { type: String, default: '' },

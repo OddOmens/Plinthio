@@ -3,8 +3,8 @@
   <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
     <img
       v-for="(c, i) in placed"
-      :key="c.id + i"
-      :src="coverUrl({ id: c.id }, { width: 200 })"
+      :key="c.item.id + i"
+      :src="coverUrl(c.item, { width: 200 })"
       alt=""
       decoding="async"
       class="absolute rounded-xl shadow-2xl object-cover floating-cover"
@@ -19,7 +19,8 @@ import { computed } from 'vue';
 import { coverUrl } from '../../utils/cover';
 
 const props = defineProps({
-  ids: { type: Array, default: () => [] },
+  // Titles as coverUrl() takes them: { id, updated_at }.
+  items: { type: Array, default: () => [] },
   opacity: { type: Number, default: 0.22 }
 });
 
@@ -28,10 +29,10 @@ const SPOTS = [
   [4, 8, -12], [72, 4, 10], [86, 40, -6], [-16, 50, 8], [10, 78, -9], [70, 74, 12], [40, -6, 4], [44, 88, -4]
 ];
 
-const placed = computed(() => props.ids.filter(Boolean).slice(0, SPOTS.length).map((id, i) => {
+const placed = computed(() => props.items.filter((item) => item?.id).slice(0, SPOTS.length).map((item, i) => {
   const [x, y, rot] = SPOTS[i];
   return {
-    id,
+    item,
     style: {
       left: `${x}%`,
       top: `${y}%`,
