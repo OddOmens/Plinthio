@@ -37,6 +37,10 @@
       "title": "Ancho de página",
       "desc": "Qué tan anchas se ven las páginas en una pantalla grande. El ancho completo muestra más pósteres por fila."
     },
+    "cardStyle": {
+      "title": "Estilo de tarjeta",
+      "desc": "Cuánto muestra cada título en las estanterías de tu biblioteca."
+    },
     "pauseScreen": {
       "title": "Pantalla de pausa",
       "desc": "Lo que aparece tras unos segundos en pausa en una película o un episodio."
@@ -234,5 +238,23 @@
     "peopleCanChangeOff": "Todos usan el valor predeterminado de arriba.",
     "personalisationOff": "Activa «{setting}» arriba para que cada persona pueda cambiarlo.",
     "ownLook": "Tu propio aspecto está en Ajustes → Apariencia"
+  },
+  "cardStyles": {
+    "poster": {
+      "label": "Póster",
+      "desc": "Solo la portada, para que quepan más títulos en pantalla."
+    },
+    "title": {
+      "label": "Título",
+      "desc": "La portada con el título debajo."
+    },
+    "detailed": {
+      "label": "Detallada",
+      "desc": "Portada, título, autor, duración y progreso en una tarjeta."
+    },
+    "list": {
+      "label": "Lista",
+      "desc": "Una fila por título, con una portada pequeña."
+    }
   }
 }

@@ -11,14 +11,13 @@
     "appearance": { "label": "모양", "desc": "라이트/다크, 색상, 내비게이션, 글자 크기, 언어" },
     "shelves": { "label": "책장", "desc": "미디어 유형, 시작 페이지, 홈 줄, 보기" },
     "hidden": { "label": "숨김", "desc": "숨긴 라이브러리, 시리즈, 저자, 작품" },
-    "recap": { "label": "통계 및 돌아보기", "desc": "재생한 항목의 차트와 연간 돌아보기" },
+    "recap": { "label": "통계", "desc": "재생한 항목의 차트와 연간 돌아보기" },
     "activity": { "label": "로그인 및 기록", "desc": "최근 로그인과 열어 본 항목" },
     "apps": { "label": "앱 및 API 키", "desc": "Mihon, KOReader, OPDS, 스크립트" },
     "sync": { "label": "동기화 및 기록", "desc": "Kobo, Hardcover, Goodreads, 연간 목표" }
   },
   "layout": {
     "backTo": "{title}(으)로 돌아가기",
-    "backToShelves": "책장으로 돌아가기",
     "sections": "{title} 섹션"
   },
   "saveStatus": {

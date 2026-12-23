@@ -67,6 +67,8 @@
             />
           </div>
         </SettingsCard>
+
+        <NavigationSettings mode="admin" />
       </section>
 
       <section aria-labelledby="admin-appearance-group-branding" class="flex flex-col gap-3">
@@ -122,7 +124,7 @@
       </section>
     </div>
 
-    <div class="order-1 xl:order-2 xl:sticky xl:top-[84px] min-w-0">
+    <div class="order-1 xl:order-2 xl:sticky min-w-0" :class="store.isSidebarLayout(authStore.user) ? 'xl:top-6' : 'xl:top-[84px]'">
       <CustomizationPreview v-model:view="preview.view.value" :settings="previewSettings" />
     </div>
   </div>
@@ -132,12 +134,14 @@
 import { ref, computed, onMounted } from 'vue';
 import { X, ExternalLink, ArrowRight } from '@lucide/vue';
 import { useCustomizationStore, applyCustomCss } from '../../stores/customization';
+import { useAuthStore } from '../../stores/auth';
 import { useDialogStore } from '../../stores/dialog';
 import { useServerSetting } from '../../composables/useServerSetting';
 import { useAppearancePreview } from '../../composables/useAppearancePreview';
 import { PERSONAL_CARDS, languageOptions } from '../../constants/appearance';
 import OptionTiles from '../OptionTiles.vue';
 import CustomizationPreview from '../CustomizationPreview.vue';
+import NavigationSettings from '../NavigationSettings.vue';
 import SectionHeader from '../settings/SectionHeader.vue';
 import SettingsCard from '../settings/SettingsCard.vue';
 import ToggleRow from '../settings/ToggleRow.vue';
@@ -145,6 +149,7 @@ import SaveStatus from '../settings/SaveStatus.vue';
 import { t } from '../../i18n';
 
 const store = useCustomizationStore();
+const authStore = useAuthStore();
 const dialog = useDialogStore();
 const setting = useServerSetting();
 const preview = useAppearancePreview();
@@ -156,7 +161,8 @@ const ADMIN_CARDS = [
   { field: 'accentTheme', id: 'admin-appearance-accent', desc: () => t('admin.appearance.cards.accent') },
   { field: 'layoutMode', id: 'admin-appearance-layout', desc: () => t('appearance.cards.layout.desc') },
   { field: 'pageWidth', id: 'admin-appearance-page-width', desc: () => t('admin.appearance.cards.pageWidth') },
-  { field: 'pauseScreen', id: 'admin-appearance-pause-screen', desc: () => t('admin.appearance.cards.pauseScreen') }
+  { field: 'pauseScreen', id: 'admin-appearance-pause-screen', desc: () => t('admin.appearance.cards.pauseScreen') },
+  { field: 'cardStyle', id: 'admin-appearance-card-style', desc: () => t('admin.appearance.cards.cardStyle') }
 ];
 const defaultCards = computed(() => ADMIN_CARDS.map(({ field, id, desc }) => {
   const card = PERSONAL_CARDS[field];
@@ -184,6 +190,7 @@ const previewSettings = computed(() => ({
   layoutMode: preview.pick('layoutMode', store.layoutMode),
   pageWidth: preview.pick('pageWidth', store.pageWidth),
   pauseScreen: preview.pick('pauseScreen', store.pauseScreen),
+  cardStyle: preview.pick('cardStyle', store.cardStyle),
   ratings: store.ratings,
   showMissingFilms: store.showMissingFilms,
   partyModeEnabled: store.partyModeEnabled

@@ -37,6 +37,10 @@
       "title": "Paginabreedte",
       "desc": "Hoe breed pagina's worden op een groot scherm. Volledige breedte past meer posters op een rij."
     },
+    "cardStyle": {
+      "title": "Kaartstijl",
+      "desc": "Hoeveel elke titel laat zien op de planken van je bibliotheek."
+    },
     "pauseScreen": {
       "title": "Pauzescherm",
       "desc": "Wat er verschijnt als een film of aflevering een paar seconden gepauzeerd is."
@@ -234,5 +238,23 @@
     "peopleCanChangeOff": "Iedereen krijgt de standaard hierboven.",
     "personalisationOff": "Zet '{setting}' hierboven aan om mensen dit te laten wijzigen.",
     "ownLook": "Je eigen uiterlijk staat in Instellingen → Uiterlijk"
+  },
+  "cardStyles": {
+    "poster": {
+      "label": "Poster",
+      "desc": "Alleen de cover, zodat er de meeste titels op het scherm passen."
+    },
+    "title": {
+      "label": "Titel",
+      "desc": "De cover met de titel eronder."
+    },
+    "detailed": {
+      "label": "Uitgebreid",
+      "desc": "Cover, titel, maker, lengte en voortgang op een kaart."
+    },
+    "list": {
+      "label": "Lijst",
+      "desc": "Eén rij per titel, met een kleine cover."
+    }
   }
 }

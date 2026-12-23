@@ -31,6 +31,25 @@
     </div>
 
     <div class="flex flex-wrap items-center gap-2">
+      <!-- The library or collection the shelf is narrowed to; removing it shows the rest. -->
+      <span
+        v-for="scope in scopes"
+        :key="scope.id"
+        class="h-10 sm:h-9 pl-3 pr-1 rounded-lg border border-primary/60 bg-primary/5 text-xs font-medium text-foreground flex items-center gap-1.5 max-w-full min-w-0"
+      >
+        <component :is="scope.icon" class="w-3.5 h-3.5 text-primary flex-shrink-0" aria-hidden="true" />
+        <span class="truncate">{{ scope.label }}</span>
+        <button
+          type="button"
+          class="w-8 h-8 sm:w-7 sm:h-7 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted flex items-center justify-center transition flex-shrink-0"
+          :aria-label="$t('shelf.scope.remove', { name: scope.label })"
+          :title="$t('shelf.scope.remove', { name: scope.label })"
+          @click="$emit('clear-scope', scope.id)"
+        >
+          <X class="w-3.5 h-3.5" />
+        </button>
+      </span>
+
       <div v-if="showFilters" class="relative basis-full sm:basis-auto sm:flex-1 sm:min-w-[14rem] sm:max-w-md">
         <Search class="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
         <input
@@ -150,10 +169,15 @@
         <template #button>
           <component :is="currentStyleIcon" class="w-4 h-4" />
         </template>
-        <fieldset>
-          <legend class="field-label">{{ $t('shelf.view.cardStyle') }}</legend>
+        <fieldset :disabled="cardStyleLocked">
+          <legend class="field-label w-full flex items-center justify-between gap-2">
+            <span>{{ $t('shelf.view.cardStyle') }}</span>
+            <span v-if="cardStyleLocked" class="flex items-center gap-1 font-normal text-muted-foreground" :title="$t('shelf.view.lockedHint')">
+              <Lock class="w-3 h-3" aria-hidden="true" /> {{ $t('common.setByAdmin') }}
+            </span>
+          </legend>
           <div class="grid grid-cols-4 gap-1.5">
-            <label v-for="option in styleOptions" :key="option.id" :class="tileClass(cardStyle === option.id)">
+            <label v-for="option in styleOptions" :key="option.id" :class="tileClass(cardStyle === option.id, cardStyleLocked)">
               <input v-model="cardStyle" type="radio" name="shelf-card-style" :value="option.id" class="sr-only" />
               <component :is="option.icon" class="w-4 h-4" />
               <span class="truncate max-w-full">{{ option.label }}</span>
@@ -187,7 +211,7 @@
 import { ref, computed } from 'vue';
 import {
   Search, X, SlidersHorizontal, ArrowUpNarrowWide, ArrowDownWideNarrow,
-  RectangleVertical, GalleryVerticalEnd, LayoutGrid, LayoutList, Grid3x3, Grid2x2
+  RectangleVertical, GalleryVerticalEnd, LayoutGrid, LayoutList, Grid3x3, Grid2x2, Lock
 } from '@lucide/vue';
 import ShelfPopover from './ShelfPopover.vue';
 import { useThemeStore } from '../../stores/theme';
@@ -200,9 +224,13 @@ defineProps({
   // Search, sort and filters don't apply to the custom-folder view.
   showFilters: { type: Boolean, default: true },
   showCollections: { type: Boolean, default: false },
-  activeCount: { type: Number, default: 0 }
+  activeCount: { type: Number, default: 0 },
+  // The admin has set one card style for everyone.
+  cardStyleLocked: { type: Boolean, default: false },
+  // [{ id, icon, label }]
+  scopes: { type: Array, default: () => [] }
 });
-defineEmits(['clear-filters']);
+defineEmits(['clear-filters', 'clear-scope']);
 
 const search = defineModel('search', { type: String, default: '' });
 const sort = defineModel('sort', { type: String, default: 'title' });
@@ -248,10 +276,11 @@ function selectClass(value) {
   return ['field h-10 sm:h-9 font-medium', value ? 'border-primary/60 bg-primary/5 text-foreground' : ''];
 }
 
-function tileClass(active) {
+function tileClass(active, disabled = false) {
   return [
-    'flex flex-col items-center justify-center gap-1 min-w-0 rounded-lg border px-1 py-2 text-[11px] font-medium cursor-pointer transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring',
-    active ? 'border-primary bg-primary/10 text-foreground' : 'border-border text-muted-foreground hover:text-foreground hover:bg-muted'
+    'flex flex-col items-center justify-center gap-1 min-w-0 rounded-lg border px-1 py-2 text-[11px] font-medium transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring',
+    disabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer',
+    active ? 'border-primary bg-primary/10 text-foreground' : ['border-border text-muted-foreground', disabled ? '' : 'hover:text-foreground hover:bg-muted']
   ];
 }
 </script>

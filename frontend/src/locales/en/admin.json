@@ -82,13 +82,13 @@
     "description": "How Plinthio looks for everyone: the server's defaults, its name, and your own CSS. Changes save as you make them.",
     "personalize": {
       "label": "Let people personalize",
-      "desc": "Each person can pick their own colour, navigation, width and pause screen in Settings → Appearance. Turn off to use the server's look for everyone."
+      "desc": "Each person can pick their own colour, navigation, width, pause screen and card style in Settings → Appearance. Turn off to use the server's look for everyone."
     },
-    "usersCanChange": "Users can change",
     "cards": {
       "accent": "The highlight colour on buttons, badges and the current tab.",
       "pageWidth": "How wide pages get on a big screen.",
-      "pauseScreen": "What appears after a couple of seconds paused; it fades when someone moves the mouse or touches the screen. Cast, crew and facts come from TMDB when a key is set."
+      "pauseScreen": "What appears after a couple of seconds paused; it fades when someone moves the mouse or touches the screen. Cast, crew and facts come from TMDB when a key is set.",
+      "cardStyle": "How much each title shows on the library shelves."
     },
     "branding": {
       "title": "Name and sign-in notice",

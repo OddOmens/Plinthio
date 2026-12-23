@@ -104,6 +104,7 @@
     "cardStyle": "Styl kart",
     "posterSize": "Rozmiar plakatów",
     "thisDevice": "Rozmiar plakatów jest zapisywany tylko na tym urządzeniu.",
+    "lockedHint": "Administrator wybrał styl kart dla wszystkich.",
     "styles": {
       "poster": "Plakat",
       "title": "Tytuł",
@@ -169,7 +170,7 @@
     "removeDownload": "Usuń pobrany plik",
     "cancelDownload": "Anuluj pobieranie",
     "downloadOffline": "Pobierz do trybu offline",
-    "editMetadata": "Edytuj metadane...",
+    "editMetadata": "Edytuj szczegóły…",
     "hide": "Ukryj na półce",
     "pages": {
       "one": "{count} strona",
@@ -201,5 +202,11 @@
     },
     "confirm": "Ukryj",
     "failed": "Nie udało się tego ukryć. Spróbuj ponownie."
+  },
+  "scope": {
+    "library": "Biblioteka",
+    "collection": "Kolekcja",
+    "remove": "Przestań pokazywać tylko {name}",
+    "collectionMissing": "Ta kolekcja już nie istnieje albo nie ma w niej nic, co możesz zobaczyć."
   }
 }

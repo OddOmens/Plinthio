@@ -50,7 +50,7 @@ const router = useRouter();
 const authStore = useAuthStore();
 const customizationStore = useCustomizationStore();
 
-const isSidebar = computed(() => customizationStore.effectiveLayoutMode(authStore.user) === 'sidebar');
+const isSidebar = computed(() => customizationStore.isSidebarLayout(authStore.user));
 // Pages open without a sign-in (the docs) show no navigation to someone signed out.
 const showNav = computed(() => authStore.isAuthenticated && !!authStore.user);
 
@@ -94,6 +94,13 @@ function focusSearch() {
   input.setSelectionRange(end, end);
 }
 
+// The header that stays at the top at this width (the top bar, or the side bar's phone
+// header), for a page that scrolls something to just below it. 0 beside the side bar.
+function headerHeight() {
+  const header = [...(navEl.value?.querySelectorAll('header') || [])].find((el) => el.getClientRects().length > 0);
+  return header ? header.getBoundingClientRect().height : 0;
+}
+
 onMounted(() => {
   if (Date.now() > focusSearchUntil) return;
   focusSearchUntil = 0;
@@ -101,5 +108,5 @@ onMounted(() => {
 });
 onBeforeUnmount(() => clearTimeout(searchTimer));
 
-defineExpose({ focusSearch });
+defineExpose({ focusSearch, headerHeight });
 </script>

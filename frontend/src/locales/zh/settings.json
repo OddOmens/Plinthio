@@ -27,7 +27,7 @@
       "desc": "你隐藏的资料库、系列、作者和作品"
     },
     "recap": {
-      "label": "统计与回顾",
+      "label": "统计",
       "desc": "播放记录图表和你的年度回顾"
     },
     "activity": {
@@ -45,7 +45,6 @@
   },
   "layout": {
     "backTo": "返回{title}",
-    "backToShelves": "返回书架",
     "sections": "{title}分区"
   },
   "saveStatus": {

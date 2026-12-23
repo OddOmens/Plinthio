@@ -228,8 +228,15 @@ router.get('/details', noKidsAccounts, detailsLimiter, async (req, res) => {
 });
 
 // Items for title cleanup and metadata inspection.
+const ADMIN_ITEM_ORDER = {
+  title: 'i.title COLLATE NOCASE ASC, i.id',
+  added: 'i.created_at DESC, i.id',
+  edited: 'i.metadata_updated_at IS NULL, i.metadata_updated_at DESC, i.id'
+};
+
 router.get('/admin/items', requireEditor, async (req, res) => {
   const { libraryId, mediaType, filter = 'all', search = '', limit = 100, offset = 0 } = req.query;
+  const sort = Object.hasOwn(ADMIN_ITEM_ORDER, req.query.sort) ? req.query.sort : 'title';
 
   try {
     const db = await getDb();
@@ -259,12 +266,12 @@ router.get('/admin/items', requireEditor, async (req, res) => {
              i.cover_path, i.cover_source, i.media_type, i.duration, i.file_size,
              i.format, i.description, i.release_date, i.genres, i.artists, i.updated_at,
              i.themes, i.publisher, i.status, i.age_rating, i.metadata_ignored,
-             i.locked_fields, i.metadata_updated_at,
+             i.locked_fields, i.metadata_updated_at, i.created_at,
              l.name as library_name, l.type as library_type, l.ignore_missing_metadata
       FROM items i
       LEFT JOIN libraries l ON i.library_id = l.id
       ${whereClause}
-      ORDER BY i.title ASC
+      ORDER BY ${ADMIN_ITEM_ORDER[sort]}
     `;
 
     let allRows = await db.all(sql, params);
@@ -345,7 +352,8 @@ router.get('/admin/items', requireEditor, async (req, res) => {
       totalDirty,
       totalMissingCover,
       totalMissingMeta,
-      totalIgnored
+      totalIgnored,
+      sort
     });
   } catch (err) {
     serverError(req, res, err);

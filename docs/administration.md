@@ -3,15 +3,20 @@
 The Admin panel is for admins only. Editors do their work from title pages and the requests
 queue; see [Accounts and access](accounts-and-access.md#roles).
 
-Its sections are grouped in a sidebar (on a phone, a list you tap into):
+It opens inside the app's own navigation, like every other page. Its sections are grouped in
+a list down the side (on a phone, a list you tap into):
 
 | Group | Sections |
 | --- | --- |
 | Server | Overview |
 | Library | Libraries, Health, Metadata, Kids Mode |
-| People | Users, Activity |
+| People | Users, Activity, Stats |
 | Settings | Appearance, Features, Playback, Live TV, Network, Backups |
 | System | Logs |
+
+**Find a setting**, above the list, searches every section and setting here and in your own
+Settings, in your language and in English, and jumps to the one you pick. Press `/` to start
+typing. Each setting also has its own link: `/admin?tab=appearance#admin-appearance-css`.
 
 Most settings save as you change them, with "Saved" shown beside them. Backups and custom CSS
 have a Save button. Older links (`/admin?tab=settings`, `?tab=stats`) still open the right place.
@@ -29,6 +34,9 @@ disk footprint, audio hours and accounts, and a breakdown by media type.
 - **Delete:** removes the library and its titles from Plinthio. Files on disk are untouched.
 - **Automatic scanning:** re-scan on a schedule (15 minutes to a day) and watch folders for
   new files.
+
+Each library is also a row in the side bar's Libraries section, with how many titles it
+holds, for everyone who can see it.
 
 See [Libraries](libraries.md) for types, folder layouts and what a scan does.
 
@@ -87,9 +95,22 @@ one person.
 ## Appearance
 
 The server's look, beside a **live preview** of the shelf, a title page, the sign-in screen
-and the pause screen: accent colour, navigation, page width and pause screen (each with
-**Users can change**, and **Let people personalize** for all of them), the server name and
-sign-in notice, and custom CSS.
+and the pause screen. It's in four groups:
+
+- **Personalisation:** **Let people personalize** is one switch for whether people may pick
+  any of their own look in Settings → Appearance.
+- **Defaults for everyone:** what people see until they choose their own. The default
+  language (people can always choose theirs), then accent colour, navigation, page width,
+  pause screen and card style, each with **People can change this**. Turned off, everyone
+  gets your choice and theirs shows **Set by admin**. Last, **Sidebar and top bar**: the
+  side bar's sections in order and which are shown, and the top bar's tabs, again with
+  **People can change this**. See
+  [Configuration → Side bar and top bar](configuration.md#side-bar-and-top-bar).
+- **Branding:** the server name and the sign-in notice.
+- **Custom CSS:** try it on the page, then save it for everyone.
+
+Colour themes (Midnight, Graphite, Black, Ocean, Dusk, Mocha), light or dark, text size,
+font and poster size are each device's own choice, so they aren't here.
 
 ## Features
 

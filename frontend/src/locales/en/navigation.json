@@ -12,7 +12,7 @@
   "more": "More",
   "counting": "Counting",
   "settings": {
-    "title": "Navigation",
+    "title": "Sidebar and top bar",
     "desc": "Choose what the side bar shows and in what order, and which tabs the top bar keeps.",
     "adminDesc": "The navigation everyone starts with. People can set up their own unless you turn that off.",
     "sectionsTitle": "Side bar sections",

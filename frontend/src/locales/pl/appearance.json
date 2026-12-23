@@ -37,6 +37,10 @@
       "title": "Szerokość strony",
       "desc": "Jak szerokie są strony na dużym ekranie. Pełna szerokość mieści więcej plakatów w rzędzie."
     },
+    "cardStyle": {
+      "title": "Styl kart",
+      "desc": "Ile pokazuje każdy tytuł na półkach Twojej biblioteki."
+    },
     "pauseScreen": {
       "title": "Ekran pauzy",
       "desc": "Co pojawia się po kilku sekundach pauzy w filmie lub odcinku."
@@ -234,5 +238,23 @@
     "peopleCanChangeOff": "Wszyscy mają ustawienie domyślne powyżej.",
     "personalisationOff": "Włącz powyżej „{setting}”, aby inni mogli to zmienić.",
     "ownLook": "Twój własny wygląd jest w Ustawienia → Wygląd"
+  },
+  "cardStyles": {
+    "poster": {
+      "label": "Plakat",
+      "desc": "Tylko okładka, żeby na ekranie zmieściło się najwięcej tytułów."
+    },
+    "title": {
+      "label": "Tytuł",
+      "desc": "Okładka z tytułem pod spodem."
+    },
+    "detailed": {
+      "label": "Szczegółowy",
+      "desc": "Okładka, tytuł, twórca, długość i postęp na karcie."
+    },
+    "list": {
+      "label": "Lista",
+      "desc": "Jeden wiersz na tytuł, z małą okładką."
+    }
   }
 }

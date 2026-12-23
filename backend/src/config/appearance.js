@@ -15,3 +15,7 @@ export const DEFAULT_PAGE_WIDTH = 'full';
 // What the video player shows while paused (frontend components/VideoPlayer.vue).
 export const PAUSE_SCREENS = ['simple', 'details', 'cinematic', 'bedtime'];
 export const DEFAULT_PAUSE_SCREEN = 'details';
+
+// How much of each title a library shelf card shows (frontend composables/useShelfCardStyle.js).
+export const CARD_STYLES = ['poster', 'title', 'detailed', 'list'];
+export const DEFAULT_CARD_STYLE = 'detailed';

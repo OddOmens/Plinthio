@@ -1,18 +1,18 @@
 import { computed, watch } from 'vue';
 import { useAuthStore } from '../stores/auth';
+import { useCustomizationStore } from '../stores/customization';
+import { CARD_STYLES, DEFAULT_CARD_STYLE } from '../constants/appearance';
 
-// How much of each title a shelf card shows. 'detailed' is the original card.
-export const CARD_STYLES = ['poster', 'title', 'detailed', 'list'];
-export const DEFAULT_CARD_STYLE = 'detailed';
+export { CARD_STYLES, DEFAULT_CARD_STYLE };
 
-// Saved on the account; this device copy only covers the moment before the account's
-// preferences are known, so a reload doesn't flash the default style.
+// Saved on the account; this device copy only covers the moment before the account and the
+// server's default are known, so a reload doesn't flash another style.
 const STORAGE_KEY = 'plinthio_card_style';
 
-// The one place the style is decided. An admin default would go between the two.
+// The person's own style when the admin lets people choose, else the admin's default, else
+// the detailed card.
 export function effectiveCardStyle(user) {
-  const chosen = user?.preferences?.shelfCardStyle;
-  return CARD_STYLES.includes(chosen) ? chosen : DEFAULT_CARD_STYLE;
+  return useCustomizationStore().effectiveCardStyle(user);
 }
 
 function storedStyle() {
@@ -65,16 +65,25 @@ async function quietRun(save) {
 
 export function useShelfCardStyle() {
   const authStore = useAuthStore();
-  const cardStyle = computed(() => (authStore.user?.preferences
-    ? effectiveCardStyle(authStore.user)
-    : storedStyle() || effectiveCardStyle(null)));
+  const customizationStore = useCustomizationStore();
+  // A style of their own is known with the account; the admin's default once the server's
+  // config has arrived (it may not, offline).
+  const known = computed(() => {
+    const prefs = authStore.user?.preferences;
+    return !!prefs && (customizationStore.configLoaded || CARD_STYLES.includes(prefs.shelfCardStyle));
+  });
+  const cardStyle = computed(() => (known.value
+    ? customizationStore.effectiveCardStyle(authStore.user)
+    : storedStyle() || customizationStore.effectiveCardStyle(authStore.user)));
+  // The admin has set one style for everyone.
+  const locked = computed(() => !customizationStore.isCustomizationAllowed('cardStyle'));
 
-  watch(cardStyle, mirror, { immediate: true });
+  watch(cardStyle, (style) => { if (known.value) mirror(style); }, { immediate: true });
 
   function setCardStyle(style) {
-    if (!CARD_STYLES.includes(style) || style === cardStyle.value) return;
+    if (locked.value || !CARD_STYLES.includes(style) || style === cardStyle.value) return;
     authStore.patchPreferences({ shelfCardStyle: style }, quietRun);
   }
 
-  return { cardStyle, setCardStyle };
+  return { cardStyle, setCardStyle, locked };
 }

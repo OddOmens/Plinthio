@@ -11,14 +11,13 @@
     "appearance": { "label": "外観", "desc": "ライト/ダーク、カラー、ナビゲーション、文字サイズ、言語" },
     "shelves": { "label": "本棚", "desc": "メディアの種類、開始ページ、ホームの行、表示" },
     "hidden": { "label": "非表示", "desc": "非表示にしたライブラリ、シリーズ、著者、作品" },
-    "recap": { "label": "統計と振り返り", "desc": "再生した作品のグラフと、年間の振り返り" },
+    "recap": { "label": "統計", "desc": "再生した作品のグラフと、年間の振り返り" },
     "activity": { "label": "サインインと履歴", "desc": "最近のサインインと開いた作品" },
     "apps": { "label": "アプリと API キー", "desc": "Mihon、KOReader、OPDS、スクリプト" },
     "sync": { "label": "同期と履歴", "desc": "Kobo、Hardcover、Goodreads、年間目標" }
   },
   "layout": {
     "backTo": "{title}に戻る",
-    "backToShelves": "本棚に戻る",
     "sections": "{title}のセクション"
   },
   "saveStatus": {

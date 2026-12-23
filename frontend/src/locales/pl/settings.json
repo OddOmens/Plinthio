@@ -27,7 +27,7 @@
       "desc": "Ukryte biblioteki, serie, autorzy i tytuły"
     },
     "recap": {
-      "label": "Statystyki i Podsumowanie",
+      "label": "Statystyki",
       "desc": "Wykresy tego, co odtwarzasz, i twoje roczne Podsumowanie"
     },
     "activity": {
@@ -45,7 +45,6 @@
   },
   "layout": {
     "backTo": "Wróć do: {title}",
-    "backToShelves": "Wróć do półek",
     "sections": "Sekcje: {title}"
   },
   "saveStatus": {

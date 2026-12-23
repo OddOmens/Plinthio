@@ -93,6 +93,7 @@
     "cardStyle": "Stile delle schede",
     "posterSize": "Dimensione delle locandine",
     "thisDevice": "La dimensione delle locandine viene salvata solo su questo dispositivo.",
+    "lockedHint": "Il tuo amministratore ha scelto lo stile delle schede per tutti.",
     "styles": {
       "poster": "Locandina",
       "title": "Titolo",
@@ -159,7 +160,7 @@
     "removeDownload": "Rimuovi download",
     "cancelDownload": "Annulla download",
     "downloadOffline": "Scarica per offline",
-    "editMetadata": "Modifica metadati...",
+    "editMetadata": "Modifica dettagli…",
     "hide": "Nascondi dallo scaffale",
     "pages": {
       "one": "{count} pagina",
@@ -189,5 +190,11 @@
     },
     "confirm": "Nascondi",
     "failed": "Impossibile nasconderlo. Riprova."
+  },
+  "scope": {
+    "library": "Libreria",
+    "collection": "Raccolta",
+    "remove": "Non mostrare più solo {name}",
+    "collectionMissing": "Questa raccolta non esiste più, o non contiene nulla che tu possa vedere."
   }
 }

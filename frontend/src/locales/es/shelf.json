@@ -96,6 +96,7 @@
     "cardStyle": "Estilo de tarjeta",
     "posterSize": "Tamaño de pósteres",
     "thisDevice": "El tamaño de los pósteres solo se guarda en este dispositivo.",
+    "lockedHint": "Tu administrador ha elegido el estilo de tarjeta para todos.",
     "styles": {
       "poster": "Póster",
       "title": "Título",
@@ -165,7 +166,7 @@
     "removeDownload": "Quitar descarga",
     "cancelDownload": "Cancelar descarga",
     "downloadOffline": "Descargar sin conexión",
-    "editMetadata": "Editar metadatos…",
+    "editMetadata": "Editar detalles…",
     "hide": "Ocultar de la estantería",
     "pages": {
       "one": "{count} página",
@@ -195,5 +196,11 @@
     },
     "confirm": "Ocultar",
     "failed": "No se pudo ocultar. Inténtalo de nuevo."
+  },
+  "scope": {
+    "library": "Biblioteca",
+    "collection": "Colección",
+    "remove": "Dejar de mostrar solo {name}",
+    "collectionMissing": "Esta colección ya no existe o no tiene nada que puedas ver."
   }
 }

@@ -1,6 +1,9 @@
 // Look-and-feel options shared by Admin and Settings → Appearance. `swatch`, `diagram` and
 // `icon` are how OptionTiles draws each. Labels are getters so they follow the language.
-import { StretchHorizontal, RectangleHorizontal, MonitorSmartphone, Sun, Moon, Grid3x3, LayoutGrid, Grid2x2 } from '@lucide/vue';
+import {
+  StretchHorizontal, RectangleHorizontal, MonitorSmartphone, Sun, Moon, Grid3x3, LayoutGrid, Grid2x2,
+  RectangleVertical, GalleryVerticalEnd, LayoutList
+} from '@lucide/vue';
 import { t, LANGUAGES } from '../i18n';
 
 const accent = (id, swatch) => ({ id, swatch, get label() { return t(`appearance.accents.${id}`); } });
@@ -48,6 +51,26 @@ export const PAUSE_SCREEN_OPTIONS = [
   option('pauseScreens', 'bedtime')
 ];
 
+// How much of each title a library card shows; 'detailed' is the card the shelf always had.
+// The server knows the same ids (backend config/appearance.js CARD_STYLES).
+export const CARD_STYLE_OPTIONS = [
+  option('cardStyles', 'poster', { icon: RectangleVertical }),
+  option('cardStyles', 'title', { icon: GalleryVerticalEnd }),
+  option('cardStyles', 'detailed', { icon: LayoutGrid }),
+  option('cardStyles', 'list', { icon: LayoutList })
+];
+export const CARD_STYLES = CARD_STYLE_OPTIONS.map((o) => o.id);
+export const DEFAULT_CARD_STYLE = 'detailed';
+
+// The ids each look setting can take, so a value saved by a newer app falls back cleanly.
+export const APPEARANCE_IDS = {
+  accentTheme: ACCENT_OPTIONS.map((o) => o.id),
+  layoutMode: LAYOUT_OPTIONS.map((o) => o.id),
+  pageWidth: PAGE_WIDTH_OPTIONS.map((o) => o.id),
+  pauseScreen: PAUSE_SCREEN_OPTIONS.map((o) => o.id),
+  cardStyle: CARD_STYLES
+};
+
 export function optionLabel(options, id) {
   return options.find((o) => o.id === id)?.label || id;
 }
@@ -68,7 +91,9 @@ export const PERSONAL_CARDS = {
   accentTheme: personalCard('accentTheme', 'accentColor', 'accent', { options: ACCENT_OPTIONS, fallback: 'zinc', swatches: true, size: 'swatch' }),
   layoutMode: personalCard('layoutMode', 'layoutMode', 'layout', { options: LAYOUT_OPTIONS, fallback: 'topnav' }),
   pageWidth: personalCard('pageWidth', 'pageWidth', 'pageWidth', { options: PAGE_WIDTH_OPTIONS, fallback: 'full' }),
-  pauseScreen: personalCard('pauseScreen', 'pauseScreen', 'pauseScreen', { options: PAUSE_SCREEN_OPTIONS, fallback: 'details', preview: 'pause' })
+  pauseScreen: personalCard('pauseScreen', 'pauseScreen', 'pauseScreen', { options: PAUSE_SCREEN_OPTIONS, fallback: 'details', preview: 'pause' }),
+  // Saved as preferences.shelfCardStyle; the server's default is cardStyle.
+  cardStyle: personalCard('cardStyle', 'cardStyle', 'cardStyle', { options: CARD_STYLE_OPTIONS, fallback: DEFAULT_CARD_STYLE, pref: 'shelfCardStyle' })
 };
 
 // 'auto' follows the browser; the names are each language's own, so anyone can find theirs.

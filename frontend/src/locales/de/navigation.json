@@ -12,7 +12,7 @@
   "more": "Mehr",
   "counting": "Wird gezählt",
   "settings": {
-    "title": "Navigation",
+    "title": "Seitenleiste und obere Leiste",
     "desc": "Wähle, was die Seitenleiste in welcher Reihenfolge zeigt und welche Tabs die obere Leiste behält.",
     "adminDesc": "Die Navigation, mit der alle beginnen. Alle können sich ihre eigene einrichten, außer du schaltest das aus.",
     "sectionsTitle": "Bereiche der Seitenleiste",

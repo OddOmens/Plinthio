@@ -37,6 +37,10 @@
       "title": "Seitenbreite",
       "desc": "Wie breit Seiten auf großen Bildschirmen werden. Volle Breite zeigt mehr Poster pro Reihe."
     },
+    "cardStyle": {
+      "title": "Kartenstil",
+      "desc": "Wie viel jeder Titel in deinen Bibliotheksregalen zeigt."
+    },
     "pauseScreen": {
       "title": "Pausenbildschirm",
       "desc": "Was erscheint, wenn ein Film oder eine Folge ein paar Sekunden pausiert ist."
@@ -234,5 +238,23 @@
     "peopleCanChangeOff": "Alle bekommen den Standard oben.",
     "personalisationOff": "Schalte oben „{setting}“ ein, damit andere das ändern können.",
     "ownLook": "Dein eigenes Aussehen findest du unter Einstellungen → Darstellung"
+  },
+  "cardStyles": {
+    "poster": {
+      "label": "Poster",
+      "desc": "Nur das Cover, damit die meisten Titel auf den Bildschirm passen."
+    },
+    "title": {
+      "label": "Titel",
+      "desc": "Das Cover mit dem Titel darunter."
+    },
+    "detailed": {
+      "label": "Detailliert",
+      "desc": "Cover, Titel, Urheber, Länge und Fortschritt auf einer Karte."
+    },
+    "list": {
+      "label": "Liste",
+      "desc": "Eine Zeile pro Titel, mit kleinem Cover."
+    }
   }
 }

@@ -11,14 +11,13 @@
     "appearance": { "label": "Apparence", "desc": "Clair ou sombre, couleurs, navigation, taille du texte, langue" },
     "shelves": { "label": "Étagères", "desc": "Types de médias, page d'accueil, rangées, vues" },
     "hidden": { "label": "Masqués", "desc": "Bibliothèques, séries, auteurs et titres que vous avez masqués" },
-    "recap": { "label": "Statistiques et Récap", "desc": "Graphiques de ce que vous avez regardé, écouté ou lu, et votre Récap de l'année" },
+    "recap": { "label": "Statistiques", "desc": "Graphiques de ce que vous avez regardé, écouté ou lu, et votre Récap de l'année" },
     "activity": { "label": "Connexions et historique", "desc": "Vos connexions récentes et ce que vous avez ouvert" },
     "apps": { "label": "Applis et clés d'API", "desc": "Mihon, KOReader, OPDS, scripts" },
     "sync": { "label": "Synchro et historique", "desc": "Kobo, Hardcover, Goodreads, objectif annuel" }
   },
   "layout": {
     "backTo": "Retour à {title}",
-    "backToShelves": "Retour aux étagères",
     "sections": "Sections de {title}"
   },
   "saveStatus": {

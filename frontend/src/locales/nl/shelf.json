@@ -93,6 +93,7 @@
     "cardStyle": "Kaartstijl",
     "posterSize": "Postergrootte",
     "thisDevice": "De postergrootte wordt alleen op dit apparaat bewaard.",
+    "lockedHint": "Je beheerder heeft de kaartstijl voor iedereen gekozen.",
     "styles": {
       "poster": "Poster",
       "title": "Titel",
@@ -156,7 +157,7 @@
     "removeDownload": "Download verwijderen",
     "cancelDownload": "Download annuleren",
     "downloadOffline": "Downloaden voor offline",
-    "editMetadata": "Metadata bewerken...",
+    "editMetadata": "Details bewerken…",
     "hide": "Verbergen van plank",
     "pages": {
       "one": "{count} pagina",
@@ -186,5 +187,11 @@
     },
     "confirm": "Verbergen",
     "failed": "Dat kon niet worden verborgen. Probeer het opnieuw."
+  },
+  "scope": {
+    "library": "Bibliotheek",
+    "collection": "Collectie",
+    "remove": "Niet meer alleen {name} tonen",
+    "collectionMissing": "Deze collectie bestaat niet meer, of bevat niets wat je kunt zien."
   }
 }

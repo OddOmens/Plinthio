@@ -1,21 +1,13 @@
 <template>
-  <div class="min-h-screen bg-background transition-colors" :class="isSidebarLayout ? 'flex flex-col md:flex-row' : 'flex flex-col'">
-    <Sidebar
-      v-if="isSidebarLayout"
-      :activeType="activeType"
-      :searchQuery="searchQuery"
-      @filter-type="activeType = $event"
-      @update:searchQuery="searchQuery = $event"
-    />
-    <Navbar
-      v-else
-      :activeType="activeType"
-      :searchQuery="searchQuery"
-      @filter-type="activeType = $event"
-      @update:searchQuery="searchQuery = $event"
-    />
-
-    <div class="flex-1 flex flex-col min-w-0 pb-28">
+  <!-- A library or collection picked in the side bar narrows the shelf, so no media tab is
+       shown as current while it does. -->
+  <AppShell
+    :active-type="scoped ? '' : activeType"
+    :search-query="searchQuery"
+    content-class="flex-1 flex flex-col min-w-0 pb-28"
+    @filter-type="pickType"
+    @update:searchQuery="searchQuery = $event"
+  >
     <main class="page-width mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 flex-1 flex flex-col gap-8">
       <router-link
         v-if="!isOnline"
@@ -29,9 +21,8 @@
       <!-- The rows above the shelf, in the person's own order (Settings → Shelves). -->
       <template v-for="row in homeRowIds" :key="row">
       <!-- Favourite live channels; hides itself when empty. -->
-      <LiveNowRow v-if="row === 'live' && activeType === 'all' && showHomeRows" />
+      <LiveNowRow v-if="row === 'live' && shelfType === 'all' && showHomeRows" />
 
-      <!-- Video gets its own row on the "All" view. -->
       <section :key="`watching-${activeType}`" v-else-if="row === 'watching' && continueWatchingItems.length > 0 && showHomeRows" class="shelf-fade-in flex flex-col gap-3">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-semibold tracking-tight text-foreground flex items-center gap-1.5">
@@ -73,7 +64,7 @@
       </section>
       </template>
 
-      <!-- Lists and smart lists pinned to Home (Lists → Show on Home) -->
+      <!-- Lists → Show on Home -->
       <template v-if="showHomeRows">
         <section v-for="shelf in shownHomeShelves" :key="`shelf-${shelf.collection.id}`" class="shelf-fade-in flex flex-col gap-3">
           <div class="flex items-center justify-between">
@@ -98,8 +89,7 @@
         </section>
       </template>
 
-      <!-- Podcasts: editors follow and manage feeds -->
-      <router-link v-if="activeType === 'podcast' && authStore.isEditor" to="/podcasts"
+      <router-link v-if="shelfType === 'podcast' && !scoped && authStore.isEditor" to="/podcasts"
         class="self-start h-9 px-3 rounded-xl bg-secondary text-secondary-foreground hover:bg-secondary/80 text-sm font-medium flex items-center gap-2 transition">
         <Podcast class="w-4 h-4" /> {{ $t('features.podcasts.manage') }}
       </router-link>
@@ -112,16 +102,20 @@
           v-model:status="progressFilter"
           v-model:genre="genreFilter"
           v-model:added="addedWithin"
-          v-model:group="groupBy"
           v-model:expand-collections="expandCollections"
+          :group="shelfMode"
           :card-style="cardStyle"
+          :card-style-locked="cardStyleLocked"
           :genres="genres"
           :grouping-modes="groupingModes"
-          :show-filters="groupBy !== 'custom_folder'"
-          :show-collections="hasMovieCollections && (activeType === 'movie' || activeType === 'all')"
+          :scopes="scopeChips"
+          :show-filters="shelfMode !== 'custom_folder'"
+          :show-collections="hasMovieCollections && (shelfType === 'movie' || shelfType === 'all')"
           :active-count="activeFilterCount"
+          @update:group="pickGroup"
           @update:card-style="setCardStyle"
           @clear-filters="clearFilters"
+          @clear-scope="clearScope"
         >
           <template #heading>
             <div class="flex items-center gap-2 min-w-0">
@@ -145,7 +139,7 @@
         >
         <ShelfSkeleton v-if="loading" :variant="cardStyle" />
 
-        <!-- Load failed: not "no media", and not the last shelf's cards under this one -->
+        <!-- A failed load isn't "no media", and mustn't leave the last shelf's cards showing. -->
         <div v-else-if="loadError" class="flex flex-col items-center justify-center py-16 text-center border border-dashed border-border rounded-2xl bg-card/50 p-8">
           <div class="w-10 h-10 rounded-lg bg-destructive/10 text-destructive flex items-center justify-center mb-3">
             <AlertCircle class="w-5 h-5" />
@@ -156,7 +150,7 @@
           </button>
         </div>
 
-        <div v-else-if="groupBy !== 'custom_folder' && shelfEntries.length === 0" class="flex flex-col items-center justify-center py-16 text-center border border-dashed border-border rounded-2xl bg-card/50 p-8">
+        <div v-else-if="shelfMode !== 'custom_folder' && shelfEntries.length === 0" class="flex flex-col items-center justify-center py-16 text-center border border-dashed border-border rounded-2xl bg-card/50 p-8">
           <div class="w-10 h-10 rounded-lg bg-muted text-muted-foreground flex items-center justify-center mb-3">
             <BookX class="w-5 h-5" />
           </div>
@@ -176,8 +170,8 @@
           </router-link>
         </div>
 
-        <!-- Series: one card per series plus standalone titles -->
-        <div v-else-if="groupBy === 'series'" class="flex flex-col gap-3">
+        <!-- One card per series, plus the titles that stand alone. -->
+        <div v-else-if="shelfMode === 'series'" class="flex flex-col gap-3">
           <!-- Spacers stand in for unmounted rows. They must stay outside the grid: inside,
                auto-rows-fr stretches every row to the spacer's height and the page grows forever. -->
           <div ref="gridWrapEl">
@@ -192,7 +186,7 @@
                 :variant="cardStyle"
                 :show-type="showTypeBadge"
                 @select="openSeriesView"
-                @hidden="refreshShelf"
+                @hidden="refreshAfterChange"
               />
               <BookCard
                 v-else
@@ -213,8 +207,7 @@
           </div>
         </div>
 
-        <!-- By creator (author / director / studio) -->
-        <div v-else-if="groupBy === 'creator'" class="flex flex-col gap-6">
+        <div v-else-if="shelfMode === 'creator'" class="flex flex-col gap-6">
           <div v-for="group in entriesByCreator" :key="group.heading" class="flex flex-col gap-3">
             <div class="flex items-center gap-2 border-b border-border pb-1.5">
               <User class="w-4 h-4 text-muted-foreground" />
@@ -225,8 +218,8 @@
           </div>
         </div>
 
-        <!-- By disk folder: a series sits once, under its own folder -->
-        <div v-else-if="groupBy === 'disk_folder'" class="flex flex-col gap-6">
+        <!-- A series sits once, under its own folder. -->
+        <div v-else-if="shelfMode === 'disk_folder'" class="flex flex-col gap-6">
           <div v-for="group in entriesByFolder" :key="group.heading" class="flex flex-col gap-3">
             <div class="flex items-center gap-2 border-b border-border pb-1.5">
               <HardDrive class="w-4 h-4 text-muted-foreground" />
@@ -237,9 +230,10 @@
           </div>
         </div>
 
-        <!-- Custom folders, plus an Unorganized catch-all -->
-        <div v-else-if="groupBy === 'custom_folder'" class="flex flex-col gap-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-card border border-border rounded-xl p-3.5">
+        <!-- Custom folders, plus a catch-all for titles in none; or the one collection picked
+             in the side bar. -->
+        <div v-else-if="shelfMode === 'custom_folder'" class="flex flex-col gap-6">
+          <div v-if="!collectionId" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-card border border-border rounded-xl p-3.5">
             <div class="flex items-center gap-2">
               <FolderHeart class="w-4 h-4 text-primary" />
               <span class="text-xs font-semibold text-foreground">{{ $t('shelf.customFolders.heading') }}</span>
@@ -262,8 +256,13 @@
             </div>
           </div>
 
+          <p
+            v-if="collectionId && foldersLoaded && !shownFolders.length"
+            class="py-10 text-center text-xs text-muted-foreground border border-dashed border-border/60 rounded-xl bg-card/30"
+          >{{ $t('shelf.scope.collectionMissing') }}</p>
+
           <div
-            v-for="folder in customFolders"
+            v-for="folder in shownFolders"
             :key="folder.id"
             class="flex flex-col gap-3"
           >
@@ -308,7 +307,6 @@
         </div>
       </section>
     </main>
-    </div>
 
     <MangaReader
       v-if="activeMangaItem"
@@ -320,7 +318,7 @@
       :isOpen="showAddToFolderModal"
       :item="selectedFolderItem"
       @close="showAddToFolderModal = false"
-      @updated="loadCustomFolders"
+      @updated="foldersChanged"
     />
 
     <BookmarksModal
@@ -333,11 +331,11 @@
     <MetadataSearchModal
       :isOpen="showMetadataModal"
       :item="selectedMetadataItem"
+      :applyToIds="[]"
       @close="showMetadataModal = false"
       @applied="refreshShelf"
     />
-
-  </div>
+  </AppShell>
 </template>
 
 <script setup>
@@ -347,10 +345,9 @@ import api from '../api/client';
 import { useAuthStore } from '../stores/auth';
 import { ALL_MEDIA_TYPES } from '../constants/media';
 import { useDialogStore } from '../stores/dialog';
-import { useCustomizationStore } from '../stores/customization';
 import { useThemeStore } from '../stores/theme';
-import Navbar from '../components/Navbar.vue';
-import Sidebar from '../components/Sidebar.vue';
+import { useNavStore } from '../stores/nav';
+import AppShell from '../components/AppShell.vue';
 import BookCard from '../components/BookCard.vue';
 import SeriesCard from '../components/SeriesCard.vue';
 import ShelfEntryGrid from '../components/ShelfEntryGrid.vue';
@@ -387,34 +384,65 @@ import {
   AlertCircle,
   Wand2,
   Podcast,
-  ListOrdered
+  ListOrdered,
+  LibraryBig
 } from '@lucide/vue';
 
 const authStore = useAuthStore();
 const dialog = useDialogStore();
-const customizationStore = useCustomizationStore();
+const navStore = useNavStore();
 const router = useRouter();
 const route = useRoute();
 const cache = useShelfCache(authStore.user?.id);
 
-const isSidebarLayout = computed(() => customizationStore.effectiveLayoutMode(authStore.user) === 'sidebar');
-
 const defaultType = () => authStore.user?.preferences?.defaultView || 'all';
 const activeType = ref(route.query.type || defaultType());
 
-// Search, sort, filters and grouping start from the URL (see useShelfQuery).
+// Search, sort, filters, grouping and the library or collection start from the URL (see
+// useShelfQuery).
 const initial = readShelfQuery(route.query);
 const searchQuery = ref(initial.q);
+// One library (?library=), or one collection shown as its custom folder (?collection=), as
+// the side bar links them. Either takes in every media type.
+const libraryId = ref(initial.library);
+const collectionId = ref(initial.collection);
+const scoped = computed(() => !!(libraryId.value || collectionId.value));
 const groupBy = ref(initial.group);
 const progressFilter = ref(initial.status);
 const genreFilter = ref(initial.genre);
 const addedWithin = ref(initial.added);
 const sortBy = ref(initial.sort);
 const sortDir = ref(initial.dir);
-const genres = ref(cache.genres.get(activeType.value) || []);
 const filtersActive = computed(() => !!(progressFilter.value || genreFilter.value || addedWithin.value));
 const activeFilterCount = computed(() => [progressFilter.value, genreFilter.value, addedWithin.value].filter(Boolean).length);
-const showHomeRows = computed(() => !searchQuery.value && !filtersActive.value && groupBy.value === 'series');
+
+// A collection opens in the custom-folder view, whatever grouping was picked before.
+const shelfMode = computed(() => (collectionId.value ? 'custom_folder' : groupBy.value));
+
+const scopedLibrary = computed(() => navStore.libraries.find((lib) => String(lib.id) === libraryId.value) || null);
+// What the shelf asks the server for: a library or collection covers every type.
+const fetchType = computed(() => (scoped.value ? 'all' : activeType.value));
+// What it shows as: a library's own type when the side bar has said what that is.
+const shelfType = computed(() => (libraryId.value ? scopedLibrary.value?.mediaType || 'all' : fetchType.value));
+const genres = ref(cache.genres.get(shelfType.value) || []);
+
+const showHomeRows = computed(() => !scoped.value && !searchQuery.value && !filtersActive.value && shelfMode.value === 'series');
+
+function pickType(type) {
+  libraryId.value = '';
+  collectionId.value = '';
+  activeType.value = type;
+}
+
+function pickGroup(mode) {
+  collectionId.value = '';
+  groupBy.value = mode;
+}
+
+function clearScope(id) {
+  if (id === 'library') libraryId.value = '';
+  if (id === 'collection') collectionId.value = '';
+}
 
 const isOnline = ref(navigator.onLine);
 const updateOnline = () => { isOnline.value = navigator.onLine; };
@@ -436,7 +464,9 @@ const urlState = computed(() => {
     status: progressFilter.value,
     genre: genreFilter.value,
     added: addedWithin.value,
-    group: groupBy.value
+    group: groupBy.value,
+    library: libraryId.value,
+    collection: collectionId.value
   });
   if (activeType.value !== defaultType()) query.type = activeType.value;
   return query;
@@ -480,7 +510,8 @@ watch(urlState, (next, prev) => {
   }
 });
 
-// Links within the app (?type=, ?search= from another page's search box) update the shelf.
+// Links within the app (?type=, ?library=, ?search= from another page's search box) update
+// the shelf.
 watch(() => route.query, (query) => {
   if (route.path !== '/') return;
   if (writtenQuery && sameQuery(writtenQuery, query)) return;
@@ -494,21 +525,23 @@ watch(() => route.query, (query) => {
   genreFilter.value = next.genre;
   addedWithin.value = next.added;
   groupBy.value = next.group;
+  libraryId.value = next.library;
+  collectionId.value = next.collection;
 });
 
 // Per category, so switching back doesn't pop the Genre select in after a round trip.
 async function loadGenres() {
-  const type = activeType.value;
+  const type = shelfType.value;
   if (cache.genres.has(type)) genres.value = cache.genres.get(type);
   try {
     const params = type !== 'all' ? { mediaType: type } : {};
     const res = await api.get('/items/genres', { params });
     cache.genres.set(type, res.data.genres || []);
-    if (type !== activeType.value) return;
+    if (type !== shelfType.value) return;
     genres.value = res.data.genres || [];
     if (genreFilter.value && !genres.value.some((g) => g.name === genreFilter.value)) genreFilter.value = '';
   } catch (err) {
-    if (type === activeType.value) genres.value = [];
+    if (type === shelfType.value) genres.value = [];
   }
 }
 
@@ -527,6 +560,7 @@ const loadError = ref('');
 const activeMangaItem = ref(null);
 
 const customFolders = ref([]);
+const foldersLoaded = ref(false);
 const quickFolderInput = ref('');
 const allowedFilters = ref(['series', 'creator', 'disk_folder', 'custom_folder']);
 
@@ -556,18 +590,18 @@ function handleMangaJump({ item, page }) {
 // Every title card on the page answers the same way.
 const itemCardEvents = {
   select: handleItemSelect,
-  refresh: refreshShelf,
+  refresh: refreshAfterChange,
   'add-to-folder': openAddToFolderModal,
   'open-bookmarks': openBookmarksModal,
   'edit-metadata': openMetadataModal
 };
 const entryGridEvents = { ...itemCardEvents, 'open-series': openSeriesView };
 
-const { cardStyle, setCardStyle } = useShelfCardStyle();
+const { cardStyle, setCardStyle, locked: cardStyleLocked } = useShelfCardStyle();
 const continueStyle = computed(() => continueRowStyle(cardStyle.value));
 const scrollerCardStyle = computed(() => scrollerStyle(cardStyle.value));
 // Inside one category every card would carry the same type badge.
-const showTypeBadge = computed(() => activeType.value === 'all');
+const showTypeBadge = computed(() => shelfType.value === 'all');
 
 // Allowed by the server and not hidden by the user (see utils/shelfModes).
 const groupingModes = computed(() => {
@@ -576,7 +610,7 @@ const groupingModes = computed(() => {
   const all = [
     // Id "series" kept for saved preferences; this is the A–Z view.
     { id: 'series', label: t('shelf.modes.alphabetical'), short: t('shelf.modes.alphabeticalShort'), icon: ArrowDownAZ },
-    { id: 'creator', label: creatorLabel(activeType.value), short: creatorLabel(activeType.value), icon: User },
+    { id: 'creator', label: creatorLabel(shelfType.value), short: creatorLabel(shelfType.value), icon: User },
     { id: 'disk_folder', label: t('shelf.modes.diskFolders'), short: t('shelf.modes.diskFoldersShort'), icon: HardDrive },
     { id: 'custom_folder', label: t('shelf.modes.customFolders'), short: t('shelf.modes.customFoldersShort'), icon: FolderHeart }
   ];
@@ -591,7 +625,7 @@ watch(groupingModes, (newModes) => {
 }, { immediate: true });
 
 // One whole message per category, so each language can say "continue reading" its own way.
-const typeKey = computed(() => (ALL_MEDIA_TYPES.includes(activeType.value) ? activeType.value : 'all'));
+const typeKey = computed(() => (ALL_MEDIA_TYPES.includes(shelfType.value) ? shelfType.value : 'all'));
 const continueTitle = computed(() => t(`shelf.continue.${typeKey.value}`));
 
 const displayedContinueItems = computed(() => {
@@ -649,16 +683,38 @@ const sectionTitle = computed(() => (searchQuery.value
   ? t('shelf.sectionTitle.results', { query: searchQuery.value })
   : t(`shelf.sectionTitle.${typeKey.value}`)));
 
+// The folder a collection link opens, alone.
+const shownFolders = computed(() => (collectionId.value
+  ? customFolders.value.filter((folder) => !folder.isDefault && String(folder.id) === collectionId.value)
+  : customFolders.value));
+
+// The library or collection the shelf is narrowed to, as removable chips in the toolbar.
+const scopeChips = computed(() => {
+  const chips = [];
+  if (libraryId.value) {
+    chips.push({ id: 'library', icon: LibraryBig, label: scopedLibrary.value?.name || t('shelf.scope.library') });
+  }
+  if (collectionId.value) {
+    const name = shownFolders.value[0]?.name
+      || navStore.lists.find((list) => String(list.id) === collectionId.value)?.name;
+    chips.push({ id: 'collection', icon: FolderHeart, label: name || t('shelf.scope.collection') });
+  }
+  return chips;
+});
+
 const filteredItems = computed(() => {
   const enabled = authStore.user?.preferences?.enabledMediaTypes || ALL_MEDIA_TYPES;
   return items.value.filter(item => enabled.includes(item.media_type));
 });
 
 const displayItemCount = computed(() => {
-  if (groupBy.value === 'custom_folder') {
+  if (collectionId.value) {
+    return t('shelf.counts.items', { count: shownFolders.value[0]?.items.length || 0 });
+  }
+  if (shelfMode.value === 'custom_folder') {
     return t('shelf.counts.folders', { count: customFolders.value.length });
   }
-  if (groupBy.value === 'series') {
+  if (shelfMode.value === 'series') {
     const seriesCount = shelfEntries.value.filter((e) => e.kind === 'series').length;
     const singles = shelfEntries.value.length - seriesCount;
     const series = t('shelf.counts.series', { count: seriesCount });
@@ -797,7 +853,8 @@ let loadingMore = null;
 
 async function fetchItemPage(offset, limit = PAGE_SIZE) {
   const params = { limit, offset };
-  if (activeType.value !== 'all') params.mediaType = activeType.value;
+  if (fetchType.value !== 'all') params.mediaType = fetchType.value;
+  if (libraryId.value) params.libraryId = libraryId.value;
   if (searchQuery.value) params.search = searchQuery.value;
   if (progressFilter.value) params.progress = progressFilter.value;
   if (genreFilter.value) params.genre = genreFilter.value;
@@ -816,7 +873,7 @@ let shownView = null;
 let dimTimer = null;
 
 function currentView() {
-  return JSON.stringify([activeType.value, searchQuery.value, progressFilter.value, genreFilter.value, addedWithin.value, sortBy.value, sortDir.value]);
+  return JSON.stringify([fetchType.value, libraryId.value, searchQuery.value, progressFilter.value, genreFilter.value, addedWithin.value, sortBy.value, sortDir.value]);
 }
 
 // Searches aren't kept: there are too many of them and each is cheap to ask again.
@@ -864,7 +921,7 @@ async function fetchLibraryItems() {
     remeasureSoon();
 
     // Grouped modes bucket the whole set, so they need every page.
-    if (groupBy.value !== 'series') loadAllRemainingItems(seq);
+    if (shelfMode.value !== 'series') loadAllRemainingItems(seq);
   } catch (err) {
     console.error('Failed to fetch items:', err);
     if (seq === fetchSeq && view !== shownView) loadError.value = err.response?.data?.error || t('shelf.errors.load');
@@ -923,13 +980,20 @@ async function loadCustomFolders() {
   const id = ++foldersRequest;
   try {
     const params = {};
-    if (activeType.value !== 'all') params.mediaType = activeType.value;
+    if (fetchType.value !== 'all') params.mediaType = fetchType.value;
     const res = await api.get('/collections/all-grouped', { params });
     if (id !== foldersRequest) return;
     customFolders.value = res.data.collections || [];
+    foldersLoaded.value = true;
   } catch (err) {
     console.warn('Failed to load custom folders:', err);
   }
+}
+
+// Folders are collections, which the side bar counts.
+function foldersChanged() {
+  loadCustomFolders();
+  navStore.refresh();
 }
 
 async function loadFilterSettings() {
@@ -950,7 +1014,7 @@ async function createQuickFolder() {
   try {
     await api.post('/collections', { name: quickFolderInput.value.trim() });
     quickFolderInput.value = '';
-    await loadCustomFolders();
+    foldersChanged();
   } catch (err) {
     dialog.alert(err.response?.data?.error || t('shelf.errors.createFolder'));
   } finally {
@@ -969,7 +1033,8 @@ async function deleteCustomFolder(folder) {
 
   try {
     await api.delete(`/collections/${folder.id}`);
-    await loadCustomFolders();
+    if (String(folder.id) === collectionId.value) collectionId.value = '';
+    foldersChanged();
   } catch (err) {
     dialog.alert(err.response?.data?.error || t('shelf.errors.deleteFolder'));
   }
@@ -981,7 +1046,7 @@ async function removeItemsFromCustomFolder(folderId, items) {
     for (const item of items) {
       await api.delete(`/collections/${folderId}/items/${item.id}`);
     }
-    await loadCustomFolders();
+    foldersChanged();
   } catch (err) {
     dialog.alert(err.response?.data?.error || t('shelf.errors.removeItem'));
   }
@@ -1016,9 +1081,15 @@ function refreshShelf() {
   fetchLibraryItems();
   fetchContinueItems();
   fetchHomeShelves();
-  if (groupBy.value === 'custom_folder') {
+  if (shelfMode.value === 'custom_folder') {
     loadCustomFolders();
   }
+}
+
+// A card's menu can hide a title or series, which changes the side bar's counts.
+function refreshAfterChange() {
+  refreshShelf();
+  navStore.refresh();
 }
 
 // Filter and category changes fetch immediately; search typing is debounced.
@@ -1028,22 +1099,26 @@ watch([progressFilter, genreFilter, addedWithin, sortBy, sortDir], () => {
   fetchLibraryItems();
 });
 
-watch([activeType, searchQuery], ([type], [prevType]) => {
+watch([fetchType, libraryId, searchQuery], ([type, library], [prevType, prevLibrary]) => {
   resetGridWindow();
-  if (type !== prevType) {
+  if (type !== prevType || library !== prevLibrary) {
     clearTimeout(searchDebounce);
-    loadGenres();
     fetchLibraryItems();
     // Folders are filtered by category too.
-    if (groupBy.value === 'custom_folder') loadCustomFolders();
+    if (shelfMode.value === 'custom_folder' && type !== prevType) loadCustomFolders();
   } else {
     clearTimeout(searchDebounce);
     searchDebounce = setTimeout(fetchLibraryItems, 250);
   }
 });
 
+watch(shelfType, loadGenres);
+
+// The side bar knows each library's name and type.
+watch(libraryId, (id) => { if (id) navStore.load(); }, { immediate: true });
+
 // Grouping is client-side over the items already loaded.
-watch(groupBy, (mode) => {
+watch(shelfMode, (mode) => {
   resetGridWindow();
   if (mode === 'custom_folder') {
     loadCustomFolders();
@@ -1087,7 +1162,7 @@ onMounted(() => {
   fetchLibraryItems();
   fetchContinueItems();
   fetchHomeShelves();
-  if (groupBy.value === 'custom_folder') loadCustomFolders();
+  if (shelfMode.value === 'custom_folder') loadCustomFolders();
   // Prefetch the title page chunk while idle so the first tap doesn't wait.
   const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500));
   idle(() => import('./TitleView.vue').catch(() => {}));

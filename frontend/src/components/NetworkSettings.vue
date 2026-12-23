@@ -148,6 +148,7 @@ import SectionHeader from './settings/SectionHeader.vue';
 import SettingsCard from './settings/SettingsCard.vue';
 import ToggleRow from './settings/ToggleRow.vue';
 import { t, d } from '../i18n';
+import { parseServerDate } from '../utils/settingsFormat';
 
 const dialog = useDialogStore();
 const report = ref(null);
@@ -211,8 +212,8 @@ async function save(patch) {
 }
 
 function formatTime(value) {
-  const date = new Date(String(value).replace(' ', 'T') + (String(value).endsWith('Z') ? '' : 'Z'));
-  return Number.isNaN(date.getTime()) ? value : d(date, { dateStyle: 'medium', timeStyle: 'short' });
+  const date = value ? parseServerDate(String(value)) : null;
+  return (date && d(date, { dateStyle: 'medium', timeStyle: 'short' })) || value;
 }
 
 onMounted(load);

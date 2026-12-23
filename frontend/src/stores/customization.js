@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
 import api from '../api/client';
+import { APPEARANCE_IDS } from '../constants/appearance';
 
 // The server's look, as GET /api/customization gives it when a setting was never changed.
 const SERVER_DEFAULTS = {
@@ -12,17 +13,22 @@ const SERVER_DEFAULTS = {
   pageWidth: 'full',
   // simple | details | cinematic | bedtime
   pauseScreen: 'details',
+  // poster | title | detailed | list: how much a library card shows.
+  cardStyle: 'detailed',
   // 'auto' (browser) or a language code.
   defaultLanguage: 'auto'
 };
 
-// A person's own choice of `field` when the admin lets people choose it (userCustomization
-// `key`), else the server's.
-function personal(state, user, field, key) {
+const known = (field, id) => !!id && APPEARANCE_IDS[field].includes(id);
+
+// A person's own choice of `field` (saved as preferences[pref]) when the admin lets people
+// choose it (userCustomization `key`), else the server's. An id this app doesn't know, saved
+// by a newer app or server, counts as no choice.
+function personal(state, user, field, key, pref = field) {
   const rules = state.userCustomization;
-  const own = user?.preferences?.[field];
-  if (own && rules?.enabled !== false && rules?.[key] !== false) return own;
-  return state[field] || SERVER_DEFAULTS[field];
+  const own = user?.preferences?.[pref];
+  if (known(field, own) && rules?.enabled !== false && rules?.[key] !== false) return own;
+  return known(field, state[field]) ? state[field] : SERVER_DEFAULTS[field];
 }
 
 // The admin's custom CSS, or CSS being tried out in Admin → Appearance. textContent, so it is
@@ -48,6 +54,7 @@ function applyServerConfig(store, data) {
   if (typeof data.liveTvEnabled === 'boolean') store.setLiveTvEnabled(data.liveTvEnabled);
   store.applyIntro(data);
   store.applyToDom();
+  store.configLoaded = true;
 }
 
 export const useCustomizationStore = defineStore('customization', {
@@ -59,7 +66,8 @@ export const useCustomizationStore = defineStore('customization', {
       accentColor: true,
       layoutMode: true,
       pageWidth: true,
-      pauseScreen: true
+      pauseScreen: true,
+      cardStyle: true
     },
     // An accent being tried in the setup wizard or onboarding, shown in place of the saved one
     // (App.vue) until it's saved or they close.
@@ -81,6 +89,8 @@ export const useCustomizationStore = defineStore('customization', {
     introCustom: false,
     introVersion: null,
     introDuration: null,
+    // Set once the server's config has arrived; until then the defaults above stand in.
+    configLoaded: false,
     loading: false
   }),
 
@@ -96,6 +106,7 @@ export const useCustomizationStore = defineStore('customization', {
     isSidebarLayout: (state) => (user) => personal(state, user, 'layoutMode', 'layoutMode') === 'sidebar',
     effectivePageWidth: (state) => (user) => personal(state, user, 'pageWidth', 'pageWidth'),
     effectivePauseScreen: (state) => (user) => personal(state, user, 'pauseScreen', 'pauseScreen'),
+    effectiveCardStyle: (state) => (user) => personal(state, user, 'cardStyle', 'cardStyle', 'shelfCardStyle'),
     // A person's own choice (Settings → Appearance) wins; otherwise the server's default.
     effectiveSubtitles: (state) => (user) => {
       const own = user?.preferences?.subtitles;

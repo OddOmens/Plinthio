@@ -82,13 +82,13 @@
     "description": "Come appare Plinthio per tutti: le impostazioni predefinite del server, il suo nome e il tuo CSS. Le modifiche vengono salvate subito.",
     "personalize": {
       "label": "Consenti la personalizzazione",
-      "desc": "Ognuno può scegliere colore, navigazione, larghezza e schermata di pausa in Impostazioni → Aspetto. Disattiva per usare l'aspetto del server per tutti."
+      "desc": "Ognuno può scegliere colore, navigazione, larghezza, schermata di pausa e stile delle schede in Impostazioni → Aspetto. Disattiva per usare l'aspetto del server per tutti."
     },
-    "usersCanChange": "Gli utenti possono cambiarlo",
     "cards": {
       "accent": "Il colore di risalto su pulsanti, badge e scheda attiva.",
       "pageWidth": "Quanto si allargano le pagine su uno schermo grande.",
-      "pauseScreen": "Cosa appare dopo un paio di secondi di pausa; scompare quando qualcuno muove il mouse o tocca lo schermo. Cast, troupe e curiosità arrivano da TMDB quando è impostata una chiave."
+      "pauseScreen": "Cosa appare dopo un paio di secondi di pausa; scompare quando qualcuno muove il mouse o tocca lo schermo. Cast, troupe e curiosità arrivano da TMDB quando è impostata una chiave.",
+      "cardStyle": "Quanto mostra ogni titolo sugli scaffali della libreria."
     },
     "branding": {
       "title": "Nome e avviso di accesso",

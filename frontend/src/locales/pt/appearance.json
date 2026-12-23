@@ -37,6 +37,10 @@
       "title": "Largura da página",
       "desc": "Até que largura as páginas vão em uma tela grande. Largura total cabe mais pôsteres por linha."
     },
+    "cardStyle": {
+      "title": "Estilo dos cartões",
+      "desc": "Quanto cada título mostra nas estantes da sua biblioteca."
+    },
     "pauseScreen": {
       "title": "Tela de pausa",
       "desc": "O que aparece depois de alguns segundos com um filme ou episódio pausado."
@@ -234,5 +238,23 @@
     "peopleCanChangeOff": "Todos usam o padrão acima.",
     "personalisationOff": "Ative \"{setting}\" acima para que as pessoas possam mudar isto.",
     "ownLook": "Sua própria aparência fica em Configurações → Aparência"
+  },
+  "cardStyles": {
+    "poster": {
+      "label": "Pôster",
+      "desc": "Só a capa, para caber o máximo de títulos na tela."
+    },
+    "title": {
+      "label": "Título",
+      "desc": "A capa com o título embaixo."
+    },
+    "detailed": {
+      "label": "Detalhado",
+      "desc": "Capa, título, autor, duração e progresso em um cartão."
+    },
+    "list": {
+      "label": "Lista",
+      "desc": "Uma linha por título, com uma capa pequena."
+    }
   }
 }

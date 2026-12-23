@@ -37,6 +37,10 @@
       "title": "Larghezza pagina",
       "desc": "Quanto si allargano le pagine su uno schermo grande. A tutta larghezza ci stanno più locandine per riga."
     },
+    "cardStyle": {
+      "title": "Stile delle schede",
+      "desc": "Quanto mostra ogni titolo sugli scaffali della tua libreria."
+    },
     "pauseScreen": {
       "title": "Schermata di pausa",
       "desc": "Cosa appare dopo un paio di secondi di pausa su un film o un episodio."
@@ -234,5 +238,23 @@
     "peopleCanChangeOff": "Tutti hanno il valore predefinito qui sopra.",
     "personalisationOff": "Attiva «{setting}» qui sopra per permettere a ognuno di cambiarlo.",
     "ownLook": "Il tuo aspetto personale è in Impostazioni → Aspetto"
+  },
+  "cardStyles": {
+    "poster": {
+      "label": "Locandina",
+      "desc": "Solo la copertina, così sullo schermo ci stanno più titoli."
+    },
+    "title": {
+      "label": "Titolo",
+      "desc": "La copertina con il titolo sotto."
+    },
+    "detailed": {
+      "label": "Dettagliata",
+      "desc": "Copertina, titolo, autore, durata e avanzamento su una scheda."
+    },
+    "list": {
+      "label": "Elenco",
+      "desc": "Una riga per titolo, con una copertina piccola."
+    }
   }
 }

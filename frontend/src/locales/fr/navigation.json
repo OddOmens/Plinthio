@@ -12,7 +12,7 @@
   "more": "Plus",
   "counting": "Comptage en cours",
   "settings": {
-    "title": "Navigation",
+    "title": "Barre latérale et barre du haut",
     "desc": "Choisissez ce qu’affiche la barre latérale et dans quel ordre, et les onglets que garde la barre du haut.",
     "adminDesc": "La navigation de départ pour tout le monde. Chacun peut configurer la sienne, sauf si vous le désactivez.",
     "sectionsTitle": "Sections de la barre latérale",

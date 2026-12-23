@@ -96,6 +96,7 @@
     "cardStyle": "Kartenstil",
     "posterSize": "Postergröße",
     "thisDevice": "Die Postergröße wird nur auf diesem Gerät gespeichert.",
+    "lockedHint": "Dein Admin hat den Kartenstil für alle festgelegt.",
     "styles": {
       "poster": "Poster",
       "title": "Titel",
@@ -159,7 +160,7 @@
     "removeDownload": "Download entfernen",
     "cancelDownload": "Download abbrechen",
     "downloadOffline": "Offline verfügbar machen",
-    "editMetadata": "Metadaten bearbeiten…",
+    "editMetadata": "Details bearbeiten…",
     "hide": "Im Regal ausblenden",
     "pages": {
       "one": "{count} Seite",
@@ -189,5 +190,11 @@
     },
     "confirm": "Ausblenden",
     "failed": "Das konnte nicht ausgeblendet werden. Versuch es noch einmal."
+  },
+  "scope": {
+    "library": "Bibliothek",
+    "collection": "Sammlung",
+    "remove": "Nicht mehr nur {name} zeigen",
+    "collectionMissing": "Diese Sammlung gibt es nicht mehr, oder sie enthält nichts, was du sehen kannst."
   }
 }

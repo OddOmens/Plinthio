@@ -216,6 +216,7 @@ import { LIST_CATEGORIES, REQUEST_STATUSES, MEDIA_TYPE_LABELS } from '../constan
 import { externalTitlePayload, SOURCE_LABELS } from '../utils/externalTitle';
 import ExternalTitleSearch from '../components/ExternalTitleSearch.vue';
 import { t, te, d } from '../i18n';
+import { parseServerDate } from '../utils/settingsFormat';
 
 const SEARCH_TYPES = LIST_CATEGORIES.flatMap((c) => c.searchTypes);
 
@@ -265,9 +266,7 @@ function sentStatus(result) {
 
 function formatDate(value) {
   if (!value) return '';
-  // SQLite CURRENT_TIMESTAMP is UTC without a zone marker.
-  const date = new Date(`${String(value).replace(' ', 'T')}Z`);
-  return d(date, { year: 'numeric', month: 'short', day: 'numeric' });
+  return d(parseServerDate(String(value)), { year: 'numeric', month: 'short', day: 'numeric' });
 }
 
 function withUpdating(id, on) {

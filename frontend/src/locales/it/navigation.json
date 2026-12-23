@@ -12,7 +12,7 @@
   "more": "Altro",
   "counting": "Conteggio in corso",
   "settings": {
-    "title": "Navigazione",
+    "title": "Barra laterale e barra in alto",
     "desc": "Scegli cosa mostra la barra laterale e in che ordine, e quali schede tiene la barra in alto.",
     "adminDesc": "La navigazione con cui partono tutti. Ognuno può impostare la propria, a meno che tu non lo disattivi.",
     "sectionsTitle": "Sezioni della barra laterale",

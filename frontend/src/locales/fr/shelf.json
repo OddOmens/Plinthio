@@ -96,6 +96,7 @@
     "cardStyle": "Style des cartes",
     "posterSize": "Taille des affiches",
     "thisDevice": "La taille des affiches n'est enregistrée que sur cet appareil.",
+    "lockedHint": "Votre administrateur a choisi le style des cartes pour tout le monde.",
     "styles": {
       "poster": "Affiche",
       "title": "Titre",
@@ -165,7 +166,7 @@
     "removeDownload": "Supprimer le téléchargement",
     "cancelDownload": "Annuler le téléchargement",
     "downloadOffline": "Télécharger hors ligne",
-    "editMetadata": "Modifier les métadonnées…",
+    "editMetadata": "Modifier les détails…",
     "hide": "Masquer de l'étagère",
     "pages": {
       "one": "{count} page",
@@ -195,5 +196,11 @@
     },
     "confirm": "Masquer",
     "failed": "Impossible de masquer cet élément. Réessayez."
+  },
+  "scope": {
+    "library": "Bibliothèque",
+    "collection": "Collection",
+    "remove": "Ne plus afficher seulement {name}",
+    "collectionMissing": "Cette collection n'existe plus, ou ne contient rien que vous puissiez voir."
   }
 }

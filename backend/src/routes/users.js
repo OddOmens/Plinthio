@@ -18,6 +18,7 @@ import { requestLocation } from '../services/network.js';
 import { logger, oneLineError } from '../services/logger.js';
 import { dropUser as dropPartyMember } from '../services/party.js';
 import { normalizeNavigationPref, NavigationError } from '../services/navigation.js';
+import { LAYOUT_MODES, PAGE_WIDTHS, CARD_STYLES } from '../config/appearance.js';
 
 const router = express.Router();
 const VALID_ROLES = ['admin', 'editor', 'viewer'];
@@ -37,6 +38,30 @@ function validStatsLayout(value) {
     && Object.keys(layout).every((k) => ['hidden', 'order'].includes(k))
     && (layout.hidden === undefined || idList(layout.hidden))
     && (layout.order === undefined || idList(layout.order)));
+}
+
+// Look settings a person can choose (null clears one, so the server's default applies). The
+// layout, page width and card style exist only in the web app, so they must be one it knows.
+// Accent and pause screen are also written by the TV and phone apps, which may offer an id
+// this server doesn't have yet; any id is kept and the web falls back to the default.
+const APPEARANCE_PREFS = {
+  layoutMode: LAYOUT_MODES,
+  pageWidth: PAGE_WIDTHS,
+  shelfCardStyle: CARD_STYLES,
+  accentTheme: null,
+  pauseScreen: null
+};
+const APPEARANCE_ID = /^[a-z][a-z0-9-]{0,39}$/;
+
+function appearanceProblem(patch) {
+  for (const [key, allowed] of Object.entries(APPEARANCE_PREFS)) {
+    if (!(key in patch) || patch[key] === null) continue;
+    const value = patch[key];
+    if (allowed ? !allowed.includes(value) : typeof value !== 'string' || !APPEARANCE_ID.test(value)) {
+      return allowed ? `${key} must be one of ${allowed.join(', ')}` : `${key} must be a theme id`;
+    }
+  }
+  return null;
 }
 
 function tooDeep(value, levels) {
@@ -206,6 +231,8 @@ router.patch('/preferences', handle(async (req, res) => {
   if ('statsLayout' in patch && !validStatsLayout(patch.statsLayout)) {
     return res.status(400).json({ error: 'statsLayout must map me / admin to lists of module ids' });
   }
+  const appearanceError = appearanceProblem(patch);
+  if (appearanceError) return res.status(400).json({ error: appearanceError });
   // The side bar and top bar layout (services/navigation.js); unknown section ids are dropped.
   if ('navigation' in patch) {
     try {

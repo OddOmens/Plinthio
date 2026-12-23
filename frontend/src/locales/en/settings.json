@@ -11,14 +11,13 @@
     "appearance": { "label": "Appearance", "desc": "Light or dark, colours, navigation, text size, language" },
     "shelves": { "label": "Shelves", "desc": "Media types, start page, home rows, views" },
     "hidden": { "label": "Hidden", "desc": "Libraries, series, authors and titles you've hidden" },
-    "recap": { "label": "Stats & Recap", "desc": "Charts of what you've played, and your yearly Recap" },
+    "recap": { "label": "Stats", "desc": "Charts of what you've played, and your yearly Recap" },
     "activity": { "label": "Sign-ins & history", "desc": "Your recent sign-ins and what you opened" },
     "apps": { "label": "Apps & API keys", "desc": "Mihon, KOReader, OPDS, scripts" },
     "sync": { "label": "Sync & history", "desc": "Kobo, Hardcover, Goodreads, yearly goal" }
   },
   "layout": {
     "backTo": "Back to {title}",
-    "backToShelves": "Back to shelves",
     "sections": "{title} sections"
   },
   "saveStatus": {

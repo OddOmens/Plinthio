@@ -37,6 +37,10 @@
       "title": "Page width",
       "desc": "How wide pages get on a big screen. Full width fits more posters in a row."
     },
+    "cardStyle": {
+      "title": "Card style",
+      "desc": "How much each title shows on your library shelves."
+    },
     "pauseScreen": {
       "title": "Pause screen",
       "desc": "What appears after a couple of seconds paused on a movie or episode."
@@ -234,5 +238,23 @@
     "peopleCanChangeOff": "Everyone gets the default above.",
     "personalisationOff": "Turn on “{setting}” above to let people change this.",
     "ownLook": "Your own look is in Settings → Appearance"
+  },
+  "cardStyles": {
+    "poster": {
+      "label": "Poster",
+      "desc": "Just the cover, so the most titles fit on screen."
+    },
+    "title": {
+      "label": "Title",
+      "desc": "The cover with the title underneath."
+    },
+    "detailed": {
+      "label": "Detailed",
+      "desc": "Cover, title, creator, length and progress on a card."
+    },
+    "list": {
+      "label": "List",
+      "desc": "One row per title, with a small cover."
+    }
   }
 }

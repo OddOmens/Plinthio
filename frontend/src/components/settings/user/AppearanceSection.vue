@@ -30,65 +30,67 @@
         class="flex flex-col gap-3 scroll-mt-24"
       >
         <h3 :id="`appearance-group-${group.id}-title`" class="px-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{{ group.title }}</h3>
-        <SettingsCard
-          v-for="card in group.cards"
-          :key="card.id"
-          :id="card.id"
-          :title="card.title"
-          :description="card.desc"
-          @focusin="card.preview && (preview.view.value = card.preview)"
-          @click="card.preview && (preview.view.value = card.preview)"
-        >
-          <template #actions>
-            <ScopeTag :scope="card.locked ? 'locked' : card.scope" />
-          </template>
+        <template v-for="card in group.cards" :key="card.id">
+          <NavigationSettings v-if="card.id === 'appearance-navigation'" mode="user" />
+          <SettingsCard
+            v-else
+            :id="card.id"
+            :title="card.title"
+            :description="card.desc"
+            @focusin="card.preview && (preview.view.value = card.preview)"
+            @click="card.preview && (preview.view.value = card.preview)"
+          >
+            <template #actions>
+              <ScopeTag :scope="card.locked ? 'locked' : card.scope" />
+            </template>
 
-          <OptionTiles
-            v-if="card.options"
-            :label="card.title"
-            :options="card.options"
-            :model-value="card.value"
-            @update:model-value="card.set"
-            @hover="card.hover?.($event)"
-            :disabled="card.locked"
-            :swatches="card.swatches"
-            :size="card.size || 'wide'"
-          />
-
-          <!-- Subtitles are the person's own: what someone needs to follow a film isn't the admin's call. -->
-          <template v-else-if="card.id === 'appearance-subtitles'">
             <OptionTiles
+              v-if="card.options"
               :label="card.title"
-              :options="subtitleModes"
-              :model-value="subtitleMode"
-              @update:model-value="setSubtitles({ mode: $event })"
+              :options="card.options"
+              :model-value="card.value"
+              @update:model-value="card.set"
+              @hover="card.hover?.($event)"
+              :disabled="card.locked"
+              :swatches="card.swatches"
+              :size="card.size || 'wide'"
             />
-            <div v-if="subtitleMode === 'on'" class="mt-3">
-              <label for="my-subtitle-language" class="field-label">{{ $t('appearance.subtitles.language') }}</label>
-              <select
-                id="my-subtitle-language"
-                :value="subtitleLanguage"
-                @change="setSubtitles({ language: $event.target.value })"
-                class="field w-full sm:w-72"
-              >
-                <option value="auto">{{ $t('appearance.subtitles.mine') }}</option>
-                <option v-for="lang in subtitleLanguages" :key="lang.code" :value="lang.code">{{ lang.name }}</option>
-              </select>
-            </div>
-            <p class="field-hint mt-3">{{ $t('appearance.subtitles.hint') }}</p>
-          </template>
 
-          <ToggleRow
-            v-else-if="card.id === 'appearance-motion'"
-            :label="$t('appearance.cards.motion.label')"
-            :description="$t('appearance.cards.motion.desc')"
-            :model-value="themeStore.reduceMotion"
-            @update:model-value="themeStore.setReduceMotion($event)"
-          />
-        </SettingsCard>
+            <!-- Subtitles are the person's own: what someone needs to follow a film isn't the admin's call. -->
+            <template v-else-if="card.id === 'appearance-subtitles'">
+              <OptionTiles
+                :label="card.title"
+                :options="subtitleModes"
+                :model-value="subtitleMode"
+                @update:model-value="setSubtitles({ mode: $event })"
+              />
+              <div v-if="subtitleMode === 'on'" class="mt-3">
+                <label for="my-subtitle-language" class="field-label">{{ $t('appearance.subtitles.language') }}</label>
+                <select
+                  id="my-subtitle-language"
+                  :value="subtitleLanguage"
+                  @change="setSubtitles({ language: $event.target.value })"
+                  class="field w-full sm:w-72"
+                >
+                  <option value="auto">{{ $t('appearance.subtitles.mine') }}</option>
+                  <option v-for="lang in subtitleLanguages" :key="lang.code" :value="lang.code">{{ lang.name }}</option>
+                </select>
+              </div>
+              <p class="field-hint mt-3">{{ $t('appearance.subtitles.hint') }}</p>
+            </template>
+
+            <ToggleRow
+              v-else-if="card.id === 'appearance-motion'"
+              :label="$t('appearance.cards.motion.label')"
+              :description="$t('appearance.cards.motion.desc')"
+              :model-value="themeStore.reduceMotion"
+              @update:model-value="themeStore.setReduceMotion($event)"
+            />
+          </SettingsCard>
+        </template>
       </section>
     </div>
-    <div class="order-1 xl:order-2 xl:sticky xl:top-[84px] min-w-0">
+    <div class="order-1 xl:order-2 xl:sticky min-w-0" :class="customizationStore.isSidebarLayout(authStore.user) ? 'xl:top-6' : 'xl:top-[84px]'">
       <CustomizationPreview v-model:view="preview.view.value" :settings="previewSettings" :only="['shelf', 'pause']" />
     </div>
   </div>
@@ -108,6 +110,7 @@ import {
 import { useThemeStore } from '../../../stores/theme';
 import OptionTiles from '../../OptionTiles.vue';
 import CustomizationPreview from '../../CustomizationPreview.vue';
+import NavigationSettings from '../../NavigationSettings.vue';
 import SectionHeader from '../SectionHeader.vue';
 import SettingsCard from '../SettingsCard.vue';
 import SaveStatus from '../SaveStatus.vue';
@@ -143,8 +146,10 @@ const personalizationOn = computed(() => customizationStore.userCustomization?.e
 
 function personalCard(id, field) {
   const card = PERSONAL_CARDS[field];
+  const pref = card.pref || field;
   const allowed = customizationStore.isCustomizationAllowed(card.key);
   const serverValue = customizationStore[field] || card.fallback;
+  const own = authStore.user?.preferences?.[pref];
   return {
     id,
     title: card.title,
@@ -155,8 +160,8 @@ function personalCard(id, field) {
     options: card.options,
     swatches: card.swatches,
     size: card.size,
-    value: allowed ? (authStore.user?.preferences?.[field] || serverValue) : serverValue,
-    set: (value) => setPersonal(field, value),
+    value: allowed && card.options.some((o) => o.id === own) ? own : serverValue,
+    set: (value) => setPersonal(pref, value),
     hover: (value) => { if (allowed) preview.hover(field, value, card.preview); }
   };
 }
@@ -193,13 +198,15 @@ const groups = computed(() => [
     cards: [
       personalCard('appearance-layout', 'layoutMode'),
       personalCard('appearance-page-width', 'pageWidth'),
+      personalCard('appearance-card-style', 'cardStyle'),
       deviceCard('appearance-poster-size', 'posterSize', {
         preview: 'shelf',
         options: POSTER_SIZE_OPTIONS,
         value: themeStore.posterSize,
         set: (v) => themeStore.setPosterSize(v),
         hover: (v) => preview.hover('posterSize', v, 'shelf')
-      })
+      }),
+      { id: 'appearance-navigation' }
     ]
   },
   {
@@ -289,6 +296,7 @@ const previewSettings = computed(() => {
     layoutMode: preview.pick('layoutMode', customizationStore.effectiveLayoutMode(user)),
     pageWidth: preview.pick('pageWidth', customizationStore.effectivePageWidth(user)),
     pauseScreen: preview.pick('pauseScreen', customizationStore.effectivePauseScreen(user)),
+    cardStyle: preview.pick('cardStyle', customizationStore.effectiveCardStyle(user)),
     surface: preview.pick('surface', themeStore.surface),
     posterSize: preview.pick('posterSize', themeStore.posterSize)
   };

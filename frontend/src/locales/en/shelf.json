@@ -93,6 +93,7 @@
     "cardStyle": "Card style",
     "posterSize": "Poster size",
     "thisDevice": "Poster size is saved on this device only.",
+    "lockedHint": "Your admin has chosen the card style for everyone.",
     "styles": {
       "poster": "Poster",
       "title": "Title",
@@ -156,7 +157,7 @@
     "removeDownload": "Remove Download",
     "cancelDownload": "Cancel Download",
     "downloadOffline": "Download for Offline",
-    "editMetadata": "Edit Metadata...",
+    "editMetadata": "Edit details…",
     "hide": "Hide from Shelf",
     "pages": {
       "one": "{count} page",
@@ -186,5 +187,11 @@
     },
     "confirm": "Hide",
     "failed": "Couldn't hide that. Try again."
+  },
+  "scope": {
+    "library": "Library",
+    "collection": "Collection",
+    "remove": "Stop showing only {name}",
+    "collectionMissing": "This collection no longer exists, or has nothing you can see."
   }
 }

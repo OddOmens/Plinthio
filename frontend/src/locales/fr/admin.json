@@ -82,13 +82,13 @@
     "description": "L'apparence de Plinthio pour tout le monde : les valeurs par défaut du serveur, son nom et votre propre CSS. Les modifications sont enregistrées au fur et à mesure.",
     "personalize": {
       "label": "Autoriser la personnalisation",
-      "desc": "Chaque personne peut choisir sa couleur, sa navigation, sa largeur et son écran de pause dans Paramètres → Apparence. Désactivez pour imposer l'apparence du serveur à tout le monde."
+      "desc": "Chaque personne peut choisir sa couleur, sa navigation, sa largeur, son écran de pause et son style de cartes dans Paramètres → Apparence. Désactivez pour imposer l'apparence du serveur à tout le monde."
     },
-    "usersCanChange": "Modifiable par les utilisateurs",
     "cards": {
       "accent": "La couleur de mise en avant des boutons, des badges et de l'onglet actif.",
       "pageWidth": "La largeur des pages sur un grand écran.",
-      "pauseScreen": "Ce qui s'affiche après quelques secondes de pause ; disparaît dès qu'on bouge la souris ou touche l'écran. La distribution, l'équipe et les infos viennent de TMDB si une clé est configurée."
+      "pauseScreen": "Ce qui s'affiche après quelques secondes de pause ; disparaît dès qu'on bouge la souris ou touche l'écran. La distribution, l'équipe et les infos viennent de TMDB si une clé est configurée.",
+      "cardStyle": "Ce que chaque titre affiche sur les étagères de la bibliothèque."
     },
     "branding": {
       "title": "Nom et message de connexion",

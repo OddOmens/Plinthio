@@ -46,7 +46,8 @@ describe('/api/customization user customization rules & server defaults', () => 
       accentColor: true,
       layoutMode: true,
       pageWidth: true,
-      pauseScreen: true
+      pauseScreen: true,
+      cardStyle: true
     });
   });
 
@@ -84,7 +85,8 @@ describe('/api/customization user customization rules & server defaults', () => 
       accentColor: false,
       layoutMode: true,
       pageWidth: true,
-      pauseScreen: true
+      pauseScreen: true,
+      cardStyle: true
     });
 
     const getRes = await fetch(`${server.baseUrl}/api/customization`);
@@ -135,7 +137,8 @@ describe('/api/customization user customization rules & server defaults', () => 
       { loginMessage: 'Half saved', layoutMode: 'sidebar', pauseScreen: 'nope' },
       { customCss: 'body { color: red; }', defaultLanguage: 'xx' },
       { serverName: 'Half saved', subtitles: { on: 'yes' } },
-      { accentTheme: 'rose', userCustomization: ['not', 'an', 'object'] }
+      { accentTheme: 'rose', userCustomization: ['not', 'an', 'object'] },
+      { pageWidth: 'contained', cardStyle: 'mosaic' }
     ];
     for (const body of cases) {
       const res = await sendJson(server.baseUrl, 'PATCH', '/customization', adminToken, body);
@@ -165,7 +168,7 @@ describe('/api/customization user customization rules & server defaults', () => 
     assert.equal(config.pauseScreen, 'bedtime');
     const fetched = await (await fetch(`${server.baseUrl}/api/customization`)).json();
     assert.deepEqual(config, fetched);
-    for (const key of ['serverName', 'customCss', 'accentTheme', 'loginMessage', 'layoutMode', 'pauseScreen', 'pageWidth',
+    for (const key of ['serverName', 'customCss', 'accentTheme', 'loginMessage', 'layoutMode', 'pauseScreen', 'pageWidth', 'cardStyle',
       'defaultLanguage', 'userCustomization', 'subtitles', 'ratings', 'showMissingFilms', 'partyModeEnabled', 'liveTvEnabled']) {
       assert.ok(key in fetched, `GET /api/customization has ${key}`);
     }
@@ -179,7 +182,32 @@ describe('/api/customization user customization rules & server defaults', () => 
       accentColor: true,
       layoutMode: false,
       pageWidth: true,
-      pauseScreen: false
+      pauseScreen: false,
+      cardStyle: true
     });
+  });
+
+  test('cardStyle: detailed by default, an admin can set another and lock it, an unknown one is refused', async () => {
+    const start = await (await fetch(`${server.baseUrl}/api/customization`)).json();
+    assert.equal(start.cardStyle, 'detailed');
+
+    assert.equal((await sendJson(server.baseUrl, 'PATCH', '/customization', viewerToken, { cardStyle: 'list' })).status, 403);
+    assert.equal((await sendJson(server.baseUrl, 'PATCH', '/customization', adminToken, { cardStyle: 'mosaic' })).status, 400);
+    assert.equal((await sendJson(server.baseUrl, 'PATCH', '/customization', adminToken, { cardStyle: 7 })).status, 400);
+
+    const set = await sendJson(server.baseUrl, 'PATCH', '/customization', adminToken, {
+      cardStyle: 'poster',
+      userCustomization: { cardStyle: false }
+    });
+    assert.equal(set.status, 200);
+    assert.equal(set.body.cardStyle, 'poster');
+    assert.equal(set.body.userCustomization.cardStyle, false);
+    assert.equal(set.body.userCustomization.pageWidth, true, 'other switches are untouched');
+
+    const after = await (await fetch(`${server.baseUrl}/api/customization`)).json();
+    assert.equal(after.cardStyle, 'poster');
+    assert.equal(after.userCustomization.cardStyle, false);
+
+    await sendJson(server.baseUrl, 'PATCH', '/customization', adminToken, { cardStyle: 'detailed', userCustomization: { cardStyle: true } });
   });
 });

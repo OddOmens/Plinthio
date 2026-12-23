@@ -12,7 +12,7 @@
   "more": "Más",
   "counting": "Contando",
   "settings": {
-    "title": "Navegación",
+    "title": "Barra lateral y barra superior",
     "desc": "Elige qué muestra la barra lateral y en qué orden, y qué pestañas conserva la barra superior.",
     "adminDesc": "La navegación con la que empiezan todos. Cada persona puede configurar la suya, salvo que lo desactives.",
     "sectionsTitle": "Secciones de la barra lateral",

@@ -82,13 +82,13 @@
     "description": "Jak Plinthio wygląda dla wszystkich: domyślne ustawienia serwera, jego nazwa i twój własny CSS. Zmiany zapisują się na bieżąco.",
     "personalize": {
       "label": "Pozwól na personalizację",
-      "desc": "Każdy może wybrać własny kolor, nawigację, szerokość i ekran pauzy w Ustawienia → Wygląd. Wyłącz, aby wszyscy mieli wygląd serwera."
+      "desc": "Każdy może wybrać własny kolor, nawigację, szerokość, ekran pauzy i styl kart w Ustawienia → Wygląd. Wyłącz, aby wszyscy mieli wygląd serwera."
     },
-    "usersCanChange": "Użytkownicy mogą zmienić",
     "cards": {
       "accent": "Kolor wyróżnienia na przyciskach, plakietkach i bieżącej karcie.",
       "pageWidth": "Jak szerokie są strony na dużym ekranie.",
-      "pauseScreen": "Co pojawia się po kilku sekundach pauzy; znika, gdy ktoś poruszy myszą lub dotknie ekranu. Obsada, ekipa i ciekawostki pochodzą z TMDB, gdy ustawiony jest klucz."
+      "pauseScreen": "Co pojawia się po kilku sekundach pauzy; znika, gdy ktoś poruszy myszą lub dotknie ekranu. Obsada, ekipa i ciekawostki pochodzą z TMDB, gdy ustawiony jest klucz.",
+      "cardStyle": "Ile pokazuje każdy tytuł na półkach biblioteki."
     },
     "branding": {
       "title": "Nazwa i komunikat logowania",

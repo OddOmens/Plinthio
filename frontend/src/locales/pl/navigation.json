@@ -12,7 +12,7 @@
   "more": "Więcej",
   "counting": "Liczenie",
   "settings": {
-    "title": "Nawigacja",
+    "title": "Pasek boczny i górny",
     "desc": "Wybierz, co i w jakiej kolejności pokazuje pasek boczny oraz które karty zostają na górnym pasku.",
     "adminDesc": "Nawigacja, od której wszyscy zaczynają. Każdy może ustawić własną, chyba że to wyłączysz.",
     "sectionsTitle": "Sekcje paska bocznego",

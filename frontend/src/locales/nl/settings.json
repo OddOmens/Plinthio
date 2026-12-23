@@ -27,7 +27,7 @@
       "desc": "Bibliotheken, reeksen, auteurs en titels die je hebt verborgen"
     },
     "recap": {
-      "label": "Statistieken & Terugblik",
+      "label": "Statistieken",
       "desc": "Grafieken van wat je hebt afgespeeld, en je jaarlijkse Terugblik"
     },
     "activity": {
@@ -45,7 +45,6 @@
   },
   "layout": {
     "backTo": "Terug naar {title}",
-    "backToShelves": "Terug naar planken",
     "sections": "Onderdelen van {title}"
   },
   "saveStatus": {

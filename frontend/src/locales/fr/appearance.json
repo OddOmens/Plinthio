@@ -37,6 +37,10 @@
       "title": "Largeur de page",
       "desc": "La largeur des pages sur un grand écran. La pleine largeur affiche plus d'affiches par ligne."
     },
+    "cardStyle": {
+      "title": "Style des cartes",
+      "desc": "Ce que chaque titre affiche sur les étagères de votre bibliothèque."
+    },
     "pauseScreen": {
       "title": "Écran de pause",
       "desc": "Ce qui s'affiche après quelques secondes de pause sur un film ou un épisode."
@@ -234,5 +238,23 @@
     "peopleCanChangeOff": "Tout le monde a la valeur par défaut ci-dessus.",
     "personalisationOff": "Activez « {setting} » ci-dessus pour que chacun puisse le changer.",
     "ownLook": "Votre propre apparence se trouve dans Paramètres → Apparence"
+  },
+  "cardStyles": {
+    "poster": {
+      "label": "Affiche",
+      "desc": "Seulement la couverture, pour en voir le plus possible à l'écran."
+    },
+    "title": {
+      "label": "Titre",
+      "desc": "La couverture avec le titre en dessous."
+    },
+    "detailed": {
+      "label": "Détaillée",
+      "desc": "Couverture, titre, auteur, durée et progression sur une carte."
+    },
+    "list": {
+      "label": "Liste",
+      "desc": "Une ligne par titre, avec une petite couverture."
+    }
   }
 }

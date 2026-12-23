@@ -27,7 +27,7 @@
       "desc": "Librerie, serie, autori e titoli che hai nascosto"
     },
     "recap": {
-      "label": "Statistiche e Riepilogo",
+      "label": "Statistiche",
       "desc": "Grafici di cosa hai riprodotto e il tuo Riepilogo dell'anno"
     },
     "activity": {
@@ -45,7 +45,6 @@
   },
   "layout": {
     "backTo": "Torna a {title}",
-    "backToShelves": "Torna agli scaffali",
     "sections": "Sezioni di {title}"
   },
   "saveStatus": {

@@ -9,6 +9,33 @@ the admin update banner. Add entries under **Unreleased** as you go.
 
 ## [Unreleased]
 
+### Added
+- **A new editor for titles and series.** Editing details opens a larger editor with tabs for details, people, description, tags, artwork and identifying a title from a provider. It loads the current details before anything can be changed, saves only what you changed, and stays open showing "Saved". Choosing a match shows the current and incoming details side by side, so you pick which fields to take. Posters you upload, paste or pick are previewed and written when you save. Each episode or volume has its own **Edit details**, and Admin → Metadata can edit several selected titles at once. See [Editing details](docs/libraries.md#editing-details).
+- **Edits stay put.** Every field someone saves is locked, so scans, automatic matching, title cleanup, Calibre edits and film collections leave it alone, and an uploaded or chosen poster is never replaced automatically. Each field shows a lock you can open again. If someone else saved the same title after you opened it, Plinthio says so and lets you reload instead of overwriting their change.
+- **Colour themes.** The six themes from the iOS app: Midnight, Graphite, Black (for OLED screens), Ocean, Dusk and Mocha, each with a light version (Snow, Fog, Paper, Sky, Lavender, Sand). Pick one in Settings → Appearance; it's saved on each device.
+- **Find a setting.** Settings and Admin have a search that finds a setting by name or by what it does (try "subtitles", "2fa" or "tmdb"), takes you to it and highlights it. Admins also see matches from the other page.
+- **A side bar with more in it.** In the side bar layout, sections for your media types, libraries, lists and collections show how many titles each holds, and fold away. Settings → Appearance → Navigation lets you reorder or hide sections and choose which tabs the top bar shows; admins can set the starting layout for everyone and decide whether people may change it.
+- **Shelf toolbar.** Every shelf has its own search, a sort with an up/down direction, and a Filters panel for progress, genre, date added and film collections. Search, sort and filters stay in the address, so Back from a title returns to the shelf as you left it.
+- **Card styles.** The View button on the shelf switches between posters only, posters with titles, detailed cards (as before) and a list. Your choice follows your account; admins can set the default and lock it.
+- Admin → Metadata lists titles 100 at a time with **Load more**, sorts by title, date added or last edit, and marks chosen posters and locked fields.
+
+### Changed
+- **The account menu** puts a System / Light / Dark switch first, then Settings and Admin together, and works from the keyboard.
+- **Settings → Appearance and Admin → Appearance** are grouped by topic (theme, layout, text, playback, language) and say which settings follow your account and which stay on this device.
+- Downloads, Requests and Stats now have the app's navigation.
+- Titles sort without regard to upper or lower case.
+
+### Fixed
+- Saving from Admin → Metadata could clear most of a title's details, because the editor opened before it had loaded them.
+- Saving a series copied one episode's description, date and people onto every episode, and cleared age ratings and languages.
+- A rescan of a changed or upgraded file could put back the old title and remove or replace a poster that had been uploaded.
+- An uploaded poster could be swapped for a provider's poster within the hour.
+- Uploading a poster closed the editor and dropped what you had typed.
+- Removing a film from its collection was undone the next time its page opened.
+- Searching from any page other than Home lost what you typed.
+- Covers on Stats and Recap, and in the editor, could keep showing an old poster after it was changed.
+- A failed poster download during a save was reported as a success.
+
 ## [1.16.0] - 2026-12-21
 
 ### Added

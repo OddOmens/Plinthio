@@ -82,13 +82,13 @@
     "description": "Wie Plinthio für alle aussieht: die Standards des Servers, sein Name und dein eigenes CSS. Änderungen werden sofort gespeichert.",
     "personalize": {
       "label": "Personalisierung erlauben",
-      "desc": "Alle können unter Einstellungen → Darstellung eigene Farbe, Navigation, Breite und Pausenbildschirm wählen. Schalte es aus, damit alle das Aussehen des Servers bekommen."
+      "desc": "Alle können unter Einstellungen → Darstellung eigene Farbe, Navigation, Breite, Pausenbildschirm und Kartenstil wählen. Schalte es aus, damit alle das Aussehen des Servers bekommen."
     },
-    "usersCanChange": "Benutzer können ändern",
     "cards": {
       "accent": "Die Akzentfarbe auf Schaltflächen, Badges und dem aktuellen Tab.",
       "pageWidth": "Wie breit Seiten auf einem großen Bildschirm werden.",
-      "pauseScreen": "Was nach ein paar Sekunden Pause erscheint; es blendet sich aus, sobald jemand die Maus bewegt oder den Bildschirm berührt. Besetzung, Crew und Fakten kommen von TMDB, wenn ein Schlüssel hinterlegt ist."
+      "pauseScreen": "Was nach ein paar Sekunden Pause erscheint; es blendet sich aus, sobald jemand die Maus bewegt oder den Bildschirm berührt. Besetzung, Crew und Fakten kommen von TMDB, wenn ein Schlüssel hinterlegt ist.",
+      "cardStyle": "Wie viel jeder Titel in den Bibliotheksregalen zeigt."
     },
     "branding": {
       "title": "Name und Anmeldehinweis",

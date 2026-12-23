@@ -11,14 +11,13 @@
     "appearance": { "label": "Darstellung", "desc": "Hell oder dunkel, Farben, Navigation, Textgröße, Sprache" },
     "shelves": { "label": "Regale", "desc": "Medientypen, Startseite, Reihen, Ansichten" },
     "hidden": { "label": "Ausgeblendet", "desc": "Ausgeblendete Bibliotheken, Reihen, Autoren und Titel" },
-    "recap": { "label": "Statistik & Rückblick", "desc": "Diagramme zu dem, was du abgespielt hast, und dein Jahresrückblick" },
+    "recap": { "label": "Statistik", "desc": "Diagramme zu dem, was du abgespielt hast, und dein Jahresrückblick" },
     "activity": { "label": "Anmeldungen & Verlauf", "desc": "Deine letzten Anmeldungen und was du geöffnet hast" },
     "apps": { "label": "Apps & API-Schlüssel", "desc": "Mihon, KOReader, OPDS, Skripte" },
     "sync": { "label": "Sync & Verlauf", "desc": "Kobo, Hardcover, Goodreads, Jahresziel" }
   },
   "layout": {
     "backTo": "Zurück zu {title}",
-    "backToShelves": "Zurück zu den Regalen",
     "sections": "Bereiche: {title}"
   },
   "saveStatus": {

@@ -82,13 +82,13 @@
     "description": "Como o Plinthio aparece para todos: os padrões do servidor, o nome dele e o seu próprio CSS. As alterações são salvas na hora.",
     "personalize": {
       "label": "Permitir personalização",
-      "desc": "Cada pessoa pode escolher a própria cor, navegação, largura e tela de pausa em Configurações → Aparência. Desative para usar o visual do servidor para todos."
+      "desc": "Cada pessoa pode escolher a própria cor, navegação, largura, tela de pausa e estilo dos cartões em Configurações → Aparência. Desative para usar o visual do servidor para todos."
     },
-    "usersCanChange": "Usuários podem alterar",
     "cards": {
       "accent": "A cor de destaque em botões, selos e na aba atual.",
       "pageWidth": "A largura máxima das páginas em uma tela grande.",
-      "pauseScreen": "O que aparece após alguns segundos em pausa; some quando alguém mexe o mouse ou toca na tela. Elenco, equipe e informações vêm do TMDB quando há uma chave configurada."
+      "pauseScreen": "O que aparece após alguns segundos em pausa; some quando alguém mexe o mouse ou toca na tela. Elenco, equipe e informações vêm do TMDB quando há uma chave configurada.",
+      "cardStyle": "Quanto cada título mostra nas estantes da biblioteca."
     },
     "branding": {
       "title": "Nome e aviso de login",

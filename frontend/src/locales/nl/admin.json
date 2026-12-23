@@ -82,13 +82,13 @@
     "description": "Hoe Plinthio er voor iedereen uitziet: de standaarden van de server, de naam en je eigen CSS. Wijzigingen worden meteen opgeslagen.",
     "personalize": {
       "label": "Mensen laten personaliseren",
-      "desc": "Iedereen kan in Instellingen → Uiterlijk een eigen kleur, navigatie, breedte en pauzescherm kiezen. Zet dit uit om voor iedereen het uiterlijk van de server te gebruiken."
+      "desc": "Iedereen kan in Instellingen → Uiterlijk een eigen kleur, navigatie, breedte, pauzescherm en kaartstijl kiezen. Zet dit uit om voor iedereen het uiterlijk van de server te gebruiken."
     },
-    "usersCanChange": "Gebruikers kunnen wijzigen",
     "cards": {
       "accent": "De accentkleur op knoppen, badges en het huidige tabblad.",
       "pageWidth": "Hoe breed pagina's worden op een groot scherm.",
-      "pauseScreen": "Wat er verschijnt na een paar seconden pauze; het verdwijnt als iemand de muis beweegt of het scherm aanraakt. Cast, crew en weetjes komen van TMDB als er een sleutel is ingesteld."
+      "pauseScreen": "Wat er verschijnt na een paar seconden pauze; het verdwijnt als iemand de muis beweegt of het scherm aanraakt. Cast, crew en weetjes komen van TMDB als er een sleutel is ingesteld.",
+      "cardStyle": "Hoeveel elke titel laat zien op de planken van de bibliotheek."
     },
     "branding": {
       "title": "Naam en inlogmelding",

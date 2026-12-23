@@ -259,4 +259,17 @@ describe('metadata edits are kept', () => {
     assert.equal((await res.json()).updatedCount, 1);
     assert.equal((await row(MOVIE)).title, 'Frame Film');
   });
+  test('the admin list sorts by title, date added or last edit, and says which it used', async () => {
+    await db.run("UPDATE items SET created_at = '2020-01-01 00:00:00', metadata_updated_at = '2020-01-01 00:00:00.000' WHERE library_id = 'films'");
+    await db.run("UPDATE items SET created_at = '2024-01-01 00:00:00' WHERE id = ?", [SAGA_2]);
+    await db.run("UPDATE items SET metadata_updated_at = '2025-01-01 00:00:00.000' WHERE id = ?", [SAGA_1]);
+    const ids = (list) => list.items.map((i) => i.id);
+
+    const byTitle = await get('/metadata/admin/items?libraryId=films');
+    assert.equal(byTitle.sort, 'title');
+    assert.deepEqual(byTitle.items.map((i) => i.title), [...byTitle.items.map((i) => i.title)].sort((a, b) => a.localeCompare(b)));
+    assert.equal(ids(await get('/metadata/admin/items?libraryId=films&sort=added'))[0], SAGA_2);
+    assert.equal(ids(await get('/metadata/admin/items?libraryId=films&sort=edited'))[0], SAGA_1);
+    assert.equal((await get('/metadata/admin/items?libraryId=films&sort=constructor')).sort, 'title');
+  });
 });

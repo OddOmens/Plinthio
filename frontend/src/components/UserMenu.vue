@@ -35,7 +35,7 @@
       <div
         v-if="open"
         :class="popoverClass"
-        class="absolute z-50 w-64 max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-xl border border-border bg-card shadow-lg shadow-black/5 py-2"
+        class="absolute z-50 w-72 max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-xl border border-border bg-card shadow-lg shadow-black/5 py-2"
       >
         <div class="px-3.5 py-2.5 border-b border-border mb-1 flex items-center gap-3">
           <UserAvatar :user="authStore.user" class="w-9 h-9" />
@@ -59,7 +59,7 @@
             <div v-if="g > 0" role="separator" class="border-t border-border my-1"></div>
 
             <div v-if="group.id === 'theme'" role="group" :aria-label="$t('nav.menu.theme')" class="px-2.5 py-1.5">
-              <div class="grid grid-cols-3 gap-1 p-1 rounded-lg bg-muted/60 border border-border">
+              <div class="flex gap-1 p-1 rounded-lg bg-muted/60 border border-border">
                 <button
                   v-for="mode in themeModes"
                   :key="mode.id"
@@ -69,12 +69,12 @@
                   :aria-checked="themeStore.mode === mode.id"
                   @click="themeStore.setMode(mode.id)"
                   :class="[
-                    'h-9 min-w-0 px-1.5 rounded-md flex items-center justify-center gap-1.5 text-xs font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                    'flex-1 h-9 px-2 rounded-md flex items-center justify-center gap-1.5 whitespace-nowrap text-xs font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                     themeStore.mode === mode.id ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
                   ]"
                 >
                   <component :is="mode.icon" class="w-4 h-4 flex-shrink-0" aria-hidden="true" />
-                  <span class="truncate">{{ mode.label }}</span>
+                  <span>{{ mode.label }}</span>
                 </button>
               </div>
             </div>
@@ -91,7 +91,7 @@
                 :class="[ITEM_CLASS, item.danger ? 'text-destructive hover:bg-destructive/10 focus-visible:bg-destructive/10' : 'text-foreground hover:bg-muted/70 focus-visible:bg-muted/70']"
               >
                 <component :is="item.icon" class="w-[18px] h-[18px] flex-shrink-0" :class="item.danger ? '' : 'text-muted-foreground'" aria-hidden="true" />
-                <span class="flex-1 text-left truncate">{{ item.label }}</span>
+                <span class="flex-1 text-left whitespace-nowrap">{{ item.label }}</span>
                 <span v-if="item.badge" class="min-w-[1.25rem] h-5 px-1 rounded-full bg-primary text-primary-foreground text-[11px] font-semibold flex items-center justify-center">
                   {{ item.badge }}
                 </span>

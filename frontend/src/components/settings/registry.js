@@ -52,8 +52,8 @@ export const userSections = [
       card('appearance-subtitles', 'appearance.subtitles.title', ['subtitles', 'captions', 'cc']),
       card('appearance-language', 'common.language', ['language', 'translation', 'locale']),
       card('appearance-motion', 'appearance.cards.motion.title', ['motion', 'animation', 'reduce motion', 'accessibility']),
-      card('appearance-card-style', 'find.cards.cardStyle', ['card', 'card style', 'library', 'poster', 'tiles']),
-      card('appearance-navigation', 'find.cards.navigation', ['sidebar', 'top bar', 'menu', 'tabs', 'navigation', 'sections'])
+      card('appearance-card-style', 'find.cards.cardStyle', ['card', 'card style', 'cards', 'library', 'shelf', 'poster', 'list', 'detailed', 'tiles', 'view']),
+      card('appearance-navigation', 'find.cards.navigation', ['sidebar', 'side bar', 'top bar', 'menu', 'tabs', 'navigation', 'sections', 'libraries', 'collections', 'order', 'more'])
     ]
   },
   {
@@ -217,8 +217,8 @@ export const adminSections = [
       card('admin-appearance-layout', 'appearance.cards.layout.title', ['sidebar', 'top bar', 'navigation', 'layout']),
       card('admin-appearance-page-width', 'appearance.cards.pageWidth.title', ['width', 'full width', 'contained']),
       card('admin-appearance-pause-screen', 'appearance.cards.pauseScreen.title', ['pause', 'player', 'bedtime', 'cinematic']),
-      card('admin-appearance-card-style', 'find.cards.cardStyle', ['card', 'card style', 'library', 'poster']),
-      card('admin-appearance-navigation', 'find.cards.navigation', ['sidebar', 'top bar', 'menu', 'tabs', 'sections']),
+      card('admin-appearance-card-style', 'find.cards.cardStyle', ['card', 'card style', 'cards', 'library', 'shelf', 'poster', 'list', 'detailed', 'default']),
+      card('admin-appearance-navigation', 'find.cards.navigation', ['sidebar', 'side bar', 'top bar', 'menu', 'tabs', 'navigation', 'sections', 'default', 'lock']),
       card('admin-appearance-branding', 'admin.appearance.branding.title', ['server name', 'name', 'login message', 'sign-in notice', 'branding']),
       card('admin-appearance-css', 'admin.appearance.css.title', ['css', 'custom css', 'stylesheet'])
     ]

@@ -37,6 +37,10 @@
       "title": "页面宽度",
       "desc": "大屏幕上页面的宽度。全宽时每行能放下更多海报。"
     },
+    "cardStyle": {
+      "title": "卡片样式",
+      "desc": "媒体库书架上每个作品显示多少信息。"
+    },
     "pauseScreen": {
       "title": "暂停画面",
       "desc": "电影或剧集暂停几秒后显示的内容。"
@@ -234,5 +238,23 @@
     "peopleCanChangeOff": "所有人都使用上面的默认设置。",
     "personalisationOff": "打开上方的“{setting}”，让大家可以更改这一项。",
     "ownLook": "你自己的外观在“设置 → 外观”中设置"
+  },
+  "cardStyles": {
+    "poster": {
+      "label": "海报",
+      "desc": "只显示封面，屏幕上能放下最多的作品。"
+    },
+    "title": {
+      "label": "标题",
+      "desc": "封面下方显示标题。"
+    },
+    "detailed": {
+      "label": "详细",
+      "desc": "在卡片上显示封面、标题、作者、时长和进度。"
+    },
+    "list": {
+      "label": "列表",
+      "desc": "每个作品一行，带小封面。"
+    }
   }
 }
