@@ -46,9 +46,16 @@
     "customFolders": "自定义文件夹",
     "customFoldersShort": "自定义"
   },
+  "group": {
+    "label": "分组方式"
+  },
+  "search": {
+    "label": "搜索此书架",
+    "placeholder": "搜索标题、作者、系列…",
+    "clear": "清除搜索"
+  },
   "filters": {
     "progress": "进度",
-    "status": "状态",
     "notStarted": "未开始",
     "inProgress": "进行中",
     "finished": "已完成",
@@ -58,19 +65,42 @@
     "thisWeek": "本周",
     "thisMonth": "本月",
     "last3Months": "最近3个月",
-    "clear": "清除筛选"
+    "clear": "清除筛选",
+    "title": "筛选",
+    "any": "全部",
+    "clearAll": "全部清除",
+    "done": "完成"
   },
   "sort": {
     "label": "排序方式",
-    "title": "A–Z",
-    "added": "最新添加",
+    "title": "标题",
+    "added": "添加日期",
     "recent": "最近打开",
-    "release": "发行日期"
+    "release": "发行日期",
+    "ascending": "升序",
+    "descending": "降序"
   },
   "collections": {
     "label": "电影合集",
     "grouped": "合集",
     "all": "所有电影"
+  },
+  "view": {
+    "label": "显示选项",
+    "cardStyle": "卡片样式",
+    "posterSize": "海报大小",
+    "thisDevice": "海报大小仅保存在此设备上。",
+    "styles": {
+      "poster": "海报",
+      "title": "标题",
+      "detailed": "详细",
+      "list": "列表"
+    },
+    "sizes": {
+      "compact": "紧凑",
+      "default": "默认",
+      "large": "大"
+    }
   },
   "empty": {
     "title": "未找到媒体",

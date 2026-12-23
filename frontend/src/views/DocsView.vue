@@ -753,7 +753,7 @@
                     <span class="text-foreground break-all">{{ endpoint.path }}</span>
                   </div>
                   <DocText :keypath="`docs.api.endpoints.${endpoint.id}`" tag="p" class="text-muted-foreground">
-                    <template v-if="endpoint.id === 'items'" #params><template v-for="(param, i) in ['type', 'search', 'author', 'series', 'limit', 'offset']" :key="param">{{ i ? ', ' : '' }}<code class="text-foreground bg-muted px-1">{{ param }}</code></template></template>
+                    <template v-if="endpoint.id === 'items'" #params><template v-for="(param, i) in ['mediaType', 'search', 'searchIn', 'author', 'series', 'progress', 'genre', 'addedWithinDays', 'sort', 'order', 'limit', 'offset']" :key="param">{{ i ? ', ' : '' }}<code class="text-foreground bg-muted px-1">{{ param }}</code></template></template>
                     <template v-if="endpoint.id === 'hide'" #unhide><code class="text-foreground bg-muted px-1">unhide</code></template>
                     <template v-if="endpoint.id === 'audioStream'" #token><code class="text-foreground bg-muted px-1">?token=...</code></template>
                     <template v-if="endpoint.id === 'progress'" #body><code class="text-foreground bg-muted px-1">&#123; "currentTime": 120.5, "isFinished": false &#125;</code></template>

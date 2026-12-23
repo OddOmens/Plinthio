@@ -49,9 +49,16 @@
     "customFolders": "Cartelle personali",
     "customFoldersShort": "Personali"
   },
+  "group": {
+    "label": "Raggruppa per"
+  },
+  "search": {
+    "label": "Cerca in questo scaffale",
+    "placeholder": "Cerca titolo, autore, serie…",
+    "clear": "Cancella ricerca"
+  },
   "filters": {
     "progress": "Avanzamento",
-    "status": "Stato",
     "notStarted": "Non iniziati",
     "inProgress": "In corso",
     "finished": "Completati",
@@ -61,19 +68,42 @@
     "thisWeek": "Questa settimana",
     "thisMonth": "Questo mese",
     "last3Months": "Ultimi 3 mesi",
-    "clear": "Cancella filtri"
+    "clear": "Cancella filtri",
+    "title": "Filtri",
+    "any": "Qualsiasi",
+    "clearAll": "Cancella tutto",
+    "done": "Fatto"
   },
   "sort": {
     "label": "Ordinamento",
-    "title": "A–Z",
-    "added": "Più recenti",
+    "title": "Titolo",
+    "added": "Data di aggiunta",
     "recent": "Aperti di recente",
-    "release": "Data di uscita"
+    "release": "Data di uscita",
+    "ascending": "Crescente",
+    "descending": "Decrescente"
   },
   "collections": {
     "label": "Saghe di film",
     "grouped": "Saghe",
     "all": "Tutti i film"
+  },
+  "view": {
+    "label": "Opzioni di visualizzazione",
+    "cardStyle": "Stile delle schede",
+    "posterSize": "Dimensione delle locandine",
+    "thisDevice": "La dimensione delle locandine viene salvata solo su questo dispositivo.",
+    "styles": {
+      "poster": "Locandina",
+      "title": "Titolo",
+      "detailed": "Dettagliata",
+      "list": "Elenco"
+    },
+    "sizes": {
+      "compact": "Compatta",
+      "default": "Predefinita",
+      "large": "Grande"
+    }
   },
   "empty": {
     "title": "Nessun contenuto trovato",

@@ -49,9 +49,16 @@
     "customFolders": "Pastas personalizadas",
     "customFoldersShort": "Minhas"
   },
+  "group": {
+    "label": "Agrupar por"
+  },
+  "search": {
+    "label": "Pesquisar nesta estante",
+    "placeholder": "Pesquisar título, autor, série…",
+    "clear": "Limpar pesquisa"
+  },
   "filters": {
     "progress": "Progresso",
-    "status": "Status",
     "notStarted": "Não iniciado",
     "inProgress": "Em andamento",
     "finished": "Concluído",
@@ -61,19 +68,42 @@
     "thisWeek": "Esta semana",
     "thisMonth": "Este mês",
     "last3Months": "Últimos 3 meses",
-    "clear": "Limpar filtros"
+    "clear": "Limpar filtros",
+    "title": "Filtros",
+    "any": "Qualquer",
+    "clearAll": "Limpar tudo",
+    "done": "Concluído"
   },
   "sort": {
     "label": "Ordem",
-    "title": "A–Z",
-    "added": "Mais recentes",
+    "title": "Título",
+    "added": "Data de adição",
     "recent": "Abertos recentemente",
-    "release": "Data de lançamento"
+    "release": "Data de lançamento",
+    "ascending": "Crescente",
+    "descending": "Decrescente"
   },
   "collections": {
     "label": "Coleções de filmes",
     "grouped": "Coleções",
     "all": "Todos os filmes"
+  },
+  "view": {
+    "label": "Opções de exibição",
+    "cardStyle": "Estilo dos cartões",
+    "posterSize": "Tamanho dos pôsteres",
+    "thisDevice": "O tamanho dos pôsteres é salvo apenas neste dispositivo.",
+    "styles": {
+      "poster": "Pôster",
+      "title": "Título",
+      "detailed": "Detalhado",
+      "list": "Lista"
+    },
+    "sizes": {
+      "compact": "Compacto",
+      "default": "Padrão",
+      "large": "Grande"
+    }
   },
   "empty": {
     "title": "Nenhuma mídia encontrada",
