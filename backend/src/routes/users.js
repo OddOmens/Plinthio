@@ -17,6 +17,7 @@ import { AGE_RATINGS, LIBRARY_ID_PATTERN, MAX_HIDDEN_LIBRARIES } from '../servic
 import { requestLocation } from '../services/network.js';
 import { logger, oneLineError } from '../services/logger.js';
 import { dropUser as dropPartyMember } from '../services/party.js';
+import { normalizeNavigationPref, NavigationError } from '../services/navigation.js';
 
 const router = express.Router();
 const VALID_ROLES = ['admin', 'editor', 'viewer'];
@@ -204,6 +205,15 @@ router.patch('/preferences', handle(async (req, res) => {
   // Which Stats modules are hidden and their order, per board (frontend components/stats/StatsBoard.vue).
   if ('statsLayout' in patch && !validStatsLayout(patch.statsLayout)) {
     return res.status(400).json({ error: 'statsLayout must map me / admin to lists of module ids' });
+  }
+  // The side bar and top bar layout (services/navigation.js); unknown section ids are dropped.
+  if ('navigation' in patch) {
+    try {
+      patch.navigation = normalizeNavigationPref(patch.navigation);
+    } catch (err) {
+      if (err instanceof NavigationError) return res.status(400).json({ error: err.message });
+      throw err;
+    }
   }
   if (tooDeep(patch, MAX_PREFERENCE_DEPTH)) {
     return res.status(400).json({ error: 'Preferences are nested too deeply' });
