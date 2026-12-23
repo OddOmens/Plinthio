@@ -1,9 +1,25 @@
 {
   "section": {
     "title": "Darstellung",
-    "description": "Wie Plinthio für dich aussieht. Änderungen erscheinen in der Vorschau und werden sofort gespeichert – nur für dein Konto.",
-    "locked": "Dein Admin legt fest, wie Plinthio auf diesem Server aussieht, daher kannst du das hier nicht ändern. Die Vorschau zeigt, was alle sehen."
+    "description": "Wie Plinthio für dich aussieht. Änderungen erscheinen in der Vorschau und werden sofort gespeichert. Bei jeder Einstellung steht, ob sie zu deinem Konto gehört oder auf diesem Gerät bleibt.",
+    "locked": "Dein Admin legt fest, wie Plinthio auf diesem Server aussieht, daher kannst du die mit „Von deinem Admin festgelegt“ markierten Einstellungen hier nicht ändern. Was auf diesem Gerät bleibt, wählst du weiterhin selbst."
   },
+  "scope": {
+    "device": "Dieses Gerät",
+    "account": "Dein Konto",
+    "deviceHint": "Bleibt nur auf diesem Gerät, damit Handy, Computer und Fernseher jeweils eigen aussehen können.",
+    "accountHint": "In deinem Konto gespeichert, also auf jedem Gerät, auf dem du angemeldet bist.",
+    "lockedHint": "Dein Admin hat das für alle auf dem Server festgelegt."
+  },
+  "groups": {
+    "theme": "Design",
+    "layout": "Layout",
+    "text": "Text",
+    "playback": "Wiedergabe",
+    "language": "Sprache",
+    "motion": "Bewegung"
+  },
+  "jumpTo": "Springe zu",
   "language": {
     "auto": "Automatisch",
     "desc": "Die Sprache, in der Plinthio mit dir spricht. Automatisch folgt deinem Browser."
@@ -32,6 +48,10 @@
     "themeMode": {
       "title": "Hell oder dunkel",
       "desc": "„Wie das Gerät“ folgt der Hell-/Dunkel-Einstellung deines Geräts, auch wenn sie wechselt."
+    },
+    "surface": {
+      "title": "Farbthema",
+      "desc": "Der Farbton von Seite, Karten und Menüs. Jedes gibt es dunkel und hell, passend zu „Hell oder dunkel“ oben."
     },
     "font": {
       "title": "Schrift",
@@ -64,6 +84,44 @@
     "fuchsia": "Fuchsia",
     "pink": "Pink",
     "rose": "Rosé"
+  },
+  "surfaces": {
+    "midnight": {
+      "dark": "Mitternacht",
+      "light": "Schnee",
+      "darkDesc": "Fast schwarz, der klassische Look",
+      "lightDesc": "Klar, neutrales Weiß"
+    },
+    "graphite": {
+      "dark": "Graphit",
+      "light": "Nebel",
+      "darkDesc": "Weicheres, neutrales Grau",
+      "lightDesc": "Kühles, sanftes Grau"
+    },
+    "black": {
+      "dark": "Schwarz",
+      "light": "Papier",
+      "darkDesc": "Echtes Schwarz für OLED-Bildschirme",
+      "lightDesc": "Helles Papierweiß"
+    },
+    "ocean": {
+      "dark": "Ozean",
+      "light": "Himmel",
+      "darkDesc": "Tiefes Blauschwarz",
+      "lightDesc": "Blasses Blau"
+    },
+    "dusk": {
+      "dark": "Dämmerung",
+      "light": "Lavendel",
+      "darkDesc": "Violettschwarz",
+      "lightDesc": "Blasses Violett"
+    },
+    "mocha": {
+      "dark": "Mokka",
+      "light": "Sand",
+      "darkDesc": "Warmes Braunschwarz",
+      "lightDesc": "Warmes Creme"
+    }
   },
   "layouts": {
     "topnav": {
@@ -112,10 +170,6 @@
     "default": "Standard",
     "large": "Groß",
     "xlarge": "Sehr groß"
-  },
-  "device": {
-    "title": "Dieses Gerät",
-    "desc": "Diese Einstellungen bleiben auf diesem Gerät, damit Handy, Computer und Fernseher jeweils so aussehen können, wie es zu ihnen passt."
   },
   "themeModes": {
     "system": "Wie das Gerät",
@@ -166,5 +220,19 @@
         "desc": "Videos starten mit Untertiteln, wenn es welche gibt."
       }
     }
+  },
+  "admin": {
+    "groups": {
+      "personalise": "Personalisierung",
+      "defaults": "Standard für alle",
+      "defaultsDesc": "Was alle sehen, bis sie unter Einstellungen → Darstellung ihr Eigenes wählen.",
+      "branding": "Branding",
+      "css": "Eigenes CSS"
+    },
+    "peopleCanChange": "Alle können das ändern",
+    "peopleCanChangeOn": "Jede Person kann unter Einstellungen → Darstellung ihr Eigenes wählen.",
+    "peopleCanChangeOff": "Alle bekommen den Standard oben.",
+    "personalisationOff": "Schalte oben „{setting}“ ein, damit andere das ändern können.",
+    "ownLook": "Dein eigenes Aussehen findest du unter Einstellungen → Darstellung"
   }
 }

@@ -27,8 +27,8 @@
     "requests": "Verzoeken",
     "docs": "Documentatie",
     "reportProblem": "Probleem melden",
-    "lightMode": "Lichte modus",
-    "darkMode": "Donkere modus",
+    "theme": "Thema",
+    "system": "Systeem",
     "logOut": "Uitloggen"
   },
   "update": {

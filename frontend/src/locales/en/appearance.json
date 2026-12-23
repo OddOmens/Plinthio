@@ -1,9 +1,25 @@
 {
   "section": {
     "title": "Appearance",
-    "description": "How Plinthio looks for you. Changes show in the preview and save straight away, for your account only.",
-    "locked": "Your admin sets how Plinthio looks on this server, so these can't be changed here. The preview shows what everyone sees."
+    "description": "How Plinthio looks for you. Changes show in the preview and save straight away. Each setting says whether it follows your account or stays on this device.",
+    "locked": "Your admin sets how Plinthio looks on this server, so the settings marked “Set by your admin” can't be changed here. Those kept on this device are still yours to choose."
   },
+  "scope": {
+    "device": "This device",
+    "account": "Your account",
+    "deviceHint": "Kept on this device only, so your phone, computer and TV can each look their own way.",
+    "accountHint": "Saved to your account, so it follows you to every device you sign in on.",
+    "lockedHint": "Your admin has set this for everyone on the server."
+  },
+  "groups": {
+    "theme": "Theme",
+    "layout": "Layout",
+    "text": "Text",
+    "playback": "Playback",
+    "language": "Language",
+    "motion": "Motion"
+  },
+  "jumpTo": "Jump to",
   "language": {
     "auto": "Automatic",
     "desc": "The language Plinthio speaks to you. Automatic follows your browser."
@@ -32,6 +48,10 @@
     "themeMode": {
       "title": "Light or dark",
       "desc": "Match device follows your device's own light or dark setting as it changes."
+    },
+    "surface": {
+      "title": "Colour theme",
+      "desc": "The tint of the page, cards and menus. Each comes in a dark and a light version, following Light or dark above."
     },
     "font": {
       "title": "Font",
@@ -64,6 +84,44 @@
     "fuchsia": "Fuchsia",
     "pink": "Pink",
     "rose": "Rose"
+  },
+  "surfaces": {
+    "midnight": {
+      "dark": "Midnight",
+      "light": "Snow",
+      "darkDesc": "Near-black, the classic look",
+      "lightDesc": "Clean, neutral white"
+    },
+    "graphite": {
+      "dark": "Graphite",
+      "light": "Fog",
+      "darkDesc": "Softer, neutral grey",
+      "lightDesc": "Cool, soft grey"
+    },
+    "black": {
+      "dark": "Black",
+      "light": "Paper",
+      "darkDesc": "True black for OLED screens",
+      "lightDesc": "Bright paper white"
+    },
+    "ocean": {
+      "dark": "Ocean",
+      "light": "Sky",
+      "darkDesc": "Deep blue-black",
+      "lightDesc": "Pale blue"
+    },
+    "dusk": {
+      "dark": "Dusk",
+      "light": "Lavender",
+      "darkDesc": "Violet-black",
+      "lightDesc": "Pale violet"
+    },
+    "mocha": {
+      "dark": "Mocha",
+      "light": "Sand",
+      "darkDesc": "Warm brown-black",
+      "lightDesc": "Warm cream"
+    }
   },
   "layouts": {
     "topnav": {
@@ -112,10 +170,6 @@
     "default": "Default",
     "large": "Large",
     "xlarge": "Extra large"
-  },
-  "device": {
-    "title": "This device",
-    "desc": "These are kept on this device, so your phone, computer and TV can each look the way that suits them."
   },
   "themeModes": {
     "system": "Match device",
@@ -166,5 +220,19 @@
         "desc": "Videos start with subtitles when they have them."
       }
     }
+  },
+  "admin": {
+    "groups": {
+      "personalise": "Personalisation",
+      "defaults": "Defaults for everyone",
+      "defaultsDesc": "What everyone sees until they choose their own in Settings → Appearance.",
+      "branding": "Branding",
+      "css": "Custom CSS"
+    },
+    "peopleCanChange": "People can change this",
+    "peopleCanChangeOn": "Each person can choose their own in Settings → Appearance.",
+    "peopleCanChangeOff": "Everyone gets the default above.",
+    "personalisationOff": "Turn on “{setting}” above to let people change this.",
+    "ownLook": "Your own look is in Settings → Appearance"
   }
 }

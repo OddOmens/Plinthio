@@ -1,9 +1,25 @@
 {
   "section": {
     "title": "外观",
-    "description": "Plinthio 在你眼中的样子。更改会立即显示在预览中并自动保存，只对你的帐户生效。",
-    "locked": "此服务器的外观由管理员设置，因此无法在这里更改。预览显示的是所有人看到的样子。"
+    "description": "Plinthio 在你眼中的样子。更改会立即显示在预览中并自动保存。每项设置都标明了是跟随你的帐户，还是只保存在此设备上。",
+    "locked": "此服务器的外观由管理员设置，因此标有“由管理员设置”的设置无法在这里更改。保存在此设备上的设置仍然由你自己选择。"
   },
+  "scope": {
+    "device": "此设备",
+    "account": "你的帐户",
+    "deviceHint": "只保存在此设备上，这样手机、电脑和电视可以各有各的外观。",
+    "accountHint": "保存在你的帐户中，在你登录的每台设备上都会生效。",
+    "lockedHint": "管理员已为服务器上的所有人设置了这一项。"
+  },
+  "groups": {
+    "theme": "主题",
+    "layout": "布局",
+    "text": "文字",
+    "playback": "播放",
+    "language": "语言",
+    "motion": "动效"
+  },
+  "jumpTo": "跳转到",
   "language": {
     "auto": "自动",
     "desc": "Plinthio 界面使用的语言。“自动”会跟随你的浏览器。"
@@ -32,6 +48,10 @@
     "themeMode": {
       "title": "浅色或深色",
       "desc": "“跟随设备”会随设备的浅色或深色设置变化。"
+    },
+    "surface": {
+      "title": "颜色主题",
+      "desc": "页面、卡片和菜单的色调。每种都有深色和浅色版本，跟随上方的“浅色或深色”设置。"
     },
     "font": {
       "title": "字体",
@@ -64,6 +84,44 @@
     "fuchsia": "品红",
     "pink": "粉色",
     "rose": "玫瑰红"
+  },
+  "surfaces": {
+    "midnight": {
+      "dark": "午夜",
+      "light": "白雪",
+      "darkDesc": "近乎纯黑，经典外观",
+      "lightDesc": "干净、中性的白色"
+    },
+    "graphite": {
+      "dark": "石墨",
+      "light": "薄雾",
+      "darkDesc": "更柔和的中性灰",
+      "lightDesc": "清冷柔和的灰色"
+    },
+    "black": {
+      "dark": "纯黑",
+      "light": "纸白",
+      "darkDesc": "适合 OLED 屏幕的纯黑",
+      "lightDesc": "明亮的纸张白"
+    },
+    "ocean": {
+      "dark": "海洋",
+      "light": "天空",
+      "darkDesc": "深邃的蓝黑色",
+      "lightDesc": "淡蓝色"
+    },
+    "dusk": {
+      "dark": "黄昏",
+      "light": "薰衣草",
+      "darkDesc": "紫黑色",
+      "lightDesc": "淡紫色"
+    },
+    "mocha": {
+      "dark": "摩卡",
+      "light": "沙色",
+      "darkDesc": "温暖的棕黑色",
+      "lightDesc": "温暖的奶油色"
+    }
   },
   "layouts": {
     "topnav": {
@@ -112,10 +170,6 @@
     "default": "默认",
     "large": "大",
     "xlarge": "特大"
-  },
-  "device": {
-    "title": "此设备",
-    "desc": "以下设置保存在此设备上，这样手机、电脑和电视可以各自使用合适的外观。"
   },
   "themeModes": {
     "system": "跟随设备",
@@ -166,5 +220,19 @@
         "desc": "视频有字幕时会带字幕开始。"
       }
     }
+  },
+  "admin": {
+    "groups": {
+      "personalise": "个性化",
+      "defaults": "所有人的默认设置",
+      "defaultsDesc": "在每个人于“设置 → 外观”中自行选择之前，大家看到的样子。",
+      "branding": "品牌",
+      "css": "自定义CSS"
+    },
+    "peopleCanChange": "允许用户更改",
+    "peopleCanChangeOn": "每个人都可以在“设置 → 外观”中自行选择。",
+    "peopleCanChangeOff": "所有人都使用上面的默认设置。",
+    "personalisationOff": "打开上方的“{setting}”，让大家可以更改这一项。",
+    "ownLook": "你自己的外观在“设置 → 外观”中设置"
   }
 }

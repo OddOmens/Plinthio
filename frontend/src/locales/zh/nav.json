@@ -27,8 +27,8 @@
     "requests": "请求",
     "docs": "文档",
     "reportProblem": "报告问题",
-    "lightMode": "浅色模式",
-    "darkMode": "深色模式",
+    "theme": "主题",
+    "system": "系统",
     "logOut": "退出登录"
   },
   "update": {

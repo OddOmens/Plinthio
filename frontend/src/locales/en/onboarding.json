@@ -10,7 +10,7 @@
   "accent": {
     "title": "Choose an accent",
     "text": "Buttons, highlights and progress bars use this.",
-    "admin": "As an admin, this sets it for the whole server. People can pick their own in Settings if you allow it (Admin → Playback).",
+    "admin": "As an admin, this sets it for the whole server. People can pick their own in Settings if you allow it (Admin → Appearance).",
     "personal": "It's just for you; change it any time in Settings."
   },
   "interests": {

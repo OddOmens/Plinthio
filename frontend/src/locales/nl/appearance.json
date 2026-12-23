@@ -1,9 +1,25 @@
 {
   "section": {
     "title": "Weergave",
-    "description": "Hoe Plinthio er voor jou uitziet. Wijzigingen zie je meteen in het voorbeeld en worden direct opgeslagen, alleen voor jouw account.",
-    "locked": "Je admin bepaalt hoe Plinthio er op deze server uitziet, dus je kunt dit hier niet wijzigen. Het voorbeeld laat zien wat iedereen ziet."
+    "description": "Hoe Plinthio er voor jou uitziet. Wijzigingen zie je meteen in het voorbeeld en worden direct opgeslagen. Bij elke instelling staat of die bij je account hoort of op dit apparaat blijft.",
+    "locked": "Je admin bepaalt hoe Plinthio er op deze server uitziet, dus instellingen met 'Ingesteld door je admin' kun je hier niet wijzigen. Wat op dit apparaat blijft, kies je nog steeds zelf."
   },
+  "scope": {
+    "device": "Dit apparaat",
+    "account": "Je account",
+    "deviceHint": "Blijft alleen op dit apparaat, zodat je telefoon, computer en tv er elk anders uit kunnen zien.",
+    "accountHint": "Opgeslagen in je account, dus het gaat mee naar elk apparaat waarop je inlogt.",
+    "lockedHint": "Je admin heeft dit voor iedereen op de server ingesteld."
+  },
+  "groups": {
+    "theme": "Thema",
+    "layout": "Indeling",
+    "text": "Tekst",
+    "playback": "Afspelen",
+    "language": "Taal",
+    "motion": "Beweging"
+  },
+  "jumpTo": "Ga naar",
   "language": {
     "auto": "Automatisch",
     "desc": "De taal waarin Plinthio met je praat. Automatisch volgt je browser."
@@ -32,6 +48,10 @@
     "themeMode": {
       "title": "Licht of donker",
       "desc": "‘Zoals het apparaat’ volgt de licht- of donkerinstelling van je apparaat als die verandert."
+    },
+    "surface": {
+      "title": "Kleurthema",
+      "desc": "De tint van de pagina, kaarten en menu's. Elk heeft een donkere en een lichte versie, die 'Licht of donker' hierboven volgt."
     },
     "font": {
       "title": "Lettertype",
@@ -64,6 +84,44 @@
     "fuchsia": "Fuchsia",
     "pink": "Roze",
     "rose": "Rozenrood"
+  },
+  "surfaces": {
+    "midnight": {
+      "dark": "Middernacht",
+      "light": "Sneeuw",
+      "darkDesc": "Bijna zwart, de klassieke look",
+      "lightDesc": "Strak, neutraal wit"
+    },
+    "graphite": {
+      "dark": "Grafiet",
+      "light": "Mist",
+      "darkDesc": "Zachter, neutraal grijs",
+      "lightDesc": "Koel, zacht grijs"
+    },
+    "black": {
+      "dark": "Zwart",
+      "light": "Papier",
+      "darkDesc": "Echt zwart voor oledschermen",
+      "lightDesc": "Helder papierwit"
+    },
+    "ocean": {
+      "dark": "Oceaan",
+      "light": "Lucht",
+      "darkDesc": "Diep blauwzwart",
+      "lightDesc": "Lichtblauw"
+    },
+    "dusk": {
+      "dark": "Schemer",
+      "light": "Lavendel",
+      "darkDesc": "Violetzwart",
+      "lightDesc": "Lichtviolet"
+    },
+    "mocha": {
+      "dark": "Mokka",
+      "light": "Zand",
+      "darkDesc": "Warm bruinzwart",
+      "lightDesc": "Warm crème"
+    }
   },
   "layouts": {
     "topnav": {
@@ -112,10 +170,6 @@
     "default": "Standaard",
     "large": "Groot",
     "xlarge": "Extra groot"
-  },
-  "device": {
-    "title": "Dit apparaat",
-    "desc": "Deze instellingen blijven op dit apparaat, zodat je telefoon, computer en tv er elk uit kunnen zien zoals het past."
   },
   "themeModes": {
     "system": "Zoals het apparaat",
@@ -166,5 +220,19 @@
         "desc": "Video's starten met ondertiteling als die er is."
       }
     }
+  },
+  "admin": {
+    "groups": {
+      "personalise": "Personaliseren",
+      "defaults": "Standaard voor iedereen",
+      "defaultsDesc": "Wat iedereen ziet tot ze in Instellingen → Uiterlijk hun eigen keuze maken.",
+      "branding": "Huisstijl",
+      "css": "Eigen CSS"
+    },
+    "peopleCanChange": "Mensen kunnen dit wijzigen",
+    "peopleCanChangeOn": "Iedereen kan in Instellingen → Uiterlijk een eigen keuze maken.",
+    "peopleCanChangeOff": "Iedereen krijgt de standaard hierboven.",
+    "personalisationOff": "Zet '{setting}' hierboven aan om mensen dit te laten wijzigen.",
+    "ownLook": "Je eigen uiterlijk staat in Instellingen → Uiterlijk"
   }
 }

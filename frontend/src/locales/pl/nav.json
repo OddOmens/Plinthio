@@ -27,8 +27,8 @@
     "requests": "Prośby",
     "docs": "Dokumentacja",
     "reportProblem": "Zgłoś problem",
-    "lightMode": "Tryb jasny",
-    "darkMode": "Tryb ciemny",
+    "theme": "Motyw",
+    "system": "System",
     "logOut": "Wyloguj się"
   },
   "update": {

@@ -10,7 +10,7 @@
   "accent": {
     "title": "Kies een accentkleur",
     "text": "Knoppen, markeringen en voortgangsbalken gebruiken deze kleur.",
-    "admin": "Als admin stel je dit in voor de hele server. Mensen kunnen in Instellingen hun eigen kleur kiezen als je dat toestaat (Admin → Afspelen).",
+    "admin": "Als admin stel je dit in voor de hele server. Mensen kunnen in Instellingen hun eigen kleur kiezen als je dat toestaat (Admin → Uiterlijk).",
     "personal": "Dit is alleen voor jou; je kunt het altijd wijzigen in Instellingen."
   },
   "interests": {

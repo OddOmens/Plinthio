@@ -33,8 +33,8 @@
     "requests": "Solicitudes",
     "docs": "Documentos",
     "reportProblem": "Informar de un problema",
-    "lightMode": "Modo claro",
-    "darkMode": "Modo oscuro",
+    "theme": "Tema",
+    "system": "Sistema",
     "logOut": "Cerrar sesión"
   },
   "update": {

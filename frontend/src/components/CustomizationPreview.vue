@@ -26,8 +26,8 @@
       </div>
     </div>
 
-    <!-- Its own accent, so it shows the colour being picked rather than the page's. -->
-    <div ref="frameEl" :data-accent="settings.accentTheme || 'zinc'" :class="{ dark: themeStore.isDark }" class="relative w-full overflow-hidden rounded-lg border border-border bg-background" :style="{ height: `${frameHeight}px` }">
+    <!-- Its own accent and surface, so it shows the colours being picked rather than the page's. -->
+    <div ref="frameEl" :data-accent="settings.accentTheme || 'zinc'" :data-surface="settings.surface || themeStore.surface" :class="{ dark: themeStore.isDark }" class="relative w-full overflow-hidden rounded-lg border border-border bg-background" :style="{ height: `${frameHeight}px` }">
       <div class="absolute top-0 left-0 origin-top-left" :style="{ width: `${virtualWidth}px`, height: `${virtualHeight}px`, transform: `scale(${scale})` }">
         <!-- Shelf: the navigation layout, page width, branding and accent colour. Drawn on a
              big monitor, where Contained visibly stops at 1440px and Full width doesn't. -->
@@ -203,7 +203,8 @@ import { ACCENT_OPTIONS, optionLabel } from '../constants/appearance';
 import { t } from '../i18n';
 
 const props = defineProps({
-  // { accentTheme, layoutMode, pageWidth, serverName, loginMessage, ratings, showMissingFilms, partyModeEnabled, pauseScreen }
+  // { accentTheme, layoutMode, pageWidth, serverName, loginMessage, ratings, showMissingFilms, partyModeEnabled, pauseScreen,
+  //   surface?, posterSize? } (the last two are this device's own when left out)
   settings: { type: Object, required: true },
   view: { type: String, default: 'shelf' },
   // Which screens to offer (ids from `views`); all of them by default.
@@ -222,11 +223,14 @@ const virtualWidth = computed(() => (props.view === 'shelf' ? 1920 : 1280));
 const virtualHeight = computed(() => ({ shelf: 1200, pause: 720 }[props.view] || 800));
 const contained = computed(() => props.settings.pageWidth === 'contained');
 const widthStyle = computed(() => (contained.value ? { maxWidth: '1440px' } : {}));
-// Roughly what the real shelf fits: more posters per row when it uses the whole screen.
+// Roughly what the real shelf fits: more posters per row when it uses the whole screen, and a
+// step either way for the poster size (assets/main.css --poster-cols: two at full width).
 const shelfColumns = computed(() => {
   const sidebar = props.settings.layoutMode === 'sidebar';
-  if (contained.value) return sidebar ? 5 : 6;
-  return sidebar ? 8 : 9;
+  const base = contained.value ? (sidebar ? 5 : 6) : (sidebar ? 8 : 9);
+  const step = contained.value ? 1 : 2;
+  const size = props.settings.posterSize || themeStore.posterSize;
+  return base + (size === 'compact' ? step : size === 'large' ? -step : 0);
 });
 const frameEl = ref(null);
 const frameWidth = ref(640);

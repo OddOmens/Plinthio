@@ -10,7 +10,7 @@
   "accent": {
     "title": "Wähle eine Akzentfarbe",
     "text": "Buttons, Hervorhebungen und Fortschrittsbalken nutzen sie.",
-    "admin": "Als Admin legst du sie für den ganzen Server fest. Wenn du es erlaubst, kann jede Person in den Einstellungen ihre eigene wählen (Verwaltung → Wiedergabe).",
+    "admin": "Als Admin legst du sie für den ganzen Server fest. Wenn du es erlaubst, kann jede Person in den Einstellungen ihre eigene wählen (Verwaltung → Darstellung).",
     "personal": "Sie gilt nur für dich; ändere sie jederzeit in den Einstellungen."
   },
   "interests": {

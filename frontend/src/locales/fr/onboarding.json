@@ -10,7 +10,7 @@
   "accent": {
     "title": "Choisissez une couleur d'accent",
     "text": "Elle sert aux boutons, aux éléments mis en avant et aux barres de progression.",
-    "admin": "En tant qu'administrateur, vous la définissez pour tout le serveur. Chacun peut choisir la sienne dans les Paramètres si vous l'autorisez (Administration → Lecture).",
+    "admin": "En tant qu'administrateur, vous la définissez pour tout le serveur. Chacun peut choisir la sienne dans les Paramètres si vous l'autorisez (Administration → Apparence).",
     "personal": "Elle ne concerne que vous ; modifiez-la quand vous voulez dans les Paramètres."
   },
   "interests": {

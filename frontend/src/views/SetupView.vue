@@ -26,7 +26,6 @@
         <span>{{ error }}</span>
       </div>
 
-      <!-- STEP 1: Appearance & Branding -->
       <section v-if="!finished && step === 1" class="flex flex-col gap-7">
         <StepHeading :title="$t('setup.appearance.title')" :text="$t('setup.appearance.text')" />
 
@@ -49,10 +48,16 @@
               :key="opt.id"
               type="button"
               @click="setTheme(opt.id)"
+              :aria-pressed="form.theme === opt.id"
               :class="form.theme === opt.id ? 'border-primary ring-4 ring-primary/15 bg-muted/40' : 'border-border hover:bg-muted/20'"
               class="flex items-center gap-3 p-4 rounded-2xl border-2 text-left transition"
             >
-              <div :class="opt.swatch" class="w-10 h-10 rounded-xl border flex items-center justify-center">
+              <!-- Drawn from the theme's own colours, so it matches this device's colour theme. -->
+              <div
+                :data-surface="themeStore.surface"
+                :class="{ dark: opt.id === 'dark' }"
+                class="w-10 h-10 rounded-xl border border-border bg-background text-muted-foreground flex items-center justify-center"
+              >
                 <component :is="opt.icon" class="w-5 h-5" />
               </div>
               <div>
@@ -81,7 +86,6 @@
         </div>
       </section>
 
-      <!-- STEP 2: Administrator Account -->
       <section v-if="!finished && step === 2" class="flex flex-col gap-6 max-w-lg">
         <StepHeading :title="$t('setup.admin.title')" :text="$t('setup.admin.text')" />
 
@@ -136,7 +140,6 @@
         </div>
       </section>
 
-      <!-- STEP 3: Media Type Selection -->
       <section v-if="!finished && step === 3" class="flex flex-col gap-6">
         <StepHeading :title="$t('setup.media.title')" :text="$t('setup.media.text')" />
 
@@ -165,7 +168,6 @@
         </div>
       </section>
 
-      <!-- STEP 4: Initial Libraries (Optional) -->
       <section v-if="!finished && step === 4" class="flex flex-col gap-6">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <StepHeading :title="$t('setup.libraries.title')" :text="$t('setup.libraries.text')" />
@@ -219,7 +221,6 @@
         </div>
       </section>
 
-      <!-- STEP 5: Household members -->
       <section v-if="!finished && step === 5" class="flex flex-col gap-6">
         <StepHeading :title="$t('setup.household.title')" :text="$t('setup.household.text')" />
 
@@ -269,7 +270,6 @@
         </label>
       </section>
 
-      <!-- STEP 6: Access — home only, Tailscale, or the internet -->
       <section v-if="!finished && step === 6" class="flex flex-col gap-6">
         <StepHeading :title="$t('setup.access.title')" :text="$t('setup.access.text')" />
 
@@ -343,7 +343,6 @@
         </label>
       </section>
 
-      <!-- STEP 7: Review & Ready -->
       <section v-if="!finished && step === 7" class="flex flex-col gap-6">
         <StepHeading :title="$t('setup.review.title')" :text="$t('setup.review.text')" />
 
@@ -419,7 +418,7 @@ import AppLogo from '../components/AppLogo.vue';
 import LanguagePicker from '../components/LanguagePicker.vue';
 import TwoFactorSetup from '../components/TwoFactorSetup.vue';
 import TailscaleGuide from '../components/TailscaleGuide.vue';
-import { ref, reactive, computed, h } from 'vue';
+import { ref, reactive, computed, h, onBeforeUnmount } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '../stores/auth';
 import { ALL_MEDIA_TYPES } from '../constants/media';
@@ -481,8 +480,8 @@ const stepTitles = computed(() => STEP_KEYS.map((key) => t(`setup.steps.${key}`)
 
 // Labels are looked up as they're drawn, so switching language mid-wizard redraws them.
 const themeOptions = computed(() => [
-  { id: 'dark', icon: Moon, swatch: 'bg-zinc-900 text-zinc-100 border-zinc-700' },
-  { id: 'light', icon: Sun, swatch: 'bg-zinc-100 text-zinc-900 border-zinc-300' }
+  { id: 'dark', icon: Moon },
+  { id: 'light', icon: Sun }
 ].map((opt) => ({ ...opt, label: t(`setup.themes.${opt.id}.label`), hint: t(`setup.themes.${opt.id}.hint`) })));
 
 const allMedia = computed(() => [
@@ -506,7 +505,7 @@ const accessOptions = computed(() => [
 
 const form = reactive({
   serverName: 'Plinthio',
-  theme: 'dark',
+  theme: themeStore.isDark ? 'dark' : 'light',
   accentTheme: 'zinc',
   username: 'admin',
   password: '',
@@ -566,15 +565,18 @@ async function saveLanguage() {
   }
 }
 
+// Light and dark are this device's (stores/theme.js), so they apply as they're picked.
 function setTheme(theme) {
   form.theme = theme;
-  if ((theme === 'dark') !== themeStore.isDark) themeStore.toggleTheme();
+  if ((theme === 'dark') !== themeStore.isDark) themeStore.setMode(theme);
 }
 
+// Shown across the wizard straight away; saved as the server's accent at the end.
 function setAccent(accent) {
   form.accentTheme = accent;
-  document.documentElement.setAttribute('data-accent', accent);
+  customizationStore.accentPreview = accent;
 }
+onBeforeUnmount(() => { customizationStore.accentPreview = null; });
 
 function addLibraryRow() {
   form.libraries.push({ name: '', path: '', type: 'audiobooks' });

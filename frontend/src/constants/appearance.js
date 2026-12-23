@@ -1,7 +1,7 @@
 // Look-and-feel options shared by Admin and Settings → Appearance. `swatch`, `diagram` and
 // `icon` are how OptionTiles draws each. Labels are getters so they follow the language.
 import { StretchHorizontal, RectangleHorizontal, MonitorSmartphone, Sun, Moon, Grid3x3, LayoutGrid, Grid2x2 } from '@lucide/vue';
-import { t } from '../i18n';
+import { t, LANGUAGES } from '../i18n';
 
 const accent = (id, swatch) => ({ id, swatch, get label() { return t(`appearance.accents.${id}`); } });
 const option = (group, id, extra = {}) => ({
@@ -52,6 +52,33 @@ export function optionLabel(options, id) {
   return options.find((o) => o.id === id)?.label || id;
 }
 
+// The settings people can choose for themselves unless the admin locks them, as both
+// Appearance pages show them. `field` is the preference and server default, `key` the
+// userCustomization switch, `preview` the preview screen that shows it.
+const personalCard = (field, key, id, extra) => ({
+  field,
+  key,
+  id,
+  preview: 'shelf',
+  ...extra,
+  get title() { return t(`appearance.cards.${id}.title`); },
+  get desc() { return t(`appearance.cards.${id}.desc`); }
+});
+export const PERSONAL_CARDS = {
+  accentTheme: personalCard('accentTheme', 'accentColor', 'accent', { options: ACCENT_OPTIONS, fallback: 'zinc', swatches: true, size: 'swatch' }),
+  layoutMode: personalCard('layoutMode', 'layoutMode', 'layout', { options: LAYOUT_OPTIONS, fallback: 'topnav' }),
+  pageWidth: personalCard('pageWidth', 'pageWidth', 'pageWidth', { options: PAGE_WIDTH_OPTIONS, fallback: 'full' }),
+  pauseScreen: personalCard('pauseScreen', 'pauseScreen', 'pauseScreen', { options: PAUSE_SCREEN_OPTIONS, fallback: 'details', preview: 'pause' })
+};
+
+// 'auto' follows the browser; the names are each language's own, so anyone can find theirs.
+export function languageOptions() {
+  return [
+    { id: 'auto', label: t('appearance.language.auto') },
+    ...LANGUAGES.map((lang) => ({ id: lang.code, label: lang.name }))
+  ];
+}
+
 // Smallest to largest. `sample` is the tile's own "Aa", drawn at that size.
 const textSize = (id, sample) => ({ id, sample, get label() { return t(`appearance.textSizes.${id}`); } });
 export const TEXT_SIZE_OPTIONS = [
@@ -68,6 +95,33 @@ export const THEME_MODE_OPTIONS = [
   simple('themeModes', 'light', { icon: Sun }),
   simple('themeModes', 'dark', { icon: Moon })
 ];
+
+// The surface themes (stores/theme.js SURFACES). Each is named for the mode showing, like on
+// iOS (Ocean when dark, Sky when light). `colors` draw its tile: background, card, raised fill
+// and secondary text, the same values as assets/main.css.
+const SURFACE_COLORS = {
+  midnight: { dark: ['#09090b', '#0d0d0f', '#27272a', '#a1a1aa'], light: ['#ffffff', '#ffffff', '#f4f4f5', '#71717a'] },
+  graphite: { dark: ['#151517', '#1f1f22', '#2b2b30', '#a8a8b0'], light: ['#e6e6ea', '#f3f3f6', '#dadadf', '#62626c'] },
+  black: { dark: ['#000000', '#0b0b0d', '#161619', '#9a9aa3'], light: ['#ffffff', '#f6f6f8', '#ececf0', '#6b6b76'] },
+  ocean: { dark: ['#060a14', '#0d1424', '#18233d', '#8fa1c2'], light: ['#edf2fa', '#fafcff', '#dde6f4', '#566a8c'] },
+  dusk: { dark: ['#0b0912', '#151221', '#211d35', '#a39dc4'], light: ['#f3f0fa', '#fcfbff', '#e6e0f4', '#6a6290'] },
+  mocha: { dark: ['#0e0b09', '#191411', '#271f19', '#b0a296'], light: ['#f6f1ea', '#fffdf9', '#ebe3d8', '#7b6d5f'] }
+};
+export const SURFACE_OPTIONS = Object.entries(SURFACE_COLORS).map(([id, colors]) => ({
+  id,
+  colors,
+  labelFor: (dark) => t(`appearance.surfaces.${id}.${dark ? 'dark' : 'light'}`),
+  descFor: (dark) => t(`appearance.surfaces.${id}.${dark ? 'darkDesc' : 'lightDesc'}`)
+}));
+// As OptionTiles takes them, named for the mode showing; `surface` marks the half in use.
+export function surfaceOptions(dark) {
+  return SURFACE_OPTIONS.map((opt) => ({
+    id: opt.id,
+    label: opt.labelFor(dark),
+    desc: opt.descFor(dark),
+    surface: { ...opt.colors, showing: dark ? 'dark' : 'light' }
+  }));
+}
 
 // Most posters in a row to fewest.
 export const POSTER_SIZE_OPTIONS = [

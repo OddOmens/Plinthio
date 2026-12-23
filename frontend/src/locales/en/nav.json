@@ -27,8 +27,8 @@
     "requests": "Requests",
     "docs": "Documents",
     "reportProblem": "Report a problem",
-    "lightMode": "Light Mode",
-    "darkMode": "Dark Mode",
+    "theme": "Theme",
+    "system": "System",
     "logOut": "Log out"
   },
   "update": {

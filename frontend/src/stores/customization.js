@@ -1,15 +1,58 @@
 import { defineStore } from 'pinia';
 import api from '../api/client';
 
+// The server's look, as GET /api/customization gives it when a setting was never changed.
+const SERVER_DEFAULTS = {
+  serverName: 'Plinthio',
+  customCss: '',
+  accentTheme: 'zinc',
+  loginMessage: '',
+  layoutMode: 'topnav',
+  // full | contained
+  pageWidth: 'full',
+  // simple | details | cinematic | bedtime
+  pauseScreen: 'details',
+  // 'auto' (browser) or a language code.
+  defaultLanguage: 'auto'
+};
+
+// A person's own choice of `field` when the admin lets people choose it (userCustomization
+// `key`), else the server's.
+function personal(state, user, field, key) {
+  const rules = state.userCustomization;
+  const own = user?.preferences?.[field];
+  if (own && rules?.enabled !== false && rules?.[key] !== false) return own;
+  return state[field] || SERVER_DEFAULTS[field];
+}
+
+// The admin's custom CSS, or CSS being tried out in Admin → Appearance. textContent, so it is
+// never parsed as HTML.
+export function applyCustomCss(css) {
+  let tag = document.getElementById('plinthio-custom-css');
+  if (!tag) {
+    tag = document.createElement('style');
+    tag.id = 'plinthio-custom-css';
+    document.head.appendChild(tag);
+  }
+  tag.textContent = css || '';
+}
+
+// GET and PATCH /api/customization answer with the same whole config.
+function applyServerConfig(store, data) {
+  for (const [key, fallback] of Object.entries(SERVER_DEFAULTS)) store[key] = data[key] || fallback;
+  if (data.userCustomization) store.userCustomization = { ...store.userCustomization, ...data.userCustomization };
+  if (data.ratings) store.ratings = { ...store.ratings, ...data.ratings };
+  if (data.subtitles) store.subtitles = { ...store.subtitles, ...data.subtitles };
+  if (typeof data.showMissingFilms === 'boolean') store.showMissingFilms = data.showMissingFilms;
+  if (typeof data.partyModeEnabled === 'boolean') store.partyModeEnabled = data.partyModeEnabled;
+  if (typeof data.liveTvEnabled === 'boolean') store.setLiveTvEnabled(data.liveTvEnabled);
+  store.applyIntro(data);
+  store.applyToDom();
+}
+
 export const useCustomizationStore = defineStore('customization', {
   state: () => ({
-    serverName: 'Plinthio',
-    customCss: '',
-    accentTheme: 'zinc',
-    loginMessage: '',
-    layoutMode: 'topnav',
-    // full | contained
-    pageWidth: 'full',
+    ...SERVER_DEFAULTS,
     // Which personalizations users may change.
     userCustomization: {
       enabled: true,
@@ -18,6 +61,9 @@ export const useCustomizationStore = defineStore('customization', {
       pageWidth: true,
       pauseScreen: true
     },
+    // An accent being tried in the setup wizard or onboarding, shown in place of the saved one
+    // (App.vue) until it's saved or they close.
+    accentPreview: null,
     ratings: { showPersonal: true, showCommunity: true, showExternal: true },
     // Collections also list films the library doesn't have.
     showMissingFilms: true,
@@ -26,10 +72,6 @@ export const useCustomizationStore = defineStore('customization', {
     liveTvEnabled: false,
     liveChannelCount: 0,
     liveStatusFor: null,
-    // simple | details | cinematic | bedtime
-    pauseScreen: 'details',
-    // 'auto' (browser) or a language code.
-    defaultLanguage: 'auto',
     // Whether subtitles start switched on, and in which language ('auto': the viewer's own).
     subtitles: { on: false, language: 'auto' },
     // Opening sequence before movies/episodes. introVersion changes per upload to bust caches.
@@ -49,36 +91,17 @@ export const useCustomizationStore = defineStore('customization', {
       if (!state.userCustomization || state.userCustomization.enabled === false) return false;
       return state.userCustomization[feature] !== false;
     },
-    effectiveAccentTheme: (state) => (user) => {
-      if (state.userCustomization?.enabled !== false && state.userCustomization?.accentColor !== false && user?.preferences?.accentTheme) {
-        return user.preferences.accentTheme;
-      }
-      return state.accentTheme || 'zinc';
-    },
-    effectiveLayoutMode: (state) => (user) => {
-      if (state.userCustomization?.enabled !== false && state.userCustomization?.layoutMode !== false && user?.preferences?.layoutMode) {
-        return user.preferences.layoutMode;
-      }
-      return state.layoutMode || 'topnav';
-    },
-    effectivePageWidth: (state) => (user) => {
-      if (state.userCustomization?.enabled !== false && state.userCustomization?.pageWidth !== false && user?.preferences?.pageWidth) {
-        return user.preferences.pageWidth;
-      }
-      return state.pageWidth || 'full';
-    },
+    effectiveAccentTheme: (state) => (user) => personal(state, user, 'accentTheme', 'accentColor'),
+    effectiveLayoutMode: (state) => (user) => personal(state, user, 'layoutMode', 'layoutMode'),
+    isSidebarLayout: (state) => (user) => personal(state, user, 'layoutMode', 'layoutMode') === 'sidebar',
+    effectivePageWidth: (state) => (user) => personal(state, user, 'pageWidth', 'pageWidth'),
+    effectivePauseScreen: (state) => (user) => personal(state, user, 'pauseScreen', 'pauseScreen'),
     // A person's own choice (Settings → Appearance) wins; otherwise the server's default.
     effectiveSubtitles: (state) => (user) => {
       const own = user?.preferences?.subtitles;
       const server = state.subtitles || { on: false, language: 'auto' };
       if (own?.mode !== 'on' && own?.mode !== 'off') return { on: !!server.on, language: server.language || 'auto' };
       return { on: own.mode === 'on', language: own.language || 'auto' };
-    },
-    effectivePauseScreen: (state) => (user) => {
-      if (state.userCustomization?.enabled !== false && state.userCustomization?.pauseScreen !== false && user?.preferences?.pauseScreen) {
-        return user.preferences.pauseScreen;
-      }
-      return state.pauseScreen || 'details';
     }
   },
 
@@ -86,26 +109,7 @@ export const useCustomizationStore = defineStore('customization', {
     async fetchCustomization() {
       try {
         const res = await api.get('/customization');
-        if (res.data) {
-          this.serverName = res.data.serverName || 'Plinthio';
-          this.customCss = res.data.customCss || '';
-          this.accentTheme = res.data.accentTheme || 'zinc';
-          this.loginMessage = res.data.loginMessage || '';
-          this.layoutMode = res.data.layoutMode || 'topnav';
-          if (res.data.pageWidth) this.pageWidth = res.data.pageWidth;
-          if (res.data.userCustomization) {
-            this.userCustomization = { ...this.userCustomization, ...res.data.userCustomization };
-          }
-          if (res.data.ratings) this.ratings = { ...this.ratings, ...res.data.ratings };
-          if (typeof res.data.showMissingFilms === 'boolean') this.showMissingFilms = res.data.showMissingFilms;
-          if (typeof res.data.partyModeEnabled === 'boolean') this.partyModeEnabled = res.data.partyModeEnabled;
-          if (typeof res.data.liveTvEnabled === 'boolean') this.setLiveTvEnabled(res.data.liveTvEnabled);
-          if (res.data.pauseScreen) this.pauseScreen = res.data.pauseScreen;
-          if (res.data.defaultLanguage) this.defaultLanguage = res.data.defaultLanguage;
-          if (res.data.subtitles) this.subtitles = { ...this.subtitles, ...res.data.subtitles };
-          this.applyIntro(res.data);
-          this.applyToDom();
-        }
+        if (res.data) applyServerConfig(this, res.data);
         return res.data;
       } catch (err) {
         console.warn('Failed to fetch server customizations:', err);
@@ -116,26 +120,7 @@ export const useCustomizationStore = defineStore('customization', {
       this.loading = true;
       try {
         const res = await api.patch('/customization', payload);
-        if (res.data) {
-          this.serverName = res.data.serverName || this.serverName;
-          this.customCss = res.data.customCss !== undefined ? res.data.customCss : this.customCss;
-          this.accentTheme = res.data.accentTheme || this.accentTheme;
-          this.loginMessage = res.data.loginMessage !== undefined ? res.data.loginMessage : this.loginMessage;
-          this.layoutMode = res.data.layoutMode || this.layoutMode;
-          if (res.data.pageWidth) this.pageWidth = res.data.pageWidth;
-          if (res.data.userCustomization) {
-            this.userCustomization = { ...this.userCustomization, ...res.data.userCustomization };
-          }
-          if (res.data.ratings) this.ratings = { ...this.ratings, ...res.data.ratings };
-          if (typeof res.data.showMissingFilms === 'boolean') this.showMissingFilms = res.data.showMissingFilms;
-          if (typeof res.data.partyModeEnabled === 'boolean') this.partyModeEnabled = res.data.partyModeEnabled;
-          if (typeof res.data.liveTvEnabled === 'boolean') this.setLiveTvEnabled(res.data.liveTvEnabled);
-          if (res.data.pauseScreen) this.pauseScreen = res.data.pauseScreen;
-          if (res.data.defaultLanguage) this.defaultLanguage = res.data.defaultLanguage;
-          if (res.data.subtitles) this.subtitles = { ...this.subtitles, ...res.data.subtitles };
-          this.applyIntro(res.data);
-          this.applyToDom();
-        }
+        if (res.data) applyServerConfig(this, res.data);
         return res.data;
       } finally {
         this.loading = false;
@@ -184,20 +169,12 @@ export const useCustomizationStore = defineStore('customization', {
       return false;
     },
 
+    // The accent is App.vue's to set, since it depends on who is signed in.
     applyToDom() {
       if (this.serverName && this.serverName.trim()) {
         document.title = `${this.serverName} | Media Server`;
       }
-      if (this.accentTheme) {
-        document.documentElement.setAttribute('data-accent', this.accentTheme);
-      }
-      let styleTag = document.getElementById('plinthio-custom-css');
-      if (!styleTag) {
-        styleTag = document.createElement('style');
-        styleTag.id = 'plinthio-custom-css';
-        document.head.appendChild(styleTag);
-      }
-      styleTag.textContent = this.customCss || '';
+      applyCustomCss(this.customCss);
     }
   }
 });

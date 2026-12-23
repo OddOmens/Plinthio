@@ -30,8 +30,8 @@
     "requests": "Anfragen",
     "docs": "Dokumente",
     "reportProblem": "Problem melden",
-    "lightMode": "Heller Modus",
-    "darkMode": "Dunkler Modus",
+    "theme": "Design",
+    "system": "System",
     "logOut": "Abmelden"
   },
   "update": {

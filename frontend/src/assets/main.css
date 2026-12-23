@@ -66,9 +66,9 @@
     --viz-seq-5: #cce3fd;
   }
 
-  /* Accent Color Variants (Shadcn Theme Presets) */
-  /* Zinc is the base palette; spelled out so a nested [data-accent] (the settings preview)
-     can switch back to it inside a page that uses another accent. */
+  /* Accent colours: only --primary, its foreground and --ring. Zinc is the base palette;
+     spelled out so a nested [data-accent] (the settings preview) can switch back to it inside
+     a page that uses another accent. */
   [data-accent="zinc"] { --primary: 240 5.9% 10%; --primary-foreground: 0 0% 98%; --ring: 240 5.9% 10%; }
   [data-accent="zinc"].dark { --primary: 0 0% 98%; --primary-foreground: 240 5.9% 10%; --ring: 240 4.9% 83.9%; }
 
@@ -116,6 +116,78 @@
 
   [data-accent="pink"] { --primary: 333.3 71.4% 50.6%; --primary-foreground: 0 0% 98%; --ring: 333.3 71.4% 50.6%; }
   [data-accent="pink"].dark { --primary: 330.4 81.2% 60.4%; --primary-foreground: 240 10% 3.9%; --ring: 330.4 81.2% 60.4%; }
+
+  /* Surface themes, the same six as the iOS app: the tint of the page, cards and menus, each
+     with a light and a dark version. A device setting (stores/theme.js), so they never touch
+     --primary or --ring, which belong to the accent. Card and menu colour is the iOS surface,
+     the muted fills its raised surface, and borders its hairline laid over a card. Midnight is
+     the base palette above; spelled out so a nested [data-surface] (the settings preview, the
+     theme pickers) can switch back to it. */
+  [data-surface="midnight"] {
+    --background: 0 0% 100%; --card: 0 0% 100%; --popover: 0 0% 100%;
+    --muted: 240 4.8% 95.9%; --secondary: 240 4.8% 95.9%; --accent: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%; --border: 240 5.9% 90%; --input: 240 5.9% 90%;
+  }
+  [data-surface="midnight"].dark {
+    --background: 240 10% 3.9%; --card: 240 10% 5.5%; --popover: 240 10% 5.5%;
+    --muted: 240 3.7% 15.9%; --secondary: 240 3.7% 15.9%; --accent: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%; --border: 240 3.7% 15.9%; --input: 240 3.7% 15.9%;
+  }
+
+  [data-surface="graphite"] {
+    --background: 240 8.7% 91%; --card: 240 14.3% 95.9%; --popover: 240 14.3% 95.9%;
+    --muted: 240 7.2% 86.5%; --secondary: 240 7.2% 86.5%; --accent: 240 7.2% 86.5%;
+    --muted-foreground: 240 4.9% 40.4%; --border: 240 4.6% 88.2%; --input: 240 4.6% 88.2%;
+  }
+  [data-surface="graphite"].dark {
+    --background: 240 4.5% 8.6%; --card: 240 4.6% 12.7%; --popover: 240 4.6% 12.7%;
+    --muted: 240 5.5% 17.8%; --secondary: 240 5.5% 17.8%; --accent: 240 5.5% 17.8%;
+    --muted-foreground: 240 4.8% 67.5%; --border: 240 2.6% 20.6%; --input: 240 2.6% 20.6%;
+  }
+
+  [data-surface="black"] {
+    --background: 0 0% 100%; --card: 240 12.5% 96.9%; --popover: 240 12.5% 96.9%;
+    --muted: 240 11.8% 93.3%; --secondary: 240 11.8% 93.3%; --accent: 240 11.8% 93.3%;
+    --muted-foreground: 240 4.9% 44.1%; --border: 240 3.3% 89.1%; --input: 240 3.3% 89.1%;
+  }
+  [data-surface="black"].dark {
+    --background: 0 0% 0%; --card: 240 8.3% 4.7%; --popover: 240 8.3% 4.7%;
+    --muted: 240 6.4% 9.2%; --secondary: 240 6.4% 9.2%; --accent: 240 6.4% 9.2%;
+    --muted-foreground: 240 4.7% 62.2%; --border: 240 2.7% 13.3%; --input: 240 2.7% 13.3%;
+  }
+
+  [data-surface="ocean"] {
+    --background: 216.9 56.5% 95.5%; --card: 216 100% 99%; --popover: 216 100% 99%;
+    --muted: 216.5 51.1% 91.2%; --secondary: 216.5 51.1% 91.2%; --accent: 216.5 51.1% 91.2%;
+    --muted-foreground: 217.8 23.9% 44.3%; --border: 216 10.1% 91.1%; --input: 216 10.1% 91.1%;
+  }
+  [data-surface="ocean"].dark {
+    --background: 222.9 53.8% 5.1%; --card: 221.7 46.9% 9.6%; --popover: 221.7 46.9% 9.6%;
+    --muted: 222.2 43.5% 16.7%; --secondary: 222.2 43.5% 16.7%; --accent: 222.2 43.5% 16.7%;
+    --muted-foreground: 218.8 29.5% 66.1%; --border: 221.7 23.1% 17.7%; --input: 221.7 23.1% 17.7%;
+  }
+
+  [data-surface="dusk"] {
+    --background: 258 50% 96.1%; --card: 255 100% 99.2%; --popover: 255 100% 99.2%;
+    --muted: 258 47.6% 91.8%; --secondary: 258 47.6% 91.8%; --accent: 258 47.6% 91.8%;
+    --muted-foreground: 250.4 19% 47.5%; --border: 255 8.3% 91.3%; --input: 255 8.3% 91.3%;
+  }
+  [data-surface="dusk"].dark {
+    --background: 253.3 33.3% 5.3%; --card: 252 29.4% 10%; --popover: 252 29.4% 10%;
+    --muted: 250 29.3% 16.1%; --secondary: 250 29.3% 16.1%; --accent: 250 29.3% 16.1%;
+    --muted-foreground: 249.2 24.8% 69.2%; --border: 252 14.8% 18.1%; --input: 252 14.8% 18.1%;
+  }
+
+  [data-surface="mocha"] {
+    --background: 35 40% 94.1%; --card: 40 100% 98.8%; --popover: 40 100% 98.8%;
+    --muted: 34.7 32.2% 88.4%; --secondary: 34.7 32.2% 88.4%; --accent: 34.7 32.2% 88.4%;
+    --muted-foreground: 30 12.8% 42.7%; --border: 40 11.9% 90.9%; --input: 40 11.9% 90.9%;
+  }
+  [data-surface="mocha"].dark {
+    --background: 24 21.7% 4.5%; --card: 22.5 19% 8.2%; --popover: 22.5 19% 8.2%;
+    --muted: 25.7 21.9% 12.5%; --secondary: 25.7 21.9% 12.5%; --accent: 25.7 21.9% 12.5%;
+    --muted-foreground: 27.7 14.1% 63.9%; --border: 22.5 8.7% 16.5%; --input: 22.5 8.7% 16.5%;
+  }
 
   * {
     @apply border-border;

@@ -1,9 +1,25 @@
 {
   "section": {
     "title": "Aparência",
-    "description": "Como o Plinthio aparece para você. As mudanças aparecem na prévia e são salvas na hora, só para a sua conta.",
-    "locked": "Seu administrador define a aparência do Plinthio neste servidor, então não dá para mudar isso aqui. A prévia mostra o que todo mundo vê."
+    "description": "Como o Plinthio aparece para você. As mudanças aparecem na prévia e são salvas na hora. Cada ajuste mostra se acompanha sua conta ou fica neste dispositivo.",
+    "locked": "Seu administrador define a aparência do Plinthio neste servidor, então os ajustes marcados com \"Definido pelo seu administrador\" não podem ser mudados aqui. Os que ficam neste dispositivo continuam sendo escolha sua."
   },
+  "scope": {
+    "device": "Este dispositivo",
+    "account": "Sua conta",
+    "deviceHint": "Fica só neste dispositivo, então seu celular, computador e TV podem ter cada um a sua aparência.",
+    "accountHint": "Salvo na sua conta, então acompanha você em todo dispositivo em que entrar.",
+    "lockedHint": "Seu administrador definiu isto para todos no servidor."
+  },
+  "groups": {
+    "theme": "Tema",
+    "layout": "Layout",
+    "text": "Texto",
+    "playback": "Reprodução",
+    "language": "Idioma",
+    "motion": "Movimento"
+  },
+  "jumpTo": "Ir para",
   "language": {
     "auto": "Automático",
     "desc": "O idioma em que o Plinthio fala com você. Automático segue o seu navegador."
@@ -32,6 +48,10 @@
     "themeMode": {
       "title": "Claro ou escuro",
       "desc": "“Como o dispositivo” acompanha a configuração de claro ou escuro do seu dispositivo quando ela muda."
+    },
+    "surface": {
+      "title": "Tema de cores",
+      "desc": "O tom da página, dos cartões e dos menus. Cada um tem uma versão escura e uma clara, seguindo \"Claro ou escuro\" acima."
     },
     "font": {
       "title": "Fonte",
@@ -64,6 +84,44 @@
     "fuchsia": "Fúcsia",
     "pink": "Rosa",
     "rose": "Rosé"
+  },
+  "surfaces": {
+    "midnight": {
+      "dark": "Meia-noite",
+      "light": "Neve",
+      "darkDesc": "Quase preto, o visual clássico",
+      "lightDesc": "Branco limpo e neutro"
+    },
+    "graphite": {
+      "dark": "Grafite",
+      "light": "Névoa",
+      "darkDesc": "Cinza neutro mais suave",
+      "lightDesc": "Cinza frio e suave"
+    },
+    "black": {
+      "dark": "Preto",
+      "light": "Papel",
+      "darkDesc": "Preto puro para telas OLED",
+      "lightDesc": "Branco papel brilhante"
+    },
+    "ocean": {
+      "dark": "Oceano",
+      "light": "Céu",
+      "darkDesc": "Preto azulado profundo",
+      "lightDesc": "Azul-claro"
+    },
+    "dusk": {
+      "dark": "Crepúsculo",
+      "light": "Lavanda",
+      "darkDesc": "Preto arroxeado",
+      "lightDesc": "Violeta-claro"
+    },
+    "mocha": {
+      "dark": "Moca",
+      "light": "Areia",
+      "darkDesc": "Preto amarronzado quente",
+      "lightDesc": "Creme quente"
+    }
   },
   "layouts": {
     "topnav": {
@@ -112,10 +170,6 @@
     "default": "Padrão",
     "large": "Grande",
     "xlarge": "Extra grande"
-  },
-  "device": {
-    "title": "Este dispositivo",
-    "desc": "Isto fica guardado neste dispositivo, então seu celular, computador e TV podem ter cada um a aparência que combina melhor."
   },
   "themeModes": {
     "system": "Como o dispositivo",
@@ -166,5 +220,19 @@
         "desc": "Os vídeos começam com legendas quando as têm."
       }
     }
+  },
+  "admin": {
+    "groups": {
+      "personalise": "Personalização",
+      "defaults": "Padrão para todos",
+      "defaultsDesc": "O que todos veem até escolherem o próprio em Configurações → Aparência.",
+      "branding": "Marca",
+      "css": "CSS personalizado"
+    },
+    "peopleCanChange": "As pessoas podem mudar isto",
+    "peopleCanChangeOn": "Cada pessoa pode escolher o próprio em Configurações → Aparência.",
+    "peopleCanChangeOff": "Todos usam o padrão acima.",
+    "personalisationOff": "Ative \"{setting}\" acima para que as pessoas possam mudar isto.",
+    "ownLook": "Sua própria aparência fica em Configurações → Aparência"
   }
 }

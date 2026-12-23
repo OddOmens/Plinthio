@@ -10,7 +10,7 @@
   "accent": {
     "title": "Escolha uma cor de destaque",
     "text": "Botões, destaques e barras de progresso usam esta cor.",
-    "admin": "Como administrador, você define isto para o servidor inteiro. As pessoas podem escolher a delas em Configurações, se você permitir (Administração → Reprodução).",
+    "admin": "Como administrador, você define isto para o servidor inteiro. As pessoas podem escolher a delas em Configurações, se você permitir (Administração → Aparência).",
     "personal": "É só para você; mude quando quiser em Configurações."
   },
   "interests": {

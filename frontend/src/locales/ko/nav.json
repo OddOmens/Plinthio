@@ -27,8 +27,8 @@
     "requests": "요청",
     "docs": "문서",
     "reportProblem": "문제 신고",
-    "lightMode": "라이트 모드",
-    "darkMode": "다크 모드",
+    "theme": "테마",
+    "system": "시스템",
     "logOut": "로그아웃"
   },
   "update": {
