@@ -82,6 +82,7 @@
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import { coverUrl } from '../utils/cover';
+import { seasonEpisode } from '../utils/mediaVocab';
 import { t, n, d, locale } from '../i18n';
 import I18nT from '../i18n/I18nT.vue';
 
@@ -103,12 +104,10 @@ watch(() => [props.item.id, props.posterUrl], () => { poster.value = posterFor()
 
 const isEpisode = computed(() => ['show', 'anime'].includes(props.item.media_type));
 
-// Episodes store season + episode/1000 in `volume` (S02E05 is 2.005).
 const episodeCode = computed(() => {
   const v = Number(props.item.volume);
   if (!isEpisode.value || !Number.isFinite(v)) return '';
-  const season = Math.floor(v);
-  const episode = Math.round((v - season) * 1000);
+  const { season, episode } = seasonEpisode(v);
   return episode > 0 ? `S${season} · E${episode}` : '';
 });
 
