@@ -1,0 +1,38 @@
+{
+  "sections": {
+    "browse": "浏览",
+    "libraries": "媒体库",
+    "lists": "清单",
+    "collections": "合集",
+    "you": "我的"
+  },
+  "sidebarLabel": "媒体库导航",
+  "topbarLabel": "媒体类型",
+  "menu": "菜单",
+  "more": "更多",
+  "counting": "正在统计",
+  "settings": {
+    "title": "导航",
+    "desc": "选择侧边栏显示哪些内容、按什么顺序，以及顶部栏保留哪些标签。",
+    "adminDesc": "所有人一开始使用的导航。除非你关闭此项，否则每个人都可以设置自己的导航。",
+    "sectionsTitle": "侧边栏分区",
+    "sectionsDesc": "在侧边栏和手机菜单中按此顺序显示。没有内容的分区不会出现。",
+    "topbarTitle": "顶部栏标签",
+    "topbarDesc": "放不下的标签会收进“更多”。",
+    "moveUp": "上移{section}",
+    "moveDown": "下移{section}",
+    "lockedTitle": "由管理员设定",
+    "locked": "管理员已为此服务器上的所有人设定了导航。",
+    "userCanChange": "允许每个人修改",
+    "userCanChangeDesc": "关闭后，所有人都使用此布局。各自的选择会保留，待重新开启时使用。",
+    "reset": "使用默认设置",
+    "loadError": "无法加载导航设置。",
+    "sectionDescs": {
+      "browse": "媒体类型、清单和电视直播",
+      "libraries": "每个媒体库及其作品数量",
+      "lists": "你的清单和智能清单",
+      "collections": "书架上的自定义文件夹",
+      "you": "下载、请求、统计和回顾"
+    }
+  }
+}

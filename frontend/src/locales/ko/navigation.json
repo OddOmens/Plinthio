@@ -1,0 +1,38 @@
+{
+  "sections": {
+    "browse": "둘러보기",
+    "libraries": "라이브러리",
+    "lists": "목록",
+    "collections": "컬렉션",
+    "you": "나"
+  },
+  "sidebarLabel": "라이브러리 탐색",
+  "topbarLabel": "미디어 종류",
+  "menu": "메뉴",
+  "more": "더보기",
+  "counting": "세는 중",
+  "settings": {
+    "title": "탐색",
+    "desc": "사이드바에 무엇을 어떤 순서로 보여줄지, 상단 바에 어떤 탭을 둘지 고르세요.",
+    "adminDesc": "모두가 처음 쓰는 탐색 구성입니다. 끄지 않으면 각자 자신의 구성을 만들 수 있습니다.",
+    "sectionsTitle": "사이드바 섹션",
+    "sectionsDesc": "사이드바와 휴대폰 메뉴에 이 순서로 표시됩니다. 비어 있는 섹션은 나타나지 않습니다.",
+    "topbarTitle": "상단 바 탭",
+    "topbarDesc": "들어가지 않는 탭은 더보기로 옮겨집니다.",
+    "moveUp": "{section} 위로 이동",
+    "moveDown": "{section} 아래로 이동",
+    "lockedTitle": "관리자가 설정함",
+    "locked": "이 서버의 탐색 구성은 관리자가 모두를 위해 정했습니다.",
+    "userCanChange": "각자 변경 가능",
+    "userCanChangeDesc": "끄면 모두 이 구성을 사용합니다. 각자의 선택은 다시 켤 때를 위해 보관됩니다.",
+    "reset": "기본값 사용",
+    "loadError": "탐색 설정을 불러오지 못했습니다.",
+    "sectionDescs": {
+      "browse": "미디어 종류, 목록, 실시간 TV",
+      "libraries": "각 라이브러리와 작품 수",
+      "lists": "내 목록과 스마트 목록",
+      "collections": "책장의 사용자 폴더",
+      "you": "다운로드, 요청, 통계, 돌아보기"
+    }
+  }
+}

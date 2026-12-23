@@ -1,0 +1,38 @@
+{
+  "sections": {
+    "browse": "Sfoglia",
+    "libraries": "Librerie",
+    "lists": "Liste",
+    "collections": "Raccolte",
+    "you": "Tu"
+  },
+  "sidebarLabel": "Navigazione della libreria",
+  "topbarLabel": "Tipi di contenuto",
+  "menu": "Menu",
+  "more": "Altro",
+  "counting": "Conteggio in corso",
+  "settings": {
+    "title": "Navigazione",
+    "desc": "Scegli cosa mostra la barra laterale e in che ordine, e quali schede tiene la barra in alto.",
+    "adminDesc": "La navigazione con cui partono tutti. Ognuno può impostare la propria, a meno che tu non lo disattivi.",
+    "sectionsTitle": "Sezioni della barra laterale",
+    "sectionsDesc": "Mostrate in quest’ordine nella barra laterale e nel menu del telefono. Le sezioni vuote non compaiono.",
+    "topbarTitle": "Schede della barra in alto",
+    "topbarDesc": "Le schede che non entrano finiscono in Altro.",
+    "moveUp": "Sposta su {section}",
+    "moveDown": "Sposta giù {section}",
+    "lockedTitle": "Scelto dall’amministratore",
+    "locked": "Il tuo amministratore ha scelto la navigazione per tutti su questo server.",
+    "userCanChange": "Ognuno può modificarla",
+    "userCanChangeDesc": "Se disattivato, tutti vedono questa disposizione. Le scelte di ognuno restano salvate per quando verrà riattivato.",
+    "reset": "Usa quella predefinita",
+    "loadError": "Impossibile caricare le impostazioni di navigazione.",
+    "sectionDescs": {
+      "browse": "Tipi di contenuto, Liste e TV in diretta",
+      "libraries": "Ogni libreria, con quanti titoli contiene",
+      "lists": "Le tue liste e liste intelligenti",
+      "collections": "Le tue cartelle personali sullo scaffale",
+      "you": "Download, Richieste, Statistiche e Riepilogo"
+    }
+  }
+}
