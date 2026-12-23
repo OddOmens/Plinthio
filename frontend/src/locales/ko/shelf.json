@@ -46,9 +46,16 @@
     "customFolders": "사용자 폴더",
     "customFoldersShort": "사용자"
   },
+  "group": {
+    "label": "그룹 기준"
+  },
+  "search": {
+    "label": "이 책장 검색",
+    "placeholder": "제목, 저자, 시리즈 검색…",
+    "clear": "검색어 지우기"
+  },
   "filters": {
     "progress": "진행 상황",
-    "status": "상태",
     "notStarted": "시작 전",
     "inProgress": "진행 중",
     "finished": "완료",
@@ -58,19 +65,42 @@
     "thisWeek": "이번 주",
     "thisMonth": "이번 달",
     "last3Months": "최근 3개월",
-    "clear": "필터 지우기"
+    "clear": "필터 지우기",
+    "title": "필터",
+    "any": "전체",
+    "clearAll": "모두 지우기",
+    "done": "완료"
   },
   "sort": {
     "label": "정렬 순서",
-    "title": "A–Z",
-    "added": "최신순",
+    "title": "제목",
+    "added": "추가일",
     "recent": "최근 연 항목",
-    "release": "출시일"
+    "release": "출시일",
+    "ascending": "오름차순",
+    "descending": "내림차순"
   },
   "collections": {
     "label": "영화 컬렉션",
     "grouped": "컬렉션",
     "all": "모든 영화"
+  },
+  "view": {
+    "label": "보기 옵션",
+    "cardStyle": "카드 스타일",
+    "posterSize": "포스터 크기",
+    "thisDevice": "포스터 크기는 이 기기에만 저장됩니다.",
+    "styles": {
+      "poster": "포스터",
+      "title": "제목",
+      "detailed": "자세히",
+      "list": "목록"
+    },
+    "sizes": {
+      "compact": "작게",
+      "default": "기본",
+      "large": "크게"
+    }
   },
   "empty": {
     "title": "미디어가 없어요",

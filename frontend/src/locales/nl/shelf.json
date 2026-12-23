@@ -49,9 +49,16 @@
     "customFolders": "Eigen mappen",
     "customFoldersShort": "Eigen"
   },
+  "group": {
+    "label": "Groeperen op"
+  },
+  "search": {
+    "label": "Deze plank doorzoeken",
+    "placeholder": "Zoek titel, auteur, serie…",
+    "clear": "Zoekopdracht wissen"
+  },
   "filters": {
     "progress": "Voortgang",
-    "status": "Status",
     "notStarted": "Niet begonnen",
     "inProgress": "Bezig",
     "finished": "Voltooid",
@@ -61,19 +68,42 @@
     "thisWeek": "Deze week",
     "thisMonth": "Deze maand",
     "last3Months": "Afgelopen 3 maanden",
-    "clear": "Filters wissen"
+    "clear": "Filters wissen",
+    "title": "Filters",
+    "any": "Alle",
+    "clearAll": "Alles wissen",
+    "done": "Klaar"
   },
   "sort": {
     "label": "Sorteervolgorde",
-    "title": "A–Z",
-    "added": "Nieuwste",
+    "title": "Titel",
+    "added": "Datum toegevoegd",
     "recent": "Recent geopend",
-    "release": "Releasedatum"
+    "release": "Releasedatum",
+    "ascending": "Oplopend",
+    "descending": "Aflopend"
   },
   "collections": {
     "label": "Filmcollecties",
     "grouped": "Collecties",
     "all": "Alle films"
+  },
+  "view": {
+    "label": "Weergaveopties",
+    "cardStyle": "Kaartstijl",
+    "posterSize": "Postergrootte",
+    "thisDevice": "De postergrootte wordt alleen op dit apparaat bewaard.",
+    "styles": {
+      "poster": "Poster",
+      "title": "Titel",
+      "detailed": "Uitgebreid",
+      "list": "Lijst"
+    },
+    "sizes": {
+      "compact": "Compact",
+      "default": "Standaard",
+      "large": "Groot"
+    }
   },
   "empty": {
     "title": "Geen media gevonden",

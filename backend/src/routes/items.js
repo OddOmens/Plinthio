@@ -20,11 +20,37 @@ router.use(authenticateToken);
 // Card fields only: the shelf is the biggest response; full rows come from GET /items/:id.
 const LIST_COLUMNS = `
   i.id, i.library_id, i.title, i.author, i.series, i.volume, i.path, i.cover_path,
-  i.media_type, i.duration, i.total_pages, i.file_size, i.format, i.created_at, i.updated_at
+  i.media_type, i.duration, i.total_pages, i.file_size, i.format, i.release_date, i.created_at, i.updated_at
 `;
 
+// searchIn scopes. Without one, search also covers long-form metadata (description, cast,
+// genre, publisher), which is what clients have always had.
+const SEARCH_FIELDS = {
+  all: ['i.title', 'i.author', 'i.series', 'i.description', 'i.genres', 'i.themes', 'i.artists', 'i.publisher', 'i.isbn'],
+  title: ['i.title'],
+  author: ['i.author', 'i.artists'],
+  series: ['i.series']
+};
+
+// Each sort's own direction is its default; `order` flips only the main column. Titles with
+// no date or progress stay last either way, and i.id keeps paging stable on ties.
+const NOCASE_TITLE = 'i.title COLLATE NOCASE';
+const SORTS = {
+  title: { column: NOCASE_TITLE, dir: 'ASC' },
+  added: { column: 'i.created_at', dir: 'DESC' },
+  release: { column: 'i.release_date', dir: 'DESC', nullsLast: "CASE WHEN i.release_date IS NULL OR i.release_date = '' THEN 1 ELSE 0 END" },
+  recent: { column: 'p.updated_at', dir: 'DESC', nullsLast: 'CASE WHEN p.updated_at IS NULL THEN 1 ELSE 0 END', then: `${NOCASE_TITLE} ASC` }
+};
+
+function orderBy(sort, order) {
+  const spec = Object.hasOwn(SORTS, sort) ? SORTS[sort] : SORTS.title;
+  const wanted = String(order || '').toUpperCase();
+  const dir = wanted === 'ASC' || wanted === 'DESC' ? wanted : spec.dir;
+  return [spec.nullsLast, `${spec.column} ${dir}`, spec.then, 'i.id ASC'].filter(Boolean).join(', ');
+}
+
 router.get('/', handle(async (req, res) => {
-  const { libraryId, mediaType, author, series, search, progress, genre, sort, addedWithinDays, limit = 5000, offset = 0 } = req.query;
+  const { libraryId, mediaType, author, series, search, searchIn, progress, genre, sort, order, addedWithinDays, limit = 5000, offset = 0 } = req.query;
   const userId = req.user.id;
 
   const db = await getDb();
@@ -72,9 +98,8 @@ router.get('/', handle(async (req, res) => {
     params.push(series);
   }
 
-  // Search also covers long-form metadata (description, cast, genre, publisher).
   if (search) {
-    const fields = ['i.title', 'i.author', 'i.series', 'i.description', 'i.genres', 'i.themes', 'i.artists', 'i.publisher', 'i.isbn'];
+    const fields = Object.hasOwn(SEARCH_FIELDS, searchIn) ? SEARCH_FIELDS[searchIn] : SEARCH_FIELDS.all;
     query += ` AND (${fields.map((f) => `${f} LIKE ?`).join(' OR ')})`;
     const s = `%${String(search).trim()}%`;
     params.push(...fields.map(() => s));
@@ -103,14 +128,7 @@ router.get('/', handle(async (req, res) => {
 
   const safeLimit = Math.min(Math.max(parseInt(limit, 10) || 5000, 1), 5000);
   const safeOffset = Math.max(parseInt(offset, 10) || 0, 0);
-  // i.id breaks ties so paging stays stable when many rows share a sort value.
-  const ORDER_BY = {
-    title: 'i.title ASC, i.id ASC',
-    added: 'i.created_at DESC, i.id ASC',
-    release: "CASE WHEN i.release_date IS NULL OR i.release_date = '' THEN 1 ELSE 0 END, i.release_date DESC, i.id ASC",
-    recent: 'CASE WHEN p.updated_at IS NULL THEN 1 ELSE 0 END, p.updated_at DESC, i.title ASC, i.id ASC'
-  };
-  query += ` ORDER BY ${Object.hasOwn(ORDER_BY, sort) ? ORDER_BY[sort] : ORDER_BY.title} LIMIT ? OFFSET ?`;
+  query += ` ORDER BY ${orderBy(sort, order)} LIMIT ? OFFSET ?`;
   params.push(safeLimit, safeOffset);
 
   const items = await db.all(query, params);

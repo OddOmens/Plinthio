@@ -52,9 +52,16 @@
     "customFolders": "Dossiers perso",
     "customFoldersShort": "Perso"
   },
+  "group": {
+    "label": "Regrouper par"
+  },
+  "search": {
+    "label": "Rechercher dans cette étagère",
+    "placeholder": "Rechercher un titre, un auteur, une série…",
+    "clear": "Effacer la recherche"
+  },
   "filters": {
     "progress": "Progression",
-    "status": "Statut",
     "notStarted": "Pas commencé",
     "inProgress": "En cours",
     "finished": "Terminé",
@@ -64,19 +71,42 @@
     "thisWeek": "Cette semaine",
     "thisMonth": "Ce mois-ci",
     "last3Months": "3 derniers mois",
-    "clear": "Effacer les filtres"
+    "clear": "Effacer les filtres",
+    "title": "Filtres",
+    "any": "Tous",
+    "clearAll": "Tout effacer",
+    "done": "Terminé"
   },
   "sort": {
     "label": "Ordre de tri",
-    "title": "A–Z",
-    "added": "Plus récents",
+    "title": "Titre",
+    "added": "Date d'ajout",
     "recent": "Ouverts récemment",
-    "release": "Date de sortie"
+    "release": "Date de sortie",
+    "ascending": "Croissant",
+    "descending": "Décroissant"
   },
   "collections": {
     "label": "Collections de films",
     "grouped": "Collections",
     "all": "Tous les films"
+  },
+  "view": {
+    "label": "Options d'affichage",
+    "cardStyle": "Style des cartes",
+    "posterSize": "Taille des affiches",
+    "thisDevice": "La taille des affiches n'est enregistrée que sur cet appareil.",
+    "styles": {
+      "poster": "Affiche",
+      "title": "Titre",
+      "detailed": "Détaillée",
+      "list": "Liste"
+    },
+    "sizes": {
+      "compact": "Compacte",
+      "default": "Par défaut",
+      "large": "Grande"
+    }
   },
   "empty": {
     "title": "Aucun média trouvé",

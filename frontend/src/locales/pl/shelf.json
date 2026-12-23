@@ -60,9 +60,16 @@
     "customFolders": "Własne foldery",
     "customFoldersShort": "Własne"
   },
+  "group": {
+    "label": "Grupuj według"
+  },
+  "search": {
+    "label": "Szukaj na tej półce",
+    "placeholder": "Szukaj tytułu, autora, serii…",
+    "clear": "Wyczyść wyszukiwanie"
+  },
   "filters": {
     "progress": "Postęp",
-    "status": "Status",
     "notStarted": "Nierozpoczęte",
     "inProgress": "W toku",
     "finished": "Ukończone",
@@ -72,19 +79,42 @@
     "thisWeek": "W tym tygodniu",
     "thisMonth": "W tym miesiącu",
     "last3Months": "Ostatnie 3 miesiące",
-    "clear": "Wyczyść filtry"
+    "clear": "Wyczyść filtry",
+    "title": "Filtry",
+    "any": "Dowolny",
+    "clearAll": "Wyczyść wszystko",
+    "done": "Gotowe"
   },
   "sort": {
     "label": "Kolejność sortowania",
-    "title": "A–Z",
-    "added": "Najnowsze",
+    "title": "Tytuł",
+    "added": "Data dodania",
     "recent": "Ostatnio otwierane",
-    "release": "Data wydania"
+    "release": "Data wydania",
+    "ascending": "Rosnąco",
+    "descending": "Malejąco"
   },
   "collections": {
     "label": "Kolekcje filmów",
     "grouped": "Kolekcje",
     "all": "Wszystkie filmy"
+  },
+  "view": {
+    "label": "Opcje widoku",
+    "cardStyle": "Styl kart",
+    "posterSize": "Rozmiar plakatów",
+    "thisDevice": "Rozmiar plakatów jest zapisywany tylko na tym urządzeniu.",
+    "styles": {
+      "poster": "Plakat",
+      "title": "Tytuł",
+      "detailed": "Szczegółowy",
+      "list": "Lista"
+    },
+    "sizes": {
+      "compact": "Kompaktowy",
+      "default": "Domyślny",
+      "large": "Duży"
+    }
   },
   "empty": {
     "title": "Nie znaleziono mediów",

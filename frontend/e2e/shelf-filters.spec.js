@@ -8,7 +8,9 @@ test('a set shelf filter still opens a readable list in the dark theme', async (
   await page.goto('/');
   await page.evaluate(() => document.documentElement.classList.add('dark'));
 
-  const status = page.getByRole('combobox', { name: 'Progress' });
+  // The filters sit behind the toolbar's Filters button.
+  await page.getByRole('button', { name: /^Filters/ }).click();
+  const status = page.getByRole('dialog', { name: 'Filters' }).getByRole('combobox', { name: 'Progress' });
   await status.selectOption('in_progress');
   const colours = await status.evaluate((select) => [...select.options].map((o) => {
     const style = getComputedStyle(o);
