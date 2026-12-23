@@ -1,8 +1,5 @@
 <template>
-  <div class="min-h-screen bg-background transition-colors" :class="isSidebarLayout ? 'flex flex-col md:flex-row' : 'flex flex-col'">
-    <Sidebar v-if="isSidebarLayout" active-type="" @filter-type="goToShelf" @update:searchQuery="searchShelf" />
-    <Navbar v-else active-type="" @filter-type="goToShelf" @update:searchQuery="searchShelf" />
-
+  <AppShell>
     <main class="page-width mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 pb-24 flex-1 flex flex-col gap-5 min-w-0">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div class="min-w-0">
@@ -216,7 +213,7 @@
     </Transition>
 
     <LiveMyChannelsDialog :open="mineOpen" @close="onMineClosed" />
-  </div>
+  </AppShell>
 </template>
 
 <script setup>
@@ -226,8 +223,7 @@ import api from '../api/client';
 import { useAuthStore } from '../stores/auth';
 import { useCustomizationStore } from '../stores/customization';
 import { useLiveStore } from '../stores/live';
-import Navbar from '../components/Navbar.vue';
-import Sidebar from '../components/Sidebar.vue';
+import AppShell from '../components/AppShell.vue';
 import ChannelCard from '../components/live/ChannelCard.vue';
 import LiveEmpty from '../components/live/LiveEmpty.vue';
 import LiveGuide from '../components/live/LiveGuide.vue';
@@ -248,15 +244,6 @@ const router = useRouter();
 const authStore = useAuthStore();
 const customizationStore = useCustomizationStore();
 const liveStore = useLiveStore();
-const isSidebarLayout = computed(() => customizationStore.effectiveLayoutMode(authStore.user) === 'sidebar');
-
-// The header's category tabs and search belong to the shelf.
-function goToShelf(type) {
-  router.push({ path: '/', query: { type } });
-}
-function searchShelf(query) {
-  router.push(query ? { path: '/', query: { search: query } } : { path: '/' });
-}
 
 // View, list, group and search live in the address bar, so Back from a channel returns to
 // the same place and a link to the guide opens the guide.

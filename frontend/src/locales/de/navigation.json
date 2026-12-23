@@ -1,0 +1,38 @@
+{
+  "sections": {
+    "browse": "Entdecken",
+    "libraries": "Bibliotheken",
+    "lists": "Listen",
+    "collections": "Sammlungen",
+    "you": "Persönlich"
+  },
+  "sidebarLabel": "Bibliotheksnavigation",
+  "topbarLabel": "Medienarten",
+  "menu": "Menü",
+  "more": "Mehr",
+  "counting": "Wird gezählt",
+  "settings": {
+    "title": "Navigation",
+    "desc": "Wähle, was die Seitenleiste in welcher Reihenfolge zeigt und welche Tabs die obere Leiste behält.",
+    "adminDesc": "Die Navigation, mit der alle beginnen. Alle können sich ihre eigene einrichten, außer du schaltest das aus.",
+    "sectionsTitle": "Bereiche der Seitenleiste",
+    "sectionsDesc": "In dieser Reihenfolge in der Seitenleiste und im Handymenü. Leere Bereiche werden nicht gezeigt.",
+    "topbarTitle": "Tabs der oberen Leiste",
+    "topbarDesc": "Tabs, die nicht passen, landen unter „Mehr“.",
+    "moveUp": "{section} nach oben",
+    "moveDown": "{section} nach unten",
+    "lockedTitle": "Vom Admin festgelegt",
+    "locked": "Dein Admin hat die Navigation für alle auf diesem Server festgelegt.",
+    "userCanChange": "Alle dürfen das ändern",
+    "userCanChangeDesc": "Wenn aus, bekommen alle dieses Layout. Ihre eigene Auswahl bleibt erhalten, bis es wieder an ist.",
+    "reset": "Standard verwenden",
+    "loadError": "Die Navigationseinstellungen konnten nicht geladen werden.",
+    "sectionDescs": {
+      "browse": "Medienarten, Listen und Live-TV",
+      "libraries": "Jede Bibliothek mit der Zahl ihrer Titel",
+      "lists": "Deine Listen und intelligenten Listen",
+      "collections": "Deine eigenen Ordner im Regal",
+      "you": "Downloads, Anfragen, Statistik und Rückblick"
+    }
+  }
+}

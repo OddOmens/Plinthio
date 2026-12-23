@@ -1,0 +1,38 @@
+{
+  "sections": {
+    "browse": "ブラウズ",
+    "libraries": "ライブラリ",
+    "lists": "リスト",
+    "collections": "コレクション",
+    "you": "あなた"
+  },
+  "sidebarLabel": "ライブラリのナビゲーション",
+  "topbarLabel": "メディアの種類",
+  "menu": "メニュー",
+  "more": "その他",
+  "counting": "集計中",
+  "settings": {
+    "title": "ナビゲーション",
+    "desc": "サイドバーに表示する項目と順番、上部バーに残すタブを選びます。",
+    "adminDesc": "全員が最初に使うナビゲーションです。オフにしない限り、各自が自分用に変更できます。",
+    "sectionsTitle": "サイドバーのセクション",
+    "sectionsDesc": "サイドバーとスマートフォンのメニューにこの順番で表示されます。中身のないセクションは表示されません。",
+    "topbarTitle": "上部バーのタブ",
+    "topbarDesc": "収まらないタブは「その他」に入ります。",
+    "moveUp": "{section}を上へ",
+    "moveDown": "{section}を下へ",
+    "lockedTitle": "管理者が設定",
+    "locked": "このサーバーのナビゲーションは管理者が全員分を設定しています。",
+    "userCanChange": "各自が変更できる",
+    "userCanChangeDesc": "オフにすると全員がこのレイアウトになります。各自の設定は、再びオンにしたときのために保存されます。",
+    "reset": "既定に戻す",
+    "loadError": "ナビゲーションの設定を読み込めませんでした。",
+    "sectionDescs": {
+      "browse": "メディアの種類、リスト、ライブTV",
+      "libraries": "各ライブラリとその作品数",
+      "lists": "あなたのリストとスマートリスト",
+      "collections": "本棚のカスタムフォルダ",
+      "you": "ダウンロード、リクエスト、統計、振り返り"
+    }
+  }
+}
