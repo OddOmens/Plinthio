@@ -472,7 +472,6 @@ let hls = null;
 const mediaToken = ref(getMediaToken() || '');
 const isTranscoding = computed(() => playbackMode.value !== 'direct');
 
-// Track menus
 const settingsOpen = ref(false);
 const qualities = ref([]);
 const audioTracks = ref([]);
@@ -481,10 +480,9 @@ const selectedQuality = ref(-1); // -1 = let hls.js pick by bandwidth
 const selectedAudioTrack = ref(0);
 const selectedSubtitle = ref(null);
 
-// Skip intro/credits
+// Intro and credits ranges, for the skip buttons.
 const markers = ref([]);
 
-// Scrub preview
 const scrubberEl = ref(null);
 const trickplay = ref(null);
 const previewVisible = ref(false);

@@ -450,7 +450,8 @@ import { useDialogStore } from '../stores/dialog';
 import { useViewSession } from '../composables/useViewSession';
 import RatingBar from './RatingBar.vue';
 import ReaderPanel from './ReaderPanel.vue';
-import { t, d } from '../i18n';
+import { t } from '../i18n';
+import { formatDate } from '../utils/settingsFormat';
 import {
   EBOOK_DEFAULTS, FONT_SIZE_MIN, FONT_SIZE_MAX, THEME_OPTIONS, FONT_OPTIONS,
   LINE_HEIGHT_OPTIONS, MARGINS, MARGIN_OPTIONS, ALIGN_OPTIONS, PROGRESS_OPTIONS, HIGHLIGHT_COLORS,
@@ -855,12 +856,6 @@ async function goToCfi(cfi) {
   if (!rendition || !cfi) return;
   await rendition.display(cfi);
   closePanelOnPhone();
-}
-
-function formatDate(value) {
-  if (!value) return '';
-  const date = new Date(String(value).includes('T') ? value : `${String(value).replace(' ', 'T')}Z`);
-  return d(date, { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
 // ─── Bookmarks ───────────────────────────────────────────────────────────────

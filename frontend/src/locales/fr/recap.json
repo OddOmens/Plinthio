@@ -88,15 +88,6 @@
     "tableCaptionDays": "Heures par jour"
   },
   "top": {
-    "title": "Vos favoris",
-    "shows": "Séries",
-    "movies": "Films",
-    "audiobooks": "Livres audio",
-    "books": "Livres",
-    "manga": "Mangas et BD",
-    "authors": "Auteurs",
-    "genres": "Genres",
-    "titles": "Les plus consultés",
     "finishedTimes": "terminé {count}×"
   },
   "estimated": "Une partie ({percent}) est estimée à partir de la période avant l'historique de lecture, c'est donc approximatif.",
@@ -108,7 +99,6 @@
     "openRecap": "Ouvrir votre Récap",
     "share": "Se comparer aux autres",
     "shareDesc": "Montrez vos totaux (heures et pages, jamais les titres) aux autres personnes de ce serveur qui ont aussi activé cette option, et voyez les leurs.",
-    "compareTitle": "Comparé aux autres",
     "compareDesc": "Seules les personnes ayant activé « Se comparer aux autres » apparaissent.",
     "server": "Tout le serveur",
     "serverDesc": "Tout le monde sur ce serveur, vous compris. Sans noms."
@@ -193,7 +183,6 @@
       "kicker": "Tout le monde sur {server}",
       "headline": "Ensemble : {time}",
       "people": "{count} personnes ont regardé, écouté ou lu quelque chose",
-      "share": "Vous en représentez {percent}",
       "compare": "Parmi ceux qui se comparent",
       "you": "c'était vous"
     },

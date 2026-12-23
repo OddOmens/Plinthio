@@ -18,7 +18,6 @@
         </button>
       </div>
 
-      <!-- Folder Selection List -->
       <div class="p-5 flex flex-col gap-4 max-h-[350px] overflow-y-auto">
         <div v-if="loading" class="py-6 text-center text-xs text-muted-foreground">
           {{ $t('shelf.folderModal.loading') }}
@@ -52,7 +51,6 @@
           </label>
         </div>
 
-        <!-- Create New Folder Form -->
         <div class="pt-3 border-t border-border flex flex-col gap-2.5">
           <span class="text-xs font-semibold text-foreground flex items-center gap-1.5">
             <FolderPlus class="w-3.5 h-3.5 text-muted-foreground" />
@@ -157,7 +155,6 @@ async function toggleFolderItem(folder) {
     }
     emit('updated');
   } catch (err) {
-    // Revert on error
     folder.in_collection = willBeIn ? 0 : 1;
     dialog.alert(err.response?.data?.error || t('shelf.errors.updateFolder'));
   }
@@ -170,7 +167,7 @@ async function createFolder() {
     const res = await api.post('/collections', { name: newFolderName.value.trim() });
     const newCol = res.data.collection;
 
-    // Immediately add the current item to the new folder
+    // A folder made from here is made for this title.
     await api.post(`/collections/${newCol.id}/items`, { itemId: props.item.id });
 
     newFolderName.value = '';

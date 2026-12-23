@@ -19,6 +19,7 @@
 import { computed } from 'vue';
 import { Archive, CircleDashed } from '@lucide/vue';
 import { t, d } from '../i18n';
+import { parseServerDate } from '../utils/settingsFormat';
 
 const props = defineProps({
   kind: { type: String, required: true }, // 'offloaded' | 'not-owned'
@@ -27,7 +28,7 @@ const props = defineProps({
 });
 
 const offloadedTitle = computed(() => {
-  const date = props.since ? new Date(props.since.replace(' ', 'T') + (props.since.endsWith('Z') ? '' : 'Z')) : null;
+  const date = parseServerDate(props.since);
   return date && !Number.isNaN(date.getTime())
     ? t('title.availability.offloadedOn', { date: d(date, { year: 'numeric', month: 'numeric', day: 'numeric' }) })
     : t('title.availability.offloaded');
