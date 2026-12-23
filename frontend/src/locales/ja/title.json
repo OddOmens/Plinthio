@@ -167,7 +167,9 @@
     "moreFor": "{label}のその他の操作",
     "actions": "{label}の操作",
     "markNotStarted": "未開始にする",
-    "markNotStartedShort": "未開始にする"
+    "markNotStartedShort": "未開始にする",
+    "edit": "詳細を編集",
+    "editFor": "{label} の詳細を編集"
   },
   "skip": {
     "skippedHint": "スキップ済み — タップで解除",
@@ -207,8 +209,9 @@
     "watchTogetherTitle": "離れた場所にいる人と一緒に見る",
     "resetHistory": "履歴をリセット",
     "resetHistoryTitle": "この作品の履歴をリセット",
-    "editMetadata": "メタデータを編集",
-    "metadataOne": "メタデータプロバイダーを検索して、このタイトルに適用",
+    "editDetails": "詳細を編集",
+    "editDetailsTitle": "タイトル、人物、ポスター、照合を変更",
+    "editSeriesTitle": "すべての項目に共通する詳細、ポスター、照合を変更",
     "undoOffload": "アーカイブを取り消す",
     "undoOffloadTitle": "{target}を再びサーバー上にあるものとして表示",
     "keepAsHistory": "履歴として残す",
@@ -605,14 +608,6 @@
       "movie": {
         "other": "未視聴の{count}本をオフライン用にダウンロード"
       }
-    },
-    "metadataAll": {
-      "manga": "メタデータプロバイダーを検索して、すべての巻に適用",
-      "book": "メタデータプロバイダーを検索して、すべての本に適用",
-      "audiobook": "メタデータプロバイダーを検索して、すべてのオーディオブックに適用",
-      "show": "メタデータプロバイダーを検索して、すべてのエピソードに適用",
-      "anime": "メタデータプロバイダーを検索して、すべてのエピソードに適用",
-      "movie": "メタデータプロバイダーを検索して、すべての映画に適用"
     },
     "totalUnits": {
       "manga": "巻数",

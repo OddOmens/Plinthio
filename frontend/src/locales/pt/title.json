@@ -175,7 +175,9 @@
     "moreFor": "Mais para {label}",
     "actions": "Ações de {label}",
     "markNotStarted": "Marcar como não iniciado",
-    "markNotStartedShort": "Marcar não iniciado"
+    "markNotStartedShort": "Marcar não iniciado",
+    "edit": "Editar detalhes",
+    "editFor": "Editar detalhes de {label}"
   },
   "skip": {
     "skippedHint": "Pulado — toque para desfazer",
@@ -215,8 +217,9 @@
     "watchTogetherTitle": "Assistir junto com pessoas em outros lugares",
     "resetHistory": "Redefinir histórico",
     "resetHistoryTitle": "Redefinir seu histórico deste título",
-    "editMetadata": "Editar metadados",
-    "metadataOne": "Buscar nos provedores de metadados e aplicar a este título",
+    "editDetails": "Editar detalhes",
+    "editDetailsTitle": "Mude o título, as pessoas, o pôster ou a correspondência",
+    "editSeriesTitle": "Mude os detalhes que todos os itens compartilham, o pôster ou a correspondência",
     "undoOffload": "Desfazer arquivamento",
     "undoOffloadTitle": "Mostrar {target} como disponível no servidor de novo",
     "keepAsHistory": "Manter no histórico",
@@ -655,14 +658,6 @@
         "one": "Baixar {count} filme que você não terminou, para uso offline",
         "other": "Baixar {count} filmes que você não terminou, para uso offline"
       }
-    },
-    "metadataAll": {
-      "manga": "Buscar nos provedores de metadados e aplicar a todos os volumes",
-      "book": "Buscar nos provedores de metadados e aplicar a todos os livros",
-      "audiobook": "Buscar nos provedores de metadados e aplicar a todos os livros",
-      "show": "Buscar nos provedores de metadados e aplicar a todos os episódios",
-      "anime": "Buscar nos provedores de metadados e aplicar a todos os episódios",
-      "movie": "Buscar nos provedores de metadados e aplicar a todos os filmes"
     },
     "totalUnits": {
       "manga": "Total de volumes",

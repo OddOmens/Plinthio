@@ -175,7 +175,9 @@
     "moreFor": "Meer voor {label}",
     "actions": "Acties voor {label}",
     "markNotStarted": "Markeren als niet begonnen",
-    "markNotStartedShort": "Niet begonnen"
+    "markNotStartedShort": "Niet begonnen",
+    "edit": "Details bewerken",
+    "editFor": "Details van {label} bewerken"
   },
   "skip": {
     "skippedHint": "Overgeslagen — tik om terug te zetten",
@@ -215,8 +217,9 @@
     "watchTogetherTitle": "Bekijk dit samen met mensen op andere plekken",
     "resetHistory": "Geschiedenis wissen",
     "resetHistoryTitle": "Je geschiedenis hiervoor wissen",
-    "editMetadata": "Metadata bewerken",
-    "metadataOne": "Metadata-bronnen doorzoeken en op deze titel toepassen",
+    "editDetails": "Details bewerken",
+    "editDetailsTitle": "Titel, personen, poster of koppeling wijzigen",
+    "editSeriesTitle": "De details die alle onderdelen delen, de poster of de koppeling wijzigen",
     "undoOffload": "Archivering ongedaan maken",
     "undoOffloadTitle": "{target} weer tonen als aanwezig op de server",
     "keepAsHistory": "Bewaren als geschiedenis",
@@ -655,14 +658,6 @@
         "one": "{count} film die je nog niet uit hebt downloaden voor offline gebruik",
         "other": "{count} films die je nog niet uit hebt downloaden voor offline gebruik"
       }
-    },
-    "metadataAll": {
-      "manga": "Metadata-bronnen doorzoeken en op alle delen toepassen",
-      "book": "Metadata-bronnen doorzoeken en op alle boeken toepassen",
-      "audiobook": "Metadata-bronnen doorzoeken en op alle boeken toepassen",
-      "show": "Metadata-bronnen doorzoeken en op alle afleveringen toepassen",
-      "anime": "Metadata-bronnen doorzoeken en op alle afleveringen toepassen",
-      "movie": "Metadata-bronnen doorzoeken en op alle films toepassen"
     },
     "totalUnits": {
       "manga": "Totaal delen",

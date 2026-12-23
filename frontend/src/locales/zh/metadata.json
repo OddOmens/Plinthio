@@ -3,17 +3,12 @@
     "title": "标题",
     "author": "作者",
     "authors": "作者",
-    "director": "导演",
     "directors": "导演",
     "artists": "画师",
-    "artistsShort": "画师",
     "narrators": "朗读者",
-    "narratorsShort": "朗读者",
-    "cast": "演员",
     "castActors": "演员阵容",
     "series": "系列",
     "releaseDate": "发行日期",
-    "date": "日期",
     "ageRating": "年龄分级",
     "status": "状态",
     "publisher": "出版商",
@@ -23,8 +18,7 @@
     "cover": "封面",
     "isbn": "ISBN",
     "language": "语言",
-    "seriesNumber": "系列中的序号",
-    "seriesNumberShort": "序号"
+    "seriesNumber": "系列中的序号"
   },
   "ageRatings": {
     "everyone": "全年龄",
@@ -33,31 +27,16 @@
     "explicit": "限制级"
   },
   "edit": {
-    "title": "编辑元数据",
-    "appliesToAll": {
-      "other": "应用于全部{count}卷"
-    },
-    "coverPreview": "封面预览",
-    "replaceCover": "替换封面",
-    "coverSaving": "正在保存",
-    "setForSeries": "为整个系列设置",
-    "replace": "替换",
     "unknownAuthor": "未知作者",
-    "commaSeparated": "用逗号分隔",
-    "commaSeparatedActors": "演员，用逗号分隔",
     "seriesName": "系列名称",
     "releaseDateExample": "例如2019或2019-06-26",
     "sameAsSeries": "与系列相同",
     "unrated": "未分级",
-    "statusExample": "例如：连载中、已完结",
     "descriptionPlaceholder": "剧情梗概 / 简介",
-    "saving": "正在保存...",
-    "searchToFill": "搜索 {provider} 以补全缺失信息",
     "externalSources": "外部来源",
     "searchPlaceholder": "搜索标题...",
     "year": "年份",
     "yearHint": "按发行年份筛选（例如2002）",
-    "searching": "正在搜索...",
     "searchingProvider": "正在搜索 {provider}...",
     "noResults": "未找到结果。请换个关键词试试。",
     "searchedAs": "搜索词：{query}",
@@ -65,15 +44,6 @@
     "resultCast": "演员：{names}",
     "resultArt": "作画：{names}",
     "resultNarrators": "朗读：{names}",
-    "useAll": "全部使用",
-    "uploadFailed": "无法上传该图片。",
-    "searchFailed": "搜索元数据来源失败，详情请查看浏览器控制台。",
-    "savedTitle": "元数据已保存",
-    "savedSeries": {
-      "other": "已更新该系列中的全部{count}项。"
-    },
-    "savedOne": "已更新“{title}”。",
-    "saveFailed": "保存元数据失败，详情请查看浏览器控制台。",
     "seriesNumberExample": "例如2",
     "isbnExample": "10位或13位数字",
     "languageExample": "例如en、fr、pt-BR",
@@ -90,23 +60,13 @@
   "manager": {
     "title": "标题清理与匹配",
     "description": "清除文件名中的发布标签，并从 TMDB 匹配海报、简介、演员和发行日期。",
-    "stats": {
-      "total": "媒体项目总数",
-      "totalHint": "所有已索引的内容",
-      "dirty": "标题需要清理",
-      "dirtyHint": "看起来仍像文件名",
-      "missingCover": "缺少封面图",
-      "missingCoverHint": "没有海报或封面文件",
-      "missingMeta": "缺少简介 / 日期",
-      "missingMetaHint": "需要匹配 TMDB 简介"
-    },
     "filters": {
       "allLibraries": "所有媒体库",
       "allMediaTypes": "所有媒体类型",
-      "tvShows": "电视剧",
       "needsCleanup": "需要清理",
       "searchPlaceholder": "按标题或文件名筛选...",
-      "ignored": "已忽略（{count}）"
+      "ignored": "已忽略（{count}）",
+      "label": "显示"
     },
     "batch": {
       "selectAll": "全选（{count}）",
@@ -122,7 +82,10 @@
       "ignoreCount": "忽略缺失信息（{count}）",
       "ignoreHint": "不再标记所选作品缺少的海报和详情，适用于家庭录像等在网上找不到信息的内容",
       "unignoreCount": "重新标记（{count}）",
-      "unignoreHint": "重新统计所选作品缺少的海报和详情"
+      "unignoreHint": "重新统计所选作品缺少的海报和详情",
+      "editCount": "编辑详情（{count}）",
+      "editHint": "一次性更改所有所选条目的类型、年龄分级、系列等详情",
+      "overwritePostersHint": "允许“查找元数据”替换来自扫描或之前匹配的海报。上传或已锁定的海报始终保留。"
     },
     "summary": {
       "matched": "已匹配{matched}/{total}项。",
@@ -141,7 +104,9 @@
     "dismiss": "关闭",
     "list": {
       "analyzing": "正在分析媒体标题和元数据...",
-      "empty": "没有符合所选筛选条件的媒体项目。"
+      "empty": "没有符合所选筛选条件的媒体项目。",
+      "loadMore": "加载更多",
+      "showing": "显示 {shown} / {total}"
     },
     "badges": {
       "frameTag": "截帧",
@@ -154,7 +119,13 @@
       "noSynopsis": "无简介",
       "noDate": "无日期",
       "ignored": "已忽略",
-      "ignoredByLibrary": "已对整个媒体库忽略（管理 → 元数据 → 家庭录像）"
+      "ignoredByLibrary": "已对整个媒体库忽略（管理 → 元数据 → 家庭录像）",
+      "chosen": "已选定",
+      "chosenHint": "上传或手动选择：扫描和匹配会保留这张海报",
+      "locked": {
+        "other": "{count} 项已锁定"
+      },
+      "lockedHint": "已锁定，扫描和匹配会保留：{fields}"
     },
     "cleanLabel": "清理后：",
     "actions": {
@@ -198,6 +169,12 @@
       "confirm": "开始匹配",
       "itemFallback": "项目",
       "progress": "正在匹配第{current}/{total}项：{title}"
+    },
+    "sort": {
+      "label": "排序",
+      "title": "标题",
+      "added": "最近添加",
+      "edited": "最近编辑"
     }
   }
 }

@@ -167,7 +167,9 @@
     "moreFor": "{label}的更多操作",
     "actions": "{label}的操作",
     "markNotStarted": "标记为未开始",
-    "markNotStartedShort": "标记为未开始"
+    "markNotStartedShort": "标记为未开始",
+    "edit": "编辑详情",
+    "editFor": "编辑 {label} 的详情"
   },
   "skip": {
     "skippedHint": "已跳过——点按取消跳过",
@@ -207,8 +209,9 @@
     "watchTogetherTitle": "和身在别处的人一起看",
     "resetHistory": "重置记录",
     "resetHistoryTitle": "重置你在此作品上的记录",
-    "editMetadata": "编辑元数据",
-    "metadataOne": "搜索元数据提供方并应用到此作品",
+    "editDetails": "编辑详情",
+    "editDetailsTitle": "更改标题、人物、海报或匹配",
+    "editSeriesTitle": "更改所有条目共享的详情、海报或匹配",
     "undoOffload": "撤销归档",
     "undoOffloadTitle": "将{target}重新显示为在服务器上",
     "keepAsHistory": "保留为记录",
@@ -605,14 +608,6 @@
       "movie": {
         "other": "下载你未完成的{count}部电影，以便离线使用"
       }
-    },
-    "metadataAll": {
-      "manga": "搜索元数据提供方并应用到全部卷",
-      "book": "搜索元数据提供方并应用到全部书籍",
-      "audiobook": "搜索元数据提供方并应用到全部书籍",
-      "show": "搜索元数据提供方并应用到全部剧集",
-      "anime": "搜索元数据提供方并应用到全部剧集",
-      "movie": "搜索元数据提供方并应用到全部电影"
     },
     "totalUnits": {
       "manga": "总卷数",

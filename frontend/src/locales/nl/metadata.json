@@ -3,17 +3,12 @@
     "title": "Titel",
     "author": "Auteur",
     "authors": "Auteur(s)",
-    "director": "Regisseur",
     "directors": "Regisseur(s)",
     "artists": "Tekenaar(s)",
-    "artistsShort": "Tekenaars",
     "narrators": "Verteller(s)",
-    "narratorsShort": "Vertellers",
-    "cast": "Cast",
     "castActors": "Cast / acteurs",
     "series": "Serie",
     "releaseDate": "Releasedatum",
-    "date": "Datum",
     "ageRating": "Leeftijdsclassificatie",
     "status": "Status",
     "publisher": "Uitgever",
@@ -23,8 +18,7 @@
     "cover": "Omslag",
     "isbn": "ISBN",
     "language": "Taal",
-    "seriesNumber": "Nummer in de reeks",
-    "seriesNumberShort": "Nr."
+    "seriesNumber": "Nummer in de reeks"
   },
   "ageRatings": {
     "everyone": "Alle leeftijden",
@@ -33,32 +27,16 @@
     "explicit": "Expliciet"
   },
   "edit": {
-    "title": "Metadata bewerken",
-    "appliesToAll": {
-      "one": "Geldt voor {count} deel",
-      "other": "Geldt voor alle {count} delen"
-    },
-    "coverPreview": "Voorbeeld omslag",
-    "replaceCover": "Omslag vervangen",
-    "coverSaving": "Opslaan",
-    "setForSeries": "Instellen voor serie",
-    "replace": "Vervangen",
     "unknownAuthor": "Onbekende auteur",
-    "commaSeparated": "Gescheiden door komma's",
-    "commaSeparatedActors": "Acteurs, gescheiden door komma's",
     "seriesName": "Naam van de serie",
     "releaseDateExample": "bijv. 2019 of 2019-06-26",
     "sameAsSeries": "Zelfde als serie",
     "unrated": "Niet geclassificeerd",
-    "statusExample": "bijv. Lopend, Afgerond",
     "descriptionPlaceholder": "Samenvatting / beschrijving",
-    "saving": "Opslaan...",
-    "searchToFill": "Zoek in {provider} om ontbrekende info aan te vullen",
     "externalSources": "externe bronnen",
     "searchPlaceholder": "Titel zoeken...",
     "year": "Jaar",
     "yearHint": "Filteren op releasejaar (bijv. 2002)",
-    "searching": "Zoeken...",
     "searchingProvider": "Zoeken in {provider}...",
     "noResults": "Geen resultaten gevonden. Probeer een andere zoekterm.",
     "searchedAs": "Gezocht als: {query}",
@@ -66,16 +44,6 @@
     "resultCast": "Cast: {names}",
     "resultArt": "Tekeningen: {names}",
     "resultNarrators": "Voorgelezen door {names}",
-    "useAll": "Alles gebruiken",
-    "uploadFailed": "Kon die afbeelding niet uploaden.",
-    "searchFailed": "Zoeken bij de metadatabronnen is mislukt — zie de browserconsole voor details.",
-    "savedTitle": "Metadata opgeslagen",
-    "savedSeries": {
-      "one": "{count} item in de serie bijgewerkt.",
-      "other": "Alle {count} items in de serie bijgewerkt."
-    },
-    "savedOne": "‘{title}’ bijgewerkt.",
-    "saveFailed": "Metadata opslaan is mislukt — zie de browserconsole voor details.",
     "seriesNumberExample": "bijv. 2",
     "isbnExample": "10 of 13 cijfers",
     "languageExample": "bijv. en, fr, pt-BR",
@@ -92,23 +60,13 @@
   "manager": {
     "title": "Titels opschonen en matchen",
     "description": "Haal release-tags uit bestandsnamen en match posters, samenvattingen, cast en releasedata van TMDB.",
-    "stats": {
-      "total": "Totaal aantal items",
-      "totalHint": "Alle geïndexeerde inhoud",
-      "dirty": "Titel moet opgeschoond",
-      "dirtyHint": "Lijkt nog op een bestandsnaam",
-      "missingCover": "Geen artwork",
-      "missingCoverHint": "Geen poster of omslagbestand",
-      "missingMeta": "Geen samenvatting / datum",
-      "missingMetaHint": "Moet gematcht worden voor een TMDB-samenvatting"
-    },
     "filters": {
       "allLibraries": "Alle bibliotheken",
       "allMediaTypes": "Alle mediatypen",
-      "tvShows": "Tv-series",
       "needsCleanup": "Moet opgeschoond",
       "searchPlaceholder": "Filteren op titel of bestandsnaam...",
-      "ignored": "Genegeerd ({count})"
+      "ignored": "Genegeerd ({count})",
+      "label": "Tonen"
     },
     "batch": {
       "selectAll": "Alles selecteren ({count})",
@@ -124,7 +82,10 @@
       "ignoreCount": "Ontbrekende info negeren ({count})",
       "ignoreHint": "Een ontbrekende poster en details van de gekozen titels niet meer melden, voor thuisvideo's en alles waar online niets over te vinden is",
       "unignoreCount": "Weer melden ({count})",
-      "unignoreHint": "Een ontbrekende poster en details van de gekozen titels weer meetellen"
+      "unignoreHint": "Een ontbrekende poster en details van de gekozen titels weer meetellen",
+      "editCount": "Details bewerken ({count})",
+      "editHint": "Genres, leeftijdsclassificatie, reeks of andere details van alle geselecteerde titels tegelijk wijzigen",
+      "overwritePostersHint": "Laat Metadata zoeken posters vervangen die uit een scan of eerdere koppeling kwamen. Geüploade en vergrendelde posters blijven altijd staan."
     },
     "summary": {
       "matched": "{matched} van {total} gematcht.",
@@ -146,7 +107,9 @@
     "dismiss": "Sluiten",
     "list": {
       "analyzing": "Titels en metadata analyseren...",
-      "empty": "Geen items gevonden die bij de gekozen filters passen."
+      "empty": "Geen items gevonden die bij de gekozen filters passen.",
+      "loadMore": "Meer laden",
+      "showing": "{shown} van {total}"
     },
     "badges": {
       "frameTag": "FRAME",
@@ -159,7 +122,14 @@
       "noSynopsis": "Geen samenvatting",
       "noDate": "Geen datum",
       "ignored": "Genegeerd",
-      "ignoredByLibrary": "Genegeerd voor de hele bibliotheek (Admin → Metadata → Thuisvideo's)"
+      "ignoredByLibrary": "Genegeerd voor de hele bibliotheek (Admin → Metadata → Thuisvideo's)",
+      "chosen": "Gekozen",
+      "chosenHint": "Geüpload of zelf gekozen: scans en koppelingen houden deze poster",
+      "locked": {
+        "one": "{count} vergrendeld",
+        "other": "{count} vergrendeld"
+      },
+      "lockedHint": "Vergrendeld, dus scans en koppelingen houden ze: {fields}"
     },
     "cleanLabel": "Opgeschoond:",
     "actions": {
@@ -208,6 +178,12 @@
       "confirm": "Matchen starten",
       "itemFallback": "item",
       "progress": "{current} van {total} matchen: {title}"
+    },
+    "sort": {
+      "label": "Volgorde",
+      "title": "Titel",
+      "added": "Onlangs toegevoegd",
+      "edited": "Onlangs bewerkt"
     }
   }
 }

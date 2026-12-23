@@ -3,17 +3,12 @@
     "title": "Titolo",
     "author": "Autore",
     "authors": "Autore/i",
-    "director": "Regista",
     "directors": "Regista/i",
     "artists": "Artista/i",
-    "artistsShort": "Artisti",
     "narrators": "Narratore/i",
-    "narratorsShort": "Narratori",
-    "cast": "Cast",
     "castActors": "Cast / Attori",
     "series": "Serie",
     "releaseDate": "Data di uscita",
-    "date": "Data",
     "ageRating": "Classificazione per età",
     "status": "Stato",
     "publisher": "Editore",
@@ -23,8 +18,7 @@
     "cover": "Copertina",
     "isbn": "ISBN",
     "language": "Lingua",
-    "seriesNumber": "Numero nella serie",
-    "seriesNumberShort": "N."
+    "seriesNumber": "Numero nella serie"
   },
   "ageRatings": {
     "everyone": "Per tutti",
@@ -33,32 +27,16 @@
     "explicit": "Esplicito"
   },
   "edit": {
-    "title": "Modifica metadati",
-    "appliesToAll": {
-      "one": "Si applica a {count} volume",
-      "other": "Si applica a tutti i {count} volumi"
-    },
-    "coverPreview": "Anteprima copertina",
-    "replaceCover": "Sostituisci copertina",
-    "coverSaving": "Salvataggio",
-    "setForSeries": "Imposta per la serie",
-    "replace": "Sostituisci",
     "unknownAuthor": "Autore sconosciuto",
-    "commaSeparated": "Separati da virgole",
-    "commaSeparatedActors": "Attori separati da virgole",
     "seriesName": "Nome della serie",
     "releaseDateExample": "es. 2019 o 2019-06-26",
     "sameAsSeries": "Come la serie",
     "unrated": "Non classificato",
-    "statusExample": "es. In corso, Concluso",
     "descriptionPlaceholder": "Trama / descrizione",
-    "saving": "Salvataggio...",
-    "searchToFill": "Cerca su {provider} per completare le informazioni mancanti",
     "externalSources": "fonti esterne",
     "searchPlaceholder": "Cerca titolo...",
     "year": "Anno",
     "yearHint": "Filtra per anno di uscita (es. 2002)",
-    "searching": "Ricerca...",
     "searchingProvider": "Ricerca su {provider}...",
     "noResults": "Nessun risultato. Prova con un altro termine di ricerca.",
     "searchedAs": "Cercato come: {query}",
@@ -66,16 +44,6 @@
     "resultCast": "Cast: {names}",
     "resultArt": "Disegni: {names}",
     "resultNarrators": "Letto da {names}",
-    "useAll": "Usa tutto",
-    "uploadFailed": "Impossibile caricare l'immagine.",
-    "searchFailed": "Ricerca nei fornitori di metadati non riuscita: vedi la console del browser per i dettagli.",
-    "savedTitle": "Metadati salvati",
-    "savedSeries": {
-      "one": "Aggiornato l'unico elemento della serie.",
-      "other": "Aggiornati tutti i {count} elementi della serie."
-    },
-    "savedOne": "“{title}” aggiornato.",
-    "saveFailed": "Salvataggio dei metadati non riuscito: vedi la console del browser per i dettagli.",
     "seriesNumberExample": "es. 2",
     "isbnExample": "10 o 13 cifre",
     "languageExample": "es. en, fr, pt-BR",
@@ -92,23 +60,13 @@
   "manager": {
     "title": "Pulizia dei titoli e abbinamento",
     "description": "Togli i tag di release dai nomi dei file e abbina locandine, trame, cast e date di uscita da TMDB.",
-    "stats": {
-      "total": "Elementi totali",
-      "totalHint": "Tutti i contenuti indicizzati",
-      "dirty": "Titolo da pulire",
-      "dirtyHint": "Sembra ancora un nome di file",
-      "missingCover": "Senza immagine",
-      "missingCoverHint": "Nessuna locandina o copertina",
-      "missingMeta": "Senza trama / data",
-      "missingMetaHint": "Serve l'abbinamento della trama da TMDB"
-    },
     "filters": {
       "allLibraries": "Tutte le librerie",
       "allMediaTypes": "Tutti i tipi",
-      "tvShows": "Serie TV",
       "needsCleanup": "Da pulire",
       "searchPlaceholder": "Filtra per titolo o nome del file...",
-      "ignored": "Ignorati ({count})"
+      "ignored": "Ignorati ({count})",
+      "label": "Mostra"
     },
     "batch": {
       "selectAll": "Seleziona tutti ({count})",
@@ -124,7 +82,10 @@
       "ignoreCount": "Ignora info mancanti ({count})",
       "ignoreHint": "Smetti di segnalare locandina e dettagli mancanti dei titoli scelti, per i video di casa e tutto ciò che non ha nulla da trovare online",
       "unignoreCount": "Segnala di nuovo ({count})",
-      "unignoreHint": "Conta di nuovo locandina e dettagli mancanti dei titoli scelti"
+      "unignoreHint": "Conta di nuovo locandina e dettagli mancanti dei titoli scelti",
+      "editCount": "Modifica dettagli ({count})",
+      "editHint": "Cambia generi, classificazione, serie o altri dettagli di tutti i titoli selezionati in una volta",
+      "overwritePostersHint": "Permetti a Trova metadati di sostituire i poster arrivati da una scansione o da un abbinamento precedente. I poster caricati e bloccati restano sempre."
     },
     "summary": {
       "matched": "Abbinati {matched} su {total}.",
@@ -146,7 +107,9 @@
     "dismiss": "Ignora",
     "list": {
       "analyzing": "Analisi di titoli e metadati...",
-      "empty": "Nessun elemento corrisponde ai filtri selezionati."
+      "empty": "Nessun elemento corrisponde ai filtri selezionati.",
+      "loadMore": "Carica altri",
+      "showing": "{shown} di {total}"
     },
     "badges": {
       "frameTag": "FOTOGRAMMA",
@@ -159,7 +122,14 @@
       "noSynopsis": "Senza trama",
       "noDate": "Senza data",
       "ignored": "Ignorato",
-      "ignoredByLibrary": "Ignorato per tutta la sua libreria (Amministrazione → Metadati → Video di casa)"
+      "ignoredByLibrary": "Ignorato per tutta la sua libreria (Amministrazione → Metadati → Video di casa)",
+      "chosen": "Scelto",
+      "chosenHint": "Caricato o scelto a mano: scansioni e abbinamenti mantengono questo poster",
+      "locked": {
+        "one": "{count} bloccato",
+        "other": "{count} bloccati"
+      },
+      "lockedHint": "Bloccati, quindi scansioni e abbinamenti li mantengono: {fields}"
     },
     "cleanLabel": "Pulito:",
     "actions": {
@@ -208,6 +178,12 @@
       "confirm": "Avvia abbinamento",
       "itemFallback": "elemento",
       "progress": "Abbinamento {current} di {total}: {title}"
+    },
+    "sort": {
+      "label": "Ordine",
+      "title": "Titolo",
+      "added": "Aggiunti di recente",
+      "edited": "Modificati di recente"
     }
   }
 }

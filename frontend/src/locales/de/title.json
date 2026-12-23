@@ -175,7 +175,9 @@
     "moreFor": "Mehr zu {label}",
     "actions": "Aktionen für {label}",
     "markNotStarted": "Als nicht begonnen markieren",
-    "markNotStartedShort": "Nicht begonnen"
+    "markNotStartedShort": "Nicht begonnen",
+    "edit": "Details bearbeiten",
+    "editFor": "Details von {label} bearbeiten"
   },
   "skip": {
     "skippedHint": "Übersprungen – tippen zum Rückgängigmachen",
@@ -215,8 +217,9 @@
     "watchTogetherTitle": "Gemeinsam mit Leuten an anderen Orten ansehen",
     "resetHistory": "Verlauf zurücksetzen",
     "resetHistoryTitle": "Deinen Verlauf hierfür zurücksetzen",
-    "editMetadata": "Metadaten bearbeiten",
-    "metadataOne": "Metadatenanbieter durchsuchen und auf diesen Titel anwenden",
+    "editDetails": "Details bearbeiten",
+    "editDetailsTitle": "Titel, Personen, Poster oder Zuordnung ändern",
+    "editSeriesTitle": "Details, die alle Einträge hier teilen, das Poster oder die Zuordnung ändern",
     "undoOffload": "Archivierung aufheben",
     "undoOffloadTitle": "{target} wieder als auf dem Server vorhanden zeigen",
     "keepAsHistory": "Als Verlauf behalten",
@@ -655,14 +658,6 @@
         "one": "{count} nicht beendeten Film für offline herunterladen",
         "other": "{count} nicht beendete Filme für offline herunterladen"
       }
-    },
-    "metadataAll": {
-      "manga": "Metadatenanbieter durchsuchen und auf alle Bände anwenden",
-      "book": "Metadatenanbieter durchsuchen und auf alle Bücher anwenden",
-      "audiobook": "Metadatenanbieter durchsuchen und auf alle Bücher anwenden",
-      "show": "Metadatenanbieter durchsuchen und auf alle Folgen anwenden",
-      "anime": "Metadatenanbieter durchsuchen und auf alle Folgen anwenden",
-      "movie": "Metadatenanbieter durchsuchen und auf alle Filme anwenden"
     },
     "totalUnits": {
       "manga": "Bände gesamt",

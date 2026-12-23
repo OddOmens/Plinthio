@@ -1,0 +1,151 @@
+{
+  "title": "Modifier les détails",
+  "sections": "Sections",
+  "tabs": {
+    "details": "Détails",
+    "people": "Personnes",
+    "description": "Description",
+    "tags": "Étiquettes",
+    "artwork": "Visuels",
+    "identify": "Identifier"
+  },
+  "changed": "Modifié",
+  "loading": "Chargement des détails actuels…",
+  "loadFailed": "Impossible de charger les détails actuels.",
+  "manyHint": "Les changements ici s'appliquent à tous. Un champ que vous laissez tel quel garde la valeur propre à chacun.",
+  "mixed": "Variable : laissez vide pour garder celle de chacun",
+  "mixedShort": "Variable",
+  "renameHint": "L'enregistrement renomme la série pour toutes les entrées.",
+  "statusPlaceholder": "p. ex. En cours, Terminé",
+  "statuses": {
+    "ongoing": "En cours",
+    "completed": "Terminé",
+    "hiatus": "En pause",
+    "cancelled": "Annulé",
+    "ended": "Fini",
+    "returning": "Reconduit"
+  },
+  "ageRatingHint": "Utilisé par le contrôle parental (Administration → Utilisateurs).",
+  "people": {
+    "commaHint": "Séparez les noms par des virgules.",
+    "chipHint": "Appuyez sur Entrée ou tapez une virgule après chaque nom."
+  },
+  "description": {
+    "count": {
+      "one": "{number} caractère",
+      "other": "{number} caractères"
+    }
+  },
+  "tags": {
+    "hint": "Choisissez un genre déjà présent dans votre bibliothèque ou tapez-en un nouveau.",
+    "addGenre": "Ajouter un genre",
+    "addTheme": "Ajouter un thème",
+    "remove": "Retirer {name}"
+  },
+  "artwork": {
+    "currentPoster": "Affiche actuelle",
+    "newPoster": "Nouvelle affiche",
+    "newTag": "Nouveau",
+    "none": "Pas d'affiche",
+    "staged": "Enregistrée quand vous appuyez sur Enregistrer.",
+    "previewFailed": "Ce lien ne s'affiche pas ici comme une image. Il fonctionnera peut-être à l'enregistrement ; sinon, essayez-en un autre.",
+    "keepCurrent": "Garder l'actuelle",
+    "lockedTitle": "Choisie à la main",
+    "unlockedTitle": "Non verrouillée",
+    "lockedHint": "Les analyses et les correspondances automatiques gardent cette affiche.",
+    "unlockedHint": "Une analyse ou une correspondance automatique peut remplacer cette affiche.",
+    "removeLock": "Retirer le verrou",
+    "addLock": "Verrouiller",
+    "uploadLabel": "Depuis votre appareil",
+    "upload": "Choisir une image",
+    "uploadHint": "JPEG, PNG ou WebP, jusqu'à 15 Mo. Vous pouvez aussi la déposer sur l'affiche.",
+    "uploadHintMany": "Met la même affiche sur tous. JPEG, PNG ou WebP, jusqu'à 15 Mo.",
+    "linkLabel": "Depuis un lien",
+    "useLink": "Utiliser le lien",
+    "fromSearch": "Depuis une recherche",
+    "useFrom": "Utiliser l'affiche de {title} depuis {source}",
+    "searchFirst": "Lancez une recherche dans Identifier pour choisir ici l'affiche d'un fournisseur.",
+    "notImage": "Ce fichier n'est pas une image.",
+    "tooBig": "Cette image dépasse 15 Mo.",
+    "badLink": "Saisissez un lien qui commence par http:// ou https://.",
+    "failed": "Le nouveau poster n'a pas pu être téléchargé, l'ancien a donc été conservé. Les autres modifications ont été enregistrées.",
+    "someFailed": {
+      "one": "La nouvelle affiche n'a pas pu être téléchargée pour {count} titre ; il garde l'ancienne.",
+      "other": "La nouvelle affiche n'a pas pu être téléchargée pour {count} titres ; ils gardent l'ancienne."
+    }
+  },
+  "identify": {
+    "intro": "Cherchez sur {provider} et reprenez les détails voulus. Rien n'est enregistré avant d'appuyer sur Enregistrer.",
+    "queryLabel": "Titre à chercher",
+    "failed": "La recherche n'a pas abouti. Vérifiez Administration → Métadonnées → Sources, puis réessayez.",
+    "useAll": "Tout reprendre",
+    "useMatch": "Utiliser ce résultat",
+    "compareTitle": "Choisissez ce que vous reprenez de {source}",
+    "nothingNew": "Rien dans ce résultat ne diffère de ce qui est là.",
+    "use": "Reprendre",
+    "field": "Champ",
+    "current": "Actuel",
+    "poster": "Affiche",
+    "empty": "(vide)",
+    "syncEpisodes": "Mettre aussi à jour le titre, le résumé et la date de diffusion de chaque épisode",
+    "useSelected": "Reprendre la sélection",
+    "applied": {
+      "one": "{count} champ rempli. Vérifiez-le, puis appuyez sur Enregistrer.",
+      "other": "{count} champs remplis. Vérifiez-les, puis appuyez sur Enregistrer."
+    },
+    "appliedSkipped": {
+      "one": "{count} champ rempli, {skipped} verrouillés laissés tels quels. Appuyez sur Enregistrer pour garder les changements.",
+      "other": "{count} champs remplis, {skipped} verrouillés laissés tels quels. Appuyez sur Enregistrer pour garder les changements."
+    }
+  },
+  "lock": {
+    "locked": "Verrouillé : les analyses et correspondances automatiques n'y touchent pas. Cliquez pour déverrouiller.",
+    "unlocked": "Non verrouillé : une analyse ou une correspondance automatique peut le modifier. Cliquez pour verrouiller.",
+    "some": "Verrouillé sur certains. Cliquez pour le déverrouiller sur tous.",
+    "pending": "Un changement enregistré est verrouillé, pour que les analyses et correspondances le gardent. Cliquez pour enregistrer sans verrou.",
+    "lock": "Verrouiller {field}",
+    "unlock": "Déverrouiller {field}",
+    "tagLocked": "Verrouillé",
+    "tagPending": "Verrouillé à l'enregistrement",
+    "tagUnlocking": "Déverrouillé à l'enregistrement",
+    "tagSome": "Verrouillé en partie"
+  },
+  "language": {
+    "notSet": "Non défini",
+    "other": "Autre…",
+    "list": "Liste"
+  },
+  "errors": {
+    "titleRequired": "Le titre ne peut pas être vide.",
+    "number": "Saisissez un nombre, comme 2 ou 2.5.",
+    "isbn": "Un ISBN compte 10 ou 13 chiffres.",
+    "language": "Utilisez un code de langue comme en, fr ou pt-BR.",
+    "date": "Les dates se trient le mieux sous forme d'année (2019) ou de date complète (2019-06-26)."
+  },
+  "conflict": {
+    "message": "Ceci a été modifié ailleurs après son ouverture, donc rien n'a été enregistré.",
+    "reload": "Recharger",
+    "reloaded": "Rechargé avec les derniers détails. Vos changements ici sont conservés ; vérifiez-les et enregistrez à nouveau."
+  },
+  "discard": {
+    "title": "Abandonner vos changements ?",
+    "message": {
+      "one": "Vous avez {count} changement non enregistré. Fermer sans l'enregistrer ?",
+      "other": "Vous avez {count} changements non enregistrés. Fermer sans les enregistrer ?"
+    },
+    "confirm": "Abandonner",
+    "keep": "Continuer à modifier"
+  },
+  "editingMany": "Modification de {things}",
+  "editingTitles": {
+    "one": "Modification de {count} titre",
+    "other": "Modification de {count} titres"
+  },
+  "changes": {
+    "one": "{count} changement non enregistré",
+    "other": "{count} changements non enregistrés"
+  },
+  "noChanges": "Aucun changement à enregistrer",
+  "saved": "Enregistré",
+  "saveFailed": "Échec de l'enregistrement."
+}

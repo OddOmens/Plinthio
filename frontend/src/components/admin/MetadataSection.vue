@@ -1,87 +1,112 @@
 <template>
   <SectionHeader :title="$t('admin.metadata.title')" :description="$t('admin.metadata.description')" />
 
-  <SettingsCard :title="$t('admin.metadata.providers.title')" :description="$t('admin.metadata.providers.description')">
-    <template #actions><SaveStatus :status="providerSave.status.value" :message="providerSave.message.value" /></template>
-    <div class="divide-y divide-border">
-      <ToggleRow
-        v-for="provider in PROVIDERS"
-        :key="provider.id"
-        :label="$t(`admin.metadata.providers.${provider.key}.label`)"
-        :description="$t(`admin.metadata.providers.${provider.key}.desc`)"
-        :badge="$t(`admin.metadata.providers.keys.${keyNeed(provider)}`)"
-        :badge-class="keyNeed(provider) === 'missing' ? 'text-amber-600 dark:text-amber-400 border-amber-500/30 bg-amber-500/10' : undefined"
-        :model-value="providers[provider.id] !== false"
-        @update:model-value="setProvider(provider.id, $event)"
-      />
-    </div>
-  </SettingsCard>
+  <div role="tablist" :aria-label="$t('admin.metadata.title')" class="flex items-center gap-1 bg-muted/60 p-0.5 rounded-lg border border-border self-start max-w-full overflow-x-auto no-scrollbar" @keydown="onTabKey">
+    <button
+      v-for="entry in TABS"
+      :id="`metadata-tab-${entry.id}`"
+      :key="entry.id"
+      type="button"
+      role="tab"
+      :aria-selected="String(tab === entry.id)"
+      :aria-controls="`metadata-panel-${entry.id}`"
+      :tabindex="tab === entry.id ? 0 : -1"
+      class="h-8 px-3 rounded-md text-xs font-medium whitespace-nowrap transition flex-shrink-0"
+      :class="tab === entry.id ? 'bg-card text-foreground font-semibold shadow-sm' : 'text-muted-foreground hover:text-foreground'"
+      @click="pickTab(entry.id)"
+    >
+      {{ $t(entry.label) }}
+    </button>
+  </div>
 
-  <SettingsCard :title="$t('admin.metadata.tmdb.title')" :description="tmdbBuiltIn ? $t('admin.metadata.tmdb.descBuiltIn') : $t('admin.metadata.tmdb.descNeedsKey')">
-    <template #actions>
-      <span :class="['text-[11px] font-mono uppercase tracking-wide px-2 py-0.5 rounded-full border', tmdbConfigured ? 'text-emerald-600 dark:text-emerald-400 border-emerald-500/30 bg-emerald-500/10' : 'text-muted-foreground border-border bg-muted/40']">
-        {{ sourceLabel }}
-      </span>
-    </template>
-    <form @submit.prevent="saveTmdbKey" class="flex flex-col sm:flex-row gap-2">
-      <label for="tmdb-key" class="sr-only">{{ $t('admin.metadata.tmdb.keyLabel') }}</label>
-      <input
-        id="tmdb-key"
-        v-model="tmdbKeyInput"
-        type="password"
-        autocomplete="off"
-        :placeholder="tmdbSource === 'custom' ? $t('admin.metadata.tmdb.placeholderReplace') : tmdbBuiltIn ? $t('admin.metadata.tmdb.placeholderOptional') : $t('admin.metadata.tmdb.placeholderToken')"
-        class="field flex-1 min-w-0"
-      />
-      <button type="submit" :disabled="saving || !tmdbKeyInput" class="btn btn-primary">{{ saving ? $t('common.saving') : $t('admin.metadata.tmdb.saveKey') }}</button>
-      <button v-if="tmdbSource === 'custom'" type="button" @click="clearTmdbKey" :disabled="saving" class="btn btn-ghost">{{ tmdbBuiltIn ? $t('admin.metadata.tmdb.useBuiltIn') : $t('common.remove') }}</button>
-    </form>
-    <p class="field-hint">
-      <I18nT keypath="admin.metadata.tmdb.getOne">
-        <template #link><a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">{{ $t('admin.metadata.tmdb.getOneLink') }}</a></template>
-      </I18nT>
-      <SaveStatus :status="save.status.value" :message="save.message.value" class="inline-flex ml-1" />
-    </p>
-    <p class="field-hint">{{ $t('admin.metadata.tmdb.attribution') }}</p>
-  </SettingsCard>
+  <section v-if="tab === 'editor'" id="metadata-editor" role="tabpanel" aria-labelledby="metadata-tab-editor" class="scroll-mt-24 rounded-xl">
+    <AdminMetadataManager ref="manager" :libraries="libraries" />
+  </section>
 
-  <ProviderKeyCard
-    i18n-key="admin.metadata.googleBooks"
-    endpoint="/settings/metadata-providers/google-books-key"
-    :source="googleBooksSource"
-    get-one-url="https://console.cloud.google.com/apis/library/books.googleapis.com"
-    @saved="readGoogleBooksStatus"
-  />
+  <div v-else-if="tab === 'sources'" id="metadata-panel-sources" role="tabpanel" aria-labelledby="metadata-tab-sources" class="flex flex-col gap-4">
+    <SettingsCard id="metadata-providers" :title="$t('admin.metadata.providers.title')" :description="$t('admin.metadata.providers.description')">
+      <template #actions><SaveStatus :status="providerSave.status.value" :message="providerSave.message.value" /></template>
+      <div class="divide-y divide-border">
+        <ToggleRow
+          v-for="provider in PROVIDERS"
+          :key="provider.id"
+          :label="$t(`admin.metadata.providers.${provider.key}.label`)"
+          :description="$t(`admin.metadata.providers.${provider.key}.desc`)"
+          :badge="$t(`admin.metadata.providers.keys.${keyNeed(provider)}`)"
+          :badge-class="keyNeed(provider) === 'missing' ? 'text-amber-600 dark:text-amber-400 border-amber-500/30 bg-amber-500/10' : undefined"
+          :model-value="providers[provider.id] !== false"
+          @update:model-value="setProvider(provider.id, $event)"
+        />
+      </div>
+    </SettingsCard>
 
-  <ProviderKeyCard
-    i18n-key="admin.metadata.comicVine"
-    endpoint="/settings/metadata-providers/comicvine-key"
-    :source="comicVineSource"
-    get-one-url="https://comicvine.gamespot.com/api/"
-    @saved="readComicVineStatus"
-  />
+    <SettingsCard id="metadata-tmdb-key" :title="$t('admin.metadata.tmdb.title')" :description="tmdbBuiltIn ? $t('admin.metadata.tmdb.descBuiltIn') : $t('admin.metadata.tmdb.descNeedsKey')">
+      <template #actions>
+        <StatusPill :on="tmdbConfigured">{{ sourceLabel }}</StatusPill>
+      </template>
+      <form @submit.prevent="saveTmdbKey" class="flex flex-col sm:flex-row gap-2">
+        <label for="tmdb-key" class="sr-only">{{ $t('admin.metadata.tmdb.keyLabel') }}</label>
+        <input
+          id="tmdb-key"
+          v-model="tmdbKeyInput"
+          type="password"
+          autocomplete="off"
+          :placeholder="tmdbSource === 'custom' ? $t('admin.metadata.tmdb.placeholderReplace') : tmdbBuiltIn ? $t('admin.metadata.tmdb.placeholderOptional') : $t('admin.metadata.tmdb.placeholderToken')"
+          class="field flex-1 min-w-0"
+        />
+        <button type="submit" :disabled="saving || !tmdbKeyInput" class="btn btn-primary">{{ saving ? $t('common.saving') : $t('admin.metadata.tmdb.saveKey') }}</button>
+        <button v-if="tmdbSource === 'custom'" type="button" @click="clearTmdbKey" :disabled="saving" class="btn btn-ghost">{{ tmdbBuiltIn ? $t('admin.metadata.tmdb.useBuiltIn') : $t('common.remove') }}</button>
+      </form>
+      <p class="field-hint">
+        <I18nT keypath="admin.metadata.tmdb.getOne">
+          <template #link><a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">{{ $t('admin.metadata.tmdb.getOneLink') }}</a></template>
+        </I18nT>
+        <SaveStatus :status="save.status.value" :message="save.message.value" class="inline-flex ml-1" />
+      </p>
+      <p class="field-hint">{{ $t('admin.metadata.tmdb.attribution') }}</p>
+    </SettingsCard>
 
-  <!-- Libraries whose titles have nothing to find online (home videos): their missing
-       posters and details aren't flagged below or in Health. -->
-  <SettingsCard v-if="libraries.length" :title="$t('admin.metadata.homeVideos.title')" :description="$t('admin.metadata.homeVideos.description')">
-    <template #actions><SaveStatus :status="librarySave.status.value" :message="librarySave.message.value" /></template>
-    <div class="divide-y divide-border" data-testid="home-video-libraries">
-      <ToggleRow
-        v-for="lib in libraries"
-        :key="lib.id"
-        :label="lib.name"
-        :description="$t('admin.kids.items', { count: lib.item_count || 0, number: $n(lib.item_count || 0) })"
-        :model-value="!!lib.ignore_missing_metadata"
-        @update:model-value="setLibraryIgnored(lib, $event)"
-      />
-    </div>
-  </SettingsCard>
+    <ProviderKeyCard
+      id="metadata-google-books-key"
+      i18n-key="admin.metadata.googleBooks"
+      endpoint="/settings/metadata-providers/google-books-key"
+      :source="googleBooksSource"
+      get-one-url="https://console.cloud.google.com/apis/library/books.googleapis.com"
+      @saved="readGoogleBooksStatus"
+    />
 
-  <AdminMetadataManager ref="manager" :libraries="libraries" />
+    <ProviderKeyCard
+      id="metadata-comic-vine-key"
+      i18n-key="admin.metadata.comicVine"
+      endpoint="/settings/metadata-providers/comicvine-key"
+      :source="comicVineSource"
+      get-one-url="https://comicvine.gamespot.com/api/"
+      @saved="readComicVineStatus"
+    />
+  </div>
+
+  <div v-else id="metadata-panel-homeVideos" role="tabpanel" aria-labelledby="metadata-tab-homeVideos">
+    <!-- Libraries with nothing to find online: their missing posters and details aren't
+         flagged in the editor or in Health. -->
+    <SettingsCard id="metadata-home-videos" :title="$t('admin.metadata.homeVideos.title')" :description="$t('admin.metadata.homeVideos.description')">
+      <template #actions><SaveStatus :status="librarySave.status.value" :message="librarySave.message.value" /></template>
+      <div class="divide-y divide-border" data-testid="home-video-libraries">
+        <ToggleRow
+          v-for="lib in libraries"
+          :key="lib.id"
+          :label="lib.name"
+          :description="$t('admin.kids.items', { count: lib.item_count || 0, number: $n(lib.item_count || 0) })"
+          :model-value="!!lib.ignore_missing_metadata"
+          @update:model-value="setLibraryIgnored(lib, $event)"
+        />
+      </div>
+    </SettingsCard>
+  </div>
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, watch, onMounted, nextTick } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import api from '../../api/client';
 import { useDialogStore } from '../../stores/dialog';
 import { useSaveStatus } from '../../composables/useSaveStatus';
@@ -90,6 +115,7 @@ import SectionHeader from '../settings/SectionHeader.vue';
 import SettingsCard from '../settings/SettingsCard.vue';
 import SaveStatus from '../settings/SaveStatus.vue';
 import ToggleRow from '../settings/ToggleRow.vue';
+import StatusPill from '../settings/StatusPill.vue';
 import ProviderKeyCard from './ProviderKeyCard.vue';
 import I18nT from '../../i18n/I18nT.vue';
 import { t } from '../../i18n';
@@ -102,6 +128,39 @@ const save = useSaveStatus();
 const providerSave = useSaveStatus();
 const librarySave = useSaveStatus();
 const manager = ref(null);
+
+// The editor comes first: it's what this section is opened for. "Find a setting" and #links
+// name a card (settings/registry.js), so the tab holding it opens first.
+const TABS = [
+  { id: 'editor', label: 'find.cards.metadataEditor', cards: ['metadata-editor'] },
+  { id: 'sources', label: 'admin.metadata.providers.title', cards: ['metadata-providers', 'metadata-tmdb-key', 'metadata-google-books-key', 'metadata-comic-vine-key'] },
+  { id: 'homeVideos', label: 'admin.metadata.homeVideos.title', cards: ['metadata-home-videos'] }
+];
+const route = useRoute();
+const router = useRouter();
+const tab = ref('editor');
+
+watch(() => route.hash, (hash) => {
+  const card = decodeURIComponent(String(hash || '').replace(/^#/, ''));
+  const owner = TABS.find((entry) => entry.cards.includes(card));
+  if (owner) tab.value = owner.id;
+}, { immediate: true });
+
+function pickTab(id) {
+  tab.value = id;
+  // A #card from an earlier search would otherwise not fire again for the same card.
+  if (route.hash) router.replace({ query: route.query, hash: '' });
+}
+
+function onTabKey(event) {
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+  if (!step) return;
+  event.preventDefault();
+  const index = TABS.findIndex((entry) => entry.id === tab.value);
+  const next = TABS[(index + step + TABS.length) % TABS.length].id;
+  pickTab(next);
+  nextTick(() => document.getElementById(`metadata-tab-${next}`)?.focus());
+}
 
 async function setLibraryIgnored(lib, on) {
   const before = lib.ignore_missing_metadata;
@@ -203,7 +262,6 @@ async function putKey(apiKey) {
 }
 
 const saveTmdbKey = () => putKey(tmdbKeyInput.value.trim());
-
 
 async function clearTmdbKey() {
   // Going back to the built-in key loses nothing.

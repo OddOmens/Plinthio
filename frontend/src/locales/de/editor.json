@@ -1,0 +1,151 @@
+{
+  "title": "Details bearbeiten",
+  "sections": "Bereiche",
+  "tabs": {
+    "details": "Details",
+    "people": "Personen",
+    "description": "Beschreibung",
+    "tags": "Schlagwörter",
+    "artwork": "Bilder",
+    "identify": "Zuordnen"
+  },
+  "changed": "Geändert",
+  "loading": "Aktuelle Details werden geladen …",
+  "loadFailed": "Die aktuellen Details konnten nicht geladen werden.",
+  "manyHint": "Änderungen hier gelten für alle. Ein Feld, das du nicht änderst, behält bei jedem seinen eigenen Wert.",
+  "mixed": "Unterschiedlich: leer lassen, um jeweils den eigenen Wert zu behalten",
+  "mixedShort": "Unterschiedlich",
+  "renameHint": "Beim Speichern wird die Reihe für alle Einträge umbenannt.",
+  "statusPlaceholder": "z. B. Laufend, Abgeschlossen",
+  "statuses": {
+    "ongoing": "Laufend",
+    "completed": "Abgeschlossen",
+    "hiatus": "Pausiert",
+    "cancelled": "Abgebrochen",
+    "ended": "Beendet",
+    "returning": "Wird fortgesetzt"
+  },
+  "ageRatingHint": "Wird für den Jugendschutz verwendet (Verwaltung → Benutzer).",
+  "people": {
+    "commaHint": "Namen durch Kommas trennen.",
+    "chipHint": "Nach jedem Namen Enter drücken oder ein Komma tippen."
+  },
+  "description": {
+    "count": {
+      "one": "{number} Zeichen",
+      "other": "{number} Zeichen"
+    }
+  },
+  "tags": {
+    "hint": "Wähle ein Genre aus deiner Bibliothek oder tippe ein neues ein.",
+    "addGenre": "Genre hinzufügen",
+    "addTheme": "Thema hinzufügen",
+    "remove": "{name} entfernen"
+  },
+  "artwork": {
+    "currentPoster": "Aktuelles Poster",
+    "newPoster": "Neues Poster",
+    "newTag": "Neu",
+    "none": "Kein Poster",
+    "staged": "Wird gespeichert, wenn du auf Speichern tippst.",
+    "previewFailed": "Der Link lässt sich hier nicht als Bild laden. Beim Speichern klappt es vielleicht trotzdem, oder versuch einen anderen.",
+    "keepCurrent": "Aktuelles behalten",
+    "lockedTitle": "Von Hand gewählt",
+    "unlockedTitle": "Nicht gesperrt",
+    "lockedHint": "Scans und automatische Abgleiche behalten dieses Poster.",
+    "unlockedHint": "Ein Scan oder automatischer Abgleich kann dieses Poster ersetzen.",
+    "removeLock": "Sperre aufheben",
+    "addLock": "Sperren",
+    "uploadLabel": "Von deinem Gerät",
+    "upload": "Bild auswählen",
+    "uploadHint": "JPEG, PNG oder WebP, bis 15 MB. Du kannst es auch auf das Poster ziehen.",
+    "uploadHintMany": "Setzt bei allen dasselbe Poster. JPEG, PNG oder WebP, bis 15 MB.",
+    "linkLabel": "Von einem Link",
+    "useLink": "Link verwenden",
+    "fromSearch": "Aus einer Suche",
+    "useFrom": "Poster von {title} aus {source} verwenden",
+    "searchFirst": "Suche unter „Zuordnen“, um hier ein Poster eines Anbieters zu wählen.",
+    "notImage": "Diese Datei ist kein Bild.",
+    "tooBig": "Das Bild ist größer als 15 MB.",
+    "badLink": "Gib einen Link ein, der mit http:// oder https:// beginnt.",
+    "failed": "Das neue Poster konnte nicht heruntergeladen werden, daher wurde das alte behalten. Die übrigen Änderungen wurden gespeichert.",
+    "someFailed": {
+      "one": "Das neue Poster konnte für {count} Titel nicht geladen werden, er behält sein altes.",
+      "other": "Das neue Poster konnte für {count} Titel nicht geladen werden, sie behalten ihr altes."
+    }
+  },
+  "identify": {
+    "intro": "Durchsuche {provider} und übernimm die Details, die du möchtest. Gespeichert wird erst mit Speichern.",
+    "queryLabel": "Gesuchter Titel",
+    "failed": "Die Suche hat nicht funktioniert. Prüfe Verwaltung → Metadaten → Quellen und versuch es noch einmal.",
+    "useAll": "Alles übernehmen",
+    "useMatch": "Diesen Treffer verwenden",
+    "compareTitle": "Wähle, was du von {source} übernimmst",
+    "nothingNew": "Dieser Treffer unterscheidet sich in nichts von den aktuellen Angaben.",
+    "use": "Übernehmen",
+    "field": "Feld",
+    "current": "Jetzt",
+    "poster": "Poster",
+    "empty": "(leer)",
+    "syncEpisodes": "Auch Titel, Inhalt und Sendedatum jeder Folge aktualisieren",
+    "useSelected": "Auswahl übernehmen",
+    "applied": {
+      "one": "{count} Feld ausgefüllt. Prüf es und tippe dann auf Speichern.",
+      "other": "{count} Felder ausgefüllt. Prüf sie und tippe dann auf Speichern."
+    },
+    "appliedSkipped": {
+      "one": "{count} Feld ausgefüllt, {skipped} gesperrte unverändert gelassen. Tippe auf Speichern, um die Änderungen zu behalten.",
+      "other": "{count} Felder ausgefüllt, {skipped} gesperrte unverändert gelassen. Tippe auf Speichern, um die Änderungen zu behalten."
+    }
+  },
+  "lock": {
+    "locked": "Gesperrt: Scans und automatische Abgleiche lassen das unverändert. Zum Entsperren klicken.",
+    "unlocked": "Nicht gesperrt: Ein Scan oder automatischer Abgleich kann das ändern. Zum Sperren klicken.",
+    "some": "Bei einigen gesperrt. Klicken, um es bei allen zu entsperren.",
+    "pending": "Eine gespeicherte Änderung wird gesperrt, damit Scans und Abgleiche sie behalten. Klicken, um ohne Sperre zu speichern.",
+    "lock": "{field} sperren",
+    "unlock": "{field} entsperren",
+    "tagLocked": "Gesperrt",
+    "tagPending": "Wird gesperrt",
+    "tagUnlocking": "Wird entsperrt",
+    "tagSome": "Teils gesperrt"
+  },
+  "language": {
+    "notSet": "Nicht festgelegt",
+    "other": "Andere …",
+    "list": "Liste"
+  },
+  "errors": {
+    "titleRequired": "Der Titel darf nicht leer sein.",
+    "number": "Gib eine Zahl ein, etwa 2 oder 2.5.",
+    "isbn": "Eine ISBN hat 10 oder 13 Ziffern.",
+    "language": "Verwende einen Sprachcode wie en, fr oder pt-BR.",
+    "date": "Am besten sortieren sich ein Jahr (2019) oder ein volles Datum (2019-06-26)."
+  },
+  "conflict": {
+    "message": "Das wurde woanders geändert, nachdem du es geöffnet hast, deshalb wurde nichts gespeichert.",
+    "reload": "Neu laden",
+    "reloaded": "Mit den neuesten Details neu geladen. Deine Änderungen hier bleiben erhalten; prüf sie und speichere erneut."
+  },
+  "discard": {
+    "title": "Änderungen verwerfen?",
+    "message": {
+      "one": "Du hast {count} ungespeicherte Änderung. Ohne Speichern schließen?",
+      "other": "Du hast {count} ungespeicherte Änderungen. Ohne Speichern schließen?"
+    },
+    "confirm": "Verwerfen",
+    "keep": "Weiter bearbeiten"
+  },
+  "editingMany": "{things} bearbeiten",
+  "editingTitles": {
+    "one": "{count} Titel bearbeiten",
+    "other": "{count} Titel bearbeiten"
+  },
+  "changes": {
+    "one": "{count} ungespeicherte Änderung",
+    "other": "{count} ungespeicherte Änderungen"
+  },
+  "noChanges": "Keine ungespeicherten Änderungen",
+  "saved": "Gespeichert",
+  "saveFailed": "Speichern fehlgeschlagen."
+}

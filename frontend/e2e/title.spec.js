@@ -41,6 +41,21 @@ test('volume cards on a phone: main button plus a sheet of labelled actions', as
   await expect(page.getByText('Skipped').first()).toBeVisible();
 });
 
+test('a volume\'s sheet opens the editor for that one volume', async ({ page, request }) => {
+  const token = await signIn(page, request);
+  const [vol1] = await volumes(request, token);
+  await page.goto(seriesUrl);
+
+  await page.getByRole('button', { name: /^More for/ }).first().click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Edit details' }).click();
+  const editor = page.getByRole('dialog', { name: vol1.title, exact: true });
+  await editor.getByRole('tab', { name: 'Details' }).click();
+  await expect(editor.getByLabel('Title', { exact: true })).toHaveValue(vol1.title);
+  // Nothing changed, so it closes without asking.
+  await editor.getByRole('button', { name: 'Done', exact: true }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
 test('the app install guide opens from a /docs#pwa link and shows HTTPS status', async ({ page, request }) => {
   await signIn(page, request);
   await page.goto('/docs#pwa');

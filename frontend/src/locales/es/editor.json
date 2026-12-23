@@ -1,0 +1,151 @@
+{
+  "title": "Editar detalles",
+  "sections": "Secciones",
+  "tabs": {
+    "details": "Detalles",
+    "people": "Personas",
+    "description": "Descripción",
+    "tags": "Etiquetas",
+    "artwork": "Imágenes",
+    "identify": "Identificar"
+  },
+  "changed": "Cambiado",
+  "loading": "Cargando los detalles actuales…",
+  "loadFailed": "No se pudieron cargar los detalles actuales.",
+  "manyHint": "Los cambios aquí se aplican a todos. Un campo que no cambies conserva el valor propio de cada uno.",
+  "mixed": "Varía: déjalo vacío para conservar el de cada uno",
+  "mixedShort": "Varía",
+  "renameHint": "Al guardar se cambia el nombre de la serie en todas las entradas.",
+  "statusPlaceholder": "p. ej. En curso, Finalizada",
+  "statuses": {
+    "ongoing": "En curso",
+    "completed": "Completada",
+    "hiatus": "En pausa",
+    "cancelled": "Cancelada",
+    "ended": "Finalizada",
+    "returning": "Continúa"
+  },
+  "ageRatingHint": "Lo usa el control parental (Administración → Usuarios).",
+  "people": {
+    "commaHint": "Separa los nombres con comas.",
+    "chipHint": "Pulsa Intro o escribe una coma después de cada nombre."
+  },
+  "description": {
+    "count": {
+      "one": "{number} carácter",
+      "other": "{number} caracteres"
+    }
+  },
+  "tags": {
+    "hint": "Elige un género que ya esté en tu biblioteca o escribe uno nuevo.",
+    "addGenre": "Añadir un género",
+    "addTheme": "Añadir un tema",
+    "remove": "Quitar {name}"
+  },
+  "artwork": {
+    "currentPoster": "Póster actual",
+    "newPoster": "Póster nuevo",
+    "newTag": "Nuevo",
+    "none": "Sin póster",
+    "staged": "Se guarda cuando pulses Guardar.",
+    "previewFailed": "Ese enlace no se carga aquí como imagen. Puede que funcione al guardar; si no, prueba otro.",
+    "keepCurrent": "Conservar el actual",
+    "lockedTitle": "Elegido a mano",
+    "unlockedTitle": "Sin bloquear",
+    "lockedHint": "Los escaneos y las coincidencias automáticas conservan este póster.",
+    "unlockedHint": "Un escaneo o una coincidencia automática pueden reemplazar este póster.",
+    "removeLock": "Quitar bloqueo",
+    "addLock": "Bloquear",
+    "uploadLabel": "Desde tu dispositivo",
+    "upload": "Elegir una imagen",
+    "uploadHint": "JPEG, PNG o WebP, hasta 15 MB. También puedes soltarla sobre el póster.",
+    "uploadHintMany": "Pone el mismo póster a todos. JPEG, PNG o WebP, hasta 15 MB.",
+    "linkLabel": "Desde un enlace",
+    "useLink": "Usar enlace",
+    "fromSearch": "Desde una búsqueda",
+    "useFrom": "Usar el póster de {title} de {source}",
+    "searchFirst": "Busca en Identificar para elegir aquí el póster de un proveedor.",
+    "notImage": "Ese archivo no es una imagen.",
+    "tooBig": "Esa imagen ocupa más de 15 MB.",
+    "badLink": "Escribe un enlace que empiece por http:// o https://.",
+    "failed": "No se pudo descargar el nuevo póster, así que se mantuvo el anterior. Los demás cambios se guardaron.",
+    "someFailed": {
+      "one": "No se pudo descargar el póster nuevo para {count} título, así que conserva el anterior.",
+      "other": "No se pudo descargar el póster nuevo para {count} títulos, así que conservan el anterior."
+    }
+  },
+  "identify": {
+    "intro": "Busca en {provider} y toma los detalles que quieras. No se guarda nada hasta que pulses Guardar.",
+    "queryLabel": "Título que buscar",
+    "failed": "La búsqueda no funcionó. Revisa Administración → Metadatos → Fuentes y vuelve a intentarlo.",
+    "useAll": "Usar todo",
+    "useMatch": "Usar esta coincidencia",
+    "compareTitle": "Elige qué tomar de {source}",
+    "nothingNew": "Nada de este resultado difiere de lo que hay ahora.",
+    "use": "Usar",
+    "field": "Campo",
+    "current": "Ahora",
+    "poster": "Póster",
+    "empty": "(vacío)",
+    "syncEpisodes": "Actualizar también el título, la sinopsis y la fecha de emisión de cada episodio",
+    "useSelected": "Usar lo seleccionado",
+    "applied": {
+      "one": "Se rellenó {count} campo. Revísalo y pulsa Guardar.",
+      "other": "Se rellenaron {count} campos. Revísalos y pulsa Guardar."
+    },
+    "appliedSkipped": {
+      "one": "Se rellenó {count} campo y se dejaron {skipped} bloqueados como estaban. Pulsa Guardar para conservar los cambios.",
+      "other": "Se rellenaron {count} campos y se dejaron {skipped} bloqueados como estaban. Pulsa Guardar para conservar los cambios."
+    }
+  },
+  "lock": {
+    "locked": "Bloqueado: los escaneos y las coincidencias automáticas no lo cambian. Haz clic para desbloquear.",
+    "unlocked": "Sin bloquear: un escaneo o una coincidencia automática pueden cambiarlo. Haz clic para bloquear.",
+    "some": "Bloqueado en algunos. Haz clic para desbloquearlo en todos.",
+    "pending": "Al guardar un cambio se bloquea, para que los escaneos y coincidencias lo conserven. Haz clic para guardar sin bloquear.",
+    "lock": "Bloquear {field}",
+    "unlock": "Desbloquear {field}",
+    "tagLocked": "Bloqueado",
+    "tagPending": "Se bloquea al guardar",
+    "tagUnlocking": "Se desbloquea al guardar",
+    "tagSome": "Algunos bloqueados"
+  },
+  "language": {
+    "notSet": "Sin definir",
+    "other": "Otro…",
+    "list": "Lista"
+  },
+  "errors": {
+    "titleRequired": "El título no puede estar vacío.",
+    "number": "Usa un número, como 2 o 2.5.",
+    "isbn": "Un ISBN tiene 10 o 13 dígitos.",
+    "language": "Usa un código de idioma como en, fr o pt-BR.",
+    "date": "Las fechas se ordenan mejor como año (2019) o fecha completa (2019-06-26)."
+  },
+  "conflict": {
+    "message": "Esto se cambió en otro sitio después de que lo abrieras, así que no se guardó nada.",
+    "reload": "Recargar",
+    "reloaded": "Recargado con los detalles más recientes. Tus cambios aquí se conservan; revísalos y vuelve a guardar."
+  },
+  "discard": {
+    "title": "¿Descartar los cambios?",
+    "message": {
+      "one": "Tienes {count} cambio sin guardar. ¿Cerrar sin guardarlo?",
+      "other": "Tienes {count} cambios sin guardar. ¿Cerrar sin guardarlos?"
+    },
+    "confirm": "Descartar",
+    "keep": "Seguir editando"
+  },
+  "editingMany": "Editando {things}",
+  "editingTitles": {
+    "one": "Editando {count} título",
+    "other": "Editando {count} títulos"
+  },
+  "changes": {
+    "one": "{count} cambio sin guardar",
+    "other": "{count} cambios sin guardar"
+  },
+  "noChanges": "Sin cambios por guardar",
+  "saved": "Guardado",
+  "saveFailed": "No se pudo guardar."
+}

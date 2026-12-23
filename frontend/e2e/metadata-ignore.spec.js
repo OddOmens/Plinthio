@@ -28,17 +28,23 @@ test('missing metadata can be ignored per title and per library, and flagged aga
   await page.getByRole('button', { name: 'Flag Again (1)' }).click();
   await expect(ignoredPill).toHaveText('Ignored (0)');
 
-  // A whole library.
+  // A whole library, from its own tab; the counts are on the editor's.
+  const editorTab = page.getByRole('tab', { name: 'Edit and match titles', exact: true });
+  const homeVideosTab = page.getByRole('tab', { name: 'Home videos', exact: true });
+  await homeVideosTab.click();
   const librarySwitch = page.getByTestId('home-video-libraries').getByRole('switch', { name: manga.name, exact: true });
   await expect(librarySwitch).toHaveAttribute('aria-checked', 'false');
   const saved = page.waitForResponse((r) => r.url().includes(`/api/libraries/${manga.id}`) && r.request().method() === 'PATCH');
   await librarySwitch.click();
   expect((await saved).ok()).toBeTruthy();
   await expect(librarySwitch).toHaveAttribute('aria-checked', 'true');
+  await editorTab.click();
   await expect(ignoredPill).not.toHaveText('Ignored (0)');
 
   // Put it back for the other tests.
+  await homeVideosTab.click();
   await librarySwitch.click();
   await expect(librarySwitch).toHaveAttribute('aria-checked', 'false');
+  await editorTab.click();
   await expect(ignoredPill).toHaveText('Ignored (0)');
 });

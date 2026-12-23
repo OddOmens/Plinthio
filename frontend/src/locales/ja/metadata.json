@@ -3,17 +3,12 @@
     "title": "タイトル",
     "author": "著者",
     "authors": "著者",
-    "director": "監督",
     "directors": "監督",
     "artists": "作画",
-    "artistsShort": "作画",
     "narrators": "ナレーター",
-    "narratorsShort": "ナレーター",
-    "cast": "キャスト",
     "castActors": "キャスト",
     "series": "シリーズ",
     "releaseDate": "公開日",
-    "date": "日付",
     "ageRating": "年齢制限",
     "status": "ステータス",
     "publisher": "出版社",
@@ -23,8 +18,7 @@
     "cover": "カバー",
     "isbn": "ISBN",
     "language": "言語",
-    "seriesNumber": "シリーズ内の番号",
-    "seriesNumberShort": "番号"
+    "seriesNumber": "シリーズ内の番号"
   },
   "ageRatings": {
     "everyone": "全年齢",
@@ -33,31 +27,16 @@
     "explicit": "過激な表現"
   },
   "edit": {
-    "title": "メタデータを編集",
-    "appliesToAll": {
-      "other": "全 {count} 巻に適用"
-    },
-    "coverPreview": "カバーのプレビュー",
-    "replaceCover": "カバーアートを差し替え",
-    "coverSaving": "保存中",
-    "setForSeries": "シリーズに設定",
-    "replace": "差し替え",
     "unknownAuthor": "著者不明",
-    "commaSeparated": "カンマ区切り",
-    "commaSeparatedActors": "俳優をカンマ区切りで",
     "seriesName": "シリーズ名",
     "releaseDateExample": "例: 2019 または 2019-06-26",
     "sameAsSeries": "シリーズと同じ",
     "unrated": "指定なし",
-    "statusExample": "例: 連載中、完結",
     "descriptionPlaceholder": "あらすじ・説明",
-    "saving": "保存中…",
-    "searchToFill": "{provider} を検索して不足している情報を補う",
     "externalSources": "外部ソース",
     "searchPlaceholder": "タイトルを検索…",
     "year": "年",
     "yearHint": "公開年で絞り込み（例: 2002）",
-    "searching": "検索中…",
     "searchingProvider": "{provider} を検索中…",
     "noResults": "結果が見つかりません。別の検索語を試してください。",
     "searchedAs": "検索した語句: {query}",
@@ -65,15 +44,6 @@
     "resultCast": "キャスト: {names}",
     "resultArt": "作画: {names}",
     "resultNarrators": "ナレーター：{names}",
-    "useAll": "すべて使う",
-    "uploadFailed": "画像をアップロードできませんでした。",
-    "searchFailed": "メタデータプロバイダーを検索できませんでした。詳しくはブラウザのコンソールを確認してください。",
-    "savedTitle": "メタデータを保存しました",
-    "savedSeries": {
-      "other": "シリーズの全 {count} 件を更新しました。"
-    },
-    "savedOne": "「{title}」を更新しました。",
-    "saveFailed": "メタデータを保存できませんでした。詳しくはブラウザのコンソールを確認してください。",
     "seriesNumberExample": "例: 2",
     "isbnExample": "10桁または13桁",
     "languageExample": "例: en、fr、pt-BR",
@@ -90,23 +60,13 @@
   "manager": {
     "title": "タイトルの整理とマッチング",
     "description": "ファイル名からリリースタグを取り除き、ポスター、あらすじ、キャスト、公開日を TMDB から取得します。",
-    "stats": {
-      "total": "メディアの総数",
-      "totalHint": "インデックス済みのすべてのコンテンツ",
-      "dirty": "タイトルの整理が必要",
-      "dirtyHint": "まだファイル名のように見えます",
-      "missingCover": "アートワークなし",
-      "missingCoverHint": "ポスターやカバーのファイルがありません",
-      "missingMeta": "あらすじ・日付なし",
-      "missingMetaHint": "TMDB のあらすじが必要です"
-    },
     "filters": {
       "allLibraries": "すべてのライブラリ",
       "allMediaTypes": "すべてのメディアの種類",
-      "tvShows": "テレビ番組",
       "needsCleanup": "整理が必要",
       "searchPlaceholder": "タイトルまたはファイル名で絞り込み…",
-      "ignored": "無視中（{count}）"
+      "ignored": "無視中（{count}）",
+      "label": "表示"
     },
     "batch": {
       "selectAll": "すべて選択（{count}）",
@@ -122,7 +82,10 @@
       "ignoreCount": "不足情報を無視（{count}）",
       "ignoreHint": "選んだタイトルのポスターや詳細の不足を表示しないようにします。ホームビデオなど、オンラインで見つかる情報がないもの向けです",
       "unignoreCount": "再び表示（{count}）",
-      "unignoreHint": "選んだタイトルのポスターや詳細の不足を再び数えます"
+      "unignoreHint": "選んだタイトルのポスターや詳細の不足を再び数えます",
+      "editCount": "詳細を編集（{count}）",
+      "editHint": "選択したすべてのタイトルのジャンル、年齢区分、シリーズなどをまとめて変更します",
+      "overwritePostersHint": "メタデータを検索で、スキャンや以前の照合で付いたポスターを置き換えます。アップロードやロックされたポスターは常に残ります。"
     },
     "summary": {
       "matched": "{total} 件中 {matched} 件が一致しました。",
@@ -141,7 +104,9 @@
     "dismiss": "閉じる",
     "list": {
       "analyzing": "タイトルとメタデータを分析中…",
-      "empty": "選択した条件に一致するメディアはありません。"
+      "empty": "選択した条件に一致するメディアはありません。",
+      "loadMore": "さらに読み込む",
+      "showing": "{total} 件中 {shown} 件を表示"
     },
     "badges": {
       "frameTag": "フレーム",
@@ -154,7 +119,13 @@
       "noSynopsis": "あらすじなし",
       "noDate": "日付なし",
       "ignored": "無視中",
-      "ignoredByLibrary": "ライブラリ全体で無視しています（管理 → メタデータ → ホームビデオ）"
+      "ignoredByLibrary": "ライブラリ全体で無視しています（管理 → メタデータ → ホームビデオ）",
+      "chosen": "選択済み",
+      "chosenHint": "アップロードまたは手動で選択：スキャンや照合でもこのポスターは変わりません",
+      "locked": {
+        "other": "{count} 項目ロック"
+      },
+      "lockedHint": "ロック中のためスキャンや照合でも保持されます：{fields}"
     },
     "cleanLabel": "整理後:",
     "actions": {
@@ -198,6 +169,12 @@
       "confirm": "マッチングを開始",
       "itemFallback": "項目",
       "progress": "{total} 件中 {current} 件目をマッチング中: {title}"
+    },
+    "sort": {
+      "label": "並び順",
+      "title": "タイトル",
+      "added": "最近追加",
+      "edited": "最近編集"
     }
   }
 }
