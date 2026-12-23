@@ -1,8 +1,5 @@
 <template>
-  <div class="min-h-screen bg-background transition-colors" :class="isSidebarLayout ? 'flex flex-col md:flex-row' : 'flex flex-col'">
-    <Sidebar v-if="isSidebarLayout" active-type="" @filter-type="goToShelf" @update:searchQuery="searchShelf" />
-    <Navbar v-else active-type="" @filter-type="goToShelf" @update:searchQuery="searchShelf" />
-
+  <AppShell>
     <main class="page-width mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 pb-24 flex-1 flex flex-col gap-6 min-w-0">
       <!-- ─── All lists ───────────────────────────────────────────────────────── -->
       <template v-if="!openListId">
@@ -278,7 +275,7 @@
       @close="smartEditor = null"
       @saved="smartSaved"
     />
-  </div>
+  </AppShell>
 </template>
 
 <script setup>
@@ -294,12 +291,10 @@ import { coverUrl as buildCoverUrl } from '../utils/cover';
 import { externalTitlePayload, SOURCE_LABELS } from '../utils/externalTitle';
 import { LIST_CATEGORIES, REQUEST_STATUSES } from '../constants/media';
 import { useDialogStore } from '../stores/dialog';
-import { useCustomizationStore } from '../stores/customization';
-import { useAuthStore } from '../stores/auth';
+import { useNavStore } from '../stores/nav';
 import ExternalTitleSearch from '../components/ExternalTitleSearch.vue';
 import AvailabilityBadge from '../components/AvailabilityBadge.vue';
-import Navbar from '../components/Navbar.vue';
-import Sidebar from '../components/Sidebar.vue';
+import AppShell from '../components/AppShell.vue';
 import { t } from '../i18n';
 import I18nT from '../i18n/I18nT.vue';
 
@@ -308,17 +303,8 @@ const CATEGORY_ICONS = { movies: Film, shows: Tv, anime: Sparkles, read: BookOpe
 const route = useRoute();
 const router = useRouter();
 const dialog = useDialogStore();
-const authStore = useAuthStore();
-const customizationStore = useCustomizationStore();
-const isSidebarLayout = computed(() => customizationStore.effectiveLayoutMode(authStore.user) === 'sidebar');
-
-// The header's category tabs and search belong to the shelf.
-function goToShelf(type) {
-  router.push({ path: '/', query: { type } });
-}
-function searchShelf(query) {
-  router.push(query ? { path: '/', query: { search: query } } : { path: '/' });
-}
+// The side bar counts lists and their titles.
+const navStore = useNavStore();
 
 const validCategory = (c) => LIST_CATEGORIES.some((cat) => cat.id === c);
 const category = ref(validCategory(route.query.category) ? route.query.category : 'movies');
@@ -412,6 +398,7 @@ async function createList() {
     const res = await api.post('/collections', { name, type: 'readlist', category: category.value });
     newListName.value = '';
     creatingOpen.value = false;
+    navStore.refresh();
     openList(res.data.collection.id);
   } catch (err) {
     error.value = err.response?.data?.error || t('lists.errors.createList');
@@ -451,6 +438,7 @@ async function refreshEntries() {
 const smartEditor = ref(null);
 const isSmart = computed(() => openListInfo.value?.type === 'smart');
 function smartSaved(saved) {
+  navStore.refresh();
   if (openListId.value && saved?.id === openListId.value) loadEntries(openListId.value);
   else if (saved?.id) openList(saved.id);
   else loadLists();
@@ -478,6 +466,7 @@ async function deleteList() {
   error.value = '';
   try {
     await api.delete(`/collections/${openListId.value}`);
+    navStore.refresh();
     closeList();
   } catch (err) {
     error.value = err.response?.data?.error || t('lists.errors.deleteList');
@@ -520,6 +509,7 @@ async function addExternal(result, mediaType) {
   error.value = '';
   try {
     await api.post(`/collections/${openListId.value}/external`, externalTitlePayload(result, mediaType));
+    navStore.refresh();
     await refreshEntries();
   } catch (err) {
     error.value = err.response?.data?.error || t('lists.errors.addTitle');
@@ -609,6 +599,7 @@ async function removeEntry(entry) {
         : `/collections/${openListId.value}/external/${entry.id}`
     );
     entries.value = entries.value.filter((e) => !(e.kind === entry.kind && e.id === entry.id));
+    navStore.refresh();
   } catch (err) {
     error.value = t('lists.errors.remove');
   } finally {
