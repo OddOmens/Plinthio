@@ -6,6 +6,7 @@ import * as mm from 'music-metadata';
 import { config } from '../config/env.js';
 import { logger, oneLine } from './logger.js';
 import { localInputArgs, runProbe } from './probe.js';
+import { AUDIO_EXTS } from '../utils/extensions.js';
 
 // An audiobook split into parts (Quiet-Part01.mp3 … Part09.mp3, or one file per chapter)
 // is catalogued as one title. The parts are joined into one file with a chapter per part,
@@ -14,7 +15,6 @@ import { localInputArgs, runProbe } from './probe.js';
 
 export const JOINED_DIR = path.join(config.dataDir, 'joined');
 
-const AUDIO_EXTS = new Set(['.m4b', '.mp3', '.m4a', '.flac', '.aac', '.ogg']);
 const PROBE_TIMEOUT_MS = 15000;
 // Copying is quick; a re-encode (FLAC, Ogg, mixed formats) of a long book takes minutes.
 const JOIN_TIMEOUT_MS = 2 * 60 * 60 * 1000;

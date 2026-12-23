@@ -336,6 +336,12 @@
       "meaning": "Plinthio n'a pas pu mettre à jour votre compte Hardcover : le jeton a été refusé (il expire au bout d'un an), ou Hardcover n'a pas répondu.",
       "fix": "Copiez un nouveau jeton d'API depuis hardcover.app → Settings → API et enregistrez-le dans Paramètres → Synchro et historique → Hardcover."
     },
+    "P407": {
+      "title": "Modifié ailleurs",
+      "message": "Quelqu'un d'autre a modifié ce titre depuis que vous l'avez ouvert. Rien n'a été enregistré.",
+      "meaning": "Une autre personne, un autre appareil ou une autre application a enregistré les détails de ce titre après leur chargement dans l'éditeur ; enregistrer aurait écrasé ses modifications.",
+      "fix": "Rechargez le titre pour voir les détails actuels, puis refaites votre modification."
+    },
     "P500": {
       "title": "Liste introuvable",
       "message": "Liste introuvable",

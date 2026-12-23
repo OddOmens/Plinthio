@@ -2,10 +2,9 @@ import fs from 'fs';
 import path from 'path';
 import mime from 'mime-types';
 import { pdfInfo, renderPdfPage, MAX_PDF_PAGES } from './pdf.js';
+import { IMAGE_EXTENSIONS } from '../utils/imageFile.js';
 
 const isPdf = (p) => path.extname(p).toLowerCase() === '.pdf';
-
-const IMAGE_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif']);
 
 const ZIP_EXTS = new Set(['.cbz', '.zip']);
 const RAR_EXTS = new Set(['.cbr', '.rar']);

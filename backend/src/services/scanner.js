@@ -7,8 +7,7 @@ import { extractAudiobookMetadata, extractMangaMetadata, extractBookMetadata, ex
 import { logger, oneLine } from './logger.js';
 import { PlinthioError, codeForFsError } from '../errors.js';
 import { config } from '../config/env.js';
-import { getThumbnailPath, THUMB_WIDTHS } from './thumbnails.js';
-import { invalidateCoverCache } from '../routes/media.js';
+import { clearCoverCaches } from './thumbnails.js';
 import { fetchVideoArtwork, isVideoArtworkAvailable } from './artwork.js';
 import sharp from 'sharp';
 import { extractVideoFrameCover, FRAME_LEGACY_WIDTH } from './videoFrame.js';
@@ -24,12 +23,9 @@ import { queueNewVideos } from './compat.js';
 import { findPartGroups, buildJoined, sweepJoined, joinedFileFor } from './joinedAudio.js';
 import { VIDEO_EXTS } from './subtitles.js';
 import { fileProviderIds, hasProviderIdTag, stripProviderIdTags } from './providerIds.js';
-
-const VIDEO_MEDIA_TYPES = ['movie', 'show', 'anime'];
-
-const AUDIO_EXTS = new Set(['.m4b', '.mp3', '.m4a', '.flac', '.aac', '.ogg']);
-const MANGA_EXTS = new Set(['.cbz', '.zip', '.cbr', '.rar', '.cb7', '.7z']);
-const BOOK_EXTS = new Set(['.epub', '.pdf', '.mobi', '.azw', '.azw3', '.fb2']);
+import { VIDEO_MEDIA_TYPES } from '../config/mediaTypes.js';
+import { AUDIO_EXTS, COMIC_EXTS as MANGA_EXTS, BOOK_EXTS } from '../utils/extensions.js';
+import { coverProtected, isLocked, lockedSql, unlessLocked, METADATA_STAMP } from './metadataLocks.js';
 
 // Per-library lock so the same library isn't walked twice at once (double inserts, prune races).
 const scanningLibraryIds = new Set();
@@ -85,7 +81,9 @@ export async function scanLibrary(libraryId) {
     const extras = classifyExtras(files, library.path, library.type);
 
     // Snapshot to detect renamed/moved files rather than adding duplicates.
-    const dbItemsBefore = await db.all('SELECT id, path, file_size, format, total_pages, cover_path, media_type, title, author, series, volume, offloaded_at, book_meta_version, opf_mtime, tmdb_id, imdb_id, tvdb_id, file_ids, audio_parts FROM items WHERE library_id = ?', [libraryId]);
+    const dbItemsBefore = await db.all(`SELECT id, path, file_size, format, total_pages, cover_path, cover_source, locked_fields, media_type,
+      title, author, series, volume, offloaded_at, extra_type, book_meta_version, opf_mtime, tmdb_id, imdb_id, tvdb_id, file_ids, audio_parts
+      FROM items WHERE library_id = ?`, [libraryId]);
     // An unmounted drive leaves an empty mount point; refuse rather than mark everything missing.
     if (files.length === 0 && dbItemsBefore.length > 0) {
       throw new PlinthioError(
@@ -143,6 +141,29 @@ export async function scanLibrary(libraryId) {
       return found.length === 1 ? found[0] : null;
     };
 
+    // A file that replaced a gone one under a new name and size (an upgrade by a download
+    // manager) takes over its row, so edits, art and history stay. Only when exactly one gone
+    // row is the same title: an episode with the same series and number, or a film with the
+    // same provider id. Ids both sides know must agree.
+    const goneRows = dbItemsBefore.filter((i) => !discoveredPathSet.has(i.path) && !i.extra_type);
+    const upgradedMatch = (mediaType, meta, onDisk) => {
+      if (!VIDEO_MEDIA_TYPES.includes(mediaType)) return null;
+      const ids = onDisk?.ids() || null;
+      const idsAgree = (c) => !ids || ['tmdb', 'imdb', 'tvdb'].every((kind) =>
+        !ids[kind] || !c[`${kind}_id`] || String(c[`${kind}_id`]).toLowerCase() === ids[kind]);
+      let same;
+      if (mediaType === 'movie') {
+        if (!ids?.tmdb && !ids?.imdb) return null;
+        same = (c) => (ids.tmdb && String(c.tmdb_id || '') === ids.tmdb) || (ids.imdb && String(c.imdb_id || '').toLowerCase() === ids.imdb);
+      } else {
+        if (!meta.series || meta.volume == null) return null;
+        const key = seriesKey(meta.series);
+        same = (c) => c.volume === meta.volume && !!c.series && seriesKey(c.series) === key;
+      }
+      const found = goneRows.filter((c) => !claimedOrphanIds.has(c.id) && c.media_type === mediaType && same(c) && idsAgree(c));
+      return found.length === 1 ? found[0] : null;
+    };
+
     // Ids the files carry (name tags, .nfo); extras sit in their film's folder and have none of their own.
     const videoType = library.type === 'shows' ? 'show' : (library.type === 'anime' ? 'anime' : 'movie');
     const nfoFolders = new Map();
@@ -197,7 +218,7 @@ export async function scanLibrary(libraryId) {
             const cover = existing.cover_path ? null : await extractPdfCover(filePath, itemId);
             if (pages) {
               await db.run('UPDATE items SET total_pages = ?, cover_path = COALESCE(?, cover_path), updated_at = CURRENT_TIMESTAMP WHERE id = ?', [pages, cover, itemId]);
-              if (cover) invalidateCoverCache(itemId);
+              if (cover) clearCoverCaches(itemId);
             }
           } catch (err) { /* no poppler: stays as it was */ }
         }
@@ -218,6 +239,9 @@ export async function scanLibrary(libraryId) {
 
       let meta = null;
       let mediaType = 'book';
+      // A changed file is read again, but art a person uploaded or locked stays.
+      const current = existing ? await db.get('SELECT cover_path, cover_source, locked_fields FROM items WHERE id = ?', [itemId]) : null;
+      const writeCover = !(current && keepsCover(current));
 
       // Refuse playlists/scripts disguised as media (ffmpeg would open whatever they list).
       // Only text-looking files are probed, since real media is binary.
@@ -232,10 +256,10 @@ export async function scanLibrary(libraryId) {
 
       if (AUDIO_EXTS.has(ext) && library.type === 'podcasts') {
         mediaType = 'podcast';
-        meta = await podcastEpisodeMeta(db, library, filePath, await extractAudiobookMetadata(filePath, itemId));
+        meta = await podcastEpisodeMeta(db, library, filePath, await extractAudiobookMetadata(filePath, itemId, { writeCover }));
       } else if (AUDIO_EXTS.has(ext)) {
         mediaType = 'audiobook';
-        meta = await extractAudiobookMetadata(filePath, itemId);
+        meta = await extractAudiobookMetadata(filePath, itemId, { writeCover });
         if (group) {
           // Named for the book (the parts' shared album, else their folder), not "Part 1".
           meta.title = group.album || path.basename(path.dirname(filePath));
@@ -245,23 +269,24 @@ export async function scanLibrary(libraryId) {
         }
       } else if (MANGA_EXTS.has(ext)) {
         mediaType = 'manga';
-        meta = await extractMangaMetadata(filePath, itemId);
+        meta = await extractMangaMetadata(filePath, itemId, { writeCover });
       } else if (BOOK_EXTS.has(ext)) {
         mediaType = 'book';
-        meta = await extractBookMetadata(filePath, itemId);
+        meta = await extractBookMetadata(filePath, itemId, { writeCover });
       } else if (VIDEO_EXTS.has(ext)) {
         if (library.type === 'shows') mediaType = 'show';
         else if (library.type === 'anime') mediaType = 'anime';
         else mediaType = 'movie';
-        meta = await extractVideoMetadata(filePath, itemId, mediaType);
+        meta = await extractVideoMetadata(filePath, itemId, mediaType, { writeCover });
       }
 
       if (!meta) continue;
 
       // Best-effort TMDB poster fallback for video. Extras get a frame from the clip later instead.
       if (extras.has(filePath)) meta.coverPath = null;
+      let coverSource = meta.coverPath ? 'folder' : null;
       const onDisk = VIDEO_EXTS.has(ext) ? idsOnDisk(filePath) : null;
-      if (!meta.coverPath && ['movie', 'show', 'anime'].includes(mediaType) && !extras.has(filePath)) {
+      if (writeCover && !meta.coverPath && VIDEO_MEDIA_TYPES.includes(mediaType) && !extras.has(filePath)) {
         const parsedFile = parseMediaTitle(path.basename(filePath));
         meta.coverPath = await fetchVideoArtwork({
           itemId,
@@ -269,30 +294,42 @@ export async function scanLibrary(libraryId) {
           series: meta.series,
           mediaType,
           year: parsedFile.year,
-          tmdbId: onDisk?.ids().tmdb
+          tmdbId: onDisk?.ids().tmdb,
+          keep: existing ? () => keepsCoverNow(db, itemId) : null
         });
+        if (meta.coverPath) coverSource = 'tmdb';
       }
 
       const format = group ? group.joined.ext : ext.replace('.', '');
 
       if (!existing) {
-        const back = offloadedMatch(mediaType, meta);
+        const back = offloadedMatch(mediaType, meta) || (!extras.has(filePath) && upgradedMatch(mediaType, meta, onDisk));
         if (back) {
           itemId = back.id;
           existing = back;
           isRename = true;
           claimedOrphanIds.add(back.id);
+          // The art just read was saved under the new file's id; the row taken over may keep its own.
+          if (meta.coverPath && meta.coverPath !== back.cover_path && keepsCover(back)) {
+            try { fs.unlinkSync(path.join(config.coversDir, meta.coverPath)); } catch (e) { /* already gone */ }
+            meta.coverPath = null;
+            coverSource = null;
+          }
         }
       }
 
       if (existing) {
         await db.run(
           `UPDATE items SET
-            title = ?, author = ?,
+            ${unlessLocked('title', '?')}, ${unlessLocked('author', '?')},
             -- A film grouped into its TMDB collection keeps it; the file never names one. A
             -- book whose file names no series keeps the one set by hand.
-            series = CASE WHEN media_type IN ('movie', 'book') AND ? IS NULL THEN series ELSE ? END,
-            volume = CASE WHEN media_type = 'book' AND ? IS NULL THEN volume ELSE ? END, path = ?, cover_path = ?, missing_since = NULL,
+            series = CASE WHEN ${lockedSql('series')} OR (media_type IN ('movie', 'book') AND ? IS NULL) THEN series ELSE ? END,
+            volume = CASE WHEN ${lockedSql('volume')} OR (media_type = 'book' AND ? IS NULL) THEN volume ELSE ? END,
+            path = ?, missing_since = NULL,
+            -- A file with no art of its own keeps the cover it had.
+            cover_path = COALESCE(?, cover_path), cover_source = CASE WHEN ? IS NULL THEN cover_source ELSE ? END,
+            ${meta.coverPath ? `metadata_updated_at = ${METADATA_STAMP},` : ''}
             -- A file for an offloaded title that had gone means it's back; one offloaded
             -- ahead of deleting its file (never gone) stays offloaded.
             offloaded_at = CASE WHEN missing_since IS NOT NULL OR ? THEN NULL ELSE offloaded_at END,
@@ -311,6 +348,8 @@ export async function scanLibrary(libraryId) {
             meta.volume,
             filePath,
             meta.coverPath,
+            meta.coverPath,
+            coverSource,
             isRename ? 1 : 0,
             meta.duration || 0,
             meta.totalPages || 0,
@@ -322,24 +361,18 @@ export async function scanLibrary(libraryId) {
         );
         if (mediaType === 'book') await saveBookFields(db, itemId, meta);
         if (mediaType === 'podcast') await savePodcastFields(db, itemId, meta);
-        if (await applyFileIds(db, { ...existing, title: meta.title, author: meta.author }, onDisk)) identified++;
+        const locks = current?.locked_fields ?? existing.locked_fields;
+        if (await applyFileIds(db, { ...existing, locked_fields: locks, title: meta.title, author: meta.author }, onDisk)) identified++;
         updated++;
         changedIds.push(itemId);
         if (isRename) renamed++;
 
-        // The file changed, so clear thumbnails and media.js's cover cache.
-        for (const width of THUMB_WIDTHS) {
-          const thumbPath = getThumbnailPath(itemId, width);
-          if (fs.existsSync(thumbPath)) {
-            try { fs.unlinkSync(thumbPath); } catch (e) { /* ignore */ }
-          }
-        }
-        invalidateCoverCache(itemId);
+        clearCoverCaches(itemId);
       } else {
         await db.run(
           `INSERT INTO items
-            (id, library_id, title, author, series, volume, path, cover_path, media_type, duration, total_pages, file_size, format, audio_parts)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            (id, library_id, title, author, series, volume, path, cover_path, cover_source, media_type, duration, total_pages, file_size, format, audio_parts)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           [
             itemId,
             library.id,
@@ -349,6 +382,7 @@ export async function scanLibrary(libraryId) {
             meta.volume,
             filePath,
             meta.coverPath,
+            coverSource,
             mediaType,
             meta.duration || 0,
             meta.totalPages || 0,
@@ -441,7 +475,7 @@ async function applyFileIds(db, item, onDisk) {
 
   // Rows scanned before tags were understood still have them in the title.
   for (const field of ['title', 'author']) {
-    if (hasProviderIdTag(item[field])) {
+    if (!isLocked(item, field) && hasProviderIdTag(item[field])) {
       const clean = stripProviderIdTags(item[field]);
       if (clean) { sets.push(`${field} = ?`); params.push(clean); }
     }
@@ -453,8 +487,9 @@ async function applyFileIds(db, item, onDisk) {
 
 /**
  * Series names from filenames vary by release group; names differing only in case or punctuation
- * are merged under the show folder's spelling, else the most common. Series settings and Kids Mode
- * entries move across. Applies to shows, anime and books.
+ * are merged under a spelling a person set (a locked series), else the show folder's, else the
+ * most common. A locked spelling is never rewritten. Series settings and Kids Mode entries move
+ * across. Applies to shows, anime and books.
  */
 export function seriesKey(name) {
   return stripProviderIdTags(name).normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
@@ -462,11 +497,11 @@ export function seriesKey(name) {
 
 async function unifySeriesSpellings(db, libraryId) {
   const rows = await db.all(
-    `SELECT series, media_type, path FROM items
+    `SELECT series, media_type, path, ${lockedSql('series')} AS series_locked FROM items
      WHERE library_id = ? AND media_type IN ('show', 'anime', 'book') AND series IS NOT NULL`,
     [libraryId]
   );
-  // key -> spelling -> { count, isFolder }
+  // key -> spelling -> { count, isFolder, locked }
   const groups = new Map();
   for (const r of rows) {
     // Book metadata varies on a leading "The" between volumes.
@@ -474,8 +509,9 @@ async function unifySeriesSpellings(db, libraryId) {
     const key = `${r.media_type}:${seriesKey(name)}`;
     if (!groups.has(key)) groups.set(key, new Map());
     const spellings = groups.get(key);
-    const entry = spellings.get(r.series) || { count: 0, isFolder: false };
+    const entry = spellings.get(r.series) || { count: 0, isFolder: false, locked: false };
     entry.count++;
+    if (r.series_locked) entry.locked = true;
     // A folder's id tag ({tvdb-81189}) isn't part of its name.
     if (!entry.isFolder && r.path.split(path.sep).some((part) => part === r.series || stripProviderIdTags(part) === r.series)) entry.isFolder = true;
     spellings.set(r.series, entry);
@@ -487,18 +523,18 @@ async function unifySeriesSpellings(db, libraryId) {
     const mediaType = key.slice(0, key.indexOf(':'));
     // Between equally common book spellings the longer is the fuller name ("The First Law").
     const [best] = [...spellings.entries()].sort(([a, x], [b, y]) =>
-      (hasProviderIdTag(a) - hasProviderIdTag(b)) ||
+      (y.locked - x.locked) || (hasProviderIdTag(a) - hasProviderIdTag(b)) ||
       (y.isFolder - x.isFolder) || (y.count - x.count) || (mediaType === 'book' ? b.length - a.length : 0) || a.localeCompare(b))[0];
     // Names taken from a tagged folder by an older scan lose the tag.
-    const canonical = stripProviderIdTags(best) || best;
-    const others = [...spellings.keys()].filter((name) => name !== canonical);
+    const canonical = spellings.get(best).locked ? best : (stripProviderIdTags(best) || best);
+    const others = [...spellings.keys()].filter((name) => name !== canonical && !spellings.get(name).locked);
     if (!others.length) continue;
 
     await db.run('BEGIN TRANSACTION');
     try {
       for (const name of others) {
         await db.run(
-          'UPDATE items SET series = ? WHERE library_id = ? AND media_type = ? AND series = ?',
+          `UPDATE items SET series = ? WHERE library_id = ? AND media_type = ? AND series = ? AND NOT ${lockedSql('series')}`,
           [canonical, libraryId, mediaType, name]
         );
         // Keep the canonical spelling's own settings if it has some; otherwise inherit.
@@ -519,13 +555,14 @@ async function unifySeriesSpellings(db, libraryId) {
   }
 }
 
-// Fills only empty catalogue fields, so edits and metadata matches survive rescans.
+// Fills only empty catalogue fields, so edits and metadata matches survive rescans. A field
+// emptied and locked by hand stays empty.
 async function saveBookFields(db, itemId, meta) {
   await db.run(
     `UPDATE items SET
-       description = COALESCE(description, ?), publisher = COALESCE(publisher, ?),
-       release_date = COALESCE(release_date, ?), language = COALESCE(language, ?),
-       isbn = COALESCE(isbn, ?), genres = COALESCE(genres, ?), book_meta_version = ?,
+       ${unlessLocked('description', 'COALESCE(description, ?)')}, ${unlessLocked('publisher', 'COALESCE(publisher, ?)')},
+       ${unlessLocked('release_date', 'COALESCE(release_date, ?)')}, ${unlessLocked('language', 'COALESCE(language, ?)')},
+       ${unlessLocked('isbn', 'COALESCE(isbn, ?)')}, ${unlessLocked('genres', 'COALESCE(genres, ?)')}, book_meta_version = ?,
        custom_fields = COALESCE(?, custom_fields), opf_mtime = COALESCE(?, opf_mtime)
      WHERE id = ?`,
     [
@@ -544,8 +581,9 @@ async function saveBookFields(db, itemId, meta) {
 }
 
 // A metadata.opf that changed since it was last read (Calibre rewrites it on each edit): its
-// fields replace the book's, so Calibre stays the place they're edited. `firstRead`: an
-// opf seen for the first time on an existing book only fills gaps, like any re-read.
+// fields replace the book's, so Calibre stays the place they're edited, except fields locked
+// here. `firstRead`: an opf seen for the first time on an existing book only fills gaps, like
+// any re-read.
 async function applyCalibreEdits(db, itemId, filePath, firstRead) {
   let meta;
   try {
@@ -561,9 +599,11 @@ async function applyCalibreEdits(db, itemId, filePath, firstRead) {
   const set = (value) => (value === undefined || value === null || value === '' ? null : value);
   await db.run(
     `UPDATE items SET
-       title = COALESCE(?, title), author = COALESCE(?, author), series = COALESCE(?, series), volume = COALESCE(?, volume),
-       description = COALESCE(?, description), publisher = COALESCE(?, publisher), release_date = COALESCE(?, release_date),
-       language = COALESCE(?, language), isbn = COALESCE(?, isbn), genres = COALESCE(?, genres),
+       ${unlessLocked('title', 'COALESCE(?, title)')}, ${unlessLocked('author', 'COALESCE(?, author)')},
+       ${unlessLocked('series', 'COALESCE(?, series)')}, ${unlessLocked('volume', 'COALESCE(?, volume)')},
+       ${unlessLocked('description', 'COALESCE(?, description)')}, ${unlessLocked('publisher', 'COALESCE(?, publisher)')},
+       ${unlessLocked('release_date', 'COALESCE(?, release_date)')}, ${unlessLocked('language', 'COALESCE(?, language)')},
+       ${unlessLocked('isbn', 'COALESCE(?, isbn)')}, ${unlessLocked('genres', 'COALESCE(?, genres)')},
        custom_fields = ?, opf_mtime = ?, updated_at = CURRENT_TIMESTAMP
      WHERE id = ?`,
     [
@@ -601,14 +641,14 @@ async function podcastEpisodeMeta(db, library, filePath, meta) {
 
 async function savePodcastFields(db, itemId, meta) {
   await db.run(
-    'UPDATE items SET release_date = COALESCE(?, release_date), description = COALESCE(?, description) WHERE id = ?',
+    `UPDATE items SET ${unlessLocked('release_date', 'COALESCE(?, release_date)')}, ${unlessLocked('description', 'COALESCE(?, description)')} WHERE id = ?`,
     [meta.releaseDate || null, meta.description || null, itemId]
   );
 }
 
 /**
  * Re-reads an unchanged book and fills in missing fields. The title is only tidied when it
- * still matches what the file said, so typed titles stay.
+ * still matches what the file said, so typed titles stay; locked fields aren't touched.
  */
 async function refreshBookMetadata(db, itemId, filePath) {
   const item = await db.get('SELECT * FROM items WHERE id = ?', [itemId]);
@@ -622,10 +662,11 @@ async function refreshBookMetadata(db, itemId, filePath) {
   }
 
   const untouchedTitle = item.title === meta.rawTitle || item.title === path.basename(filePath, path.extname(filePath));
-  const title = untouchedTitle && meta.rawTitle ? meta.title : item.title;
-  const author = !item.author || item.author === 'Unknown Author' ? meta.author : item.author;
-  const series = item.series || meta.series || null;
-  const volume = item.volume ?? (series && series === meta.series ? meta.volume : null);
+  const locked = (field) => isLocked(item, field);
+  const title = !locked('title') && untouchedTitle && meta.rawTitle ? meta.title : item.title;
+  const author = !locked('author') && (!item.author || item.author === 'Unknown Author') ? meta.author : item.author;
+  const series = locked('series') ? item.series : item.series || meta.series || null;
+  const volume = locked('volume') ? item.volume : item.volume ?? (series && series === meta.series ? meta.volume : null);
   const coverPath = item.cover_path || meta.coverPath || null;
 
   await db.run(
@@ -634,12 +675,7 @@ async function refreshBookMetadata(db, itemId, filePath) {
     [title, author, series, volume, coverPath, itemId]
   );
   await saveBookFields(db, itemId, meta);
-  if (!item.cover_path && coverPath) {
-    for (const width of THUMB_WIDTHS) {
-      try { fs.unlinkSync(getThumbnailPath(itemId, width)); } catch (e) { /* none cached */ }
-    }
-    invalidateCoverCache(itemId);
-  }
+  if (!item.cover_path && coverPath) clearCoverCaches(itemId);
 }
 
 /**
@@ -699,13 +735,14 @@ async function isLegacyFrame(item) {
  */
 async function backfillArtwork(db, library) {
   const items = await db.all(
-    'SELECT id, path, title, series, media_type, duration, cover_path, cover_source, extra_type, tmdb_id FROM items WHERE library_id = ?',
+    'SELECT id, path, title, series, media_type, duration, cover_path, cover_source, locked_fields, extra_type, tmdb_id FROM items WHERE library_id = ?',
     [library.id]
   );
 
   let filled = 0;
   for (const item of items) {
     const usable = hasUsableCover(item.cover_path);
+    if (usable && coverProtected(item)) continue;
 
     // Infer cover_source for covers without one, so stand-in frames can later be replaced.
     if (usable && !item.cover_source) {
@@ -721,6 +758,8 @@ async function backfillArtwork(db, library) {
     const extraWithFilmArt = usable && item.extra_type && ['folder', 'tmdb'].includes(item.cover_source);
     const legacyFrame = usable && await isLegacyFrame(item);
     if (usable && !provisional && !extraWithFilmArt && !legacyFrame) continue;
+    // Someone may have uploaded art since this list was read.
+    if (await keepsCoverNow(db, item.id)) continue;
 
     let coverPath = null;
     let coverSource = null;
@@ -748,7 +787,8 @@ async function backfillArtwork(db, library) {
         series: item.series,
         mediaType: item.media_type,
         year: parsed.year,
-        tmdbId: item.tmdb_id
+        tmdbId: item.tmdb_id,
+        keep: () => keepsCoverNow(db, item.id)
       });
       if (coverPath) coverSource = 'tmdb';
     }
@@ -764,10 +804,10 @@ async function backfillArtwork(db, library) {
     if (!coverPath) continue;
 
     await db.run(
-      'UPDATE items SET cover_path = ?, cover_source = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?',
+      `UPDATE items SET cover_path = ?, cover_source = ?, metadata_updated_at = ${METADATA_STAMP}, updated_at = CURRENT_TIMESTAMP WHERE id = ?`,
       [coverPath, coverSource, item.id]
     );
-    dropCachedImages(item.id);
+    clearCoverCaches(item.id);
     filled++;
   }
 
@@ -784,12 +824,13 @@ function hasUsableCover(coverPath) {
   return fs.existsSync(full) && looksLikeImage(full);
 }
 
-function dropCachedImages(itemId) {
-  for (const width of THUMB_WIDTHS) {
-    const thumbPath = getThumbnailPath(itemId, width);
-    try { fs.unlinkSync(thumbPath); } catch (e) { /* nothing cached */ }
-  }
-  invalidateCoverCache(itemId);
+// Art a person uploaded or locked is kept, unless its file has gone.
+function keepsCover(row) {
+  return !!row && coverProtected(row) && hasUsableCover(row.cover_path);
+}
+
+async function keepsCoverNow(db, itemId) {
+  return keepsCover(await db.get('SELECT cover_path, cover_source, locked_fields FROM items WHERE id = ?', [itemId]));
 }
 
 // Media containers have NUL bytes in their first 512 bytes; playlists and scripts don't.

@@ -223,6 +223,8 @@ describe('matchItemMetadata granularity: episodes and manga volumes', () => {
         tmdb_id TEXT,
         credits_json TEXT,
         credits_checked_at DATETIME,
+        locked_fields TEXT,
+        metadata_updated_at TEXT,
         updated_at DATETIME
       );
     `);

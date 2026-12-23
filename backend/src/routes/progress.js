@@ -2,7 +2,7 @@ import express from 'express';
 import { getDb } from '../config/database.js';
 import { authenticateToken } from '../middleware/auth.js';
 import { handle } from '../utils/http.js';
-import { shapeItems, shapeItem } from '../services/itemView.js';
+import { shapeItems } from '../services/itemView.js';
 import { accessSql, canKnowItem } from '../services/visibility.js';
 import { ITEM_ID_RE } from '../utils/ids.js';
 import { snapshotProgress, recordProgressChanges } from '../services/playHistory.js';

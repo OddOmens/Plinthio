@@ -421,6 +421,13 @@ export const ERROR_CODES = {
     meaning: 'Plinthio could not update your Hardcover account: the token was refused (it expires after a year), or Hardcover did not answer.',
     fix: 'Copy a new API token from hardcover.app → Settings → API and save it in Settings → Sync & history → Hardcover.'
   },
+  P407: {
+    status: 409,
+    title: 'Changed somewhere else',
+    message: 'Someone else changed this title since you opened it. Nothing was saved.',
+    meaning: 'Another person, device or app saved this title\'s details after the editor loaded them, so saving would have overwritten their changes.',
+    fix: 'Reload the title to see the current details, then make your change again.'
+  },
 
 
   // ── Lists & requests ─────────────────────────────────────────────────────────────────

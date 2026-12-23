@@ -12,6 +12,7 @@ import { ITEM_ID_RE } from '../utils/ids.js';
 import { snapshotProgress, recordProgressChanges } from '../services/playHistory.js';
 import { joinedFileFor } from '../services/joinedAudio.js';
 import { companionIdFor, visibleItem } from '../services/companions.js';
+import { parseLocks } from '../services/metadataLocks.js';
 
 const router = express.Router();
 
@@ -290,6 +291,11 @@ router.get('/series/:name', handle(async (req, res) => {
   const publisher = items.find(i => i.publisher)?.publisher || null;
   const status = items.find(i => i.status)?.status || null;
   const releaseDate = items.find(i => i.release_date)?.release_date || null;
+  // Only when every entry agrees, so a series editor never copies one entry's value to all.
+  const shared = (column) => (items.every((i) => i[column] === items[0][column]) ? items[0][column] ?? null : null);
+  const lockedFields = parseLocks(items.flatMap((i) => i.locked_fields || []));
+  // The newest change to any entry: what a series save sends back as expectedUpdatedAt.
+  const metadataUpdatedAt = items.reduce((max, i) => ((i.metadata_updated_at || '') > max ? i.metadata_updated_at : max), '') || null;
   const totalPages = items.reduce((sum, i) => sum + (i.total_pages || 0), 0);
   // Read wins over skipped.
   const isSkipped = (i) => !i.is_finished && i.is_skipped;
@@ -324,6 +330,10 @@ router.get('/series/:name', handle(async (req, res) => {
       publisher,
       status,
       release_date: releaseDate,
+      age_rating: shared('age_rating'),
+      language: shared('language'),
+      lockedFields,
+      metadata_updated_at: metadataUpdatedAt,
       volumeCount,
       totalPages,
       readCount,

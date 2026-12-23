@@ -1,14 +1,13 @@
 import fs from 'fs';
 import path from 'path';
+import sharp from 'sharp';
 import { config } from '../config/env.js';
-import { getThumbnailPath, THUMB_WIDTHS } from './thumbnails.js';
-import { invalidateCoverCache } from '../routes/media.js';
+import { clearCoverCaches } from './thumbnails.js';
 import { searchExternalMetadata, getTmdbApiKey, fetchTmdbPosterUrl } from './externalMetadata.js';
 import { logger } from './logger.js';
 import { USER_AGENT } from './providerHttp.js';
-
-import sharp from 'sharp';
 import { looksLikeImageBuffer } from '../utils/imageFile.js';
+import { cleanSearchTitle } from './titleCleaner.js';
 
 // `coverUrl` can be client-supplied, so only provider CDN hosts are fetched (prevents SSRF).
 const ALLOWED_COVER_HOSTS = new Set([
@@ -105,33 +104,46 @@ export async function downloadCoverBuffer(coverUrl) {
   return buffer;
 }
 
-export async function saveCoverJpeg(buffer, itemId) {
-  const coverFilename = `${itemId}.jpg`;
-  const fullPath = path.join(config.coversDir, coverFilename);
-  await sharp(buffer)
+// Every stored cover is re-encoded: EXIF-rotated, capped in size, and stripped of anything
+// that isn't image data.
+export async function coverJpeg(buffer) {
+  return sharp(buffer)
     .rotate()
     .resize(1200, 1800, { fit: 'inside', withoutEnlargement: true })
     .jpeg({ quality: 88 })
-    .toFile(fullPath);
+    .toBuffer();
+}
 
-  for (const width of THUMB_WIDTHS) {
-    const thumbPath = getThumbnailPath(itemId, width);
-    if (fs.existsSync(thumbPath)) {
-      try { fs.unlinkSync(thumbPath); } catch (e) { /* ignore */ }
-    }
+// Written beside the cover and renamed over it, so nobody reads half a file.
+export function writeCoverFile(itemId, jpeg) {
+  const coverFilename = `${itemId}.jpg`;
+  const fullPath = path.join(config.coversDir, coverFilename);
+  const tempPath = `${fullPath}.${process.pid}.${Date.now()}.tmp`;
+  try {
+    fs.writeFileSync(tempPath, jpeg);
+    fs.renameSync(tempPath, fullPath);
+  } catch (err) {
+    try { fs.unlinkSync(tempPath); } catch (e) { /* never written */ }
+    throw err;
   }
-  invalidateCoverCache(itemId);
-
+  clearCoverCaches(itemId);
   return coverFilename;
 }
 
-export async function downloadCover(coverUrl, itemId) {
-  const buffer = await downloadCoverBuffer(coverUrl);
-  return await saveCoverJpeg(buffer, itemId);
+export async function saveCoverJpeg(buffer, itemId) {
+  return writeCoverFile(itemId, await coverJpeg(buffer));
 }
 
-export { cleanSearchTitle } from './titleCleaner.js';
-import { cleanSearchTitle } from './titleCleaner.js';
+/**
+ * Downloads and stores an item's cover; returns its filename. `keep` is asked after the
+ * download, right before writing: when it says the item's art must stay (a person uploaded
+ * some meanwhile), nothing is written and the result is null.
+ */
+export async function downloadCover(coverUrl, itemId, { keep = null } = {}) {
+  const jpeg = await coverJpeg(await downloadCoverBuffer(coverUrl));
+  if (keep && await keep()) return null;
+  return writeCoverFile(itemId, jpeg);
+}
 
 // Whether a TMDB key is set; the scanner uses it to decide if a video-frame cover is worth retrying.
 export async function isVideoArtworkAvailable() {
@@ -139,15 +151,15 @@ export async function isVideoArtworkAvailable() {
 }
 
 // Best-effort TMDB poster: the cover filename, or null if unconfigured or unmatched. A known
-// `tmdbId` is asked for directly; the title search is the fallback.
-export async function fetchVideoArtwork({ itemId, title, series, mediaType, year, tmdbId = null }) {
+// `tmdbId` is asked for directly; the title search is the fallback. `keep` as for downloadCover.
+export async function fetchVideoArtwork({ itemId, title, series, mediaType, year, tmdbId = null, keep = null }) {
   const apiKey = await getTmdbApiKey();
   if (!apiKey) return null;
 
   if (tmdbId) {
     try {
       const posterUrl = await fetchTmdbPosterUrl(tmdbId, mediaType);
-      if (posterUrl) return await downloadCover(posterUrl, itemId);
+      if (posterUrl) return await downloadCover(posterUrl, itemId, { keep });
     } catch (err) {
       logger.warn('scan', `TMDB artwork lookup failed for id ${tmdbId}: ${err.message}`);
     }
@@ -165,7 +177,7 @@ export async function fetchVideoArtwork({ itemId, title, series, mediaType, year
     const match = (year && results.find((r) => (r.releaseDate || '').startsWith(String(year)))) || results[0];
     if (!match?.coverUrl) return null;
 
-    return await downloadCover(match.coverUrl, itemId);
+    return await downloadCover(match.coverUrl, itemId, { keep });
   } catch (err) {
     logger.warn('scan', `TMDB artwork lookup failed for "${query}": ${err.message}`);
     return null;

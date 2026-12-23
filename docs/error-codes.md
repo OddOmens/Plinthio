@@ -358,6 +358,12 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 **What to do:** Copy a new API token from hardcover.app → Settings → API and save it in Settings → Sync & history → Hardcover.
 
+### P407: Changed somewhere else
+
+*HTTP 409.* Another person, device or app saved this title's details after the editor loaded them, so saving would have overwritten their changes.
+
+**What to do:** Reload the title to see the current details, then make your change again.
+
 ## Lists & requests
 
 ### P500: List not found

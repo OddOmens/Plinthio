@@ -12,10 +12,11 @@ import {
 } from '../services/party.js';
 import { getSetting, setSetting } from '../services/settings.js';
 import { ITEM_ID_RE } from '../utils/ids.js';
+import { VIDEO_MEDIA_TYPES } from '../config/mediaTypes.js';
 
 // Watch parties (see services/party.js). Off unless an admin turns them on.
 const PARTY_SETTING_KEY = 'party_mode_enabled';
-const PARTY_TYPES = new Set(['movie', 'show', 'anime']);
+const PARTY_TYPES = new Set(VIDEO_MEDIA_TYPES);
 const CLIENT_ID_RE = /^[A-Za-z0-9_-]{8,64}$/;
 const KEEPALIVE_MS = 20000;
 

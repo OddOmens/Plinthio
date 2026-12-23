@@ -12,6 +12,7 @@ import { stripProviderIdTags } from './providerIds.js';
 import { readBookMetadata, libraryFileBeside } from './bookMetadata.js';
 import { getLibraryRoots } from '../utils/libraryPath.js';
 import { oneLine } from './logger.js';
+import { COMIC_EXTS } from '../utils/extensions.js';
 
 // Folder art (cover.jpg…) only if it's a plain file inside a library root, never a link out.
 // All extractors use this so the check can't be skipped.
@@ -20,8 +21,6 @@ async function folderCoverInLibrary(dir) {
   if (!found) return null;
   return libraryFileBeside(found, await getLibraryRoots());
 }
-
-const COMIC_EXTENSIONS = new Set(['.cbz', '.zip', '.cbr', '.rar', '.cb7', '.7z']);
 
 const MAX_COMICINFO_BYTES = 1024 * 1024;
 const MAX_COMICINFO_VALUE = 500;
@@ -54,7 +53,9 @@ export function comicInfoField(xml, tag) {
   return null;
 }
 
-export async function extractAudiobookMetadata(filePath, itemId) {
+// Every extractor takes `writeCover: false` to read a file without touching the item's cover
+// (one a person uploaded or locked); coverPath is then null.
+export async function extractAudiobookMetadata(filePath, itemId, { writeCover = true } = {}) {
   const result = {
     title: path.basename(filePath, path.extname(filePath)),
     author: 'Unknown Author',
@@ -79,7 +80,7 @@ export async function extractAudiobookMetadata(filePath, itemId) {
       result.duration = metadata.format.duration;
     }
 
-    if (metadata.common.picture && metadata.common.picture.length > 0) {
+    if (writeCover && metadata.common.picture && metadata.common.picture.length > 0) {
       const pic = metadata.common.picture[0];
       const coverFilename = `${itemId}.jpg`;
       const coverFullPath = path.join(config.coversDir, coverFilename);
@@ -90,7 +91,7 @@ export async function extractAudiobookMetadata(filePath, itemId) {
     console.warn(`Could not parse audio metadata for ${oneLine(filePath)}: ${oneLine(err.message)}`);
   }
 
-  if (!result.coverPath) {
+  if (writeCover && !result.coverPath) {
     const folderCover = await folderCoverInLibrary(path.dirname(filePath));
     if (folderCover) {
       const coverFilename = `${itemId}.jpg`;
@@ -107,20 +108,8 @@ export async function extractAudiobookMetadata(filePath, itemId) {
   return result;
 }
 
-// "Solo Leveling Vol 01" → "Solo Leveling"
-function stripVolumeFromName(name) {
-  return name
-    .replace(/\s*[-_]?\s*v(?:ol(?:ume)?)?\s*\d+(?:\.\d+)?/i, '')   // Vol 01, v01, Volume 3
-    .replace(/\s*[-_]?\s*ch(?:apter)?\s*\d+(?:\.\d+)?/i, '')        // Ch. 5, Chapter 10
-    .replace(/\s*[-_]?\s*#\s*\d+/i, '')                              // #12
-    .replace(/\s*[-_]?\s*\(\d{4}\)/, '')                             // (2021) year suffix
-    .replace(/\s*[-_]?\s*\[\d+\]/, '')                               // [42]
-    .replace(/\s+$/, '')
-    .trim();
-}
-
 /** Comic/manga archives. */
-export async function extractMangaMetadata(filePath, itemId) {
+export async function extractMangaMetadata(filePath, itemId, { writeCover = true } = {}) {
   const fileName = path.basename(filePath, path.extname(filePath));
   const parentDir = path.dirname(filePath);
   const parentDirName = path.basename(parentDir);
@@ -147,7 +136,7 @@ export async function extractMangaMetadata(filePath, itemId) {
     try {
       return fs.readdirSync(parentDir).filter(f => {
         const e = path.extname(f).toLowerCase();
-        return COMIC_EXTENSIONS.has(e) && f !== path.basename(filePath);
+        return COMIC_EXTS.has(e) && f !== path.basename(filePath);
       });
     } catch { return []; }
   })();
@@ -169,7 +158,7 @@ export async function extractMangaMetadata(filePath, itemId) {
     result.totalPages = imageEntries.length;
 
     // First image is the cover
-    if (imageEntries.length > 0) {
+    if (writeCover && imageEntries.length > 0) {
       const coverData = await readArchiveEntry(filePath, imageEntries[0].name);
       if (coverData) {
         const coverFilename = `${itemId}.jpg`;
@@ -204,7 +193,7 @@ export async function extractMangaMetadata(filePath, itemId) {
     console.warn(`Could not parse comic archive for ${oneLine(filePath)}: ${oneLine(err.message)}`);
   }
 
-  if (!result.coverPath) {
+  if (writeCover && !result.coverPath) {
     const folderCover = await folderCoverInLibrary(parentDir);
     if (folderCover) {
       const coverFilename = `${itemId}.jpg`;
@@ -221,7 +210,7 @@ export async function extractMangaMetadata(filePath, itemId) {
   return result;
 }
 
-/** EPUB/PDF. `writeCover: false` leaves the existing (possibly user-chosen) cover alone. */
+/** EPUB/PDF. */
 export async function extractBookMetadata(filePath, itemId, { writeCover = true } = {}) {
   const ext = path.extname(filePath).toLowerCase();
   // PDFs need a page count, and page 1 is the fallback cover; both need poppler.
@@ -277,7 +266,7 @@ function showFolderInfo(filePath) {
   return { show: stripProviderIdTags(show) || show, season: match[3] ? 0 : parseInt(match[1] || match[2], 10) };
 }
 
-export async function extractVideoMetadata(filePath, itemId, mediaType = 'movie') {
+export async function extractVideoMetadata(filePath, itemId, mediaType = 'movie', { writeCover = true } = {}) {
   const filename = path.basename(filePath, path.extname(filePath));
   const { show: parentFolder, season: folderSeason } = showFolderInfo(filePath);
 
@@ -314,7 +303,7 @@ export async function extractVideoMetadata(filePath, itemId, mediaType = 'movie'
     }
   }
 
-  const folderCover = await folderCoverInLibrary(path.dirname(filePath));
+  const folderCover = writeCover ? await folderCoverInLibrary(path.dirname(filePath)) : null;
   if (folderCover) {
     const coverFilename = `${itemId}.jpg`;
     const coverFullPath = path.join(config.coversDir, coverFilename);
@@ -345,11 +334,4 @@ async function probeVideoDuration(filePath) {
   if (!result) return 0;
   const seconds = parseFloat(result.stdout.trim());
   return result.code === 0 && Number.isFinite(seconds) ? seconds : 0;
-}
-
-function cleanReleaseTags(str) {
-  return str
-    .replace(/[\._]/g, ' ')
-    .replace(/\b(1080p|720p|480p|2160p|4k|uhd|web-dl|webrip|bluray|x264|x265|hevc|aac|dts|repack|proper)\b.*$/i, '')
-    .trim();
 }

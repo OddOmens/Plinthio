@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { VIDEO_MEDIA_TYPES } from '../config/mediaTypes.js';
 
 // Provider ids a library can carry on disk, so a title is identified exactly instead of by a
 // title search: tags in folder and file names, and .nfo files next to the video.
@@ -9,7 +10,7 @@ import path from 'path';
 const TAG_SOURCE = String.raw`[[{]\s*(tmdb|imdb|tvdb)(?:id)?\s*[-=:]\s*(tt\d{6,10}|\d{1,10})\s*[\]}]`;
 const tagPattern = () => new RegExp(TAG_SOURCE, 'gi');
 
-const VIDEO_TYPES = new Set(['movie', 'show', 'anime']);
+const VIDEO_TYPES = new Set(VIDEO_MEDIA_TYPES);
 const MAX_NFO_BYTES = 512 * 1024;
 
 const emptyIds = () => ({ tmdb: null, imdb: null, tvdb: null });

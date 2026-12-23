@@ -336,6 +336,12 @@
       "meaning": "Plinthio kon je Hardcover-account niet bijwerken: het token werd geweigerd (het verloopt na een jaar), of Hardcover antwoordde niet.",
       "fix": "Kopieer een nieuw API-token via hardcover.app → Settings → API en sla het op in Instellingen → Sync en geschiedenis → Hardcover."
     },
+    "P407": {
+      "title": "Elders gewijzigd",
+      "message": "Iemand anders heeft deze titel gewijzigd sinds je hem opende. Er is niets opgeslagen.",
+      "meaning": "Een andere persoon, een ander apparaat of een andere app heeft de gegevens van deze titel opgeslagen nadat de editor ze had geladen, dus opslaan zou die wijzigingen hebben overschreven.",
+      "fix": "Laad de titel opnieuw om de huidige gegevens te zien en breng je wijziging daarna opnieuw aan."
+    },
     "P500": {
       "title": "Lijst niet gevonden",
       "message": "Lijst niet gevonden",

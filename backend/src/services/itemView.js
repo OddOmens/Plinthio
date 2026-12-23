@@ -1,4 +1,5 @@
 import path from 'path';
+import { parseLocks } from './metadataLocks.js';
 
 // The absolute path reveals server layout, so only admins keep `path`; everyone gets
 // `folder`, the item's directory relative to its library root.
@@ -9,7 +10,10 @@ export async function shapeItems(db, items, user) {
   const isAdmin = user?.role === 'admin';
 
   for (const item of items) {
-    if (!item || !item.path) continue;
+    if (!item) continue;
+    // Stored as JSON text; clients get the list.
+    if ('locked_fields' in item) item.locked_fields = parseLocks(item.locked_fields);
+    if (!item.path) continue;
     const libPath = libPaths.get(item.library_id);
     const dir = path.dirname(item.path);
     item.folder = libPath ? path.relative(libPath, dir).split(path.sep).join('/') : path.basename(dir);

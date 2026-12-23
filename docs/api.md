@@ -87,11 +87,11 @@ response respects hidden titles, missing files, content limits and Kids Mode for
 | `POST /libraries` · `DELETE /libraries/:id` · `POST /libraries/:id/scan` · `GET /libraries/browse` | A | Manage libraries and scans |
 | `PATCH /libraries/:id` `{ kidsAllowed, ignoreMissingMetadata }` | E | Kids Mode for a whole library; stop flagging its missing posters and details |
 | `GET /items` | V | Visible titles. Filters: `libraryId`, `mediaType`, `author`, `series`, `search`, `progress` (`unread`, `in_progress`, `finished`, `skipped`), `genre`, `addedWithinDays`, `sort`, `limit`, `offset` |
-| `GET /items/:id` · `/items/:id/extras` · `/credits` · `/collection` · `/chapters` | V | One title, its extras, TMDB credits and facts, its collection, audiobook or video chapters. A title gives `companion` (its linked edition's id and type) and `custom_fields` (Calibre columns); chapters give `source` (`file`, `manual`, `audible`) |
+| `GET /items/:id` · `/items/:id/extras` · `/credits` · `/collection` · `/chapters` | V | One title, its extras, TMDB credits and facts, its collection, audiobook or video chapters. A title gives `companion` (its linked edition's id and type), `custom_fields` (Calibre columns), `locked_fields` and `metadata_updated_at` (see [Editing metadata](#editing-metadata)); chapters give `source` (`file`, `manual`, `audible`) |
 | `GET /items/:id/companion` · `POST /items/:id/companion/handoff` `{ percent? }` | V | The linked ebook or audiobook, with the mapped position; carry your place to it |
 | `PUT /items/:id/companion` `{ itemId }` · `DELETE /items/:id/companion` · `POST /items/companions/match` | E | Link, unlink, link every matching pair. P510 when either is already linked |
 | `PUT /items/:id/chapters` `{ chapters: [{ title, start }] }` · `DELETE /items/:id/chapters` · `POST /items/:id/chapters/audible` `{ asin?, region?, offset?, preview? }` | E | Fix an audiobook's chapters. Without an ASIN, Audible matches to pick from. P405 when none are found |
-| `GET /items/series` · `/items/series/:name?library=&type=` | V | Series list and one series (volumes, counts, next volume) |
+| `GET /items/series` · `/items/series/:name?library=&type=` | V | Series list and one series (volumes, counts, next volume). A series also gives `age_rating` and `language` when every entry has the same one (otherwise `null`), `lockedFields` (fields locked on any entry) and `metadata_updated_at` (the newest of its entries') |
 | `POST /items/series/:name/mark-read` · `/mark-unread` | V | Whole series |
 | `GET /items/genres` · `/items/authors` · `/items/folders` | V | Filter data and disk folders |
 | `POST /items/:id/hide` · `/unhide` (`{ global: true }` for admins) | V / A | Hide for yourself, or for everyone |
@@ -170,8 +170,49 @@ response respects hidden titles, missing files, content limits and Kids Mode for
 | --- | --- | --- |
 | `GET /metadata/search?mediaType=&query=&year=&language=` | V (not Kids Mode) | Search providers; 30 a minute per account unless you're an editor. Results a provider marks as adult are never returned to a content-limited account. For books, `language` picks Open Library's edition, and `notices` lists a provider that didn't answer and why (`quota`, `rejected`, `unreachable`) |
 | `GET /metadata/details?source=&externalId=&isbn=&region=` | V | The rest of one search result: Open Library's description, Audnexus's ISBN and genres for Audible, a Comic Vine series' creators |
-| `POST /metadata/apply/:itemId` · `/metadata/cover/:itemId` · `/metadata/series-cover` | E | Apply a match, upload covers |
-| `GET /metadata/admin/items` · `POST /metadata/admin/match-single/:itemId` · `/batch-match` · `/batch-clean-titles` · `/ignore-missing` `{ itemIds, ignored }` | E | Bulk tools |
+| `POST /metadata/apply/:itemId` · `/metadata/apply-series` | E | Save edited fields or a chosen match, for one title or every entry of a series. See [Editing metadata](#editing-metadata) |
+| `POST /metadata/cover/:itemId` · `/metadata/series-cover` | E | Upload a cover (multipart field `cover`), for one title (the answer includes the updated `item`) or every entry of a series (`series`, `libraryId`, `mediaType`). Uploaded art is marked `cover_source: "upload"` and its `cover` is locked |
+| `GET /metadata/admin/items` · `POST /metadata/admin/match-single/:itemId` · `/batch-match` · `/batch-clean-titles` · `/ignore-missing` `{ itemIds, ignored }` | E | Bulk tools. Matching and title cleanup skip locked fields and never replace an uploaded or locked cover, even with `overwriteCover` |
+
+#### Editing metadata
+
+`POST /metadata/apply/:itemId` takes any of `title`, `author`, `artists`, `series`, `volume`,
+`description`, `releaseDate`, `genres`, `themes`, `publisher`, `status`, `ageRating`, `isbn`,
+`language` and `coverUrl` (a cover from a provider search result). Only the fields sent are
+written; send `null` or `""` to clear one. `POST /metadata/apply-series` takes `applyToIds`
+(the entries to change) and the same fields except `title`, `volume` and `isbn`. A manga
+volume is renamed "<series>, Vol. N" only when `series` changes. Every value is checked first:
+one bad value (an unknown `ageRating`, a malformed `language`) refuses the whole request and
+writes nothing.
+
+**Locks.** Every field a save writes is locked for that title: scans, auto-match, title
+cleanup and TMDB collections leave it as it is, so a hand edit isn't undone when a file is
+upgraded or retagged. A cover picked with `coverUrl` or uploaded is locked the same way.
+`locks: { "<field>": true | false }` locks or unlocks fields explicitly (the request names
+above, e.g. `releaseDate`, plus `cover`); `false` wins over a field sent in the same request,
+and a request may carry only `locks`. Titles list their locks as `locked_fields`, an array of
+`title`, `author`, `artists`, `series`, `volume`, `description`, `release_date`, `genres`,
+`themes`, `publisher`, `status`, `age_rating`, `language`, `isbn` and `cover`. A person saving
+a locked field can still change it. Unlocking `cover` also clears the `upload` mark, so scans
+and matches may replace that art again.
+
+**Conflicts.** Send `expectedUpdatedAt` with the `metadata_updated_at` the editor loaded (from
+`GET /items/:id`, or the series' for `apply-series`). If the title was changed since, by
+another person, device or a scan, nothing is written and the answer is HTTP 409 with P407 and
+the current values: `item` for one title, `metadata_updated_at` for a series. Reload and try
+again. `metadata_updated_at` only moves when a title's details or artwork change, unlike
+`updated_at`, which chapter edits and conversions move too. Without `expectedUpdatedAt` the
+last save wins, as before.
+
+**Covers that fail.** When `coverUrl` can't be downloaded, the other fields are still saved
+and the answer carries `coverError` (a message to show) next to `item`. `apply-series`
+answers `{ updatedCount, coverErrors }`, the number of entries whose cover couldn't be saved.
+
+```bash
+curl -X POST -H "X-API-Key: $KEY" -H 'content-type: application/json' \
+  -d '{"description":"Fixed by hand.","locks":{"title":true},"expectedUpdatedAt":"2026-12-23 10:15:02.481"}' \
+  http://plinthio:8088/api/metadata/apply/<itemId>
+```
 
 ### Server
 

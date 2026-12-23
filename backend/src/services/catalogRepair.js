@@ -2,11 +2,11 @@ import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import { config } from '../config/env.js';
-import { getThumbnailPath, THUMB_WIDTHS } from './thumbnails.js';
+import { clearCoverCaches } from './thumbnails.js';
 
 // Fields a merged-away row can fill in on the row that's kept, when the kept row has none.
 const FILLABLE = ['cover_path', 'cover_source', 'description', 'release_date', 'genres', 'themes',
-  'artists', 'publisher', 'status', 'age_rating', 'author', 'external_rating', 'duration'];
+  'artists', 'publisher', 'status', 'age_rating', 'author', 'external_rating', 'duration', 'locked_fields'];
 
 const pathHash = (p) => crypto.createHash('md5').update(p).digest('hex');
 
@@ -65,9 +65,7 @@ export async function mergeSamePathRows(db) {
       if (other.cover_path && other.cover_path !== keep.cover_path) {
         try { fs.unlinkSync(path.join(config.coversDir, other.cover_path)); } catch (e) { /* already gone */ }
       }
-      for (const width of THUMB_WIDTHS) {
-        try { fs.unlinkSync(getThumbnailPath(other.id, width)); } catch (e) { /* not cached */ }
-      }
+      clearCoverCaches(other.id);
       merged++;
     }
   }

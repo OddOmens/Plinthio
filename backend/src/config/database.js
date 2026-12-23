@@ -813,6 +813,36 @@ async function initSchema(db) {
   // Calibre afterwards is picked up by the next scan.
   await addColumns(db, 'items', ['chapters_override TEXT', 'custom_fields TEXT', 'opf_mtime REAL']);
 
+  // locked_fields: fields a person set by hand, which scans and matches leave alone
+  // (services/metadataLocks.js). metadata_updated_at: when the title's details or artwork last
+  // changed. updated_at also moves for chapter edits, conversions and rescans, so editors
+  // check this one to see whether someone else saved in the meantime.
+  await addColumns(db, 'items', ['locked_fields TEXT', 'metadata_updated_at TEXT']);
+  // Triggers, so every writer (scans, matches, renames, the editor) moves the stamp without
+  // each one having to remember. A cover rewritten under the same file name changes no
+  // column here, so cover writers also set it themselves.
+  await db.exec(`
+    CREATE TRIGGER IF NOT EXISTS items_metadata_changed
+    AFTER UPDATE OF title, author, artists, series, volume, description, release_date, genres, themes,
+      publisher, status, age_rating, language, isbn, cover_path, cover_source, locked_fields ON items
+    WHEN OLD.title IS NOT NEW.title OR OLD.author IS NOT NEW.author OR OLD.artists IS NOT NEW.artists
+      OR OLD.series IS NOT NEW.series OR OLD.volume IS NOT NEW.volume OR OLD.description IS NOT NEW.description
+      OR OLD.release_date IS NOT NEW.release_date OR OLD.genres IS NOT NEW.genres OR OLD.themes IS NOT NEW.themes
+      OR OLD.publisher IS NOT NEW.publisher OR OLD.status IS NOT NEW.status OR OLD.age_rating IS NOT NEW.age_rating
+      OR OLD.language IS NOT NEW.language OR OLD.isbn IS NOT NEW.isbn OR OLD.cover_path IS NOT NEW.cover_path
+      OR OLD.cover_source IS NOT NEW.cover_source OR OLD.locked_fields IS NOT NEW.locked_fields
+    BEGIN
+      UPDATE items SET metadata_updated_at = strftime('%Y-%m-%d %H:%M:%f', 'now') WHERE id = NEW.id;
+    END;
+    CREATE TRIGGER IF NOT EXISTS items_metadata_created
+    AFTER INSERT ON items WHEN NEW.metadata_updated_at IS NULL
+    BEGIN
+      UPDATE items SET metadata_updated_at = strftime('%Y-%m-%d %H:%M:%f', COALESCE(NEW.updated_at, 'now')) WHERE id = NEW.id;
+    END;
+  `);
+  await db.run(`UPDATE items SET metadata_updated_at = strftime('%Y-%m-%d %H:%M:%f', COALESCE(updated_at, created_at, 'now'))
+    WHERE metadata_updated_at IS NULL`);
+
   // Up Next: each person's queue of audiobooks (and podcast episodes) to play after this one.
   await db.exec(`
     CREATE TABLE IF NOT EXISTS listen_queue (
