@@ -138,11 +138,11 @@ async function loadKobo() {
   try {
     const [devices, libraries] = await Promise.all([api.get('/kobo/devices'), api.get('/collections')]);
     Object.assign(kobo, devices.data);
-    // Libraries for reading, and smart ones for any media: the device only takes their books.
+    // Libraries for reading and libraries for any media: the device only takes their books.
     // One a device already uses stays in its menu whatever it holds.
     const used = new Set(kobo.devices.map((d) => String(d.collectionId)));
     lists.value = (libraries.data.collections || []).filter((l) => used.has(String(l.id))
-      || l.category === 'read' || (l.type === 'smart' && !l.category));
+      || l.category === 'read' || !l.category);
   } catch (err) {
     koboError.value = errorText(err);
   }

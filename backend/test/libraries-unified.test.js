@@ -148,4 +148,17 @@ describe('libraries filled by hand', () => {
     assert.doesNotMatch(xml, /Cinema nights/);
     assert.doesNotMatch(xml, /Mixed bag/);
   });
+  test('the reading export takes the books from libraries for any media', async () => {
+    const mixed = await make({ name: 'Weekend', category: 'all' });
+    assert.ok((await api('POST', `/collections/${mixed.id}/items`, { itemId: ids.novel })).status < 300);
+    assert.ok((await api('POST', `/collections/${mixed.id}/items`, { itemId: ids.film })).status < 300);
+    assert.ok((await api('POST', `/collections/${mixed.id}/external`, { mediaType: 'book', source: 'openlibrary', externalId: 'OL1W', title: 'Wanted Book' })).status < 300);
+    assert.ok((await api('POST', `/collections/${mixed.id}/external`, external('movie', '77', 'Wanted Film'))).status < 300);
+    const res = await fetch(`${server.baseUrl}/api/reading/export.csv`, { headers: { authorization: `Bearer ${token}` } });
+    const csv = await res.text();
+    assert.match(csv, /A Novel/);
+    assert.match(csv, /Wanted Book/);
+    assert.doesNotMatch(csv, /A Film/);
+    assert.doesNotMatch(csv, /Wanted Film/);
+  });
 });

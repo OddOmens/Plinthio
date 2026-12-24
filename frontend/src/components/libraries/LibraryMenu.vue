@@ -112,11 +112,13 @@ function show(focusLast = false) {
   position.value = { visibility: 'hidden', top: '0px', left: '0px' };
   open.value = true;
   nextTick(async () => {
+    // A quick second click or Escape may have closed it already.
+    if (!open.value) return;
     place();
     listen(true);
     // An item can't take focus until the menu is shown in its place.
     await nextTick();
-    focusItem(focusLast ? -1 : 0);
+    if (open.value) focusItem(focusLast ? -1 : 0);
   });
 }
 

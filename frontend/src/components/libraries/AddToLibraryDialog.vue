@@ -126,24 +126,35 @@ function changed() {
   navStore.changed();
 }
 
+// Resolves to the new entry's id for a title that isn't on the server.
 async function add(row) {
   if (props.item) {
     await api.post(`/collections/${row.id}/items`, { itemId: props.item.id });
-    return;
+    return null;
   }
   try {
     const res = await api.post(`/collections/${row.id}/external`, props.external);
-    row.entry_id = res.data.id;
+    return res.data.id;
   } catch (err) {
     // Already there (P502): ask again for the entry's id, so it can still be taken out.
     if (err.response?.data?.code !== 'P502') throw err;
     await load();
+    return null;
   }
 }
 
 async function remove(row) {
-  if (props.item) await api.delete(`/collections/${row.id}/items/${props.item.id}`);
-  else if (row.entry_id) await api.delete(`/collections/${row.id}/external/${row.entry_id}`);
+  if (props.item) {
+    await api.delete(`/collections/${row.id}/items/${props.item.id}`);
+    return;
+  }
+  let entryId = row.entry_id;
+  // The id can be missing if the rows were reloaded while it was being added.
+  if (!entryId) {
+    await load();
+    entryId = rows.value.find((r) => r.id === row.id)?.entry_id;
+  }
+  if (entryId) await api.delete(`/collections/${row.id}/external/${entryId}`);
 }
 
 async function toggle(row) {
@@ -152,10 +163,16 @@ async function toggle(row) {
   setBusy(row.id, true);
   error.value = '';
   try {
-    if (adding) await add(row);
-    else await remove(row);
+    let entryId = null;
+    if (adding) entryId = await add(row);
+    else await remove(rows.value.find((r) => r.id === row.id) || row);
+    // Rows may have been reloaded meanwhile, so update the one on screen, not `row`.
     const current = rows.value.find((r) => r.id === row.id);
-    if (current) current.in_collection = adding ? 1 : 0;
+    if (current) {
+      current.in_collection = adding ? 1 : 0;
+      if (entryId) current.entry_id = entryId;
+      if (!adding) current.entry_id = null;
+    }
     changed();
   } catch (err) {
     error.value = err.response?.data?.error || t('lists.picker.updateFailed');

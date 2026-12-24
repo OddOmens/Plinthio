@@ -119,8 +119,10 @@ function browseRows() {
       active: props.activeType === tab.value && !shelfScoped.value
     }))
     .filter((row) => row.type === 'all' || row.count !== 0 || props.activeType === row.type);
-  // The libraries have a section of their own here.
-  const places = placeTabs.value.filter((tab) => tab.id !== 'lists').map((tab) => ({
+  // The libraries have a section of their own here, unless it's hidden; then Browse keeps the link.
+  const nav = navStore.navigation;
+  const ownSection = nav.order.includes('libraries') && !nav.hidden.includes('libraries');
+  const places = placeTabs.value.filter((tab) => tab.id !== 'lists' || !ownSection).map((tab) => ({
     key: `place:${tab.id}`,
     to: tab.to,
     icon: tab.icon,
