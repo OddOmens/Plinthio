@@ -205,13 +205,21 @@ export async function withSqlite(buffer, fn, { file = null, timeoutMs = QUERY_MS
       throw fileError('P511', file);
     }
     const handle = db.getDatabaseInstance();
+    // The stop is tracked here: on Windows an interrupted query can finish as if it had
+    // simply run out of rows.
     const timed = async (run) => {
-      const timer = setTimeout(() => handle.interrupt(), timeoutMs);
+      let stopped = false;
+      const timer = setTimeout(() => {
+        stopped = true;
+        handle.interrupt();
+      }, timeoutMs);
       try {
-        return await run();
+        const result = await run();
+        if (stopped) throw fileError('P512', file);
+        return result;
       } catch (err) {
         if (err.plinthioCode) throw err;
-        throw fileError(err.code === 'SQLITE_INTERRUPT' ? 'P512' : 'P511', file);
+        throw fileError(stopped || err.code === 'SQLITE_INTERRUPT' ? 'P512' : 'P511', file);
       } finally {
         clearTimeout(timer);
       }
