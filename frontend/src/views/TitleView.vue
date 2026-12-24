@@ -1238,6 +1238,13 @@
       @select-manga-page="handleMangaJump"
     />
 
+    <AddToFolderModal
+      :isOpen="!!libraryItem"
+      :item="libraryItem"
+      @close="libraryItem = null"
+      @updated="navStore.refresh()"
+    />
+
     <MetadataSearchModal
       :is-open="editorOpen"
       :item="editorItem"
@@ -1271,6 +1278,7 @@ import { usePlayerStore } from '../stores/player';
 import { vocabFor, entryLabel, isTimeBased, isVideo, isListen, realCreator, seasonEpisode } from '../utils/mediaVocab';
 import { downloadKind } from '../stores/downloads';
 const BookmarksModal = defineAsyncComponent(() => import('../components/BookmarksModal.vue'));
+const AddToFolderModal = defineAsyncComponent(() => import('../components/AddToFolderModal.vue'));
 const MetadataSearchModal = defineAsyncComponent(() => import('../components/MetadataSearchModal.vue'));
 import RatingBar from '../components/RatingBar.vue';
 import MissingFilmAction from '../components/MissingFilmAction.vue';
@@ -1322,18 +1330,21 @@ import {
   Link2,
   Headphones,
   BookOpenText,
-  ListTree
+  ListTree,
+  LibraryBig
 } from '@lucide/vue';
 import { useHiding } from '../composables/useHiding';
 import { useTitleMetadataEdit } from '../composables/useTitleMetadataEdit';
 import { parseServerDate } from '../utils/settingsFormat';
 import { useDownloadsStore } from '../stores/downloads';
+import { useNavStore } from '../stores/nav';
 
 const route = useRoute();
 const router = useRouter();
 const dialog = useDialogStore();
 const authStore = useAuthStore();
 const customizationStore = useCustomizationStore();
+const navStore = useNavStore();
 
 const loading = ref(true);
 const actionLoading = ref(false);
@@ -1365,6 +1376,8 @@ const viewLayout = ref('grid'); // 'grid' or 'list'
 const activeReadingItem = ref(null);
 const showBookmarksModal = ref(false);
 const selectedBookmarksItem = ref(null);
+// The title being put into the person's own libraries.
+const libraryItem = ref(null);
 
 const { editorOpen, editorItem, editorIds, editPage, editEntry, closeEditor, onApplied: onMetadataApplied } = useTitleMetadataEdit({
   series,
@@ -1564,6 +1577,10 @@ const heroActions = computed(() => {
     actions.push({
       key: 'bookmarks', label: t('title.bookmarks.short'), title: t('title.bookmarks.title'),
       icon: Bookmark, iconClass: 'text-muted-foreground', run: () => openBookmarks(single.value)
+    });
+    actions.push({
+      key: 'library', label: t('title.actions.addToLibrary'), title: t('title.actions.addToLibraryTitle'),
+      icon: LibraryBig, iconClass: 'text-muted-foreground', run: () => { libraryItem.value = single.value; }
     });
   }
   if (!isSingle.value && downloads.supported && undownloadedUnread.value.length) {

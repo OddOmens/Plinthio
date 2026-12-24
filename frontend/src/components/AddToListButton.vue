@@ -1,10 +1,10 @@
 <template>
   <!-- Saves a title the server doesn't have (a film missing from a collection, say) to one
-       of your lists, so you can keep track of it without owning it. -->
+       of your libraries, so you can keep track of it without owning it. -->
   <button
     type="button"
     @click.prevent.stop="open"
-    class="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background hover:bg-muted text-foreground text-xs font-semibold transition"
+    class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-border bg-background hover:bg-muted text-foreground text-xs font-semibold transition"
     :class="compact ? 'h-7 px-2' : 'h-8 px-3'"
     :title="savedTo ? $t('lists.addButton.inNamed', { list: savedTo }) : $t('lists.addButton.title')"
   >
@@ -68,7 +68,7 @@ import { useNavStore } from '../stores/nav';
 import { t } from '../i18n';
 
 // `payload`: what POST /collections/:id/external takes (see utils/externalTitle.js).
-// `category`: which lists it can go in (movies, shows, anime, read, listen).
+// `category`: which libraries it can go in (movies, shows, anime, read, listen).
 const props = defineProps({
   payload: { type: Object, required: true },
   category: { type: String, required: true },
@@ -106,7 +106,7 @@ async function addTo(list) {
     await api.post(`/collections/${list.id}/external`, props.payload);
     list.item_count = (list.item_count || 0) + 1;
   } catch (err) {
-    // Already in that list (P502) counts as done.
+    // Already in that library (P502) counts as done.
     if (err.response?.data?.code !== 'P502') {
       error.value = err.response?.data?.error || t('lists.errors.addToList');
       busy.value = false;
@@ -115,7 +115,7 @@ async function addTo(list) {
   }
   added.value = new Set(added.value).add(list.id);
   savedTo.value = list.name;
-  // The side bar counts each list.
+  // The side bar counts each library.
   navStore.refresh();
   busy.value = false;
   showing.value = false;

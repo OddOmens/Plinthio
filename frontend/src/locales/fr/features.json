@@ -2,17 +2,17 @@
   "home": {
     "showOnHome": "Afficher sur l'accueil",
     "onHome": "Sur l'accueil",
-    "showOnHomeHint": "Afficher cette liste en rangée sur votre page d'accueil",
+    "showOnHomeHint": "Afficher cette bibliothèque en rangée sur votre page d'accueil",
     "seeAll": "Tout voir"
   },
   "smart": {
-    "badge": "Liste intelligente",
-    "newButton": "Nouvelle liste intelligente",
-    "newTitle": "Nouvelle liste intelligente",
-    "editTitle": "Modifier la liste intelligente",
+    "badge": "Bibliothèque intelligente",
+    "newButton": "Nouvelle bibliothèque intelligente",
+    "newTitle": "Nouvelle bibliothèque intelligente",
+    "editTitle": "Modifier la bibliothèque intelligente",
     "editRules": "Modifier les règles",
-    "intro": "Une liste intelligente se remplit d'elle-même à partir de règles et évolue avec votre bibliothèque et vos lectures.",
-    "liveHint": "Cette liste se met à jour d'elle-même à partir de ses règles.",
+    "intro": "Une bibliothèque intelligente se remplit d'elle-même à partir de règles et évolue quand des titres arrivent ou que votre progression change.",
+    "liveHint": "Cette bibliothèque se met à jour d'elle-même à partir de ses règles.",
     "name": "Nom",
     "namePlaceholder": "SF non lue, écoutes courtes…",
     "matchSentence": "Inclure les titres qui respectent {choice} de ces règles",
@@ -25,7 +25,7 @@
     "limit": "Nombre max. de titres",
     "noLimit": "Sans limite",
     "perSeries": "Un titre par série",
-    "previewHint": "Vérification de la bibliothèque…",
+    "previewHint": "Vérification des titres…",
     "matches": {
       "one": "{count} titre correspond",
       "other": "{count} titres correspondent"
@@ -41,7 +41,7 @@
       "publisher": "Éditeur",
       "language": "Langue",
       "format": "Format",
-      "library": "Bibliothèque",
+      "library": "Dossier de médias",
       "rating": "Ma note",
       "durationHours": "Durée",
       "pages": "Pages",
@@ -49,7 +49,7 @@
       "addedWithinDays": "Ajouté",
       "readWithinDays": "Ouvert",
       "companion": "Édition liée",
-      "inList": "Dans la liste"
+      "inList": "Ma bibliothèque"
     },
     "ops": {
       "is": "est",
@@ -146,20 +146,20 @@
   },
   "podcasts": {
     "title": "Podcasts",
-    "intro": "Suivez des émissions grâce à l'adresse de leur flux. Les nouveaux épisodes se téléchargent d'eux-mêmes dans votre bibliothèque de podcasts.",
+    "intro": "Suivez des émissions grâce à l'adresse de leur flux. Les nouveaux épisodes se téléchargent d'eux-mêmes dans votre dossier de podcasts.",
     "manage": "Gérer les podcasts",
     "url": "Adresse du flux",
     "urlPlaceholder": "https://example.com/feed.xml",
-    "library": "Bibliothèque",
+    "library": "Dossier de médias",
     "follow": "Suivre",
     "initial": "Télécharger maintenant les épisodes les plus récents :",
-    "noLibrary": "Ajoutez d'abord une bibliothèque de type Podcasts dans Administration → Bibliothèques.",
+    "noLibrary": "Ajoutez d'abord un dossier de médias de type Podcasts dans Administration → Dossiers de médias.",
     "empty": "Aucun podcast suivi pour l'instant.",
     "counts": "{downloaded} sur {total} téléchargés",
     "refresh": "Chercher de nouveaux épisodes",
     "unfollow": "Ne plus suivre",
     "unfollowTitle": "Ne plus suivre ce podcast ?",
-    "unfollowMessage": "Plinthio ne cherchera plus de nouveaux épisodes de « {title} ». Les épisodes téléchargés restent dans la bibliothèque.",
+    "unfollowMessage": "Plinthio ne cherchera plus de nouveaux épisodes de « {title} ». Les épisodes téléchargés restent sur le serveur.",
     "autoDownload": "Télécharger automatiquement les nouveaux épisodes",
     "downloadAll": "Tout télécharger",
     "downloadAllMessage": "Télécharger tous les épisodes encore en attente ? Les épisodes plus anciens ignorés quand vous avez suivi l'émission peuvent aussi être inclus.",
@@ -245,11 +245,11 @@
     "export": "Télécharger le CSV",
     "chooseFile": "Importer un CSV…",
     "import": "Importer",
-    "previewSummary": "{rows} lignes, dont {matched} dans votre bibliothèque : {finished} à marquer comme terminés, {rated} notes, {wantToRead} pour votre liste « Want to Read ».",
+    "previewSummary": "{rows} lignes, dont {matched} sur le serveur : {finished} à marquer comme terminés, {rated} notes, {wantToRead} pour votre liste « Want to Read ».",
     "doneSummary": "Import terminé. {matched} sur {rows} associés : {finished} marqués comme terminés, {rated} notés, {wantToRead} ajoutés à « Want to Read ».",
     "unmatched": {
-      "one": "{count} titre n'est pas dans votre bibliothèque",
-      "other": "{count} titres ne sont pas dans votre bibliothèque"
+      "one": "{count} titre n'est pas sur le serveur",
+      "other": "{count} titres ne sont pas sur le serveur"
     }
   }
 }

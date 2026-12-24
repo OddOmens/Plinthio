@@ -84,7 +84,7 @@
     "pages": "Pages",
     "format": "Format",
     "fileSize": "Taille du fichier",
-    "library": "Bibliothèque",
+    "library": "Dossier de médias",
     "lastOpened": "Dernière ouverture",
     "totalLength": "Durée totale",
     "totalPages": "Nombre de pages",
@@ -235,7 +235,9 @@
     "convertedTitle": "Une copie lisible sur tous les appareils est prête",
     "convertAll": "Tout convertir",
     "convertAllTitle": "Convertir toutes les vidéos d'ici qui ne se lisent pas sur tous les appareils",
-    "convertAllStarted": "Vérification des vidéos d'ici ({count}). Celles qui ne se lisent pas sur tous les appareils sont converties en arrière-plan, une par une. Administration → Lecture affiche la file d'attente."
+    "convertAllStarted": "Vérification des vidéos d'ici ({count}). Celles qui ne se lisent pas sur tous les appareils sont converties en arrière-plan, une par une. Administration → Lecture affiche la file d'attente.",
+    "addToLibrary": "À une bibliothèque",
+    "addToLibraryTitle": "Ajouter ce titre à l'une de vos bibliothèques"
   },
   "offload": {
     "targetTitle": "« {title} »",
@@ -248,7 +250,7 @@
     "confirmButton": "Garder dans l'historique"
   },
   "kids": {
-    "viaLibrary": "Toute sa bibliothèque est en mode enfants (à modifier dans Administration → Mode enfants)",
+    "viaLibrary": "Tout son dossier de médias est en mode enfants (à modifier dans Administration → Mode enfants)",
     "viaSeries": "Sa série est en mode enfants — modifiez-le sur la page de la série",
     "allowed": "Les comptes enfants peuvent le voir — cliquez pour le retirer du mode enfants",
     "allow": "Autoriser les comptes en mode enfants à le voir"
@@ -270,7 +272,7 @@
   },
   "availability": {
     "notOnServer": "Absent de ce serveur",
-    "notInLibrary": "Pas dans la bibliothèque",
+    "notInLibrary": "Absent du serveur",
     "offloadedOn": "Retiré du serveur le {date} pour libérer de l'espace. Votre historique est conservé ; il reviendra si le fichier revient.",
     "offloaded": "Retiré du serveur pour libérer de l'espace. Votre historique est conservé ; il reviendra si le fichier revient."
   },

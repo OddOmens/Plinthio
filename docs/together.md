@@ -1,4 +1,4 @@
-# Together: watch parties, lists, requests and ratings
+# Together: watch parties, libraries, requests and ratings
 
 ## Watch parties
 
@@ -41,39 +41,50 @@ In a party:
 
 Error codes P600–P605 cover parties; see [Error codes](error-codes.md).
 
-## Lists
+## Libraries
 
-**Lists** are ordered collections anyone can make, grouped into **Movies**, **Shows**,
-**Anime**, **Read** and **Listen** tabs. They're in the top bar, after the media types, or
-under Browse in the side bar, where the **Lists** section also has each of your lists with
-how many titles it holds (see
+**Libraries** are your own collections, such as "Movies to binge" or "Date night shows".
+Each person makes, renames and deletes their own, and nobody else sees them. They have
+nothing to do with the media folders an admin adds in **Admin → Media folders**. The
+Libraries page is in the top bar, after the media types, and in the side bar, which also
+lists each of your libraries with how many titles it holds (see
 [Configuration → Side bar and top bar](configuration.md#side-bar-and-top-bar)).
 
-- Lists show as cards with their first few covers, and a list's titles as a poster grid,
-  like the shelf.
-- Add titles from the library, or titles found by searching TMDB, MangaDex, Google Books and
-  Open Library, all in one list. That makes a list a **watchlist** for things the server
-  doesn't have: they're grey with a dashed outline and **Not in library**, and turn into
-  normal posters (linking to their page) once the library has them.
-- A film missing from a collection has an **Add to list** button next to **Request**.
+- **New library** makes one under the tab you're on: **Movies**, **Shows**, **Anime**,
+  **Read** or **Listen** hold that kind of title, and **Mixed** holds any kind.
+- Open a library to **Rename** or **Delete** it. Deleting a library never removes titles
+  from the server.
+- Libraries show as cards with their first few covers, and a library's titles as a poster
+  grid, like the shelf.
+- Add titles from the server, or titles found by searching TMDB, MangaDex, Google Books and
+  Open Library, all in one library. That makes a library a **watchlist** for things the
+  server doesn't have: they're grey with a dashed outline and **Not on the server**, and
+  turn into normal posters (linking to their page) once the server has them. Mixed
+  libraries only take titles the server has.
+- **Add to library…** in a title's menu on the shelf, or **Add to library** on its page, puts
+  it in any of your libraries, or a new one.
+- A film missing from a collection has a **Library** button next to **Request**.
 - Move titles earlier or later with the arrows on each poster.
-- A searched title you don't have can be **requested** straight from the list.
-- The old `/read-lists` address redirects to the Read tab.
-- **Show on Home** on a list's page puts it on your Home page as a row.
+- A searched title you don't have can be **requested** straight from the library.
+- The shelf's **My libraries** view groups the shelf by the libraries you fill yourself, with
+  anything in none of them under "Not in a library".
+- The page's address is `/lists` (`/libraries` and the old `/read-lists` lead there too).
+- **Show on Home** on a library's page puts it on your Home page as a row.
 
-### Smart lists
+### Smart libraries
 
-**New smart list** (under the lists on any tab) makes a list that fills itself from rules:
-type, progress, author, narrator, series, genre, publisher, language, format, library, your
-rating, length, pages, release year, when it was added or last opened, whether it has a
-linked edition, and whether it's in another list. Match all of the rules or any of them,
-sort (including shuffle), cap the number of titles, and keep one title per series (the next
-one to read). The editor shows what matches as you type. A smart list updates by itself as
-the library and your reading change, can be on Home, and can choose what a Kobo receives.
+**New smart library** (at the top of the Libraries page) makes a library that fills itself
+from rules: type, progress, author, narrator, series, genre, publisher, language, format,
+media folder, your rating, length, pages, release year, when it was added or last opened,
+whether it has a linked edition, and whether it's in another of your libraries. Match all
+of the rules or any of them, sort (including shuffle), cap the number of titles, and keep
+one title per series (the next one to read). The editor shows what matches as you type. A
+smart library updates by itself as titles arrive and your progress changes, can be on Home,
+and can choose what a Kobo receives.
 
 ## Requests
 
-Anyone can ask for a title the server doesn't have, from search results, a list, or a
+Anyone can ask for a title the server doesn't have, from search results, a library, or a
 collection's missing films.
 
 - There's **one open request per title** across all users. Asking for something already

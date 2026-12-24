@@ -84,7 +84,7 @@
     "pages": "Seiten",
     "format": "Format",
     "fileSize": "Dateigröße",
-    "library": "Bibliothek",
+    "library": "Medienordner",
     "lastOpened": "Zuletzt geöffnet",
     "totalLength": "Gesamtlänge",
     "totalPages": "Seiten gesamt",
@@ -232,7 +232,9 @@
     "convertedTitle": "Eine Kopie, die auf jedem Gerät läuft, ist fertig",
     "convertAll": "Alle umwandeln",
     "convertAllTitle": "Jedes Video hier umwandeln, das nicht auf jedem Gerät läuft",
-    "convertAllStarted": "Die Videos hier werden geprüft ({count}). Alle, die nicht auf jedem Gerät laufen, werden nacheinander im Hintergrund umgewandelt. Verwaltung → Wiedergabe zeigt die Warteschlange."
+    "convertAllStarted": "Die Videos hier werden geprüft ({count}). Alle, die nicht auf jedem Gerät laufen, werden nacheinander im Hintergrund umgewandelt. Verwaltung → Wiedergabe zeigt die Warteschlange.",
+    "addToLibrary": "Zur Bibliothek",
+    "addToLibraryTitle": "Diesen Titel in eine deiner Bibliotheken legen"
   },
   "offload": {
     "targetTitle": "„{title}“",
@@ -245,7 +247,7 @@
     "confirmButton": "Als Verlauf behalten"
   },
   "kids": {
-    "viaLibrary": "Die ganze Bibliothek ist im Kindermodus (ändern unter Verwaltung → Kindermodus)",
+    "viaLibrary": "Der ganze Medienordner ist im Kindermodus (ändern unter Verwaltung → Kindermodus)",
     "viaSeries": "Die Reihe ist im Kindermodus – ändere das auf der Seite der Reihe",
     "allowed": "Kinderkonten können das sehen – klicken, um es aus dem Kindermodus zu entfernen",
     "allow": "Für Konten im Kindermodus sichtbar machen"
@@ -267,7 +269,7 @@
   },
   "availability": {
     "notOnServer": "Nicht auf diesem Server",
-    "notInLibrary": "Nicht in der Bibliothek",
+    "notInLibrary": "Nicht auf dem Server",
     "offloadedOn": "Am {date} vom Server entfernt, um Platz zu schaffen. Dein Verlauf bleibt erhalten; der Titel kommt zurück, wenn die Datei wieder da ist.",
     "offloaded": "Vom Server entfernt, um Platz zu schaffen. Dein Verlauf bleibt erhalten; der Titel kommt zurück, wenn die Datei wieder da ist."
   },

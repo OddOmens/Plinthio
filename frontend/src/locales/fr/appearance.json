@@ -39,7 +39,7 @@
     },
     "cardStyle": {
       "title": "Style des cartes",
-      "desc": "Ce que chaque titre affiche sur les étagères de votre bibliothèque."
+      "desc": "Ce que chaque titre affiche sur vos étagères."
     },
     "pauseScreen": {
       "title": "Écran de pause",

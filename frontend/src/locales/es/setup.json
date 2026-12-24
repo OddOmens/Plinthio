@@ -8,7 +8,7 @@
     "appearance": "Apariencia",
     "admin": "Cuenta de administrador",
     "media": "Tipos de contenido",
-    "libraries": "Bibliotecas",
+    "libraries": "Carpetas multimedia",
     "household": "Hogar",
     "access": "Acceso",
     "review": "Revisar y terminar"
@@ -26,7 +26,7 @@
   },
   "admin": {
     "title": "Tu cuenta de administrador",
-    "text": "Esta cuenta gestiona las bibliotecas, los ajustes y quién puede usar el servidor.",
+    "text": "Esta cuenta gestiona las carpetas multimedia, los ajustes y quién puede usar el servidor.",
     "passwordHint": "Al menos 8 caracteres. Cuanto más larga, mejor, sobre todo si vas a abrir Plinthio a internet.",
     "confirmPassword": "Confirmar contraseña"
   },
@@ -49,8 +49,8 @@
     "empty": "Todavía no hay carpetas.",
     "dockerHint": "En Docker, tu contenido está en {path}.",
     "appHint": "Elige cualquier carpeta de este equipo, por ejemplo {path}.",
-    "addNow": "+ Añadir ahora una carpeta de biblioteca",
-    "name": "Nombre de la biblioteca",
+    "addNow": "+ Añadir ahora una carpeta multimedia",
+    "name": "Nombre",
     "namePlaceholder": "p. ej. Mis audiolibros",
     "type": "Tipo",
     "path": "Ruta de la carpeta (en el host o en el contenedor)",
@@ -131,7 +131,7 @@
       "adminUsername": "Usuario administrador",
       "themeAccent": "Tema y acento",
       "media": "Contenido",
-      "libraries": "Bibliotecas",
+      "libraries": "Carpetas multimedia",
       "otherAccounts": "Otras cuentas",
       "parties": "Watch parties",
       "access": "Acceso"

@@ -13,11 +13,11 @@
   },
   "cards": {
     "surface": "界面底色",
-    "cardStyle": "媒体库卡片样式",
+    "cardStyle": "书架卡片样式",
     "navigation": "侧边栏和顶栏",
     "totals": "你的总计",
     "version": "版本与更新",
-    "libraryFolders": "媒体库文件夹",
+    "libraryFolders": "媒体文件夹",
     "metadataEditor": "编辑和匹配标题",
     "accounts": "帐户和角色"
   }

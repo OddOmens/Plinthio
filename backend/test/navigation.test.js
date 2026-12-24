@@ -4,7 +4,9 @@ import path from 'path';
 import sqlite3 from 'sqlite3';
 import { open } from 'sqlite';
 import { startTestServer, setupAdmin, authed, getJson } from './helpers/server.js';
-import { normalizeNavigationPref, effectiveNavigation, BUILT_IN_DEFAULTS, NavigationError } from '../src/services/navigation.js';
+import {
+  normalizeNavigationPref, normalizeNavigationDefaults, effectiveNavigation, BUILT_IN_DEFAULTS, NavigationError
+} from '../src/services/navigation.js';
 
 const id = (c) => c.repeat(32);
 
@@ -22,10 +24,11 @@ async function login(baseUrl, username, password) {
 
 describe('navigation layout shape', () => {
   test('unknown ids are dropped and the order always names every section', () => {
-    const pref = normalizeNavigationPref({ order: ['you', 'nope', 'browse', 'you'], hidden: ['lists', 'x'], topbar: { hidden: ['movie', 'bogus'] } });
-    assert.deepEqual(pref.order, ['you', 'browse', 'libraries', 'lists', 'collections']);
-    assert.deepEqual(pref.hidden, ['lists']);
+    const pref = normalizeNavigationPref({ version: 2, order: ['libraries', 'nope', 'libraries'], hidden: ['libraries', 'x'], topbar: { hidden: ['movie', 'bogus'] } });
+    assert.deepEqual(pref.order, ['libraries', 'browse']);
+    assert.deepEqual(pref.hidden, ['libraries']);
     assert.deepEqual(pref.topbar, { hidden: ['movie'] });
+    assert.equal(pref.version, 2, 'saved with the version, so the ids are read in their current meaning');
   });
 
   test('a wrong shape is refused', () => {
@@ -35,18 +38,53 @@ describe('navigation layout shape', () => {
     assert.throws(() => normalizeNavigationPref({ topbar: [] }), NavigationError);
   });
 
+  test('a layout from 1.17.0 or earlier: lists and collections become libraries, the old libraries and you go', () => {
+    const old = {
+      order: ['you', 'browse', 'libraries', 'lists', 'collections'],
+      hidden: ['libraries', 'you', 'lists'],
+      collapsed: ['libraries', 'collections']
+    };
+    const stored = normalizeNavigationPref(old, { stored: true });
+    assert.deepEqual(stored.order, ['browse', 'libraries']);
+    assert.deepEqual(stored.hidden, [], 'one of the two hidden is not enough to hide them all');
+    assert.deepEqual(stored.collapsed, ['libraries'], 'folded when either was');
+
+    const bothHidden = normalizeNavigationPref({ order: ['lists', 'browse'], hidden: ['lists', 'collections'] }, { stored: true });
+    assert.deepEqual(bothHidden.order, ['libraries', 'browse']);
+    assert.deepEqual(bothHidden.hidden, ['libraries']);
+
+    // Stored without the version, 'libraries' meant the media folders.
+    assert.deepEqual(normalizeNavigationPref({ hidden: ['libraries'] }, { stored: true }).hidden, []);
+    assert.deepEqual(normalizeNavigationPref({ hidden: ['libraries'], version: 2 }, { stored: true }).hidden, ['libraries']);
+    // Sent by an older app: read the old way only when it names an old section.
+    assert.deepEqual(normalizeNavigationPref({ hidden: ['you', 'libraries'] }).hidden, []);
+    assert.deepEqual(normalizeNavigationPref({ hidden: ['libraries'] }).hidden, ['libraries']);
+  });
+
+  test('admin defaults from 1.17.0 or earlier are read the same way', () => {
+    const defaults = normalizeNavigationDefaults(
+      { order: ['collections', 'browse', 'libraries', 'lists', 'you'], hidden: ['you', 'libraries'], userCanChange: false },
+      { stored: true }
+    );
+    assert.deepEqual(defaults, { order: ['libraries', 'browse'], hidden: [], topbar: { hidden: [] }, userCanChange: false });
+  });
+
   test("a person's own layout counts only while the admin allows it; folding is always theirs", () => {
-    const pref = { order: ['lists'], hidden: ['you'], collapsed: ['libraries'] };
+    const pref = { version: 2, order: ['libraries'], hidden: ['browse'], collapsed: ['libraries'] };
     const open = effectiveNavigation(BUILT_IN_DEFAULTS, pref);
-    assert.equal(open.order[0], 'lists');
-    assert.deepEqual(open.hidden, ['you']);
+    assert.deepEqual(open.order, ['libraries', 'browse']);
+    assert.deepEqual(open.hidden, ['browse']);
     assert.equal(open.source, 'user');
 
-    const locked = effectiveNavigation({ ...BUILT_IN_DEFAULTS, hidden: ['collections'], userCanChange: false }, pref, { stored: true });
+    const locked = effectiveNavigation({ ...BUILT_IN_DEFAULTS, hidden: ['libraries'], userCanChange: false }, pref, { stored: true });
     assert.deepEqual(locked.order, BUILT_IN_DEFAULTS.order);
-    assert.deepEqual(locked.hidden, ['collections']);
+    assert.deepEqual(locked.hidden, ['libraries']);
     assert.deepEqual(locked.collapsed, ['libraries']);
     assert.equal(locked.source, 'admin');
+
+    const old = effectiveNavigation(BUILT_IN_DEFAULTS, { order: ['lists', 'browse', 'libraries', 'collections', 'you'], collapsed: ['libraries'] });
+    assert.deepEqual(old.order, ['libraries', 'browse'], "a stored layout's old ids are mapped when it's read");
+    assert.deepEqual(old.collapsed, [], 'the media folders it folded are gone');
   });
 });
 
@@ -163,18 +201,28 @@ describe('GET /api/nav', () => {
     assert.equal(count, 5);
   });
 
+  test('lists, smart lists and folders all come back together, with whether each is on Home', async () => {
+    const folder = (await nav(john)).lists.find((l) => l.name === 'Shelf folder');
+    assert.equal(folder.pinnedHome, false);
+    assert.equal((await send(server.baseUrl, 'PUT', `/collections/${folder.id}`, john, { pinnedHome: true })).status, 200);
+    const body = await nav(john);
+    assert.equal(body.lists.find((l) => l.id === folder.id).pinnedHome, true);
+    assert.equal(body.lists[0].pinned_home, undefined);
+    assert.ok(Array.isArray(body.libraries), 'the media folders are still sent for older clients');
+  });
+
   test('navigation: a person keeps their own layout; bad shapes are refused', async () => {
-    const bad = await send(server.baseUrl, 'PATCH', '/users/preferences', john, { navigation: { order: 'you' } });
+    const bad = await send(server.baseUrl, 'PATCH', '/users/preferences', john, { navigation: { order: 'libraries' } });
     assert.equal(bad.status, 400);
     const ok = await send(server.baseUrl, 'PATCH', '/users/preferences', john, {
-      navigation: { order: ['you', 'mystery', 'lists'], hidden: ['collections', 'mystery'], collapsed: ['libraries'], topbar: { hidden: ['anime'] } }
+      navigation: { version: 2, order: ['libraries', 'mystery'], hidden: ['browse', 'mystery'], collapsed: ['libraries'], topbar: { hidden: ['anime'] } }
     });
     assert.equal(ok.status, 200);
-    assert.deepEqual(ok.body.preferences.navigation.hidden, ['collections']);
+    assert.deepEqual(ok.body.preferences.navigation.hidden, ['browse']);
 
     const body = await nav(john, false);
-    assert.deepEqual(body.navigation.order, ['you', 'lists', 'browse', 'libraries', 'collections']);
-    assert.deepEqual(body.navigation.hidden, ['collections']);
+    assert.deepEqual(body.navigation.order, ['libraries', 'browse']);
+    assert.deepEqual(body.navigation.hidden, ['browse']);
     assert.deepEqual(body.navigation.collapsed, ['libraries']);
     assert.deepEqual(body.navigation.topbar.hidden, ['anime']);
     assert.equal(body.navigation.source, 'user');
@@ -182,29 +230,52 @@ describe('GET /api/nav', () => {
     assert.deepEqual(body.defaults.order, BUILT_IN_DEFAULTS.order);
   });
 
+  test('navigation: an older app sending the old section ids gets them mapped', async () => {
+    const res = await send(server.baseUrl, 'PATCH', '/users/preferences', john, {
+      navigation: { order: ['you', 'lists', 'browse', 'libraries', 'collections'], hidden: ['you'], collapsed: ['libraries'] }
+    });
+    assert.equal(res.status, 200);
+    assert.deepEqual(res.body.preferences.navigation, { version: 2, order: ['libraries', 'browse'], hidden: [], collapsed: [] });
+    assert.deepEqual((await nav(john, false)).navigation.order, ['libraries', 'browse']);
+  });
+
   test('navigation defaults: admins only, validated, and a lock overrides personal layouts', async () => {
-    const denied = await send(server.baseUrl, 'PUT', '/nav/defaults', john, { order: ['you'] });
+    await send(server.baseUrl, 'PATCH', '/users/preferences', john, { navigation: { version: 2, order: ['browse'], collapsed: ['libraries'] } });
+    const denied = await send(server.baseUrl, 'PUT', '/nav/defaults', john, { order: ['libraries'] });
     assert.equal(denied.status, 403);
     assert.equal((await getJson(server.baseUrl, '/nav/defaults', john)).status, 403);
     const bad = await send(server.baseUrl, 'PUT', '/nav/defaults', admin.token, { userCanChange: 'no' });
     assert.equal(bad.status, 400);
 
-    const saved = await send(server.baseUrl, 'PUT', '/nav/defaults', admin.token, { order: ['libraries'], hidden: ['you', 'what'], userCanChange: false });
+    const saved = await send(server.baseUrl, 'PUT', '/nav/defaults', admin.token, { order: ['libraries'], hidden: ['browse', 'what'], userCanChange: false });
     assert.equal(saved.status, 200);
     assert.deepEqual(saved.body.defaults, {
-      order: ['libraries', 'browse', 'lists', 'collections', 'you'], hidden: ['you'], topbar: { hidden: [] }, userCanChange: false
+      order: ['libraries', 'browse'], hidden: ['browse'], topbar: { hidden: [] }, userCanChange: false
     });
-    assert.deepEqual((await getJson(server.baseUrl, '/nav/defaults', admin.token)).body.defaults, saved.body.defaults);
+    assert.deepEqual((await getJson(server.baseUrl, '/nav/defaults', admin.token)).body.defaults, saved.body.defaults,
+      'read back in the current meaning, not as an old layout');
 
     const body = await nav(john, false);
     assert.equal(body.userCanChange, false);
     assert.deepEqual(body.navigation.order, saved.body.defaults.order);
-    assert.deepEqual(body.navigation.hidden, ['you']);
+    assert.deepEqual(body.navigation.hidden, ['browse']);
     assert.deepEqual(body.navigation.topbar.hidden, [], 'the top bar follows the admin too');
     assert.deepEqual(body.navigation.collapsed, ['libraries'], 'folding stays personal');
     assert.equal(body.navigation.source, 'admin');
 
     await send(server.baseUrl, 'PUT', '/nav/defaults', admin.token, { userCanChange: true });
     assert.equal((await nav(john, false)).navigation.source, 'user');
+  });
+
+  test('navigation defaults saved by 1.17.0 or earlier are read with the old meanings', async () => {
+    const db = await open({ filename: path.join(server.dataDir, 'plinthio.sqlite'), driver: sqlite3.Database });
+    await db.run('PRAGMA busy_timeout = 5000');
+    await db.run(
+      "INSERT INTO settings (key, value) VALUES ('navigation_defaults', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+      [JSON.stringify({ order: ['lists', 'browse', 'libraries', 'collections', 'you'], hidden: ['libraries', 'you'], topbar: { hidden: [] }, userCanChange: true })]
+    );
+    await db.close();
+    const res = await getJson(server.baseUrl, '/nav/defaults', admin.token);
+    assert.deepEqual(res.body.defaults, { order: ['libraries', 'browse'], hidden: [], topbar: { hidden: [] }, userCanChange: true });
   });
 });

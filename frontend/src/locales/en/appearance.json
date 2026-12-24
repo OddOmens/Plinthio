@@ -39,7 +39,7 @@
     },
     "cardStyle": {
       "title": "Card style",
-      "desc": "How much each title shows on your library shelves."
+      "desc": "How much each title shows on your shelves."
     },
     "pauseScreen": {
       "title": "Pause screen",

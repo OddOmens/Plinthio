@@ -76,6 +76,7 @@
             <h2 class="text-base font-semibold text-foreground">{{ $t('docs.overview.libraries.title') }}</h2>
             <DocText keypath="docs.overview.libraries.what" tag="p" class="text-xs text-muted-foreground leading-relaxed" />
             <p class="text-xs text-muted-foreground leading-relaxed">{{ $t('docs.overview.libraries.deleting') }}</p>
+            <DocText keypath="docs.overview.libraries.personal" tag="p" class="text-xs text-muted-foreground leading-relaxed" />
 
             <h2 class="text-base font-semibold text-foreground pt-2">{{ $t('docs.overview.storage.title') }}</h2>
             <DocText keypath="docs.overview.storage.text" tag="p" class="text-xs text-muted-foreground leading-relaxed">

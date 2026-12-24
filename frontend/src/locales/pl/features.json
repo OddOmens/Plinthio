@@ -2,17 +2,17 @@
   "home": {
     "showOnHome": "Pokaż na stronie głównej",
     "onHome": "Na stronie głównej",
-    "showOnHomeHint": "Pokaż tę listę jako rząd na stronie głównej",
+    "showOnHomeHint": "Pokaż tę bibliotekę jako rząd na stronie głównej",
     "seeAll": "Zobacz wszystko"
   },
   "smart": {
-    "badge": "Inteligentna lista",
-    "newButton": "Nowa inteligentna lista",
-    "newTitle": "Nowa inteligentna lista",
-    "editTitle": "Edytuj inteligentną listę",
+    "badge": "Inteligentna biblioteka",
+    "newButton": "Nowa inteligentna biblioteka",
+    "newTitle": "Nowa inteligentna biblioteka",
+    "editTitle": "Edytuj inteligentną bibliotekę",
     "editRules": "Edytuj reguły",
-    "intro": "Inteligentna lista wypełnia się sama na podstawie reguł i zmienia się razem z twoją biblioteką i lekturami.",
-    "liveHint": "Ta lista aktualizuje się sama na podstawie swoich reguł.",
+    "intro": "Inteligentna biblioteka wypełnia się sama na podstawie reguł i zmienia się, gdy przybywa tytułów lub zmieniają się twoje postępy.",
+    "liveHint": "Ta biblioteka aktualizuje się sama na podstawie swoich reguł.",
     "name": "Nazwa",
     "namePlaceholder": "Nieprzeczytane sci-fi, krótkie słuchowiska…",
     "matchSentence": "Uwzględnij tytuły spełniające {choice} z tych reguł",
@@ -25,7 +25,7 @@
     "limit": "Maks. liczba tytułów",
     "noLimit": "Bez limitu",
     "perSeries": "Jeden tytuł na serię",
-    "previewHint": "Sprawdzanie biblioteki…",
+    "previewHint": "Sprawdzanie tytułów…",
     "matches": {
       "one": "Pasuje {count} tytuł",
       "few": "Pasują {count} tytuły",
@@ -43,7 +43,7 @@
       "publisher": "Wydawca",
       "language": "Język",
       "format": "Format",
-      "library": "Biblioteka",
+      "library": "Folder multimediów",
       "rating": "Moja ocena",
       "durationHours": "Długość",
       "pages": "Strony",
@@ -51,7 +51,7 @@
       "addedWithinDays": "Dodano",
       "readWithinDays": "Otwarto",
       "companion": "Powiązane wydanie",
-      "inList": "Na liście"
+      "inList": "Moja biblioteka"
     },
     "ops": {
       "is": "to",
@@ -152,20 +152,20 @@
   },
   "podcasts": {
     "title": "Podcasty",
-    "intro": "Obserwuj audycje po adresie ich kanału. Nowe odcinki same pobierają się do twojej biblioteki podcastów.",
+    "intro": "Obserwuj audycje po adresie ich kanału. Nowe odcinki same pobierają się do twojego folderu podcastów.",
     "manage": "Zarządzaj podcastami",
     "url": "Adres kanału",
     "urlPlaceholder": "https://example.com/feed.xml",
-    "library": "Biblioteka",
+    "library": "Folder multimediów",
     "follow": "Obserwuj",
     "initial": "Pobierz teraz najnowsze odcinki:",
-    "noLibrary": "Najpierw dodaj bibliotekę typu Podcasty w Administracja → Biblioteki.",
+    "noLibrary": "Najpierw dodaj folder multimediów typu Podcasty w Administracja → Foldery multimediów.",
     "empty": "Nie obserwujesz jeszcze żadnych podcastów.",
     "counts": "Pobrano {downloaded} z {total}",
     "refresh": "Sprawdź nowe odcinki",
     "unfollow": "Przestań obserwować",
     "unfollowTitle": "Przestać obserwować ten podcast?",
-    "unfollowMessage": "Plinthio przestanie sprawdzać nowe odcinki „{title}”. Pobrane odcinki zostaną w bibliotece.",
+    "unfollowMessage": "Plinthio przestanie sprawdzać nowe odcinki „{title}”. Pobrane odcinki zostaną na serwerze.",
     "autoDownload": "Automatycznie pobieraj nowe odcinki",
     "downloadAll": "Pobierz wszystko",
     "downloadAllMessage": "Pobrać wszystkie oczekujące odcinki? Można też dołączyć starsze odcinki pominięte, gdy zaczęto obserwować audycję.",
@@ -261,13 +261,13 @@
     "export": "Pobierz CSV",
     "chooseFile": "Importuj CSV…",
     "import": "Importuj",
-    "previewSummary": "Wierszy: {rows}, w twojej bibliotece: {matched}. Do oznaczenia jako ukończone: {finished}, ocen: {rated}, na listę „Want to Read”: {wantToRead}.",
+    "previewSummary": "Wierszy: {rows}, na serwerze: {matched}. Do oznaczenia jako ukończone: {finished}, ocen: {rated}, na listę „Want to Read”: {wantToRead}.",
     "doneSummary": "Zaimportowano. Dopasowano {matched} z {rows}: oznaczono jako ukończone: {finished}, ocenione: {rated}, dodane do „Want to Read”: {wantToRead}.",
     "unmatched": {
-      "one": "{count} tytułu nie ma w twojej bibliotece",
-      "few": "{count} tytułów nie ma w twojej bibliotece",
-      "many": "{count} tytułów nie ma w twojej bibliotece",
-      "other": "{count} tytułu nie ma w twojej bibliotece"
+      "one": "{count} tytułu nie ma na serwerze",
+      "few": "{count} tytułów nie ma na serwerze",
+      "many": "{count} tytułów nie ma na serwerze",
+      "other": "{count} tytułu nie ma na serwerze"
     }
   }
 }

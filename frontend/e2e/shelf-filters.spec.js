@@ -23,7 +23,7 @@ test('a set shelf filter still opens a readable list in the dark theme', async (
   }
 });
 
-// The side bar's Libraries rows link to /?library=<id>: the shelf shows only that library,
+// A /?library=<id> link narrows the shelf to that media folder,
 // named in a chip that takes the shelf back to everything.
 test('a library link narrows the shelf until its chip is removed', async ({ page, request }) => {
   const token = await signIn(page, request);

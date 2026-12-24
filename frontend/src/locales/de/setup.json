@@ -8,7 +8,7 @@
     "appearance": "Aussehen",
     "admin": "Admin-Konto",
     "media": "Medientypen",
-    "libraries": "Bibliotheken",
+    "libraries": "Medienordner",
     "household": "Haushalt",
     "access": "Zugriff",
     "review": "Überprüfen"
@@ -26,7 +26,7 @@
   },
   "admin": {
     "title": "Dein Admin-Konto",
-    "text": "Dieses Konto verwaltet Bibliotheken, Einstellungen und wer den Server nutzen darf.",
+    "text": "Dieses Konto verwaltet Medienordner, Einstellungen und wer den Server nutzen darf.",
     "passwordHint": "Mindestens 8 Zeichen. Länger ist besser, besonders wenn du Plinthio fürs Internet öffnest.",
     "confirmPassword": "Passwort bestätigen"
   },
@@ -49,8 +49,8 @@
     "empty": "Noch keine Ordner.",
     "dockerHint": "In Docker liegen deine Medien unter {path}.",
     "appHint": "Wähle einen beliebigen Ordner auf diesem Computer, zum Beispiel {path}.",
-    "addNow": "+ Jetzt einen Bibliotheksordner hinzufügen",
-    "name": "Name der Bibliothek",
+    "addNow": "+ Jetzt einen Medienordner hinzufügen",
+    "name": "Name",
     "namePlaceholder": "z. B. Meine Hörbücher",
     "type": "Typ",
     "path": "Ordnerpfad (auf dem Host oder im Container)",
@@ -131,7 +131,7 @@
       "adminUsername": "Admin-Benutzername",
       "themeAccent": "Design & Akzent",
       "media": "Medien",
-      "libraries": "Bibliotheken",
+      "libraries": "Medienordner",
       "otherAccounts": "Weitere Konten",
       "parties": "Watch-Partys",
       "access": "Zugriff"

@@ -16,11 +16,11 @@
   },
   "cards": {
     "surface": "Kolory powierzchni",
-    "cardStyle": "Styl kart biblioteki",
+    "cardStyle": "Styl kart na półkach",
     "navigation": "Pasek boczny i górny",
     "totals": "Twoje sumy",
     "version": "Wersja i aktualizacje",
-    "libraryFolders": "Foldery bibliotek",
+    "libraryFolders": "Foldery multimediów",
     "metadataEditor": "Edycja i dopasowywanie tytułów",
     "accounts": "Konta i role"
   }

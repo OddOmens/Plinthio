@@ -229,7 +229,7 @@
           </div>
         </div>
 
-        <!-- Custom folders, plus a catch-all for titles in none; or the one collection picked
+        <!-- Your libraries, plus a catch-all for titles in none; or the one library picked
              in the side bar. -->
         <div v-else-if="shelfMode === 'custom_folder'" class="flex flex-col gap-6">
           <div v-if="!collectionId" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-card border border-border rounded-xl p-3.5">
@@ -242,7 +242,7 @@
                 v-model="quickFolderInput"
                 @keyup.enter="createQuickFolder"
                 :placeholder="$t('shelf.customFolders.newPlaceholder')"
-                class="flex-1 sm:w-48 h-9 bg-background border border-border rounded-lg px-3 text-base sm:text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+                class="flex-1 min-w-0 sm:w-64 h-9 bg-background border border-border rounded-lg px-3 text-base sm:text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
               />
               <button
                 @click="createQuickFolder"
@@ -270,7 +270,7 @@
                 <FolderHeart v-if="!folder.isDefault" class="w-4 h-4 text-primary" />
                 <FolderX v-else class="w-4 h-4 text-muted-foreground" />
                 <h3 class="text-xs font-semibold text-foreground tracking-wide uppercase font-mono">
-                  {{ folder.name }}
+                  {{ folder.isDefault ? $t('shelf.customFolders.notInAny') : folder.name }}
                 </h3>
                 <span class="text-xs text-muted-foreground">({{ folderEntries(folder).length }})</span>
                 <span v-if="folder.isDefault" class="text-[11px] font-mono uppercase px-1.5 py-0.2 rounded bg-muted text-muted-foreground">
@@ -711,7 +711,7 @@ const displayItemCount = computed(() => {
     return t('shelf.counts.items', { count: shownFolders.value[0]?.items.length || 0 });
   }
   if (shelfMode.value === 'custom_folder') {
-    return t('shelf.counts.folders', { count: customFolders.value.length });
+    return t('shelf.counts.folders', { count: customFolders.value.filter((folder) => !folder.isDefault).length });
   }
   if (shelfMode.value === 'series') {
     const seriesCount = shelfEntries.value.filter((e) => e.kind === 'series').length;

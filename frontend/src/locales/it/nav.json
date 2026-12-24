@@ -1,7 +1,7 @@
 {
-  "lists": "Liste",
+  "lists": "Librerie",
   "liveTv": "TV in diretta",
-  "searchLibrary": "Cerca nella libreria",
+  "searchLibrary": "Cerca titoli",
   "searchEverything": "Cerca titoli, autori, serie",
   "clearSearch": "Cancella ricerca",
   "openMenu": "Apri menu",
@@ -39,6 +39,6 @@
     "dismissTitle": "Ignora fino alla prossima versione",
     "where": "Sulla macchina su cui gira Plinthio, nella cartella con il tuo {file}:",
     "backup": "Prima che la nuova versione parta, viene fatto in automatico un backup del database in {folder}.",
-    "appHow": "Scarica il nuovo Plinthio Server dalla pagina della versione e installalo sopra questo. Libreria e impostazioni restano."
+    "appHow": "Scarica il nuovo Plinthio Server dalla pagina della versione e installalo sopra questo. Account, progressi e impostazioni restano."
   }
 }

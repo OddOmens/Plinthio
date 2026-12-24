@@ -37,7 +37,7 @@
     }
   },
   "tags": {
-    "hint": "Pick a genre already in your library, or type a new one.",
+    "hint": "Pick a genre already on the server, or type a new one.",
     "addGenre": "Add a genre",
     "addTheme": "Add a theme",
     "remove": "Remove {name}"

@@ -234,7 +234,8 @@ router.patch('/preferences', handle(async (req, res) => {
   }
   const appearanceError = appearanceProblem(patch);
   if (appearanceError) return res.status(400).json({ error: appearanceError });
-  // The side bar and top bar layout (services/navigation.js); unknown section ids are dropped.
+  // The side bar and top bar layout (services/navigation.js): old section ids are mapped onto
+  // the current ones and unknown ones dropped.
   if ('navigation' in patch) {
     try {
       patch.navigation = normalizeNavigationPref(patch.navigation);

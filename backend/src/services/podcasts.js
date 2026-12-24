@@ -183,9 +183,9 @@ async function upsertEpisodes(db, feedId, episodes) {
 export async function followPodcast(libraryId, url, { initialEpisodes = 3, autoDownload = true } = {}) {
   const db = await getDb();
   const library = await db.get('SELECT * FROM libraries WHERE id = ?', [libraryId]);
-  if (!library || library.type !== 'podcasts') throw new PlinthioError('P001', 'Choose a podcasts library');
+  if (!library || library.type !== 'podcasts') throw new PlinthioError('P001', 'Choose a podcasts media folder');
   const exists = await db.get('SELECT id FROM podcast_feeds WHERE library_id = ? AND url = ?', [libraryId, url]);
-  if (exists) throw new PlinthioError('P206', 'This library already follows that podcast');
+  if (exists) throw new PlinthioError('P206', 'This media folder already follows that podcast');
 
   const feed = await fetchFeed(url);
   const folder = safeName(feed.title, 'Podcast');

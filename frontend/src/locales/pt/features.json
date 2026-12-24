@@ -2,17 +2,17 @@
   "home": {
     "showOnHome": "Mostrar no Início",
     "onHome": "No Início",
-    "showOnHomeHint": "Mostrar esta lista como uma fileira na sua página inicial",
+    "showOnHomeHint": "Mostrar esta biblioteca como uma fileira na sua página inicial",
     "seeAll": "Ver tudo"
   },
   "smart": {
-    "badge": "Lista inteligente",
-    "newButton": "Nova lista inteligente",
-    "newTitle": "Nova lista inteligente",
-    "editTitle": "Editar lista inteligente",
+    "badge": "Biblioteca inteligente",
+    "newButton": "Nova biblioteca inteligente",
+    "newTitle": "Nova biblioteca inteligente",
+    "editTitle": "Editar biblioteca inteligente",
     "editRules": "Editar regras",
-    "intro": "Uma lista inteligente se preenche sozinha a partir de regras e se atualiza conforme sua biblioteca e suas leituras mudam.",
-    "liveHint": "Esta lista se atualiza sozinha a partir das regras.",
+    "intro": "Uma biblioteca inteligente se preenche sozinha a partir de regras e se atualiza quando chegam títulos ou seu progresso muda.",
+    "liveHint": "Esta biblioteca se atualiza sozinha a partir das regras.",
     "name": "Nome",
     "namePlaceholder": "Ficção científica não lida, audições curtas…",
     "matchSentence": "Incluir títulos que atendam a {choice} destas regras",
@@ -25,7 +25,7 @@
     "limit": "Máximo de títulos",
     "noLimit": "Sem limite",
     "perSeries": "Um título por série",
-    "previewHint": "Verificando a biblioteca…",
+    "previewHint": "Verificando os títulos…",
     "matches": {
       "one": "{count} título corresponde",
       "other": "{count} títulos correspondem"
@@ -41,7 +41,7 @@
       "publisher": "Editora",
       "language": "Idioma",
       "format": "Formato",
-      "library": "Biblioteca",
+      "library": "Pasta de mídia",
       "rating": "Minha avaliação",
       "durationHours": "Duração",
       "pages": "Páginas",
@@ -49,7 +49,7 @@
       "addedWithinDays": "Adicionado",
       "readWithinDays": "Aberto",
       "companion": "Edição vinculada",
-      "inList": "Na lista"
+      "inList": "Minha biblioteca"
     },
     "ops": {
       "is": "é",
@@ -146,20 +146,20 @@
   },
   "podcasts": {
     "title": "Podcasts",
-    "intro": "Siga programas pelo endereço do feed. Novos episódios são baixados sozinhos para sua biblioteca de podcasts.",
+    "intro": "Siga programas pelo endereço do feed. Novos episódios são baixados sozinhos para sua pasta de podcasts.",
     "manage": "Gerenciar podcasts",
     "url": "Endereço do feed",
     "urlPlaceholder": "https://example.com/feed.xml",
-    "library": "Biblioteca",
+    "library": "Pasta de mídia",
     "follow": "Seguir",
     "initial": "Baixar agora os episódios mais recentes:",
-    "noLibrary": "Primeiro adicione uma biblioteca do tipo Podcasts em Administração → Bibliotecas.",
+    "noLibrary": "Primeiro adicione uma pasta de mídia do tipo Podcasts em Administração → Pastas de mídia.",
     "empty": "Você ainda não segue nenhum podcast.",
     "counts": "{downloaded} de {total} baixados",
     "refresh": "Procurar novos episódios",
     "unfollow": "Deixar de seguir",
     "unfollowTitle": "Deixar de seguir este podcast?",
-    "unfollowMessage": "O Plinthio vai parar de procurar novos episódios de \"{title}\". Os episódios baixados continuam na biblioteca.",
+    "unfollowMessage": "O Plinthio vai parar de procurar novos episódios de \"{title}\". Os episódios baixados continuam no servidor.",
     "autoDownload": "Baixar novos episódios automaticamente",
     "downloadAll": "Baixar tudo",
     "downloadAllMessage": "Baixar todos os episódios ainda pendentes? Episódios mais antigos pulados quando você começou a seguir o programa também podem ser incluídos.",
@@ -245,11 +245,11 @@
     "export": "Baixar CSV",
     "chooseFile": "Importar um CSV…",
     "import": "Importar",
-    "previewSummary": "{rows} linhas, {matched} na sua biblioteca: {finished} para marcar como terminados, {rated} avaliações, {wantToRead} para sua lista \"Want to Read\".",
+    "previewSummary": "{rows} linhas, {matched} no servidor: {finished} para marcar como terminados, {rated} avaliações, {wantToRead} para sua lista \"Want to Read\".",
     "doneSummary": "Importado. {matched} de {rows} pareados: {finished} marcados como terminados, {rated} avaliados, {wantToRead} adicionados a \"Want to Read\".",
     "unmatched": {
-      "one": "{count} título não está na sua biblioteca",
-      "other": "{count} títulos não estão na sua biblioteca"
+      "one": "{count} título não está no servidor",
+      "other": "{count} títulos não estão no servidor"
     }
   }
 }

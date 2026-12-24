@@ -27,8 +27,8 @@
   },
   "counts": {
     "folders": {
-      "one": "{count} Ordner",
-      "other": "{count} Ordner"
+      "one": "{count} Bibliothek",
+      "other": "{count} Bibliotheken"
     },
     "series": {
       "one": "{count} Reihe",
@@ -49,8 +49,8 @@
     "alphabeticalShort": "A–Z",
     "diskFolders": "Festplattenordner",
     "diskFoldersShort": "Ordner",
-    "customFolders": "Eigene Ordner",
-    "customFoldersShort": "Eigene"
+    "customFolders": "Meine Bibliotheken",
+    "customFoldersShort": "Bibliotheken"
   },
   "group": {
     "label": "Gruppieren nach"
@@ -112,7 +112,7 @@
   "empty": {
     "title": "Keine Medien gefunden",
     "noMatches": "Keine Treffer – versuch eine andere Suche oder setz die Filter zurück",
-    "noLibrary": "Füge unter Verwaltung → Bibliotheken eine Bibliothek hinzu und scanne deine Ordner, um dein Regal zu füllen",
+    "noLibrary": "Füge unter Verwaltung → Medienordner einen Medienordner hinzu, um dein Regal zu füllen",
     "goToSettings": "Zu den Einstellungen"
   },
   "loadedMore": {
@@ -120,29 +120,30 @@
     "other": "{count} Titel geladen · weitere laden beim Scrollen"
   },
   "customFolders": {
-    "heading": "Eigene Ordner in der App",
-    "newPlaceholder": "Name des neuen Ordners…",
-    "catchAll": "Sammelordner",
-    "delete": "Ordner löschen",
-    "empty": "Dieser Ordner ist leer. Klicke bei einem Titel auf die drei Punkte ({dots}), um ihn hier hinzuzufügen."
+    "heading": "Meine Bibliotheken",
+    "newPlaceholder": "Name der Bibliothek",
+    "catchAll": "Sonstiges",
+    "delete": "Bibliothek löschen",
+    "empty": "Diese Bibliothek ist leer. Tippe bei einem Titel auf die drei Punkte ({dots}), um ihn hier hinzuzufügen.",
+    "notInAny": "In keiner Bibliothek"
   },
   "deleteFolder": {
-    "title": "Eigenen Ordner löschen",
-    "message": "Möchtest du den Ordner „{name}“ wirklich löschen? Die Einträge darin bleiben in deinem Regal.",
-    "confirm": "Ordner löschen"
+    "title": "Bibliothek löschen?",
+    "message": "„{name}“ wird gelöscht. Die Titel darin bleiben in deinem Regal.",
+    "confirm": "Bibliothek löschen"
   },
   "errors": {
-    "createFolder": "Ordner konnte nicht erstellt werden",
-    "deleteFolder": "Ordner konnte nicht gelöscht werden",
+    "createFolder": "Die Bibliothek konnte nicht angelegt werden.",
+    "deleteFolder": "Die Bibliothek konnte nicht gelöscht werden.",
     "removeItem": "Eintrag konnte nicht entfernt werden",
-    "updateFolder": "Ordner konnte nicht aktualisiert werden",
-    "load": "Deine Bibliothek konnte nicht geladen werden."
+    "updateFolder": "Die Bibliothek konnte nicht geändert werden.",
+    "load": "Dein Regal konnte nicht geladen werden."
   },
   "rootFolder": "Stammordner",
   "series": {
     "ariaLabel": "{name} – {units}",
-    "removeFromThisFolder": "{name} aus diesem Ordner entfernen",
-    "removeFromFolder": "Aus Ordner entfernen",
+    "removeFromThisFolder": "{name} aus dieser Bibliothek entfernen",
+    "removeFromFolder": "Aus Bibliothek entfernen",
     "caughtUp": "Auf dem Laufenden",
     "skipped": "{count} übersprungen",
     "doneCount": "{count}/{total} erledigt"
@@ -154,8 +155,8 @@
     "optionsFor": "Optionen für {title}",
     "markInProgress": "Als begonnen markieren",
     "markFinished": "Als abgeschlossen markieren",
-    "addToFolder": "Zu Ordner hinzufügen…",
-    "removeFromFolder": "Aus Ordner entfernen",
+    "addToFolder": "Zu Bibliothek hinzufügen…",
+    "removeFromFolder": "Aus Bibliothek entfernen",
     "bookmarks": "Lesezeichen & Notizen…",
     "removeDownload": "Download entfernen",
     "cancelDownload": "Download abbrechen",
@@ -171,30 +172,30 @@
     "durationMinutes": "{minutes} Min."
   },
   "folderModal": {
-    "title": "Zu Ordner oder Liste hinzufügen",
-    "loading": "Ordner werden geladen…",
-    "loadFailed": "Deine Ordner konnten nicht geladen werden.",
-    "empty": "Noch keine eigenen Ordner. Erstelle unten einen, um deine Medien zu ordnen!",
-    "newFolder": "Neuer eigener Ordner",
-    "placeholder": "z. B. Favoriten, Gute Nacht…",
+    "title": "Zu einer Bibliothek hinzufügen",
+    "loading": "Deine Bibliotheken werden geladen…",
+    "loadFailed": "Deine Bibliotheken konnten nicht geladen werden.",
+    "empty": "Du hast noch keine Bibliotheken. Leg unten eine an.",
+    "newFolder": "Neue Bibliothek",
+    "placeholder": "z. B. Favoriten, Filmabend",
     "adding": "Wird hinzugefügt…"
   },
   "hiding": {
     "series": {
       "confirmTitle": "{name} ausblenden?",
-      "confirmMessage": "Alles aus {name} verschwindet aus deinen Regalen, der Suche und deinen Apps, in allen Bibliotheken, auch später hinzugefügte Titel. Das betrifft nur dein Konto; unter Einstellungen → Ausgeblendet holst du es zurück."
+      "confirmMessage": "Alles aus {name} verschwindet aus deinen Regalen, der Suche und deinen Apps, in allen Medienordnern, auch später hinzugefügte Titel. Das betrifft nur dein Konto; unter Einstellungen → Ausgeblendet holst du es zurück."
     },
     "author": {
       "confirmTitle": "Alles von {name} ausblenden?",
-      "confirmMessage": "Jeder Titel von {name} verschwindet aus deinen Regalen, der Suche und deinen Apps, in allen Bibliotheken, auch später hinzugefügte Titel. Das betrifft nur dein Konto; unter Einstellungen → Ausgeblendet holst du es zurück."
+      "confirmMessage": "Jeder Titel von {name} verschwindet aus deinen Regalen, der Suche und deinen Apps, in allen Medienordnern, auch später hinzugefügte Titel. Das betrifft nur dein Konto; unter Einstellungen → Ausgeblendet holst du es zurück."
     },
     "confirm": "Ausblenden",
     "failed": "Das konnte nicht ausgeblendet werden. Versuch es noch einmal."
   },
   "scope": {
-    "library": "Bibliothek",
-    "collection": "Sammlung",
+    "library": "Medienordner",
+    "collection": "Bibliothek",
     "remove": "Nicht mehr nur {name} zeigen",
-    "collectionMissing": "Diese Sammlung gibt es nicht mehr, oder sie enthält nichts, was du sehen kannst."
+    "collectionMissing": "Diese Bibliothek gibt es nicht mehr, oder sie enthält nichts, was du sehen kannst."
   }
 }

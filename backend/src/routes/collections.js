@@ -49,7 +49,7 @@ router.get('/', handle(async (req, res) => {
   for (const c of collections) c.pinned_home = !!c.pinned_home;
 
   // Card artwork: library items give an id (+ updated_at to version the URL), external a URL.
-  if (type === 'readlist' && collections.length) {
+  if ((type === 'readlist' || type === 'collection') && collections.length) {
     const ids = collections.map((c) => c.id);
     const marks = ids.map(() => '?').join(', ');
     const [items, externals] = await Promise.all([
@@ -84,9 +84,10 @@ router.get('/all-grouped', handle(async (req, res) => {
 
   const db = await getDb();
 
-  // Read lists are excluded: they're browsed on their own, not part of the folder split.
+  // Every library the person fills by hand, so a title in any of them never also lands in the
+  // catch-all group. Smart ones pick their own titles and stay out.
   const collections = await db.all(
-    "SELECT * FROM collections WHERE user_id = ? AND COALESCE(type, 'collection') = 'collection' ORDER BY name ASC",
+    "SELECT * FROM collections WHERE user_id = ? AND COALESCE(type, 'collection') IN ('collection', 'readlist') ORDER BY name ASC",
     [userId]
   );
 
@@ -140,7 +141,7 @@ router.get('/all-grouped', handle(async (req, res) => {
       AND i.id NOT IN (
         SELECT ci.item_id FROM collection_items ci
         JOIN collections c ON ci.collection_id = c.id
-        WHERE c.user_id = ?
+        WHERE c.user_id = ? AND COALESCE(c.type, 'collection') IN ('collection', 'readlist')
       )
       AND NOT EXISTS (
         SELECT 1 FROM item_visibility v
@@ -173,7 +174,7 @@ router.post('/', async (req, res) => {
   const { name, description, type } = req.body;
 
   if (!name || !name.trim()) {
-    return res.status(400).json({ error: 'Folder name is required' });
+    return res.status(400).json({ error: 'A library needs a name' });
   }
   if (type && !['collection', 'readlist', 'smart'].includes(type)) {
     return res.status(400).json({ error: 'Type must be collection, readlist or smart' });
@@ -208,7 +209,7 @@ router.post('/', async (req, res) => {
     const collection = await db.get('SELECT * FROM collections WHERE id = ?', [id]);
     collection.rules = rules;
     collection.pinned_home = !!collection.pinned_home;
-    res.status(201).json({ message: 'Folder created', collection });
+    res.status(201).json({ message: 'Library created', collection });
   } catch (err) {
     serverError(req, res, err);
   }
@@ -270,7 +271,7 @@ router.get('/home', handle(async (req, res) => {
 router.put('/:id', handle(async (req, res) => {
   const db = await getDb();
   const collection = await db.get('SELECT * FROM collections WHERE id = ? AND user_id = ?', [req.params.id, req.user.id]);
-  if (!collection) return sendError(req, res, 'P500', { message: 'Folder or list not found' });
+  if (!collection) return sendError(req, res, 'P500');
 
   const sets = [];
   const params = [];
@@ -286,7 +287,7 @@ router.put('/:id', handle(async (req, res) => {
     params.push(String(req.body.description || '').trim().slice(0, 2000));
   }
   if (req.body.rules !== undefined) {
-    if (collection.type !== 'smart') return sendError(req, res, 'P508', { message: 'Only a smart list has rules' });
+    if (collection.type !== 'smart') return sendError(req, res, 'P508', { message: 'Only a smart library has rules' });
     try {
       sets.push('rules = ?');
       params.push(JSON.stringify(validateRules(req.body.rules)));
@@ -326,7 +327,7 @@ router.get('/:id', handle(async (req, res) => {
   const db = await getDb();
   const collection = await db.get('SELECT * FROM collections WHERE id = ? AND user_id = ?', [id, userId]);
   if (!collection) {
-    return sendError(req, res, 'P500', { message: 'Folder or list not found' });
+    return sendError(req, res, 'P500');
   }
   collection.pinned_home = !!collection.pinned_home;
 
@@ -396,9 +397,9 @@ router.delete('/:id', handle(async (req, res) => {
   const db = await getDb();
   const result = await db.run('DELETE FROM collections WHERE id = ? AND user_id = ?', [id, userId]);
   if (result.changes === 0) {
-    return sendError(req, res, 'P500', { message: 'Folder or list not found' });
+    return sendError(req, res, 'P500');
   }
-  res.json({ message: 'Folder deleted' });
+  res.json({ message: 'Library deleted' });
 }));
 
 router.post('/:id/items', handle(async (req, res) => {
@@ -413,10 +414,10 @@ router.post('/:id/items', handle(async (req, res) => {
   const db = await getDb();
   const collection = await db.get('SELECT id, type, category FROM collections WHERE id = ? AND user_id = ?', [id, userId]);
   if (!collection) {
-    return sendError(req, res, 'P500', { message: 'Folder or list not found' });
+    return sendError(req, res, 'P500');
   }
   if (collection.type === 'smart') {
-    return sendError(req, res, 'P508', { message: 'A smart list picks its own titles: change its rules instead' });
+    return sendError(req, res, 'P508', { message: 'A smart library picks its own titles: change its rules instead' });
   }
 
   // Reject unknown or hidden ids, or they'd sit unseen in collection_items forever.
@@ -433,7 +434,7 @@ router.post('/:id/items', handle(async (req, res) => {
   }
 
   if (collection.category && !LIST_CATEGORIES[collection.category]?.includes(item.media_type)) {
-    return sendError(req, res, 'P501', { message: `This list only holds ${collection.category}` });
+    return sendError(req, res, 'P501', { message: `This library only holds ${collection.category}` });
   }
 
   // New items go at the end of the reading order.
@@ -442,7 +443,7 @@ router.post('/:id/items', handle(async (req, res) => {
       VALUES (?, ?, ?)
     `, [id, itemId, await nextPosition(db, id)]);
 
-  res.json({ message: 'Item added to folder' });
+  res.json({ message: 'Added to library' });
 }));
 
 // Takes the full ordered list and renumbers, so the client sends what it shows.
@@ -461,7 +462,7 @@ router.put('/:id/reorder', handle(async (req, res) => {
   const db = await getDb();
   const collection = await db.get('SELECT id FROM collections WHERE id = ? AND user_id = ?', [id, userId]);
   if (!collection) {
-    return sendError(req, res, 'P500', { message: 'Folder or list not found' });
+    return sendError(req, res, 'P500');
   }
 
   await db.run('BEGIN TRANSACTION');
@@ -490,11 +491,11 @@ router.delete('/:id/items/:itemId', handle(async (req, res) => {
   const db = await getDb();
   const collection = await db.get('SELECT id FROM collections WHERE id = ? AND user_id = ?', [id, userId]);
   if (!collection) {
-    return sendError(req, res, 'P500', { message: 'Folder or list not found' });
+    return sendError(req, res, 'P500');
   }
 
   await db.run('DELETE FROM collection_items WHERE collection_id = ? AND item_id = ?', [id, itemId]);
-  res.json({ message: 'Item removed from folder' });
+  res.json({ message: 'Removed from library' });
 }));
 
 const EXTERNAL_TEXT_LIMITS = { title: 300, subtitle: 300, author: 300, releaseDate: 40, overview: 4000, coverUrl: 1000 };
@@ -527,7 +528,7 @@ router.post('/:id/external', handle(async (req, res) => {
     return sendError(req, res, 'P500');
   }
   if (collection.category && !LIST_CATEGORIES[collection.category]?.includes(mediaType)) {
-    return sendError(req, res, 'P501', { message: `This list only holds ${collection.category}` });
+    return sendError(req, res, 'P501', { message: `This library only holds ${collection.category}` });
   }
 
   const entryId = crypto.randomUUID();
@@ -549,7 +550,7 @@ router.post('/:id/external', handle(async (req, res) => {
   if (result.changes === 0) {
     return sendError(req, res, 'P502');
   }
-  res.status(201).json({ message: 'Added to list', id: entryId });
+  res.status(201).json({ message: 'Added to library', id: entryId });
 }));
 
 router.delete('/:id/external/:entryId', handle(async (req, res) => {
@@ -563,7 +564,7 @@ router.delete('/:id/external/:entryId', handle(async (req, res) => {
   }
 
   await db.run('DELETE FROM list_external_entries WHERE collection_id = ? AND id = ?', [id, entryId]);
-  res.json({ message: 'Removed from list' });
+  res.json({ message: 'Removed from library' });
 }));
 
 // Library items and external titles share one position space per list.

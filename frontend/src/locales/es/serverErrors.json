@@ -145,19 +145,19 @@
       "fix": "En Ajustes → Sincronización e historial → Kobo, vuelve a añadir el dispositivo y copia su nueva dirección en el ajuste `api_endpoint` del Kobo."
     },
     "P200": {
-      "title": "No se encuentra la carpeta de la biblioteca",
-      "message": "No se encuentra la carpeta de la biblioteca",
-      "meaning": "La carpeta a la que apunta una biblioteca no existe dentro del servidor (o del contenedor).",
-      "fix": "En Docker, tu contenido se monta en /media, así que las rutas de las bibliotecas son como /media/Movies. Comprueba que MEDIA_DIR en docker/.env apunta a la carpeta correcta del host."
+      "title": "No se encuentra la carpeta multimedia",
+      "message": "No se encuentra la carpeta multimedia",
+      "meaning": "La ruta de la carpeta multimedia no existe dentro del servidor (o del contenedor).",
+      "fix": "En Docker, tu contenido se monta en /media, así que las rutas de las carpetas multimedia son como /media/Movies. Comprueba que MEDIA_DIR en docker/.env apunta a la carpeta correcta del host."
     },
     "P201": {
-      "title": "No se puede leer la carpeta de la biblioteca (error de E/S)",
+      "title": "No se puede leer la carpeta multimedia (error de E/S)",
       "message": "No se pudo leer la carpeta de contenido (error de E/S)",
       "meaning": "La lectura de la carpeta falló con EIO. Casi siempre es porque la unidad se desconectó o se volvió a montar, y quedó un montaje obsoleto. Una unidad USB que se vuelve a montar puede aparecer en una ruta nueva, como /media/you/Drive1.",
       "fix": "Comprueba que la unidad está conectada y montada (`mount | grep media`). Haz que MEDIA_DIR apunte a su ruta de montaje actual y vuelve a crear el contenedor. Montar la unidad por UUID en /etc/fstab mantiene la ruta estable."
     },
     "P202": {
-      "title": "Permiso denegado en la carpeta de la biblioteca",
+      "title": "Permiso denegado en la carpeta multimedia",
       "message": "El servidor no tiene permiso para leer esa carpeta",
       "meaning": "La carpeta existe, pero el proceso de Plinthio no puede leerla (EACCES).",
       "fix": "Da al usuario del contenedor permiso de lectura sobre la carpeta de contenido, por ejemplo con `chmod -R o+rX` en la carpeta del host o ajustando PUID/PGID."
@@ -165,7 +165,7 @@
     "P203": {
       "title": "No es una carpeta",
       "message": "Esa ruta no es una carpeta",
-      "meaning": "La ruta de la biblioteca apunta a un archivo, no a un directorio.",
+      "meaning": "La ruta de la carpeta multimedia apunta a un archivo, no a un directorio.",
       "fix": "Elige la carpeta que contiene tu contenido."
     },
     "P204": {
@@ -182,21 +182,21 @@
     },
     "P206": {
       "title": "Ya sigues ese podcast",
-      "message": "Esta biblioteca ya sigue ese podcast",
-      "meaning": "La dirección del feed ya está en esta biblioteca de podcasts.",
-      "fix": "Abre el podcast en la biblioteca. Para empezar de cero, deja de seguirlo primero."
+      "message": "Esta carpeta multimedia ya sigue ese podcast",
+      "meaning": "La dirección del feed ya está en esta carpeta de podcasts.",
+      "fix": "Abre el podcast desde tu estantería. Para empezar de cero, deja de seguirlo primero."
     },
     "P300": {
       "title": "Contenido no encontrado",
       "message": "Contenido no encontrado",
       "meaning": "No existe ningún elemento con ese id, o un administrador o el control parental lo ocultan para esta cuenta.",
-      "fix": "Actualiza la biblioteca. Puede que un nuevo escaneo haya sustituido el elemento."
+      "fix": "Actualiza la página. Puede que un nuevo escaneo haya sustituido el elemento."
     },
     "P301": {
       "title": "Falta el archivo",
       "message": "El archivo no está en el disco",
-      "meaning": "El elemento está en la biblioteca, pero su archivo ya no está. Se movió, se renombró o se eliminó, o la unidad no está montada.",
-      "fix": "Comprueba que la unidad está montada y vuelve a escanear la biblioteca."
+      "meaning": "El elemento está en el servidor, pero su archivo ya no está. Se movió, se renombró o se eliminó, o la unidad no está montada.",
+      "fix": "Comprueba que la unidad está montada y vuelve a escanear la carpeta multimedia."
     },
     "P302": {
       "title": "No se puede leer el archivo",
@@ -310,7 +310,7 @@
       "title": "Límite de solicitudes del proveedor",
       "message": "El proveedor de metadatos está limitando las solicitudes de este servidor. Espera un momento y vuelve a intentarlo.",
       "meaning": "El proveedor rechaza solicitudes porque se enviaron demasiadas.",
-      "fix": "Espera un minuto. Buscar coincidencias en lote en bibliotecas grandes puede provocarlo."
+      "fix": "Espera un minuto. Buscar coincidencias en lote para muchos títulos puede provocarlo."
     },
     "P403": {
       "title": "No se puede conectar con el proveedor",
@@ -343,21 +343,21 @@
       "fix": "Vuelve a cargar el título para ver los detalles actuales y haz tu cambio de nuevo."
     },
     "P500": {
-      "title": "Lista no encontrada",
-      "message": "Lista no encontrada",
-      "meaning": "La lista o carpeta no existe o es de otra persona.",
-      "fix": "Actualiza la página Listas."
+      "title": "Biblioteca no encontrada",
+      "message": "Esa biblioteca ya no existe",
+      "meaning": "La biblioteca no existe o pertenece a otra persona.",
+      "fix": "Actualiza la página Bibliotecas."
     },
     "P501": {
-      "title": "Tipo de título incorrecto para esta lista",
-      "message": "Ese tipo de título no puede ir en esta lista",
-      "meaning": "Cada lista tiene una categoría: Películas, Series, Anime, Leer o Escuchar.",
-      "fix": "Añádelo a una lista de la categoría correspondiente."
+      "title": "Tipo de título incorrecto para esta biblioteca",
+      "message": "Ese tipo de título no puede ir en esta biblioteca",
+      "meaning": "Una biblioteca creada en Películas, Series, Anime, Leer o Escuchar solo admite ese tipo de título.",
+      "fix": "Añádelo a una biblioteca de la categoría correspondiente o a una biblioteca mixta."
     },
     "P502": {
-      "title": "Ya está en la lista",
-      "message": "Ese título ya está en esta lista",
-      "meaning": "El título ya se había añadido a esta lista.",
+      "title": "Ya está en esta biblioteca",
+      "message": "Ese título ya está en esta biblioteca",
+      "meaning": "El título ya se había añadido a esta biblioteca.",
       "fix": "No hay nada que hacer."
     },
     "P503": {
@@ -367,10 +367,10 @@
       "fix": "Su estado aparece en la página Solicitudes."
     },
     "P504": {
-      "title": "Ya está en la biblioteca",
-      "message": "Ese título ya se ha añadido a la biblioteca",
+      "title": "Ya está en el servidor",
+      "message": "Ese título ya se ha añadido al servidor",
       "meaning": "Se aceptó una solicitud de este título y se marcó como añadido.",
-      "fix": "Búscalo en la biblioteca."
+      "fix": "Búscalo en la estantería."
     },
     "P505": {
       "title": "La solicitud ya no se puede retirar",
@@ -391,8 +391,8 @@
       "fix": "Revisa la dirección y la clave de API en Administración → Funciones → Solicitudes. La dirección debe ser una a la que llegue el propio servidor de Plinthio: dentro de Docker, `localhost` es el contenedor de Plinthio, no la máquina donde se ejecuta."
     },
     "P508": {
-      "title": "Reglas de la lista inteligente no válidas",
-      "message": "Las reglas de la lista inteligente no son válidas",
+      "title": "Reglas de la biblioteca inteligente no válidas",
+      "message": "Las reglas de la biblioteca inteligente no son válidas",
       "meaning": "Una regla nombra un campo o una comparación que Plinthio no conoce, o tiene un valor que falta o está fuera de rango. El mensaje indica qué regla.",
       "fix": "Corrige la regla indicada en el mensaje. Si la envió la aplicación web, recarga la página por si hay una versión antigua en caché."
     },
@@ -564,23 +564,20 @@
     "keyNameIsRequired": "Se requiere un nombre para la clave",
     "apiKeyGeneratedSuccessfully": "Clave de API generada",
     "apiKeyRevoked": "Clave de API revocada",
-    "libraryNotFound": "Biblioteca no encontrada",
-    "libraryCreatedAndScanningStarted": "Biblioteca creada; el escaneo ha empezado",
-    "libraryDeletedSuccessfully": "Biblioteca eliminada",
+    "libraryNotFound": "No se encuentra la carpeta multimedia",
+    "libraryCreatedAndScanningStarted": "Carpeta multimedia añadida; el escaneo ha empezado",
+    "libraryDeletedSuccessfully": "Carpeta multimedia eliminada",
     "markedAllVolumesAsRead": "Todos los tomos marcados como leídos",
     "markedAllVolumesAsUnread": "Todos los tomos marcados como no leídos",
     "itemHiddenFromShelf": "Elemento ocultado del estante",
     "itemRestoredToShelf": "Elemento devuelto al estante",
     "seriesSettingsSaved": "Ajustes de la serie guardados",
-    "folderNameIsRequired": "Se requiere un nombre para la carpeta",
-    "folderCreated": "Carpeta creada",
-    "folderOrListNotFound": "Carpeta o lista no encontrada",
-    "folderDeleted": "Carpeta eliminada",
-    "itemAddedToFolder": "Elemento añadido a la carpeta",
+    "libraryNeedsAName": "La biblioteca necesita un nombre",
+    "libraryCreated": "Biblioteca creada",
+    "libraryDeleted": "Biblioteca eliminada",
+    "addedToLibrary": "Añadido a la biblioteca",
+    "removedFromLibrary": "Quitado de la biblioteca",
     "readingOrderSaved": "Orden de lectura guardado",
-    "itemRemovedFromFolder": "Elemento quitado de la carpeta",
-    "addedToList": "Añadido a la lista",
-    "removedFromList": "Quitado de la lista",
     "noValidItemIds": "No hay ids de elementos válidos",
     "progressSaved": "Progreso guardado",
     "unknownHardwareAccelerationPreference": "Preferencia de aceleración por hardware desconocida",

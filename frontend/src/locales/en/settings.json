@@ -11,7 +11,7 @@
     "devices": { "label": "Devices", "desc": "Where you're signed in, linking a TV" },
     "appearance": { "label": "Appearance", "desc": "Light or dark, colours, navigation, text size, language" },
     "shelves": { "label": "Shelves", "desc": "Media types, start page, home rows, views" },
-    "hidden": { "label": "Hidden", "desc": "Libraries, series, authors and titles you've hidden" },
+    "hidden": { "label": "Hidden", "desc": "Media folders, series, authors and titles you've hidden" },
     "recap": { "label": "Stats", "desc": "Charts of what you've played, and your yearly Recap" },
     "activity": { "label": "Sign-ins & history", "desc": "Your recent sign-ins and what you opened" },
     "apps": { "label": "Apps & API keys", "desc": "Mihon, KOReader, OPDS, scripts" },
@@ -135,14 +135,14 @@
         "alphabetical": { "label": "Alphabetical", "desc": "Always on. Every series and title A–Z." },
         "creator": { "label": "Creator", "desc": "Grouped by author, director or studio." },
         "diskFolders": { "label": "Disk folders", "desc": "The folders on the server." },
-        "customFolders": { "label": "Custom folders", "desc": "Your own in-app folders, with an Unorganized catch-all." }
+        "customFolders": { "label": "My libraries", "desc": "Your own libraries, with a catch-all for titles in none of them." }
       }
     }
   },
   "hidden": {
     "series": {
       "title": "Hidden series",
-      "desc": "Series you've hidden, in every library unless it says otherwise. New titles in them stay hidden.",
+      "desc": "Series you've hidden, in every media folder unless it says otherwise. New titles in them stay hidden.",
       "empty": "No hidden series. Hide one from its card or page."
     },
     "authors": {
@@ -155,17 +155,17 @@
       "other": "{count} titles"
     },
     "onlyIn": "Only in {library}",
-    "allLibraries": "All libraries",
+    "allLibraries": "All media folders",
     "title": "Hidden",
     "description": "What you'd rather not see. Only your account changes, and anything can come back any time.",
     "libraries": {
-      "title": "Libraries",
-      "desc": "Switch a library off and nothing from it shows up for you: not on your shelves, in search, or in your reading and sync apps.",
-      "none": "No libraries yet."
+      "title": "Media folders",
+      "desc": "Switch a media folder off and nothing from it shows up for you: not on your shelves, in search, or in your reading and sync apps.",
+      "none": "No media folders yet."
     },
     "kids": {
       "label": "Kids content",
-      "desc": "Kids libraries, and any title your admin added to Kids Mode."
+      "desc": "Kids media folders, and any title your admin added to Kids Mode."
     },
     "titles": {
       "title": "Hidden titles",

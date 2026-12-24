@@ -240,7 +240,7 @@
     "titles": "Tytuły",
     "people": "Osoby",
     "lastPlayed": "Ostatnio odtwarzane",
-    "notInLibrary": "Nie ma już w bibliotece",
+    "notInLibrary": "Nie ma już na serwerze",
     "empty": "Nic nie pasuje w tym okresie.",
     "showing": "{from}–{to} z {total}"
   },

@@ -6,15 +6,15 @@ Roles are enforced by the server on every request, not only hidden in the app.
 
 | | Viewer | Editor | Admin |
 | --- | :-: | :-: | :-: |
-| Read, watch, listen; progress, bookmarks, ratings, lists, custom folders | ✓ | ✓ | ✓ |
+| Read, watch, listen; progress, bookmarks, ratings, your own libraries | ✓ | ✓ | ✓ |
 | Request titles; join watch parties (and start one, when parties are on) | ✓ | ✓ | ✓ |
-| Hide titles, whole libraries and kids content from their own shelves | ✓ | ✓ | ✓ |
+| Hide titles, whole media folders and kids content from their own shelves | ✓ | ✓ | ✓ |
 | API keys and reading apps for themselves | ✓ | ✓ | ✓ |
 | Edit metadata, upload covers, series settings (name, reading direction, age rating) | | ✓ | ✓ |
 | Add series and titles to Kids Mode (the **Kids** button on title pages) | | ✓ | ✓ |
 | Review the request queue | | ✓ | ✓ |
 | Set intro/credits markers (API) | | ✓ | ✓ |
-| The Admin panel: libraries, scans, health, users, logs, stats, activity, server settings, backups | | | ✓ |
+| The Admin panel: media folders, scans, health, users, logs, stats, activity, server settings, backups | | | ✓ |
 | Hide a title from everyone (API) | | | ✓ |
 
 The first account, made in the setup wizard, is an admin. Admins add everyone else in
@@ -31,7 +31,7 @@ sees **unrated** titles.
 
 - A title's rating is its own, if it has one, otherwise its series' rating (set in the
   series settings, or read from `ComicInfo.xml`'s `AgeRating`).
-- The limit applies everywhere: shelves, search, Continue, lists, direct links, file and
+- The limit applies everywhere: shelves, search, Continue, libraries, direct links, file and
   page URLs, watch parties, OPDS, Mihon and KOReader.
 - **Admin → Health → Unrated** lists titles with no rating, which matters when accounts
   hide unrated titles.
@@ -44,7 +44,7 @@ A **Kids account** sees only what an admin or editor has made kids-safe. Everyth
 disappears, as if it weren't on the server.
 
 1. Make titles kids-safe, either:
-   - a whole library: switch it on in **Admin → Kids Mode**, or
+   - a whole media folder: switch it on in **Admin → Kids Mode**, or
    - a series or single title: **Kids** on its page (editors and admins). A series is added
      whole, including volumes or episodes added later.
 
@@ -56,16 +56,17 @@ Rules:
 
 - Admin and editor accounts can't be kids accounts (an editor could add titles to Kids Mode
   for itself), and you can't make your own account one.
-- A kids account sees only the libraries it can see something in, can't search for titles
-  outside the library (requests, lists), and gets no answer about series it can't see. The
-  same goes for libraries and series wholly above an account's content limit.
+- A kids account sees only the media folders it can see something in, can't search for
+  titles that aren't on the server (requests, libraries), and gets no answer about series it
+  can't see. The same goes for media folders and series wholly above an account's content
+  limit.
 - A content limit still applies on top, so a Teen-rated series added to Kids Mode is still
   hidden from a kids account limited to Everyone.
 - Like content limits, it applies everywhere: shelves, search, direct links, files, watch
   parties (a kids account can't join, or be moved to, something outside it) and the reading
   apps.
 
-## Hiding titles and libraries
+## Hiding titles and media folders
 
 - **Anyone** can hide a title from their own shelves: the ⋯ menu on its card → Hide.
   **Settings → Hidden** brings it back.
@@ -73,24 +74,24 @@ Rules:
   **Hide Series** or **Hide Author**, or the same buttons on a title or series page. For TV it's
   **Hide Show** / **Hide Creator**, for anime **Hide Anime** / **Hide Studio**, and for movies
   **Hide Collection** / **Hide Director**. It covers
-  every library (a series hidden in Books is hidden in Audiobooks too) and titles added later.
+  every media folder (a series hidden in Books is hidden in Audiobooks too) and titles added later.
   Names match whatever the capitalisation. An author is matched by the author field exactly,
   so a book credited to two people together isn't hidden by hiding one of them.
   **Settings → Hidden** lists them with how many titles each hides, and brings them back.
-- **Anyone** can hide whole libraries from themselves in **Settings → Hidden**: one switch
-  per library. Someone who only wants films switches off everything but Movies; someone
+- **Anyone** can hide whole media folders from themselves in **Settings → Hidden**: one
+  switch per media folder. Someone who only wants films switches off everything but Movies; someone
   else keeps Movies and Shows. It changes only their own account.
-- The same page has a **Kids content** switch, which hides kids-safe libraries and every
+- The same page has a **Kids content** switch, which hides kids-safe media folders and every
   series or title added to Kids Mode, wherever it lives. A kids account ignores it, since
   kids content is all it sees.
 - **An admin** can hide a title from everyone. There's no button for this yet; use the API:
   `POST /api/items/<id>/hide` with `{"global": true}`, and undo it with
   `POST /api/items/<id>/unhide` with `{"global": true}`.
 
-A hidden title, series or author, or anything in a hidden library, is also left out of search, Continue, lists
+A hidden title, series or author, or anything in a hidden media folder, is also left out of search, Continue, libraries
 and the reading apps, and refused when opened by direct link.
 
-Hiding is a personal choice, not a restriction: the person can switch a library back on
+Hiding is a personal choice, not a restriction: the person can switch a media folder back on
 whenever they like. To keep content from someone, use a content limit or Kids Mode.
 
 ## Expiring accounts

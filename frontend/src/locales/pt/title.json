@@ -84,7 +84,7 @@
     "pages": "Páginas",
     "format": "Formato",
     "fileSize": "Tamanho do arquivo",
-    "library": "Biblioteca",
+    "library": "Pasta de mídia",
     "lastOpened": "Aberto por último",
     "totalLength": "Duração total",
     "totalPages": "Total de páginas",
@@ -232,7 +232,9 @@
     "convertedTitle": "Uma cópia que é reproduzida em todos os dispositivos está pronta",
     "convertAll": "Converter tudo",
     "convertAllTitle": "Converter todos os vídeos daqui que não são reproduzidos em todos os dispositivos",
-    "convertAllStarted": "Verificando os vídeos daqui ({count}). Os que não são reproduzidos em todos os dispositivos são convertidos em segundo plano, um por vez. Administração → Reprodução mostra a fila."
+    "convertAllStarted": "Verificando os vídeos daqui ({count}). Os que não são reproduzidos em todos os dispositivos são convertidos em segundo plano, um por vez. Administração → Reprodução mostra a fila.",
+    "addToLibrary": "À biblioteca",
+    "addToLibraryTitle": "Pôr este título em uma das suas bibliotecas"
   },
   "offload": {
     "targetTitle": "\"{title}\"",
@@ -245,7 +247,7 @@
     "confirmButton": "Manter no histórico"
   },
   "kids": {
-    "viaLibrary": "A biblioteca inteira está no modo infantil (altere em Administração → Modo infantil)",
+    "viaLibrary": "A pasta de mídia inteira está no modo infantil (altere em Administração → Modo infantil)",
     "viaSeries": "A série está no modo infantil — altere na página da série",
     "allowed": "Contas infantis podem ver isto — clique para remover do modo infantil",
     "allow": "Permitir que contas do modo infantil vejam isto"
@@ -267,7 +269,7 @@
   },
   "availability": {
     "notOnServer": "Não está neste servidor",
-    "notInLibrary": "Não está na biblioteca",
+    "notInLibrary": "Não está no servidor",
     "offloadedOn": "Removido do servidor em {date} para liberar espaço. Seu histórico é mantido; ele volta se o arquivo voltar.",
     "offloaded": "Removido do servidor para liberar espaço. Seu histórico é mantido; ele volta se o arquivo voltar."
   },

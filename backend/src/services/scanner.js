@@ -52,7 +52,7 @@ export async function scanLibrary(libraryId) {
 
     logger.info('scan', `Starting scan for library "${library.name}" (${library.type})`, { path: library.path });
     if (!fs.existsSync(library.path)) {
-      throw new PlinthioError('P200', `Library folder for "${library.name}" does not exist: ${library.path}`);
+      throw new PlinthioError('P200', `Media folder "${library.name}" does not exist: ${library.path}`);
     }
     // walkDirectory skips unreadable folders, so check the root explicitly or an unreadable
     // drive would look like an empty library.
@@ -74,8 +74,8 @@ export async function scanLibrary(libraryId) {
     logger.info('scan', `Discovered ${files.length} candidate media files in "${library.name}"`);
     if (skippedLinks.count > 0) {
       logger.warn('scan',
-        `Skipped ${skippedLinks.count} symlink(s) in "${library.name}" that point outside every library folder. ` +
-        'If they lead to media you keep elsewhere on purpose, add that folder as a library or list it in SYMLINK_ALLOWED_ROOTS.');
+        `Skipped ${skippedLinks.count} symlink(s) in "${library.name}" that point outside every media folder. ` +
+        'If they lead to media you keep elsewhere on purpose, add that folder as a media folder or list it in SYMLINK_ALLOWED_ROOTS.');
     }
 
     // Extras (trailers etc.) are catalogued but kept off the shelf.
@@ -91,7 +91,7 @@ export async function scanLibrary(libraryId) {
         'P201',
         `"${library.name}" folder is empty but the catalog has ${dbItemsBefore.length} item(s) — ` +
         (skippedLinks.count > 0
-          ? `${skippedLinks.count} symlink(s) in it point outside every library folder and were skipped (see SYMLINK_ALLOWED_ROOTS). `
+          ? `${skippedLinks.count} symlink(s) in it point outside every media folder and were skipped (see SYMLINK_ALLOWED_ROOTS). `
           : 'is the drive mounted? ') +
         'Scan skipped so nothing was removed.'
       );

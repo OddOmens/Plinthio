@@ -1,6 +1,6 @@
 {
   "title": "Anfragen",
-  "intro": "Wünsch dir Filme, Serien, Anime, Bücher und Hörbücher, die die Bibliothek noch nicht hat.",
+  "intro": "Wünsch dir Filme, Serien, Anime, Bücher und Hörbücher, die der Server noch nicht hat.",
   "newRequest": "Neue Anfrage",
   "request": "Anfragen",
   "mine": "Meine Anfragen",
@@ -9,7 +9,7 @@
   "allStatuses": "Alle Status",
   "emptyReview": "Keine Anfragen zu prüfen",
   "emptyMine": "Du hast noch nichts angefragt",
-  "emptyMineHint": "Suche oben oder nutze den Button „Anfragen“ bei einem Titel in einer deiner Listen.",
+  "emptyMineHint": "Suche oben oder nutze den Button „Anfragen“ bei einem Titel in einer deiner Bibliotheken.",
   "requestedBy": "Angefragt von {name}",
   "deletedUser": "gelöschter Benutzer",
   "quotedNote": "„{note}“",
@@ -68,6 +68,6 @@
   },
   "auto": {
     "accepted": "Automatisch angenommen",
-    "added": "Als hinzugefügt markiert, als der Titel in der Bibliothek ankam"
+    "added": "Als hinzugefügt markiert, als der Titel auf dem Server ankam"
   }
 }

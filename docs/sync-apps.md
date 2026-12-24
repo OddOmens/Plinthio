@@ -34,9 +34,9 @@ answers the parts of Komga's API that the extension and Mihon's Komga tracker us
 
 - Your comic, manga and PDF series, with covers, descriptions, genres, tags, authors,
   status and reading direction.
-- **Latest** is sorted by last change. Search, and filters for library, status, genre,
-  tag, publisher, author and read status, all work.
-- The extension's **Books** mode lists single volumes. Plinthio's **Lists** aren't offered as
+- **Latest** is sorted by last change. Search, and filters for library (each media folder
+  is one), status, genre, tag, publisher, author and read status, all work.
+- The extension's **Books** mode lists single volumes. Plinthio's **Libraries** aren't offered as
   Komga read lists or collections; those filters are empty.
 - Pages stream one by one. PDFs arrive as images rendered by the server.
 - EPUBs aren't offered, because the Komga extension can't read them. Use KOReader or the web
@@ -122,11 +122,11 @@ progress goes both ways. No Kobo account or cable is needed after setup.
    `[OneStoreServices]` section, set `api_endpoint=` to that address.
 3. Eject the Kobo and tap **Sync**.
 
-By default every EPUB you can see is sent; choose a list or smart list under **Books to
-send** to send only those. MOBI, AZW3 and FB2 books are sent too when the server has
-Calibre's `ebook-convert`. **Send everything again** makes the next sync start over.
-Removing a book on the Kobo takes it off that device's list. Removing the device here stops
-it syncing. The Kobo store isn't available on a Kobo pointed at Plinthio.
+By default every EPUB you can see is sent; choose one of your libraries (a smart library
+works too) under **Books to send** to send only those. MOBI, AZW3 and FB2 books are sent
+too when the server has Calibre's `ebook-convert`. **Send everything again** makes the next
+sync start over. Removing a book on the Kobo takes it off that device's list. Removing the
+device here stops it syncing. The Kobo store isn't available on a Kobo pointed at Plinthio.
 
 ## Hardcover, Goodreads and StoryGraph
 
@@ -150,7 +150,7 @@ above.
 | Symptom | Likely cause |
 | --- | --- |
 | Mihon "HTTP 401" | Wrong username or key, or the key was deleted. Make a new key |
-| Mihon shows nothing | The account can't see any comic, manga or PDF libraries (check content limits and Kids Mode), or the address has `/api` on the end |
+| Mihon shows nothing | The account can't see any comic, manga or PDF media folders (check content limits and Kids Mode), or the address has `/api` on the end |
 | Mihon tracking doesn't update Plinthio | Tracking → Komga isn't on, or the series isn't linked. Tracking only records finished chapters |
 | KOReader "Unauthorized" | The key was made before 1.0.0, you chose Register, or the username is wrong |
 | KOReader syncs between devices but Plinthio's progress doesn't move | The file on the e-reader differs from the one in the library. Download it from Plinthio so the fingerprint matches |

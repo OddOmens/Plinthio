@@ -61,7 +61,7 @@
     "title": "タイトルの整理とマッチング",
     "description": "ファイル名からリリースタグを取り除き、ポスター、あらすじ、キャスト、公開日を TMDB から取得します。",
     "filters": {
-      "allLibraries": "すべてのライブラリ",
+      "allLibraries": "すべてのメディアフォルダ",
       "allMediaTypes": "すべてのメディアの種類",
       "needsCleanup": "整理が必要",
       "searchPlaceholder": "タイトル・ファイル名で絞り込み",
@@ -119,7 +119,7 @@
       "noSynopsis": "あらすじなし",
       "noDate": "日付なし",
       "ignored": "無視中",
-      "ignoredByLibrary": "ライブラリ全体で無視しています（管理 → メタデータ → ホームビデオ）",
+      "ignoredByLibrary": "メディアフォルダ全体で無視しています（管理 → メタデータ → ホームビデオ）",
       "chosen": "選択済み",
       "chosenHint": "アップロードまたは手動で選択：スキャンや照合でもこのポスターは変わりません",
       "locked": {

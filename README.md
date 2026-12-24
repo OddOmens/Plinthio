@@ -90,7 +90,7 @@ troubleshooting and the API in depth.
 ### 🎧 Audiobooks
 * `.m4b` `.mp3` `.m4a` `.flac` `.aac` `.ogg`, chapters, per-book speed (0.5–4×), sleep timer (including end of chapter, with fade-out), lock-screen controls.
 * **Up Next** queue, and **chapter fixing**: type chapters in, or take Audible's.
-* **Podcasts:** follow a show by its feed, and new episodes download into a podcasts library.
+* **Podcasts:** follow a show by its feed, and new episodes download into a podcasts media folder.
 
 ### 🎬 Movies, shows and anime
 * **Direct play** whenever the browser can (including HEVC on Chrome, Edge and Safari), **direct stream** (video copied, audio converted) for MKV and surround audio, and **transcoding** only when needed — on Intel QuickSync/VAAPI, NVIDIA NVENC, AMD AMF or Apple VideoToolbox when available. HLS with real seeking, adaptive quality, audio track switching, embedded and sidecar subtitles.
@@ -100,11 +100,11 @@ troubleshooting and the API in depth.
 * **Live TV** (off by default): live channels with a programme guide, from public lists or your own M3U playlists, with easy filters by category, language, country and stream host. You choose which channels to add and are responsible for having the right to watch them.
 
 ### 🗂️ Library
-* One shelf model for every type: **Alphabetical**, **Creator**, **Disk Folders** and **Custom Folders**, always one card per series; every title opens a detail page first.
+* One shelf model for every type: **Alphabetical**, **Creator**, **Disk Folders** and **My libraries**, always one card per series; every title opens a detail page first.
 * Automatic scanning (schedule + file watcher), moved-file detection, and **missing files kept** (hidden, progress intact) until an admin removes them.
-* Metadata from MangaDex, Google Books, Open Library and TMDB, single or in bulk; cover uploads; **Library Health** checks.
-* **Smart lists** that fill themselves from rules (unread fantasy under 10 hours, recently added manga…), and any list can be a row on Home.
-* **Lists** mixing library titles and anything found on TMDB/MangaDex/Google Books/Open Library; **requests** with a review queue; **ratings** (yours, the server's, TMDB's).
+* Metadata from MangaDex, Google Books, Open Library and TMDB, single or in bulk; cover uploads; health checks for missing files, duplicates and more.
+* **Smart libraries** that fill themselves from rules (unread fantasy under 10 hours, recently added manga…), and any library can be a row on Home.
+* Your own **libraries** ("Movies to binge", "Date night shows") mixing titles from the server and anything found on TMDB/MangaDex/Google Books/Open Library; **requests** with a review queue; **ratings** (yours, the server's, TMDB's).
 
 ### 👪 Accounts
 * Admin / editor / viewer roles, enforced server-side. Content limits (Everyone/Teen/Mature, unrated on or off), **Kids Mode** (only what's been made kids-safe), expiring guest accounts, activity and sign-in history.
@@ -137,7 +137,7 @@ A factual summary; details in [docs/accounts-and-access.md](docs/accounts-and-ac
 * **Media URLs** carry a separate 24-hour media-only token, never the session token.
 * **API keys:** shown once; stored as SHA-256 (KOReader's protocol sends an MD5 of the key; only a hash of that is kept). Apps sign in with a key, never your password. Making one needs your password, and a key can't change the password, two-factor or other keys.
 * **Roles, content limits and Kids Mode** are enforced on every request, including direct file and page URLs, watch parties and the sync APIs.
-* **Path checks:** file-serving routes verify the resolved path is inside its library.
+* **Path checks:** file-serving routes verify the resolved path is inside its media folder.
 * **Rate limits:** 10 failed sign-ins / 15 min per address, 10 wrong two-factor codes / 15 min per account, 600 API requests / min, 1200 media requests / min, 6 backups / 15 min.
 * **Headers:** Helmet, with a Content-Security-Policy on by default (`CSP=report-only` or `off` to diagnose).
 * **Other websites:** no cross-origin access to the API unless `CORS_ORIGIN` names a site.

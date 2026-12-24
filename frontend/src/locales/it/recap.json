@@ -218,7 +218,7 @@
     "titles": "Titoli",
     "people": "Persone",
     "lastPlayed": "Ultima riproduzione",
-    "notInLibrary": "Non più nella libreria",
+    "notInLibrary": "Non più sul server",
     "empty": "Nessun risultato in questo periodo.",
     "showing": "{from}–{to} di {total}"
   },

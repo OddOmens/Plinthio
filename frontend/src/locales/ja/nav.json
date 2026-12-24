@@ -1,7 +1,7 @@
 {
-  "lists": "リスト",
+  "lists": "ライブラリ",
   "liveTv": "ライブTV",
-  "searchLibrary": "ライブラリを検索",
+  "searchLibrary": "タイトルを検索",
   "searchEverything": "タイトル、著者、シリーズを検索",
   "clearSearch": "検索をクリア",
   "openMenu": "メニューを開く",
@@ -39,6 +39,6 @@
     "dismissTitle": "次のバージョンまで表示しない",
     "where": "Plinthioを実行しているマシンの、{file}があるフォルダで：",
     "backup": "新しいバージョンが起動する前に、データベースは自動的に{folder}にバックアップされます。",
-    "appHow": "リリースページから新しい Plinthio Server をダウンロードし、このアプリに上書きインストールしてください。ライブラリと設定はそのまま残ります。"
+    "appHow": "リリースページから新しい Plinthio Server をダウンロードし、このアプリに上書きインストールしてください。アカウント、進行状況、設定はそのまま残ります。"
   }
 }

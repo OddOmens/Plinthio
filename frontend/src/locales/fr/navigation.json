@@ -1,12 +1,9 @@
 {
   "sections": {
     "browse": "Parcourir",
-    "libraries": "Bibliothèques",
-    "lists": "Listes",
-    "collections": "Collections",
-    "you": "Vous"
+    "libraries": "Mes bibliothèques"
   },
-  "sidebarLabel": "Navigation de la bibliothèque",
+  "sidebarLabel": "Navigation principale",
   "topbarLabel": "Types de médias",
   "menu": "Menu",
   "more": "Plus",
@@ -16,7 +13,7 @@
     "desc": "Choisissez ce qu’affiche la barre latérale et dans quel ordre, et les onglets que garde la barre du haut.",
     "adminDesc": "La navigation de départ pour tout le monde. Chacun peut configurer la sienne, sauf si vous le désactivez.",
     "sectionsTitle": "Sections de la barre latérale",
-    "sectionsDesc": "Affichées dans cet ordre dans la barre latérale et le menu sur téléphone. Les sections vides sont masquées.",
+    "sectionsDesc": "Affichées dans cet ordre dans la barre latérale et le menu du téléphone.",
     "topbarTitle": "Onglets de la barre du haut",
     "topbarDesc": "Les onglets qui ne tiennent pas passent dans Plus.",
     "moveUp": "Monter {section}",
@@ -28,11 +25,38 @@
     "reset": "Revenir à la valeur par défaut",
     "loadError": "Impossible de charger les réglages de navigation.",
     "sectionDescs": {
-      "browse": "Types de médias, Listes et TV en direct",
-      "libraries": "Chaque bibliothèque, avec son nombre de titres",
-      "lists": "Vos listes et listes intelligentes",
-      "collections": "Vos dossiers perso de l’étagère",
-      "you": "Téléchargements, Demandes, Statistiques et Récap"
+      "browse": "Types de média et TV en direct",
+      "libraries": "Les bibliothèques que vous créez, avec le nombre de titres de chacune"
     }
+  },
+  "libraries": {
+    "new": "Nouvelle bibliothèque",
+    "all": "Toutes les bibliothèques",
+    "empty": "Aucune bibliothèque pour l'instant",
+    "emptyHint": "Créez les vôtres, comme « Films à enchaîner » ou « Séries pour un soir à deux ».",
+    "actionsFor": "Options pour {name}",
+    "rename": "Renommer",
+    "renameTitle": "Renommer la bibliothèque",
+    "showOnHome": "Afficher sur l'accueil",
+    "removeFromHome": "Retirer de l'accueil",
+    "delete": "Supprimer",
+    "deleteTitle": "Supprimer {name} ?",
+    "deleteMessage": "Seule la bibliothèque disparaît. Ses titres restent sur le serveur et aucun fichier n'est supprimé.",
+    "name": "Nom",
+    "namePlaceholder": "Films à enchaîner",
+    "kind": "Type de bibliothèque",
+    "manual": "À remplir vous-même",
+    "manualDesc": "Vous choisissez chaque titre.",
+    "smart": "Bibliothèque intelligente",
+    "smartDesc": "Se remplit toute seule avec les titres qui correspondent à vos règles.",
+    "smartNext": "Vous lui donnerez ensuite un nom et choisirez ses règles.",
+    "next": "Suivant",
+    "errors": {
+      "create": "Impossible de créer la bibliothèque.",
+      "rename": "Impossible de renommer la bibliothèque.",
+      "home": "Impossible de changer son affichage sur l'accueil.",
+      "delete": "Impossible de supprimer la bibliothèque."
+    },
+    "holds": "Contient"
   }
 }

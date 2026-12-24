@@ -11,7 +11,7 @@
     "devices": { "label": "Dispositivos", "desc": "Dónde has iniciado sesión, vincular una TV" },
     "appearance": { "label": "Apariencia", "desc": "Claro u oscuro, colores, navegación, tamaño del texto, idioma" },
     "shelves": { "label": "Estanterías", "desc": "Tipos de medios, página de inicio, filas, vistas" },
-    "hidden": { "label": "Ocultos", "desc": "Bibliotecas, series, autores y títulos que has ocultado" },
+    "hidden": { "label": "Ocultos", "desc": "Carpetas multimedia, series, autores y títulos que has ocultado" },
     "recap": { "label": "Estadísticas", "desc": "Gráficos de lo que has reproducido y tu Resumen del año" },
     "activity": { "label": "Accesos e historial", "desc": "Tus inicios de sesión recientes y lo que has abierto" },
     "apps": { "label": "Apps y claves de API", "desc": "Mihon, KOReader, OPDS, scripts" },
@@ -135,14 +135,14 @@
         "alphabetical": { "label": "Alfabética", "desc": "Siempre activa. Todas las series y títulos de la A a la Z." },
         "creator": { "label": "Creador", "desc": "Agrupados por autor, director o estudio." },
         "diskFolders": { "label": "Carpetas del disco", "desc": "Las carpetas del servidor." },
-        "customFolders": { "label": "Carpetas personalizadas", "desc": "Tus propias carpetas en la app, con «Sin organizar» para el resto." }
+        "customFolders": { "label": "Mis bibliotecas", "desc": "Tus propias bibliotecas, y aparte lo que no está en ninguna." }
       }
     }
   },
   "hidden": {
     "series": {
       "title": "Series ocultas",
-      "desc": "Series que has ocultado, en todas las bibliotecas salvo que se indique otra cosa. Los títulos nuevos siguen ocultos.",
+      "desc": "Series que has ocultado, en todas las carpetas multimedia salvo que se indique otra cosa. Los títulos nuevos siguen ocultos.",
       "empty": "No hay series ocultas. Oculta una desde su tarjeta o su página."
     },
     "authors": {
@@ -155,17 +155,17 @@
       "other": "{count} títulos"
     },
     "onlyIn": "Solo en {library}",
-    "allLibraries": "Todas las bibliotecas",
+    "allLibraries": "Todas las carpetas multimedia",
     "title": "Ocultos",
     "description": "Lo que prefieres no ver. Solo cambia tu cuenta y puedes recuperar cualquier cosa cuando quieras.",
     "libraries": {
-      "title": "Bibliotecas",
-      "desc": "Desactiva una biblioteca y nada de ella volverá a aparecerte: ni en tus estanterías, ni en la búsqueda, ni en tus apps de lectura y sincronización.",
-      "none": "Aún no hay bibliotecas."
+      "title": "Carpetas multimedia",
+      "desc": "Desactiva una carpeta multimedia y nada de ella volverá a aparecerte: ni en tus estanterías, ni en la búsqueda, ni en tus apps de lectura y sincronización.",
+      "none": "Aún no hay carpetas multimedia."
     },
     "kids": {
       "label": "Contenido infantil",
-      "desc": "Las bibliotecas infantiles y cualquier título que tu administrador haya añadido al Modo Niños."
+      "desc": "Las carpetas multimedia infantiles y cualquier título que tu administrador haya añadido al Modo Niños."
     },
     "titles": {
       "title": "Títulos ocultos",

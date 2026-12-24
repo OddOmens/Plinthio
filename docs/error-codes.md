@@ -160,21 +160,21 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 **What to do:** In Settings → Sync & history → Kobo, add the device again and copy its new address into the Kobo's `api_endpoint` setting.
 
-## Libraries & scanning
+## Media folders & scanning
 
-### P200: Library folder not found
+### P200: Media folder not found
 
-*HTTP 400.* The folder a library points at does not exist inside the server (or container).
+*HTTP 400.* The media folder's path does not exist inside the server (or container).
 
-**What to do:** In Docker, your media is mounted at /media, so library paths look like /media/Movies. Check MEDIA_DIR in docker/.env points at the right host folder.
+**What to do:** In Docker, your media is mounted at /media, so media folder paths look like /media/Movies. Check MEDIA_DIR in docker/.env points at the right host folder.
 
-### P201: Library folder unreadable (I/O error)
+### P201: Media folder unreadable (I/O error)
 
 *HTTP 500.* Reading the folder failed with EIO. Almost always the drive behind it disconnected or was remounted, leaving a stale mount. A remounted USB drive can come back under a new path such as /media/you/Drive1.
 
 **What to do:** Check the drive is connected and mounted (`mount | grep media`). Point MEDIA_DIR at its current mount path and recreate the container. Mounting the drive by UUID in /etc/fstab keeps the path stable.
 
-### P202: Library folder permission denied
+### P202: Media folder permission denied
 
 *HTTP 403.* The folder exists but the Plinthio process cannot read it (EACCES).
 
@@ -182,7 +182,7 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 ### P203: Not a folder
 
-*HTTP 400.* The library path points at a file rather than a directory.
+*HTTP 400.* The media folder path points at a file rather than a directory.
 
 **What to do:** Choose the folder that contains your media.
 
@@ -200,9 +200,9 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 ### P206: Podcast already followed
 
-*HTTP 409.* The feed address is already in this podcasts library.
+*HTTP 409.* The feed address is already in this podcasts folder.
 
-**What to do:** Open the podcast in the library instead. To start over, unfollow it first.
+**What to do:** Open the podcast from your shelf instead. To start over, unfollow it first.
 
 ## Playback
 
@@ -210,13 +210,13 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 *HTTP 404.* No item with that id exists, or it is hidden from this account by an admin or parental controls.
 
-**What to do:** Refresh the library. A rescan may have replaced the item.
+**What to do:** Refresh the page. A rescan may have replaced the item.
 
 ### P301: Media file missing
 
-*HTTP 404.* The item is in the library but its file is gone. It was moved, renamed or deleted, or the drive is not mounted.
+*HTTP 404.* The item is on the server but its file is gone. It was moved, renamed or deleted, or the drive is not mounted.
 
-**What to do:** Check the drive is mounted, then rescan the library.
+**What to do:** Check the drive is mounted, then rescan the media folder.
 
 ### P302: Media file unreadable
 
@@ -332,7 +332,7 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 *HTTP 502.* The provider is refusing requests because too many were sent.
 
-**What to do:** Wait a minute. Batch matching large libraries can trigger this.
+**What to do:** Wait a minute. Batch matching many titles can trigger this.
 
 ### P403: Provider unreachable
 
@@ -364,23 +364,23 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 **What to do:** Reload the title to see the current details, then make your change again.
 
-## Lists & requests
+## Libraries & requests
 
-### P500: List not found
+### P500: Library not found
 
-*HTTP 404.* The list or folder does not exist or belongs to someone else.
+*HTTP 404.* The library does not exist, or it belongs to someone else.
 
-**What to do:** Refresh the Lists page.
+**What to do:** Refresh the Libraries page.
 
-### P501: Wrong kind of title for this list
+### P501: Wrong kind of title for this library
 
-*HTTP 400.* Each list holds one category: Movies, Shows, Anime, Read or Listen.
+*HTTP 400.* A library made under Movies, Shows, Anime, Read or Listen only holds that kind of title.
 
-**What to do:** Add it to a list in the matching category.
+**What to do:** Add it to a library in the matching category, or to a mixed library.
 
-### P502: Already in list
+### P502: Already in this library
 
-*HTTP 409.* The title was added to this list before.
+*HTTP 409.* The title was added to this library before.
 
 **What to do:** Nothing to do.
 
@@ -390,11 +390,11 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 **What to do:** Its status is shown on the Requests page.
 
-### P504: Already in the library
+### P504: Already on the server
 
 *HTTP 409.* A request for this title was accepted and marked as added.
 
-**What to do:** Search the library for it.
+**What to do:** Search for it on the shelf.
 
 ### P505: Request can no longer be withdrawn
 
@@ -414,7 +414,7 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 **What to do:** Check the address and API key under Admin → Features → Requests. The address must be one the Plinthio server itself can reach: inside Docker, `localhost` is the Plinthio container, not the machine it runs on.
 
-### P508: Smart list rules not valid
+### P508: Smart library rules not valid
 
 *HTTP 400.* A rule names a field or comparison Plinthio doesn't know, or has a missing or out-of-range value. The message says which rule.
 

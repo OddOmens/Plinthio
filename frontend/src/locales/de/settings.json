@@ -11,7 +11,7 @@
     "devices": { "label": "Geräte", "desc": "Wo du angemeldet bist, Fernseher verknüpfen" },
     "appearance": { "label": "Darstellung", "desc": "Hell oder dunkel, Farben, Navigation, Textgröße, Sprache" },
     "shelves": { "label": "Regale", "desc": "Medientypen, Startseite, Reihen, Ansichten" },
-    "hidden": { "label": "Ausgeblendet", "desc": "Ausgeblendete Bibliotheken, Reihen, Autoren und Titel" },
+    "hidden": { "label": "Ausgeblendet", "desc": "Ausgeblendete Medienordner, Reihen, Autoren und Titel" },
     "recap": { "label": "Statistik", "desc": "Diagramme zu dem, was du abgespielt hast, und dein Jahresrückblick" },
     "activity": { "label": "Anmeldungen & Verlauf", "desc": "Deine letzten Anmeldungen und was du geöffnet hast" },
     "apps": { "label": "Apps & API-Schlüssel", "desc": "Mihon, KOReader, OPDS, Skripte" },
@@ -135,14 +135,14 @@
         "alphabetical": { "label": "Alphabetisch", "desc": "Immer an. Alle Reihen und Titel von A bis Z." },
         "creator": { "label": "Urheber", "desc": "Nach Autor, Regie oder Studio gruppiert." },
         "diskFolders": { "label": "Ordner auf dem Server", "desc": "Die Ordner auf dem Server." },
-        "customFolders": { "label": "Eigene Ordner", "desc": "Deine eigenen Ordner in der App, mit „Unsortiert“ für den Rest." }
+        "customFolders": { "label": "Meine Bibliotheken", "desc": "Deine eigenen Bibliotheken, dazu alles, was in keiner davon ist." }
       }
     }
   },
   "hidden": {
     "series": {
       "title": "Ausgeblendete Reihen",
-      "desc": "Reihen, die du ausgeblendet hast, in allen Bibliotheken, sofern nicht anders angegeben. Neue Titel darin bleiben ausgeblendet.",
+      "desc": "Reihen, die du ausgeblendet hast, in allen Medienordnern, sofern nicht anders angegeben. Neue Titel darin bleiben ausgeblendet.",
       "empty": "Keine ausgeblendeten Reihen. Blende eine über ihre Karte oder Seite aus."
     },
     "authors": {
@@ -155,17 +155,17 @@
       "other": "{count} Titel"
     },
     "onlyIn": "Nur in {library}",
-    "allLibraries": "Alle Bibliotheken",
+    "allLibraries": "Alle Medienordner",
     "title": "Ausgeblendet",
     "description": "Was du lieber nicht sehen möchtest. Das betrifft nur dein Konto, und du kannst alles jederzeit zurückholen.",
     "libraries": {
-      "title": "Bibliotheken",
-      "desc": "Schalte eine Bibliothek aus, und nichts daraus taucht mehr bei dir auf: nicht in deinen Regalen, nicht in der Suche und nicht in deinen Lese- und Sync-Apps.",
-      "none": "Noch keine Bibliotheken."
+      "title": "Medienordner",
+      "desc": "Schalte einen Medienordner aus, und nichts daraus taucht mehr bei dir auf: nicht in deinen Regalen, nicht in der Suche und nicht in deinen Lese- und Sync-Apps.",
+      "none": "Noch keine Medienordner."
     },
     "kids": {
       "label": "Kinderinhalte",
-      "desc": "Kinderbibliotheken und alle Titel, die dein Admin zum Kindermodus hinzugefügt hat."
+      "desc": "Medienordner für Kinder und alle Titel, die dein Admin zum Kindermodus hinzugefügt hat."
     },
     "titles": {
       "title": "Ausgeblendete Titel",

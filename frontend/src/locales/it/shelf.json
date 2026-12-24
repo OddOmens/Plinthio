@@ -27,8 +27,8 @@
   },
   "counts": {
     "folders": {
-      "one": "{count} cartella",
-      "other": "{count} cartelle"
+      "one": "{count} libreria",
+      "other": "{count} librerie"
     },
     "series": "{count} serie",
     "titles": {
@@ -46,8 +46,8 @@
     "alphabeticalShort": "A–Z",
     "diskFolders": "Cartelle del disco",
     "diskFoldersShort": "Disco",
-    "customFolders": "Cartelle personali",
-    "customFoldersShort": "Personali"
+    "customFolders": "Le mie librerie",
+    "customFoldersShort": "Librerie"
   },
   "group": {
     "label": "Raggruppa per"
@@ -109,7 +109,7 @@
   "empty": {
     "title": "Nessun contenuto trovato",
     "noMatches": "Nessuna corrispondenza: prova un'altra ricerca o cancella i filtri",
-    "noLibrary": "Aggiungi una libreria in Amministrazione → Librerie e analizza le cartelle per riempire il tuo scaffale",
+    "noLibrary": "Aggiungi una cartella multimediale in Amministrazione → Cartelle multimediali per riempire il tuo scaffale",
     "goToSettings": "Vai alle Impostazioni"
   },
   "loadedMore": {
@@ -117,29 +117,30 @@
     "other": "Caricati {count} titoli · gli altri si caricano mentre scorri"
   },
   "customFolders": {
-    "heading": "Cartelle personali nell'app",
-    "newPlaceholder": "Nome della nuova cartella...",
+    "heading": "Le mie librerie",
+    "newPlaceholder": "Nome della libreria",
     "catchAll": "Varie",
-    "delete": "Elimina cartella",
-    "empty": "Questa cartella è vuota. Fai clic sui tre puntini ({dots}) di un titolo per aggiungerlo qui."
+    "delete": "Elimina libreria",
+    "empty": "Questa libreria è vuota. Usa i tre puntini ({dots}) di un titolo per aggiungerlo qui.",
+    "notInAny": "In nessuna libreria"
   },
   "deleteFolder": {
-    "title": "Elimina cartella personale",
-    "message": "Vuoi davvero eliminare la cartella “{name}”? Gli elementi al suo interno non verranno eliminati dal tuo scaffale.",
-    "confirm": "Elimina cartella"
+    "title": "Eliminare la libreria?",
+    "message": "“{name}” verrà eliminata. I titoli al suo interno restano nel tuo scaffale.",
+    "confirm": "Elimina libreria"
   },
   "errors": {
-    "createFolder": "Impossibile creare la cartella",
-    "deleteFolder": "Impossibile eliminare la cartella",
+    "createFolder": "Impossibile creare la libreria.",
+    "deleteFolder": "Impossibile eliminare la libreria.",
     "removeItem": "Impossibile rimuovere l'elemento",
-    "updateFolder": "Impossibile aggiornare la cartella",
-    "load": "Impossibile caricare la tua libreria."
+    "updateFolder": "Impossibile aggiornare la libreria.",
+    "load": "Impossibile caricare il tuo scaffale."
   },
   "rootFolder": "Radice",
   "series": {
     "ariaLabel": "{name} — {units}",
-    "removeFromThisFolder": "Rimuovi {name} da questa cartella",
-    "removeFromFolder": "Rimuovi dalla cartella",
+    "removeFromThisFolder": "Rimuovi {name} da questa libreria",
+    "removeFromFolder": "Rimuovi dalla libreria",
     "caughtUp": "In pari",
     "skipped": {
       "one": "{count} saltato",
@@ -154,8 +155,8 @@
     "optionsFor": "Opzioni di {title}",
     "markInProgress": "Segna come in corso",
     "markFinished": "Segna come completato",
-    "addToFolder": "Aggiungi a cartella...",
-    "removeFromFolder": "Rimuovi dalla cartella",
+    "addToFolder": "Aggiungi a una libreria…",
+    "removeFromFolder": "Rimuovi dalla libreria",
     "bookmarks": "Segnalibri e note...",
     "removeDownload": "Rimuovi download",
     "cancelDownload": "Annulla download",
@@ -171,30 +172,30 @@
     "durationMinutes": "{minutes} min"
   },
   "folderModal": {
-    "title": "Aggiungi a cartella o lista",
-    "loading": "Caricamento cartelle...",
-    "loadFailed": "Impossibile caricare le tue cartelle.",
-    "empty": "Non hai ancora creato cartelle personali. Creane una qui sotto per organizzare i tuoi contenuti!",
-    "newFolder": "Nuova cartella personale",
-    "placeholder": "es. Preferiti, Prima di dormire...",
+    "title": "Aggiungi a una libreria",
+    "loading": "Caricamento delle tue librerie…",
+    "loadFailed": "Impossibile caricare le tue librerie.",
+    "empty": "Non hai ancora librerie. Creane una qui sotto.",
+    "newFolder": "Nuova libreria",
+    "placeholder": "es. Preferiti, Serata a due",
     "adding": "Aggiunta..."
   },
   "hiding": {
     "series": {
       "confirmTitle": "Nascondere {name}?",
-      "confirmMessage": "Tutto ciò che fa parte di {name} sparisce dai tuoi scaffali, dalla ricerca e dalle tue app, in tutte le librerie, compresi i titoli aggiunti in seguito. Cambia solo il tuo account; ripristinalo in Impostazioni → Nascosti."
+      "confirmMessage": "Tutto ciò che fa parte di {name} sparisce dai tuoi scaffali, dalla ricerca e dalle tue app, in tutte le cartelle multimediali, compresi i titoli aggiunti in seguito. Cambia solo il tuo account; ripristinalo in Impostazioni → Nascosti."
     },
     "author": {
       "confirmTitle": "Nascondere tutto di {name}?",
-      "confirmMessage": "Ogni titolo di {name} sparisce dai tuoi scaffali, dalla ricerca e dalle tue app, in tutte le librerie, compresi quelli aggiunti in seguito. Cambia solo il tuo account; ripristinalo in Impostazioni → Nascosti."
+      "confirmMessage": "Ogni titolo di {name} sparisce dai tuoi scaffali, dalla ricerca e dalle tue app, in tutte le cartelle multimediali, compresi quelli aggiunti in seguito. Cambia solo il tuo account; ripristinalo in Impostazioni → Nascosti."
     },
     "confirm": "Nascondi",
     "failed": "Impossibile nasconderlo. Riprova."
   },
   "scope": {
-    "library": "Libreria",
-    "collection": "Raccolta",
+    "library": "Cartella multimediale",
+    "collection": "Libreria",
     "remove": "Non mostrare più solo {name}",
-    "collectionMissing": "Questa raccolta non esiste più, o non contiene nulla che tu possa vedere."
+    "collectionMissing": "Questa libreria non esiste più, oppure non contiene niente che tu possa vedere."
   }
 }

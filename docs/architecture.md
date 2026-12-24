@@ -78,7 +78,7 @@ items table is created.
 | `user_hidden_rules` | Series and authors one account has hidden (`library_id` empty = every library) |
 | `kids_titles` | Series or single titles in Kids Mode |
 | `bookmarks`, `user_ratings` | Bookmarks and notes, star ratings |
-| `collections`, `collection_items`, `list_external_entries` | Custom folders and Lists (library items and outside titles) |
+| `collections`, `collection_items`, `list_external_entries` | Each person's libraries: category, smart and mixed (titles on the server and outside titles) |
 | `media_requests` | Requests and their review state |
 | `intro_credit_markers` | Skip intro/credits ranges |
 | `tmdb_collections` | Cached TMDB collection parts |

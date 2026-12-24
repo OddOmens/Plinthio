@@ -2,17 +2,17 @@
   "home": {
     "showOnHome": "홈에 표시",
     "onHome": "홈에 표시 중",
-    "showOnHomeHint": "이 목록을 홈 페이지에 한 줄로 표시해요",
+    "showOnHomeHint": "이 라이브러리를 홈 페이지에 한 줄로 표시해요",
     "seeAll": "모두 보기"
   },
   "smart": {
-    "badge": "스마트 목록",
-    "newButton": "새 스마트 목록",
-    "newTitle": "새 스마트 목록",
-    "editTitle": "스마트 목록 편집",
+    "badge": "스마트 라이브러리",
+    "newButton": "새 스마트 라이브러리",
+    "newTitle": "새 스마트 라이브러리",
+    "editTitle": "스마트 라이브러리 편집",
     "editRules": "규칙 편집",
-    "intro": "스마트 목록은 규칙에 따라 저절로 채워지고, 라이브러리와 독서 기록이 바뀌면 함께 업데이트돼요.",
-    "liveHint": "이 목록은 규칙에 따라 저절로 업데이트돼요.",
+    "intro": "스마트 라이브러리는 규칙에 따라 저절로 채워지고, 작품이 추가되거나 진행 상황이 바뀌면 함께 업데이트돼요.",
+    "liveHint": "이 라이브러리는 규칙에 따라 저절로 업데이트돼요.",
     "name": "이름",
     "namePlaceholder": "안 읽은 SF, 짧은 오디오북…",
     "matchSentence": "이 규칙 중 {choice}에 맞는 작품 포함",
@@ -25,7 +25,7 @@
     "limit": "최대 작품 수",
     "noLimit": "제한 없음",
     "perSeries": "시리즈당 작품 하나",
-    "previewHint": "라이브러리 확인 중…",
+    "previewHint": "작품 확인 중…",
     "matches": {
       "other": "작품 {count}개 일치"
     },
@@ -40,7 +40,7 @@
       "publisher": "출판사",
       "language": "언어",
       "format": "형식",
-      "library": "라이브러리",
+      "library": "미디어 폴더",
       "rating": "내 평점",
       "durationHours": "길이",
       "pages": "페이지",
@@ -48,7 +48,7 @@
       "addedWithinDays": "추가됨",
       "readWithinDays": "열어 봄",
       "companion": "연결된 판",
-      "inList": "목록"
+      "inList": "내 라이브러리"
     },
     "ops": {
       "is": "같음",
@@ -143,20 +143,20 @@
   },
   "podcasts": {
     "title": "팟캐스트",
-    "intro": "피드 주소로 프로그램을 팔로우하세요. 새 에피소드는 팟캐스트 라이브러리에 저절로 다운로드돼요.",
+    "intro": "피드 주소로 프로그램을 팔로우하세요. 새 에피소드는 팟캐스트 폴더에 저절로 다운로드돼요.",
     "manage": "팟캐스트 관리",
     "url": "피드 주소",
     "urlPlaceholder": "https://example.com/feed.xml",
-    "library": "라이브러리",
+    "library": "미디어 폴더",
     "follow": "팔로우",
     "initial": "최신 에피소드를 지금 다운로드:",
-    "noLibrary": "먼저 관리 → 라이브러리에서 팟캐스트 유형의 라이브러리를 추가하세요.",
+    "noLibrary": "먼저 관리 → 미디어 폴더에서 팟캐스트 유형의 미디어 폴더를 추가하세요.",
     "empty": "아직 팔로우하는 팟캐스트가 없어요.",
     "counts": "{total}개 중 {downloaded}개 다운로드됨",
     "refresh": "새 에피소드 확인",
     "unfollow": "팔로우 취소",
     "unfollowTitle": "이 팟캐스트의 팔로우를 취소할까요?",
-    "unfollowMessage": "Plinthio가 더 이상 '{title}'의 새 에피소드를 확인하지 않아요. 다운로드한 에피소드는 라이브러리에 남아요.",
+    "unfollowMessage": "Plinthio가 더 이상 '{title}'의 새 에피소드를 확인하지 않아요. 다운로드한 에피소드는 서버에 남아요.",
     "autoDownload": "새 에피소드 자동 다운로드",
     "downloadAll": "모두 다운로드",
     "downloadAllMessage": "대기 중인 에피소드를 모두 다운로드할까요? 팔로우할 때 건너뛴 이전 에피소드도 포함할 수 있어요.",
@@ -237,10 +237,10 @@
     "export": "CSV 다운로드",
     "chooseFile": "CSV 가져오기…",
     "import": "가져오기",
-    "previewSummary": "{rows}행 중 {matched}개가 라이브러리에 있어요: 완료 표시 {finished}개, 평점 {rated}개, 'Want to Read' 목록에 {wantToRead}개.",
+    "previewSummary": "{rows}행 중 {matched}개가 서버에 있어요: 완료 표시 {finished}개, 평점 {rated}개, 'Want to Read' 목록에 {wantToRead}개.",
     "doneSummary": "가져왔어요. {rows}개 중 {matched}개 일치: {finished}개 완료 표시, {rated}개 평점, {wantToRead}개 'Want to Read'에 추가.",
     "unmatched": {
-      "other": "작품 {count}개가 라이브러리에 없어요"
+      "other": "작품 {count}개가 서버에 없어요"
     }
   }
 }

@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { ADMIN, libraryPath } from './helpers.js';
 
-// The first-run wizard, end to end: every step through to a scanned library.
-test('setup wizard creates the admin and the first library', async ({ page, request }) => {
+// The first-run wizard, end to end: every step through to a scanned media folder.
+test('setup wizard creates the admin and the first media folder', async ({ page, request }) => {
   await page.goto('/');
   await expect(page).toHaveURL(/\/setup/);
 
@@ -17,10 +17,10 @@ test('setup wizard creates the admin and the first library', async ({ page, requ
 
   await next.click(); // Media types: keep the defaults
 
-  await page.getByRole('button', { name: /Add a library folder now/ }).click();
+  await page.getByRole('button', { name: /Add a media folder now/ }).click();
   await page.getByPlaceholder('e.g. My Audiobooks').fill('Manga');
   await page.locator('select').first().selectOption('manga');
-  await page.getByPlaceholder('/media/yourname/Database1/Books').fill(libraryPath());
+  await page.getByPlaceholder('/media/Books').fill(libraryPath());
   await next.click();
 
   await next.click(); // Household

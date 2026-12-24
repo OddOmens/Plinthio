@@ -145,19 +145,19 @@
       "fix": "Em Configurações → Sincronização e histórico → Kobo, adicione o dispositivo de novo e copie o novo endereço dele para a configuração `api_endpoint` do Kobo."
     },
     "P200": {
-      "title": "Pasta da biblioteca não encontrada",
-      "message": "Pasta da biblioteca não encontrada",
-      "meaning": "A pasta para onde uma biblioteca aponta não existe dentro do servidor (ou do contêiner).",
-      "fix": "No Docker, sua mídia é montada em /media, então os caminhos das bibliotecas ficam como /media/Movies. Confira se MEDIA_DIR em docker/.env aponta para a pasta certa do host."
+      "title": "Pasta de mídia não encontrada",
+      "message": "Pasta de mídia não encontrada",
+      "meaning": "O caminho da pasta de mídia não existe dentro do servidor (ou do contêiner).",
+      "fix": "No Docker, sua mídia é montada em /media, então os caminhos das pastas de mídia ficam como /media/Movies. Confira se MEDIA_DIR em docker/.env aponta para a pasta certa do host."
     },
     "P201": {
-      "title": "Pasta da biblioteca ilegível (erro de E/S)",
+      "title": "Pasta de mídia ilegível (erro de E/S)",
       "message": "Não foi possível ler a pasta de mídia (erro de E/S)",
       "meaning": "A leitura da pasta falhou com EIO. Quase sempre o disco por trás dela foi desconectado ou remontado, deixando uma montagem obsoleta. Um disco USB remontado pode voltar em um caminho novo, como /media/you/Drive1.",
       "fix": "Confira se o disco está conectado e montado (`mount | grep media`). Aponte MEDIA_DIR para o caminho de montagem atual e recrie o contêiner. Montar o disco por UUID no /etc/fstab mantém o caminho estável."
     },
     "P202": {
-      "title": "Permissão negada na pasta da biblioteca",
+      "title": "Permissão negada na pasta de mídia",
       "message": "O servidor não tem permissão para ler essa pasta",
       "meaning": "A pasta existe, mas o processo do Plinthio não consegue lê-la (EACCES).",
       "fix": "Dê ao usuário do contêiner acesso de leitura à pasta de mídia, por exemplo com `chmod -R o+rX` na pasta do host ou ajustando PUID/PGID."
@@ -165,7 +165,7 @@
     "P203": {
       "title": "Não é uma pasta",
       "message": "Esse caminho não é uma pasta",
-      "meaning": "O caminho da biblioteca aponta para um arquivo, não para um diretório.",
+      "meaning": "O caminho da pasta de mídia aponta para um arquivo, não para um diretório.",
       "fix": "Escolha a pasta que contém sua mídia."
     },
     "P204": {
@@ -182,21 +182,21 @@
     },
     "P206": {
       "title": "Podcast já seguido",
-      "message": "Esta biblioteca já segue esse podcast",
-      "meaning": "O endereço do feed já está nesta biblioteca de podcasts.",
-      "fix": "Abra o podcast na biblioteca. Para recomeçar, deixe de segui-lo primeiro."
+      "message": "Esta pasta de mídia já segue esse podcast",
+      "meaning": "O endereço do feed já está nesta pasta de podcasts.",
+      "fix": "Abra o podcast pela sua estante. Para recomeçar, deixe de segui-lo primeiro."
     },
     "P300": {
       "title": "Mídia não encontrada",
       "message": "Mídia não encontrada",
       "meaning": "Não existe nenhum item com esse id, ou ele está oculto para esta conta por um administrador ou pelo controle parental.",
-      "fix": "Atualize a biblioteca. Uma nova verificação pode ter substituído o item."
+      "fix": "Atualize a página. Uma nova verificação pode ter substituído o item."
     },
     "P301": {
       "title": "Arquivo de mídia ausente",
       "message": "O arquivo de mídia não está no disco",
-      "meaning": "O item está na biblioteca, mas o arquivo sumiu. Ele foi movido, renomeado ou excluído, ou o disco não está montado.",
-      "fix": "Confira se o disco está montado e depois verifique a biblioteca de novo."
+      "meaning": "O item está no servidor, mas o arquivo sumiu. Ele foi movido, renomeado ou excluído, ou o disco não está montado.",
+      "fix": "Confira se o disco está montado e depois verifique a pasta de mídia de novo."
     },
     "P302": {
       "title": "Arquivo de mídia ilegível",
@@ -310,7 +310,7 @@
       "title": "Limite de requisições do provedor",
       "message": "O provedor de metadados está limitando as requisições deste servidor. Aguarde um pouco e tente de novo.",
       "meaning": "O provedor está recusando requisições porque foram enviadas demais.",
-      "fix": "Espere um minuto. Associar bibliotecas grandes em lote pode causar isso."
+      "fix": "Espere um minuto. Associar muitos títulos em lote pode causar isso."
     },
     "P403": {
       "title": "Provedor inacessível",
@@ -343,21 +343,21 @@
       "fix": "Recarrega o título para ver os detalhes atuais e depois faz a tua alteração novamente."
     },
     "P500": {
-      "title": "Lista não encontrada",
-      "message": "Lista não encontrada",
-      "meaning": "A lista ou pasta não existe ou pertence a outra pessoa.",
-      "fix": "Atualize a página Listas."
+      "title": "Biblioteca não encontrada",
+      "message": "Essa biblioteca não existe mais",
+      "meaning": "A biblioteca não existe ou pertence a outra pessoa.",
+      "fix": "Atualize a página Bibliotecas."
     },
     "P501": {
-      "title": "Tipo de título errado para esta lista",
-      "message": "Esse tipo de título não pode entrar nesta lista",
-      "meaning": "Cada lista guarda uma categoria: Filmes, Séries, Anime, Ler ou Ouvir.",
-      "fix": "Adicione a uma lista da categoria correspondente."
+      "title": "Tipo de título errado para esta biblioteca",
+      "message": "Esse tipo de título não pode ir nesta biblioteca",
+      "meaning": "Uma biblioteca criada em Filmes, Séries, Anime, Ler ou Ouvir só aceita esse tipo de título.",
+      "fix": "Adicione-o a uma biblioteca da categoria certa, ou a uma biblioteca mista."
     },
     "P502": {
-      "title": "Já está na lista",
-      "message": "Esse título já está nesta lista",
-      "meaning": "O título já tinha sido adicionado a esta lista.",
+      "title": "Já está nesta biblioteca",
+      "message": "Esse título já está nesta biblioteca",
+      "meaning": "O título já tinha sido adicionado a esta biblioteca.",
       "fix": "Não é preciso fazer nada."
     },
     "P503": {
@@ -367,10 +367,10 @@
       "fix": "O status aparece na página Pedidos."
     },
     "P504": {
-      "title": "Já está na biblioteca",
-      "message": "Esse título já foi adicionado à biblioteca",
+      "title": "Já está no servidor",
+      "message": "Esse título já foi adicionado ao servidor",
       "meaning": "Um pedido deste título foi aceito e marcado como adicionado.",
-      "fix": "Pesquise o título na biblioteca."
+      "fix": "Procure-o na estante."
     },
     "P505": {
       "title": "O pedido não pode mais ser retirado",
@@ -391,8 +391,8 @@
       "fix": "Confira o endereço e a chave de API em Administração → Recursos → Pedidos. O endereço precisa ser alcançável pelo próprio servidor do Plinthio: dentro do Docker, `localhost` é o contêiner do Plinthio, não a máquina em que ele roda."
     },
     "P508": {
-      "title": "Regras da lista inteligente inválidas",
-      "message": "As regras da lista inteligente não são válidas",
+      "title": "Regras da biblioteca inteligente inválidas",
+      "message": "As regras da biblioteca inteligente não são válidas",
       "meaning": "Uma regra cita um campo ou uma comparação que o Plinthio não conhece, ou tem um valor ausente ou fora do intervalo. A mensagem diz qual regra.",
       "fix": "Corrija a regra citada na mensagem. Se foi o app web que a enviou, recarregue a página caso uma versão antiga esteja em cache."
     },
@@ -564,23 +564,20 @@
     "keyNameIsRequired": "O nome da chave é obrigatório",
     "apiKeyGeneratedSuccessfully": "Chave de API gerada",
     "apiKeyRevoked": "Chave de API revogada",
-    "libraryNotFound": "Biblioteca não encontrada",
-    "libraryCreatedAndScanningStarted": "Biblioteca criada e verificação iniciada",
-    "libraryDeletedSuccessfully": "Biblioteca excluída",
+    "libraryNotFound": "Pasta de mídia não encontrada",
+    "libraryCreatedAndScanningStarted": "Pasta de mídia adicionada e verificação iniciada",
+    "libraryDeletedSuccessfully": "Pasta de mídia excluída",
     "markedAllVolumesAsRead": "Todos os volumes marcados como lidos",
     "markedAllVolumesAsUnread": "Todos os volumes marcados como não lidos",
     "itemHiddenFromShelf": "Item ocultado da estante",
     "itemRestoredToShelf": "Item devolvido à estante",
     "seriesSettingsSaved": "Configurações da série salvas",
-    "folderNameIsRequired": "O nome da pasta é obrigatório",
-    "folderCreated": "Pasta criada",
-    "folderOrListNotFound": "Pasta ou lista não encontrada",
-    "folderDeleted": "Pasta excluída",
-    "itemAddedToFolder": "Item adicionado à pasta",
+    "libraryNeedsAName": "A biblioteca precisa de um nome",
+    "libraryCreated": "Biblioteca criada",
+    "libraryDeleted": "Biblioteca excluída",
+    "addedToLibrary": "Adicionado à biblioteca",
+    "removedFromLibrary": "Removido da biblioteca",
     "readingOrderSaved": "Ordem de leitura salva",
-    "itemRemovedFromFolder": "Item removido da pasta",
-    "addedToList": "Adicionado à lista",
-    "removedFromList": "Removido da lista",
     "noValidItemIds": "Nenhum id de item válido",
     "progressSaved": "Progresso salvo",
     "unknownHardwareAccelerationPreference": "Preferência de aceleração por hardware desconhecida",

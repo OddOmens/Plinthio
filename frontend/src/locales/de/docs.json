@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Dokumentation",
-    "backToLibrary": "Zurück zur Bibliothek",
+    "backToLibrary": "Zurück zu den Regalen",
     "serverStatus": "Serverstatus",
     "version": "Version {version}"
   },
@@ -54,17 +54,18 @@
       },
       "anime": {
         "title": "Anime",
-        "text": "Ein eigener Bibliothekstyp, damit du Anime getrennt von Realfilmen filtern, durchstöbern und mit Metadaten abgleichen kannst."
+        "text": "Ein eigener Medientyp, damit du Anime getrennt von Realfilmen filtern, durchstöbern und mit Metadaten abgleichen kannst."
       }
     },
     "libraries": {
-      "title": "So funktionieren Bibliotheken",
-      "what": "Eine **Bibliothek** ist ein Ordner auf der Festplatte, der genau einem Medientyp zugeordnet ist (Hörbücher, Manga & Comics, E-Books, Serien, Filme oder Anime). Bibliotheken fügst du unter **Verwaltung → Bibliotheken** hinzu: Ordner auswählen, Typ wählen, und Plinthio scannt sofort. Ein erneuter Scan ist immer unbedenklich: Er vergleicht mit dem, was schon erfasst ist, erkennt umbenannte oder verschobene Dateien am Inhalt, fügt Neues hinzu und entfernt Katalogeinträge für Dateien, die es auf der Festplatte nicht mehr gibt (ohne die Dateien selbst anzufassen).",
-      "deleting": "Wenn du eine Bibliothek aus Plinthio löschst, verschwinden nur ihre Katalogeinträge (Titel, Cover, Metadaten) – die Dateien auf deinem Dateisystem bleiben unberührt. Lesefortschritt und Lesezeichen hängen an der Identität der Datei. Fügst du denselben Ordner wieder hinzu und scannst ihn, werden sie automatisch wieder zugeordnet."
+      "title": "So funktionieren Medienordner",
+      "what": "Ein **Medienordner** ist ein Ordner auf der Festplatte, der genau einem Medientyp zugeordnet ist (Hörbücher, Manga & Comics, E-Books, Serien, Filme oder Anime). Medienordner fügst du unter **Verwaltung → Medienordner** hinzu: Ordner auswählen, Typ wählen, und Plinthio scannt sofort. Ein erneuter Scan ist immer unbedenklich: Er vergleicht mit dem, was schon erfasst ist, erkennt umbenannte oder verschobene Dateien am Inhalt, fügt Neues hinzu und entfernt Katalogeinträge für Dateien, die es auf der Festplatte nicht mehr gibt (ohne die Dateien selbst anzufassen).",
+      "deleting": "Wenn du einen Medienordner aus Plinthio löschst, verschwinden nur seine Katalogeinträge (Titel, Cover, Metadaten) – die Dateien auf deinem Dateisystem bleiben unberührt. Lesefortschritt und Lesezeichen hängen an der Identität der Datei. Fügst du denselben Ordner wieder hinzu und scannst ihn, werden sie automatisch wieder zugeordnet.",
+      "personal": "Deine eigenen **Bibliotheken** sind etwas anderes: Sammlungen wie „Filme zum Bingen“ oder „Serien für den Pärchenabend“, die jede Person unter **Bibliotheken** selbst anlegt, umbenennt und löscht. Niemand sonst sieht sie, und an den Medienordnern ändern sie nichts."
     },
     "storage": {
       "title": "Speicheraufteilung in Docker",
-      "text": "Plinthio trennt seine Daten in Konfiguration, Metadaten-Datenbank und schreibgeschützt eingebundene Medien. Um den Zustand deines Servers zu sichern (Konten, Fortschritt, Lesezeichen, eigene Ordner, Einstellungen), musst du nur die Pfade unter {path} sichern – deine Mediendateien liegen dort, wo du sie einbindest, und werden nie verändert.",
+      "text": "Plinthio trennt seine Daten in Konfiguration, Metadaten-Datenbank und schreibgeschützt eingebundene Medien. Um den Zustand deines Servers zu sichern (Konten, Fortschritt, Lesezeichen, eigene Bibliotheken, Einstellungen), musst du nur die Pfade unter {path} sichern – deine Mediendateien liegen dort, wo du sie einbindest, und werden nie verändert.",
       "paths": {
         "database": "SQLite-Datenbank im WAL-Modus",
         "backups": "Geplante, manuelle und vor Updates erstellte Datenbank-Snapshots",
@@ -80,7 +81,7 @@
       "title": "Voraussetzungen & Ersteinrichtung",
       "docker": "Plinthio läuft offiziell mit Docker (oder Docker Compose) – siehe {file} im Repository.",
       "firstLaunch": "Beim ersten Start, solange es noch kein Admin-Konto gibt, landest du auf einer einmaligen **Einrichtung**, in der du den ersten Admin anlegst.",
-      "afterSetup": "Melde dich danach an und füge unter **Verwaltung → Bibliotheken** deine erste Bibliothek hinzu, damit der Scan startet.",
+      "afterSetup": "Melde dich danach an und füge unter **Verwaltung → Medienordner** deinen ersten Medienordner hinzu, damit der Scan startet.",
       "noDatabase": "Du brauchst keine externe Datenbank – alles liegt in einer einzigen SQLite-Datei mit Write-Ahead-Logging, damit gleichzeitige Zugriffe sicher sind."
     }
   },
@@ -92,7 +93,7 @@
     "booksTitle": "Bücher & E-Books",
     "books": "Formate: {epub}, {pdf}. Funktioniert direkt mit **Google Books** und **Open Library** für Metadaten und Cover, ganz ohne API-Schlüssel.",
     "videoTitle": "{movieIcon} Filme, {tvIcon} Serien & {animeIcon} Anime",
-    "video": "Formate: {mp4}, {mkv}, {webm}. Beim Streaming sorgen HTTP-Range-Anfragen fürs Spulen; was ein Browser nicht selbst abspielen kann, wird live umgewandelt. Metadaten und Bilder kommen von **TMDB (The Movie Database)**. Dafür braucht es einen kostenlosen persönlichen API-Schlüssel, den ein Admin einmal unter **Verwaltung → Metadaten** einträgt. Auch ohne Schlüssel werden diese drei Bibliotheken problemlos gescannt und gestreamt – sie bekommen nur keine automatischen Poster, Beschreibungen oder Infos zu Besetzung und Staffeln.",
+    "video": "Formate: {mp4}, {mkv}, {webm}. Beim Streaming sorgen HTTP-Range-Anfragen fürs Spulen; was ein Browser nicht selbst abspielen kann, wird live umgewandelt. Metadaten und Bilder kommen von **TMDB (The Movie Database)**. Dafür braucht es einen kostenlosen persönlichen API-Schlüssel, den ein Admin einmal unter **Verwaltung → Metadaten** einträgt. Auch ohne Schlüssel werden Filme, Serien und Anime problemlos gescannt und gestreamt – sie bekommen nur keine automatischen Poster, Beschreibungen oder Infos zu Besetzung und Staffeln.",
     "applying": {
       "title": "Metadaten übernehmen & überschreiben",
       "text": "Admins und Redakteure können in der Detailansicht eines Titels externe Anbieter durchsuchen und einen Treffer übernehmen oder direkt ein eigenes Cover hochladen. Manuelle Änderungen werden bei einem erneuten Scan nie überschrieben – ein Scan füllt nur Felder, die noch leer sind."
@@ -110,15 +111,15 @@
     "intro": "Jedes Konto auf dem Server hat genau eine Rolle. Sie bestimmt, was es sehen und ändern kann.",
     "admin": {
       "name": "Admin",
-      "text": "Volle Kontrolle: Bibliotheken verwalten und Scans starten, andere Konten anlegen, bearbeiten und löschen und ihre Passwörter zurücksetzen, Systemprotokolle live und serverweite Statistiken ansehen, globale Einstellungen festlegen (Design, Navigationslayout, eigenes CSS, TMDB-Schlüssel, Datenbank-Backups) – und alles, was Redakteure und Zuschauer können."
+      "text": "Volle Kontrolle: Medienordner verwalten und Scans starten, andere Konten anlegen, bearbeiten und löschen und ihre Passwörter zurücksetzen, Systemprotokolle live und serverweite Statistiken ansehen, globale Einstellungen festlegen (Design, Navigationslayout, eigenes CSS, TMDB-Schlüssel, Datenbank-Backups) – und alles, was Redakteure und Zuschauer können."
     },
     "editor": {
       "name": "Redakteur",
-      "text": "Alles, was Zuschauer können, und zusätzlich gemeinsame Metadaten bearbeiten, die alle sehen – Titel, Autor, Reihe, Cover sowie externe Metadaten-Treffer übernehmen. Redakteure können keine Bibliotheken, Konten oder Servereinstellungen verwalten."
+      "text": "Alles, was Zuschauer können, und zusätzlich gemeinsame Metadaten bearbeiten, die alle sehen – Titel, Autor, Reihe, Cover sowie externe Metadaten-Treffer übernehmen. Redakteure können keine Medienordner, Konten oder Servereinstellungen verwalten."
     },
     "viewer": {
       "name": "Zuschauer",
-      "text": "Kann stöbern, lesen, hören und schauen. Fortschritt, Lesezeichen, ausgeblendete Titel und eigene Ordner gehören allein dem jeweiligen Konto – der Fortschritt eines Zuschauers beeinflusst niemand anderen und taucht bei niemand anderem auf."
+      "text": "Kann stöbern, lesen, hören und schauen. Fortschritt, Lesezeichen, ausgeblendete Titel und eigene Bibliotheken gehören allein dem jeweiligen Konto – der Fortschritt eines Zuschauers beeinflusst niemand anderen und taucht bei niemand anderem auf."
     },
     "manage": {
       "title": "Konten verwalten (nur Admins)",
@@ -413,7 +414,7 @@
   },
   "backups": {
     "title": "Backups & Datensicherheit",
-    "intro": "Alles, was Plinthio weiß, steckt in einer einzigen SQLite-Datenbank: Konten, der Fortschritt aller, Lesezeichen, Markierungen und Notizen, Bewertungen, Listen, Reader-Einstellungen, Bibliotheken und Einstellungen. Plinthio sichert sie selbstständig und kann diese Backups an einen zweiten Ort deiner Wahl kopieren.",
+    "intro": "Alles, was Plinthio weiß, steckt in einer einzigen SQLite-Datenbank: Konten, der Fortschritt aller, Lesezeichen, Markierungen und Notizen, Bewertungen, Bibliotheken, Reader-Einstellungen, Medienordner und Einstellungen. Plinthio sichert sie selbstständig und kann diese Backups an einen zweiten Ort deiner Wahl kopieren.",
     "automatic": {
       "title": "Automatische Backups (standardmäßig an)",
       "where": "Unter **Verwaltung → Backups**:",
@@ -437,7 +438,7 @@
     },
     "notIncluded": {
       "title": "In keinem Backup enthalten",
-      "text": "Deine Mediendateien selbst. Wenn du eine Bibliothek löschst, sind ihre Katalogdaten sofort weg; ein aktuelles Backup ist der Weg, das rückgängig zu machen. Zum Wiederherstellen siehe die Schritte in {doc}."
+      "text": "Deine Mediendateien selbst. Wenn du einen Medienordner löschst, sind seine Katalogdaten sofort weg; ein aktuelles Backup ist der Weg, das rückgängig zu machen. Zum Wiederherstellen siehe die Schritte in {doc}."
     }
   },
   "api": {
@@ -449,7 +450,7 @@
       "scope": "Alle API-Endpunkte sind ratenbegrenzt, und jede Anfrage gilt für das Konto, dem der Schlüssel gehört – ein API-Schlüssel erbt dessen Rolle und sieht nur, was es sehen kann."
     },
     "groups": {
-      "catalog": "Bibliothek & Katalog",
+      "catalog": "Katalog",
       "streaming": "Streaming & Lesen",
       "progress": "Fortschritt & Lesezeichen",
       "admin": "Admin"
@@ -458,7 +459,7 @@
       "items": "Listet Medientitel auf. Query-Parameter: {params}.",
       "item": "Alle Details zu einem Titel, mit Metadaten, Links zu Reihe und Autor und dem Fortschritt des anfragenden Kontos.",
       "series": "Alle Einträge einer Reihe, in Lese- bzw. Schaureihenfolge.",
-      "hide": "Blendet einen Titel in deiner eigenen Bibliotheksansicht aus (betrifft andere nicht). {unhide} macht das rückgängig.",
+      "hide": "Blendet einen Titel in deinen eigenen Regalen aus (betrifft andere nicht). {unhide} macht das rückgängig.",
       "audioStream": "Audio-Stream mit Unterstützung für HTTP-206-Partial-Content-Range-Anfragen und ein Medien-Token ({token}).",
       "videoStream": "Video-Stream mit Range-Spulen für MP4, MKV und WebM.",
       "playbackInfo": "Meldet, ob eine Datei live umgewandelt werden muss, bevor der Client den Stream anfordert.",
@@ -470,7 +471,7 @@
       "stats": "Serverweite Summen und eine vollständige Aufschlüsselung nach Medientyp (Speicher, Anzahl, Autoren, Reihen). Erfordert die Admin-Rolle.",
       "updateUser": "Ändert Benutzername und/oder Rolle eines Kontos. Erfordert die Admin-Rolle.",
       "resetPassword": "Setzt das Passwort eines anderen Kontos zurück. Erfordert die Admin-Rolle; das aktuelle Passwort ist nicht nötig.",
-      "scan": "Startet sofort einen neuen Scan einer Bibliothek. Erfordert die Admin-Rolle.",
+      "scan": "Startet sofort einen neuen Scan eines Medienordners. Erfordert die Admin-Rolle.",
       "backup": "Lädt auf Abruf eine Datenbank-Sicherung herunter. Erfordert die Admin-Rolle."
     }
   },
@@ -497,10 +498,10 @@
     "groups": {
       "general": "Allgemein",
       "signIn": "Anmeldung & Berechtigungen",
-      "libraries": "Bibliotheken & Scannen",
+      "libraries": "Medienordner & Scannen",
       "playback": "Wiedergabe",
       "metadata": "Metadaten-Anbieter",
-      "lists": "Listen & Wünsche",
+      "lists": "Bibliotheken & Wünsche",
       "watchParties": "Watch-Partys",
       "liveTv": "Live-TV"
     }
@@ -513,8 +514,8 @@
       "text": "Öffnet einen Fehlerbericht auf GitHub, in dem deine Plinthio-Version und dein Browser schon eingetragen sind. Es wird nichts gesendet, bevor du ihn abschickst."
     },
     "missingItems": {
-      "title": "Ein Bibliotheksscan ist fertig, aber es fehlen Titel",
-      "text": "Sieh unter **Verwaltung → Protokolle** nach Warnungen aus diesem Scan – nicht unterstützte Dateiendungen und unlesbare Archive werden übersprungen und protokolliert, statt den ganzen Scan abzubrechen. Prüfe, ob die Dateiendung zu den Formaten der Bibliothek passt (siehe **Unterstützte Medien & Metadaten**)."
+      "title": "Ein Scan ist fertig, aber es fehlen Titel",
+      "text": "Sieh unter **Verwaltung → Protokolle** nach Warnungen aus diesem Scan – nicht unterstützte Dateiendungen und unlesbare Archive werden übersprungen und protokolliert, statt den ganzen Scan abzubrechen. Prüfe, ob die Dateiendung zu den Formaten des Medienordners passt (siehe **Unterstützte Medien & Metadaten**)."
     },
     "noPosters": {
       "title": "Filme/Serien/Anime haben keine Poster oder Beschreibungen",
@@ -534,8 +535,8 @@
       "thermal": "**Schutz vor Überhitzung:** Das Erzeugen von Vorschaubildern im Hintergrund ist von der Videowiedergabe getrennt, und die Software-Transkodierung als Ausweichlösung ist auf 2 Threads begrenzt, damit sparsame Intel NUCs und Mini-PCs nicht überhitzen."
     },
     "deletedLibrary": {
-      "title": "Ich habe versehentlich eine Bibliothek gelöscht",
-      "text": "Deine Mediendateien sind unberührt – füge eine Bibliothek mit demselben Ordner wieder hinzu und scanne sie. Lesefortschritt und Lesezeichen werden anhand der Dateiidentität automatisch wieder zugeordnet. Brauchst du auch deine früheren Metadaten-Änderungen genau so wie vorher, stell stattdessen ein **Datenbank-Backup** wieder her."
+      "title": "Ich habe versehentlich einen Medienordner gelöscht",
+      "text": "Deine Mediendateien sind unberührt – füge denselben Ordner wieder als Medienordner hinzu und scanne ihn. Lesefortschritt und Lesezeichen werden anhand der Dateiidentität automatisch wieder zugeordnet. Brauchst du auch deine früheren Metadaten-Änderungen genau so wie vorher, stell stattdessen ein **Datenbank-Backup** wieder her."
     },
     "awayFromHome": {
       "title": "Unterwegs erreiche ich den Server vom Handy aus nicht",

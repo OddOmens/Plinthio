@@ -5,8 +5,8 @@
 // (plus "detail" with the underlying cause, for admins only — see sendError).
 //
 // Codes are grouped by area:
-//   P0xx  general         P1xx  sign-in & permissions   P2xx  libraries & scanning
-//   P3xx  playback        P4xx  metadata providers      P5xx  lists & requests
+//   P0xx  general         P1xx  sign-in & permissions   P2xx  media folders & scanning
+//   P3xx  playback        P4xx  metadata providers      P5xx  libraries & requests
 //   P6xx  watch parties   P7xx  Live TV
 //
 // Codes marked side: 'client' are raised by the web app itself (e.g. the video player
@@ -190,24 +190,24 @@ export const ERROR_CODES = {
   },
 
 
-  // ── Libraries & scanning ─────────────────────────────────────────────────────────────
+  // ── Media folders & scanning ─────────────────────────────────────────────────────────
   P200: {
     status: 400,
-    title: 'Library folder not found',
-    message: 'Library folder not found',
-    meaning: 'The folder a library points at does not exist inside the server (or container).',
-    fix: 'In Docker, your media is mounted at /media, so library paths look like /media/Movies. Check MEDIA_DIR in docker/.env points at the right host folder.'
+    title: 'Media folder not found',
+    message: 'Media folder not found',
+    meaning: 'The media folder\'s path does not exist inside the server (or container).',
+    fix: 'In Docker, your media is mounted at /media, so media folder paths look like /media/Movies. Check MEDIA_DIR in docker/.env points at the right host folder.'
   },
   P201: {
     status: 500,
-    title: 'Library folder unreadable (I/O error)',
+    title: 'Media folder unreadable (I/O error)',
     message: 'The media folder could not be read (I/O error)',
     meaning: 'Reading the folder failed with EIO. Almost always the drive behind it disconnected or was remounted, leaving a stale mount. A remounted USB drive can come back under a new path such as /media/you/Drive1.',
     fix: 'Check the drive is connected and mounted (`mount | grep media`). Point MEDIA_DIR at its current mount path and recreate the container. Mounting the drive by UUID in /etc/fstab keeps the path stable.'
   },
   P202: {
     status: 403,
-    title: 'Library folder permission denied',
+    title: 'Media folder permission denied',
     message: 'The server does not have permission to read that folder',
     meaning: 'The folder exists but the Plinthio process cannot read it (EACCES).',
     fix: 'Give the container user read access to the media folder, e.g. with `chmod -R o+rX` on the host folder or matching PUID/PGID.'
@@ -216,7 +216,7 @@ export const ERROR_CODES = {
     status: 400,
     title: 'Not a folder',
     message: 'That path is not a folder',
-    meaning: 'The library path points at a file rather than a directory.',
+    meaning: 'The media folder path points at a file rather than a directory.',
     fix: 'Choose the folder that contains your media.'
   },  P204: {
     status: 400,
@@ -235,9 +235,9 @@ export const ERROR_CODES = {
   P206: {
     status: 409,
     title: 'Podcast already followed',
-    message: 'This library already follows that podcast',
-    meaning: 'The feed address is already in this podcasts library.',
-    fix: 'Open the podcast in the library instead. To start over, unfollow it first.'
+    message: 'This media folder already follows that podcast',
+    meaning: 'The feed address is already in this podcasts folder.',
+    fix: 'Open the podcast from your shelf instead. To start over, unfollow it first.'
   },
 
 
@@ -247,14 +247,14 @@ export const ERROR_CODES = {
     title: 'Media not found',
     message: 'Media not found',
     meaning: 'No item with that id exists, or it is hidden from this account by an admin or parental controls.',
-    fix: 'Refresh the library. A rescan may have replaced the item.'
+    fix: 'Refresh the page. A rescan may have replaced the item.'
   },
   P301: {
     status: 404,
     title: 'Media file missing',
     message: 'The media file is missing from disk',
-    meaning: 'The item is in the library but its file is gone. It was moved, renamed or deleted, or the drive is not mounted.',
-    fix: 'Check the drive is mounted, then rescan the library.'
+    meaning: 'The item is on the server but its file is gone. It was moved, renamed or deleted, or the drive is not mounted.',
+    fix: 'Check the drive is mounted, then rescan the media folder.'
   },
   P302: {
     status: 500,
@@ -392,7 +392,7 @@ export const ERROR_CODES = {
     title: 'Provider rate limit',
     message: 'The metadata provider is rate limiting this server. Wait a moment and try again.',
     meaning: 'The provider is refusing requests because too many were sent.',
-    fix: 'Wait a minute. Batch matching large libraries can trigger this.'
+    fix: 'Wait a minute. Batch matching many titles can trigger this.'
   },
   P403: {
     status: 502,
@@ -430,26 +430,26 @@ export const ERROR_CODES = {
   },
 
 
-  // ── Lists & requests ─────────────────────────────────────────────────────────────────
+  // ── Libraries & requests ─────────────────────────────────────────────────────────────
   P500: {
     status: 404,
-    title: 'List not found',
-    message: 'List not found',
-    meaning: 'The list or folder does not exist or belongs to someone else.',
-    fix: 'Refresh the Lists page.'
+    title: 'Library not found',
+    message: 'That library no longer exists',
+    meaning: 'The library does not exist, or it belongs to someone else.',
+    fix: 'Refresh the Libraries page.'
   },
   P501: {
     status: 400,
-    title: 'Wrong kind of title for this list',
-    message: 'That kind of title cannot go in this list',
-    meaning: 'Each list holds one category: Movies, Shows, Anime, Read or Listen.',
-    fix: 'Add it to a list in the matching category.'
+    title: 'Wrong kind of title for this library',
+    message: 'That kind of title cannot go in this library',
+    meaning: 'A library made under Movies, Shows, Anime, Read or Listen only holds that kind of title.',
+    fix: 'Add it to a library in the matching category, or to a mixed library.'
   },
   P502: {
     status: 409,
-    title: 'Already in list',
-    message: 'That title is already in this list',
-    meaning: 'The title was added to this list before.',
+    title: 'Already in this library',
+    message: 'That title is already in this library',
+    meaning: 'The title was added to this library before.',
     fix: 'Nothing to do.'
   },
   P503: {
@@ -461,10 +461,10 @@ export const ERROR_CODES = {
   },
   P504: {
     status: 409,
-    title: 'Already in the library',
-    message: 'That title has already been added to the library',
+    title: 'Already on the server',
+    message: 'That title has already been added to the server',
     meaning: 'A request for this title was accepted and marked as added.',
-    fix: 'Search the library for it.'
+    fix: 'Search for it on the shelf.'
   },
   P505: {
     status: 403,
@@ -488,8 +488,8 @@ export const ERROR_CODES = {
     fix: 'Check the address and API key under Admin → Features → Requests. The address must be one the Plinthio server itself can reach: inside Docker, `localhost` is the Plinthio container, not the machine it runs on.'
   },  P508: {
     status: 400,
-    title: 'Smart list rules not valid',
-    message: 'The smart list\'s rules are not valid',
+    title: 'Smart library rules not valid',
+    message: 'The smart library\'s rules are not valid',
     meaning: 'A rule names a field or comparison Plinthio doesn\'t know, or has a missing or out-of-range value. The message says which rule.',
     fix: 'Fix the rule named in the message. If the web app sent it, reload the page in case an old version is cached.'
   },

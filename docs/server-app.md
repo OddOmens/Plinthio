@@ -88,8 +88,8 @@ backs up its database before the new version first starts, exactly as in Docker.
 
 The data folder is interchangeable with a Docker install's `config` folder. Quit Plinthio
 Server (or stop the container), copy the folder's contents across, and start the other one.
-Library folders are saved as paths, so after a move open **Admin → Libraries** and point each
-library at where its folder is on the new install (in Docker that's under `/media`).
+Media folders are saved as paths, so after a move open **Admin → Media folders** and point
+each one at where its folder is on the new install (in Docker that's under `/media`).
 
 ## Uninstalling
 

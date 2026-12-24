@@ -112,7 +112,7 @@ import { useThemeStore } from '../stores/theme';
 import { THEME_MODE_OPTIONS } from '../constants/appearance';
 import UserAvatar from './UserAvatar.vue';
 import { ChevronDown, HelpCircle, Settings, ShieldCheck, LogOut, Bug, Tv } from '@lucide/vue';
-import { PERSONAL_PAGES } from '../composables/useNavItems';
+import { PERSONAL_PAGES, PODCASTS_PAGE } from '../composables/useNavItems';
 import { reportProblemUrl, serverVersion } from '../utils/reportProblem';
 import api from '../api/client';
 import { t, te, d } from '../i18n';
@@ -186,6 +186,7 @@ const groups = computed(() => {
         { id: 'link', icon: Tv, label: t('devices.link.title'), to: '/link' },
         menuEntry(personalPage.stats),
         menuEntry(personalPage.recap),
+        authStore.isEditor && menuEntry(PODCASTS_PAGE),
         // Admins run the server, so bug reports come from them; the link pre-fills the GitHub
         // form with the version and browser.
         authStore.isAdmin && { id: 'report', icon: Bug, label: t('nav.menu.reportProblem'), external: true, href: reportUrl.value }

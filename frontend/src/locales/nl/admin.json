@@ -3,7 +3,7 @@
     "yourSettings": "Je instellingen",
     "groups": {
       "server": "Server",
-      "library": "Bibliotheek",
+      "library": "Media",
       "people": "Mensen",
       "settings": "Serverinstellingen",
       "system": "Systeem"
@@ -14,7 +14,7 @@
         "desc": "Versie, updates en wat erop staat"
       },
       "libraries": {
-        "label": "Bibliotheken",
+        "label": "Mediamappen",
         "desc": "Mappen en automatisch scannen"
       },
       "health": {
@@ -88,7 +88,7 @@
       "accent": "De accentkleur op knoppen, badges en het huidige tabblad.",
       "pageWidth": "Hoe breed pagina's worden op een groot scherm.",
       "pauseScreen": "Wat er verschijnt na een paar seconden pauze; het verdwijnt als iemand de muis beweegt of het scherm aanraakt. Cast, crew en weetjes komen van TMDB als er een sleutel is ingesteld.",
-      "cardStyle": "Hoeveel elke titel laat zien op de planken van de bibliotheek."
+      "cardStyle": "Hoeveel elke titel laat zien op de planken."
     },
     "branding": {
       "title": "Naam en inlogmelding",
@@ -110,7 +110,7 @@
   },
   "backups": {
     "title": "Back-ups",
-    "description": "Momentopnamen van de database: accounts, ieders voortgang, bladwijzers, markeringen en notities, beoordelingen, lijsten, bibliotheken en metadata. Niet je mediabestanden. Er wordt ook vóór elke upgrade een momentopname gemaakt, en de nieuwste vijf daarvan blijven altijd bewaard.",
+    "description": "Momentopnamen van de database: accounts, ieders voortgang, bladwijzers, markeringen en notities, beoordelingen, bibliotheken, mediamappen en metadata. Niet je mediabestanden. Er wordt ook vóór elke upgrade een momentopname gemaakt, en de nieuwste vijf daarvan blijven altijd bewaard.",
     "automatic": "Automatische back-ups",
     "schedule": {
       "label": "Back-up volgens schema",
@@ -175,7 +175,7 @@
     "description": "Wat er voor iedereen op deze server aanstaat. Wijzigingen worden meteen opgeslagen.",
     "shelfViews": {
       "title": "Plankweergaven",
-      "desc": "Alfabetisch en Maker zijn er altijd. Een mapweergave uitzetten verbergt die voor iedereen."
+      "desc": "Alfabetisch en Maker zijn er altijd. Een van de andere weergaven uitzetten verbergt die voor iedereen."
     },
     "folderModes": {
       "diskFolder": {
@@ -183,8 +183,8 @@
         "desc": "Bladeren via de mappen op de server."
       },
       "customFolder": {
-        "label": "Eigen mappen",
-        "desc": "Eigen mappen van mensen in de app, met een verzamelmap Ongeordend."
+        "label": "Mijn bibliotheken",
+        "desc": "Ieders eigen bibliotheken, plus een groep voor titels die in geen ervan staan."
       }
     },
     "ratings": {
@@ -257,7 +257,7 @@
           "label": "Iedereen",
           "desc": "Elk verzoek wordt meteen geaccepteerd. Accounts met Kindermodus of een leeftijdsgrens wachten nog steeds."
         },
-        "hint": "Een geaccepteerde film of serie gaat door naar Seerr als dat hieronder aanstaat. Een verzoek wordt vanzelf als toegevoegd gemarkeerd zodra een bibliotheekscan de titel vindt."
+        "hint": "Een geaccepteerde film of serie gaat door naar Seerr als dat hieronder aanstaat. Een verzoek wordt vanzelf als toegevoegd gemarkeerd zodra een scan de titel vindt."
       }
     }
   },
@@ -265,10 +265,10 @@
     "title": "Kindermodus",
     "description": "Kinderaccounts zien alleen wat hier aanstaat. Maak een account een kinderaccount bij Gebruikers.",
     "libraries": {
-      "title": "Hele bibliotheken",
-      "desc": "Alles in deze bibliotheken, nu en later."
+      "title": "Hele mediamappen",
+      "desc": "Alles in deze mappen, nu en later."
     },
-    "noLibraries": "Nog geen bibliotheken.",
+    "noLibraries": "Nog geen mediamappen.",
     "items": {
       "one": "{number} item",
       "other": "{number} items"
@@ -285,10 +285,10 @@
     "couldNotRemove": "Kon het niet uit de kindermodus halen"
   },
   "libraries": {
-    "title": "Bibliotheken",
+    "title": "Mediamappen",
     "description": "De mappen waaruit Plinthio je media leest. Je bestanden worden nooit gewijzigd.",
-    "add": "Bibliotheek toevoegen",
-    "empty": "Nog geen bibliotheken. Voeg er een toe om Plinthio naar een map met media te laten kijken.",
+    "add": "Mediamap toevoegen",
+    "empty": "Nog geen mediamappen. Voeg er een toe zodat Plinthio weet waar je media staan.",
     "kids": "Kinderen",
     "items": {
       "one": "{number} item",
@@ -297,7 +297,7 @@
     "scanning": "Scannen…",
     "scan": "Scannen",
     "deleteAria": "{name} verwijderen",
-    "deleteLibrary": "Bibliotheek verwijderen",
+    "deleteLibrary": "Mediamap verwijderen",
     "types": {
       "movies": "Films",
       "shows": "Tv-series",
@@ -309,7 +309,7 @@
     },
     "autoScan": {
       "title": "Automatisch scannen",
-      "desc": "Pikt media op die aan je bibliotheekmappen zijn toegevoegd, zonder dat iemand op Scannen hoeft te drukken.",
+      "desc": "Pikt media op die aan je mediamappen zijn toegevoegd, zonder dat iemand op Scannen hoeft te drukken.",
       "scheduled": {
         "label": "Opnieuw scannen volgens schema",
         "desc": "De betrouwbare optie: werkt op netwerkshares en koppelingen die geen wijzigingen doorgeven."
@@ -337,12 +337,12 @@
         "label": "Mappen in de gaten houden",
         "desc": "Scant zo'n 30 seconden nadat er een bestand verschijnt, als het bestandssysteem dat doorgeeft. Werkt met of zonder schema."
       },
-      "manual": "Automatisch scannen staat uit. Nieuwe media verschijnen pas als een admin bij een bibliotheek op Scannen drukt.",
+      "manual": "Automatisch scannen staat uit. Nieuwe media verschijnen pas als een admin bij een mediamap op Scannen drukt.",
       "noSchedule": "Zonder schema worden wijzigingen op netwerkshares of koppelingen die geen bestandsgebeurtenissen sturen pas opgemerkt als je op Scannen drukt.",
       "noTimes": "Geen tijden ingesteld, dus het schema draait nooit. Voeg een tijd toe, of schakel over naar vaste tussenpozen."
     },
     "addDialog": {
-      "title": "Een bibliotheek toevoegen",
+      "title": "Een mediamap toevoegen",
       "folder": "Map",
       "browse": "Bladeren",
       "folderHint": "Zoals de server die ziet. In Docker zijn je media gekoppeld op {path}.",
@@ -351,7 +351,7 @@
       "whatsInIt": "Wat erin staat",
       "adding": "Toevoegen…",
       "addAndScan": "Toevoegen en scannen",
-      "pickerTitle": "Kies de bibliotheekmap",
+      "pickerTitle": "Kies de mediamap",
       "folderHintApp": "Elke map op deze computer, bijvoorbeeld {path}."
     },
     "scanResult": {
@@ -365,8 +365,8 @@
     },
     "scanFailed": "Scannen mislukt",
     "deleteMessage": "‘{name}’ verwijderen? Je bestanden blijven onaangeroerd, en voortgang en bladwijzers komen terug als je dezelfde map opnieuw toevoegt. De titels, covers en details worden verwijderd tot de map opnieuw wordt gescand.",
-    "couldNotDelete": "Kon die bibliotheek niet verwijderen",
-    "couldNotAdd": "Kon die bibliotheek niet toevoegen"
+    "couldNotDelete": "Kon die mediamap niet verwijderen",
+    "couldNotAdd": "Kon die mediamap niet toevoegen"
   },
   "liveTv": {
     "title": "Live tv",
@@ -852,7 +852,7 @@
     },
     "homeVideos": {
       "title": "Thuisvideo's",
-      "description": "Bibliotheken waarover online niets te vinden is, zoals thuisvideo's of opnames. Ontbrekende posters en details worden hier en bij Gezondheid niet gemeld."
+      "description": "Mediamappen waarover online niets te vinden is, zoals thuisvideo's of opnames. Ontbrekende posters en details worden hier en bij Gezondheid niet gemeld."
     }
   },
   "overview": {
@@ -928,7 +928,7 @@
     },
     "copies": {
       "title": "Omgezette kopieën",
-      "desc": "Sommige video speelt niet overal af: de meeste Apple-apparaten kunnen AV1, VP9 en VP8 niet decoderen, en oudere formaten zoals MPEG-2, Xvid, WMV en 10-bits H.264 spelen bijna nergens af, dus de server zet ze bij elke keer afspelen om. Een kopie is die omzetting, één keer op de achtergrond gedaan, en wordt in plaats daarvan afgespeeld. Kopieën staan in de gegevensmap van Plinthio, niet in je bibliotheek, dus elke titel verschijnt nog steeds maar één keer.",
+      "desc": "Sommige video speelt niet overal af: de meeste Apple-apparaten kunnen AV1, VP9 en VP8 niet decoderen, en oudere formaten zoals MPEG-2, Xvid, WMV en 10-bits H.264 spelen bijna nergens af, dus de server zet ze bij elke keer afspelen om. Een kopie is die omzetting, één keer op de achtergrond gedaan, en wordt in plaats daarvan afgespeeld. Kopieën staan in de gegevensmap van Plinthio, niet in je mediamappen, dus elke titel verschijnt nog steeds maar één keer.",
       "limit": "Groottelimiet (GB)",
       "limitHint": "Er worden geen nieuwe kopieën gemaakt zodra ze samen zo groot zijn. Nu in gebruik: {used}.",
       "quality": "Kwaliteit",
@@ -941,14 +941,14 @@
       "allowUsers": "Iedereen mag een kopie aanvragen",
       "allowUsersDesc": "Vanuit de speler in de apps. Uitgeschakeld kunnen alleen beheerders dat.",
       "autoConvert": "Nieuwe video's automatisch omzetten",
-      "autoConvertDesc": "Na elke bibliotheekscan komen nieuwe video's die een kopie nodig hebben vanzelf in de wachtrij. Video's die al in de bibliotheek staan blijven ongemoeid: gebruik daarvoor 'Een bibliotheek omzetten'.",
+      "autoConvertDesc": "Na elke scan komen nieuwe video's die een kopie nodig hebben vanzelf in de wachtrij. Video's die al op de server staan blijven ongemoeid: gebruik daarvoor 'Een mediamap omzetten'.",
       "replace": "Origineel vervangen door de kopie",
-      "replaceDesc": "Zodra een kopie klaar is, neemt die de plaats van het origineel in je bibliotheek in en wordt het originele bestand verwijderd. De titel behoudt voortgang en artwork. De mediamap moet beschrijfbaar zijn.",
+      "replaceDesc": "Zodra een kopie klaar is, neemt die de plaats van het origineel in de map in en wordt het originele bestand verwijderd. De titel behoudt voortgang en artwork. De mediamap moet beschrijfbaar zijn.",
       "replaceConfirmTitle": "Originelen verwijderen na het omzetten?",
       "replaceConfirmMessage": "Elke voltooide kopie, ook de al gemaakte, vervangt het oorspronkelijke bestand, en het origineel wordt definitief verwijderd. Een kopie is iets lager van kwaliteit, en een H.264-kopie is meestal groter dan een AV1-origineel. Dit kan niet ongedaan worden gemaakt.",
       "replaceConfirm": "Originelen verwijderen",
-      "convertLabel": "Een bibliotheek omzetten",
-      "allLibraries": "Alle videobibliotheken",
+      "convertLabel": "Een mediamap omzetten",
+      "allLibraries": "Alle videomappen",
       "convert": "Zoeken en omzetten",
       "searching": "{done} van {total} gecontroleerd…",
       "convertHint": "Zet elke video die moet worden omgezet in de wachtrij: AV1, VP9, VP8, 10-bits H.264 en oudere formaten. Ze worden één voor één omgezet en wachten zolang iemand iets kijkt dat de server moet omzetten.",
@@ -1031,7 +1031,7 @@
       },
       "admin": {
         "label": "Admin",
-        "desc": "Alles, inclusief bibliotheken, gebruikers en deze pagina."
+        "desc": "Alles, inclusief mediamappen, gebruikers en deze pagina."
       }
     },
     "durations": {
@@ -1125,18 +1125,18 @@
     "resetMessage": "{name} wordt overal uitgelogd, kan daarna met alleen het wachtwoord inloggen en kan tweestapsverificatie opnieuw instellen in Instellingen → Beveiliging.",
     "couldNotReset": "Kon tweestapsverificatie niet terugzetten",
     "deleteTitle": "Gebruiker verwijderen",
-    "deleteMessage": "{name} verwijderen? De voortgang, bladwijzers, markeringen, lijsten en beoordelingen gaan mee.",
+    "deleteMessage": "{name} verwijderen? De voortgang, bladwijzers, markeringen, bibliotheken en beoordelingen gaan mee.",
     "deleteUser": "Gebruiker verwijderen",
     "couldNotDelete": "Kon die gebruiker niet verwijderen"
   },
   "health": {
     "title": "Gezondheid",
-    "description": "Wat er aandacht nodig heeft in je bibliotheken.",
+    "description": "Wat er aandacht nodig heeft in je mediamappen.",
     "checked": "Gecontroleerd {time}.",
     "checking": "Controleren…",
     "runCheck": "Controle uitvoeren",
     "tiles": {
-      "libraries": "Onbereikbare bibliotheken",
+      "libraries": "Onbereikbare mappen",
       "missing": "Ontbrekende bestanden",
       "duplicates": "Duplicaten",
       "clashes": "Nummerconflicten",
@@ -1144,7 +1144,7 @@
       "transcode": "Omzetfouten"
     },
     "allClear": "Alles ziet er gezond uit.",
-    "libraries": "Bibliotheken",
+    "libraries": "Mediamappen",
     "itemsTotal": {
       "one": "{number} item in totaal",
       "other": "{number} items in totaal"
@@ -1157,7 +1157,7 @@
     "neverScanned": "Nooit gescand",
     "unreachable": "Map niet bereikbaar — controleer of de schijf gekoppeld is en het Docker-volume is toegewezen. Items blijven in de catalogus tot de map terug is.",
     "rescan": "Opnieuw scannen",
-    "noLibraries": "Nog geen bibliotheken.",
+    "noLibraries": "Nog geen mediamappen.",
     "missing": {
       "title": "Ontbrekende bestanden",
       "hint": "Verdwenen van de schijf. Bewust verwijderd om ruimte vrij te maken? Bewaar ze als geschiedenis: ze blijven op hun titelpagina staan, grijs, met ieders voortgang. Anders worden ze voorlopig verborgen (een schijf kan even onbereikbaar zijn) en komen ze vanzelf terug als de bestanden terugkomen; verwijder ze definitief zodra je het zeker weet.",
@@ -1173,7 +1173,7 @@
     },
     "duplicates": {
       "title": "Waarschijnlijke duplicaten",
-      "hint": "Dezelfde titel en exact dezelfde bestandsgrootte — meestal hetzelfde bestand in twee mappen of bibliotheken.",
+      "hint": "Dezelfde titel en exact dezelfde bestandsgrootte — meestal hetzelfde bestand in twee mappen.",
       "copies": {
         "one": "{count} kopie",
         "other": "{count} kopieën"

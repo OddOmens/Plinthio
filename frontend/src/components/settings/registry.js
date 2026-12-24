@@ -63,7 +63,7 @@ const userSections = [
       card('appearance-language', 'common.language', ['language', 'translation', 'locale']),
       card('appearance-motion', 'appearance.cards.motion.title', ['motion', 'animation', 'reduce motion', 'accessibility']),
       card('appearance-card-style', 'find.cards.cardStyle', ['card', 'card style', 'cards', 'library', 'shelf', 'poster', 'list', 'detailed', 'tiles', 'view']),
-      card('appearance-navigation', 'find.cards.navigation', ['sidebar', 'side bar', 'top bar', 'menu', 'tabs', 'navigation', 'sections', 'libraries', 'collections', 'order', 'more'])
+      card('appearance-navigation', 'find.cards.navigation', ['sidebar', 'side bar', 'top bar', 'menu', 'tabs', 'navigation', 'sections', 'library', 'libraries', 'my libraries', 'collections', 'order', 'more'])
     ]
   },
   {
@@ -75,7 +75,7 @@ const userSections = [
       card('shelves-media-types', 'settings.shelves.mediaTypes.title', ['movies', 'shows', 'anime', 'books', 'manga', 'audiobooks', 'media types']),
       card('shelves-start-page', 'settings.shelves.startOn.title', ['start page', 'default view', 'home', 'startup']),
       card('shelves-home-rows', 'settings.shelves.homeRows.title', ['home rows', 'continue watching', 'continue reading', 'live tv', 'order']),
-      card('shelves-shelf-views', 'settings.shelves.views.title', ['shelf views', 'folders', 'creator', 'author', 'alphabetical', 'grouping'])
+      card('shelves-shelf-views', 'settings.shelves.views.title', ['shelf views', 'folders', 'creator', 'author', 'alphabetical', 'grouping', 'my libraries', 'libraries', 'custom folders'])
     ]
   },
   {
@@ -84,7 +84,7 @@ const userSections = [
     icon: EyeOff,
     keywords: ['hide', 'hidden', 'unhide'],
     cards: [
-      card('hidden-libraries', 'settings.hidden.libraries.title', ['hide library', 'kids', 'children']),
+      card('hidden-libraries', 'settings.hidden.libraries.title', ['hide library', 'hide media folder', 'library', 'libraries', 'media folder', 'folder', 'kids', 'children']),
       card('hidden-series', 'settings.hidden.series.title', ['hide series', 'unhide']),
       card('hidden-authors', 'settings.hidden.authors.title', ['hide author', 'creator', 'unhide']),
       card('hidden-titles', 'settings.hidden.titles.title', ['hide title', 'unhide'])
@@ -147,9 +147,9 @@ const adminSections = [
     id: 'libraries',
     group: 'library',
     icon: Folder,
-    keywords: ['library', 'folder', 'scan'],
+    keywords: ['library', 'libraries', 'media folder', 'media folders', 'folder', 'scan'],
     cards: [
-      card('libraries-list', 'find.cards.libraryFolders', ['add library', 'folder', 'path', 'scan', 'delete library']),
+      card('libraries-list', 'find.cards.libraryFolders', ['add library', 'add media folder', 'media folder', 'folder', 'path', 'scan', 'delete library', 'delete media folder']),
       card('libraries-auto-scan', 'admin.libraries.autoScan.title', ['scan', 'schedule', 'watch', 'automatic'])
     ]
   },
@@ -159,7 +159,7 @@ const adminSections = [
     icon: HeartPulse,
     keywords: ['health', 'problems', 'broken', 'missing'],
     cards: [
-      card('health-libraries', 'admin.health.libraries', ['unreachable', 'mounted', 'drive']),
+      card('health-libraries', 'admin.health.libraries', ['unreachable', 'mounted', 'drive', 'media folder']),
       card('health-missing', 'admin.health.missing.title', ['missing', 'deleted']),
       card('health-duplicates', 'admin.health.duplicates.title', ['duplicates']),
       card('health-clashes', 'admin.health.clashes.title', ['clash', 'volume', 'episode']),
@@ -178,7 +178,7 @@ const adminSections = [
       card('metadata-tmdb-key', 'admin.metadata.tmdb.title', ['tmdb', 'api key', 'movies', 'shows']),
       card('metadata-google-books-key', 'admin.metadata.googleBooks.title', ['google books', 'api key', 'books']),
       card('metadata-comic-vine-key', 'admin.metadata.comicVine.title', ['comic vine', 'comicvine', 'api key', 'comics']),
-      card('metadata-home-videos', 'admin.metadata.homeVideos.title', ['home videos', 'personal', 'ignore missing']),
+      card('metadata-home-videos', 'admin.metadata.homeVideos.title', ['home videos', 'personal', 'ignore missing', 'media folder']),
       card('metadata-editor', 'find.cards.metadataEditor', ['edit metadata', 'match', 'identify', 'fix titles', 'clean titles', 'ignore'])
     ]
   },
@@ -188,7 +188,7 @@ const adminSections = [
     icon: Baby,
     keywords: ['kids', 'children', 'parental', 'family'],
     cards: [
-      card('kids-libraries', 'admin.kids.libraries.title', ['kids library', 'children']),
+      card('kids-libraries', 'admin.kids.libraries.title', ['kids library', 'kids media folder', 'media folder', 'children']),
       card('kids-titles', 'admin.kids.titles.title', ['kids titles', 'children'])
     ]
   },
@@ -254,7 +254,7 @@ const adminSections = [
     cards: [
       card('playback-subtitles', 'admin.playback.subtitles.title', ['subtitles', 'captions', 'cc']),
       card('playback-hardware', 'admin.playback.hwaccel.title', ['hardware acceleration', 'gpu', 'vaapi', 'qsv', 'nvenc', 'transcoding']),
-      card('playback-converted', 'admin.playback.copies.title', ['converted copies', 'convert', 'compatibility', 'transcode']),
+      card('playback-converted', 'admin.playback.copies.title', ['converted copies', 'convert', 'convert media folder', 'compatibility', 'transcode']),
       card('playback-intro', 'admin.playback.intro.title', ['intro', 'opening clip', 'pre-roll', 'trailer'])
     ]
   },

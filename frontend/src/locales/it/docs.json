@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Documentazione",
-    "backToLibrary": "Torna alla libreria",
+    "backToLibrary": "Torna agli scaffali",
     "serverStatus": "Stato del server",
     "version": "Versione {version}"
   },
@@ -54,17 +54,18 @@
       },
       "anime": {
         "title": "Anime",
-        "text": "Trattati come un tipo di libreria a sé, così si possono filtrare, sfogliare e abbinare ai metadati separatamente dai titoli live action."
+        "text": "Trattati come un tipo di contenuto a sé, così si possono filtrare, sfogliare e abbinare ai metadati separatamente dai titoli live action."
       }
     },
     "libraries": {
-      "title": "Come funzionano le librerie",
-      "what": "Una **libreria** è una cartella su disco associata a un tipo di contenuto (audiolibri, manga e fumetti, eBook, serie TV, film o anime). Aggiungi le librerie da **Amministrazione → Librerie** — indica a Plinthio una cartella, scegli il tipo e la scansione parte subito. Ripetere una scansione è sempre sicuro: confronta con ciò che è già indicizzato, riconosce dal contenuto i file rinominati o spostati, aggiunge tutto ciò che è nuovo e rimuove dal catalogo le voci dei file che non esistono più su disco (senza toccare i file stessi).",
-      "deleting": "Eliminare una libreria da Plinthio rimuove solo le sue voci dal catalogo (titoli, copertine, metadati) — non tocca mai i file sul tuo file system. Progressi di lettura e segnalibri vengono conservati in base all'identità dei file, quindi aggiungendo di nuovo la stessa cartella e riscansionandola si ricollegano automaticamente."
+      "title": "Come funzionano le cartelle multimediali",
+      "what": "Una **cartella multimediale** è una cartella su disco associata a un tipo di contenuto (audiolibri, manga e fumetti, eBook, serie TV, film o anime). Aggiungi le cartelle multimediali da **Amministrazione → Cartelle multimediali** — indica a Plinthio una cartella, scegli il tipo e la scansione parte subito. Ripetere una scansione è sempre sicuro: confronta con ciò che è già indicizzato, riconosce dal contenuto i file rinominati o spostati, aggiunge tutto ciò che è nuovo e rimuove dal catalogo le voci dei file che non esistono più su disco (senza toccare i file stessi).",
+      "deleting": "Eliminare una cartella multimediale da Plinthio rimuove solo le sue voci dal catalogo (titoli, copertine, metadati) — non tocca mai i file sul tuo file system. Progressi di lettura e segnalibri vengono conservati in base all'identità dei file, quindi aggiungendo di nuovo la stessa cartella e riscansionandola si ricollegano automaticamente.",
+      "personal": "Le tue **librerie** sono un'altra cosa: raccolte come «Film da maratona» o «Serie per la serata di coppia» che ognuno crea, rinomina ed elimina da sé in **Librerie**. Nessun altro le vede e non cambiano mai le cartelle multimediali."
     },
     "storage": {
       "title": "Struttura dell'archiviazione in Docker",
-      "text": "Plinthio organizza i dati in configurazione, database dei metadati e mount dei contenuti in sola lettura. Per conservare lo stato del server (utenti, progressi, segnalibri, cartelle personalizzate, impostazioni) basta fare il backup dei percorsi sotto {path} — i tuoi file multimediali restano dove li monti e non vengono mai modificati.",
+      "text": "Plinthio organizza i dati in configurazione, database dei metadati e mount dei contenuti in sola lettura. Per conservare lo stato del server (utenti, progressi, segnalibri, librerie, impostazioni) basta fare il backup dei percorsi sotto {path} — i tuoi file multimediali restano dove li monti e non vengono mai modificati.",
       "paths": {
         "database": "Database SQLite in modalità WAL",
         "backups": "Istantanee del database pianificate, manuali e pre-aggiornamento",
@@ -80,7 +81,7 @@
       "title": "Requisiti e prima configurazione",
       "docker": "Docker (o Docker Compose) è il modo supportato per eseguire Plinthio — vedi {file} nel repository.",
       "firstLaunch": "Al primo avvio, se non esiste ancora un account amministratore, aprendo il server si viene reindirizzati a una schermata di **configurazione** una tantum per creare il primo amministratore.",
-      "afterSetup": "Dopo la configurazione, accedi e aggiungi la tua prima libreria da **Amministrazione → Librerie** per avviare la scansione.",
+      "afterSetup": "Dopo la configurazione, accedi e aggiungi la tua prima cartella multimediale da **Amministrazione → Cartelle multimediali** per avviare la scansione.",
       "noDatabase": "Non serve alcun database esterno — tutto è salvato in un unico file SQLite con il write-ahead logging attivo, per un accesso concorrente sicuro."
     }
   },
@@ -92,7 +93,7 @@
     "booksTitle": "Libri ed eBook",
     "books": "Formati: {epub}, {pdf}. Funziona subito con **Google Books** e **Open Library** per metadati e copertine, senza chiave API.",
     "videoTitle": "{movieIcon} Film, {tvIcon} serie TV e {animeIcon} anime",
-    "video": "Formati: {mp4}, {mkv}, {webm}. Lo streaming usa le richieste HTTP range per l'avanzamento rapido; i contenuti che il browser non sa riprodurre nativamente vengono transcodificati al volo. Metadati e immagini arrivano da **TMDB (The Movie Database)**, che richiede una chiave API personale gratuita, configurata una sola volta da un amministratore in **Amministrazione → Metadati**. Senza una chiave configurata, queste tre librerie vengono comunque scansionate e riprodotte senza problemi — semplicemente non riceveranno in automatico locandine, trame o dati su cast e stagioni.",
+    "video": "Formati: {mp4}, {mkv}, {webm}. Lo streaming usa le richieste HTTP range per l'avanzamento rapido; i contenuti che il browser non sa riprodurre nativamente vengono transcodificati al volo. Metadati e immagini arrivano da **TMDB (The Movie Database)**, che richiede una chiave API personale gratuita, configurata una sola volta da un amministratore in **Amministrazione → Metadati**. Senza una chiave configurata, film, serie e anime vengono comunque scansionati e riprodotti senza problemi — semplicemente non riceveranno in automatico locandine, trame o dati su cast e stagioni.",
     "applying": {
       "title": "Applicare e sovrascrivere i metadati",
       "text": "Amministratori ed editor possono cercare nei fornitori esterni e applicare una corrispondenza a qualsiasi elemento, oppure caricare direttamente una copertina personalizzata, dalla pagina di dettaglio dell'elemento. Le modifiche manuali non vengono mai sovrascritte da una nuova scansione — una scansione compila solo i campi ancora vuoti."
@@ -110,15 +111,15 @@
     "intro": "Ogni account sul server ha esattamente un ruolo, che stabilisce cosa può vedere e modificare.",
     "admin": {
       "name": "Amministratore",
-      "text": "Controllo completo: gestisce le librerie e avvia le scansioni, crea/modifica/elimina gli altri utenti e ne reimposta le password, consulta i log di sistema in tempo reale e le statistiche dell'intero server, configura le impostazioni globali (tema, layout di navigazione, CSS personalizzato, chiave TMDB, backup del database), oltre a tutto ciò che possono fare editor e spettatori."
+      "text": "Controllo completo: gestisce le cartelle multimediali e avvia le scansioni, crea/modifica/elimina gli altri utenti e ne reimposta le password, consulta i log di sistema in tempo reale e le statistiche dell'intero server, configura le impostazioni globali (tema, layout di navigazione, CSS personalizzato, chiave TMDB, backup del database), oltre a tutto ciò che possono fare editor e spettatori."
     },
     "editor": {
       "name": "Editor",
-      "text": "Tutto ciò che può fare uno spettatore, più la modifica dei metadati condivisi che vede ogni utente — titolo, autore, serie, copertine — e l'applicazione di corrispondenze da metadati esterni. Gli editor non possono gestire librerie, utenti o impostazioni del server."
+      "text": "Tutto ciò che può fare uno spettatore, più la modifica dei metadati condivisi che vede ogni utente — titolo, autore, serie, copertine — e l'applicazione di corrispondenze da metadati esterni. Gli editor non possono gestire cartelle multimediali, utenti o impostazioni del server."
     },
     "viewer": {
       "name": "Spettatore",
-      "text": "Può sfogliare, leggere, ascoltare e guardare. Progressi di lettura/ascolto/visione, segnalibri, elementi nascosti e cartelle personalizzate sono privati per ogni account — i progressi di uno spettatore non influenzano mai nessun altro e non compaiono a nessun altro."
+      "text": "Può sfogliare, leggere, ascoltare e guardare. Progressi di lettura/ascolto/visione, segnalibri, elementi nascosti e librerie sono privati per ogni account — i progressi di uno spettatore non influenzano mai nessun altro e non compaiono a nessun altro."
     },
     "manage": {
       "title": "Gestire gli account (solo amministratori)",
@@ -413,7 +414,7 @@
   },
   "backups": {
     "title": "Backup e sicurezza dei dati",
-    "intro": "Tutto ciò che Plinthio sa si trova in un unico database SQLite: account, progressi di tutti, segnalibri, evidenziazioni e note, voti, liste, impostazioni del lettore, librerie e impostazioni. Plinthio ne fa il backup da solo, e può copiare quei backup in un secondo posto a tua scelta.",
+    "intro": "Tutto ciò che Plinthio sa si trova in un unico database SQLite: account, progressi di tutti, segnalibri, evidenziazioni e note, voti, librerie, impostazioni del lettore, cartelle multimediali e impostazioni. Plinthio ne fa il backup da solo, e può copiare quei backup in un secondo posto a tua scelta.",
     "automatic": {
       "title": "Backup automatici (attivi per impostazione predefinita)",
       "where": "In **Amministrazione → Backup**:",
@@ -437,7 +438,7 @@
     },
     "notIncluded": {
       "title": "Non incluso in nessun backup",
-      "text": "I tuoi file multimediali. Eliminare una libreria rimuove subito i suoi dati dal catalogo; per annullarlo serve un backup recente. Per il ripristino, segui i passaggi in {doc}."
+      "text": "I tuoi file multimediali. Eliminare una cartella multimediale rimuove subito i suoi dati dal catalogo; per annullarlo serve un backup recente. Per il ripristino, segui i passaggi in {doc}."
     }
   },
   "api": {
@@ -449,7 +450,7 @@
       "scope": "Tutti gli endpoint dell'API hanno un limite di richieste, e ogni richiesta è limitata all'utente proprietario della chiave — una chiave API eredita il ruolo di quell'utente e vede solo ciò che può vedere lui."
     },
     "groups": {
-      "catalog": "Libreria e catalogo",
+      "catalog": "Catalogo",
       "streaming": "Streaming e lettura",
       "progress": "Progressi e segnalibri",
       "admin": "Amministrazione"
@@ -458,7 +459,7 @@
       "items": "Elenca gli elementi. Parametri di query: {params}.",
       "item": "Tutti i dettagli di un singolo elemento, compresi metadati, collegamenti a serie/autore e progressi dell'utente che fa la richiesta.",
       "series": "Tutte le voci di una serie, in ordine di lettura/visione.",
-      "hide": "Nasconde un elemento dalla tua vista della libreria (non influisce sugli altri utenti). {unhide} lo annulla.",
+      "hide": "Nasconde un elemento dai tuoi scaffali (non influisce sugli altri utenti). {unhide} lo annulla.",
       "audioStream": "Endpoint di streaming audio che supporta le richieste range HTTP 206 Partial Content e un token per i contenuti ({token}).",
       "videoStream": "Endpoint di streaming video con avanzamento tramite range per MP4, MKV e WebM.",
       "playbackInfo": "Indica se un file richiede la transcodifica al volo prima che il client richieda lo stream.",
@@ -470,7 +471,7 @@
       "stats": "Totali dell'intero server e una ripartizione completa per tipo di contenuto (spazio, conteggi, autori, serie). Richiede il ruolo di amministratore.",
       "updateUser": "Aggiorna il nome utente e/o il ruolo di un utente. Richiede il ruolo di amministratore.",
       "resetPassword": "Reimposta la password di un altro utente. Richiede il ruolo di amministratore; non serve la password attuale.",
-      "scan": "Avvia subito una nuova scansione di una libreria. Richiede il ruolo di amministratore.",
+      "scan": "Avvia subito una nuova scansione di una cartella multimediale. Richiede il ruolo di amministratore.",
       "backup": "Scarica su richiesta un file di backup del database. Richiede il ruolo di amministratore."
     }
   },
@@ -497,10 +498,10 @@
     "groups": {
       "general": "Generale",
       "signIn": "Accesso e permessi",
-      "libraries": "Librerie e scansione",
+      "libraries": "Cartelle multimediali e scansione",
       "playback": "Riproduzione",
       "metadata": "Fornitori di metadati",
-      "lists": "Liste e richieste",
+      "lists": "Librerie e richieste",
       "watchParties": "Watch party",
       "liveTv": "TV in diretta"
     }
@@ -513,8 +514,8 @@
       "text": "Apre una segnalazione di bug su GitHub con la versione di Plinthio e il browser già compilati. Non viene inviato nulla finché non la invii tu."
     },
     "missingItems": {
-      "title": "La scansione di una libreria è finita ma mancano degli elementi",
-      "text": "Controlla **Amministrazione → Log** per eventuali avvisi durante quella scansione — le estensioni di file non supportate e gli archivi illeggibili vengono saltati e registrati nei log, invece di far fallire tutta la scansione. Verifica che l'estensione del file corrisponda ai formati previsti dalla libreria (vedi **Contenuti e metadati supportati**)."
+      "title": "Una scansione è finita ma mancano degli elementi",
+      "text": "Controlla **Amministrazione → Log** per eventuali avvisi durante quella scansione — le estensioni di file non supportate e gli archivi illeggibili vengono saltati e registrati nei log, invece di far fallire tutta la scansione. Verifica che l'estensione del file corrisponda ai formati previsti dalla cartella multimediale (vedi **Contenuti e metadati supportati**)."
     },
     "noPosters": {
       "title": "Film/serie TV/anime non hanno locandine né descrizioni",
@@ -534,8 +535,8 @@
       "thermal": "**Sicurezza termica:** la generazione delle miniature di anteprima in background è separata dalla riproduzione video, e la transcodifica software di riserva è limitata a 2 thread per evitare surriscaldamenti su Intel NUC a basso consumo e micro PC."
     },
     "deletedLibrary": {
-      "title": "Ho eliminato una libreria per errore",
-      "text": "I tuoi file multimediali non sono stati toccati — aggiungi di nuovo una libreria che punta alla stessa cartella e scansionala. Progressi di lettura e segnalibri si ricollegano automaticamente in base all'identità dei file. Se ti servono anche le esatte modifiche ai metadati fatte in precedenza, ripristina invece da un **backup del database**."
+      "title": "Ho eliminato una cartella multimediale per errore",
+      "text": "I tuoi file multimediali non sono stati toccati — aggiungi di nuovo la stessa cartella come cartella multimediale e scansionala. Progressi di lettura e segnalibri si ricollegano automaticamente in base all'identità dei file. Se ti servono anche le esatte modifiche ai metadati fatte in precedenza, ripristina invece da un **backup del database**."
     },
     "awayFromHome": {
       "title": "Non riesco a raggiungere il server dal telefono fuori casa",

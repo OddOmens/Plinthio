@@ -17,7 +17,7 @@
   "openItem": "{title} 열기",
   "removeItemLabel": "{title} 다운로드 삭제",
   "remove": "다운로드 삭제",
-  "removeConfirm": "'{title}'을(를) 이 기기에서 삭제할까요? 라이브러리에는 그대로 남아요.",
+  "removeConfirm": "'{title}'을(를) 이 기기에서 삭제할까요? 서버에는 그대로 남아요.",
   "empty": {
     "title": "아직 다운로드한 항목이 없어요",
     "hint": "제목의 ⋮ 메뉴에 있는 {action} 또는 만화 권의 다운로드 버튼을 사용하세요.",

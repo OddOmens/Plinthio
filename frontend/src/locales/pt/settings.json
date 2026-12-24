@@ -11,7 +11,7 @@
     "devices": { "label": "Dispositivos", "desc": "Onde você está conectado, vincular uma TV" },
     "appearance": { "label": "Aparência", "desc": "Claro ou escuro, cores, navegação, tamanho do texto, idioma" },
     "shelves": { "label": "Estantes", "desc": "Tipos de mídia, página inicial, fileiras, visualizações" },
-    "hidden": { "label": "Ocultos", "desc": "Bibliotecas, séries, autores e títulos que você ocultou" },
+    "hidden": { "label": "Ocultos", "desc": "Pastas de mídia, séries, autores e títulos que você ocultou" },
     "recap": { "label": "Estatísticas", "desc": "Gráficos do que você reproduziu e sua Retrospectiva do ano" },
     "activity": { "label": "Logins e histórico", "desc": "Seus logins recentes e o que você abriu" },
     "apps": { "label": "Apps e chaves de API", "desc": "Mihon, KOReader, OPDS, scripts" },
@@ -135,14 +135,14 @@
         "alphabetical": { "label": "Alfabética", "desc": "Sempre ativa. Todas as séries e títulos de A a Z." },
         "creator": { "label": "Criador", "desc": "Agrupada por autor, diretor ou estúdio." },
         "diskFolders": { "label": "Pastas do disco", "desc": "As pastas no servidor." },
-        "customFolders": { "label": "Pastas personalizadas", "desc": "Suas próprias pastas no app, com uma pasta Sem organização para o resto." }
+        "customFolders": { "label": "Minhas bibliotecas", "desc": "Suas próprias bibliotecas, mais um grupo para os títulos que não estão em nenhuma." }
       }
     }
   },
   "hidden": {
     "series": {
       "title": "Séries ocultas",
-      "desc": "Séries que você ocultou, em todas as bibliotecas, a menos que indicado. Títulos novos continuam ocultos.",
+      "desc": "Séries que você ocultou, em todas as pastas de mídia, a menos que indicado. Títulos novos continuam ocultos.",
       "empty": "Nenhuma série oculta. Oculte uma pelo card ou pela página dela."
     },
     "authors": {
@@ -155,17 +155,17 @@
       "other": "{count} títulos"
     },
     "onlyIn": "Só em {library}",
-    "allLibraries": "Todas as bibliotecas",
+    "allLibraries": "Todas as pastas de mídia",
     "title": "Ocultos",
     "description": "O que você prefere não ver. Só a sua conta muda, e dá para trazer qualquer coisa de volta quando quiser.",
     "libraries": {
-      "title": "Bibliotecas",
-      "desc": "Desative uma biblioteca e nada dela aparece mais para você: nem nas suas estantes, nem na busca, nem nos seus apps de leitura e sincronização.",
-      "none": "Nenhuma biblioteca ainda."
+      "title": "Pastas de mídia",
+      "desc": "Desative uma pasta de mídia e nada dela aparece mais para você: nem nas suas estantes, nem na busca, nem nos seus apps de leitura e sincronização.",
+      "none": "Nenhuma pasta de mídia ainda."
     },
     "kids": {
       "label": "Conteúdo infantil",
-      "desc": "Bibliotecas infantis e qualquer título que seu administrador adicionou ao Modo infantil."
+      "desc": "Pastas de mídia infantis e qualquer título que seu administrador adicionou ao Modo infantil."
     },
     "titles": {
       "title": "Títulos ocultos",

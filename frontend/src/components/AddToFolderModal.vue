@@ -38,8 +38,7 @@
             class="flex items-center justify-between p-2.5 rounded-lg border border-border hover:bg-muted/50 cursor-pointer transition select-none"
           >
             <div class="flex items-center gap-2.5 min-w-0">
-              <ListOrdered v-if="folder.type === 'readlist'" class="w-4 h-4 text-primary flex-shrink-0" />
-              <Folder v-else class="w-4 h-4 text-muted-foreground flex-shrink-0" />
+              <component :is="libraryIcon(folder)" class="w-4 h-4 text-muted-foreground flex-shrink-0" aria-hidden="true" />
               <span class="text-xs font-medium text-foreground truncate">{{ folder.name }}</span>
             </div>
             <input
@@ -93,7 +92,8 @@ import { ref, watch } from 'vue';
 import api from '../api/client';
 import { useDialogStore } from '../stores/dialog';
 import { t } from '../i18n';
-import { X, Folder, FolderPlus, ListOrdered } from '@lucide/vue';
+import { X, FolderPlus } from '@lucide/vue';
+import { libraryIcon } from '../composables/useNavItems';
 
 const dialog = useDialogStore();
 
@@ -108,13 +108,13 @@ const folders = ref([]);
 const loading = ref(false);
 const newFolderName = ref('');
 const creating = ref(false);
-// Why the folders couldn't be loaded, so that doesn't read as "no folders yet".
+// Why the libraries couldn't be loaded, so that doesn't read as "no libraries yet".
 const loadError = ref('');
 let requestId = 0;
 
 async function loadItemFolders() {
   if (!props.item?.id) return;
-  // Reopened for another title mid-load: only the latest title's folders are shown.
+  // Reopened for another title mid-load: only the latest title's libraries are shown.
   const id = ++requestId;
   loading.value = true;
   loadError.value = '';
@@ -167,7 +167,7 @@ async function createFolder() {
     const res = await api.post('/collections', { name: newFolderName.value.trim() });
     const newCol = res.data.collection;
 
-    // A folder made from here is made for this title.
+    // A library made from here is made for this title.
     await api.post(`/collections/${newCol.id}/items`, { itemId: props.item.id });
 
     newFolderName.value = '';

@@ -2,17 +2,17 @@
   "home": {
     "showOnHome": "Auf der Startseite zeigen",
     "onHome": "Auf der Startseite",
-    "showOnHomeHint": "Diese Liste als Zeile auf deiner Startseite zeigen",
+    "showOnHomeHint": "Diese Bibliothek als Zeile auf deiner Startseite zeigen",
     "seeAll": "Alle ansehen"
   },
   "smart": {
-    "badge": "Intelligente Liste",
-    "newButton": "Neue intelligente Liste",
-    "newTitle": "Neue intelligente Liste",
-    "editTitle": "Intelligente Liste bearbeiten",
+    "badge": "Intelligente Bibliothek",
+    "newButton": "Neue intelligente Bibliothek",
+    "newTitle": "Neue intelligente Bibliothek",
+    "editTitle": "Intelligente Bibliothek bearbeiten",
     "editRules": "Regeln bearbeiten",
-    "intro": "Eine intelligente Liste füllt sich anhand von Regeln selbst und ändert sich mit deiner Bibliothek und deinem Lesen.",
-    "liveHint": "Diese Liste aktualisiert sich anhand ihrer Regeln von selbst.",
+    "intro": "Eine intelligente Bibliothek füllt sich anhand von Regeln selbst und ändert sich, wenn Titel dazukommen oder sich dein Fortschritt ändert.",
+    "liveHint": "Diese Bibliothek aktualisiert sich anhand ihrer Regeln von selbst.",
     "name": "Name",
     "namePlaceholder": "Ungelesene Sci-Fi, kurze Hörbücher…",
     "matchSentence": "Titel aufnehmen, die {choice} dieser Regeln erfüllen",
@@ -25,7 +25,7 @@
     "limit": "Höchstens Titel",
     "noLimit": "Keine Begrenzung",
     "perSeries": "Ein Titel pro Reihe",
-    "previewHint": "Bibliothek wird geprüft…",
+    "previewHint": "Titel werden geprüft…",
     "matches": {
       "one": "{count} Titel passt",
       "other": "{count} Titel passen"
@@ -41,7 +41,7 @@
       "publisher": "Verlag",
       "language": "Sprache",
       "format": "Format",
-      "library": "Bibliothek",
+      "library": "Medienordner",
       "rating": "Meine Bewertung",
       "durationHours": "Länge",
       "pages": "Seiten",
@@ -49,7 +49,7 @@
       "addedWithinDays": "Hinzugefügt",
       "readWithinDays": "Geöffnet",
       "companion": "Verknüpfte Ausgabe",
-      "inList": "In Liste"
+      "inList": "Meine Bibliothek"
     },
     "ops": {
       "is": "ist",
@@ -146,20 +146,20 @@
   },
   "podcasts": {
     "title": "Podcasts",
-    "intro": "Folge Sendungen über ihre Feed-Adresse. Neue Folgen werden von selbst in deine Podcast-Bibliothek heruntergeladen.",
+    "intro": "Folge Sendungen über ihre Feed-Adresse. Neue Folgen werden von selbst in deinen Podcast-Ordner heruntergeladen.",
     "manage": "Podcasts verwalten",
     "url": "Feed-Adresse",
     "urlPlaceholder": "https://example.com/feed.xml",
-    "library": "Bibliothek",
+    "library": "Medienordner",
     "follow": "Folgen",
     "initial": "Die neuesten Folgen jetzt herunterladen:",
-    "noLibrary": "Füge zuerst unter Verwaltung → Bibliotheken eine Bibliothek vom Typ Podcasts hinzu.",
+    "noLibrary": "Füge zuerst unter Verwaltung → Medienordner einen Medienordner vom Typ Podcasts hinzu.",
     "empty": "Du folgst noch keinen Podcasts.",
     "counts": "{downloaded} von {total} heruntergeladen",
     "refresh": "Nach neuen Folgen suchen",
     "unfollow": "Entfolgen",
     "unfollowTitle": "Diesem Podcast entfolgen?",
-    "unfollowMessage": "Plinthio sucht für „{title}“ nicht mehr nach neuen Folgen. Heruntergeladene Folgen bleiben in der Bibliothek.",
+    "unfollowMessage": "Plinthio sucht für „{title}“ nicht mehr nach neuen Folgen. Heruntergeladene Folgen bleiben auf dem Server.",
     "autoDownload": "Neue Folgen automatisch herunterladen",
     "downloadAll": "Alle herunterladen",
     "downloadAllMessage": "Alle noch wartenden Folgen herunterladen? Ältere Folgen, die beim Folgen übersprungen wurden, können auch dabei sein.",
@@ -245,11 +245,11 @@
     "export": "CSV herunterladen",
     "chooseFile": "CSV importieren…",
     "import": "Importieren",
-    "previewSummary": "{rows} Zeilen, {matched} in deiner Bibliothek: {finished} als beendet markieren, {rated} Bewertungen, {wantToRead} für deine Liste „Want to Read“.",
+    "previewSummary": "{rows} Zeilen, {matched} auf dem Server: {finished} als beendet markieren, {rated} Bewertungen, {wantToRead} für deine Liste „Want to Read“.",
     "doneSummary": "Importiert. {matched} von {rows} zugeordnet: {finished} als beendet markiert, {rated} bewertet, {wantToRead} zu „Want to Read“ hinzugefügt.",
     "unmatched": {
-      "one": "{count} Titel ist nicht in deiner Bibliothek",
-      "other": "{count} Titel sind nicht in deiner Bibliothek"
+      "one": "{count} Titel ist nicht auf dem Server",
+      "other": "{count} Titel sind nicht auf dem Server"
     }
   }
 }

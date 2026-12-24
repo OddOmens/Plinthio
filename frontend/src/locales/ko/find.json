@@ -13,11 +13,11 @@
   },
   "cards": {
     "surface": "배경 색상",
-    "cardStyle": "라이브러리 카드 스타일",
+    "cardStyle": "책장 카드 스타일",
     "navigation": "사이드바와 상단 바",
     "totals": "합계",
     "version": "버전 및 업데이트",
-    "libraryFolders": "라이브러리 폴더",
+    "libraryFolders": "미디어 폴더",
     "metadataEditor": "제목 편집 및 매칭",
     "accounts": "계정 및 역할"
   }

@@ -27,7 +27,7 @@
   },
   "counts": {
     "folders": {
-      "other": "{count}个文件夹"
+      "other": "{count}个资料库"
     },
     "series": "{count}个系列",
     "titles": {
@@ -43,8 +43,8 @@
     "alphabeticalShort": "A–Z",
     "diskFolders": "磁盘文件夹",
     "diskFoldersShort": "磁盘",
-    "customFolders": "自定义文件夹",
-    "customFoldersShort": "自定义"
+    "customFolders": "我的资料库",
+    "customFoldersShort": "资料库"
   },
   "group": {
     "label": "分组方式"
@@ -106,36 +106,37 @@
   "empty": {
     "title": "未找到媒体",
     "noMatches": "没有匹配的内容，试试其他搜索词或清除筛选",
-    "noLibrary": "在“管理 → 媒体库”中添加媒体库并扫描文件夹，即可填充你的书架",
+    "noLibrary": "在“管理 → 媒体文件夹”中添加媒体文件夹，即可填充你的书架",
     "goToSettings": "前往设置"
   },
   "loadedMore": {
     "other": "已加载{count}部作品 · 滚动可加载更多"
   },
   "customFolders": {
-    "heading": "应用内自定义文件夹",
-    "newPlaceholder": "新文件夹名称...",
+    "heading": "我的资料库",
+    "newPlaceholder": "资料库名称",
     "catchAll": "其余内容",
-    "delete": "删除文件夹",
-    "empty": "此文件夹是空的。点击任意作品上的三个点（{dots}）即可将其添加到这里。"
+    "delete": "删除资料库",
+    "empty": "这个资料库是空的。点击任意作品上的三个点（{dots}）即可将其添加到这里。",
+    "notInAny": "不在任何资料库中"
   },
   "deleteFolder": {
-    "title": "删除自定义文件夹",
-    "message": "确定要删除文件夹“{name}”吗？其中的项目不会从你的书架上删除。",
-    "confirm": "删除文件夹"
+    "title": "删除资料库？",
+    "message": "“{name}”将被删除。其中的作品仍保留在你的书架上。",
+    "confirm": "删除资料库"
   },
   "errors": {
-    "createFolder": "创建文件夹失败",
-    "deleteFolder": "删除文件夹失败",
+    "createFolder": "无法创建资料库。",
+    "deleteFolder": "无法删除资料库。",
     "removeItem": "移除项目失败",
-    "updateFolder": "更新文件夹失败",
-    "load": "无法加载你的媒体库。"
+    "updateFolder": "无法更新资料库。",
+    "load": "无法加载你的书架。"
   },
   "rootFolder": "根目录",
   "series": {
     "ariaLabel": "{name} — {units}",
-    "removeFromThisFolder": "从此文件夹中移除“{name}”",
-    "removeFromFolder": "从文件夹中移除",
+    "removeFromThisFolder": "从这个资料库移除{name}",
+    "removeFromFolder": "从资料库移除",
     "caughtUp": "已追平",
     "skipped": "已跳过{count}个",
     "doneCount": "已完成{count}/{total}"
@@ -147,8 +148,8 @@
     "optionsFor": "“{title}”选项",
     "markInProgress": "标记为进行中",
     "markFinished": "标记为已完成",
-    "addToFolder": "添加到文件夹...",
-    "removeFromFolder": "从文件夹中移除",
+    "addToFolder": "添加到资料库…",
+    "removeFromFolder": "从资料库移除",
     "bookmarks": "书签和笔记...",
     "removeDownload": "移除下载",
     "cancelDownload": "取消下载",
@@ -163,30 +164,30 @@
     "durationMinutes": "{minutes}分钟"
   },
   "folderModal": {
-    "title": "添加到文件夹或清单",
-    "loading": "正在加载文件夹...",
-    "loadFailed": "无法加载你的文件夹。",
-    "empty": "还没有创建自定义文件夹。在下方创建一个来整理你的媒体吧！",
-    "newFolder": "新建自定义文件夹",
-    "placeholder": "例如：收藏、睡前...",
+    "title": "添加到资料库",
+    "loading": "正在加载你的资料库…",
+    "loadFailed": "无法加载你的资料库。",
+    "empty": "你还没有资料库。在下方新建一个吧。",
+    "newFolder": "新建资料库",
+    "placeholder": "例如：收藏、约会夜",
     "adding": "正在添加..."
   },
   "hiding": {
     "series": {
       "confirmTitle": "隐藏{name}？",
-      "confirmMessage": "{name}中的所有作品都会从你所有资料库的书架、搜索和应用中消失，包括以后添加的作品。只影响你的账户；可在设置 → 已隐藏中恢复。"
+      "confirmMessage": "{name}中的所有作品都会从你所有媒体文件夹的书架、搜索和应用中消失，包括以后添加的作品。只影响你的账户；可在设置 → 已隐藏中恢复。"
     },
     "author": {
       "confirmTitle": "隐藏{name}的全部作品？",
-      "confirmMessage": "{name}的每部作品都会从你所有资料库的书架、搜索和应用中消失，包括以后添加的作品。只影响你的账户；可在设置 → 已隐藏中恢复。"
+      "confirmMessage": "{name}的每部作品都会从你所有媒体文件夹的书架、搜索和应用中消失，包括以后添加的作品。只影响你的账户；可在设置 → 已隐藏中恢复。"
     },
     "confirm": "隐藏",
     "failed": "无法隐藏，请重试。"
   },
   "scope": {
-    "library": "媒体库",
-    "collection": "合集",
+    "library": "媒体文件夹",
+    "collection": "资料库",
     "remove": "不再只显示 {name}",
-    "collectionMissing": "此合集已不存在，或其中没有你能看到的内容。"
+    "collectionMissing": "这个资料库已不存在，或其中没有你能看到的内容。"
   }
 }

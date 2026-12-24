@@ -2,17 +2,17 @@
   "home": {
     "showOnHome": "Show on Home",
     "onHome": "On Home",
-    "showOnHomeHint": "Show this list as a row on your Home page",
+    "showOnHomeHint": "Show this library as a row on your Home page",
     "seeAll": "See all"
   },
   "smart": {
-    "badge": "Smart list",
-    "newButton": "New smart list",
-    "newTitle": "New smart list",
-    "editTitle": "Edit smart list",
+    "badge": "Smart library",
+    "newButton": "New smart library",
+    "newTitle": "New smart library",
+    "editTitle": "Edit smart library",
     "editRules": "Edit rules",
-    "intro": "A smart list fills itself from rules and updates as your library and reading change.",
-    "liveHint": "This list updates by itself from its rules.",
+    "intro": "A smart library fills itself from rules and updates as titles are added and your progress changes.",
+    "liveHint": "This library updates by itself from its rules.",
     "name": "Name",
     "namePlaceholder": "Unread sci-fi, Short listens…",
     "matchSentence": "Include titles that match {choice} of these rules",
@@ -25,7 +25,7 @@
     "limit": "Most titles",
     "noLimit": "No limit",
     "perSeries": "One title per series",
-    "previewHint": "Checking the library…",
+    "previewHint": "Checking titles…",
     "matches": {
       "one": "{count} title matches",
       "other": "{count} titles match"
@@ -41,7 +41,7 @@
       "publisher": "Publisher",
       "language": "Language",
       "format": "Format",
-      "library": "Library",
+      "library": "Media folder",
       "rating": "My rating",
       "durationHours": "Length",
       "pages": "Pages",
@@ -49,7 +49,7 @@
       "addedWithinDays": "Added",
       "readWithinDays": "Opened",
       "companion": "Linked edition",
-      "inList": "In list"
+      "inList": "My library"
     },
     "ops": {
       "is": "is",
@@ -146,20 +146,20 @@
   },
   "podcasts": {
     "title": "Podcasts",
-    "intro": "Follow shows by their feed address. New episodes download into your podcasts library by themselves.",
+    "intro": "Follow shows by their feed address. New episodes download into your podcasts folder by themselves.",
     "manage": "Manage podcasts",
     "url": "Feed address",
     "urlPlaceholder": "https://example.com/feed.xml",
-    "library": "Library",
+    "library": "Media folder",
     "follow": "Follow",
     "initial": "Download the newest episodes now:",
-    "noLibrary": "Add a library of the Podcasts type in Admin → Libraries first.",
+    "noLibrary": "Add a media folder of the Podcasts type in Admin → Media folders first.",
     "empty": "No podcasts followed yet.",
     "counts": "{downloaded} of {total} downloaded",
     "refresh": "Check for new episodes",
     "unfollow": "Unfollow",
     "unfollowTitle": "Unfollow this podcast?",
-    "unfollowMessage": "Plinthio will stop checking \"{title}\" for new episodes. Downloaded episodes stay in the library.",
+    "unfollowMessage": "Plinthio will stop checking \"{title}\" for new episodes. Downloaded episodes stay on the server.",
     "autoDownload": "Download new episodes automatically",
     "downloadAll": "Download all",
     "downloadAllMessage": "Download every episode still waiting? Older episodes skipped when you followed the show can be included too.",
@@ -245,11 +245,11 @@
     "export": "Download CSV",
     "chooseFile": "Import a CSV…",
     "import": "Import",
-    "previewSummary": "{rows} rows, {matched} in your library: {finished} to mark finished, {rated} ratings, {wantToRead} for your Want to Read list.",
+    "previewSummary": "{rows} rows, {matched} on the server: {finished} to mark finished, {rated} ratings, {wantToRead} for your Want to Read list.",
     "doneSummary": "Imported. {matched} of {rows} matched: {finished} marked finished, {rated} rated, {wantToRead} added to Want to Read.",
     "unmatched": {
-      "one": "{count} title isn't in your library",
-      "other": "{count} titles aren't in your library"
+      "one": "{count} title isn't on the server",
+      "other": "{count} titles aren't on the server"
     }
   }
 }

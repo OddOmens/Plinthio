@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Documentatie",
-    "backToLibrary": "Terug naar bibliotheek",
+    "backToLibrary": "Terug naar planken",
     "serverStatus": "Serverstatus",
     "version": "Versie {version}"
   },
@@ -54,17 +54,18 @@
       },
       "anime": {
         "title": "Anime",
-        "text": "Behandeld als een eigen bibliotheektype, zodat het los van live-action kan worden gefilterd, doorbladerd en aan metadata gekoppeld."
+        "text": "Behandeld als een eigen mediatype, zodat het los van live-action kan worden gefilterd, doorbladerd en aan metadata gekoppeld."
       }
     },
     "libraries": {
-      "title": "Hoe bibliotheken werken",
-      "what": "Een **bibliotheek** is een map op schijf die aan één mediatype is gekoppeld (luisterboeken, manga en strips, e-books, tv-series, films of anime). Voeg bibliotheken toe via **Admin → Bibliotheken** — wijs Plinthio een map aan, kies het type, en het scant meteen. Een scan opnieuw uitvoeren is altijd veilig: het vergelijkt met wat al geïndexeerd is, herkent hernoemde of verplaatste bestanden aan de inhoud, voegt alles wat nieuw is toe en verwijdert catalogusitems voor bestanden die niet meer op schijf staan (zonder de bestanden zelf aan te raken).",
-      "deleting": "Een bibliotheek uit Plinthio verwijderen haalt alleen de catalogusitems weg (titels, covers, metadata) — bestanden op je bestandssysteem worden nooit aangeraakt. Leesvoortgang en bladwijzers blijven bewaard op basis van de identiteit van het bestand, dus als je dezelfde map opnieuw toevoegt en scant, worden ze automatisch weer gekoppeld."
+      "title": "Hoe mediamappen werken",
+      "what": "Een **mediamap** is een map op schijf die aan één mediatype is gekoppeld (luisterboeken, manga en strips, e-books, tv-series, films of anime). Voeg mediamappen toe via **Admin → Mediamappen** — wijs Plinthio een map aan, kies het type, en het scant meteen. Een scan opnieuw uitvoeren is altijd veilig: het vergelijkt met wat al geïndexeerd is, herkent hernoemde of verplaatste bestanden aan de inhoud, voegt alles wat nieuw is toe en verwijdert catalogusitems voor bestanden die niet meer op schijf staan (zonder de bestanden zelf aan te raken).",
+      "deleting": "Een mediamap uit Plinthio verwijderen haalt alleen de catalogusitems weg (titels, covers, metadata) — bestanden op je bestandssysteem worden nooit aangeraakt. Leesvoortgang en bladwijzers blijven bewaard op basis van de identiteit van het bestand, dus als je dezelfde map opnieuw toevoegt en scant, worden ze automatisch weer gekoppeld.",
+      "personal": "Je eigen **bibliotheken** zijn iets anders: verzamelingen zoals 'Films om te bingen' of 'Series voor een avondje samen' die iedereen zelf maakt, hernoemt en verwijdert onder **Bibliotheken**. Niemand anders ziet ze, en ze veranderen nooit iets aan de mediamappen."
     },
     "storage": {
       "title": "Opslagindeling in Docker",
-      "text": "Plinthio verdeelt gegevens over configuratie, de metadatadatabase en alleen-lezen mediakoppelingen. Alleen de paden onder {path} hoeven te worden geback-upt om de staat van je server te bewaren (gebruikers, voortgang, bladwijzers, eigen mappen, instellingen) — je mediabestanden staan waar je ze ook koppelt en worden nooit gewijzigd.",
+      "text": "Plinthio verdeelt gegevens over configuratie, de metadatadatabase en alleen-lezen mediakoppelingen. Alleen de paden onder {path} hoeven te worden geback-upt om de staat van je server te bewaren (gebruikers, voortgang, bladwijzers, eigen bibliotheken, instellingen) — je mediabestanden staan waar je ze ook koppelt en worden nooit gewijzigd.",
       "paths": {
         "database": "SQLite-database met WAL-modus",
         "backups": "Geplande, handmatige en pre-upgrade momentopnamen van de database",
@@ -80,7 +81,7 @@
       "title": "Vereisten en eerste installatie",
       "docker": "Docker (of Docker Compose) is de ondersteunde manier om Plinthio te draaien — zie {file} in de repository.",
       "firstLaunch": "Bij de eerste start, als er nog geen adminaccount is, word je doorgestuurd naar een eenmalig **Instellen**-scherm om de eerste admin aan te maken.",
-      "afterSetup": "Log na het instellen in en voeg je eerste bibliotheek toe via **Admin → Bibliotheken** om te beginnen met scannen.",
+      "afterSetup": "Log na het instellen in en voeg je eerste mediamap toe via **Admin → Mediamappen** om te beginnen met scannen.",
       "noDatabase": "Er is geen externe database nodig — alles wordt opgeslagen in één SQLite-bestand met write-ahead logging, voor veilige gelijktijdige toegang."
     }
   },
@@ -92,7 +93,7 @@
     "booksTitle": "Boeken en e-books",
     "books": "Formaten: {epub}, {pdf}. Werkt direct met **Google Books** en **Open Library** voor metadata en covers, zonder API-sleutel.",
     "videoTitle": "{movieIcon} Films, {tvIcon} tv-series en {animeIcon} anime",
-    "video": "Formaten: {mp4}, {mkv}, {webm}. Streaming gebruikt HTTP-range-verzoeken om te kunnen spoelen; inhoud die een browser niet zelf kan afspelen, wordt direct omgezet. Metadata en artwork komen van **TMDB (The Movie Database)**, waarvoor een gratis persoonlijke API-sleutel nodig is die een admin één keer instelt onder **Admin → Metadata**. Zonder sleutel worden deze drie bibliotheken nog steeds gewoon gescand en gestreamd — ze krijgen alleen geen automatische posters, samenvattingen of gegevens over cast en seizoenen.",
+    "video": "Formaten: {mp4}, {mkv}, {webm}. Streaming gebruikt HTTP-range-verzoeken om te kunnen spoelen; inhoud die een browser niet zelf kan afspelen, wordt direct omgezet. Metadata en artwork komen van **TMDB (The Movie Database)**, waarvoor een gratis persoonlijke API-sleutel nodig is die een admin één keer instelt onder **Admin → Metadata**. Zonder sleutel worden films, series en anime nog steeds gewoon gescand en gestreamd — ze krijgen alleen geen automatische posters, samenvattingen of gegevens over cast en seizoenen.",
     "applying": {
       "title": "Metadata toepassen en overschrijven",
       "text": "Admins en redacteuren kunnen vanuit de detailweergave van een item externe bronnen doorzoeken en een match toepassen, of direct een eigen cover uploaden. Handmatige wijzigingen worden nooit overschreven door een nieuwe scan — een scan vult alleen velden in die nog leeg zijn."
@@ -110,15 +111,15 @@
     "intro": "Elk account op de server heeft precies één rol, die bepaalt wat het kan zien en wijzigen.",
     "admin": {
       "name": "Admin",
-      "text": "Volledige controle: bibliotheken beheren en scans starten, andere gebruikers aanmaken, bewerken en verwijderen en hun wachtwoorden opnieuw instellen, live systeemlogs en serverbrede statistieken bekijken, algemene instellingen configureren (thema, navigatie-indeling, eigen CSS, TMDB-sleutel, databaseback-ups), plus alles wat een redacteur en kijker kunnen."
+      "text": "Volledige controle: mediamappen beheren en scans starten, andere gebruikers aanmaken, bewerken en verwijderen en hun wachtwoorden opnieuw instellen, live systeemlogs en serverbrede statistieken bekijken, algemene instellingen configureren (thema, navigatie-indeling, eigen CSS, TMDB-sleutel, databaseback-ups), plus alles wat een redacteur en kijker kunnen."
     },
     "editor": {
       "name": "Redacteur",
-      "text": "Alles wat een kijker kan, plus gedeelde metadata bewerken die elke gebruiker ziet — titel, auteur, serie, covers, en externe metadatamatches toepassen. Redacteuren kunnen geen bibliotheken, gebruikers of serverinstellingen beheren."
+      "text": "Alles wat een kijker kan, plus gedeelde metadata bewerken die elke gebruiker ziet — titel, auteur, serie, covers, en externe metadatamatches toepassen. Redacteuren kunnen geen mediamappen, gebruikers of serverinstellingen beheren."
     },
     "viewer": {
       "name": "Kijker",
-      "text": "Kan bladeren, lezen, luisteren en kijken. Lees-, luister- en kijkvoortgang, bladwijzers, verborgen items en eigen mappen zijn allemaal privé per account — de voortgang van een kijker heeft nooit invloed op anderen en is voor niemand anders zichtbaar."
+      "text": "Kan bladeren, lezen, luisteren en kijken. Lees-, luister- en kijkvoortgang, bladwijzers, verborgen items en eigen bibliotheken zijn allemaal privé per account — de voortgang van een kijker heeft nooit invloed op anderen en is voor niemand anders zichtbaar."
     },
     "manage": {
       "title": "Accounts beheren (alleen admins)",
@@ -413,7 +414,7 @@
   },
   "backups": {
     "title": "Back-ups en gegevensveiligheid",
-    "intro": "Alles wat Plinthio weet, staat in één SQLite-database: accounts, ieders voortgang, bladwijzers, markeringen en notities, beoordelingen, lijsten, lezerinstellingen, bibliotheken en instellingen. Plinthio maakt er zelf back-ups van, en kan die back-ups kopiëren naar een tweede plek die je kiest.",
+    "intro": "Alles wat Plinthio weet, staat in één SQLite-database: accounts, ieders voortgang, bladwijzers, markeringen en notities, beoordelingen, bibliotheken, lezerinstellingen, mediamappen en instellingen. Plinthio maakt er zelf back-ups van, en kan die back-ups kopiëren naar een tweede plek die je kiest.",
     "automatic": {
       "title": "Automatische back-ups (standaard aan)",
       "where": "In **Admin → Back-ups**:",
@@ -437,7 +438,7 @@
     },
     "notIncluded": {
       "title": "In geen enkele back-up",
-      "text": "Je mediabestanden zelf. Een bibliotheek verwijderen haalt de catalogusgegevens meteen weg; een recente back-up is de manier om dat ongedaan te maken. Zie voor herstellen de herstelstappen in {doc}."
+      "text": "Je mediabestanden zelf. Een mediamap verwijderen haalt de catalogusgegevens meteen weg; een recente back-up is de manier om dat ongedaan te maken. Zie voor herstellen de herstelstappen in {doc}."
     }
   },
   "api": {
@@ -449,7 +450,7 @@
       "scope": "Alle API-endpoints hebben een snelheidslimiet, en elk verzoek is beperkt tot de gebruiker die eigenaar is van de sleutel — een API-sleutel erft de rol van die gebruiker en ziet alleen wat die gebruiker kan zien."
     },
     "groups": {
-      "catalog": "Bibliotheek en catalogus",
+      "catalog": "Catalogus",
       "streaming": "Streamen en lezen",
       "progress": "Voortgang en bladwijzers",
       "admin": "Admin"
@@ -458,7 +459,7 @@
       "items": "Media-items opvragen. Queryparameters: {params}.",
       "item": "Alle details van één item, inclusief metadata, koppelingen naar serie en auteur, en de voortgang van de gebruiker die het verzoek doet.",
       "series": "Alle onderdelen van een serie, in lees- of kijkvolgorde.",
-      "hide": "Een item verbergen in je eigen bibliotheekweergave (heeft geen invloed op andere gebruikers). {unhide} maakt dat ongedaan.",
+      "hide": "Een item verbergen op je eigen planken (heeft geen invloed op andere gebruikers). {unhide} maakt dat ongedaan.",
       "audioStream": "Audiostream-endpoint met ondersteuning voor HTTP 206 Partial Content-range-verzoeken en een mediatoken ({token}).",
       "videoStream": "Videostream-endpoint met spoelen via ranges voor MP4, MKV en WebM.",
       "playbackInfo": "Meldt of een bestand direct moet worden omgezet voordat de client de stream opvraagt.",
@@ -470,7 +471,7 @@
       "stats": "Totalen voor de hele server en een volledig overzicht per mediatype (opslag, aantallen, auteurs, series). Vereist de rol Admin.",
       "updateUser": "De gebruikersnaam en/of rol van een gebruiker bijwerken. Vereist de rol Admin.",
       "resetPassword": "Het wachtwoord van een andere gebruiker opnieuw instellen. Vereist de rol Admin; het huidige wachtwoord is niet nodig.",
-      "scan": "Start meteen een nieuwe scan van een bibliotheek. Vereist de rol Admin.",
+      "scan": "Start meteen een nieuwe scan van een mediamap. Vereist de rol Admin.",
       "backup": "Downloadt op verzoek een back-upbestand van de database. Vereist de rol Admin."
     }
   },
@@ -497,10 +498,10 @@
     "groups": {
       "general": "Algemeen",
       "signIn": "Inloggen en rechten",
-      "libraries": "Bibliotheken en scannen",
+      "libraries": "Mediamappen en scannen",
       "playback": "Afspelen",
       "metadata": "Metadatabronnen",
-      "lists": "Lijsten en aanvragen",
+      "lists": "Bibliotheken en aanvragen",
       "watchParties": "Watchparty's",
       "liveTv": "Live tv"
     }
@@ -513,8 +514,8 @@
       "text": "Opent een bugmelding op GitHub waarin je Plinthio-versie en browser al zijn ingevuld. Er wordt niets verstuurd tot je hem indient."
     },
     "missingItems": {
-      "title": "Een bibliotheekscan is klaar, maar er ontbreken items",
-      "text": "Kijk in **Admin → Logboek** naar waarschuwingen tijdens die scan — niet-ondersteunde bestandsextensies en onleesbare archieven worden overgeslagen en gelogd, in plaats van de hele scan te laten mislukken. Controleer of de extensie van het bestand past bij de verwachte formaten van de bibliotheek (zie **Ondersteunde media en metadata**)."
+      "title": "Een scan is klaar, maar er ontbreken items",
+      "text": "Kijk in **Admin → Logboek** naar waarschuwingen tijdens die scan — niet-ondersteunde bestandsextensies en onleesbare archieven worden overgeslagen en gelogd, in plaats van de hele scan te laten mislukken. Controleer of de extensie van het bestand past bij de verwachte formaten van de mediamap (zie **Ondersteunde media en metadata**)."
     },
     "noPosters": {
       "title": "Films, series of anime hebben geen posters of beschrijvingen",
@@ -534,8 +535,8 @@
       "thermal": "**Bescherming tegen oververhitting:** het maken van voorbeeldminiaturen op de achtergrond staat los van het afspelen van video, en terugvallen op software-omzetting is beperkt tot 2 threads, zodat zuinige Intel NUC's en mini-pc's niet oververhit raken."
     },
     "deletedLibrary": {
-      "title": "Ik heb per ongeluk een bibliotheek verwijderd",
-      "text": "Je mediabestanden zijn onaangeroerd — voeg opnieuw een bibliotheek toe die naar dezelfde map wijst en scan die. Leesvoortgang en bladwijzers worden automatisch weer gekoppeld op basis van de identiteit van het bestand. Heb je ook precies de eerdere metadatawijzigingen nodig, herstel dan in plaats daarvan een **databaseback-up**."
+      "title": "Ik heb per ongeluk een mediamap verwijderd",
+      "text": "Je mediabestanden zijn onaangeroerd — voeg dezelfde map opnieuw toe als mediamap en scan die. Leesvoortgang en bladwijzers worden automatisch weer gekoppeld op basis van de identiteit van het bestand. Heb je ook precies de eerdere metadatawijzigingen nodig, herstel dan in plaats daarvan een **databaseback-up**."
     },
     "awayFromHome": {
       "title": "Ik kan de server buitenshuis niet bereiken vanaf mijn telefoon",

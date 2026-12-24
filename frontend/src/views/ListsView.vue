@@ -1,28 +1,47 @@
 <template>
   <AppShell>
     <main class="page-width mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 pb-24 flex-1 flex flex-col gap-6 min-w-0">
-      <!-- ─── All lists ───────────────────────────────────────────────────────── -->
+      <!-- ─── All libraries ───────────────────────────────────────────────────── -->
       <template v-if="!openListId">
         <div class="flex flex-wrap items-end justify-between gap-3">
-          <div class="min-w-0">
+          <div class="min-w-0 max-w-2xl">
             <h1 class="text-2xl font-bold tracking-tight text-foreground">{{ $t('lists.title') }}</h1>
             <p class="text-sm text-muted-foreground mt-1">
               {{ $t('lists.intro') }}
             </p>
           </div>
-          <router-link
-            to="/requests"
-            class="h-9 px-3 rounded-xl bg-secondary text-secondary-foreground hover:bg-secondary/80 text-sm font-medium flex items-center gap-2 transition flex-shrink-0"
-          >
-            <Inbox class="w-4 h-4" />
-            {{ $t('lists.requests') }}
-          </router-link>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              @click="startCreating"
+              class="h-9 px-3 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 text-sm font-semibold flex items-center gap-1.5 transition whitespace-nowrap"
+            >
+              <Plus class="w-4 h-4" />
+              {{ $t('lists.newList') }}
+            </button>
+            <button
+              v-if="!isMixedTab"
+              type="button"
+              @click="smartEditor = { list: null }"
+              class="h-9 px-3 rounded-xl bg-secondary text-secondary-foreground hover:bg-secondary/80 text-sm font-medium flex items-center gap-1.5 transition whitespace-nowrap"
+            >
+              <Wand2 class="w-4 h-4" />
+              {{ $t('features.smart.newButton') }}
+            </button>
+            <router-link
+              to="/requests"
+              class="h-9 px-3 rounded-xl bg-secondary text-secondary-foreground hover:bg-secondary/80 text-sm font-medium flex items-center gap-2 transition whitespace-nowrap"
+            >
+              <Inbox class="w-4 h-4" />
+              {{ $t('lists.requests') }}
+            </router-link>
+          </div>
         </div>
 
         <!-- Category tabs, like the shelf's -->
         <div class="flex flex-wrap items-center gap-1 bg-muted/50 p-1 rounded-xl border border-border self-start max-w-full" role="tablist">
           <button
-            v-for="cat in LIST_CATEGORIES"
+            v-for="cat in LIBRARY_TABS"
             :key="cat.id"
             role="tab"
             :aria-selected="category === cat.id"
@@ -30,10 +49,29 @@
             class="h-8.5 px-3 rounded-lg text-sm font-medium transition flex items-center gap-1.5 flex-shrink-0 whitespace-nowrap"
             :class="category === cat.id ? 'bg-background text-foreground shadow-sm font-semibold' : 'text-muted-foreground hover:text-foreground'"
           >
-            <component :is="LIST_CATEGORY_ICONS[cat.id]" class="w-4 h-4" />
+            <component :is="TAB_ICONS[cat.id]" class="w-4 h-4" />
             {{ cat.label }}
           </button>
         </div>
+
+        <form v-if="creatingOpen" @submit.prevent="createList" class="flex flex-wrap items-center gap-2 max-w-xl">
+          <input
+            ref="newListInput"
+            v-model="newListName"
+            type="text"
+            maxlength="200"
+            :placeholder="$t(`lists.newListName.${currentCategory.id}`)"
+            :aria-label="$t('lists.libraryName')"
+            class="flex-1 min-w-[12rem] h-9 px-3 rounded-xl bg-background border border-border text-sm text-foreground"
+            @keydown.esc="creatingOpen = false"
+          />
+          <button type="submit" :disabled="!newListName.trim() || creating" class="h-9 px-3 rounded-xl bg-primary text-primary-foreground text-sm font-semibold whitespace-nowrap disabled:opacity-50">
+            {{ $t('common.create') }}
+          </button>
+          <button type="button" @click="creatingOpen = false" class="h-9 px-3 rounded-xl text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted whitespace-nowrap">
+            {{ $t('common.cancel') }}
+          </button>
+        </form>
 
         <p v-if="error" class="text-sm text-destructive">{{ error }}</p>
 
@@ -41,8 +79,22 @@
           <div v-for="n in 6" :key="n" class="aspect-[2/3] rounded-xl bg-muted/50 animate-pulse" />
         </div>
 
+        <div v-else-if="!lists.length && !error" class="py-16 px-4 text-center border border-dashed border-border rounded-2xl bg-card/50">
+          <component :is="TAB_ICONS[category]" class="w-7 h-7 mx-auto text-muted-foreground" />
+          <p class="text-sm font-medium text-foreground mt-3">{{ $t(`lists.noLists.${currentCategory.id}`) }}</p>
+          <button
+            v-if="!creatingOpen"
+            type="button"
+            @click="startCreating"
+            class="mt-4 h-9 px-3 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 text-sm font-semibold inline-flex items-center gap-1.5 transition whitespace-nowrap"
+          >
+            <Plus class="w-4 h-4" />
+            {{ $t('lists.newList') }}
+          </button>
+        </div>
+
         <div v-else class="poster-grid gap-x-3 gap-y-6 sm:gap-x-4">
-          <!-- Each list as a card: a collage of its first few titles -->
+          <!-- Each library as a card: a collage of its first few titles -->
           <button
             v-for="list in lists"
             :key="list.id"
@@ -75,46 +127,20 @@
             <p class="text-xs text-muted-foreground">{{ $t('lists.titleCount', { count: list.item_count }) }}</p>
           </button>
 
-          <!-- New list -->
-          <div class="flex flex-col min-w-0">
-            <form
-              v-if="creatingOpen"
-              @submit.prevent="createList"
-              class="aspect-[2/3] rounded-xl border-2 border-dashed border-primary/40 bg-primary/5 p-3 flex flex-col justify-center gap-2"
-            >
-              <input
-                ref="newListInput"
-                v-model="newListName"
-                type="text"
-                :placeholder="$t(`lists.newListName.${currentCategory.id}`)"
-                class="h-9 px-3 rounded-lg bg-background border border-border text-sm text-foreground w-full"
-                @keydown.esc="creatingOpen = false"
-              />
-              <button type="submit" :disabled="!newListName.trim() || creating" class="h-9 rounded-lg bg-primary text-primary-foreground text-sm font-semibold disabled:opacity-50">
-                {{ $t('common.create') }}
-              </button>
-              <button type="button" @click="creatingOpen = false" class="h-8 text-xs text-muted-foreground hover:text-foreground">{{ $t('common.cancel') }}</button>
-            </form>
-            <button
-              v-else
-              type="button"
-              @click="startCreating"
-              class="aspect-[2/3] rounded-xl border-2 border-dashed border-border hover:border-muted-foreground/50 hover:bg-muted/30 transition flex flex-col items-center justify-center gap-2 text-muted-foreground"
-            >
-              <Plus class="w-6 h-6" />
-              <span class="text-sm font-medium">{{ $t('lists.newList') }}</span>
-            </button>
-            <button type="button" class="mt-2 self-start text-xs font-medium text-primary hover:underline flex items-center gap-1" @click="smartEditor = { list: null }">
-              <Wand2 class="w-3.5 h-3.5" /> {{ $t('features.smart.newButton') }}
-            </button>
-            <p v-if="!lists.length && !creatingOpen && !error" class="mt-2 text-xs text-muted-foreground">
-              {{ $t(`lists.noLists.${currentCategory.id}`) }}
-            </p>
-          </div>
+          <!-- The tile carries no words: a narrow column can't fit every language's label. -->
+          <button
+            type="button"
+            @click="startCreating"
+            :aria-label="$t('lists.newList')"
+            :title="$t('lists.newList')"
+            class="aspect-[2/3] rounded-xl border-2 border-dashed border-border hover:border-muted-foreground/50 hover:bg-muted/30 transition flex items-center justify-center text-muted-foreground"
+          >
+            <Plus class="w-7 h-7" />
+          </button>
         </div>
       </template>
 
-      <!-- ─── One list ────────────────────────────────────────────────────────── -->
+      <!-- ─── One library ─────────────────────────────────────────────────────── -->
       <template v-else>
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div class="min-w-0 flex items-start gap-3">
@@ -128,20 +154,38 @@
               <ArrowLeft class="w-4 h-4" />
             </button>
             <div class="min-w-0">
-              <h1 class="text-2xl font-bold tracking-tight text-foreground truncate">{{ openListInfo?.name || $t('lists.listFallback') }}</h1>
+              <form v-if="renaming" @submit.prevent="saveRename" class="flex flex-wrap items-center gap-2">
+                <input
+                  ref="renameInput"
+                  v-model="renameValue"
+                  type="text"
+                  maxlength="200"
+                  :aria-label="$t('lists.libraryName')"
+                  class="flex-1 min-w-[12rem] h-9 px-3 rounded-xl bg-background border border-border text-base font-semibold text-foreground"
+                  @keydown.esc="renaming = false"
+                />
+                <button type="submit" :disabled="!renameValue.trim() || savingName" class="h-9 px-3 rounded-xl bg-primary text-primary-foreground text-sm font-semibold whitespace-nowrap disabled:opacity-50">
+                  {{ $t('common.save') }}
+                </button>
+                <button type="button" @click="renaming = false" class="h-9 px-3 rounded-xl text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted whitespace-nowrap">
+                  {{ $t('common.cancel') }}
+                </button>
+              </form>
+              <h1 v-else class="text-2xl font-bold tracking-tight text-foreground truncate">{{ openListInfo?.name || $t('lists.listFallback') }}</h1>
               <p class="text-sm text-muted-foreground mt-0.5">
                 {{ $t('lists.titleCount', { count: entries.length }) }}<template v-if="notOwnedCount"> · {{ $t('lists.notInLibrary', { count: notOwnedCount }) }}</template>
               </p>
             </div>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <button
               v-if="openListInfo"
               type="button"
               @click="togglePinned"
-              class="h-9 px-3 rounded-xl text-sm font-medium flex items-center gap-1.5 transition"
+              class="h-9 px-3 rounded-xl text-sm font-medium flex items-center gap-1.5 transition whitespace-nowrap"
               :class="openListInfo.pinned_home ? 'bg-primary/15 text-primary' : 'bg-secondary text-secondary-foreground hover:bg-secondary/80'"
               :aria-pressed="String(!!openListInfo.pinned_home)"
+              :aria-label="$t('features.home.showOnHome')"
               :title="$t('features.home.showOnHomeHint')"
             >
               <Pin class="w-4 h-4" />
@@ -151,25 +195,36 @@
               v-if="isSmart"
               type="button"
               @click="smartEditor = { list: openListInfo }"
-              class="h-9 px-3 rounded-xl text-sm font-medium flex items-center gap-1.5 transition bg-secondary text-secondary-foreground hover:bg-secondary/80"
+              class="h-9 px-3 rounded-xl text-sm font-medium flex items-center gap-1.5 transition bg-secondary text-secondary-foreground hover:bg-secondary/80 whitespace-nowrap"
             >
               <Wand2 class="w-4 h-4" />
               {{ $t('features.smart.editRules') }}
             </button>
             <button
-              v-if="!isSmart"
+              v-if="canAddExternal"
               type="button"
               @click="showSearch = !showSearch"
-              class="h-9 px-3 rounded-xl text-sm font-medium flex items-center gap-1.5 transition"
+              class="h-9 px-3 rounded-xl text-sm font-medium flex items-center gap-1.5 transition whitespace-nowrap"
               :class="showSearch ? 'bg-primary text-primary-foreground' : 'bg-secondary text-secondary-foreground hover:bg-secondary/80'"
             >
               <Plus class="w-4 h-4" />
               {{ $t('lists.addTitles') }}
             </button>
             <button
+              v-if="openListInfo && !isSmart"
+              type="button"
+              @click="startRename"
+              class="h-9 px-3 rounded-xl text-sm font-medium flex items-center gap-1.5 transition bg-secondary text-secondary-foreground hover:bg-secondary/80 whitespace-nowrap"
+              :aria-label="$t('lists.rename')"
+            >
+              <Pencil class="w-4 h-4" />
+              <span class="hidden sm:inline">{{ $t('lists.rename') }}</span>
+            </button>
+            <button
               type="button"
               @click="deleteList"
-              class="h-9 px-3 rounded-xl text-sm font-medium text-muted-foreground hover:text-destructive hover:bg-muted flex items-center gap-1.5 transition"
+              class="h-9 px-3 rounded-xl text-sm font-medium text-muted-foreground hover:text-destructive hover:bg-muted flex items-center gap-1.5 transition whitespace-nowrap"
+              :aria-label="$t('lists.deleteList')"
             >
               <Trash2 class="w-4 h-4" />
               <span class="hidden sm:inline">{{ $t('lists.deleteList') }}</span>
@@ -179,7 +234,7 @@
 
         <p v-if="isSmart" class="text-xs text-muted-foreground -mt-3">{{ $t('features.smart.liveHint') }}</p>
 
-        <div v-if="showSearch && !isSmart" class="rounded-2xl border border-border bg-card p-4">
+        <div v-if="showSearch && canAddExternal" class="rounded-2xl border border-border bg-card p-4">
           <ExternalTitleSearch :search-types="openCategory.searchTypes">
             <template #action="{ result, mediaType }">
               <span v-if="inList(result)" class="h-8 px-3 rounded-lg text-xs font-medium text-muted-foreground flex items-center gap-1">
@@ -205,8 +260,11 @@
         <div v-else-if="openListInfo && entries.length === 0" class="py-16 text-center border border-dashed border-border rounded-2xl bg-card/50">
           <ListOrdered class="w-7 h-7 mx-auto text-muted-foreground" />
           <p class="text-sm font-medium text-foreground mt-3">{{ $t('lists.empty.title') }}</p>
-          <I18nT keypath="lists.empty.hint" tag="p" class="text-xs text-muted-foreground mt-1">
+          <I18nT v-if="canAddExternal" keypath="lists.empty.hint" tag="p" class="text-xs text-muted-foreground mt-1">
             <template #addTitles><strong>{{ $t('lists.addTitles') }}</strong></template>
+          </I18nT>
+          <I18nT v-else-if="!isSmart" keypath="lists.empty.mixedHint" tag="p" class="text-xs text-muted-foreground mt-1">
+            <template #dots><strong>...</strong></template>
           </I18nT>
         </div>
 
@@ -283,14 +341,14 @@ import { ref, computed, watch, onMounted, nextTick } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import {
   ListOrdered, ChevronLeft, ChevronRight, X, ArrowLeft, Plus, Check, Trash2, Send, Inbox, ImageOff,
-  Wand2, Pin
+  Wand2, Pin, Pencil
 } from '@lucide/vue';
 import SmartListEditor from '../components/features/SmartListEditor.vue';
 import api from '../api/client';
 import { coverUrl as buildCoverUrl } from '../utils/cover';
 import { externalTitlePayload, SOURCE_LABELS } from '../utils/externalTitle';
 import { LIST_CATEGORIES, REQUEST_STATUSES } from '../constants/media';
-import { LIST_CATEGORY_ICONS } from '../composables/useNavItems';
+import { LIST_CATEGORY_ICONS, MIXED_LIBRARY_ICON } from '../composables/useNavItems';
 import { useDialogStore } from '../stores/dialog';
 import { useNavStore } from '../stores/nav';
 import ExternalTitleSearch from '../components/ExternalTitleSearch.vue';
@@ -302,21 +360,27 @@ import I18nT from '../i18n/I18nT.vue';
 const route = useRoute();
 const router = useRouter();
 const dialog = useDialogStore();
-// The side bar counts lists and their titles.
+// The side bar counts libraries and their titles.
 const navStore = useNavStore();
 
-const validCategory = (c) => LIST_CATEGORIES.some((cat) => cat.id === c);
+// Mixed libraries (the shelf's own folders) take any kind of title, so they get a tab of their
+// own rather than one of the categories.
+const MIXED = 'mixed';
+const LIBRARY_TABS = [...LIST_CATEGORIES, { id: MIXED, searchTypes: [], get label() { return t('lists.categories.mixed'); } }];
+const TAB_ICONS = { ...LIST_CATEGORY_ICONS, [MIXED]: MIXED_LIBRARY_ICON };
+const validCategory = (c) => LIBRARY_TABS.some((cat) => cat.id === c);
 const category = ref(validCategory(route.query.category) ? route.query.category : 'movies');
-const currentCategory = computed(() => LIST_CATEGORIES.find((c) => c.id === category.value));
+const currentCategory = computed(() => LIBRARY_TABS.find((c) => c.id === category.value));
+const isMixedTab = computed(() => category.value === MIXED);
 
 const lists = ref([]);
 const loading = ref(true);
 const error = ref('');
 
-// The open list lives in the URL (?list=…), so Back and shared links work.
+// The open library lives in the URL (?list=…), so Back and shared links work.
 const openListId = computed(() => (typeof route.query.list === 'string' ? route.query.list : null));
 const openListInfo = ref(null);
-const openCategory = computed(() => LIST_CATEGORIES.find((c) => c.id === (openListInfo.value?.category || category.value)) || currentCategory.value);
+const openCategory = computed(() => LIBRARY_TABS.find((c) => c.id === (openListInfo.value?.category || category.value)) || currentCategory.value);
 const entries = ref([]);
 const loadingEntries = ref(false);
 const showSearch = ref(false);
@@ -343,6 +407,7 @@ function closeList() {
 watch(category, () => { if (!openListId.value) loadLists(); });
 watch(openListId, (id) => {
   showSearch.value = false;
+  renaming.value = false;
   if (id) loadEntries(id);
   else loadLists();
 });
@@ -352,15 +417,17 @@ async function loadLists() {
   loading.value = true;
   error.value = '';
   try {
-    const [plain, smart] = await Promise.all([
-      api.get('/collections', { params: { type: 'readlist', category: category.value } }),
-      api.get('/collections', { params: { type: 'smart', category: category.value } })
-    ]);
+    const [plain, smart] = await Promise.all(isMixedTab.value
+      ? [api.get('/collections', { params: { type: 'collection' } })]
+      : [
+        api.get('/collections', { params: { type: 'readlist', category: category.value } }),
+        api.get('/collections', { params: { type: 'smart', category: category.value } })
+      ]);
     if (id !== requestId) return;
-    lists.value = [...(smart.data.collections || []), ...(plain.data.collections || [])];
+    lists.value = [...(smart?.data.collections || []), ...(plain.data.collections || [])];
   } catch (err) {
     if (id !== requestId) return;
-    // Not the last category's lists under this one's tab.
+    // Not the last category's libraries under this one's tab.
     lists.value = [];
     error.value = t('lists.errors.loadLists');
   } finally {
@@ -394,7 +461,9 @@ async function createList() {
   creating.value = true;
   error.value = '';
   try {
-    const res = await api.post('/collections', { name, type: 'readlist', category: category.value });
+    const res = await api.post('/collections', isMixedTab.value
+      ? { name, type: 'collection' }
+      : { name, type: 'readlist', category: category.value });
     newListName.value = '';
     creatingOpen.value = false;
     navStore.refresh();
@@ -406,12 +475,12 @@ async function createList() {
   }
 }
 
-// ─── One list ───────────────────────────────────────────────────────────────
+// ─── One library ────────────────────────────────────────────────────────────
 async function loadEntries(listId) {
   const id = ++requestId;
   loadingEntries.value = true;
   error.value = '';
-  // Not the last list's name over this one while it loads.
+  // Not the last library's name over this one while it loads.
   openListInfo.value = null;
   entries.value = [];
   try {
@@ -419,7 +488,9 @@ async function loadEntries(listId) {
     if (id !== requestId) return;
     openListInfo.value = res.data.collection;
     entries.value = res.data.entries || [];
-    if (res.data.collection?.category && validCategory(res.data.collection.category)) category.value = res.data.collection.category;
+    const opened = res.data.collection;
+    if (opened?.category && validCategory(opened.category)) category.value = opened.category;
+    else if ((opened?.type || 'collection') === 'collection') category.value = MIXED;
   } catch (err) {
     if (id !== requestId) return;
     error.value = err.response?.status === 404 ? t('lists.errors.gone') : t('lists.errors.loadList');
@@ -433,9 +504,12 @@ async function refreshEntries() {
   entries.value = res.data.entries || [];
 }
 
-// Smart lists: their rules pick the titles, so there's nothing to add, order or remove by hand.
+// Smart libraries: their rules pick the titles, so there's nothing to add, order or remove by hand.
 const smartEditor = ref(null);
 const isSmart = computed(() => openListInfo.value?.type === 'smart');
+// Titles the server doesn't have can only go in a category library: the server needs to know
+// what kind of title to search for and match.
+const canAddExternal = computed(() => openListInfo.value?.type === 'readlist');
 function smartSaved(saved) {
   navStore.refresh();
   if (openListId.value && saved?.id === openListId.value) loadEntries(openListId.value);
@@ -450,6 +524,36 @@ async function togglePinned() {
     openListInfo.value = { ...list, pinned_home: !!res.data.collection?.pinned_home };
   } catch (err) {
     error.value = err.response?.data?.error || err.message;
+  }
+}
+
+const renaming = ref(false);
+const renameValue = ref('');
+const savingName = ref(false);
+const renameInput = ref(null);
+
+async function startRename() {
+  renameValue.value = openListInfo.value?.name || '';
+  renaming.value = true;
+  await nextTick();
+  renameInput.value?.select();
+}
+
+async function saveRename() {
+  const list = openListInfo.value;
+  const name = renameValue.value.trim();
+  if (!list || !name || savingName.value) return;
+  savingName.value = true;
+  error.value = '';
+  try {
+    const res = await api.put(`/collections/${list.id}`, { name });
+    openListInfo.value = { ...list, name: res.data.collection?.name || name };
+    renaming.value = false;
+    navStore.refresh();
+  } catch (err) {
+    error.value = err.response?.data?.error || t('lists.errors.rename');
+  } finally {
+    savingName.value = false;
   }
 }
 

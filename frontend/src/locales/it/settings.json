@@ -28,7 +28,7 @@
     },
     "hidden": {
       "label": "Nascosti",
-      "desc": "Librerie, serie, autori e titoli che hai nascosto"
+      "desc": "Cartelle multimediali, serie, autori e titoli che hai nascosto"
     },
     "recap": {
       "label": "Statistiche",
@@ -211,8 +211,8 @@
           "desc": "Le cartelle sul server."
         },
         "customFolders": {
-          "label": "Cartelle personali",
-          "desc": "Le tue cartelle nell'app, con un raccoglitore per gli elementi non organizzati."
+          "label": "Le mie librerie",
+          "desc": "Le tue librerie, più un gruppo per i titoli che non sono in nessuna."
         }
       }
     }
@@ -220,7 +220,7 @@
   "hidden": {
     "series": {
       "title": "Serie nascoste",
-      "desc": "Le serie che hai nascosto, in tutte le librerie salvo diversa indicazione. I nuovi titoli restano nascosti.",
+      "desc": "Le serie che hai nascosto, in tutte le cartelle multimediali salvo diversa indicazione. I nuovi titoli restano nascosti.",
       "empty": "Nessuna serie nascosta. Nascondine una dalla sua scheda o pagina."
     },
     "authors": {
@@ -233,17 +233,17 @@
       "other": "{count} titoli"
     },
     "onlyIn": "Solo in {library}",
-    "allLibraries": "Tutte le librerie",
+    "allLibraries": "Tutte le cartelle multimediali",
     "title": "Nascosti",
     "description": "Quello che preferisci non vedere. Cambia solo il tuo account e puoi ripristinare tutto quando vuoi.",
     "libraries": {
-      "title": "Librerie",
-      "desc": "Disattiva una libreria e non vedrai più nulla di suo: né sui tuoi scaffali, né nella ricerca, né nelle app di lettura e sincronizzazione.",
-      "none": "Ancora nessuna libreria."
+      "title": "Cartelle multimediali",
+      "desc": "Disattiva una cartella multimediale e non vedrai più nulla di suo: né sui tuoi scaffali, né nella ricerca, né nelle app di lettura e sincronizzazione.",
+      "none": "Ancora nessuna cartella multimediale."
     },
     "kids": {
       "label": "Contenuti per bambini",
-      "desc": "Le librerie per bambini e ogni titolo che il tuo amministratore ha aggiunto alla Modalità bambini."
+      "desc": "Le cartelle multimediali per bambini e ogni titolo che il tuo amministratore ha aggiunto alla Modalità bambini."
     },
     "titles": {
       "title": "Titoli nascosti",

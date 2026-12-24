@@ -145,19 +145,19 @@
       "fix": "Voeg het apparaat opnieuw toe in Instellingen → Sync en geschiedenis → Kobo en kopieer het nieuwe adres naar de instelling `api_endpoint` van de Kobo."
     },
     "P200": {
-      "title": "Bibliotheekmap niet gevonden",
-      "message": "Bibliotheekmap niet gevonden",
-      "meaning": "De map waar een bibliotheek naar verwijst, bestaat niet binnen de server (of container).",
-      "fix": "In Docker is je media gekoppeld op /media, dus bibliotheekpaden zien eruit als /media/Movies. Controleer of MEDIA_DIR in docker/.env naar de juiste map op de host verwijst."
+      "title": "Mediamap niet gevonden",
+      "message": "Mediamap niet gevonden",
+      "meaning": "Het pad van de mediamap bestaat niet binnen de server (of container).",
+      "fix": "In Docker is je media gekoppeld op /media, dus paden van mediamappen zien eruit als /media/Movies. Controleer of MEDIA_DIR in docker/.env naar de juiste map op de host verwijst."
     },
     "P201": {
-      "title": "Bibliotheekmap onleesbaar (I/O-fout)",
+      "title": "Mediamap onleesbaar (I/O-fout)",
       "message": "De mediamap kon niet worden gelezen (I/O-fout)",
       "meaning": "Het lezen van de map mislukte met EIO. Bijna altijd is de schijf erachter losgekoppeld of opnieuw gekoppeld, waardoor een verouderde koppeling achterbleef. Een opnieuw gekoppelde USB-schijf kan onder een nieuw pad terugkomen, zoals /media/you/Drive1.",
       "fix": "Controleer of de schijf aangesloten en gekoppeld is (`mount | grep media`). Laat MEDIA_DIR naar het huidige koppelpad verwijzen en maak de container opnieuw aan. Als je de schijf op UUID koppelt in /etc/fstab, blijft het pad hetzelfde."
     },
     "P202": {
-      "title": "Geen toegang tot bibliotheekmap",
+      "title": "Geen toegang tot mediamap",
       "message": "De server heeft geen toestemming om die map te lezen",
       "meaning": "De map bestaat, maar het Plinthio-proces kan hem niet lezen (EACCES).",
       "fix": "Geef de containergebruiker leestoegang tot de mediamap, bijv. met `chmod -R o+rX` op de map op de host of met passende PUID/PGID."
@@ -165,7 +165,7 @@
     "P203": {
       "title": "Geen map",
       "message": "Dat pad is geen map",
-      "meaning": "Het bibliotheekpad verwijst naar een bestand in plaats van een map.",
+      "meaning": "Het pad van de mediamap verwijst naar een bestand in plaats van een map.",
       "fix": "Kies de map waarin je media staat."
     },
     "P204": {
@@ -182,21 +182,21 @@
     },
     "P206": {
       "title": "Podcast wordt al gevolgd",
-      "message": "Deze bibliotheek volgt die podcast al",
-      "meaning": "Het feedadres staat al in deze podcastbibliotheek.",
-      "fix": "Open de podcast in plaats daarvan in de bibliotheek. Wil je opnieuw beginnen, ontvolg hem dan eerst."
+      "message": "Deze mediamap volgt die podcast al",
+      "meaning": "Het feedadres staat al in deze podcastmap.",
+      "fix": "Open de podcast in plaats daarvan vanaf je plank. Wil je opnieuw beginnen, ontvolg hem dan eerst."
     },
     "P300": {
       "title": "Media niet gevonden",
       "message": "Media niet gevonden",
       "meaning": "Er bestaat geen item met dat id, of het is voor dit account verborgen door een admin of ouderlijk toezicht.",
-      "fix": "Vernieuw de bibliotheek. Een nieuwe scan heeft het item misschien vervangen."
+      "fix": "Vernieuw de pagina. Een nieuwe scan heeft het item misschien vervangen."
     },
     "P301": {
       "title": "Mediabestand ontbreekt",
       "message": "Het mediabestand staat niet meer op de schijf",
-      "meaning": "Het item staat in de bibliotheek, maar het bestand is weg. Het is verplaatst, hernoemd of verwijderd, of de schijf is niet gekoppeld.",
-      "fix": "Controleer of de schijf gekoppeld is en scan de bibliotheek daarna opnieuw."
+      "meaning": "Het item staat op de server, maar het bestand is weg. Het is verplaatst, hernoemd of verwijderd, of de schijf is niet gekoppeld.",
+      "fix": "Controleer of de schijf gekoppeld is en scan de mediamap daarna opnieuw."
     },
     "P302": {
       "title": "Mediabestand onleesbaar",
@@ -310,7 +310,7 @@
       "title": "Limiet van de bron bereikt",
       "message": "De metadatabron beperkt de verzoeken van deze server. Wacht even en probeer het opnieuw.",
       "meaning": "De bron weigert verzoeken omdat er te veel zijn verstuurd.",
-      "fix": "Wacht een minuut. Grote bibliotheken in één keer koppelen kan dit veroorzaken."
+      "fix": "Wacht een minuut. Veel titels in één keer koppelen kan dit veroorzaken."
     },
     "P403": {
       "title": "Bron onbereikbaar",
@@ -343,21 +343,21 @@
       "fix": "Laad de titel opnieuw om de huidige gegevens te zien en breng je wijziging daarna opnieuw aan."
     },
     "P500": {
-      "title": "Lijst niet gevonden",
-      "message": "Lijst niet gevonden",
-      "meaning": "De lijst of map bestaat niet of is van iemand anders.",
-      "fix": "Vernieuw de pagina Lijsten."
+      "title": "Bibliotheek niet gevonden",
+      "message": "Die bibliotheek bestaat niet meer",
+      "meaning": "De bibliotheek bestaat niet, of is van iemand anders.",
+      "fix": "Vernieuw de pagina Bibliotheken."
     },
     "P501": {
-      "title": "Verkeerd soort titel voor deze lijst",
-      "message": "Dat soort titel kan niet in deze lijst",
-      "meaning": "Elke lijst bevat één categorie: Films, Series, Anime, Lezen of Luisteren.",
-      "fix": "Voeg het toe aan een lijst in de bijbehorende categorie."
+      "title": "Verkeerd soort titel voor deze bibliotheek",
+      "message": "Dat soort titel kan niet in deze bibliotheek",
+      "meaning": "Een bibliotheek die onder Films, Series, Anime, Lezen of Luisteren is gemaakt, bevat alleen dat soort titels.",
+      "fix": "Voeg het toe aan een bibliotheek in de juiste categorie, of aan een gemengde bibliotheek."
     },
     "P502": {
-      "title": "Staat al in de lijst",
-      "message": "Die titel staat al in deze lijst",
-      "meaning": "De titel is eerder aan deze lijst toegevoegd.",
+      "title": "Al in deze bibliotheek",
+      "message": "Die titel staat al in deze bibliotheek",
+      "meaning": "De titel is al eerder aan deze bibliotheek toegevoegd.",
       "fix": "Je hoeft niets te doen."
     },
     "P503": {
@@ -367,10 +367,10 @@
       "fix": "De status staat op de pagina Verzoeken."
     },
     "P504": {
-      "title": "Staat al in de bibliotheek",
-      "message": "Die titel is al aan de bibliotheek toegevoegd",
+      "title": "Al op de server",
+      "message": "Die titel is al aan de server toegevoegd",
       "meaning": "Een verzoek voor deze titel is geaccepteerd en gemarkeerd als toegevoegd.",
-      "fix": "Zoek hem op in de bibliotheek."
+      "fix": "Zoek ernaar op de plank."
     },
     "P505": {
       "title": "Verzoek kan niet meer worden ingetrokken",
@@ -391,8 +391,8 @@
       "fix": "Controleer het adres en de API-sleutel onder Admin → Functies → Verzoeken. Het adres moet bereikbaar zijn voor de Plinthio-server zelf: binnen Docker is `localhost` de Plinthio-container, niet de machine waarop die draait."
     },
     "P508": {
-      "title": "Regels van slimme lijst ongeldig",
-      "message": "De regels van de slimme lijst zijn ongeldig",
+      "title": "Regels van slimme bibliotheek ongeldig",
+      "message": "De regels van de slimme bibliotheek zijn ongeldig",
       "meaning": "Een regel noemt een veld of vergelijking die Plinthio niet kent, of heeft een ontbrekende of ongeldige waarde. De melding zegt welke regel.",
       "fix": "Corrigeer de regel die in de melding staat. Kwam hij uit de web-app, herlaad dan de pagina voor het geval er een oude versie in de cache zit."
     },
@@ -564,23 +564,20 @@
     "keyNameIsRequired": "Naam van de sleutel is verplicht",
     "apiKeyGeneratedSuccessfully": "API-sleutel aangemaakt",
     "apiKeyRevoked": "API-sleutel ingetrokken",
-    "libraryNotFound": "Bibliotheek niet gevonden",
-    "libraryCreatedAndScanningStarted": "Bibliotheek aangemaakt, scannen gestart",
-    "libraryDeletedSuccessfully": "Bibliotheek verwijderd",
+    "libraryNotFound": "Mediamap niet gevonden",
+    "libraryCreatedAndScanningStarted": "Mediamap toegevoegd, scannen gestart",
+    "libraryDeletedSuccessfully": "Mediamap verwijderd",
     "markedAllVolumesAsRead": "Alle delen als gelezen gemarkeerd",
     "markedAllVolumesAsUnread": "Alle delen als ongelezen gemarkeerd",
     "itemHiddenFromShelf": "Item verborgen van de plank",
     "itemRestoredToShelf": "Item teruggezet op de plank",
     "seriesSettingsSaved": "Serie-instellingen opgeslagen",
-    "folderNameIsRequired": "Mapnaam is verplicht",
-    "folderCreated": "Map aangemaakt",
-    "folderOrListNotFound": "Map of lijst niet gevonden",
-    "folderDeleted": "Map verwijderd",
-    "itemAddedToFolder": "Item aan map toegevoegd",
+    "libraryNeedsAName": "Een bibliotheek heeft een naam nodig",
+    "libraryCreated": "Bibliotheek gemaakt",
+    "libraryDeleted": "Bibliotheek verwijderd",
+    "addedToLibrary": "Aan bibliotheek toegevoegd",
+    "removedFromLibrary": "Uit bibliotheek verwijderd",
     "readingOrderSaved": "Leesvolgorde opgeslagen",
-    "itemRemovedFromFolder": "Item uit map verwijderd",
-    "addedToList": "Aan lijst toegevoegd",
-    "removedFromList": "Uit lijst verwijderd",
     "noValidItemIds": "Geen geldige item-id's",
     "progressSaved": "Voortgang opgeslagen",
     "unknownHardwareAccelerationPreference": "Onbekende voorkeur voor hardwareversnelling",

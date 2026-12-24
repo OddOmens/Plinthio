@@ -37,7 +37,7 @@
     }
   },
   "tags": {
-    "hint": "Wähle ein Genre aus deiner Bibliothek oder tippe ein neues ein.",
+    "hint": "Wähle ein Genre, das es auf dem Server schon gibt, oder tippe ein neues ein.",
     "addGenre": "Genre hinzufügen",
     "addTheme": "Thema hinzufügen",
     "remove": "{name} entfernen"

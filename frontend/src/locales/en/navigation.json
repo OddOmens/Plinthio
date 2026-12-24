@@ -1,12 +1,9 @@
 {
   "sections": {
     "browse": "Browse",
-    "libraries": "Libraries",
-    "lists": "Lists",
-    "collections": "Collections",
-    "you": "You"
+    "libraries": "My libraries"
   },
-  "sidebarLabel": "Library navigation",
+  "sidebarLabel": "Main navigation",
   "topbarLabel": "Media types",
   "menu": "Menu",
   "more": "More",
@@ -16,7 +13,7 @@
     "desc": "Choose what the side bar shows and in what order, and which tabs the top bar keeps.",
     "adminDesc": "The navigation everyone starts with. People can set up their own unless you turn that off.",
     "sectionsTitle": "Side bar sections",
-    "sectionsDesc": "Shown in this order in the side bar and the phone menu. Sections with nothing in them stay out.",
+    "sectionsDesc": "Shown in this order in the side bar and the phone menu.",
     "topbarTitle": "Top bar tabs",
     "topbarDesc": "Tabs that don't fit go under More.",
     "moveUp": "Move {section} up",
@@ -28,11 +25,38 @@
     "reset": "Use the default",
     "loadError": "Couldn't load the navigation settings.",
     "sectionDescs": {
-      "browse": "Media types, Lists and Live TV",
-      "libraries": "Each library, with how many titles it holds",
-      "lists": "Your lists and smart lists",
-      "collections": "Your shelf folders",
-      "you": "Downloads, Requests, Stats and Recap"
+      "browse": "Media types and Live TV",
+      "libraries": "Libraries you make yourself, with how many titles each holds"
     }
+  },
+  "libraries": {
+    "new": "New library",
+    "all": "All libraries",
+    "empty": "No libraries yet",
+    "emptyHint": "Make your own, like Movies to binge or Date night shows.",
+    "actionsFor": "Options for {name}",
+    "rename": "Rename",
+    "renameTitle": "Rename library",
+    "showOnHome": "Show on Home",
+    "removeFromHome": "Remove from Home",
+    "delete": "Delete",
+    "deleteTitle": "Delete {name}?",
+    "deleteMessage": "Only the library goes. The titles in it stay on the server, and no files are deleted.",
+    "name": "Name",
+    "namePlaceholder": "Movies to binge",
+    "kind": "Kind of library",
+    "manual": "Fill it yourself",
+    "manualDesc": "You choose every title in it.",
+    "smart": "Smart library",
+    "smartDesc": "Fills itself with the titles that match rules you set.",
+    "smartNext": "Next you'll name it and choose its rules.",
+    "next": "Next",
+    "errors": {
+      "create": "Couldn't make the library.",
+      "rename": "Couldn't rename the library.",
+      "home": "Couldn't change whether it shows on Home.",
+      "delete": "Couldn't delete the library."
+    },
+    "holds": "Holds"
   }
 }

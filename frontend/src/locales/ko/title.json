@@ -81,7 +81,7 @@
     "pages": "쪽수",
     "format": "형식",
     "fileSize": "파일 크기",
-    "library": "라이브러리",
+    "library": "미디어 폴더",
     "lastOpened": "마지막으로 연 날",
     "totalLength": "전체 길이",
     "totalPages": "전체 쪽수",
@@ -224,7 +224,9 @@
     "convertedTitle": "모든 기기에서 재생되는 사본이 준비되었습니다",
     "convertAll": "모두 변환",
     "convertAllTitle": "여기 있는 동영상 중 모든 기기에서 재생되지 않는 것을 전부 변환합니다",
-    "convertAllStarted": "여기 있는 동영상({count}개)을 확인하고 있어요. 모든 기기에서 재생되지 않는 것은 백그라운드에서 하나씩 변환됩니다. 대기열은 관리 → 재생에서 볼 수 있어요."
+    "convertAllStarted": "여기 있는 동영상({count}개)을 확인하고 있어요. 모든 기기에서 재생되지 않는 것은 백그라운드에서 하나씩 변환됩니다. 대기열은 관리 → 재생에서 볼 수 있어요.",
+    "addToLibrary": "라이브러리에 추가",
+    "addToLibraryTitle": "이 작품을 내 라이브러리 중 하나에 담아요"
   },
   "offload": {
     "targetTitle": "'{title}'",
@@ -237,7 +239,7 @@
     "confirmButton": "기록으로 보관"
   },
   "kids": {
-    "viaLibrary": "라이브러리 전체가 키즈 모드예요 (관리 → 키즈 모드에서 바꿀 수 있어요)",
+    "viaLibrary": "미디어 폴더 전체가 키즈 모드예요 (관리 → 키즈 모드에서 바꿀 수 있어요)",
     "viaSeries": "시리즈가 키즈 모드예요 — 시리즈 페이지에서 바꾸세요",
     "allowed": "키즈 계정에서 볼 수 있어요 — 클릭하면 키즈 모드에서 빠져요",
     "allow": "키즈 모드 계정에서 볼 수 있게 하기"
@@ -259,7 +261,7 @@
   },
   "availability": {
     "notOnServer": "이 서버에 없음",
-    "notInLibrary": "라이브러리에 없음",
+    "notInLibrary": "서버에 없음",
     "offloadedOn": "{date}에 공간 확보를 위해 서버에서 삭제됐어요. 기록은 남아 있고, 파일이 돌아오면 다시 나타나요.",
     "offloaded": "공간 확보를 위해 서버에서 삭제됐어요. 기록은 남아 있고, 파일이 돌아오면 다시 나타나요."
   },

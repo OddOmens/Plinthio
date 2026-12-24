@@ -84,7 +84,7 @@
     "pages": "Pages",
     "format": "Format",
     "fileSize": "File size",
-    "library": "Library",
+    "library": "Media folder",
     "lastOpened": "Last opened",
     "totalLength": "Total Length",
     "totalPages": "Total Pages",
@@ -232,7 +232,9 @@
     "convertedTitle": "A copy that plays on every device is ready",
     "convertAll": "Convert all",
     "convertAllTitle": "Convert every video here that doesn't play on every device",
-    "convertAllStarted": "Checking the videos here ({count}). Any that don't play on every device are converted in the background, one at a time. Admin → Playback shows the queue."
+    "convertAllStarted": "Checking the videos here ({count}). Any that don't play on every device are converted in the background, one at a time. Admin → Playback shows the queue.",
+    "addToLibrary": "Add to library",
+    "addToLibraryTitle": "Put this title in one of your libraries"
   },
   "offload": {
     "targetTitle": "\"{title}\"",
@@ -245,7 +247,7 @@
     "confirmButton": "Keep as history"
   },
   "kids": {
-    "viaLibrary": "Its whole library is in Kids Mode (change that in Admin → Kids Mode)",
+    "viaLibrary": "Its whole media folder is in Kids Mode (change that in Admin → Kids Mode)",
     "viaSeries": "Its series is in Kids Mode — change it on the series page",
     "allowed": "Kids accounts can see this — click to remove it from Kids Mode",
     "allow": "Let Kids Mode accounts see this"
@@ -267,7 +269,7 @@
   },
   "availability": {
     "notOnServer": "Not on this server",
-    "notInLibrary": "Not in library",
+    "notInLibrary": "Not on the server",
     "offloadedOn": "Removed from the server on {date} to free space. Your history is kept; it comes back if the file does.",
     "offloaded": "Removed from the server to free space. Your history is kept; it comes back if the file does."
   },

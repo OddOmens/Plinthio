@@ -8,7 +8,7 @@
     "appearance": "Aparência",
     "admin": "Conta de administrador",
     "media": "Tipos de mídia",
-    "libraries": "Bibliotecas",
+    "libraries": "Pastas de mídia",
     "household": "Casa",
     "access": "Acesso",
     "review": "Revisar e concluir"
@@ -26,7 +26,7 @@
   },
   "admin": {
     "title": "Sua conta de administrador",
-    "text": "Esta conta gerencia bibliotecas, configurações e quem pode usar o servidor.",
+    "text": "Esta conta gerencia pastas de mídia, configurações e quem pode usar o servidor.",
     "passwordHint": "Pelo menos 8 caracteres. Quanto mais longa, melhor, principalmente se você for abrir o Plinthio para a internet.",
     "confirmPassword": "Confirmar senha"
   },
@@ -49,8 +49,8 @@
     "empty": "Nenhuma pasta ainda.",
     "dockerHint": "No Docker, sua mídia fica em {path}.",
     "appHint": "Escolha qualquer pasta deste computador, por exemplo {path}.",
-    "addNow": "+ Adicionar uma pasta de biblioteca agora",
-    "name": "Nome da biblioteca",
+    "addNow": "+ Adicionar uma pasta de mídia agora",
+    "name": "Nome",
     "namePlaceholder": "ex.: Meus audiolivros",
     "type": "Tipo",
     "path": "Caminho da pasta (no host ou no contêiner)",
@@ -131,7 +131,7 @@
       "adminUsername": "Usuário administrador",
       "themeAccent": "Tema e destaque",
       "media": "Mídia",
-      "libraries": "Bibliotecas",
+      "libraries": "Pastas de mídia",
       "otherAccounts": "Outras contas",
       "parties": "Sessões conjuntas",
       "access": "Acesso"

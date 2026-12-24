@@ -145,19 +145,19 @@
       "fix": "In Impostazioni → Sync e cronologia → Kobo, aggiungi di nuovo il dispositivo e copia il suo nuovo indirizzo nell'impostazione `api_endpoint` del Kobo."
     },
     "P200": {
-      "title": "Cartella della libreria non trovata",
-      "message": "Cartella della libreria non trovata",
-      "meaning": "La cartella a cui punta una libreria non esiste all'interno del server (o del container).",
-      "fix": "In Docker, i tuoi contenuti sono montati su /media, quindi i percorsi delle librerie sono tipo /media/Movies. Controlla che MEDIA_DIR in docker/.env punti alla cartella giusta dell'host."
+      "title": "Cartella multimediale non trovata",
+      "message": "Cartella multimediale non trovata",
+      "meaning": "Il percorso della cartella multimediale non esiste all'interno del server (o del container).",
+      "fix": "In Docker, i tuoi contenuti sono montati su /media, quindi i percorsi delle cartelle multimediali sono tipo /media/Movies. Controlla che MEDIA_DIR in docker/.env punti alla cartella giusta dell'host."
     },
     "P201": {
-      "title": "Cartella della libreria illeggibile (errore I/O)",
+      "title": "Cartella multimediale illeggibile (errore I/O)",
       "message": "Impossibile leggere la cartella dei contenuti (errore I/O)",
       "meaning": "La lettura della cartella è fallita con EIO. Quasi sempre il disco dietro di essa si è scollegato o è stato rimontato, lasciando un mount non più valido. Un disco USB rimontato può ricomparire sotto un nuovo percorso, ad esempio /media/you/Drive1.",
       "fix": "Controlla che il disco sia collegato e montato (`mount | grep media`). Fai puntare MEDIA_DIR al suo percorso di mount attuale e ricrea il container. Montare il disco tramite UUID in /etc/fstab mantiene stabile il percorso."
     },
     "P202": {
-      "title": "Permesso negato sulla cartella della libreria",
+      "title": "Permesso negato sulla cartella multimediale",
       "message": "Il server non ha i permessi per leggere quella cartella",
       "meaning": "La cartella esiste, ma il processo di Plinthio non può leggerla (EACCES).",
       "fix": "Dai all'utente del container l'accesso in lettura alla cartella dei contenuti, ad esempio con `chmod -R o+rX` sulla cartella dell'host, oppure facendo corrispondere PUID/PGID."
@@ -165,7 +165,7 @@
     "P203": {
       "title": "Non è una cartella",
       "message": "Quel percorso non è una cartella",
-      "meaning": "Il percorso della libreria punta a un file invece che a una cartella.",
+      "meaning": "Il percorso della cartella multimediale punta a un file invece che a una cartella.",
       "fix": "Scegli la cartella che contiene i tuoi contenuti."
     },
     "P204": {
@@ -182,21 +182,21 @@
     },
     "P206": {
       "title": "Podcast già seguito",
-      "message": "Questa libreria segue già quel podcast",
-      "meaning": "L'indirizzo del feed è già in questa libreria di podcast.",
-      "fix": "Apri invece il podcast nella libreria. Per ricominciare da capo, smetti prima di seguirlo."
+      "message": "Questa cartella multimediale segue già quel podcast",
+      "meaning": "L'indirizzo del feed è già in questa cartella di podcast.",
+      "fix": "Apri invece il podcast dal tuo scaffale. Per ricominciare da capo, smetti prima di seguirlo."
     },
     "P300": {
       "title": "Contenuto non trovato",
       "message": "Contenuto non trovato",
       "meaning": "Non esiste nessun elemento con quell'id, oppure è nascosto a questo account da un amministratore o dal parental control.",
-      "fix": "Aggiorna la libreria. Una nuova scansione potrebbe aver sostituito l'elemento."
+      "fix": "Aggiorna la pagina. Una nuova scansione potrebbe aver sostituito l'elemento."
     },
     "P301": {
       "title": "File multimediale mancante",
       "message": "Il file multimediale non è più sul disco",
-      "meaning": "L'elemento è nella libreria ma il suo file non c'è più. È stato spostato, rinominato o eliminato, oppure il disco non è montato.",
-      "fix": "Controlla che il disco sia montato, poi scansiona di nuovo la libreria."
+      "meaning": "L'elemento è sul server ma il suo file non c'è più. È stato spostato, rinominato o eliminato, oppure il disco non è montato.",
+      "fix": "Controlla che il disco sia montato, poi scansiona di nuovo la cartella multimediale."
     },
     "P302": {
       "title": "File multimediale illeggibile",
@@ -310,7 +310,7 @@
       "title": "Limite di frequenza del fornitore",
       "message": "Il fornitore di metadati sta limitando le richieste di questo server. Aspetta un momento e riprova.",
       "meaning": "Il fornitore rifiuta le richieste perché ne sono state inviate troppe.",
-      "fix": "Aspetta un minuto. L'abbinamento in blocco di librerie grandi può causarlo."
+      "fix": "Aspetta un minuto. L'abbinamento in blocco di molti titoli può causarlo."
     },
     "P403": {
       "title": "Fornitore irraggiungibile",
@@ -343,21 +343,21 @@
       "fix": "Ricarica il titolo per vedere i dettagli attuali, poi rifai la modifica."
     },
     "P500": {
-      "title": "Lista non trovata",
-      "message": "Lista non trovata",
-      "meaning": "La lista o la cartella non esiste o appartiene a qualcun altro.",
-      "fix": "Aggiorna la pagina Liste."
+      "title": "Libreria non trovata",
+      "message": "Quella libreria non esiste più",
+      "meaning": "La libreria non esiste, oppure appartiene a qualcun altro.",
+      "fix": "Aggiorna la pagina Librerie."
     },
     "P501": {
-      "title": "Tipo di titolo sbagliato per questa lista",
-      "message": "Questo tipo di titolo non può stare in questa lista",
-      "meaning": "Ogni lista contiene una sola categoria: Film, Serie TV, Anime, Lettura o Ascolto.",
-      "fix": "Aggiungilo a una lista della categoria corrispondente."
+      "title": "Tipo di titolo sbagliato per questa libreria",
+      "message": "Questo tipo di titolo non può andare in questa libreria",
+      "meaning": "Una libreria creata in Film, Serie TV, Anime, Lettura o Ascolto contiene solo quel tipo di titolo.",
+      "fix": "Aggiungilo a una libreria della categoria giusta, oppure a una libreria mista."
     },
     "P502": {
-      "title": "Già nella lista",
-      "message": "Questo titolo è già in questa lista",
-      "meaning": "Il titolo era già stato aggiunto a questa lista.",
+      "title": "Già in questa libreria",
+      "message": "Questo titolo è già in questa libreria",
+      "meaning": "Il titolo era già stato aggiunto a questa libreria.",
       "fix": "Non devi fare nulla."
     },
     "P503": {
@@ -367,10 +367,10 @@
       "fix": "Il suo stato è visibile nella pagina Richieste."
     },
     "P504": {
-      "title": "Già nella libreria",
-      "message": "Questo titolo è già stato aggiunto alla libreria",
+      "title": "Già sul server",
+      "message": "Questo titolo è già stato aggiunto al server",
       "meaning": "Una richiesta per questo titolo è stata accettata e segnata come aggiunta.",
-      "fix": "Cercalo nella libreria."
+      "fix": "Cercalo nello scaffale."
     },
     "P505": {
       "title": "La richiesta non può più essere ritirata",
@@ -391,8 +391,8 @@
       "fix": "Controlla indirizzo e chiave API in Amministrazione → Funzioni → Richieste. L'indirizzo deve essere raggiungibile dal server Plinthio stesso: dentro Docker, `localhost` è il container di Plinthio, non la macchina su cui gira."
     },
     "P508": {
-      "title": "Regole della lista intelligente non valide",
-      "message": "Le regole della lista intelligente non sono valide",
+      "title": "Regole della libreria intelligente non valide",
+      "message": "Le regole della libreria intelligente non sono valide",
       "meaning": "Una regola indica un campo o un confronto che Plinthio non conosce, oppure ha un valore mancante o fuori intervallo. Il messaggio dice quale regola.",
       "fix": "Correggi la regola indicata nel messaggio. Se l'ha inviata l'app web, ricarica la pagina nel caso sia in cache una versione vecchia."
     },
@@ -564,23 +564,20 @@
     "keyNameIsRequired": "Il nome della chiave è obbligatorio",
     "apiKeyGeneratedSuccessfully": "Chiave API generata",
     "apiKeyRevoked": "Chiave API revocata",
-    "libraryNotFound": "Libreria non trovata",
-    "libraryCreatedAndScanningStarted": "Libreria creata, scansione avviata",
-    "libraryDeletedSuccessfully": "Libreria eliminata",
+    "libraryNotFound": "Cartella multimediale non trovata",
+    "libraryCreatedAndScanningStarted": "Cartella multimediale aggiunta, scansione avviata",
+    "libraryDeletedSuccessfully": "Cartella multimediale eliminata",
     "markedAllVolumesAsRead": "Tutti i volumi segnati come letti",
     "markedAllVolumesAsUnread": "Tutti i volumi segnati come non letti",
     "itemHiddenFromShelf": "Elemento nascosto dallo scaffale",
     "itemRestoredToShelf": "Elemento ripristinato sullo scaffale",
     "seriesSettingsSaved": "Impostazioni della serie salvate",
-    "folderNameIsRequired": "Il nome della cartella è obbligatorio",
-    "folderCreated": "Cartella creata",
-    "folderOrListNotFound": "Cartella o lista non trovata",
-    "folderDeleted": "Cartella eliminata",
-    "itemAddedToFolder": "Elemento aggiunto alla cartella",
+    "libraryNeedsAName": "La libreria ha bisogno di un nome",
+    "libraryCreated": "Libreria creata",
+    "libraryDeleted": "Libreria eliminata",
+    "addedToLibrary": "Aggiunto alla libreria",
+    "removedFromLibrary": "Rimosso dalla libreria",
     "readingOrderSaved": "Ordine di lettura salvato",
-    "itemRemovedFromFolder": "Elemento rimosso dalla cartella",
-    "addedToList": "Aggiunto alla lista",
-    "removedFromList": "Rimosso dalla lista",
     "noValidItemIds": "Nessun id elemento valido",
     "progressSaved": "Avanzamento salvato",
     "unknownHardwareAccelerationPreference": "Preferenza di accelerazione hardware sconosciuta",

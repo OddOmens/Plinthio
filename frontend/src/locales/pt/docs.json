@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Documentação",
-    "backToLibrary": "Voltar à biblioteca",
+    "backToLibrary": "Voltar às estantes",
     "serverStatus": "Status do servidor",
     "version": "Versão {version}"
   },
@@ -54,17 +54,18 @@
       },
       "anime": {
         "title": "Anime",
-        "text": "Tratado como um tipo de biblioteca próprio, para poder ser filtrado, navegado e associado a metadados separadamente do live-action."
+        "text": "Tratado como um tipo de mídia próprio, para poder ser filtrado, navegado e associado a metadados separadamente do live-action."
       }
     },
     "libraries": {
-      "title": "Como as bibliotecas funcionam",
-      "what": "Uma **biblioteca** é uma pasta no disco associada a um tipo de mídia (audiolivros, mangás e quadrinhos, e-books, séries de TV, filmes ou animes). Adicione bibliotecas em **Administração → Bibliotecas** — aponte o Plinthio para uma pasta, escolha o tipo e ele verifica na hora. Rodar uma verificação de novo é sempre seguro: ela compara com o que já está indexado, detecta arquivos renomeados ou movidos pelo conteúdo, adiciona o que é novo e remove do catálogo os arquivos que não existem mais no disco (sem mexer nos próprios arquivos).",
-      "deleting": "Excluir uma biblioteca do Plinthio só remove as entradas do catálogo (títulos, capas, metadados) — nunca mexe nos arquivos do seu sistema. O progresso de leitura e os marcadores são preservados pela identidade do arquivo, então adicionar a mesma pasta de novo e verificar os vincula novamente de forma automática."
+      "title": "Como as pastas de mídia funcionam",
+      "what": "Uma **pasta de mídia** é uma pasta no disco associada a um tipo de mídia (audiolivros, mangás e quadrinhos, e-books, séries de TV, filmes ou animes). Adicione pastas de mídia em **Administração → Pastas de mídia** — aponte o Plinthio para uma pasta, escolha o tipo e ele verifica na hora. Rodar uma verificação de novo é sempre seguro: ela compara com o que já está indexado, detecta arquivos renomeados ou movidos pelo conteúdo, adiciona o que é novo e remove do catálogo os arquivos que não existem mais no disco (sem mexer nos próprios arquivos).",
+      "deleting": "Excluir uma pasta de mídia do Plinthio só remove as entradas do catálogo (títulos, capas, metadados) — nunca mexe nos arquivos do seu sistema. O progresso de leitura e os marcadores são preservados pela identidade do arquivo, então adicionar a mesma pasta de novo e verificar os vincula novamente de forma automática.",
+      "personal": "Suas próprias **bibliotecas** são outra coisa: coleções como \"Filmes para maratonar\" ou \"Séries para a noite a dois\" que cada pessoa cria, renomeia e exclui por conta própria em **Bibliotecas**. Ninguém mais as vê, e elas nunca alteram as pastas de mídia."
     },
     "storage": {
       "title": "Estrutura de armazenamento no Docker",
-      "text": "O Plinthio organiza os dados em configuração, banco de dados de metadados e montagens de mídia somente leitura. Só os caminhos dentro de {path} precisam de backup para preservar o estado do servidor (usuários, progresso, marcadores, pastas personalizadas, configurações) — seus arquivos de mídia ficam onde você os montar e nunca são modificados.",
+      "text": "O Plinthio organiza os dados em configuração, banco de dados de metadados e montagens de mídia somente leitura. Só os caminhos dentro de {path} precisam de backup para preservar o estado do servidor (usuários, progresso, marcadores, bibliotecas, configurações) — seus arquivos de mídia ficam onde você os montar e nunca são modificados.",
       "paths": {
         "database": "Banco de dados SQLite em modo WAL",
         "backups": "Cópias do banco de dados agendadas, manuais e de antes de atualizações",
@@ -80,7 +81,7 @@
       "title": "Requisitos e configuração inicial",
       "docker": "O Docker (ou Docker Compose) é a forma suportada de rodar o Plinthio — veja {file} no repositório.",
       "firstLaunch": "Na primeira execução, ao acessar o servidor ainda sem conta de administrador, você é levado a uma tela única de **Configuração** para criar o primeiro usuário administrador.",
-      "afterSetup": "Depois da configuração, entre e adicione sua primeira biblioteca em **Administração → Bibliotecas** para começar a verificação.",
+      "afterSetup": "Depois da configuração, entre e adicione sua primeira pasta de mídia em **Administração → Pastas de mídia** para começar a verificação.",
       "noDatabase": "Não é preciso banco de dados externo — tudo fica guardado em um único arquivo SQLite com write-ahead logging ativado para acesso simultâneo seguro."
     }
   },
@@ -92,7 +93,7 @@
     "booksTitle": "Livros e e-books",
     "books": "Formatos: {epub}, {pdf}. Funciona de cara com o **Google Books** e o **Open Library** para metadados e capas, sem chave de API.",
     "videoTitle": "{movieIcon} Filmes, {tvIcon} séries de TV e {animeIcon} animes",
-    "video": "Formatos: {mp4}, {mkv}, {webm}. O streaming usa requisições HTTP de intervalo para navegar na linha do tempo; o que o navegador não consegue reproduzir nativamente é transcodificado na hora. Metadados e arte usam o **TMDB (The Movie Database)**, que precisa de uma chave de API pessoal gratuita configurada uma vez por um administrador em **Administração → Metadados**. Sem uma chave configurada, essas três bibliotecas continuam sendo verificadas e reproduzidas normalmente — elas só não recebem pôsteres, sinopses ou dados de elenco e temporadas automaticamente.",
+    "video": "Formatos: {mp4}, {mkv}, {webm}. O streaming usa requisições HTTP de intervalo para navegar na linha do tempo; o que o navegador não consegue reproduzir nativamente é transcodificado na hora. Metadados e arte usam o **TMDB (The Movie Database)**, que precisa de uma chave de API pessoal gratuita configurada uma vez por um administrador em **Administração → Metadados**. Sem uma chave configurada, filmes, séries e animes continuam sendo verificados e reproduzidos normalmente — eles só não recebem pôsteres, sinopses ou dados de elenco e temporadas automaticamente.",
     "applying": {
       "title": "Aplicar e substituir metadados",
       "text": "Administradores e editores podem buscar em provedores externos e aplicar uma correspondência a qualquer item, ou enviar uma capa personalizada diretamente, na tela de detalhes do item. Edições manuais nunca são sobrescritas por uma nova verificação — a verificação só preenche campos que ainda estão vazios."
@@ -110,15 +111,15 @@
     "intro": "Cada conta no servidor tem exatamente uma função, que controla o que a pessoa pode ver e alterar.",
     "admin": {
       "name": "Administrador",
-      "text": "Controle total: gerenciar bibliotecas e iniciar verificações, criar/editar/excluir outros usuários e redefinir as senhas deles, ver os logs do sistema ao vivo e as estatísticas do servidor, configurar opções globais (tema, layout da navegação, CSS personalizado, chave do TMDB, backups do banco de dados), além de tudo o que um editor e um espectador podem fazer."
+      "text": "Controle total: gerenciar pastas de mídia e iniciar verificações, criar/editar/excluir outros usuários e redefinir as senhas deles, ver os logs do sistema ao vivo e as estatísticas do servidor, configurar opções globais (tema, layout da navegação, CSS personalizado, chave do TMDB, backups do banco de dados), além de tudo o que um editor e um espectador podem fazer."
     },
     "editor": {
       "name": "Editor",
-      "text": "Tudo o que um espectador pode fazer, além de editar os metadados compartilhados dos itens que todos os usuários veem — título, autor, série, capas e aplicar correspondências de metadados externos. Editores não podem gerenciar bibliotecas, usuários ou configurações do servidor."
+      "text": "Tudo o que um espectador pode fazer, além de editar os metadados compartilhados dos itens que todos os usuários veem — título, autor, série, capas e aplicar correspondências de metadados externos. Editores não podem gerenciar pastas de mídia, usuários ou configurações do servidor."
     },
     "viewer": {
       "name": "Espectador",
-      "text": "Pode navegar, ler, ouvir e assistir. Progresso de leitura/escuta/exibição, marcadores, itens ocultos e pastas personalizadas são todos privados de cada conta — o progresso de um espectador nunca afeta nem aparece para outra pessoa."
+      "text": "Pode navegar, ler, ouvir e assistir. Progresso de leitura/escuta/exibição, marcadores, itens ocultos e bibliotecas são todos privados de cada conta — o progresso de um espectador nunca afeta nem aparece para outra pessoa."
     },
     "manage": {
       "title": "Gerenciar contas (só administradores)",
@@ -413,7 +414,7 @@
   },
   "backups": {
     "title": "Backups e segurança dos dados",
-    "intro": "Tudo o que o Plinthio sabe fica em um único banco de dados SQLite: contas, o progresso de todos, marcadores, destaques e notas, avaliações, listas, configurações do leitor, bibliotecas e configurações. O Plinthio faz backup dele sozinho e pode copiar esses backups para um segundo lugar que você escolher.",
+    "intro": "Tudo o que o Plinthio sabe fica em um único banco de dados SQLite: contas, o progresso de todos, marcadores, destaques e notas, avaliações, bibliotecas, configurações do leitor, pastas de mídia e configurações. O Plinthio faz backup dele sozinho e pode copiar esses backups para um segundo lugar que você escolher.",
     "automatic": {
       "title": "Backups automáticos (ativados por padrão)",
       "where": "Em **Administração → Backups**:",
@@ -437,7 +438,7 @@
     },
     "notIncluded": {
       "title": "Fora de qualquer backup",
-      "text": "Os seus próprios arquivos de mídia. Excluir uma biblioteca remove os dados do catálogo dela na hora; um backup recente é a forma de desfazer isso. Para restaurar, veja os passos de restauração em {doc}."
+      "text": "Os seus próprios arquivos de mídia. Excluir uma pasta de mídia remove os dados do catálogo dela na hora; um backup recente é a forma de desfazer isso. Para restaurar, veja os passos de restauração em {doc}."
     }
   },
   "api": {
@@ -449,7 +450,7 @@
       "scope": "Todos os endpoints da API têm limite de requisições, e cada requisição fica restrita ao usuário dono da chave — uma chave de API herda a função desse usuário e só vê o que ele pode ver."
     },
     "groups": {
-      "catalog": "Biblioteca e catálogo",
+      "catalog": "Catálogo",
       "streaming": "Streaming e leitura",
       "progress": "Progresso e marcadores",
       "admin": "Administração"
@@ -458,7 +459,7 @@
       "items": "Lista itens de mídia. Parâmetros de consulta: {params}.",
       "item": "Detalhes completos de um único item, incluindo metadados, vínculos de série/autor e o progresso do usuário que fez a requisição.",
       "series": "Todas as entradas de uma série, na ordem de leitura/exibição.",
-      "hide": "Oculta um item da sua própria visualização da biblioteca (não afeta outros usuários). {unhide} desfaz isso.",
+      "hide": "Oculta um item das suas próprias estantes (não afeta outros usuários). {unhide} desfaz isso.",
       "audioStream": "Endpoint de streaming de áudio com suporte a requisições de intervalo HTTP 206 Partial Content e um token de mídia ({token}).",
       "videoStream": "Endpoint de streaming de vídeo com navegação por intervalos para MP4, MKV e WebM.",
       "playbackInfo": "Informa se um arquivo precisa de transcodificação na hora antes de o cliente pedir o stream.",
@@ -470,7 +471,7 @@
       "stats": "Totais do servidor e um detalhamento completo por tipo de mídia (armazenamento, contagens, autores, séries). Exige a função de administrador.",
       "updateUser": "Atualiza o nome de usuário e/ou a função de um usuário. Exige a função de administrador.",
       "resetPassword": "Redefine a senha de outro usuário. Exige a função de administrador; não precisa da senha atual.",
-      "scan": "Inicia uma nova verificação imediata de uma biblioteca. Exige a função de administrador.",
+      "scan": "Inicia uma nova verificação imediata de uma pasta de mídia. Exige a função de administrador.",
       "backup": "Baixa um arquivo de backup do banco de dados gerado na hora. Exige a função de administrador."
     }
   },
@@ -497,10 +498,10 @@
     "groups": {
       "general": "Geral",
       "signIn": "Login e permissões",
-      "libraries": "Bibliotecas e verificação",
+      "libraries": "Pastas de mídia e verificação",
       "playback": "Reprodução",
       "metadata": "Provedores de metadados",
-      "lists": "Listas e pedidos",
+      "lists": "Bibliotecas e pedidos",
       "watchParties": "Sessões conjuntas",
       "liveTv": "TV ao vivo"
     }
@@ -513,8 +514,8 @@
       "text": "Abre um relatório de bug no GitHub com sua versão do Plinthio e seu navegador já preenchidos. Nada é enviado até você enviar."
     },
     "missingItems": {
-      "title": "A verificação da biblioteca terminou, mas faltam itens",
-      "text": "Veja em **Administração → Logs** os avisos dessa verificação — extensões de arquivo não suportadas e arquivos compactados ilegíveis são pulados e registrados, em vez de derrubar a verificação inteira. Confirme que a extensão do arquivo corresponde aos formatos esperados pela biblioteca (veja **Mídias e metadados compatíveis**)."
+      "title": "A verificação terminou, mas faltam itens",
+      "text": "Veja em **Administração → Logs** os avisos dessa verificação — extensões de arquivo não suportadas e arquivos compactados ilegíveis são pulados e registrados, em vez de derrubar a verificação inteira. Confirme que a extensão do arquivo corresponde aos formatos esperados pela pasta de mídia (veja **Mídias e metadados compatíveis**)."
     },
     "noPosters": {
       "title": "Filmes/séries/animes sem pôsteres ou descrições",
@@ -534,8 +535,8 @@
       "thermal": "**Segurança térmica:** a geração de miniaturas para a linha do tempo em segundo plano é separada da reprodução de vídeo, e a transcodificação por software fica limitada a 2 threads para evitar superaquecimento em Intel NUCs e mini PCs de baixo consumo."
     },
     "deletedLibrary": {
-      "title": "Excluí uma biblioteca por engano",
-      "text": "Seus arquivos de mídia não foram tocados — adicione de novo uma biblioteca apontando para a mesma pasta e verifique. O progresso de leitura e os marcadores são vinculados de novo automaticamente pela identidade do arquivo. Se você também precisar exatamente das edições de metadados anteriores, restaure um **backup do banco de dados**."
+      "title": "Excluí uma pasta de mídia por engano",
+      "text": "Seus arquivos de mídia não foram tocados — adicione de novo a mesma pasta como pasta de mídia e verifique. O progresso de leitura e os marcadores são vinculados de novo automaticamente pela identidade do arquivo. Se você também precisar exatamente das edições de metadados anteriores, restaure um **backup do banco de dados**."
     },
     "awayFromHome": {
       "title": "Não consigo acessar o servidor pelo celular fora de casa",

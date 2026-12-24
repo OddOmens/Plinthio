@@ -2,17 +2,17 @@
   "home": {
     "showOnHome": "Tonen op Start",
     "onHome": "Op Start",
-    "showOnHomeHint": "Deze lijst als rij op je startpagina tonen",
+    "showOnHomeHint": "Deze bibliotheek als rij op je startpagina tonen",
     "seeAll": "Alles bekijken"
   },
   "smart": {
-    "badge": "Slimme lijst",
-    "newButton": "Nieuwe slimme lijst",
-    "newTitle": "Nieuwe slimme lijst",
-    "editTitle": "Slimme lijst bewerken",
+    "badge": "Slimme bibliotheek",
+    "newButton": "Nieuwe slimme bibliotheek",
+    "newTitle": "Nieuwe slimme bibliotheek",
+    "editTitle": "Slimme bibliotheek bewerken",
     "editRules": "Regels bewerken",
-    "intro": "Een slimme lijst vult zichzelf op basis van regels en verandert mee met je bibliotheek en wat je leest.",
-    "liveHint": "Deze lijst werkt zichzelf bij op basis van de regels.",
+    "intro": "Een slimme bibliotheek vult zichzelf op basis van regels en verandert mee als er titels bijkomen of je voortgang verandert.",
+    "liveHint": "Deze bibliotheek werkt zichzelf bij op basis van de regels.",
     "name": "Naam",
     "namePlaceholder": "Ongelezen sciencefiction, korte luisterboeken…",
     "matchSentence": "Titels opnemen die voldoen aan {choice} van deze regels",
@@ -25,7 +25,7 @@
     "limit": "Maximaal aantal titels",
     "noLimit": "Geen limiet",
     "perSeries": "Eén titel per serie",
-    "previewHint": "Bibliotheek controleren…",
+    "previewHint": "Titels controleren…",
     "matches": {
       "one": "{count} titel voldoet",
       "other": "{count} titels voldoen"
@@ -41,7 +41,7 @@
       "publisher": "Uitgever",
       "language": "Taal",
       "format": "Formaat",
-      "library": "Bibliotheek",
+      "library": "Mediamap",
       "rating": "Mijn beoordeling",
       "durationHours": "Lengte",
       "pages": "Pagina's",
@@ -49,7 +49,7 @@
       "addedWithinDays": "Toegevoegd",
       "readWithinDays": "Geopend",
       "companion": "Gekoppelde editie",
-      "inList": "In lijst"
+      "inList": "Mijn bibliotheek"
     },
     "ops": {
       "is": "is",
@@ -146,20 +146,20 @@
   },
   "podcasts": {
     "title": "Podcasts",
-    "intro": "Volg programma's via hun feedadres. Nieuwe afleveringen worden vanzelf gedownload naar je podcastbibliotheek.",
+    "intro": "Volg programma's via hun feedadres. Nieuwe afleveringen worden vanzelf gedownload naar je podcastmap.",
     "manage": "Podcasts beheren",
     "url": "Feedadres",
     "urlPlaceholder": "https://example.com/feed.xml",
-    "library": "Bibliotheek",
+    "library": "Mediamap",
     "follow": "Volgen",
     "initial": "Download nu de nieuwste afleveringen:",
-    "noLibrary": "Voeg eerst een bibliotheek van het type Podcasts toe in Admin → Bibliotheken.",
+    "noLibrary": "Voeg eerst een mediamap van het type Podcasts toe in Admin → Mediamappen.",
     "empty": "Je volgt nog geen podcasts.",
     "counts": "{downloaded} van {total} gedownload",
     "refresh": "Zoeken naar nieuwe afleveringen",
     "unfollow": "Ontvolgen",
     "unfollowTitle": "Deze podcast ontvolgen?",
-    "unfollowMessage": "Plinthio zoekt niet langer naar nieuwe afleveringen van '{title}'. Gedownloade afleveringen blijven in de bibliotheek.",
+    "unfollowMessage": "Plinthio zoekt niet langer naar nieuwe afleveringen van '{title}'. Gedownloade afleveringen blijven op de server.",
     "autoDownload": "Nieuwe afleveringen automatisch downloaden",
     "downloadAll": "Alles downloaden",
     "downloadAllMessage": "Alle afleveringen downloaden die nog wachten? Oudere afleveringen die werden overgeslagen toen je het programma ging volgen, kunnen ook mee.",
@@ -245,11 +245,11 @@
     "export": "CSV downloaden",
     "chooseFile": "Een CSV importeren…",
     "import": "Importeren",
-    "previewSummary": "{rows} rijen, {matched} in je bibliotheek: {finished} als uit markeren, {rated} beoordelingen, {wantToRead} voor je lijst 'Want to Read'.",
+    "previewSummary": "{rows} rijen, {matched} op de server: {finished} als uit markeren, {rated} beoordelingen, {wantToRead} voor je lijst 'Want to Read'.",
     "doneSummary": "Geïmporteerd. {matched} van {rows} gekoppeld: {finished} als uit gemarkeerd, {rated} beoordeeld, {wantToRead} toegevoegd aan 'Want to Read'.",
     "unmatched": {
-      "one": "{count} titel staat niet in je bibliotheek",
-      "other": "{count} titels staan niet in je bibliotheek"
+      "one": "{count} titel staat niet op de server",
+      "other": "{count} titels staan niet op de server"
     }
   }
 }

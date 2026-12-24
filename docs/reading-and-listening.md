@@ -12,10 +12,10 @@ title), never loose volumes:
 - **Alphabetical**
 - **Creator:** labelled Author, Director or Studio to suit what you're browsing.
 - **Disk Folders:** how the files sit on disk.
-- **Custom Folders:** your own folders, independent of the disk. Anything not sorted yet is
-  under "Unorganized".
+- **My libraries:** the libraries you fill yourself (see [Libraries](together.md#libraries)),
+  independent of the disk. Anything in none of them is under "Not in a library".
 
-Admins can turn off Disk Folders and Custom Folders for everyone (**Admin → Features →
+Admins can turn off Disk Folders and My libraries for everyone (**Admin → Features →
 Shelf views**). Each person picks which of the allowed views they use under **Settings →
 Shelves**.
 
@@ -26,7 +26,7 @@ titles, authors, descriptions, genres, cast and publishers.
 ## Comics, manga and PDFs: the page reader
 
 - **Direction:** right-to-left (manga), left-to-right (comics, PDFs, books) or **Scroll**
-  (webtoon, continuous vertical). Manga libraries start right-to-left, everything else
+  (webtoon, continuous vertical). Manga starts right-to-left, everything else
   left-to-right, and an editor can set a series' default. A direction you pick for a series
   is saved to your account, so it opens that way for you on every device.
 - **Single or double-page spreads.** Double is the default on a tablet in landscape until
@@ -86,7 +86,7 @@ The player stays at the bottom of the screen while you browse. Tap it for the fu
 
 ## Reading and listening to the same book
 
-When a books library and an audiobooks library both hold a title, with the same title and
+When a books media folder and an audiobooks media folder both hold a title, with the same title and
 author (or the same ISBN), Plinthio links the two editions after each scan. The ebook's page
 then has **Listen** and the audiobook's **Read the ebook**: either carries your place across,
 by how far through you are, and starts the audiobook at the beginning of a chapter that began

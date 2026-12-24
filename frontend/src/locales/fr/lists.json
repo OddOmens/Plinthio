@@ -1,52 +1,56 @@
 {
-  "title": "Listes",
-  "intro": "Ce que vous voulez regarder, lire et écouter, dans votre ordre. Elles peuvent contenir des titres que le serveur n'a pas encore.",
+  "title": "Bibliothèques",
+  "intro": "Créez vos propres bibliothèques, comme « Films à enchaîner » ou « Séries en amoureux », et rangez leurs titres dans votre ordre. Vous seul les voyez, et elles peuvent contenir des titres que le serveur n'a pas encore.",
   "requests": "Demandes",
   "categories": {
     "movies": "Films",
     "shows": "Séries",
     "anime": "Anime",
     "read": "Lecture",
-    "listen": "Écoute"
+    "listen": "Écoute",
+    "mixed": "Mixtes"
   },
   "titleCount": {
     "one": "{count} titre",
     "other": "{count} titres"
   },
-  "newList": "Nouvelle liste",
+  "newList": "Nouvelle bibliothèque",
   "newListName": {
-    "movies": "Nom de la liste de films",
-    "shows": "Nom de la liste de séries",
-    "anime": "Nom de la liste d'anime",
-    "read": "Nom de la liste de lecture",
-    "listen": "Nom de la liste d'écoute"
+    "movies": "Films à enchaîner",
+    "shows": "Séries en amoureux",
+    "anime": "Anime du week-end",
+    "read": "Lectures d'été",
+    "listen": "Pour la route",
+    "mixed": "Jours de pluie"
   },
   "noLists": {
-    "movies": "Aucune liste de films pour l'instant.",
-    "shows": "Aucune liste de séries pour l'instant.",
-    "anime": "Aucune liste d'anime pour l'instant.",
-    "read": "Aucune liste de lecture pour l'instant.",
-    "listen": "Aucune liste d'écoute pour l'instant."
+    "movies": "Aucune bibliothèque de films pour le moment.",
+    "shows": "Aucune bibliothèque de séries pour le moment.",
+    "anime": "Aucune bibliothèque d'anime pour le moment.",
+    "read": "Aucune bibliothèque de lecture pour le moment.",
+    "listen": "Aucune bibliothèque d'écoute pour le moment.",
+    "mixed": "Aucune bibliothèque mixte pour le moment. Une bibliothèque mixte accepte n'importe quel type de titre."
   },
-  "allLists": "Toutes les listes",
-  "listFallback": "Liste",
+  "allLists": "Toutes les bibliothèques",
+  "listFallback": "Bibliothèque",
   "notInLibrary": {
-    "one": "{count} absent de la bibliothèque",
-    "other": "{count} absents de la bibliothèque"
+    "one": "{count} absent du serveur",
+    "other": "{count} absents du serveur"
   },
   "addTitles": "Ajouter des titres",
-  "deleteList": "Supprimer la liste",
-  "inList": "Dans la liste",
+  "deleteList": "Supprimer la bibliothèque",
+  "inList": "Ajouté",
   "seriesTitle": "{series} : {title}",
   "empty": {
-    "title": "Cette liste est encore vide",
-    "hint": "Utilisez {addTitles} pour chercher n'importe quoi, sur le serveur ou non."
+    "title": "Rien dans cette bibliothèque pour le moment",
+    "hint": "Utilisez {addTitles} pour chercher n'importe quoi, sur le serveur ou non.",
+    "mixedHint": "Utilisez les trois points ({dots}) d'un titre de votre étagère pour l'ajouter ici."
   },
   "moveEarlier": "Avancer",
   "moveLater": "Reculer",
-  "removeFromList": "Retirer de la liste",
+  "removeFromList": "Retirer de la bibliothèque",
   "request": "Demander",
-  "requestHint": "Demander à un admin d'ajouter ce titre à la bibliothèque",
+  "requestHint": "Demander à un admin d'ajouter ce titre au serveur",
   "requestStatus": {
     "pending": "En attente",
     "accepted_pending": "Acceptée",
@@ -54,32 +58,35 @@
     "rejected": "Refusée"
   },
   "deleteDialog": {
-    "title": "Supprimer la liste ?",
-    "message": "« {name} » sera supprimée. Rien n'est retiré de votre bibliothèque.",
-    "thisList": "Cette liste"
+    "title": "Supprimer la bibliothèque ?",
+    "message": "« {name} » sera supprimée. Ses titres restent sur le serveur.",
+    "thisList": "Cette bibliothèque"
   },
   "addButton": {
     "inNamed": "Dans {list}",
-    "title": "Ajouter à l'une de vos listes",
-    "list": "Liste",
-    "dialogLabel": "Ajouter {title} à une liste",
-    "heading": "Ajouter à une liste",
-    "loading": "Chargement de vos listes…",
-    "newPlaceholder": "Nouvelle liste…",
-    "firstPlaceholder": "Nommez votre première liste, ex. À voir"
+    "title": "Ajouter à l'une de vos bibliothèques",
+    "list": "Bibliothèque",
+    "dialogLabel": "Ajouter {title} à une bibliothèque",
+    "heading": "Ajouter à une bibliothèque",
+    "loading": "Chargement de vos bibliothèques…",
+    "newPlaceholder": "Nouvelle bibliothèque…",
+    "firstPlaceholder": "Nommez votre première bibliothèque, ex. Films à enchaîner"
   },
   "errors": {
-    "loadLists": "Impossible de charger les listes.",
-    "loadYourLists": "Impossible de charger vos listes.",
-    "createList": "Impossible de créer la liste.",
-    "createThatList": "Impossible de créer cette liste.",
-    "gone": "Cette liste n'existe plus.",
-    "loadList": "Impossible de charger cette liste.",
-    "deleteList": "Impossible de supprimer cette liste.",
+    "loadLists": "Impossible de charger les bibliothèques.",
+    "loadYourLists": "Impossible de charger vos bibliothèques.",
+    "createList": "Impossible de créer la bibliothèque.",
+    "createThatList": "Impossible de créer cette bibliothèque.",
+    "gone": "Cette bibliothèque n'existe plus.",
+    "loadList": "Impossible de charger cette bibliothèque.",
+    "deleteList": "Impossible de supprimer cette bibliothèque.",
     "addTitle": "Impossible d'ajouter ce titre.",
-    "addToList": "Impossible de l'ajouter à cette liste.",
+    "addToList": "Impossible de l'ajouter à cette bibliothèque.",
     "request": "Impossible d'envoyer cette demande.",
     "reorder": "Impossible d'enregistrer le nouvel ordre.",
-    "remove": "Impossible de retirer cette entrée."
-  }
+    "remove": "Impossible de retirer cette entrée.",
+    "rename": "Impossible de renommer cette bibliothèque."
+  },
+  "libraryName": "Nom de la bibliothèque",
+  "rename": "Renommer"
 }

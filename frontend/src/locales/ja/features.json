@@ -2,17 +2,17 @@
   "home": {
     "showOnHome": "ホームに表示",
     "onHome": "ホームに表示中",
-    "showOnHomeHint": "このリストをホームページの 1 行として表示します",
+    "showOnHomeHint": "このライブラリをホームページの 1 行として表示します",
     "seeAll": "すべて表示"
   },
   "smart": {
-    "badge": "スマートリスト",
-    "newButton": "新しいスマートリスト",
-    "newTitle": "新しいスマートリスト",
-    "editTitle": "スマートリストを編集",
+    "badge": "スマートライブラリ",
+    "newButton": "新しいスマートライブラリ",
+    "newTitle": "新しいスマートライブラリ",
+    "editTitle": "スマートライブラリを編集",
     "editRules": "ルールを編集",
-    "intro": "スマートリストはルールに沿って自動で作品が入り、ライブラリや読書状況の変化に合わせて更新されます。",
-    "liveHint": "このリストはルールに沿って自動で更新されます。",
+    "intro": "スマートライブラリはルールに沿って自動で作品が入り、タイトルの追加や進捗の変化に合わせて更新されます。",
+    "liveHint": "このライブラリはルールに沿って自動で更新されます。",
     "name": "名前",
     "namePlaceholder": "未読の SF、短めのオーディオブック…",
     "matchSentence": "これらのルールの{choice}に一致する作品を含める",
@@ -25,7 +25,7 @@
     "limit": "最大作品数",
     "noLimit": "上限なし",
     "perSeries": "シリーズごとに 1 作品",
-    "previewHint": "ライブラリを確認中…",
+    "previewHint": "タイトルを確認中…",
     "matches": {
       "other": "{count}作品が一致"
     },
@@ -40,7 +40,7 @@
       "publisher": "出版社",
       "language": "言語",
       "format": "形式",
-      "library": "ライブラリ",
+      "library": "メディアフォルダ",
       "rating": "自分の評価",
       "durationHours": "長さ",
       "pages": "ページ数",
@@ -48,7 +48,7 @@
       "addedWithinDays": "追加日",
       "readWithinDays": "最後に開いた日",
       "companion": "リンクされた版",
-      "inList": "リスト"
+      "inList": "マイライブラリ"
     },
     "ops": {
       "is": "等しい",
@@ -143,20 +143,20 @@
   },
   "podcasts": {
     "title": "ポッドキャスト",
-    "intro": "フィードのアドレスで番組をフォローします。新しいエピソードはポッドキャストライブラリに自動でダウンロードされます。",
+    "intro": "フィードのアドレスで番組をフォローします。新しいエピソードはポッドキャストフォルダに自動でダウンロードされます。",
     "manage": "ポッドキャストを管理",
     "url": "フィードのアドレス",
     "urlPlaceholder": "https://example.com/feed.xml",
-    "library": "ライブラリ",
+    "library": "メディアフォルダ",
     "follow": "フォロー",
     "initial": "最新のエピソードを今すぐダウンロード:",
-    "noLibrary": "先に 管理 → ライブラリ でポッドキャスト タイプのライブラリを追加してください。",
+    "noLibrary": "先に 管理 → メディアフォルダ でポッドキャスト タイプのメディアフォルダを追加してください。",
     "empty": "まだフォロー中のポッドキャストはありません。",
     "counts": "{total}件中{downloaded}件ダウンロード済み",
     "refresh": "新しいエピソードを確認",
     "unfollow": "フォロー解除",
     "unfollowTitle": "このポッドキャストのフォローを解除しますか？",
-    "unfollowMessage": "Plinthio は「{title}」の新しいエピソードを確認しなくなります。ダウンロード済みのエピソードはライブラリに残ります。",
+    "unfollowMessage": "Plinthio は「{title}」の新しいエピソードを確認しなくなります。ダウンロード済みのエピソードはサーバーに残ります。",
     "autoDownload": "新しいエピソードを自動でダウンロード",
     "downloadAll": "すべてダウンロード",
     "downloadAllMessage": "待機中のエピソードをすべてダウンロードしますか？フォロー時にスキップされた古いエピソードも含めることができます。",
@@ -237,10 +237,10 @@
     "export": "CSV をダウンロード",
     "chooseFile": "CSV をインポート…",
     "import": "インポート",
-    "previewSummary": "{rows}行、うちライブラリにあるもの{matched}件: 完了にする{finished}件、評価{rated}件、「Want to Read」リストへ{wantToRead}件。",
+    "previewSummary": "{rows}行、うちサーバーにあるもの{matched}件: 完了にする{finished}件、評価{rated}件、「Want to Read」リストへ{wantToRead}件。",
     "doneSummary": "インポートしました。{rows}件中{matched}件が一致: {finished}件を完了に、{rated}件を評価、{wantToRead}件を「Want to Read」に追加しました。",
     "unmatched": {
-      "other": "{count}作品はライブラリにありません"
+      "other": "{count}作品はサーバーにありません"
     }
   }
 }

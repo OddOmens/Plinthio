@@ -37,7 +37,7 @@
     }
   },
   "tags": {
-    "hint": "Kies een genre dat al in je bibliotheek staat of typ een nieuw.",
+    "hint": "Kies een genre dat al op de server staat of typ een nieuw.",
     "addGenre": "Genre toevoegen",
     "addTheme": "Thema toevoegen",
     "remove": "{name} verwijderen"

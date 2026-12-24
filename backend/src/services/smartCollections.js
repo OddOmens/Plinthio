@@ -57,7 +57,7 @@ export function validateRules(input) {
   if (input.match !== undefined && !['all', 'any'].includes(input.match)) throw new RulesError('match must be all or any');
   const raw = Array.isArray(input.conditions) ? input.conditions : [];
   if (input.conditions !== undefined && !Array.isArray(input.conditions)) throw new RulesError('conditions must be a list');
-  if (raw.length > MAX_CONDITIONS) throw new RulesError(`A smart list can have at most ${MAX_CONDITIONS} rules`);
+  if (raw.length > MAX_CONDITIONS) throw new RulesError(`A smart library can have at most ${MAX_CONDITIONS} rules`);
 
   const conditions = raw.map((c, i) => {
     const where = `Rule ${i + 1}`;

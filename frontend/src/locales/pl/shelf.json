@@ -27,10 +27,10 @@
   },
   "counts": {
     "folders": {
-      "one": "{count} folder",
-      "few": "{count} foldery",
-      "many": "{count} folderów",
-      "other": "{count} folderu"
+      "one": "{count} biblioteka",
+      "few": "{count} biblioteki",
+      "many": "{count} bibliotek",
+      "other": "{count} biblioteki"
     },
     "series": {
       "one": "{count} seria",
@@ -57,8 +57,8 @@
     "alphabeticalShort": "A–Z",
     "diskFolders": "Foldery na dysku",
     "diskFoldersShort": "Dysk",
-    "customFolders": "Własne foldery",
-    "customFoldersShort": "Własne"
+    "customFolders": "Moje biblioteki",
+    "customFoldersShort": "Biblioteki"
   },
   "group": {
     "label": "Grupuj według"
@@ -120,7 +120,7 @@
   "empty": {
     "title": "Nie znaleziono mediów",
     "noMatches": "Nic nie pasuje — spróbuj innego wyszukiwania lub wyczyść filtry",
-    "noLibrary": "Dodaj bibliotekę w Administracja → Biblioteki i przeskanuj foldery, aby zapełnić półkę",
+    "noLibrary": "Dodaj folder multimediów w Administracja → Foldery multimediów, aby zapełnić półkę",
     "goToSettings": "Przejdź do ustawień"
   },
   "loadedMore": {
@@ -130,29 +130,30 @@
     "other": "Wczytano {count} tytułu · kolejne wczytają się podczas przewijania"
   },
   "customFolders": {
-    "heading": "Własne foldery w aplikacji",
-    "newPlaceholder": "Nazwa nowego folderu...",
+    "heading": "Moje biblioteki",
+    "newPlaceholder": "Nazwa biblioteki",
     "catchAll": "Pozostałe",
-    "delete": "Usuń folder",
-    "empty": "Ten folder jest pusty. Kliknij trzy kropki ({dots}) przy dowolnym tytule, aby go tu dodać."
+    "delete": "Usuń bibliotekę",
+    "empty": "Ta biblioteka jest pusta. Użyj trzech kropek ({dots}) przy dowolnym tytule, aby go tu dodać.",
+    "notInAny": "Poza bibliotekami"
   },
   "deleteFolder": {
-    "title": "Usuń własny folder",
-    "message": "Na pewno usunąć folder „{name}”? Pozycje w nim nie zostaną usunięte z półki.",
-    "confirm": "Usuń folder"
+    "title": "Usunąć bibliotekę?",
+    "message": "Biblioteka „{name}” zostanie usunięta. Tytuły z niej zostaną na półce.",
+    "confirm": "Usuń bibliotekę"
   },
   "errors": {
-    "createFolder": "Nie udało się utworzyć folderu",
-    "deleteFolder": "Nie udało się usunąć folderu",
+    "createFolder": "Nie udało się utworzyć biblioteki.",
+    "deleteFolder": "Nie udało się usunąć biblioteki.",
     "removeItem": "Nie udało się usunąć pozycji",
-    "updateFolder": "Nie udało się zaktualizować folderu",
-    "load": "Nie udało się wczytać twojej biblioteki."
+    "updateFolder": "Nie udało się zaktualizować biblioteki.",
+    "load": "Nie udało się wczytać twojej półki."
   },
   "rootFolder": "Katalog główny",
   "series": {
     "ariaLabel": "{name} — {units}",
-    "removeFromThisFolder": "Usuń {name} z tego folderu",
-    "removeFromFolder": "Usuń z folderu",
+    "removeFromThisFolder": "Usuń {name} z tej biblioteki",
+    "removeFromFolder": "Usuń z biblioteki",
     "caughtUp": "Na bieżąco",
     "skipped": "Pominięte: {count}",
     "doneCount": "Ukończono {count}/{total}"
@@ -164,8 +165,8 @@
     "optionsFor": "Opcje: {title}",
     "markInProgress": "Oznacz jako w toku",
     "markFinished": "Oznacz jako ukończone",
-    "addToFolder": "Dodaj do folderu...",
-    "removeFromFolder": "Usuń z folderu",
+    "addToFolder": "Dodaj do biblioteki…",
+    "removeFromFolder": "Usuń z biblioteki",
     "bookmarks": "Zakładki i notatki...",
     "removeDownload": "Usuń pobrany plik",
     "cancelDownload": "Anuluj pobieranie",
@@ -183,30 +184,30 @@
     "durationMinutes": "{minutes} min"
   },
   "folderModal": {
-    "title": "Dodaj do folderu lub listy",
-    "loading": "Wczytywanie folderów...",
-    "loadFailed": "Nie udało się wczytać twoich folderów.",
-    "empty": "Nie utworzono jeszcze własnych folderów. Utwórz jeden poniżej, aby uporządkować swoje media!",
-    "newFolder": "Nowy własny folder",
-    "placeholder": "np. Ulubione, Na dobranoc...",
+    "title": "Dodaj do biblioteki",
+    "loading": "Wczytywanie twoich bibliotek…",
+    "loadFailed": "Nie udało się wczytać twoich bibliotek.",
+    "empty": "Nie masz jeszcze bibliotek. Utwórz pierwszą poniżej.",
+    "newFolder": "Nowa biblioteka",
+    "placeholder": "np. Ulubione, Na randkę",
     "adding": "Dodawanie..."
   },
   "hiding": {
     "series": {
       "confirmTitle": "Ukryć {name}?",
-      "confirmMessage": "Wszystko z {name} zniknie z twoich półek, wyszukiwania i aplikacji, we wszystkich bibliotekach, także tytuły dodane później. Zmienia się tylko twoje konto; przywrócisz to w Ustawienia → Ukryte."
+      "confirmMessage": "Wszystko z {name} zniknie z twoich półek, wyszukiwania i aplikacji, we wszystkich folderach multimediów, także tytuły dodane później. Zmienia się tylko twoje konto; przywrócisz to w Ustawienia → Ukryte."
     },
     "author": {
       "confirmTitle": "Ukryć wszystko autorstwa {name}?",
-      "confirmMessage": "Każdy tytuł autorstwa {name} zniknie z twoich półek, wyszukiwania i aplikacji, we wszystkich bibliotekach, także tytuły dodane później. Zmienia się tylko twoje konto; przywrócisz to w Ustawienia → Ukryte."
+      "confirmMessage": "Każdy tytuł autorstwa {name} zniknie z twoich półek, wyszukiwania i aplikacji, we wszystkich folderach multimediów, także tytuły dodane później. Zmienia się tylko twoje konto; przywrócisz to w Ustawienia → Ukryte."
     },
     "confirm": "Ukryj",
     "failed": "Nie udało się tego ukryć. Spróbuj ponownie."
   },
   "scope": {
-    "library": "Biblioteka",
-    "collection": "Kolekcja",
+    "library": "Folder multimediów",
+    "collection": "Biblioteka",
     "remove": "Przestań pokazywać tylko {name}",
-    "collectionMissing": "Ta kolekcja już nie istnieje albo nie ma w niej nic, co możesz zobaczyć."
+    "collectionMissing": "Ta biblioteka już nie istnieje albo nie ma w niej nic, co możesz zobaczyć."
   }
 }

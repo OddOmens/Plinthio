@@ -8,7 +8,7 @@
     "appearance": "Appearance",
     "admin": "Admin Account",
     "media": "Media Types",
-    "libraries": "Libraries",
+    "libraries": "Media folders",
     "household": "Household",
     "access": "Access",
     "review": "Review & Finish"
@@ -26,7 +26,7 @@
   },
   "admin": {
     "title": "Your admin account",
-    "text": "This account manages libraries, settings and who can use the server.",
+    "text": "This account manages media folders, settings and who can use the server.",
     "passwordHint": "At least 8 characters. Longer is better, especially if you'll open Plinthio to the internet.",
     "confirmPassword": "Confirm password"
   },
@@ -49,8 +49,8 @@
     "empty": "No folders yet.",
     "dockerHint": "In Docker, your media is under {path}.",
     "appHint": "Pick any folder on this computer, for example {path}.",
-    "addNow": "+ Add a library folder now",
-    "name": "Library name",
+    "addNow": "+ Add a media folder now",
+    "name": "Name",
     "namePlaceholder": "e.g. My Audiobooks",
     "type": "Type",
     "path": "Folder path (on the host or in the container)",
@@ -131,7 +131,7 @@
       "adminUsername": "Admin username",
       "themeAccent": "Theme & accent",
       "media": "Media",
-      "libraries": "Libraries",
+      "libraries": "Media folders",
       "otherAccounts": "Other accounts",
       "parties": "Watch parties",
       "access": "Access"

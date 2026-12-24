@@ -218,7 +218,7 @@
     "titles": "Titels",
     "people": "Mensen",
     "lastPlayed": "Laatst afgespeeld",
-    "notInLibrary": "Niet meer in de bibliotheek",
+    "notInLibrary": "Niet meer op de server",
     "empty": "Niets gevonden in deze periode.",
     "showing": "{from}–{to} van {total}"
   },

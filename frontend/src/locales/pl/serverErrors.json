@@ -145,27 +145,27 @@
       "fix": "W Ustawienia → Synchronizacja i historia → Kobo dodaj urządzenie ponownie i skopiuj jego nowy adres do ustawienia `api_endpoint` w Kobo."
     },
     "P200": {
-      "title": "Nie znaleziono folderu biblioteki",
-      "message": "Nie znaleziono folderu biblioteki",
-      "meaning": "Folder, na który wskazuje biblioteka, nie istnieje na serwerze (ani w kontenerze).",
-      "fix": "W Dockerze twoje multimedia są zamontowane w /media, więc ścieżki bibliotek wyglądają jak /media/Movies. Sprawdź, czy MEDIA_DIR w docker/.env wskazuje właściwy folder na hoście."
+      "title": "Nie znaleziono folderu multimediów",
+      "message": "Nie znaleziono folderu multimediów",
+      "meaning": "Ścieżka folderu multimediów nie istnieje na serwerze (ani w kontenerze).",
+      "fix": "W Dockerze twoje multimedia są zamontowane w /media, więc ścieżki folderów multimediów wyglądają jak /media/Movies. Sprawdź, czy MEDIA_DIR w docker/.env wskazuje właściwy folder na hoście."
     },
     "P201": {
-      "title": "Nie można odczytać folderu biblioteki (błąd I/O)",
-      "message": "Nie udało się odczytać folderu z multimediami (błąd I/O)",
+      "title": "Nie można odczytać folderu multimediów (błąd I/O)",
+      "message": "Nie udało się odczytać folderu multimediów (błąd I/O)",
       "meaning": "Odczyt folderu zakończył się błędem EIO. Prawie zawsze oznacza to, że dysk się odłączył albo został ponownie zamontowany i zostało po nim nieaktualne montowanie. Ponownie zamontowany dysk USB może pojawić się pod nową ścieżką, np. /media/you/Drive1.",
       "fix": "Sprawdź, czy dysk jest podłączony i zamontowany (`mount | grep media`). Ustaw MEDIA_DIR na jego aktualną ścieżkę montowania i utwórz kontener od nowa. Montowanie dysku po UUID w /etc/fstab sprawia, że ścieżka się nie zmienia."
     },
     "P202": {
-      "title": "Brak dostępu do folderu biblioteki",
+      "title": "Brak dostępu do folderu multimediów",
       "message": "Serwer nie ma uprawnień do odczytu tego folderu",
       "meaning": "Folder istnieje, ale proces Plinthio nie może go odczytać (EACCES).",
-      "fix": "Nadaj użytkownikowi kontenera prawo odczytu folderu z multimediami, np. przez `chmod -R o+rX` na folderze hosta albo dopasowanie PUID/PGID."
+      "fix": "Nadaj użytkownikowi kontenera prawo odczytu folderu multimediów, np. przez `chmod -R o+rX` na folderze hosta albo dopasowanie PUID/PGID."
     },
     "P203": {
       "title": "To nie jest folder",
       "message": "Ta ścieżka nie jest folderem",
-      "meaning": "Ścieżka biblioteki wskazuje plik zamiast katalogu.",
+      "meaning": "Ścieżka folderu multimediów wskazuje plik zamiast katalogu.",
       "fix": "Wybierz folder, w którym są twoje multimedia."
     },
     "P204": {
@@ -182,21 +182,21 @@
     },
     "P206": {
       "title": "Podcast jest już obserwowany",
-      "message": "Ta biblioteka już obserwuje ten podcast",
-      "meaning": "Adres kanału jest już w tej bibliotece podcastów.",
-      "fix": "Zamiast tego otwórz podcast w bibliotece. Aby zacząć od nowa, najpierw przestań go obserwować."
+      "message": "Ten folder multimediów już obserwuje ten podcast",
+      "meaning": "Adres kanału jest już w tym folderze podcastów.",
+      "fix": "Zamiast tego otwórz podcast ze swojej półki. Aby zacząć od nowa, najpierw przestań go obserwować."
     },
     "P300": {
       "title": "Nie znaleziono multimediów",
       "message": "Nie znaleziono multimediów",
       "meaning": "Nie ma elementu o tym id albo jest on ukryty przed tym kontem przez administratora lub kontrolę rodzicielską.",
-      "fix": "Odśwież bibliotekę. Ponowne skanowanie mogło zastąpić ten element."
+      "fix": "Odśwież stronę. Ponowne skanowanie mogło zastąpić ten element."
     },
     "P301": {
       "title": "Brak pliku multimediów",
       "message": "Brak pliku multimediów na dysku",
-      "meaning": "Element jest w bibliotece, ale jego pliku już nie ma. Plik przeniesiono, zmieniono mu nazwę lub go usunięto albo dysk nie jest zamontowany.",
-      "fix": "Sprawdź, czy dysk jest zamontowany, a potem ponownie przeskanuj bibliotekę."
+      "meaning": "Element jest na serwerze, ale jego pliku już nie ma. Plik przeniesiono, zmieniono mu nazwę lub go usunięto albo dysk nie jest zamontowany.",
+      "fix": "Sprawdź, czy dysk jest zamontowany, a potem ponownie przeskanuj folder multimediów."
     },
     "P302": {
       "title": "Nie można odczytać pliku multimediów",
@@ -310,7 +310,7 @@
       "title": "Limit żądań u dostawcy",
       "message": "Dostawca metadanych ogranicza żądania z tego serwera. Odczekaj chwilę i spróbuj ponownie.",
       "meaning": "Dostawca odrzuca żądania, bo wysłano ich za dużo.",
-      "fix": "Odczekaj minutę. Może to wywołać hurtowe dopasowywanie dużych bibliotek."
+      "fix": "Odczekaj minutę. Może to wywołać hurtowe dopasowywanie wielu tytułów."
     },
     "P403": {
       "title": "Dostawca jest nieosiągalny",
@@ -343,21 +343,21 @@
       "fix": "Wczytaj tytuł ponownie, aby zobaczyć aktualne szczegóły, a potem wprowadź zmianę jeszcze raz."
     },
     "P500": {
-      "title": "Nie znaleziono listy",
-      "message": "Nie znaleziono listy",
-      "meaning": "Lista lub folder nie istnieje albo należy do kogoś innego.",
-      "fix": "Odśwież stronę Listy."
+      "title": "Nie znaleziono biblioteki",
+      "message": "Ta biblioteka już nie istnieje",
+      "meaning": "Biblioteka nie istnieje albo należy do kogoś innego.",
+      "fix": "Odśwież stronę Biblioteki."
     },
     "P501": {
-      "title": "Ten rodzaj tytułu nie pasuje do listy",
-      "message": "Tytuł tego rodzaju nie może trafić na tę listę",
-      "meaning": "Każda lista ma jedną kategorię: Filmy, Seriale, Anime, Czytanie lub Słuchanie.",
-      "fix": "Dodaj go do listy z pasującej kategorii."
+      "title": "Zły rodzaj tytułu dla tej biblioteki",
+      "message": "Ten rodzaj tytułu nie pasuje do tej biblioteki",
+      "meaning": "Biblioteka utworzona w kategorii Filmy, Seriale, Anime, Czytanie lub Słuchanie przyjmuje tylko taki rodzaj tytułów.",
+      "fix": "Dodaj go do biblioteki z pasującej kategorii albo do biblioteki mieszanej."
     },
     "P502": {
-      "title": "Już na liście",
-      "message": "Ten tytuł jest już na tej liście",
-      "meaning": "Tytuł został już wcześniej dodany do tej listy.",
+      "title": "Już w tej bibliotece",
+      "message": "Ten tytuł jest już w tej bibliotece",
+      "meaning": "Tytuł został wcześniej dodany do tej biblioteki.",
       "fix": "Nic nie trzeba robić."
     },
     "P503": {
@@ -367,10 +367,10 @@
       "fix": "Jej status widać na stronie Prośby."
     },
     "P504": {
-      "title": "Już w bibliotece",
-      "message": "Ten tytuł został już dodany do biblioteki",
+      "title": "Już na serwerze",
+      "message": "Ten tytuł został już dodany na serwer",
       "meaning": "Prośba o ten tytuł została przyjęta i oznaczona jako dodana.",
-      "fix": "Wyszukaj go w bibliotece."
+      "fix": "Poszukaj go na półce."
     },
     "P505": {
       "title": "Nie można już wycofać prośby",
@@ -391,8 +391,8 @@
       "fix": "Sprawdź adres i klucz API w Administracja → Funkcje → Prośby. Adres musi być osiągalny dla samego serwera Plinthio: w Dockerze `localhost` to kontener Plinthio, a nie komputer, na którym działa."
     },
     "P508": {
-      "title": "Nieprawidłowe reguły inteligentnej listy",
-      "message": "Reguły inteligentnej listy są nieprawidłowe",
+      "title": "Nieprawidłowe reguły inteligentnej biblioteki",
+      "message": "Reguły inteligentnej biblioteki są nieprawidłowe",
       "meaning": "Reguła wskazuje pole lub porównanie, którego Plinthio nie zna, albo ma brakującą lub spoza zakresu wartość. Komunikat mówi, która reguła.",
       "fix": "Popraw regułę wskazaną w komunikacie. Jeśli wysłała ją aplikacja webowa, odśwież stronę na wypadek, gdyby w pamięci podręcznej była stara wersja."
     },
@@ -564,23 +564,20 @@
     "keyNameIsRequired": "Nazwa klucza jest wymagana",
     "apiKeyGeneratedSuccessfully": "Wygenerowano klucz API",
     "apiKeyRevoked": "Unieważniono klucz API",
-    "libraryNotFound": "Nie znaleziono biblioteki",
-    "libraryCreatedAndScanningStarted": "Utworzono bibliotekę i rozpoczęto skanowanie",
-    "libraryDeletedSuccessfully": "Usunięto bibliotekę",
+    "libraryNotFound": "Nie znaleziono folderu multimediów",
+    "libraryCreatedAndScanningStarted": "Dodano folder multimediów i rozpoczęto skanowanie",
+    "libraryDeletedSuccessfully": "Usunięto folder multimediów",
     "markedAllVolumesAsRead": "Oznaczono wszystkie tomy jako przeczytane",
     "markedAllVolumesAsUnread": "Oznaczono wszystkie tomy jako nieprzeczytane",
     "itemHiddenFromShelf": "Ukryto element na półce",
     "itemRestoredToShelf": "Przywrócono element na półkę",
     "seriesSettingsSaved": "Zapisano ustawienia serii",
-    "folderNameIsRequired": "Nazwa folderu jest wymagana",
-    "folderCreated": "Utworzono folder",
-    "folderOrListNotFound": "Nie znaleziono folderu ani listy",
-    "folderDeleted": "Usunięto folder",
-    "itemAddedToFolder": "Dodano element do folderu",
+    "libraryNeedsAName": "Biblioteka musi mieć nazwę",
+    "libraryCreated": "Utworzono bibliotekę",
+    "libraryDeleted": "Usunięto bibliotekę",
+    "addedToLibrary": "Dodano do biblioteki",
+    "removedFromLibrary": "Usunięto z biblioteki",
     "readingOrderSaved": "Zapisano kolejność czytania",
-    "itemRemovedFromFolder": "Usunięto element z folderu",
-    "addedToList": "Dodano do listy",
-    "removedFromList": "Usunięto z listy",
     "noValidItemIds": "Brak prawidłowych id elementów",
     "progressSaved": "Zapisano postęp",
     "unknownHardwareAccelerationPreference": "Nieznane ustawienie akceleracji sprzętowej",

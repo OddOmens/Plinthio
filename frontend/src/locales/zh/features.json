@@ -2,17 +2,17 @@
   "home": {
     "showOnHome": "在首页显示",
     "onHome": "已在首页",
-    "showOnHomeHint": "在首页上以一行显示此清单",
+    "showOnHomeHint": "在首页上以一行显示此资料库",
     "seeAll": "查看全部"
   },
   "smart": {
-    "badge": "智能清单",
-    "newButton": "新建智能清单",
-    "newTitle": "新建智能清单",
-    "editTitle": "编辑智能清单",
+    "badge": "智能资料库",
+    "newButton": "新建智能资料库",
+    "newTitle": "新建智能资料库",
+    "editTitle": "编辑智能资料库",
     "editRules": "编辑规则",
-    "intro": "智能清单会根据规则自动填充，并随着你的媒体库和阅读情况变化而更新。",
-    "liveHint": "此清单会根据规则自动更新。",
+    "intro": "智能资料库会根据规则自动填充，并在有新作品加入或你的进度变化时更新。",
+    "liveHint": "此资料库会根据规则自动更新。",
     "name": "名称",
     "namePlaceholder": "未读科幻、短篇有声书…",
     "matchSentence": "包含符合以下{choice}规则的作品",
@@ -25,7 +25,7 @@
     "limit": "最多作品数",
     "noLimit": "不限",
     "perSeries": "每个系列一部作品",
-    "previewHint": "正在检查媒体库…",
+    "previewHint": "正在检查作品…",
     "matches": {
       "other": "{count}部作品符合"
     },
@@ -40,7 +40,7 @@
       "publisher": "出版社",
       "language": "语言",
       "format": "格式",
-      "library": "媒体库",
+      "library": "媒体文件夹",
       "rating": "我的评分",
       "durationHours": "时长",
       "pages": "页数",
@@ -48,7 +48,7 @@
       "addedWithinDays": "添加时间",
       "readWithinDays": "打开时间",
       "companion": "关联版本",
-      "inList": "所在清单"
+      "inList": "我的资料库"
     },
     "ops": {
       "is": "是",
@@ -143,20 +143,20 @@
   },
   "podcasts": {
     "title": "播客",
-    "intro": "通过订阅源地址关注节目。新单集会自动下载到你的播客媒体库。",
+    "intro": "通过订阅源地址关注节目。新单集会自动下载到你的播客文件夹。",
     "manage": "管理播客",
     "url": "订阅源地址",
     "urlPlaceholder": "https://example.com/feed.xml",
-    "library": "媒体库",
+    "library": "媒体文件夹",
     "follow": "关注",
     "initial": "立即下载最新单集：",
-    "noLibrary": "请先在“管理 → 媒体库”中添加一个播客类型的媒体库。",
+    "noLibrary": "请先在“管理 → 媒体文件夹”中添加一个播客类型的媒体文件夹。",
     "empty": "还没有关注任何播客。",
     "counts": "已下载 {downloaded}/{total}",
     "refresh": "检查新单集",
     "unfollow": "取消关注",
     "unfollowTitle": "取消关注此播客？",
-    "unfollowMessage": "Plinthio 将不再检查“{title}”的新单集。已下载的单集会保留在媒体库中。",
+    "unfollowMessage": "Plinthio 将不再检查“{title}”的新单集。已下载的单集会保留在服务器上。",
     "autoDownload": "自动下载新单集",
     "downloadAll": "全部下载",
     "downloadAllMessage": "下载所有仍在等待的单集？也可以包含关注节目时跳过的较早单集。",
@@ -237,10 +237,10 @@
     "export": "下载 CSV",
     "chooseFile": "导入 CSV…",
     "import": "导入",
-    "previewSummary": "共 {rows} 行，其中 {matched} 部在你的媒体库中：{finished} 部将标记为已完成，{rated} 条评分，{wantToRead} 部加入“Want to Read”清单。",
+    "previewSummary": "共 {rows} 行，其中 {matched} 部在服务器上：{finished} 部将标记为已完成，{rated} 条评分，{wantToRead} 部加入“Want to Read”清单。",
     "doneSummary": "已导入。{rows} 行中匹配了 {matched} 部：{finished} 部已标记为已完成，{rated} 部已评分，{wantToRead} 部已加入“Want to Read”。",
     "unmatched": {
-      "other": "{count} 部作品不在你的媒体库中"
+      "other": "{count} 部作品不在服务器上"
     }
   }
 }

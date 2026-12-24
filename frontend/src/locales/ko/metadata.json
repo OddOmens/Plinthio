@@ -61,7 +61,7 @@
     "title": "제목 정리 및 매칭",
     "description": "파일 이름에서 릴리스 태그를 정리하고, TMDB에서 포스터, 줄거리, 출연진, 출시일을 가져와요.",
     "filters": {
-      "allLibraries": "모든 라이브러리",
+      "allLibraries": "모든 미디어 폴더",
       "allMediaTypes": "모든 미디어 유형",
       "needsCleanup": "정리 필요",
       "searchPlaceholder": "제목·파일명으로 필터",
@@ -119,7 +119,7 @@
       "noSynopsis": "줄거리 없음",
       "noDate": "날짜 없음",
       "ignored": "무시함",
-      "ignoredByLibrary": "라이브러리 전체에서 무시 중이에요(관리 → 메타데이터 → 홈 비디오)",
+      "ignoredByLibrary": "미디어 폴더 전체에서 무시 중이에요(관리 → 메타데이터 → 홈 비디오)",
       "chosen": "선택함",
       "chosenHint": "업로드했거나 직접 고름: 스캔과 일치에서도 이 포스터를 유지합니다",
       "locked": {

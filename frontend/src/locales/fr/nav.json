@@ -1,7 +1,7 @@
 {
-  "lists": "Listes",
+  "lists": "Bibliothèques",
   "liveTv": "TV en direct",
-  "searchLibrary": "Rechercher",
+  "searchLibrary": "Rechercher un titre",
   "searchEverything": "Rechercher titres, auteurs, séries",
   "clearSearch": "Effacer la recherche",
   "openMenu": "Ouvrir le menu",
@@ -45,6 +45,6 @@
     "dismissTitle": "Masquer jusqu'à la prochaine version",
     "where": "Sur la machine qui exécute Plinthio, dans le dossier contenant votre {file} :",
     "backup": "Votre base de données est sauvegardée automatiquement dans {folder} avant le démarrage de la nouvelle version.",
-    "appHow": "Téléchargez le nouveau Plinthio Server depuis la page de la version et installez-le par-dessus celui-ci. Votre bibliothèque et vos réglages sont conservés."
+    "appHow": "Téléchargez le nouveau Plinthio Server depuis la page de la version et installez-le par-dessus celui-ci. Vos comptes, votre progression et vos réglages sont conservés."
   }
 }

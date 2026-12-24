@@ -108,6 +108,6 @@ export async function requireLibraryFile(req, res, filePath) {
   const result = await resolveLibraryFile(filePath);
   if (result.ok) return result.realPath;
   if (result.reason === 'missing') sendError(req, res, 'P301');
-  else sendError(req, res, 'P003', { message: 'Access denied: this file is not inside a library folder' });
+  else sendError(req, res, 'P003', { message: 'Access denied: this file is not inside a media folder' });
   return null;
 }

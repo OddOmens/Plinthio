@@ -28,7 +28,7 @@
     },
     "hidden": {
       "label": "Verborgen",
-      "desc": "Bibliotheken, reeksen, auteurs en titels die je hebt verborgen"
+      "desc": "Mediamappen, reeksen, auteurs en titels die je hebt verborgen"
     },
     "recap": {
       "label": "Statistieken",
@@ -211,8 +211,8 @@
           "desc": "De mappen op de server."
         },
         "customFolders": {
-          "label": "Eigen mappen",
-          "desc": "Je eigen mappen in de app, met Overig voor de rest."
+          "label": "Mijn bibliotheken",
+          "desc": "Je eigen bibliotheken, plus een groep voor titels die in geen ervan staan."
         }
       }
     }
@@ -220,7 +220,7 @@
   "hidden": {
     "series": {
       "title": "Verborgen reeksen",
-      "desc": "Reeksen die je hebt verborgen, in elke bibliotheek tenzij anders vermeld. Nieuwe titels erin blijven verborgen.",
+      "desc": "Reeksen die je hebt verborgen, in elke mediamap tenzij anders vermeld. Nieuwe titels erin blijven verborgen.",
       "empty": "Geen verborgen reeksen. Verberg er een via de kaart of pagina."
     },
     "authors": {
@@ -233,17 +233,17 @@
       "other": "{count} titels"
     },
     "onlyIn": "Alleen in {library}",
-    "allLibraries": "Alle bibliotheken",
+    "allLibraries": "Alle mediamappen",
     "title": "Verborgen",
     "description": "Wat je liever niet ziet. Alleen je eigen account verandert, en je kunt alles altijd terughalen.",
     "libraries": {
-      "title": "Bibliotheken",
-      "desc": "Zet een bibliotheek uit en niets daaruit verschijnt nog bij jou: niet op je planken, niet in zoekresultaten en niet in je lees- en sync-apps.",
-      "none": "Nog geen bibliotheken."
+      "title": "Mediamappen",
+      "desc": "Zet een mediamap uit en niets daaruit verschijnt nog bij jou: niet op je planken, niet in zoekresultaten en niet in je lees- en sync-apps.",
+      "none": "Nog geen mediamappen."
     },
     "kids": {
       "label": "Kindercontent",
-      "desc": "Kinderbibliotheken, en elke titel die je beheerder aan de Kindermodus heeft toegevoegd."
+      "desc": "Mediamappen voor kinderen, en elke titel die je beheerder aan de Kindermodus heeft toegevoegd."
     },
     "titles": {
       "title": "Verborgen titels",

@@ -184,7 +184,7 @@ router.post('/compat/queue', authenticateToken, requireAdmin, handle(async (req,
   }
   const db = await getDb();
   if (libraryId && !await db.get('SELECT id FROM libraries WHERE id = ?', [libraryId])) {
-    return res.status(404).json({ error: 'Library not found' });
+    return res.status(404).json({ error: 'Media folder not found' });
   }
   try {
     res.status(202).json(await queueLibrary(db, libraryId, req.user.id, itemIds));

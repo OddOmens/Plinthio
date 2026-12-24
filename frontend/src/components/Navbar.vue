@@ -17,7 +17,7 @@
         class="hidden lg:flex items-center gap-0.5 lg:gap-1 bg-muted/50 p-1 rounded-xl border border-border flex-shrink min-w-0 overflow-hidden"
       >
         <template v-for="(entry, index) in desktopEntries" :key="entry.id">
-          <!-- Lists and Live TV are places of their own, not media types, so they sit after a divider. -->
+          <!-- Libraries and Live TV are places of their own, not media types, so they sit after a divider. -->
           <span v-if="index === dividerAt && index < fitCount" class="w-px h-5 bg-border mx-1 flex-shrink-0" aria-hidden="true" />
           <button
             v-if="entry.kind === 'media'"

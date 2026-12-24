@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Dokumentacja",
-    "backToLibrary": "Wróć do biblioteki",
+    "backToLibrary": "Wróć do półek",
     "serverStatus": "Stan serwera",
     "version": "Wersja {version}"
   },
@@ -54,17 +54,18 @@
       },
       "anime": {
         "title": "Anime",
-        "text": "Osobny typ biblioteki, dzięki czemu anime można filtrować, przeglądać i dopasowywać metadane niezależnie od produkcji aktorskich."
+        "text": "Osobny typ multimediów, dzięki czemu anime można filtrować, przeglądać i dopasowywać metadane niezależnie od produkcji aktorskich."
       }
     },
     "libraries": {
-      "title": "Jak działają biblioteki",
-      "what": "**Biblioteka** to folder na dysku przypisany do jednego typu multimediów (Audiobooki, Manga i komiksy, E-booki, Seriale, Filmy lub Anime). Biblioteki dodajesz w **Administracja → Biblioteki** — wskaż Plinthio folder, wybierz typ, a skanowanie zacznie się od razu. Ponowne skanowanie jest zawsze bezpieczne: porównuje stan z tym, co już zindeksowano, wykrywa po zawartości pliki o zmienionej nazwie lub przeniesione, dodaje wszystko, co nowe, i usuwa z katalogu wpisy plików, których nie ma już na dysku (nie dotykając samych plików).",
-      "deleting": "Usunięcie biblioteki z Plinthio usuwa tylko jej wpisy w katalogu (tytuły, okładki, metadane) — nigdy nie dotyka plików w twoim systemie plików. Postępy czytania i zakładki są przypisane do tożsamości plików, więc ponowne dodanie tego samego folderu i przeskanowanie go automatycznie je przywraca."
+      "title": "Jak działają foldery multimediów",
+      "what": "**Folder multimediów** to folder na dysku przypisany do jednego typu multimediów (Audiobooki, Manga i komiksy, E-booki, Seriale, Filmy lub Anime). Foldery multimediów dodajesz w **Administracja → Foldery multimediów** — wskaż Plinthio folder, wybierz typ, a skanowanie zacznie się od razu. Ponowne skanowanie jest zawsze bezpieczne: porównuje stan z tym, co już zindeksowano, wykrywa po zawartości pliki o zmienionej nazwie lub przeniesione, dodaje wszystko, co nowe, i usuwa z katalogu wpisy plików, których nie ma już na dysku (nie dotykając samych plików).",
+      "deleting": "Usunięcie folderu multimediów z Plinthio usuwa tylko jego wpisy w katalogu (tytuły, okładki, metadane) — nigdy nie dotyka plików w twoim systemie plików. Postępy czytania i zakładki są przypisane do tożsamości plików, więc ponowne dodanie tego samego folderu i przeskanowanie go automatycznie je przywraca.",
+      "personal": "Twoje własne **biblioteki** to coś innego: zbiory takie jak „Filmy na maraton” czy „Seriale na randkę”, które każdy sam tworzy, zmienia ich nazwę i usuwa w sekcji **Biblioteki**. Nikt inny ich nie widzi i nigdy nie zmieniają folderów multimediów."
     },
     "storage": {
       "title": "Układ przechowywania w Dockerze",
-      "text": "Plinthio dzieli dane na konfigurację, bazę metadanych i zamontowane foldery multimediów tylko do odczytu. Aby zachować stan serwera (użytkowników, postępy, zakładki, własne foldery, ustawienia), wystarczy tworzyć kopie zapasowe ścieżek w {path} — twoje pliki multimedialne są tam, gdzie je zamontujesz, i nigdy nie są modyfikowane.",
+      "text": "Plinthio dzieli dane na konfigurację, bazę metadanych i zamontowane foldery multimediów tylko do odczytu. Aby zachować stan serwera (użytkowników, postępy, zakładki, własne biblioteki, ustawienia), wystarczy tworzyć kopie zapasowe ścieżek w {path} — twoje pliki multimedialne są tam, gdzie je zamontujesz, i nigdy nie są modyfikowane.",
       "paths": {
         "database": "Baza danych SQLite w trybie WAL",
         "backups": "Migawki bazy danych: według harmonogramu, ręczne i sprzed aktualizacji",
@@ -80,7 +81,7 @@
       "title": "Wymagania i pierwsza konfiguracja",
       "docker": "Docker (lub Docker Compose) to obsługiwany sposób uruchamiania Plinthio — zob. {file} w repozytorium.",
       "firstLaunch": "Przy pierwszym uruchomieniu, gdy nie ma jeszcze konta administratora, wejście na serwer przekierowuje do jednorazowego ekranu **Konfiguracji**, na którym tworzysz pierwszego administratora.",
-      "afterSetup": "Po konfiguracji zaloguj się i dodaj pierwszą bibliotekę w **Administracja → Biblioteki**, aby rozpocząć skanowanie.",
+      "afterSetup": "Po konfiguracji zaloguj się i dodaj pierwszy folder multimediów w **Administracja → Foldery multimediów**, aby rozpocząć skanowanie.",
       "noDatabase": "Zewnętrzna baza danych nie jest potrzebna — wszystko jest przechowywane w jednym pliku SQLite z włączonym dziennikiem zapisu z wyprzedzeniem (WAL), co zapewnia bezpieczny dostęp współbieżny."
     }
   },
@@ -92,7 +93,7 @@
     "booksTitle": "Książki i e-booki",
     "books": "Formaty: {epub}, {pdf}. Od razu działa z **Google Books** i **Open Library** do wyszukiwania metadanych i okładek, bez klucza API.",
     "videoTitle": "{movieIcon} Filmy, {tvIcon} seriale i {animeIcon} anime",
-    "video": "Formaty: {mp4}, {mkv}, {webm}. Strumieniowanie korzysta z żądań zakresów HTTP, co umożliwia przewijanie; treści, których przeglądarka nie odtworzy natywnie, są transkodowane w locie. Metadane i grafiki pochodzą z **TMDB (The Movie Database)**, co wymaga darmowego osobistego klucza API, który administrator ustawia raz w **Administracja → Metadane**. Bez klucza te trzy biblioteki nadal normalnie się skanują i strumieniują — po prostu nie dostaną automatycznie plakatów, opisów ani danych o obsadzie i sezonach.",
+    "video": "Formaty: {mp4}, {mkv}, {webm}. Strumieniowanie korzysta z żądań zakresów HTTP, co umożliwia przewijanie; treści, których przeglądarka nie odtworzy natywnie, są transkodowane w locie. Metadane i grafiki pochodzą z **TMDB (The Movie Database)**, co wymaga darmowego osobistego klucza API, który administrator ustawia raz w **Administracja → Metadane**. Bez klucza filmy, seriale i anime nadal normalnie się skanują i strumieniują — po prostu nie dostaną automatycznie plakatów, opisów ani danych o obsadzie i sezonach.",
     "applying": {
       "title": "Stosowanie i nadpisywanie metadanych",
       "text": "Administratorzy i redaktorzy mogą przeszukiwać zewnętrznych dostawców i zastosować dopasowanie do dowolnej pozycji albo przesłać własną okładkę bezpośrednio z widoku szczegółów pozycji. Ręczne zmiany nigdy nie są nadpisywane przez ponowne skanowanie — skanowanie uzupełnia tylko pola, które są nadal puste."
@@ -110,15 +111,15 @@
     "intro": "Każde konto na serwerze ma dokładnie jedną rolę, która określa, co może ono widzieć i zmieniać.",
     "admin": {
       "name": "Administrator",
-      "text": "Pełna kontrola: zarządzanie bibliotekami i uruchamianie skanowania, tworzenie, edytowanie i usuwanie innych użytkowników oraz resetowanie ich haseł, podgląd logów systemu na żywo i statystyk całego serwera, konfiguracja ustawień globalnych (motyw, układ nawigacji, własny CSS, klucz TMDB, kopie zapasowe bazy danych), a także wszystko, co może redaktor i widz."
+      "text": "Pełna kontrola: zarządzanie folderami multimediów i uruchamianie skanowania, tworzenie, edytowanie i usuwanie innych użytkowników oraz resetowanie ich haseł, podgląd logów systemu na żywo i statystyk całego serwera, konfiguracja ustawień globalnych (motyw, układ nawigacji, własny CSS, klucz TMDB, kopie zapasowe bazy danych), a także wszystko, co może redaktor i widz."
     },
     "editor": {
       "name": "Redaktor",
-      "text": "Wszystko, co może widz, a do tego edycja wspólnych metadanych pozycji, które widzi każdy użytkownik — tytułu, autora, serii, okładek — oraz stosowanie dopasowań z zewnętrznych źródeł metadanych. Redaktorzy nie mogą zarządzać bibliotekami, użytkownikami ani ustawieniami serwera."
+      "text": "Wszystko, co może widz, a do tego edycja wspólnych metadanych pozycji, które widzi każdy użytkownik — tytułu, autora, serii, okładek — oraz stosowanie dopasowań z zewnętrznych źródeł metadanych. Redaktorzy nie mogą zarządzać folderami multimediów, użytkownikami ani ustawieniami serwera."
     },
     "viewer": {
       "name": "Widz",
-      "text": "Może przeglądać, czytać, słuchać i oglądać. Postępy czytania, słuchania i oglądania, zakładki, ukryte pozycje i własne foldery są prywatne dla każdego konta — postępy widza nigdy nie wpływają na nikogo innego ani nie są nikomu pokazywane."
+      "text": "Może przeglądać, czytać, słuchać i oglądać. Postępy czytania, słuchania i oglądania, zakładki, ukryte pozycje i własne biblioteki są prywatne dla każdego konta — postępy widza nigdy nie wpływają na nikogo innego ani nie są nikomu pokazywane."
     },
     "manage": {
       "title": "Zarządzanie kontami (tylko administrator)",
@@ -413,7 +414,7 @@
   },
   "backups": {
     "title": "Kopie zapasowe i bezpieczeństwo danych",
-    "intro": "Wszystko, co wie Plinthio, mieści się w jednej bazie danych SQLite: konta, postępy wszystkich osób, zakładki, zakreślenia i notatki, oceny, listy, ustawienia czytnika, biblioteki i ustawienia. Plinthio samo tworzy jej kopie zapasowe i może je kopiować w drugie, wybrane przez ciebie miejsce.",
+    "intro": "Wszystko, co wie Plinthio, mieści się w jednej bazie danych SQLite: konta, postępy wszystkich osób, zakładki, zakreślenia i notatki, oceny, biblioteki, ustawienia czytnika, foldery multimediów i ustawienia. Plinthio samo tworzy jej kopie zapasowe i może je kopiować w drugie, wybrane przez ciebie miejsce.",
     "automatic": {
       "title": "Automatyczne kopie zapasowe (domyślnie włączone)",
       "where": "W **Administracja → Kopie zapasowe**:",
@@ -437,7 +438,7 @@
     },
     "notIncluded": {
       "title": "Czego nie ma w żadnej kopii",
-      "text": "Samych plików multimedialnych. Usunięcie biblioteki od razu usuwa jej dane katalogowe; świeża kopia zapasowa pozwala to cofnąć. Kroki przywracania znajdziesz w {doc}."
+      "text": "Samych plików multimedialnych. Usunięcie folderu multimediów od razu usuwa jego dane katalogowe; świeża kopia zapasowa pozwala to cofnąć. Kroki przywracania znajdziesz w {doc}."
     }
   },
   "api": {
@@ -449,7 +450,7 @@
       "scope": "Wszystkie punkty końcowe API mają limity żądań, a każde żądanie działa w zakresie użytkownika będącego właścicielem klucza — klucz API dziedziczy rolę tego użytkownika i widzi tylko to, co on."
     },
     "groups": {
-      "catalog": "Biblioteka i katalog",
+      "catalog": "Katalog",
       "streaming": "Strumieniowanie i czytanie",
       "progress": "Postępy i zakładki",
       "admin": "Administracja"
@@ -458,7 +459,7 @@
       "items": "Lista pozycji multimedialnych. Parametry zapytania: {params}.",
       "item": "Pełne szczegóły jednej pozycji, w tym metadane, powiązania z serią i autorem oraz postęp użytkownika wysyłającego żądanie.",
       "series": "Wszystkie pozycje należące do serii, w kolejności czytania lub oglądania.",
-      "hide": "Ukrywa pozycję w twoim widoku biblioteki (nie wpływa na innych użytkowników). {unhide} to cofa.",
+      "hide": "Ukrywa pozycję na twoich półkach (nie wpływa na innych użytkowników). {unhide} to cofa.",
       "audioStream": "Punkt końcowy strumienia audio obsługujący żądania zakresów HTTP 206 Partial Content i token multimediów ({token}).",
       "videoStream": "Punkt końcowy strumieniowania wideo z przewijaniem zakresami dla MP4, MKV i WebM.",
       "playbackInfo": "Informuje, czy plik wymaga transkodowania w locie, zanim klient zażąda strumienia.",
@@ -470,7 +471,7 @@
       "stats": "Sumy dla całego serwera i pełny podział według typu multimediów (miejsce, liczby, autorzy, serie). Wymaga roli administratora.",
       "updateUser": "Aktualizuje nazwę i/lub rolę użytkownika. Wymaga roli administratora.",
       "resetPassword": "Resetuje hasło innego użytkownika. Wymaga roli administratora; obecne hasło nie jest potrzebne.",
-      "scan": "Uruchamia natychmiastowe ponowne skanowanie biblioteki. Wymaga roli administratora.",
+      "scan": "Uruchamia natychmiastowe ponowne skanowanie folderu multimediów. Wymaga roli administratora.",
       "backup": "Pobiera plik kopii zapasowej bazy danych utworzony na żądanie. Wymaga roli administratora."
     }
   },
@@ -497,10 +498,10 @@
     "groups": {
       "general": "Ogólne",
       "signIn": "Logowanie i uprawnienia",
-      "libraries": "Biblioteki i skanowanie",
+      "libraries": "Foldery multimediów i skanowanie",
       "playback": "Odtwarzanie",
       "metadata": "Dostawcy metadanych",
-      "lists": "Listy i prośby",
+      "lists": "Biblioteki i prośby",
       "watchParties": "Wspólne seanse",
       "liveTv": "TV na żywo"
     }
@@ -513,8 +514,8 @@
       "text": "Otwiera zgłoszenie błędu na GitHubie z już uzupełnioną wersją Plinthio i przeglądarką. Nic nie jest wysyłane, dopóki go nie prześlesz."
     },
     "missingItems": {
-      "title": "Skanowanie biblioteki się zakończyło, ale brakuje pozycji",
-      "text": "Sprawdź **Administracja → Logi** pod kątem ostrzeżeń z tego skanowania — nieobsługiwane rozszerzenia plików i nieczytelne archiwa są pomijane i zapisywane w logach, zamiast przerywać całe skanowanie. Upewnij się, że rozszerzenie pliku pasuje do formatów oczekiwanych przez bibliotekę (zob. **Obsługiwane multimedia i metadane**)."
+      "title": "Skanowanie się zakończyło, ale brakuje pozycji",
+      "text": "Sprawdź **Administracja → Logi** pod kątem ostrzeżeń z tego skanowania — nieobsługiwane rozszerzenia plików i nieczytelne archiwa są pomijane i zapisywane w logach, zamiast przerywać całe skanowanie. Upewnij się, że rozszerzenie pliku pasuje do formatów oczekiwanych przez folder multimediów (zob. **Obsługiwane multimedia i metadane**)."
     },
     "noPosters": {
       "title": "Filmy, seriale lub anime nie mają plakatów ani opisów",
@@ -534,8 +535,8 @@
       "thermal": "**Bezpieczeństwo termiczne:** generowanie miniatur do przewijania w tle jest oddzielone od odtwarzania wideo, a programowe transkodowanie awaryjne jest ograniczone do 2 wątków, aby nie przegrzewać energooszczędnych Intel NUC i mini PC."
     },
     "deletedLibrary": {
-      "title": "Biblioteka została usunięta przez pomyłkę",
-      "text": "Twoje pliki multimedialne są nietknięte — dodaj ponownie bibliotekę wskazującą na ten sam folder i przeskanuj ją. Postępy czytania i zakładki zostaną automatycznie przypisane z powrotem po tożsamości plików. Jeśli potrzebujesz też dokładnie wcześniejszych ręcznych zmian metadanych, przywróć **kopię zapasową bazy danych**."
+      "title": "Folder multimediów został usunięty przez pomyłkę",
+      "text": "Twoje pliki multimedialne są nietknięte — dodaj ponownie ten sam folder jako folder multimediów i przeskanuj go. Postępy czytania i zakładki zostaną automatycznie przypisane z powrotem po tożsamości plików. Jeśli potrzebujesz też dokładnie wcześniejszych ręcznych zmian metadanych, przywróć **kopię zapasową bazy danych**."
     },
     "awayFromHome": {
       "title": "Nie mogę połączyć się z serwerem z telefonu poza domem",

@@ -1,12 +1,9 @@
 {
   "sections": {
     "browse": "Explorar",
-    "libraries": "Bibliotecas",
-    "lists": "Listas",
-    "collections": "Colecciones",
-    "you": "Tú"
+    "libraries": "Mis bibliotecas"
   },
-  "sidebarLabel": "Navegación de la biblioteca",
+  "sidebarLabel": "Navegación principal",
   "topbarLabel": "Tipos de contenido",
   "menu": "Menú",
   "more": "Más",
@@ -16,7 +13,7 @@
     "desc": "Elige qué muestra la barra lateral y en qué orden, y qué pestañas conserva la barra superior.",
     "adminDesc": "La navegación con la que empiezan todos. Cada persona puede configurar la suya, salvo que lo desactives.",
     "sectionsTitle": "Secciones de la barra lateral",
-    "sectionsDesc": "Se muestran en este orden en la barra lateral y en el menú del móvil. Las secciones vacías no aparecen.",
+    "sectionsDesc": "Se muestran en este orden en la barra lateral y en el menú del móvil.",
     "topbarTitle": "Pestañas de la barra superior",
     "topbarDesc": "Las pestañas que no caben pasan a Más.",
     "moveUp": "Subir {section}",
@@ -28,11 +25,38 @@
     "reset": "Usar la predeterminada",
     "loadError": "No se pudieron cargar los ajustes de navegación.",
     "sectionDescs": {
-      "browse": "Tipos de contenido, Listas y TV en vivo",
-      "libraries": "Cada biblioteca, con cuántos títulos tiene",
-      "lists": "Tus listas y listas inteligentes",
-      "collections": "Tus carpetas propias de la estantería",
-      "you": "Descargas, Solicitudes, Estadísticas y Resumen"
+      "browse": "Tipos de contenido y TV en vivo",
+      "libraries": "Las bibliotecas que creas tú, con cuántos títulos tiene cada una"
     }
+  },
+  "libraries": {
+    "new": "Nueva biblioteca",
+    "all": "Todas las bibliotecas",
+    "empty": "Aún no hay bibliotecas",
+    "emptyHint": "Crea las tuyas, como «Películas para maratón» o «Series para la cita».",
+    "actionsFor": "Opciones de {name}",
+    "rename": "Cambiar nombre",
+    "renameTitle": "Cambiar nombre de la biblioteca",
+    "showOnHome": "Mostrar en Inicio",
+    "removeFromHome": "Quitar de Inicio",
+    "delete": "Eliminar",
+    "deleteTitle": "¿Eliminar {name}?",
+    "deleteMessage": "Solo se elimina la biblioteca. Sus títulos siguen en el servidor y no se borra ningún archivo.",
+    "name": "Nombre",
+    "namePlaceholder": "Películas para maratón",
+    "kind": "Tipo de biblioteca",
+    "manual": "La llenas tú",
+    "manualDesc": "Tú eliges cada título.",
+    "smart": "Biblioteca inteligente",
+    "smartDesc": "Se llena sola con los títulos que cumplen las reglas que elijas.",
+    "smartNext": "A continuación le pondrás nombre y elegirás sus reglas.",
+    "next": "Siguiente",
+    "errors": {
+      "create": "No se pudo crear la biblioteca.",
+      "rename": "No se pudo cambiar el nombre de la biblioteca.",
+      "home": "No se pudo cambiar si aparece en Inicio.",
+      "delete": "No se pudo eliminar la biblioteca."
+    },
+    "holds": "Contiene"
   }
 }

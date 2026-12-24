@@ -61,7 +61,7 @@
     "title": "Porządkowanie tytułów i dopasowywanie",
     "description": "Usuń znaczniki wydań z nazw plików i dopasuj plakaty, opisy, obsadę i daty wydania z TMDB.",
     "filters": {
-      "allLibraries": "Wszystkie biblioteki",
+      "allLibraries": "Wszystkie foldery multimediów",
       "allMediaTypes": "Wszystkie typy mediów",
       "needsCleanup": "Do uporządkowania",
       "searchPlaceholder": "Filtruj po tytule lub nazwie pliku",
@@ -128,7 +128,7 @@
       "noSynopsis": "Brak opisu",
       "noDate": "Brak daty",
       "ignored": "Pomijane",
-      "ignoredByLibrary": "Pomijane w całej bibliotece (Administracja → Metadane → Domowe nagrania)",
+      "ignoredByLibrary": "Pomijane w całym folderze multimediów (Administracja → Metadane → Domowe nagrania)",
       "chosen": "Wybrany",
       "chosenHint": "Przesłany lub wybrany ręcznie: skanowanie i dopasowania zachowują ten plakat",
       "locked": {

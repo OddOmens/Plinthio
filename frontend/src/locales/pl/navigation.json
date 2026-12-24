@@ -1,12 +1,9 @@
 {
   "sections": {
     "browse": "Przeglądaj",
-    "libraries": "Biblioteki",
-    "lists": "Listy",
-    "collections": "Kolekcje",
-    "you": "Ty"
+    "libraries": "Moje biblioteki"
   },
-  "sidebarLabel": "Nawigacja biblioteki",
+  "sidebarLabel": "Nawigacja główna",
   "topbarLabel": "Rodzaje mediów",
   "menu": "Menu",
   "more": "Więcej",
@@ -16,7 +13,7 @@
     "desc": "Wybierz, co i w jakiej kolejności pokazuje pasek boczny oraz które karty zostają na górnym pasku.",
     "adminDesc": "Nawigacja, od której wszyscy zaczynają. Każdy może ustawić własną, chyba że to wyłączysz.",
     "sectionsTitle": "Sekcje paska bocznego",
-    "sectionsDesc": "W tej kolejności na pasku bocznym i w menu na telefonie. Puste sekcje się nie pojawiają.",
+    "sectionsDesc": "W tej kolejności na pasku bocznym i w menu na telefonie.",
     "topbarTitle": "Karty górnego paska",
     "topbarDesc": "Karty, które się nie mieszczą, trafiają do „Więcej”.",
     "moveUp": "Przesuń w górę: {section}",
@@ -28,11 +25,38 @@
     "reset": "Użyj domyślnej",
     "loadError": "Nie udało się wczytać ustawień nawigacji.",
     "sectionDescs": {
-      "browse": "Rodzaje mediów, Listy i TV na żywo",
-      "libraries": "Każda biblioteka z liczbą tytułów",
-      "lists": "Twoje listy i inteligentne listy",
-      "collections": "Twoje własne foldery na półce",
-      "you": "Pobrane, Prośby, Statystyki i Podsumowanie"
+      "browse": "Rodzaje mediów i TV na żywo",
+      "libraries": "Biblioteki, które tworzysz sam, z liczbą tytułów w każdej"
     }
+  },
+  "libraries": {
+    "new": "Nowa biblioteka",
+    "all": "Wszystkie biblioteki",
+    "empty": "Nie masz jeszcze bibliotek",
+    "emptyHint": "Utwórz własne, np. „Filmy na maraton” albo „Seriale na randkę”.",
+    "actionsFor": "Opcje: {name}",
+    "rename": "Zmień nazwę",
+    "renameTitle": "Zmień nazwę biblioteki",
+    "showOnHome": "Pokaż na stronie głównej",
+    "removeFromHome": "Usuń ze strony głównej",
+    "delete": "Usuń",
+    "deleteTitle": "Usunąć {name}?",
+    "deleteMessage": "Znika tylko biblioteka. Tytuły z niej zostają na serwerze i żadne pliki nie są usuwane.",
+    "name": "Nazwa",
+    "namePlaceholder": "Filmy na maraton",
+    "kind": "Rodzaj biblioteki",
+    "manual": "Wypełniasz sam",
+    "manualDesc": "Każdy tytuł wybierasz sam.",
+    "smart": "Inteligentna biblioteka",
+    "smartDesc": "Sama wypełnia się tytułami pasującymi do wybranych reguł.",
+    "smartNext": "Następnie nadasz jej nazwę i wybierzesz reguły.",
+    "next": "Dalej",
+    "errors": {
+      "create": "Nie udało się utworzyć biblioteki.",
+      "rename": "Nie udało się zmienić nazwy biblioteki.",
+      "home": "Nie udało się zmienić, czy jest na stronie głównej.",
+      "delete": "Nie udało się usunąć biblioteki."
+    },
+    "holds": "Zawiera"
   }
 }

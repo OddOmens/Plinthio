@@ -1,6 +1,6 @@
 {
   "title": "Prośby",
-  "intro": "Poproś o filmy, seriale, anime, książki i audiobooki, których jeszcze nie ma w bibliotece.",
+  "intro": "Poproś o filmy, seriale, anime, książki i audiobooki, których jeszcze nie ma na serwerze.",
   "newRequest": "Nowa prośba",
   "request": "Poproś",
   "mine": "Moje prośby",
@@ -9,7 +9,7 @@
   "allStatuses": "Wszystkie statusy",
   "emptyReview": "Brak próśb do rozpatrzenia",
   "emptyMine": "Nie masz jeszcze żadnych próśb",
-  "emptyMineHint": "Wyszukaj powyżej albo użyj przycisku Poproś przy tytule na jednej z twoich list.",
+  "emptyMineHint": "Wyszukaj powyżej albo użyj przycisku Poproś przy tytule w jednej z twoich bibliotek.",
   "requestedBy": "Od: {name}",
   "deletedUser": "usunięty użytkownik",
   "quotedNote": "„{note}”",
@@ -68,6 +68,6 @@
   },
   "auto": {
     "accepted": "Przyjęta automatycznie",
-    "added": "Oznaczona jako dodana, gdy tytuł trafił do biblioteki"
+    "added": "Oznaczona jako dodana, gdy tytuł trafił na serwer"
   }
 }

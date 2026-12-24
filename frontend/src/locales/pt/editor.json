@@ -37,7 +37,7 @@
     }
   },
   "tags": {
-    "hint": "Escolha um gênero que já está na sua biblioteca ou digite um novo.",
+    "hint": "Escolha um gênero que já está no servidor ou digite um novo.",
     "addGenre": "Adicionar um gênero",
     "addTheme": "Adicionar um tema",
     "remove": "Remover {name}"

@@ -14,11 +14,11 @@
   },
   "cards": {
     "surface": "Surface colours",
-    "cardStyle": "Library card style",
+    "cardStyle": "Shelf card style",
     "navigation": "Sidebar and top bar",
     "totals": "Your totals",
     "version": "Version and updates",
-    "libraryFolders": "Library folders",
+    "libraryFolders": "Media folders",
     "metadataEditor": "Edit and match titles",
     "accounts": "Accounts and roles"
   }
