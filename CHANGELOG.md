@@ -9,6 +9,8 @@ the admin update banner. Add entries under **Unreleased** as you go.
 
 ## [Unreleased]
 
+## [1.17.0] - 2026-12-24
+
 ### Added
 - **A new editor for titles and series.** Editing details opens a larger editor with tabs for details, people, description, tags, artwork and identifying a title from a provider. It loads the current details before anything can be changed, saves only what you changed, and stays open showing "Saved". Choosing a match shows the current and incoming details side by side, so you pick which fields to take. Posters you upload, paste or pick are previewed and written when you save. Each episode or volume has its own **Edit details**, and Admin → Metadata can edit several selected titles at once. See [Editing details](docs/libraries.md#editing-details).
 - **Edits stay put.** Every field someone saves is locked, so scans, automatic matching, title cleanup, Calibre edits and film collections leave it alone, and an uploaded or chosen poster is never replaced automatically. Each field shows a lock you can open again. If someone else saved the same title after you opened it, Plinthio says so and lets you reload instead of overwriting their change.
