@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import AdmZip from 'adm-zip';
 import sqlite3 from 'sqlite3';
 import { open } from 'sqlite';
@@ -19,7 +20,7 @@ const { readUploads, sourceList } = await import('../src/services/import/index.j
 
 after(() => fs.rmSync(scratch, { recursive: true, force: true }));
 
-const FIXTURES = path.join(path.dirname(new URL(import.meta.url).pathname), 'fixtures/import/calibre');
+const FIXTURES = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures/import/calibre');
 const OPENING = 'It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.';
 
 let made = 0;

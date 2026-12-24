@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import AdmZip from 'adm-zip';
 import { startTestServer, setupAdmin } from './helpers/server.js';
 import { insertRows, call, openDb } from './helpers/rows.js';
@@ -21,7 +22,7 @@ const { reconcile } = await import('../src/services/import/reconcile.js');
 
 after(() => fs.rmSync(scratch, { recursive: true, force: true }));
 
-const FIXTURES = path.join(path.dirname(new URL(import.meta.url).pathname), 'fixtures/import');
+const FIXTURES = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures/import');
 const fixture = (source, name) => fs.readFileSync(path.join(FIXTURES, source, name));
 const upload = (source, name) => ({ originalname: name, buffer: fixture(source, name) });
 

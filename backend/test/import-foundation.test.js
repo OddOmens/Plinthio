@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import http from 'http';
 import zlib from 'zlib';
 import AdmZip from 'adm-zip';
@@ -28,7 +29,7 @@ after(() => fs.rmSync(scratch, { recursive: true, force: true }));
 
 describe('sources', () => {
   test('every module in sources/ is one, except the helpers', () => {
-    const dir = path.join(path.dirname(new URL(import.meta.url).pathname), '../src/services/import/sources');
+    const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '../src/services/import/sources');
     const expected = fs.readdirSync(dir).filter((f) => f.endsWith('.js') && !f.startsWith('_')).map((f) => f.slice(0, -3)).sort();
     assert.deepEqual(Object.keys(SOURCES).sort(), expected);
     const bookorbit = sourceList().find((s) => s.id === 'bookorbit');

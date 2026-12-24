@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import http from 'http';
 import zlib from 'zlib';
 import { startTestServer, setupAdmin } from './helpers/server.js';
@@ -25,7 +26,7 @@ const { reconcile } = await import('../src/services/import/reconcile.js');
 
 after(() => fs.rmSync(scratch, { recursive: true, force: true }));
 
-const FIXTURES = path.join(path.dirname(new URL(import.meta.url).pathname), 'fixtures/import');
+const FIXTURES = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures/import');
 const fixture = (p) => fs.readFileSync(path.join(FIXTURES, p));
 const ANIME_GZ = zlib.gzipSync(fixture('myanimelist/animelist.xml'));
 const MANGA_XML = fixture('myanimelist/mangalist.xml');

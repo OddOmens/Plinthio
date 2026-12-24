@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import AdmZip from 'adm-zip';
 import sqlite3 from 'sqlite3';
 import { open } from 'sqlite';
@@ -20,7 +21,7 @@ const koreader = (await import('../src/services/import/sources/koreader.js')).de
 const readwise = (await import('../src/services/import/sources/readwise.js')).default;
 const { readUploads } = await import('../src/services/import/index.js');
 
-const FIXTURES = path.join(path.dirname(new URL(import.meta.url).pathname), 'fixtures/import');
+const FIXTURES = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures/import');
 const fixture = (p) => fs.readFileSync(path.join(FIXTURES, p));
 const EPUB_LUA = fixture('koreader/metadata.epub.lua');
 const PDF_LUA = fixture('koreader/metadata.pdf.lua');

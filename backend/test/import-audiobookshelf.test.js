@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import http from 'http';
 import AdmZip from 'adm-zip';
 import sqlite3 from 'sqlite3';
@@ -22,7 +23,7 @@ const { normalizeBundle } = await import('../src/services/import/model.js');
 const { buildPlan } = await import('../src/services/import/plan.js');
 const { reconcile } = await import('../src/services/import/reconcile.js');
 
-const FIXTURES = path.join(path.dirname(new URL(import.meta.url).pathname), 'fixtures/import/audiobookshelf');
+const FIXTURES = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures/import/audiobookshelf');
 const fixture = (name) => JSON.parse(fs.readFileSync(path.join(FIXTURES, name), 'utf8'));
 const KEY = 'abs-key-123';
 const ACCESS = 'jwt-access-456';
