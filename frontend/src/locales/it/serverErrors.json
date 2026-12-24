@@ -408,6 +408,24 @@
       "meaning": "Un ebook può avere un solo audiolibro abbinato, e un audiolibro un solo ebook.",
       "fix": "Scollega prima l'edizione abbinata attuale dalla pagina del titolo, poi collega quella nuova."
     },
+    "P511": {
+      "title": "File di esportazione non riconosciuto",
+      "message": "Questo file non è un export che Plinthio può importare da questa app",
+      "meaning": "Un file caricato in Impostazioni → Sync e cronologia → Importa da un'altra app non è uno degli export che Plinthio legge per l'app scelta lì, oppure è stato modificato dopo il download. La risposta indica il file.",
+      "fix": "Carica senza modifiche i file scaricati dall'altra app. Per BookOrbit: l'export delle evidenziazioni (JSON, CSV o Markdown), Export Metadata dalla vista tabella con i dati personali inclusi (CSV o JSON) e la cronologia di lettura (CSV o JSON). I passaggi sono nella guida alle app di lettura."
+    },
+    "P512": {
+      "title": "Importazione troppo grande",
+      "message": "Questi file sono troppo grandi da importare in una volta",
+      "meaning": "Un’importazione accetta fino a 6 file da massimo 16 MB ciascuno, con fino a 200.000 righe in tutto.",
+      "fix": "Importa a parti: esporta dall'altra app una libreria, una raccolta o un anno alla volta, e importa ciascun file."
+    },
+    "P513": {
+      "title": "Anteprima di importazione scaduta",
+      "message": "Questa anteprima di importazione è scaduta. Scegli di nuovo i file.",
+      "meaning": "Un’anteprima viene conservata per un giorno e si può confermare una volta. È già stata importata, annullata, sostituita da un’anteprima più recente o ha più di un giorno.",
+      "fix": "Scegli di nuovo i file per avere una nuova anteprima, poi confermala."
+    },
     "P600": {
       "title": "Le watch party sono disattivate",
       "message": "Le watch party sono disattivate su questo server",

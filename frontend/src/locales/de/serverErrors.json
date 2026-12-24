@@ -408,6 +408,24 @@
       "meaning": "Ein E-Book kann ein zugehöriges Hörbuch haben und ein Hörbuch ein E-Book.",
       "fix": "Löse zuerst auf der Seite des Titels die bestehende Verknüpfung, dann verknüpfe die neue Ausgabe."
     },
+    "P511": {
+      "title": "Exportdatei nicht erkannt",
+      "message": "Diese Datei ist kein Export, den Plinthio aus dieser App importieren kann",
+      "meaning": "Eine Datei, die unter Einstellungen → Sync & Verlauf → Aus einer anderen App importieren hochgeladen wurde, ist keiner der Exporte, die Plinthio für die dort gewählte App liest, oder sie wurde nach dem Herunterladen verändert. Die Antwort nennt die Datei.",
+      "fix": "Lade die Dateien, die die andere App herunterlädt, unverändert hoch. Für BookOrbit: den Export der Markierungen (JSON, CSV oder Markdown), Export Metadata aus der Tabellenansicht mit persönlichen Daten (CSV oder JSON) und den Leseverlauf (CSV oder JSON). Die Schritte stehen in der Anleitung zu Lese-Apps."
+    },
+    "P512": {
+      "title": "Import zu groß",
+      "message": "Diese Dateien sind zu groß, um sie auf einmal zu importieren",
+      "meaning": "Ein Import nimmt bis zu 6 Dateien mit je bis zu 16 MB und zusammen bis zu 200.000 Zeilen.",
+      "fix": "Importiere in Teilen: Exportiere in der anderen App jeweils eine Bibliothek, eine Sammlung oder ein Jahr und importiere jede Datei einzeln."
+    },
+    "P513": {
+      "title": "Importvorschau abgelaufen",
+      "message": "Diese Importvorschau ist abgelaufen. Wähle die Dateien erneut.",
+      "meaning": "Eine Vorschau wird einen Tag lang aufbewahrt und kann einmal bestätigt werden. Sie wurde schon importiert, abgebrochen, durch eine neuere Vorschau ersetzt oder ist älter als einen Tag.",
+      "fix": "Wähle die Dateien erneut, um eine neue Vorschau zu bekommen, und bestätige sie dann."
+    },
     "P600": {
       "title": "Watch-Partys sind aus",
       "message": "Watch-Partys sind auf diesem Server ausgeschaltet",

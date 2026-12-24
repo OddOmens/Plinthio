@@ -23,6 +23,7 @@
     "accounts": "Accounts en rollen"
   },
   "words": {
-    "library": "bibliotheek, bibliotheken, mijn bibliotheken"
+    "library": "bibliotheek, bibliotheken, mijn bibliotheken",
+    "importApps": "importeren, overstappen, migreren, markeringen, notities, collecties"
   }
 }

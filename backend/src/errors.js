@@ -507,6 +507,27 @@ export const ERROR_CODES = {
     meaning: 'An ebook can have one companion audiobook, and an audiobook one ebook.',
     fix: 'Unlink the current companion on the title\'s page first, then link the new one.'
   },
+  P511: {
+    status: 400,
+    title: 'Export file not recognised',
+    message: 'That file is not an export Plinthio can import from this app',
+    meaning: 'A file uploaded to Settings → Sync & history → Import from another app is not one of the exports Plinthio reads for the app chosen there, or it was changed after it was downloaded. The response names the file.',
+    fix: 'Upload the files the other app downloads, unchanged. For BookOrbit: the highlights export (JSON, CSV or Markdown), Export Metadata from the table view with personal data included (CSV or JSON), and the reading history (CSV or JSON). The steps are in the Reading apps guide.'
+  },
+  P512: {
+    status: 413,
+    title: 'Import too large',
+    message: 'Those files are too large to import at once',
+    meaning: 'An import takes up to 6 files of up to 16 MB each, with up to 200,000 rows between them.',
+    fix: 'Import in parts: export one library, collection or year at a time from the other app, and import each.'
+  },
+  P513: {
+    status: 404,
+    title: 'Import preview expired',
+    message: 'This import preview has expired. Choose the files again.',
+    meaning: 'A preview is kept for a day and can be confirmed once. It was already imported, cancelled, replaced by a newer preview, or is more than a day old.',
+    fix: 'Choose the files again to get a fresh preview, then confirm it.'
+  },
 
 
   // ── Watch parties ──────────────────────────────────────────────────────────

@@ -956,6 +956,32 @@ async function initSchema(db) {
     );
   `);
 
+  // Imports from other apps (services/import). import_runs holds a preview until it's
+  // confirmed (or a day passes); import_records is what each import brought in, so running
+  // it again adds nothing and something deleted afterwards isn't brought back.
+  await db.exec(`
+    CREATE TABLE IF NOT EXISTS import_runs (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL,
+      source TEXT NOT NULL,
+      plan TEXT NOT NULL,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+    CREATE INDEX IF NOT EXISTS idx_import_runs_user ON import_runs(user_id);
+    CREATE TABLE IF NOT EXISTS import_records (
+      user_id TEXT NOT NULL,
+      source TEXT NOT NULL,
+      record_key TEXT NOT NULL,
+      item_id TEXT,
+      imported_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      PRIMARY KEY (user_id, source, record_key),
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+  `);
+  // Previews nobody confirmed hold the files' highlights and notes: gone after a day.
+  await db.run("DELETE FROM import_runs WHERE created_at < datetime('now', '-24 hours')");
+
   const { backfillPlayHistory } = await import('../services/playHistory.js');
   await backfillPlayHistory(db);
 

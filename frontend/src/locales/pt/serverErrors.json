@@ -408,6 +408,24 @@
       "meaning": "Um e-book pode ter um audiolivro associado, e um audiolivro, um e-book.",
       "fix": "Primeiro desvincule a edição associada atual na página do título e depois vincule a nova."
     },
+    "P511": {
+      "title": "Arquivo de exportação não reconhecido",
+      "message": "Esse arquivo não é uma exportação que o Plinthio consiga importar deste app",
+      "meaning": "Um arquivo enviado em Configurações → Sincronização e histórico → Importar de outro app não é uma das exportações que o Plinthio lê para o app escolhido ali, ou foi alterado depois de baixado. A resposta informa o arquivo.",
+      "fix": "Envie sem alterações os arquivos que o outro app baixa. Para o BookOrbit: a exportação dos destaques (JSON, CSV ou Markdown), Export Metadata da visualização em tabela com os dados pessoais incluídos (CSV ou JSON) e o histórico de leitura (CSV ou JSON). Os passos estão no guia de apps de leitura."
+    },
+    "P512": {
+      "title": "Importação grande demais",
+      "message": "Esses arquivos são grandes demais para importar de uma vez",
+      "meaning": "Uma importação aceita até 6 arquivos de até 16 MB cada, com até 200.000 linhas no total.",
+      "fix": "Importe em partes: exporte do outro app uma biblioteca, uma coleção ou um ano por vez e importe cada arquivo."
+    },
+    "P513": {
+      "title": "A prévia da importação expirou",
+      "message": "Esta prévia da importação expirou. Escolha os arquivos de novo.",
+      "meaning": "Uma prévia fica guardada por um dia e pode ser confirmada uma vez. Ela já foi importada, cancelada, substituída por uma prévia mais recente ou tem mais de um dia.",
+      "fix": "Escolha os arquivos de novo para ter uma nova prévia e confirme-a."
+    },
     "P600": {
       "title": "As sessões conjuntas estão desativadas",
       "message": "As sessões conjuntas estão desativadas neste servidor",

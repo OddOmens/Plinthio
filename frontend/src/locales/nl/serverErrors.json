@@ -408,6 +408,24 @@
       "meaning": "Een e-book kan één bijbehorend luisterboek hebben, en een luisterboek één e-book.",
       "fix": "Ontkoppel eerst de huidige gekoppelde editie op de pagina van de titel en koppel daarna de nieuwe."
     },
+    "P511": {
+      "title": "Exportbestand niet herkend",
+      "message": "Dat bestand is geen export die Plinthio uit deze app kan importeren",
+      "meaning": "Een bestand dat is geüpload bij Instellingen → Sync en geschiedenis → Importeren uit een andere app is geen van de exports die Plinthio leest voor de daar gekozen app, of het is na het downloaden veranderd. Het antwoord noemt het bestand.",
+      "fix": "Upload de bestanden die de andere app downloadt, ongewijzigd. Voor BookOrbit: de export van markeringen (JSON, CSV of Markdown), Export Metadata uit de tabelweergave met persoonlijke gegevens (CSV of JSON) en de leesgeschiedenis (CSV of JSON). De stappen staan in de handleiding voor lees-apps."
+    },
+    "P512": {
+      "title": "Import te groot",
+      "message": "Die bestanden zijn te groot om in één keer te importeren",
+      "meaning": "Een import neemt tot 6 bestanden van elk maximaal 16 MB, met samen tot 200.000 regels.",
+      "fix": "Importeer in delen: exporteer in de andere app telkens één bibliotheek, collectie of jaar, en importeer elk bestand."
+    },
+    "P513": {
+      "title": "Importvoorbeeld verlopen",
+      "message": "Dit importvoorbeeld is verlopen. Kies de bestanden opnieuw.",
+      "meaning": "Een voorbeeld blijft een dag bewaard en kan één keer worden bevestigd. Het is al geïmporteerd, geannuleerd, vervangen door een nieuwer voorbeeld of ouder dan een dag.",
+      "fix": "Kies de bestanden opnieuw voor een nieuw voorbeeld en bevestig dat."
+    },
     "P600": {
       "title": "Watchparty's staan uit",
       "message": "Watchparty's staan uit op deze server",

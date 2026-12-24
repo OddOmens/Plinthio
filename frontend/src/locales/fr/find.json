@@ -23,6 +23,7 @@
     "accounts": "Comptes et rôles"
   },
   "words": {
-    "library": "bibliothèque, bibliothèques, mes bibliothèques"
+    "library": "bibliothèque, bibliothèques, mes bibliothèques",
+    "importApps": "importer, migrer, changer, surlignages, notes, collections"
   }
 }

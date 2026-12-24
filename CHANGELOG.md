@@ -9,6 +9,9 @@ the admin update banner. Add entries under **Unreleased** as you go.
 
 ## [Unreleased]
 
+### Added
+- **Import from another reading server.** Settings → Sync & history → **Import from another app** brings over your highlights and notes, finished books with the date of every read, reading progress, ratings, want-to-read books and collections from the files another reading server exports. A preview shows what will be added, what's already here and what has no match before anything is saved. Highlights are placed at the same passage in your EPUB, so they show in the reader straight away. Importing again adds nothing twice. Nothing is removed, and your own ratings and progress that is further along are kept. See [Reading apps](docs/sync-apps.md).
+
 ### Changed
 - **Libraries are yours.** Libraries are now the collections each person makes, like "Movies to binge" or "Date night shows": make one with **+** in the side bar or on the Libraries page, choose whether it holds one kind of title or any kind, and rename, delete or show it on Home from its menu. A title's page has **Add to library**. The folders an admin adds are now called **media folders** everywhere, and the side bar's "You" section is gone. See [Libraries](docs/together.md#libraries).
 - **Lists, smart lists and folders are one feature: libraries.** One Libraries page shows them all, with filters for each kind of media and a search. Every library opens in the same view, and one **Add to library** picker (on cards and title pages) replaces the separate list and folder buttons. A library can mix movies, shows and books, keep its own order and hold titles that aren't on the server yet. Existing lists and folders keep their titles and order.

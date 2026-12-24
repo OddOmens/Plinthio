@@ -408,6 +408,24 @@
       "meaning": "E-book może mieć jeden powiązany audiobook, a audiobook jeden e-book.",
       "fix": "Najpierw odłącz obecne powiązane wydanie na stronie tytułu, a potem powiąż nowe."
     },
+    "P511": {
+      "title": "Nie rozpoznano pliku eksportu",
+      "message": "Ten plik nie jest eksportem, który Plinthio potrafi zaimportować z tej aplikacji",
+      "meaning": "Plik przesłany w Ustawienia → Synchronizacja i historia → Import z innej aplikacji nie jest żadnym z eksportów, które Plinthio czyta dla wybranej tam aplikacji, albo został zmieniony po pobraniu. Odpowiedź podaje nazwę pliku.",
+      "fix": "Prześlij bez zmian pliki pobrane z drugiej aplikacji. Dla BookOrbit: eksport zakreśleń (JSON, CSV lub Markdown), Export Metadata z widoku tabeli z danymi osobistymi (CSV lub JSON) i historię czytania (CSV lub JSON). Kroki są w przewodniku po aplikacjach do czytania."
+    },
+    "P512": {
+      "title": "Import jest za duży",
+      "message": "Te pliki są za duże, by zaimportować je naraz",
+      "meaning": "Import przyjmuje do 6 plików po maksymalnie 16 MB, łącznie do 200 000 wierszy.",
+      "fix": "Importuj w częściach: eksportuj z drugiej aplikacji po jednej bibliotece, kolekcji lub roku i importuj każdy plik osobno."
+    },
+    "P513": {
+      "title": "Podgląd importu wygasł",
+      "message": "Ten podgląd importu wygasł. Wybierz pliki jeszcze raz.",
+      "meaning": "Podgląd jest przechowywany przez jeden dzień i można go potwierdzić raz. Został już zaimportowany, anulowany, zastąpiony nowszym podglądem albo ma ponad dzień.",
+      "fix": "Wybierz pliki jeszcze raz, by dostać nowy podgląd, i potwierdź go."
+    },
     "P600": {
       "title": "Wspólne seanse są wyłączone",
       "message": "Wspólne seanse są wyłączone na tym serwerze",

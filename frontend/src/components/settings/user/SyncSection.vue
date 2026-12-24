@@ -67,6 +67,8 @@
     </div>
   </SettingsCard>
 
+  <ImportAppsCard />
+
   <SettingsCard id="sync-history" :title="$t('features.history.title')" :description="$t('features.history.description')" :icon="FileSpreadsheet">
     <div class="flex flex-col gap-3">
       <div class="flex flex-wrap gap-2">
@@ -110,6 +112,7 @@ import { useCopy } from '../../../composables/useCopy';
 import SectionHeader from '../SectionHeader.vue';
 import SettingsCard from '../SettingsCard.vue';
 import ReadingGoalCard from '../../features/ReadingGoalCard.vue';
+import ImportAppsCard from './ImportAppsCard.vue';
 
 const dialog = useDialogStore();
 const { copiedId, copy } = useCopy();

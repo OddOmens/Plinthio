@@ -408,6 +408,24 @@
       "meaning": "Un libro electrónico puede tener un audiolibro asociado, y un audiolibro, un libro electrónico.",
       "fix": "Primero desvincula la edición asociada actual en la página del título y luego vincula la nueva."
     },
+    "P511": {
+      "title": "Archivo de exportación no reconocido",
+      "message": "Ese archivo no es una exportación que Plinthio pueda importar de esta app",
+      "meaning": "Un archivo subido en Ajustes → Sincronización e historial → Importar desde otra app no es una de las exportaciones que Plinthio lee para la app elegida ahí, o se modificó después de descargarlo. La respuesta indica el archivo.",
+      "fix": "Sube sin cambios los archivos que descarga la otra app. Para BookOrbit: la exportación de subrayados (JSON, CSV o Markdown), Export Metadata desde la vista de tabla con los datos personales incluidos (CSV o JSON) y el historial de lectura (CSV o JSON). Los pasos están en la guía de apps de lectura."
+    },
+    "P512": {
+      "title": "Importación demasiado grande",
+      "message": "Esos archivos son demasiado grandes para importarlos de una vez",
+      "meaning": "Una importación admite hasta 6 archivos de hasta 16 MB cada uno, con hasta 200.000 filas entre todos.",
+      "fix": "Importa por partes: exporta desde la otra app una biblioteca, una colección o un año cada vez, e importa cada archivo."
+    },
+    "P513": {
+      "title": "La vista previa de la importación caducó",
+      "message": "Esta vista previa de la importación ha caducado. Vuelve a elegir los archivos.",
+      "meaning": "Una vista previa se guarda un día y se puede confirmar una vez. Ya se importó, se canceló, se sustituyó por una vista previa más reciente o tiene más de un día.",
+      "fix": "Vuelve a elegir los archivos para obtener una vista previa nueva y confírmala."
+    },
     "P600": {
       "title": "Las watch parties están desactivadas",
       "message": "Las watch parties están desactivadas en este servidor",

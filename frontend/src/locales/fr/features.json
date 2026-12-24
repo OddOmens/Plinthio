@@ -250,5 +250,74 @@
       "one": "{count} titre n'est pas sur le serveur",
       "other": "{count} titres ne sont pas sur le serveur"
     }
+  },
+  "importApps": {
+    "title": "Importer depuis une autre application",
+    "description": "Récupérez vos surlignages, votre historique de lecture, vos notes et vos collections depuis une autre application de lecture. Vous voyez ce qui va changer avant que quoi que ce soit soit enregistré. Rien n'est supprimé, et vos notes et une progression plus avancée restent telles quelles.",
+    "source": "Application d'origine",
+    "sources": {
+      "bookorbit": {
+        "name": "BookOrbit",
+        "desc": "Surlignages et annotations, statut et progression de lecture, notes, lectures passées et collections",
+        "steps": "Dans BookOrbit, téléchargez les fichiers voulus parmi ceux-ci, puis choisissez-les tous ici en une fois :",
+        "highlights": "Surlignages : Annotations → Export → JSON. L'onglet Highlights d'un livre n'exporte que ce livre. CSV et Markdown fonctionnent aussi, mais Markdown n'a pas de positions : ses surlignages sont placés d'après leur texte seul.",
+        "books": "Statut, progression et notes : ouvrez une bibliothèque en vue tableau, puis Export Metadata. Choisissez tous les livres correspondants, CSV ou JSON, les colonnes canoniques, et cochez Include personal data.",
+        "history": "Lectures passées avec leurs dates : Reading history → Export → CSV ou JSON, depuis le début.",
+        "collections": "Collections : ouvrez une collection en vue tableau et utilisez Export Metadata de la même façon. Chacun de ces fichiers devient une de vos bibliothèques."
+      }
+    },
+    "chooseFiles": "Choisir des fichiers",
+    "filesHint": "Jusqu'à 6 fichiers de 16 Mo chacun. Les surlignages vont sur les livres EPUB.",
+    "working": "Recherche des titres et placement des surlignages. Une grande bibliothèque peut prendre une minute.",
+    "fileKinds": {
+      "highlights": "Surlignages",
+      "books": "Détails des livres",
+      "history": "Historique de lecture"
+    },
+    "fileLine": "{file} · {kind}",
+    "kinds": {
+      "finished": "Marqués comme lus",
+      "reads": "Lectures passées",
+      "progress": "Progression de lecture",
+      "ratings": "Notes",
+      "toRead": "À lire",
+      "libraries": "Entrées de bibliothèque",
+      "highlights": "Surlignages"
+    },
+    "count": {
+      "add": "À ajouter : {count}",
+      "already": "Déjà ici : {count}",
+      "kept": "Les vôtres gardés : {count}",
+      "missing": "Sans correspondance : {count}",
+      "added": "Ajoutés : {count}"
+    },
+    "keptHint": "Les vôtres gardés : ce serveur a déjà votre note, ou une progression plus avancée ou plus récente, donc elle reste telle quelle.",
+    "highlightLimit": "{file} contient exactement 5 000 surlignages, le maximum que BookOrbit met dans un export, il en manque donc peut-être. Exportez aussi les livres les plus surlignés depuis leur onglet Highlights.",
+    "libraryName": "Nom de la bibliothèque",
+    "libraryFrom": "{file} · Titres : {count}",
+    "libraryDefault": "Collection {n}",
+    "unmatched": {
+      "one": "{count} titre sans correspondance",
+      "other": "{count} titres sans correspondance"
+    },
+    "titleBy": "{title} — {author}",
+    "withReason": "{text} ({reason})",
+    "unplaced": {
+      "one": "{count} surlignage ne peut pas être placé",
+      "other": "{count} surlignages ne peuvent pas être placés"
+    },
+    "unplacedLine": "{title} : « {text} » ({reason})",
+    "reasons": {
+      "ambiguous": "plus d’une correspondance",
+      "notEpub": "pas d'EPUB de ce livre ici",
+      "notFound": "texte introuvable dans la copie de ce serveur",
+      "noText": "une note de page sans texte",
+      "unreadable": "le fichier du livre n'a pas pu être lu",
+      "limit": "plus qu'un livre ne peut en contenir (5 000)"
+    },
+    "import": "Importer",
+    "nothing": "Rien de nouveau à importer : tout ce que contiennent ces fichiers est déjà ici ou n'a pas de correspondance sur ce serveur.",
+    "done": "Importé. Rien n'a été supprimé.",
+    "fileError": "{file} : {message}"
   }
 }

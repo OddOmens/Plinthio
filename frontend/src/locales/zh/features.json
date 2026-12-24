@@ -241,5 +241,72 @@
     "unmatched": {
       "other": "{count} 部作品不在服务器上"
     }
+  },
+  "importApps": {
+    "title": "从其他应用导入",
+    "description": "把其他阅读应用里的标注、阅读记录、评分和书单搬过来。保存前可以先看到会有哪些变化。不会删除任何内容，你的评分和更靠后的进度保持不变。",
+    "source": "从哪个应用导入",
+    "sources": {
+      "bookorbit": {
+        "name": "BookOrbit",
+        "desc": "标注和笔记、阅读状态和进度、评分、过往阅读和书单",
+        "steps": "在 BookOrbit 中下载下面任意文件，然后在这里一次选中所有文件：",
+        "highlights": "标注：Annotations → Export → JSON。书的 Highlights 标签页只导出这本书。CSV 和 Markdown 也可以，但 Markdown 不含位置，这些标注只能按文字定位。",
+        "books": "状态、进度和评分：以表格视图打开一个书库，然后选 Export Metadata。选择所有匹配的书、CSV 或 JSON、标准列，并勾选 Include personal data。",
+        "history": "带日期的过往阅读：Reading history → Export → CSV 或 JSON，选择全部时间。",
+        "collections": "书单：以表格视图打开一个书单，同样使用 Export Metadata。每个这样的文件都会成为你的一个媒体库。"
+      }
+    },
+    "chooseFiles": "选择文件",
+    "filesHint": "最多 6 个文件，每个不超过 16 MB。标注只会加到 EPUB 书上。",
+    "working": "正在匹配作品并定位标注。书库较大时可能需要一分钟。",
+    "fileKinds": {
+      "highlights": "标注",
+      "books": "图书信息",
+      "history": "阅读记录"
+    },
+    "fileLine": "{file} · {kind}",
+    "kinds": {
+      "finished": "标为读完",
+      "reads": "过往阅读",
+      "progress": "阅读进度",
+      "ratings": "评分",
+      "toRead": "想读",
+      "libraries": "媒体库条目",
+      "highlights": "标注"
+    },
+    "count": {
+      "add": "将添加：{count}",
+      "already": "已存在：{count}",
+      "kept": "保留你的：{count}",
+      "missing": "无匹配：{count}",
+      "added": "已添加：{count}"
+    },
+    "keptHint": "保留你的：这台服务器上已有你的评分，或进度更靠后、更新，所以保持不变。",
+    "highlightLimit": "{file} 正好有 5,000 条标注，这是 BookOrbit 单次导出的上限，可能有缺漏。请把标注最多的书也从各自的 Highlights 标签页导出。",
+    "libraryName": "媒体库名称",
+    "libraryFrom": "{file} · 作品：{count}",
+    "libraryDefault": "书单 {n}",
+    "unmatched": {
+      "other": "{count} 部作品未能匹配"
+    },
+    "titleBy": "{title}（{author}）",
+    "withReason": "{text}（{reason}）",
+    "unplaced": {
+      "other": "{count} 条标注无法定位"
+    },
+    "unplacedLine": "{title}：“{text}”（{reason}）",
+    "reasons": {
+      "ambiguous": "有多处匹配",
+      "notEpub": "这里没有它的 EPUB",
+      "notFound": "在这台服务器的副本中找不到这段文字",
+      "noText": "没有文字的页面笔记",
+      "unreadable": "无法读取这本书的文件",
+      "limit": "超出一本书可容纳的数量（5,000 条）"
+    },
+    "import": "导入",
+    "nothing": "没有新的可导入内容：这些文件里的内容都已存在，或在这台服务器上没有匹配。",
+    "done": "已导入。没有删除任何内容。",
+    "fileError": "{file}：{message}"
   }
 }

@@ -250,5 +250,74 @@
       "one": "{count} title isn't on the server",
       "other": "{count} titles aren't on the server"
     }
+  },
+  "importApps": {
+    "title": "Import from another app",
+    "description": "Bring your highlights, reading history, ratings and collections from another reading app. You see what will change before anything is saved. Nothing is removed, and your own ratings and progress that is further along stay as they are.",
+    "source": "App to import from",
+    "sources": {
+      "bookorbit": {
+        "name": "BookOrbit",
+        "desc": "Highlights and notes, reading status and progress, ratings, past reads and collections",
+        "steps": "In BookOrbit, download any of these files, then choose them all here at once:",
+        "highlights": "Highlights: Annotations → Export → JSON. A book's Highlights tab exports just that book. CSV and Markdown work too, but Markdown has no positions, so its highlights are placed by their text alone.",
+        "books": "Status, progress and ratings: open a library in table view, then Export Metadata. Choose all matching books, CSV or JSON, the canonical columns, and tick Include personal data.",
+        "history": "Past reads with their dates: Reading history → Export → CSV or JSON, for all time.",
+        "collections": "Collections: open a collection in table view and use Export Metadata the same way. Each of these files becomes one of your libraries."
+      }
+    },
+    "chooseFiles": "Choose files",
+    "filesHint": "Up to 6 files, 16 MB each. Highlights are added to EPUB books.",
+    "working": "Matching titles and placing highlights. A large library can take a minute.",
+    "fileKinds": {
+      "highlights": "Highlights",
+      "books": "Book details",
+      "history": "Reading history"
+    },
+    "fileLine": "{file} · {kind}",
+    "kinds": {
+      "finished": "Marked finished",
+      "reads": "Past reads",
+      "progress": "Reading progress",
+      "ratings": "Ratings",
+      "toRead": "Want to read",
+      "libraries": "Library entries",
+      "highlights": "Highlights"
+    },
+    "count": {
+      "add": "To add: {count}",
+      "already": "Already here: {count}",
+      "kept": "Kept yours: {count}",
+      "missing": "No match: {count}",
+      "added": "Added: {count}"
+    },
+    "keptHint": "Kept yours: this server already has your rating, or progress that is further along or more recent, so it stays as it is.",
+    "highlightLimit": "{file} holds exactly 5,000 highlights, the most BookOrbit puts in one export, so some may be missing. Export the books with the most highlights from their Highlights tab as well.",
+    "libraryName": "Library name",
+    "libraryFrom": "{file} · Titles: {count}",
+    "libraryDefault": "Collection {n}",
+    "unmatched": {
+      "one": "{count} title wasn't matched",
+      "other": "{count} titles weren't matched"
+    },
+    "titleBy": "{title} — {author}",
+    "withReason": "{text} ({reason})",
+    "unplaced": {
+      "one": "{count} highlight can't be placed",
+      "other": "{count} highlights can't be placed"
+    },
+    "unplacedLine": "{title}: “{text}” ({reason})",
+    "reasons": {
+      "ambiguous": "more than one match",
+      "notEpub": "no EPUB of it here",
+      "notFound": "text not found in this server's copy",
+      "noText": "a page note without text",
+      "unreadable": "the book's file couldn't be read",
+      "limit": "more than one book can hold (5,000)"
+    },
+    "import": "Import",
+    "nothing": "Nothing new to import: everything in these files is already here or has no match on this server.",
+    "done": "Imported. Nothing was removed.",
+    "fileError": "{file}: {message}"
   }
 }

@@ -408,6 +408,24 @@
       "meaning": "Un livre numérique peut avoir un seul livre audio associé, et un livre audio un seul livre numérique.",
       "fix": "Déliez d'abord l'édition associée actuelle sur la page du titre, puis liez la nouvelle."
     },
+    "P511": {
+      "title": "Fichier d'export non reconnu",
+      "message": "Ce fichier n'est pas un export que Plinthio peut importer depuis cette application",
+      "meaning": "Un fichier envoyé dans Paramètres → Synchro et historique → Importer depuis une autre application n'est pas un des exports que Plinthio lit pour l'application choisie, ou il a été modifié après le téléchargement. La réponse indique le fichier.",
+      "fix": "Envoyez tels quels les fichiers téléchargés depuis l'autre application. Pour BookOrbit : l'export des surlignages (JSON, CSV ou Markdown), Export Metadata depuis la vue tableau avec les données personnelles (CSV ou JSON) et l'historique de lecture (CSV ou JSON). Les étapes sont dans le guide des applications de lecture."
+    },
+    "P512": {
+      "title": "Import trop volumineux",
+      "message": "Ces fichiers sont trop volumineux pour être importés en une fois",
+      "meaning": "Un import accepte jusqu'à 6 fichiers de 16 Mo chacun au plus, avec 200 000 lignes au total.",
+      "fix": "Importez en plusieurs fois : exportez une bibliothèque, une collection ou une année à la fois depuis l'autre application, et importez chaque fichier."
+    },
+    "P513": {
+      "title": "Aperçu d'import expiré",
+      "message": "Cet aperçu d'import a expiré. Choisissez à nouveau les fichiers.",
+      "meaning": "Un aperçu est gardé un jour et ne peut être confirmé qu'une fois. Il a déjà été importé, annulé, remplacé par un aperçu plus récent, ou date de plus d'un jour.",
+      "fix": "Choisissez à nouveau les fichiers pour obtenir un nouvel aperçu, puis confirmez-le."
+    },
     "P600": {
       "title": "Les soirées de visionnage sont désactivées",
       "message": "Les soirées de visionnage sont désactivées sur ce serveur",

@@ -432,6 +432,24 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 **What to do:** Unlink the current companion on the title's page first, then link the new one.
 
+### P511: Export file not recognised
+
+*HTTP 400.* A file uploaded to Settings → Sync & history → Import from another app is not one of the exports Plinthio reads for the app chosen there, or it was changed after it was downloaded. The response names the file.
+
+**What to do:** Upload the files the other app downloads, unchanged. For BookOrbit: the highlights export (JSON, CSV or Markdown), Export Metadata from the table view with personal data included (CSV or JSON), and the reading history (CSV or JSON). The steps are in the Reading apps guide.
+
+### P512: Import too large
+
+*HTTP 413.* An import takes up to 6 files of up to 16 MB each, with up to 200,000 rows between them.
+
+**What to do:** Import in parts: export one library, collection or year at a time from the other app, and import each.
+
+### P513: Import preview expired
+
+*HTTP 404.* A preview is kept for a day and can be confirmed once. It was already imported, cancelled, replaced by a newer preview, or is more than a day old.
+
+**What to do:** Choose the files again to get a fresh preview, then confirm it.
+
 ## Watch parties
 
 ### P600: Watch parties are turned off

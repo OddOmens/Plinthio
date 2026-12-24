@@ -139,7 +139,67 @@ device here stops it syncing. The Kobo store isn't available on a Kobo pointed a
 - **Export:** **Download CSV** saves your books, audiobooks and manga in Goodreads' layout,
   which Goodreads, StoryGraph and Hardcover import.
 
-## Coming from BookOrbit or Komga
+## Coming from BookOrbit
+
+**Settings → Sync & history → Import from another app** brings over what you kept in
+BookOrbit: highlights and their notes, what you've finished (with the dates of each read),
+what you're reading and how far, ratings (half stars kept), your want-to-read books and
+your collections. It changes only your own account.
+
+1. In BookOrbit, download any of these. Each one is optional; bring the ones you want.
+   - **Highlights:** **Annotations** → **Export** → **JSON**. That covers every book you can
+     open; a book's **Highlights** tab exports just that book. CSV works as well. The Markdown
+     export works too, but it has no positions, so its highlights are placed by their text
+     alone.
+   - **Status, progress and ratings:** open a library in **table view**, then **Export
+     Metadata**. Choose all matching books, CSV or JSON, the **canonical** columns, and tick
+     **Include personal data** (without it the reading columns are empty). Leave file paths
+     off.
+   - **Past reads:** **Reading history** → **Export** → CSV or JSON, for all time. Each
+     completed (or skimmed) read becomes a dated finish, so last year's books count toward last
+     year.
+   - **Collections:** open a collection in table view and use **Export Metadata** the same way.
+     Each of these files becomes one of your libraries. Name it in the preview (each is shown
+     with its file's name), or rename the file to the collection's name before choosing it.
+2. In Plinthio, choose **BookOrbit**, then **Choose files** and pick all of them at once (up to
+   6 files of 16 MB each).
+3. The preview shows, for each kind, what will be added, what is already here, where your own
+   is kept, and what has no match on this server, with those titles listed. Nothing is saved
+   until you choose **Import**. A preview is kept for a day, or until you choose files again.
+
+What happens to each:
+
+| From BookOrbit | In Plinthio |
+| --- | --- |
+| Read, skimmed | Marked finished, unless you've started it again here since the last finish there. Each read's date is a finish in your history |
+| Reading, re-reading, on hold | Progress, when it's further along and more recent than yours here |
+| Want to read | The **Want to Read** list (books and comics) or **Want to Listen** (audiobooks). Titles not on the server are kept on the list to find later |
+| Rating | Your rating, unless you already rated the title here |
+| Collection | A library for any media with those titles, including ones not on the server |
+| Highlight | A highlight in the EPUB, with its note and the nearest of the reader's colours |
+| Abandoned, unread | Left alone |
+
+Titles are matched by ISBN, then by title and author, among the titles you can see (content
+limits, Kids Mode and hidden titles apply). When BookOrbit says a book was an audiobook, the
+audiobook is matched rather than the ebook. A title with more than one possible match is left
+alone and listed.
+
+Highlights are added to **EPUB** books. Each one is placed where BookOrbit's position points
+when the text there matches, which needs the same edition. Otherwise it is found by its text,
+which has to be unique in the book (or in the chapter of the same name). Highlights KOReader
+sent to BookOrbit are placed with KOReader's position. The preview lists the ones that couldn't
+be placed: page notes on comics and PDFs, text this server's copy doesn't have, or a passage
+that appears more than once.
+
+Importing again is safe: nothing is added twice, nothing is deleted or un-finished, and a
+highlight or read you delete after importing isn't brought back. BookOrbit's highlights export
+stops at 5,000 rows without saying so; the preview warns when a file has exactly that many,
+and exporting the busiest books from their Highlights tab fills the gap.
+
+Not imported yet: bookmarks, journal entries, exact positions inside a book or audiobook, and
+collections' order. BookOrbit only offers those through its API.
+
+## Coming from Komga
 
 Apps written for Komga work with Plinthio's Komga-compatible API (`/api/v1`). To bring your
 reading history from another server, export it as a Goodreads-style CSV and import it as

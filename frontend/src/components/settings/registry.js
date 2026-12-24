@@ -128,6 +128,7 @@ const userSections = [
       card('sync-goal', 'features.goal.title', ['goal', 'reading goal', 'challenge'], { params: () => ({ year: new Date().getFullYear() }) }),
       card('sync-kobo', 'features.kobo.title', ['kobo', 'e-reader', 'ereader']),
       card('sync-hardcover', 'features.hardcover.title', ['hardcover', 'reading tracker']),
+      card('sync-import', 'features.importApps.title', ['import', 'bookorbit', 'highlights', 'annotations', 'collections', 'migrate', 'move from', 'switch from'], { words: 'find.words.importApps' }),
       card('sync-history', 'features.history.title', ['csv', 'goodreads', 'storygraph', 'import', 'export'])
     ]
   }

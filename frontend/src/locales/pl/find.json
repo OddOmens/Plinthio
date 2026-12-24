@@ -25,6 +25,7 @@
     "accounts": "Konta i role"
   },
   "words": {
-    "library": "biblioteka, biblioteki, moje biblioteki"
+    "library": "biblioteka, biblioteki, moje biblioteki",
+    "importApps": "import, przeniesienie, migracja, zakreślenia, notatki, kolekcje"
   }
 }

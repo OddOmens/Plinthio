@@ -250,5 +250,74 @@
       "one": "{count} título não está no servidor",
       "other": "{count} títulos não estão no servidor"
     }
+  },
+  "importApps": {
+    "title": "Importar de outro app",
+    "description": "Traga seus destaques, histórico de leitura, avaliações e coleções de outro app de leitura. Você vê o que vai mudar antes de qualquer coisa ser salva. Nada é removido, e suas avaliações e o progresso mais adiantado ficam como estão.",
+    "source": "App de onde importar",
+    "sources": {
+      "bookorbit": {
+        "name": "BookOrbit",
+        "desc": "Destaques e notas, status e progresso de leitura, avaliações, leituras anteriores e coleções",
+        "steps": "No BookOrbit, baixe qualquer um destes arquivos e escolha todos aqui de uma vez:",
+        "highlights": "Destaques: Annotations → Export → JSON. A aba Highlights de um livro exporta só esse livro. CSV e Markdown também funcionam, mas o Markdown não tem posições, então esses destaques são posicionados só pelo texto.",
+        "books": "Status, progresso e avaliações: abra uma biblioteca na visualização em tabela e use Export Metadata. Escolha todos os livros correspondentes, CSV ou JSON, as colunas canônicas e marque Include personal data.",
+        "history": "Leituras anteriores com as datas: Reading history → Export → CSV ou JSON, de todo o período.",
+        "collections": "Coleções: abra uma coleção na visualização em tabela e use Export Metadata do mesmo jeito. Cada um desses arquivos vira uma das suas bibliotecas."
+      }
+    },
+    "chooseFiles": "Escolher arquivos",
+    "filesHint": "Até 6 arquivos de 16 MB cada. Os destaques vão para livros EPUB.",
+    "working": "Associando os títulos e posicionando os destaques. Uma biblioteca grande pode levar um minuto.",
+    "fileKinds": {
+      "highlights": "Destaques",
+      "books": "Dados dos livros",
+      "history": "Histórico de leitura"
+    },
+    "fileLine": "{file} · {kind}",
+    "kinds": {
+      "finished": "Marcados como lidos",
+      "reads": "Leituras anteriores",
+      "progress": "Progresso de leitura",
+      "ratings": "Avaliações",
+      "toRead": "Quero ler",
+      "libraries": "Itens de biblioteca",
+      "highlights": "Destaques"
+    },
+    "count": {
+      "add": "A adicionar: {count}",
+      "already": "Já estão aqui: {count}",
+      "kept": "Mantido o seu: {count}",
+      "missing": "Sem correspondência: {count}",
+      "added": "Adicionados: {count}"
+    },
+    "keptHint": "Mantido o seu: este servidor já tem sua avaliação, ou um progresso mais adiantado ou mais recente, então ele fica como está.",
+    "highlightLimit": "{file} tem exatamente 5.000 destaques, o máximo que o BookOrbit coloca em uma exportação, então alguns podem estar faltando. Exporte também os livros com mais destaques pela aba Highlights deles.",
+    "libraryName": "Nome da biblioteca",
+    "libraryFrom": "{file} · Títulos: {count}",
+    "libraryDefault": "Coleção {n}",
+    "unmatched": {
+      "one": "{count} título sem correspondência",
+      "other": "{count} títulos sem correspondência"
+    },
+    "titleBy": "{title} — {author}",
+    "withReason": "{text} ({reason})",
+    "unplaced": {
+      "one": "Não é possível posicionar {count} destaque",
+      "other": "Não é possível posicionar {count} destaques"
+    },
+    "unplacedLine": "{title}: “{text}” ({reason})",
+    "reasons": {
+      "ambiguous": "mais de uma correspondência",
+      "notEpub": "não há um EPUB dele aqui",
+      "notFound": "texto não encontrado na cópia deste servidor",
+      "noText": "uma nota de página sem texto",
+      "unreadable": "não foi possível ler o arquivo do livro",
+      "limit": "mais do que cabe em um livro (5.000)"
+    },
+    "import": "Importar",
+    "nothing": "Nada de novo a importar: tudo o que está nestes arquivos já está aqui ou não tem correspondência neste servidor.",
+    "done": "Importado. Nada foi removido.",
+    "fileError": "{file}: {message}"
   }
 }

@@ -268,5 +268,78 @@
       "many": "{count} tytułów nie ma na serwerze",
       "other": "{count} tytułu nie ma na serwerze"
     }
+  },
+  "importApps": {
+    "title": "Import z innej aplikacji",
+    "description": "Przenieś zakreślenia, historię czytania, oceny i kolekcje z innej aplikacji do czytania. Zanim cokolwiek zostanie zapisane, zobaczysz, co się zmieni. Nic nie zostanie usunięte, a twoje oceny i dalszy postęp zostaną bez zmian.",
+    "source": "Aplikacja, z której importujesz",
+    "sources": {
+      "bookorbit": {
+        "name": "BookOrbit",
+        "desc": "Zakreślenia i notatki, stan i postęp czytania, oceny, wcześniejsze lektury i kolekcje",
+        "steps": "W BookOrbit pobierz dowolne z tych plików, a potem wybierz je tu wszystkie naraz:",
+        "highlights": "Zakreślenia: Annotations → Export → JSON. Karta Highlights książki eksportuje tylko tę książkę. CSV i Markdown też działają, ale Markdown nie ma pozycji, więc te zakreślenia są umieszczane tylko na podstawie tekstu.",
+        "books": "Stan, postęp i oceny: otwórz bibliotekę w widoku tabeli i wybierz Export Metadata. Wybierz wszystkie pasujące książki, CSV lub JSON, kolumny kanoniczne i zaznacz Include personal data.",
+        "history": "Wcześniejsze lektury z datami: Reading history → Export → CSV lub JSON, za cały okres.",
+        "collections": "Kolekcje: otwórz kolekcję w widoku tabeli i użyj Export Metadata w ten sam sposób. Każdy taki plik staje się jedną z twoich bibliotek."
+      }
+    },
+    "chooseFiles": "Wybierz pliki",
+    "filesHint": "Do 6 plików po 16 MB. Zakreślenia trafiają do książek EPUB.",
+    "working": "Dopasowuję tytuły i umieszczam zakreślenia. Przy dużej bibliotece może to potrwać minutę.",
+    "fileKinds": {
+      "highlights": "Zakreślenia",
+      "books": "Dane książek",
+      "history": "Historia czytania"
+    },
+    "fileLine": "{file} · {kind}",
+    "kinds": {
+      "finished": "Oznaczone jako przeczytane",
+      "reads": "Wcześniejsze lektury",
+      "progress": "Postęp czytania",
+      "ratings": "Oceny",
+      "toRead": "Chcę przeczytać",
+      "libraries": "Pozycje w bibliotekach",
+      "highlights": "Zakreślenia"
+    },
+    "count": {
+      "add": "Do dodania: {count}",
+      "already": "Już tu są: {count}",
+      "kept": "Zostają twoje: {count}",
+      "missing": "Bez dopasowania: {count}",
+      "added": "Dodano: {count}"
+    },
+    "keptHint": "Zostają twoje: ten serwer ma już twoją ocenę albo postęp, który jest dalej lub nowszy, więc zostaje bez zmian.",
+    "highlightLimit": "{file} zawiera dokładnie 5000 zakreśleń, najwięcej, ile BookOrbit umieszcza w jednym eksporcie, więc części może brakować. Wyeksportuj też książki z największą liczbą zakreśleń z ich karty Highlights.",
+    "libraryName": "Nazwa biblioteki",
+    "libraryFrom": "{file} · Tytuły: {count}",
+    "libraryDefault": "Kolekcja {n}",
+    "unmatched": {
+      "one": "Nie dopasowano {count} tytułu",
+      "few": "Nie dopasowano {count} tytułów",
+      "many": "Nie dopasowano {count} tytułów",
+      "other": "Nie dopasowano {count} tytułu"
+    },
+    "titleBy": "{title} — {author}",
+    "withReason": "{text} ({reason})",
+    "unplaced": {
+      "one": "Nie da się umieścić {count} zakreślenia",
+      "few": "Nie da się umieścić {count} zakreśleń",
+      "many": "Nie da się umieścić {count} zakreśleń",
+      "other": "Nie da się umieścić {count} zakreślenia"
+    },
+    "unplacedLine": "{title}: „{text}” ({reason})",
+    "reasons": {
+      "ambiguous": "więcej niż jedno dopasowanie",
+      "notEpub": "nie ma tu jej wersji EPUB",
+      "notFound": "nie znaleziono tekstu w kopii na tym serwerze",
+      "noText": "notatka do strony bez tekstu",
+      "unreadable": "nie udało się odczytać pliku książki",
+      "limit": "więcej, niż zmieści jedna książka (5000)"
+    },
+    "import": "Importuj",
+    "nothing": "Nie ma nic nowego do zaimportowania: wszystko z tych plików już tu jest albo nie ma odpowiednika na tym serwerze.",
+    "done": "Zaimportowano. Nic nie zostało usunięte.",
+    "fileError": "{file}: {message}"
   }
 }

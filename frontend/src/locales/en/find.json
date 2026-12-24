@@ -23,6 +23,7 @@
     "accounts": "Accounts and roles"
   },
   "words": {
-    "library": "library, libraries, my libraries"
+    "library": "library, libraries, my libraries",
+    "importApps": "import, move, migrate, highlights, notes, collections"
   }
 }

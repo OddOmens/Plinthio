@@ -250,5 +250,74 @@
       "one": "{count} titolo non è sul server",
       "other": "{count} titoli non sono sul server"
     }
+  },
+  "importApps": {
+    "title": "Importa da un'altra app",
+    "description": "Porta qui le tue evidenziazioni, la cronologia di lettura, le valutazioni e le raccolte da un'altra app di lettura. Vedi cosa cambierà prima che venga salvato qualcosa. Non viene rimosso niente, e le tue valutazioni e l'avanzamento più avanti restano come sono.",
+    "source": "App da cui importare",
+    "sources": {
+      "bookorbit": {
+        "name": "BookOrbit",
+        "desc": "Evidenziazioni e note, stato e avanzamento di lettura, valutazioni, letture passate e raccolte",
+        "steps": "In BookOrbit scarica uno o più di questi file, poi sceglili qui tutti insieme:",
+        "highlights": "Evidenziazioni: Annotations → Export → JSON. La scheda Highlights di un libro esporta solo quel libro. Vanno bene anche CSV e Markdown, ma Markdown non ha le posizioni, quindi le sue evidenziazioni vengono collocate solo in base al testo.",
+        "books": "Stato, avanzamento e valutazioni: apri una libreria nella vista tabella, poi Export Metadata. Scegli tutti i libri corrispondenti, CSV o JSON, le colonne canoniche e spunta Include personal data.",
+        "history": "Letture passate con le date: Reading history → Export → CSV o JSON, per tutto il periodo.",
+        "collections": "Raccolte: apri una raccolta nella vista tabella e usa Export Metadata allo stesso modo. Ognuno di questi file diventa una delle tue librerie."
+      }
+    },
+    "chooseFiles": "Scegli i file",
+    "filesHint": "Fino a 6 file da 16 MB ciascuno. Le evidenziazioni vanno sui libri EPUB.",
+    "working": "Abbino i titoli e colloco le evidenziazioni. Con una libreria grande può volerci un minuto.",
+    "fileKinds": {
+      "highlights": "Evidenziazioni",
+      "books": "Dettagli dei libri",
+      "history": "Cronologia di lettura"
+    },
+    "fileLine": "{file} · {kind}",
+    "kinds": {
+      "finished": "Segnati come letti",
+      "reads": "Letture passate",
+      "progress": "Avanzamento di lettura",
+      "ratings": "Valutazioni",
+      "toRead": "Da leggere",
+      "libraries": "Voci di libreria",
+      "highlights": "Evidenziazioni"
+    },
+    "count": {
+      "add": "Da aggiungere: {count}",
+      "already": "Già qui: {count}",
+      "kept": "Tenuti i tuoi: {count}",
+      "missing": "Nessuna corrispondenza: {count}",
+      "added": "Aggiunti: {count}"
+    },
+    "keptHint": "Tenuti i tuoi: questo server ha già la tua valutazione, o un avanzamento più avanti o più recente, quindi resta com’è.",
+    "highlightLimit": "{file} contiene esattamente 5.000 evidenziazioni, il massimo che BookOrbit mette in un export, quindi alcune potrebbero mancare. Esporta anche i libri con più evidenziazioni dalla loro scheda Highlights.",
+    "libraryName": "Nome della libreria",
+    "libraryFrom": "{file} · Titoli: {count}",
+    "libraryDefault": "Raccolta {n}",
+    "unmatched": {
+      "one": "{count} titolo senza corrispondenza",
+      "other": "{count} titoli senza corrispondenza"
+    },
+    "titleBy": "{title} — {author}",
+    "withReason": "{text} ({reason})",
+    "unplaced": {
+      "one": "Impossibile collocare {count} evidenziazione",
+      "other": "Impossibile collocare {count} evidenziazioni"
+    },
+    "unplacedLine": "{title}: «{text}» ({reason})",
+    "reasons": {
+      "ambiguous": "più di una corrispondenza",
+      "notEpub": "qui non ce n’è un EPUB",
+      "notFound": "testo non trovato nella copia di questo server",
+      "noText": "una nota di pagina senza testo",
+      "unreadable": "impossibile leggere il file del libro",
+      "limit": "più di quante ne possa contenere un libro (5.000)"
+    },
+    "import": "Importa",
+    "nothing": "Niente di nuovo da importare: tutto ciò che c’è in questi file è già qui o non ha corrispondenze su questo server.",
+    "done": "Importato. Non è stato rimosso niente.",
+    "fileError": "{file}: {message}"
   }
 }

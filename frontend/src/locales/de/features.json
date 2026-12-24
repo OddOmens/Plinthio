@@ -250,5 +250,74 @@
       "one": "{count} Titel ist nicht auf dem Server",
       "other": "{count} Titel sind nicht auf dem Server"
     }
+  },
+  "importApps": {
+    "title": "Aus einer anderen App importieren",
+    "description": "Übernimm deine Markierungen, deinen Leseverlauf, Bewertungen und Sammlungen aus einer anderen Lese-App. Du siehst vorher, was sich ändert. Nichts wird entfernt, und deine eigenen Bewertungen und ein weiter fortgeschrittener Fortschritt bleiben, wie sie sind.",
+    "source": "App, aus der importiert wird",
+    "sources": {
+      "bookorbit": {
+        "name": "BookOrbit",
+        "desc": "Markierungen und Notizen, Lesestatus und Fortschritt, Bewertungen, frühere Lektüren und Sammlungen",
+        "steps": "Lade in BookOrbit beliebige dieser Dateien herunter und wähle sie hier alle auf einmal aus:",
+        "highlights": "Markierungen: Annotations → Export → JSON. Der Highlights-Tab eines Buchs exportiert nur dieses Buch. CSV und Markdown gehen auch, aber Markdown enthält keine Positionen, daher werden diese Markierungen nur anhand ihres Texts platziert.",
+        "books": "Status, Fortschritt und Bewertungen: Öffne eine Bibliothek in der Tabellenansicht und wähle Export Metadata. Wähle alle passenden Bücher, CSV oder JSON, die kanonischen Spalten und hake Include personal data an.",
+        "history": "Frühere Lektüren mit Datum: Reading history → Export → CSV oder JSON, für den gesamten Zeitraum.",
+        "collections": "Sammlungen: Öffne eine Sammlung in der Tabellenansicht und nutze Export Metadata genauso. Jede dieser Dateien wird zu einer deiner Bibliotheken."
+      }
+    },
+    "chooseFiles": "Dateien wählen",
+    "filesHint": "Bis zu 6 Dateien mit je 16 MB. Markierungen kommen zu EPUB-Büchern.",
+    "working": "Titel werden zugeordnet und Markierungen platziert. Bei einer großen Bibliothek kann das eine Minute dauern.",
+    "fileKinds": {
+      "highlights": "Markierungen",
+      "books": "Buchdetails",
+      "history": "Leseverlauf"
+    },
+    "fileLine": "{file} · {kind}",
+    "kinds": {
+      "finished": "Als gelesen markiert",
+      "reads": "Frühere Lektüren",
+      "progress": "Lesefortschritt",
+      "ratings": "Bewertungen",
+      "toRead": "Möchte ich lesen",
+      "libraries": "Bibliothekseinträge",
+      "highlights": "Markierungen"
+    },
+    "count": {
+      "add": "Neu: {count}",
+      "already": "Schon vorhanden: {count}",
+      "kept": "Deins behalten: {count}",
+      "missing": "Kein Treffer: {count}",
+      "added": "Hinzugefügt: {count}"
+    },
+    "keptHint": "Deins behalten: Dieser Server hat schon deine Bewertung oder einen Fortschritt, der weiter oder neuer ist, also bleibt alles, wie es ist.",
+    "highlightLimit": "{file} enthält genau 5.000 Markierungen, das Maximum eines BookOrbit-Exports, also fehlen vielleicht welche. Exportiere die Bücher mit den meisten Markierungen zusätzlich über ihren Highlights-Tab.",
+    "libraryName": "Name der Bibliothek",
+    "libraryFrom": "{file} · Titel: {count}",
+    "libraryDefault": "Sammlung {n}",
+    "unmatched": {
+      "one": "{count} Titel wurde nicht zugeordnet",
+      "other": "{count} Titel wurden nicht zugeordnet"
+    },
+    "titleBy": "{title} – {author}",
+    "withReason": "{text} ({reason})",
+    "unplaced": {
+      "one": "{count} Markierung lässt sich nicht platzieren",
+      "other": "{count} Markierungen lassen sich nicht platzieren"
+    },
+    "unplacedLine": "{title}: „{text}“ ({reason})",
+    "reasons": {
+      "ambiguous": "mehr als ein Treffer",
+      "notEpub": "hier gibt es kein EPUB davon",
+      "notFound": "Text in der Kopie auf diesem Server nicht gefunden",
+      "noText": "eine Seitennotiz ohne Text",
+      "unreadable": "die Datei des Buchs ließ sich nicht lesen",
+      "limit": "mehr, als ein Buch fassen kann (5.000)"
+    },
+    "import": "Importieren",
+    "nothing": "Nichts Neues zu importieren: Alles aus diesen Dateien ist schon hier oder hat auf diesem Server keine Entsprechung.",
+    "done": "Importiert. Nichts wurde entfernt.",
+    "fileError": "{file}: {message}"
   }
 }
