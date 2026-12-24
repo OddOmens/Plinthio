@@ -1,35 +1,25 @@
 {
   "title": "Librerie",
-  "intro": "Crea le tue librerie, come “Film da maratona” o “Serie per la serata a due”, e metti i titoli nell’ordine che vuoi. Le vedi solo tu e possono contenere titoli che il server non ha ancora.",
+  "intro": "Le tue librerie, come “Film da maratona” o “Serie per la serata a due”. Riempine una tu, nell’ordine che vuoi e anche con titoli che il server non ha ancora, oppure crea una libreria intelligente che si riempie da sola in base a delle regole. Le vedi solo tu.",
   "requests": "Richieste",
   "categories": {
+    "all": "Tutte",
     "movies": "Film",
     "shows": "Serie TV",
     "anime": "Anime",
     "read": "Lettura",
-    "listen": "Ascolto",
-    "mixed": "Miste"
+    "listen": "Ascolto"
   },
   "titleCount": {
     "one": "{count} titolo",
     "other": "{count} titoli"
   },
   "newList": "Nuova libreria",
-  "newListName": {
-    "movies": "Film da maratona",
-    "shows": "Serie per la serata a due",
-    "anime": "Anime del weekend",
-    "read": "Letture estive",
-    "listen": "Per il viaggio",
-    "mixed": "Per i giorni di pioggia"
-  },
-  "noLists": {
-    "movies": "Ancora nessuna libreria di film.",
-    "shows": "Ancora nessuna libreria di serie.",
-    "anime": "Ancora nessuna libreria di anime.",
-    "read": "Ancora nessuna libreria da leggere.",
-    "listen": "Ancora nessuna libreria da ascoltare.",
-    "mixed": "Ancora nessuna libreria mista. Una libreria mista accoglie qualsiasi tipo di titolo."
+  "index": {
+    "filter": "Filtra per tipo di contenuto",
+    "search": "Cerca librerie",
+    "none": "Ancora nessuna libreria. Creane una per quello che vuoi: una lista da guardare, un ordine di lettura, i tuoi preferiti.",
+    "noMatch": "Nessuna libreria corrisponde."
   },
   "allLists": "Tutte le librerie",
   "listFallback": "Libreria",
@@ -41,7 +31,8 @@
   "empty": {
     "title": "Ancora niente in questa libreria",
     "hint": "Usa {addTitles} per cercare qualsiasi cosa, che sia sul server o no.",
-    "mixedHint": "Usa i tre puntini ({dots}) di un titolo nel tuo scaffale per aggiungerlo qui."
+    "mixedHint": "Usa i tre puntini ({dots}) di un titolo per aggiungerlo qui.",
+    "smart": "Al momento nessun titolo rispetta le sue regole."
   },
   "moveEarlier": "Sposta su",
   "moveLater": "Sposta giù",
@@ -62,23 +53,24 @@
   "addButton": {
     "inNamed": "In {list}",
     "title": "Aggiungi a una delle tue librerie",
-    "list": "Libreria",
-    "dialogLabel": "Aggiungi {title} a una libreria",
-    "heading": "Aggiungi a una libreria",
+    "list": "Libreria"
+  },
+  "picker": {
+    "title": "Aggiungi a una libreria",
     "loading": "Caricamento delle tue librerie…",
-    "newPlaceholder": "Nuova libreria…",
-    "firstPlaceholder": "Dai un nome alla tua prima libreria, es. Film da maratona"
+    "loadFailed": "Impossibile caricare le tue librerie.",
+    "empty": "Nessuna delle tue librerie può ancora contenerlo. Creane una qui sotto.",
+    "newLibrary": "Nuova libreria",
+    "namePlaceholder": "es. Preferiti, Serata a due",
+    "updateFailed": "Impossibile aggiornare la libreria.",
+    "createFailed": "Impossibile creare la libreria."
   },
   "errors": {
     "loadLists": "Impossibile caricare le librerie.",
-    "loadYourLists": "Impossibile caricare le tue librerie.",
-    "createList": "Impossibile creare la libreria.",
-    "createThatList": "Impossibile creare quella libreria.",
     "gone": "Quella libreria non esiste più.",
     "loadList": "Impossibile caricare questa libreria.",
     "deleteList": "Impossibile eliminare quella libreria.",
     "addTitle": "Impossibile aggiungere quel titolo.",
-    "addToList": "Impossibile aggiungerlo a quella libreria.",
     "request": "Impossibile inviare la richiesta.",
     "reorder": "Impossibile salvare il nuovo ordine.",
     "remove": "Impossibile rimuovere la voce.",

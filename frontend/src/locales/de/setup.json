@@ -32,7 +32,7 @@
   },
   "media": {
     "title": "Was möchtest du hier aufbewahren?",
-    "text": "Diese erscheinen in deinem Regal. Alle anderen wählen später ihre eigenen.",
+    "text": "Diese erscheinen auf deiner Startseite. Alle anderen wählen später ihre eigenen.",
     "types": {
       "audiobook": { "title": "Hörbücher", "desc": "Kapitel, Lesezeichen und Weiterhören." },
       "manga": { "title": "Manga & Comics", "desc": "Seite für Seite, als Einzel- oder Doppelseite." },
@@ -149,7 +149,7 @@
     },
     "https": {
       "title": "Sichere Verbindung zu Hause",
-      "text": "Die installierte App und Offline-Downloads brauchen HTTPS. Plinthio ist auch unter {url} mit einem eigenen Zertifikat erreichbar, das jedes Gerät einmal installiert (Dokumente → PWA-App einrichten). Oder nutze Tailscale für eine vertrauenswürdige Adresse, ohne etwas zu installieren."
+      "text": "Die installierte App und Offline-Downloads brauchen HTTPS. Plinthio ist auch unter {url} mit einem eigenen Zertifikat erreichbar, das jedes Gerät einmal installiert (Dokumente → PWA-App fürs Handy einrichten). Oder nutze Tailscale für eine vertrauenswürdige Adresse, ohne etwas zu installieren."
     }
   },
   "finished": {

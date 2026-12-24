@@ -83,11 +83,13 @@ function place() {
   const menu = menuEl.value;
   if (!trigger || !menu) return;
   const r = trigger.getBoundingClientRect();
+  // Below the whole row, not just the button: a long name wraps onto lines the menu would cover.
+  const row = (trigger.closest('li') || trigger).getBoundingClientRect();
   const width = menu.offsetWidth;
   const height = menu.offsetHeight;
   const left = Math.max(8, Math.min(r.right - width, window.innerWidth - width - 8));
-  let top = r.bottom + 4;
-  if (top + height > window.innerHeight - 8) top = Math.max(8, r.top - height - 4);
+  let top = row.bottom + 4;
+  if (top + height > window.innerHeight - 8) top = Math.max(8, row.top - height - 4);
   position.value = { top: `${top}px`, left: `${left}px` };
 }
 
@@ -109,10 +111,12 @@ function show(focusLast = false) {
   if (open.value) return;
   position.value = { visibility: 'hidden', top: '0px', left: '0px' };
   open.value = true;
-  nextTick(() => {
+  nextTick(async () => {
     place();
-    focusItem(focusLast ? -1 : 0);
     listen(true);
+    // An item can't take focus until the menu is shown in its place.
+    await nextTick();
+    focusItem(focusLast ? -1 : 0);
   });
 }
 
@@ -124,7 +128,8 @@ function close({ refocus = false } = {}) {
 }
 
 function choose(item) {
-  close({ refocus: item.id !== 'delete' });
+  // Back on the button first, so a dialog that's cancelled returns focus there.
+  close({ refocus: true });
   if (item.id === 'rename') emit('rename');
   else if (item.id === 'home') emit('toggle-home');
   else emit('delete');

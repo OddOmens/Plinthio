@@ -15,8 +15,8 @@
   },
   "interests": {
     "title": "Qu'est-ce qui vous amène ?",
-    "text": "Nous les afficherons sur votre étagère et masquerons le reste. Choisissez-en autant que vous voulez.",
-    "pickOne": "Choisissez-en au moins un pour que votre étagère ne soit pas vide.",
+    "text": "Nous les afficherons sur l'accueil et masquerons le reste. Choisissez-en autant que vous voulez.",
+    "pickOne": "Choisissez-en au moins un pour que l'accueil ne soit pas vide.",
     "types": {
       "manga": { "label": "Mangas", "hint": "BD et romans graphiques" },
       "book": { "label": "Livres", "hint": "Lecture EPUB et PDF" },
@@ -32,8 +32,8 @@
   },
   "done": {
     "title": "Tout est prêt",
-    "everything": "Votre étagère affiche tout. À vous de jouer.",
-    "tuned": "Votre étagère est consacrée à : {list}. Vous pourrez en ajouter à tout moment dans les Paramètres."
+    "everything": "L'accueil affiche tout. À vous de jouer.",
+    "tuned": "L'accueil est consacré à : {list}. Vous pourrez en ajouter à tout moment dans les Paramètres."
   },
   "nav": {
     "startBrowsing": "Commencer",

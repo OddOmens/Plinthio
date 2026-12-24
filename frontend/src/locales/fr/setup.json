@@ -32,7 +32,7 @@
   },
   "media": {
     "title": "Qu'allez-vous y ranger ?",
-    "text": "Ils s'affichent sur votre étagère. Chacun pourra aussi choisir les siens plus tard.",
+    "text": "Ils s'affichent sur l'accueil. Chacun pourra aussi choisir les siens plus tard.",
     "types": {
       "audiobook": { "title": "Livres audio", "desc": "Chapitres, signets et reprise de l'écoute." },
       "manga": { "title": "Mangas et BD", "desc": "Lecteur page par page, en simple ou double page." },
@@ -149,7 +149,7 @@
     },
     "https": {
       "title": "Connexion sécurisée à la maison",
-      "text": "L'application installée et les téléchargements hors ligne nécessitent HTTPS. Plinthio est aussi disponible sur {url} avec son propre certificat, que chaque appareil installe une fois (Documents → Installer l'application mobile PWA). Ou utilisez Tailscale pour une adresse de confiance, sans rien installer."
+      "text": "L'application installée et les téléchargements hors ligne nécessitent HTTPS. Plinthio est aussi disponible sur {url} avec son propre certificat, que chaque appareil installe une fois ; voir Documents → Installer l'app mobile (PWA). Ou utilisez Tailscale pour une adresse de confiance, sans rien installer."
     }
   },
   "finished": {

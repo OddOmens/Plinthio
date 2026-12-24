@@ -55,7 +55,7 @@ it may be under the ^ arrow):
 - **Quit Plinthio Server** stops the server. Closing the window doesn't: the server keeps
   running until you quit.
 
-Turn on **Start when I log in** so the library is there whenever the computer is on. It starts
+Turn on **Start when I log in** so your media is there whenever the computer is on. It starts
 quietly in the background, without the window. Keep the computer awake while people are
 watching or listening (on a Mac: **System Settings → Energy** or **Battery**; on Windows: **Settings →
 System → Power**), because a sleeping computer is an offline server.
@@ -81,7 +81,7 @@ use **Admin → Backups**.
 
 When a new version is out, admins see a banner in Plinthio. Download the new installer from
 the release page and install it over the old one (on a Mac, quit Plinthio Server first and
-replace it in Applications). Your library and settings stay where they are, and Plinthio
+replace it in Applications). Your media and settings stay where they are, and Plinthio
 backs up its database before the new version first starts, exactly as in Docker.
 
 ## Moving from Docker, or back

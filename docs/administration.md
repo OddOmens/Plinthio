@@ -95,7 +95,7 @@ one person.
 
 ## Appearance
 
-The server's look, beside a **live preview** of the shelf, a title page, the sign-in screen
+The server's look, beside a **live preview** of Home, a title page, the sign-in screen
 and the pause screen. It's in four groups:
 
 - **Personalisation:** **Let people personalize** is one switch for whether people may pick
@@ -115,7 +115,7 @@ font and poster size are each device's own choice, so they aren't here.
 
 ## Features
 
-Shelf views (Disk folders, My libraries), which ratings show, missing films in movie
+Ways to browse (Disk folders, My libraries), which ratings show, missing films in movie
 collections, and watch parties.
 
 ## Playback
@@ -200,7 +200,7 @@ instead. **Cancel** stops a waiting or running
 conversion; **Remove** deletes a finished copy, which only costs the time to make it again.
 
 **Where copies go:** `compat/` in the data folder (`./config/compat`), never a media
-folder, so a title still appears once on every shelf. A copy of a file that has since been
+folder, so a title still appears only once when you browse. A copy of a file that has since been
 changed or replaced is thrown away.
 
 **When a conversion fails** the list shows why, with a code to look up in

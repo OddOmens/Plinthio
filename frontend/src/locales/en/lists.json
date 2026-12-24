@@ -1,35 +1,25 @@
 {
   "title": "Libraries",
-  "intro": "Make your own libraries, like Movies to binge or Date night shows, and keep their titles in your order. Only you see them, and they can hold titles the server doesn't have yet.",
+  "intro": "Your own libraries, like Movies to binge or Date night shows. Fill one yourself, in your order and with titles the server doesn't have yet, or make a smart library that fills itself from rules. Only you see them.",
   "requests": "Requests",
   "categories": {
+    "all": "All",
     "movies": "Movies",
     "shows": "Shows",
     "anime": "Anime",
     "read": "Read",
-    "listen": "Listen",
-    "mixed": "Mixed"
+    "listen": "Listen"
   },
   "titleCount": {
     "one": "{count} title",
     "other": "{count} titles"
   },
   "newList": "New library",
-  "newListName": {
-    "movies": "Movies to binge",
-    "shows": "Date night shows",
-    "anime": "Weekend anime",
-    "read": "Summer reads",
-    "listen": "Road trip listens",
-    "mixed": "Rainy day picks"
-  },
-  "noLists": {
-    "movies": "No movie libraries yet.",
-    "shows": "No show libraries yet.",
-    "anime": "No anime libraries yet.",
-    "read": "No reading libraries yet.",
-    "listen": "No listening libraries yet.",
-    "mixed": "No mixed libraries yet. A mixed library holds any kind of title."
+  "index": {
+    "filter": "Filter by kind of media",
+    "search": "Search libraries",
+    "none": "No libraries yet. Make one for anything you like: a watchlist, a reading order, your favorites.",
+    "noMatch": "No libraries match."
   },
   "allLists": "All libraries",
   "listFallback": "Library",
@@ -41,7 +31,8 @@
   "empty": {
     "title": "Nothing in this library yet",
     "hint": "Use {addTitles} to search for anything, on the server or not.",
-    "mixedHint": "Use the three dots ({dots}) on any title on your shelf to add it here."
+    "mixedHint": "Use the three dots ({dots}) on any title to add it here.",
+    "smart": "No titles match its rules right now."
   },
   "moveEarlier": "Move earlier",
   "moveLater": "Move later",
@@ -62,23 +53,24 @@
   "addButton": {
     "inNamed": "In {list}",
     "title": "Add to one of your libraries",
-    "list": "Library",
-    "dialogLabel": "Add {title} to a library",
-    "heading": "Add to a library",
+    "list": "Library"
+  },
+  "picker": {
+    "title": "Add to a library",
     "loading": "Loading your libraries…",
-    "newPlaceholder": "New library…",
-    "firstPlaceholder": "Name your first library, e.g. Movies to binge"
+    "loadFailed": "Could not load your libraries.",
+    "empty": "None of your libraries can take this yet. Make one below.",
+    "newLibrary": "New library",
+    "namePlaceholder": "e.g. Favorites, Date night",
+    "updateFailed": "Could not update the library.",
+    "createFailed": "Could not create the library."
   },
   "errors": {
     "loadLists": "Could not load libraries.",
-    "loadYourLists": "Could not load your libraries.",
-    "createList": "Could not create the library.",
-    "createThatList": "Could not create that library.",
     "gone": "That library no longer exists.",
     "loadList": "Could not load this library.",
     "deleteList": "Could not delete that library.",
     "addTitle": "Could not add that title.",
-    "addToList": "Could not add it to that library.",
     "request": "Could not send that request.",
     "reorder": "Could not save the new order.",
     "remove": "Could not remove that entry.",

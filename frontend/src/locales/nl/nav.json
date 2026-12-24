@@ -1,12 +1,12 @@
 {
   "lists": "Bibliotheken",
   "liveTv": "Live tv",
-  "searchLibrary": "Titels zoeken",
+  "searchLibrary": "Zoeken",
   "searchEverything": "Zoek titels, auteurs, series",
   "clearSearch": "Zoekopdracht wissen",
   "openMenu": "Menu openen",
   "closeMenu": "Menu sluiten",
-  "backToShelves": "Terug naar planken",
+  "backToShelves": "Terug naar Home",
   "account": {
     "menuTitle": "Accountmenu ({name})",
     "menuLabel": "Accountmenu van {name}",

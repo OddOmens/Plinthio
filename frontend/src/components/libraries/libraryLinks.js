@@ -1,7 +1,6 @@
-// Where a person's library opens: its page under Lists, whatever kind it is. A folder made on
-// the shelf has no category, so it opens under the mixed tab.
+// Where a person's library opens: its page on the Libraries page, whatever kind it is.
 export function libraryLink(library) {
-  return { path: '/lists', query: { category: library.category || 'mixed', list: library.id } };
+  return { path: '/lists', query: { list: library.id } };
 }
 
 /** Whether the page open now shows this library, on the Lists page or as a shelf folder. */

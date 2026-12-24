@@ -71,7 +71,7 @@
     "failed": "mislukt"
   },
   "docsHint": "Zo bereik je Plinthio van buitenaf (Tailscale, of een webadres voor gasten), stap voor stap: {link}, of {file} op GitHub.",
-  "docsLink": "Documentatie → Toegang op afstand & Tailscale",
+  "docsLink": "Documentatie → Toegang op afstand en Tailscale",
   "confirm": {
     "title": "Toegang van buitenaf toestaan?",
     "message": "Iedereen met een account (dat buitenshuis mag) kan dan via internet inloggen, zodra de server een webadres heeft. Gebruik sterke wachtwoorden, en overweeg tweestapsverificatie verplicht te maken buitenshuis.",

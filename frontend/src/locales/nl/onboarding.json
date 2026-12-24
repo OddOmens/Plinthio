@@ -15,8 +15,8 @@
   },
   "interests": {
     "title": "Waarvoor ben je hier?",
-    "text": "We tonen deze op je plank en verbergen de rest. Kies er zoveel als je wilt.",
-    "pickOne": "Kies er minstens één, zodat je plank niet leeg is.",
+    "text": "We tonen deze op Home en verbergen de rest. Kies er zoveel als je wilt.",
+    "pickOne": "Kies er minstens één, zodat Home niet leeg is.",
     "types": {
       "manga": {
         "label": "Manga",
@@ -50,8 +50,8 @@
   },
   "done": {
     "title": "Je bent er klaar voor",
-    "everything": "Je plank toont alles. Duik erin.",
-    "tuned": "Je plank is afgestemd op {list}. Je kunt altijd meer toevoegen via Instellingen."
+    "everything": "Home toont alles. Duik erin.",
+    "tuned": "Home is afgestemd op {list}. Je kunt altijd meer toevoegen via Instellingen."
   },
   "nav": {
     "startBrowsing": "Begin met bladeren",

@@ -44,12 +44,9 @@
     "deleteMessage": "Only the library goes. The titles in it stay on the server, and no files are deleted.",
     "name": "Name",
     "namePlaceholder": "Movies to binge",
-    "kind": "Kind of library",
-    "manual": "Fill it yourself",
-    "manualDesc": "You choose every title in it.",
     "smart": "Smart library",
     "smartDesc": "Fills itself with the titles that match rules you set.",
-    "smartNext": "Next you'll name it and choose its rules.",
+    "smartNext": "Next you'll choose its rules.",
     "next": "Next",
     "errors": {
       "create": "Couldn't make the library.",
@@ -57,6 +54,7 @@
       "home": "Couldn't change whether it shows on Home.",
       "delete": "Couldn't delete the library."
     },
-    "holds": "Holds"
+    "holds": "Only this kind of media",
+    "holdsAny": "Any"
   }
 }

@@ -13,12 +13,15 @@
   },
   "cards": {
     "surface": "背景の色",
-    "cardStyle": "本棚のカードのスタイル",
+    "cardStyle": "カードのスタイル",
     "navigation": "サイドバーと上部バー",
     "totals": "合計",
     "version": "バージョンとアップデート",
     "libraryFolders": "メディアフォルダ",
     "metadataEditor": "タイトルの編集と照合",
     "accounts": "アカウントと役割"
+  },
+  "words": {
+    "library": "ライブラリ, マイライブラリ"
   }
 }

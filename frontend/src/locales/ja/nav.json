@@ -1,12 +1,12 @@
 {
   "lists": "ライブラリ",
   "liveTv": "ライブTV",
-  "searchLibrary": "タイトルを検索",
+  "searchLibrary": "検索",
   "searchEverything": "タイトル、著者、シリーズを検索",
   "clearSearch": "検索をクリア",
   "openMenu": "メニューを開く",
   "closeMenu": "メニューを閉じる",
-  "backToShelves": "棚に戻る",
+  "backToShelves": "ホームに戻る",
   "account": {
     "menuTitle": "アカウントメニュー（{name}）",
     "menuLabel": "{name}のアカウントメニュー",

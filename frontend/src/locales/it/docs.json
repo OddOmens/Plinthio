@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Documentazione",
-    "backToLibrary": "Torna agli scaffali",
+    "backToLibrary": "Torna alla Home",
     "serverStatus": "Stato del server",
     "version": "Versione {version}"
   },
@@ -459,14 +459,14 @@
       "items": "Elenca gli elementi. Parametri di query: {params}.",
       "item": "Tutti i dettagli di un singolo elemento, compresi metadati, collegamenti a serie/autore e progressi dell'utente che fa la richiesta.",
       "series": "Tutte le voci di una serie, in ordine di lettura/visione.",
-      "hide": "Nasconde un elemento dai tuoi scaffali (non influisce sugli altri utenti). {unhide} lo annulla.",
+      "hide": "Nasconde un elemento solo per te (non influisce sugli altri utenti). {unhide} lo annulla.",
       "audioStream": "Endpoint di streaming audio che supporta le richieste range HTTP 206 Partial Content e un token per i contenuti ({token}).",
       "videoStream": "Endpoint di streaming video con avanzamento tramite range per MP4, MKV e WebM.",
       "playbackInfo": "Indica se un file richiede la transcodifica al volo prima che il client richieda lo stream.",
       "mangaPages": "Restituisce il numero totale di pagine e l'elenco delle immagini per gli archivi CBZ/ZIP.",
       "bookFile": "Fornisce il file EPUB/PDF originale per il lettore nel browser.",
       "progress": "Aggiorna i progressi di riproduzione/lettura. Corpo JSON: {body}.",
-      "continue": "Lo scaffale «Continua» — tutti gli elementi in corso dell'utente attuale, dal più recente.",
+      "continue": "La riga «Continua» — tutti gli elementi in corso dell'utente attuale, dal più recente.",
       "bookmarks": "Crea un segnalibro con orario o numero di pagina, con una nota facoltativa.",
       "stats": "Totali dell'intero server e una ripartizione completa per tipo di contenuto (spazio, conteggi, autori, serie). Richiede il ruolo di amministratore.",
       "updateUser": "Aggiorna il nome utente e/o il ruolo di un utente. Richiede il ruolo di amministratore.",

@@ -53,7 +53,7 @@
     "label": "Agrupar por"
   },
   "search": {
-    "label": "Pesquisar nesta estante",
+    "label": "Pesquisar nestes títulos",
     "placeholder": "Pesquisar título, autor, série",
     "clear": "Limpar pesquisa"
   },
@@ -109,7 +109,7 @@
   "empty": {
     "title": "Nenhuma mídia encontrada",
     "noMatches": "Nada corresponde — tente outra pesquisa ou limpe os filtros",
-    "noLibrary": "Adicione uma pasta de mídia em Administração → Pastas de mídia para preencher a sua estante",
+    "noLibrary": "Adicione uma pasta de mídia em Administração → Pastas de mídia para preencher o Início",
     "goToSettings": "Ir para Configurações"
   },
   "loadedMore": {
@@ -126,15 +126,14 @@
   },
   "deleteFolder": {
     "title": "Excluir biblioteca?",
-    "message": "\"{name}\" será excluída. Os títulos nela continuam na sua estante.",
+    "message": "\"{name}\" será excluída. Os títulos nela continuam no servidor.",
     "confirm": "Excluir biblioteca"
   },
   "errors": {
     "createFolder": "Não foi possível criar a biblioteca.",
     "deleteFolder": "Não foi possível excluir a biblioteca.",
     "removeItem": "Falha ao remover o item",
-    "updateFolder": "Não foi possível atualizar a biblioteca.",
-    "load": "Não foi possível carregar sua estante."
+    "load": "Não foi possível carregar o Início."
   },
   "rootFolder": "Raiz",
   "series": {
@@ -159,7 +158,7 @@
     "cancelDownload": "Cancelar download",
     "downloadOffline": "Baixar para ver offline",
     "editMetadata": "Editar detalhes…",
-    "hide": "Ocultar da estante",
+    "hide": "Ocultar",
     "pages": {
       "one": "{count} página",
       "other": "{count} páginas"
@@ -168,23 +167,14 @@
     "durationHours": "{hours}h {minutes}min",
     "durationMinutes": "{minutes}min"
   },
-  "folderModal": {
-    "title": "Adicionar a uma biblioteca",
-    "loading": "Carregando suas bibliotecas…",
-    "loadFailed": "Não foi possível carregar suas bibliotecas.",
-    "empty": "Você ainda não tem bibliotecas. Crie uma abaixo.",
-    "newFolder": "Nova biblioteca",
-    "placeholder": "ex.: Favoritos, Noite a dois",
-    "adding": "Adicionando..."
-  },
   "hiding": {
     "series": {
       "confirmTitle": "Ocultar {name}?",
-      "confirmMessage": "Tudo de {name} some das suas estantes, da busca e dos seus apps, em todas as pastas de mídia, incluindo títulos adicionados depois. Só a sua conta muda; traga de volta em Configurações → Ocultos."
+      "confirmMessage": "Tudo de {name} some do Início, da busca e dos seus apps, em todas as pastas de mídia, incluindo títulos adicionados depois. Só a sua conta muda; traga de volta em Configurações → Ocultos."
     },
     "author": {
       "confirmTitle": "Ocultar tudo de {name}?",
-      "confirmMessage": "Cada título de {name} some das suas estantes, da busca e dos seus apps, em todas as pastas de mídia, incluindo os adicionados depois. Só a sua conta muda; traga de volta em Configurações → Ocultos."
+      "confirmMessage": "Cada título de {name} some do Início, da busca e dos seus apps, em todas as pastas de mídia, incluindo os adicionados depois. Só a sua conta muda; traga de volta em Configurações → Ocultos."
     },
     "confirm": "Ocultar",
     "failed": "Não foi possível ocultar. Tente novamente."

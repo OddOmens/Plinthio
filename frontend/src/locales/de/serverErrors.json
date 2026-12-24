@@ -184,7 +184,7 @@
       "title": "Podcast wird schon abonniert",
       "message": "Dieser Medienordner folgt diesem Podcast bereits",
       "meaning": "Die Feed-Adresse ist bereits in diesem Podcast-Ordner.",
-      "fix": "Öffne den Podcast stattdessen über dein Regal. Um neu anzufangen, entfolge ihm zuerst."
+      "fix": "Öffne stattdessen den Podcast, dem du schon folgst. Um neu anzufangen, entfolge ihm zuerst."
     },
     "P300": {
       "title": "Medium nicht gefunden",
@@ -370,7 +370,7 @@
       "title": "Schon auf dem Server",
       "message": "Dieser Titel wurde schon zum Server hinzugefügt",
       "meaning": "Eine Anfrage für diesen Titel wurde angenommen und als hinzugefügt markiert.",
-      "fix": "Such im Regal danach."
+      "fix": "Such danach."
     },
     "P505": {
       "title": "Anfrage kann nicht mehr zurückgezogen werden",
@@ -569,8 +569,8 @@
     "libraryDeletedSuccessfully": "Medienordner gelöscht",
     "markedAllVolumesAsRead": "Alle Bände als gelesen markiert",
     "markedAllVolumesAsUnread": "Alle Bände als ungelesen markiert",
-    "itemHiddenFromShelf": "Eintrag im Regal ausgeblendet",
-    "itemRestoredToShelf": "Eintrag wieder im Regal",
+    "itemHiddenFromShelf": "Titel ausgeblendet",
+    "itemRestoredToShelf": "Titel wieder eingeblendet",
     "seriesSettingsSaved": "Einstellungen der Reihe gespeichert",
     "libraryNeedsAName": "Eine Bibliothek braucht einen Namen",
     "libraryCreated": "Bibliothek angelegt",
@@ -587,7 +587,7 @@
     "copiesKeptMustBeBetween1": "Die Anzahl aufbewahrter Kopien muss zwischen 1 und 365 liegen",
     "scanIntervalMustBeBetween5": "Das Scan-Intervall muss zwischen 5 Minuten und 7 Tagen liegen",
     "noBackupDestinationIsSet": "Es ist kein Backup-Ziel festgelegt",
-    "shelfViewsUpdated": "Regalansichten aktualisiert",
+    "shelfViewsUpdated": "Gruppierungen aktualisiert",
     "transcodingSettingsSaved": "Transkodierungseinstellungen gespeichert",
     "backupScheduleUpdated": "Backup-Zeitplan aktualisiert",
     "automaticScanningUpdated": "Automatisches Scannen aktualisiert",

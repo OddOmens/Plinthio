@@ -53,7 +53,7 @@
     "label": "Raggruppa per"
   },
   "search": {
-    "label": "Cerca in questo scaffale",
+    "label": "Cerca tra questi titoli",
     "placeholder": "Cerca titolo, autore, serie",
     "clear": "Cancella ricerca"
   },
@@ -109,7 +109,7 @@
   "empty": {
     "title": "Nessun contenuto trovato",
     "noMatches": "Nessuna corrispondenza: prova un'altra ricerca o cancella i filtri",
-    "noLibrary": "Aggiungi una cartella multimediale in Amministrazione → Cartelle multimediali per riempire il tuo scaffale",
+    "noLibrary": "Aggiungi una cartella multimediale in Amministrazione → Cartelle multimediali per riempire la Home",
     "goToSettings": "Vai alle Impostazioni"
   },
   "loadedMore": {
@@ -126,15 +126,14 @@
   },
   "deleteFolder": {
     "title": "Eliminare la libreria?",
-    "message": "“{name}” verrà eliminata. I titoli al suo interno restano nel tuo scaffale.",
+    "message": "“{name}” verrà eliminata. I titoli al suo interno restano sul server.",
     "confirm": "Elimina libreria"
   },
   "errors": {
     "createFolder": "Impossibile creare la libreria.",
     "deleteFolder": "Impossibile eliminare la libreria.",
     "removeItem": "Impossibile rimuovere l'elemento",
-    "updateFolder": "Impossibile aggiornare la libreria.",
-    "load": "Impossibile caricare il tuo scaffale."
+    "load": "Impossibile caricare la Home."
   },
   "rootFolder": "Radice",
   "series": {
@@ -162,7 +161,7 @@
     "cancelDownload": "Annulla download",
     "downloadOffline": "Scarica per offline",
     "editMetadata": "Modifica dettagli…",
-    "hide": "Nascondi dallo scaffale",
+    "hide": "Nascondi",
     "pages": {
       "one": "{count} pagina",
       "other": "{count} pagine"
@@ -171,23 +170,14 @@
     "durationHours": "{hours} h {minutes} min",
     "durationMinutes": "{minutes} min"
   },
-  "folderModal": {
-    "title": "Aggiungi a una libreria",
-    "loading": "Caricamento delle tue librerie…",
-    "loadFailed": "Impossibile caricare le tue librerie.",
-    "empty": "Non hai ancora librerie. Creane una qui sotto.",
-    "newFolder": "Nuova libreria",
-    "placeholder": "es. Preferiti, Serata a due",
-    "adding": "Aggiunta..."
-  },
   "hiding": {
     "series": {
       "confirmTitle": "Nascondere {name}?",
-      "confirmMessage": "Tutto ciò che fa parte di {name} sparisce dai tuoi scaffali, dalla ricerca e dalle tue app, in tutte le cartelle multimediali, compresi i titoli aggiunti in seguito. Cambia solo il tuo account; ripristinalo in Impostazioni → Nascosti."
+      "confirmMessage": "Tutto ciò che fa parte di {name} sparisce dalla Home, dalla ricerca e dalle tue app, in tutte le cartelle multimediali, compresi i titoli aggiunti in seguito. Cambia solo il tuo account; ripristinalo in Impostazioni → Nascosti."
     },
     "author": {
       "confirmTitle": "Nascondere tutto di {name}?",
-      "confirmMessage": "Ogni titolo di {name} sparisce dai tuoi scaffali, dalla ricerca e dalle tue app, in tutte le cartelle multimediali, compresi quelli aggiunti in seguito. Cambia solo il tuo account; ripristinalo in Impostazioni → Nascosti."
+      "confirmMessage": "Ogni titolo di {name} sparisce dalla Home, dalla ricerca e dalle tue app, in tutte le cartelle multimediali, compresi quelli aggiunti in seguito. Cambia solo il tuo account; ripristinalo in Impostazioni → Nascosti."
     },
     "confirm": "Nascondi",
     "failed": "Impossibile nasconderlo. Riprova."

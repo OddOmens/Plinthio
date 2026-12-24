@@ -115,7 +115,7 @@ Books of a series kept in one folder, each with its own title, stay separate boo
 ### Podcasts
 
 Add a media folder of the **Podcasts** type, then follow shows on the **Podcasts** page (the
-Podcasts tab on the shelf, **Manage podcasts**). Paste a show's RSS feed address: Plinthio
+Podcasts tab on Home, **Manage podcasts**). Paste a show's RSS feed address: Plinthio
 makes a folder for it in the media folder, saves its artwork, and downloads the newest episodes
 (3 unless you choose otherwise; older ones are listed and can be downloaded any time). It
 checks every feed for new episodes every six hours and downloads them when **Download new
@@ -139,7 +139,7 @@ Movies/
 - **Title and year:** from the file name, with scene junk (`1080p`, `x264`, release groups)
   stripped.
 - **Collections:** with a TMDB key, films are grouped into their TMDB collection (Shrek,
-  Star Wars…) once the library has **two or more** of it. The Movies shelf has a
+  Star Wars…) once the server has **two or more** of it. Browsing Movies has a
   **Collections / All movies** switch.
 - **Extras:** see below.
 - **Poster:** a `poster.jpg`/`cover.jpg`/`folder.jpg` in the film's folder, else TMDB (with
@@ -207,7 +207,7 @@ Shows/
 
 ### Extras
 
-Trailers, featurettes and the like are kept off the shelf, out of search and out of
+Trailers, featurettes and the like are kept out of browsing, out of search and out of
 Continue. They're listed in an **Extras** row on their film's or show's page. A video counts
 as an extra when it is:
 
@@ -269,7 +269,7 @@ choose:
 When space runs short, you can remove files and keep the history: say you've watched five
 seasons of a show and only want to keep the sixth on disk. Offloaded titles are:
 
-- **Hidden** from shelves, search, Continue Watching and the reading apps, like missing ones.
+- **Hidden** from Home, search, Continue Watching and the reading apps, like missing ones.
 - **Shown on their title page**, greyed, with everyone's progress, ratings and watched
   marks. Their artwork keeps its colour, dimmed, with an **Offloaded** badge. Titles the
   server never had (a film missing from a collection, a library entry) go grey with a dashed
@@ -288,14 +288,14 @@ Two ways to offload, both for admins:
    them as still on disk.
 
 **Admin → Health → Offloaded** lists everything kept as history, with **Undo** (it's back on
-the shelves if the files are still there, or missing again if not) and **Remove for good**.
+Home if the files are still there, or missing again if not) and **Remove for good**.
 "Remove all" for missing files never removes offloaded titles.
 
 ## Metadata and artwork
 
 Editors and admins fix a title's details from its page: **Edit details** edits the whole
 title or series, and each volume and episode has its own **Edit details** (in its row, or in
-its ⋯ sheet on a phone). **Admin → Metadata** lists the whole library for work in bulk.
+its ⋯ sheet on a phone). **Admin → Metadata** lists every title on the server for work in bulk.
 
 ### Editing details
 

@@ -27,8 +27,8 @@ This page starts from what you see instead.
 | A title vanished | Its file is missing: renamed, moved to another media folder, or its drive dropped. It's in Admin → Health → Missing files. Put the file back and it returns with progress intact |
 | Series split in two, or volumes in the wrong series | File names or `ComicInfo.xml` disagree. Admin → Health → Clashing volume numbers helps. Fix the names, or set the series with Edit details on the title page |
 | Episodes in the wrong order, or specials mixed in | Use `S01E02`-style names. Specials are season 0 (`S00E01`) |
-| Trailers on the Movies shelf | Put them in a `Trailers/` folder or name them `-trailer`. See [Media folders → Extras](libraries.md#extras) |
-| Movies not grouped into a collection | Collections need a TMDB key, and at least two films of the collection in the library. Grouping happens when a film's page is first opened or after a scan |
+| Trailers mixed in with your movies | Put them in a `Trailers/` folder or name them `-trailer`. See [Media folders → Extras](libraries.md#extras) |
+| Movies not grouped into a collection | Collections need a TMDB key, and at least two films of the collection on the server. Grouping happens when a film's page is first opened or after a scan |
 
 ## Covers and metadata
 

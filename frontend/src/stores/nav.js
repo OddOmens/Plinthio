@@ -1,7 +1,7 @@
 // What the side bar shows (GET /api/nav): the person's own libraries (lists, smart lists and
 // folders) and the media type counts, the admin's media folders, and the navigation layout the
-// admin allows. Loaded once per sign-in; anything that changes a library or a media folder
-// calls refresh().
+// admin allows. Loaded once per sign-in. Anything that changes a library calls changed(), so
+// every page showing libraries can follow; a media folder change calls refresh().
 import { defineStore } from 'pinia';
 import { ref, computed, watch } from 'vue';
 import api from '../api/client';
@@ -22,7 +22,8 @@ export const useNavStore = defineStore('nav', () => {
   const userCanChange = ref(true);
   const loaded = ref(false);
   const error = ref(false);
-  // Goes up when the side bar renames, pins or deletes a library, for a page showing it to reload.
+  // Goes up whenever a library is made, renamed, pinned, filled or deleted, for pages showing
+  // libraries (Home, the Libraries page) to reload.
   const changes = ref(0);
   let loadedFor = null;
   let inFlight = null;
@@ -77,7 +78,7 @@ export const useNavStore = defineStore('nav', () => {
     return fetchNav({ fresh: true });
   }
 
-  /** After a library was changed from outside the page that shows it. */
+  /** After any change to a library: the side bar recounts and pages showing libraries reload. */
   function changed() {
     changes.value++;
     return refresh();

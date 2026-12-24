@@ -202,7 +202,7 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 *HTTP 409.* The feed address is already in this podcasts folder.
 
-**What to do:** Open the podcast from your shelf instead. To start over, unfollow it first.
+**What to do:** Open the podcast you already follow instead. To start over, unfollow it first.
 
 ## Playback
 
@@ -394,7 +394,7 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 *HTTP 409.* A request for this title was accepted and marked as added.
 
-**What to do:** Search for it on the shelf.
+**What to do:** Search for it.
 
 ### P505: Request can no longer be withdrawn
 

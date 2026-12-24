@@ -40,7 +40,6 @@
           v-if="section.id === 'libraries'"
           v-model:creating="creating"
           :drawer="drawer"
-          :active-type="activeType"
           @navigate="$emit('navigate')"
         />
 

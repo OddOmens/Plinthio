@@ -1,12 +1,12 @@
 {
   "lists": "Libraries",
   "liveTv": "Live TV",
-  "searchLibrary": "Search titles",
+  "searchLibrary": "Search",
   "searchEverything": "Search titles, authors, series",
   "clearSearch": "Clear search",
   "openMenu": "Open menu",
   "closeMenu": "Close menu",
-  "backToShelves": "Back to Shelves",
+  "backToShelves": "Back to Home",
   "account": {
     "menuTitle": "Account menu ({name})",
     "menuLabel": "Account menu for {name}",

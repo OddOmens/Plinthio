@@ -1,35 +1,25 @@
 {
   "title": "Bibliothèques",
-  "intro": "Créez vos propres bibliothèques, comme « Films à enchaîner » ou « Séries en amoureux », et rangez leurs titres dans votre ordre. Vous seul les voyez, et elles peuvent contenir des titres que le serveur n'a pas encore.",
+  "intro": "Vos propres bibliothèques, comme « Films à enchaîner » ou « Séries en amoureux ». Remplissez-en une vous-même, dans votre ordre et avec des titres que le serveur n'a pas encore, ou créez une bibliothèque intelligente qui se remplit toute seule selon des règles. Vous seul les voyez.",
   "requests": "Demandes",
   "categories": {
+    "all": "Toutes",
     "movies": "Films",
     "shows": "Séries",
     "anime": "Anime",
     "read": "Lecture",
-    "listen": "Écoute",
-    "mixed": "Mixtes"
+    "listen": "Écoute"
   },
   "titleCount": {
     "one": "{count} titre",
     "other": "{count} titres"
   },
   "newList": "Nouvelle bibliothèque",
-  "newListName": {
-    "movies": "Films à enchaîner",
-    "shows": "Séries en amoureux",
-    "anime": "Anime du week-end",
-    "read": "Lectures d'été",
-    "listen": "Pour la route",
-    "mixed": "Jours de pluie"
-  },
-  "noLists": {
-    "movies": "Aucune bibliothèque de films pour le moment.",
-    "shows": "Aucune bibliothèque de séries pour le moment.",
-    "anime": "Aucune bibliothèque d'anime pour le moment.",
-    "read": "Aucune bibliothèque de lecture pour le moment.",
-    "listen": "Aucune bibliothèque d'écoute pour le moment.",
-    "mixed": "Aucune bibliothèque mixte pour le moment. Une bibliothèque mixte accepte n'importe quel type de titre."
+  "index": {
+    "filter": "Filtrer par type de média",
+    "search": "Rechercher des bibliothèques",
+    "none": "Aucune bibliothèque pour le moment. Créez-en une pour ce que vous voulez : une liste à voir, un ordre de lecture, vos favoris.",
+    "noMatch": "Aucune bibliothèque ne correspond."
   },
   "allLists": "Toutes les bibliothèques",
   "listFallback": "Bibliothèque",
@@ -44,7 +34,8 @@
   "empty": {
     "title": "Rien dans cette bibliothèque pour le moment",
     "hint": "Utilisez {addTitles} pour chercher n'importe quoi, sur le serveur ou non.",
-    "mixedHint": "Utilisez les trois points ({dots}) d'un titre de votre étagère pour l'ajouter ici."
+    "mixedHint": "Utilisez les trois points ({dots}) d'un titre pour l'ajouter ici.",
+    "smart": "Aucun titre ne correspond à ses règles pour le moment."
   },
   "moveEarlier": "Avancer",
   "moveLater": "Reculer",
@@ -65,23 +56,24 @@
   "addButton": {
     "inNamed": "Dans {list}",
     "title": "Ajouter à l'une de vos bibliothèques",
-    "list": "Bibliothèque",
-    "dialogLabel": "Ajouter {title} à une bibliothèque",
-    "heading": "Ajouter à une bibliothèque",
+    "list": "Bibliothèque"
+  },
+  "picker": {
+    "title": "Ajouter à une bibliothèque",
     "loading": "Chargement de vos bibliothèques…",
-    "newPlaceholder": "Nouvelle bibliothèque…",
-    "firstPlaceholder": "Nommez votre première bibliothèque, ex. Films à enchaîner"
+    "loadFailed": "Impossible de charger vos bibliothèques.",
+    "empty": "Aucune de vos bibliothèques ne peut encore l'accueillir. Créez-en une ci-dessous.",
+    "newLibrary": "Nouvelle bibliothèque",
+    "namePlaceholder": "ex. Favoris, Soirée ciné",
+    "updateFailed": "Impossible de modifier la bibliothèque.",
+    "createFailed": "Impossible de créer la bibliothèque."
   },
   "errors": {
     "loadLists": "Impossible de charger les bibliothèques.",
-    "loadYourLists": "Impossible de charger vos bibliothèques.",
-    "createList": "Impossible de créer la bibliothèque.",
-    "createThatList": "Impossible de créer cette bibliothèque.",
     "gone": "Cette bibliothèque n'existe plus.",
     "loadList": "Impossible de charger cette bibliothèque.",
     "deleteList": "Impossible de supprimer cette bibliothèque.",
     "addTitle": "Impossible d'ajouter ce titre.",
-    "addToList": "Impossible de l'ajouter à cette bibliothèque.",
     "request": "Impossible d'envoyer cette demande.",
     "reorder": "Impossible d'enregistrer le nouvel ordre.",
     "remove": "Impossible de retirer cette entrée.",

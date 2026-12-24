@@ -47,7 +47,7 @@
       },
       "features": {
         "label": "Funciones",
-        "desc": "Vistas de estantes, valoraciones, películas que faltan, watch parties, solicitudes y Seerr"
+        "desc": "Formas de explorar, valoraciones, películas que faltan, watch parties, solicitudes y Seerr"
       },
       "playback": {
         "label": "Reproducción",
@@ -88,7 +88,7 @@
       "accent": "El color de realce en botones, insignias y la pestaña actual.",
       "pageWidth": "Qué tan anchas son las páginas en una pantalla grande.",
       "pauseScreen": "Lo que aparece tras un par de segundos en pausa; se desvanece cuando alguien mueve el ratón o toca la pantalla. El reparto, el equipo y los datos vienen de TMDB si hay una clave configurada.",
-      "cardStyle": "Cuánto muestra cada título en las estanterías."
+      "cardStyle": "Cuánto muestra la tarjeta de cada título."
     },
     "branding": {
       "title": "Nombre y aviso de inicio de sesión",
@@ -138,7 +138,7 @@
       "writableFree": "El servidor puede escribir ahí · {free} libres.",
       "sameDisk": "Está en el mismo disco que los datos del servidor, así que protege frente a errores pero no frente a un disco averiado. Es mejor una carpeta en otra unidad.",
       "otherDisk": "Está en un disco distinto al de los datos del servidor.",
-      "hint": "Una carpeta tal como la ve el servidor. En Docker: cualquier lugar bajo {media} que no sea de solo lectura, u otra unidad montada en {backups} (Documentos → Backups & Data Safety).",
+      "hint": "Una carpeta tal como la ve el servidor. En Docker: cualquier lugar bajo {media} que no sea de solo lectura, u otra unidad montada en {backups} (Documentos → Copias de seguridad).",
       "keepThere": "Conservar allí",
       "copyFiles": "Copiar también las fotos de perfil, las portadas y los certificados HTTPS",
       "copyServerKey": "Copiar también la clave de inicio de sesión",
@@ -174,7 +174,7 @@
     "title": "Funciones",
     "description": "Lo que está activado para todos en este servidor. Los cambios se guardan al hacerlos.",
     "shelfViews": {
-      "title": "Vistas de estantes",
+      "title": "Formas de explorar",
       "desc": "Alfabético y Creador siempre están. Desactivar una de las otras la oculta para todos."
     },
     "folderModes": {
@@ -207,7 +207,7 @@
       "title": "Películas y ver en compañía",
       "missingFilms": {
         "label": "Mostrar películas que faltan en colecciones",
-        "desc": "Una colección como Shrek o Star Wars también muestra las películas que no tienes, en gris y con un botón Solicitar. Nunca aparecen en el estante de Películas. Necesita una clave de TMDB."
+        "desc": "Una colección como Shrek o Star Wars también muestra las películas que no tienes, en gris y con un botón Solicitar. Nunca aparecen al explorar Películas. Necesita una clave de TMDB."
       },
       "watchParties": {
         "label": "Watch parties",
@@ -1168,7 +1168,7 @@
     "keepAsHistory": "Guardar como historial",
     "offloaded": {
       "title": "Archivados (guardados como historial)",
-      "hint": "Quitados para liberar espacio y guardados como historial: ocultos en estantes y búsquedas, mostrados en gris en su página con el progreso de todos. Si los archivos vuelven, se restauran solos.",
+      "hint": "Quitados para liberar espacio y guardados como historial: ocultos al explorar y en las búsquedas, mostrados en gris en su página con el progreso de todos. Si los archivos vuelven, se restauran solos.",
       "undo": "Deshacer"
     },
     "duplicates": {

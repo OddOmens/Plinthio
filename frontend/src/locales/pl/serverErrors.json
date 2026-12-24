@@ -184,7 +184,7 @@
       "title": "Podcast jest już obserwowany",
       "message": "Ten folder multimediów już obserwuje ten podcast",
       "meaning": "Adres kanału jest już w tym folderze podcastów.",
-      "fix": "Zamiast tego otwórz podcast ze swojej półki. Aby zacząć od nowa, najpierw przestań go obserwować."
+      "fix": "Zamiast tego otwórz podcast, który już obserwujesz. Aby zacząć od nowa, najpierw przestań go obserwować."
     },
     "P300": {
       "title": "Nie znaleziono multimediów",
@@ -370,7 +370,7 @@
       "title": "Już na serwerze",
       "message": "Ten tytuł został już dodany na serwer",
       "meaning": "Prośba o ten tytuł została przyjęta i oznaczona jako dodana.",
-      "fix": "Poszukaj go na półce."
+      "fix": "Wyszukaj go."
     },
     "P505": {
       "title": "Nie można już wycofać prośby",
@@ -569,8 +569,8 @@
     "libraryDeletedSuccessfully": "Usunięto folder multimediów",
     "markedAllVolumesAsRead": "Oznaczono wszystkie tomy jako przeczytane",
     "markedAllVolumesAsUnread": "Oznaczono wszystkie tomy jako nieprzeczytane",
-    "itemHiddenFromShelf": "Ukryto element na półce",
-    "itemRestoredToShelf": "Przywrócono element na półkę",
+    "itemHiddenFromShelf": "Ukryto element",
+    "itemRestoredToShelf": "Element znów widoczny",
     "seriesSettingsSaved": "Zapisano ustawienia serii",
     "libraryNeedsAName": "Biblioteka musi mieć nazwę",
     "libraryCreated": "Utworzono bibliotekę",
@@ -587,7 +587,7 @@
     "copiesKeptMustBeBetween1": "Liczba zachowanych kopii musi wynosić od 1 do 365",
     "scanIntervalMustBeBetween5": "Odstęp skanowania musi wynosić od 5 minut do 7 dni",
     "noBackupDestinationIsSet": "Nie ustawiono folderu na kopie zapasowe",
-    "shelfViewsUpdated": "Zaktualizowano widoki półki",
+    "shelfViewsUpdated": "Zaktualizowano sposoby przeglądania",
     "transcodingSettingsSaved": "Zapisano ustawienia transkodowania",
     "backupScheduleUpdated": "Zaktualizowano harmonogram kopii zapasowych",
     "automaticScanningUpdated": "Zaktualizowano automatyczne skanowanie",

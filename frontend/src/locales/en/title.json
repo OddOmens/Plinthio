@@ -1,9 +1,9 @@
 {
   "nav": {
-    "backToShelf": "Back to shelf",
-    "shelf": "Shelf",
+    "backToShelf": "Back to Home",
+    "shelf": "Home",
     "details": "Details",
-    "returnToShelf": "Return to Shelf"
+    "returnToShelf": "Back to Home"
   },
   "errors": {
     "loadHint": "Could not load this series or it may have been removed.",
@@ -243,7 +243,7 @@
     "targetOther": "{name}, other",
     "targetAll": "all of {name}",
     "confirmTitle": "Keep as history?",
-    "confirmMessage": "{target} will be hidden from shelves and search and can't be played, but stays here, greyed, with everyone's progress. Then delete the files to free the space. If they come back, it's restored by itself.",
+    "confirmMessage": "{target} will be hidden from browsing and search and can't be played, but stays here, greyed, with everyone's progress. Then delete the files to free the space. If they come back, it's restored by itself.",
     "confirmButton": "Keep as history"
   },
   "kids": {

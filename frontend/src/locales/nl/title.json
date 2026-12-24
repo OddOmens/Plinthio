@@ -1,9 +1,9 @@
 {
   "nav": {
-    "backToShelf": "Terug naar de plank",
-    "shelf": "Plank",
+    "backToShelf": "Terug naar Home",
+    "shelf": "Home",
     "details": "Details",
-    "returnToShelf": "Terug naar de plank"
+    "returnToShelf": "Terug naar Home"
   },
   "errors": {
     "loadHint": "Deze serie kon niet worden geladen of is mogelijk verwijderd.",
@@ -243,7 +243,7 @@
     "targetOther": "{name}, overig",
     "targetAll": "heel {name}",
     "confirmTitle": "Bewaren als geschiedenis?",
-    "confirmMessage": "{target} wordt verborgen in planken en zoekresultaten en kan niet worden afgespeeld, maar blijft hier staan, grijs, met ieders voortgang. Verwijder daarna de bestanden om ruimte vrij te maken. Komen ze terug, dan wordt alles vanzelf hersteld.",
+    "confirmMessage": "{target} wordt verborgen bij het bladeren en in zoekresultaten en kan niet worden afgespeeld, maar blijft hier staan, grijs, met ieders voortgang. Verwijder daarna de bestanden om ruimte vrij te maken. Komen ze terug, dan wordt alles vanzelf hersteld.",
     "confirmButton": "Bewaren als geschiedenis"
   },
   "kids": {

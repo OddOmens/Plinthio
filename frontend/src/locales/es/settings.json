@@ -10,7 +10,7 @@
     "security": { "label": "Seguridad", "desc": "Contraseña, verificación en dos pasos, dispositivos" },
     "devices": { "label": "Dispositivos", "desc": "Dónde has iniciado sesión, vincular una TV" },
     "appearance": { "label": "Apariencia", "desc": "Claro u oscuro, colores, navegación, tamaño del texto, idioma" },
-    "shelves": { "label": "Estanterías", "desc": "Tipos de medios, página de inicio, filas, vistas" },
+    "shelves": { "label": "Inicio y exploración", "desc": "Tipos de medios, página inicial, filas, formas de explorar" },
     "hidden": { "label": "Ocultos", "desc": "Carpetas multimedia, series, autores y títulos que has ocultado" },
     "recap": { "label": "Estadísticas", "desc": "Gráficos de lo que has reproducido y tu Resumen del año" },
     "activity": { "label": "Accesos e historial", "desc": "Tus inicios de sesión recientes y lo que has abierto" },
@@ -105,20 +105,20 @@
     }
   },
   "shelves": {
-    "title": "Estanterías",
-    "description": "Qué hay en tus estanterías y dónde se abre Plinthio. Se guarda sobre la marcha.",
+    "title": "Inicio y exploración",
+    "description": "Qué ves en Inicio y dónde se abre Plinthio. Se guarda sobre la marcha.",
     "mediaTypes": {
       "title": "Tipos de medios",
-      "desc": "Qué tipos de medios aparecen en tus estanterías. Deja al menos uno."
+      "desc": "Qué tipos de medios ves en Inicio y en Explorar. Deja al menos uno."
     },
     "startOn": {
       "title": "Empezar en",
-      "desc": "La estantería con la que se abre Plinthio.",
+      "desc": "La página con la que se abre Plinthio.",
       "all": "Todos los medios"
     },
     "homeRows": {
       "title": "Filas de Inicio",
-      "desc": "Las filas que hay sobre tu estantería en Inicio. Desactiva las que no quieras y pon el resto en tu orden.",
+      "desc": "Las filas de la parte superior de Inicio. Desactiva las que no quieras y pon el resto en tu orden.",
       "moveUp": "Subir {row}",
       "moveDown": "Bajar {row}",
       "rows": {
@@ -128,8 +128,8 @@
       }
     },
     "views": {
-      "title": "Vistas de estantería",
-      "desc": "Las vistas sobre tu estantería. Cada una muestra una tarjeta por serie; la alfabética siempre está.",
+      "title": "Formas de explorar",
+      "desc": "Los botones para agrupar en Inicio. Cada una muestra una tarjeta por serie; la alfabética siempre está.",
       "offByAdmin": "Desactivado por tu admin",
       "modes": {
         "alphabetical": { "label": "Alfabética", "desc": "Siempre activa. Todas las series y títulos de la A a la Z." },
@@ -160,7 +160,7 @@
     "description": "Lo que prefieres no ver. Solo cambia tu cuenta y puedes recuperar cualquier cosa cuando quieras.",
     "libraries": {
       "title": "Carpetas multimedia",
-      "desc": "Desactiva una carpeta multimedia y nada de ella volverá a aparecerte: ni en tus estanterías, ni en la búsqueda, ni en tus apps de lectura y sincronización.",
+      "desc": "Desactiva una carpeta multimedia y nada de ella volverá a aparecerte: ni en Inicio, ni en la búsqueda, ni en tus apps de lectura y sincronización.",
       "none": "Aún no hay carpetas multimedia."
     },
     "kids": {

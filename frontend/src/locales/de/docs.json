@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Dokumentation",
-    "backToLibrary": "Zurück zu den Regalen",
+    "backToLibrary": "Zurück zur Startseite",
     "serverStatus": "Serverstatus",
     "version": "Version {version}"
   },
@@ -459,14 +459,14 @@
       "items": "Listet Medientitel auf. Query-Parameter: {params}.",
       "item": "Alle Details zu einem Titel, mit Metadaten, Links zu Reihe und Autor und dem Fortschritt des anfragenden Kontos.",
       "series": "Alle Einträge einer Reihe, in Lese- bzw. Schaureihenfolge.",
-      "hide": "Blendet einen Titel in deinen eigenen Regalen aus (betrifft andere nicht). {unhide} macht das rückgängig.",
+      "hide": "Blendet einen Titel nur für dich aus (betrifft andere nicht). {unhide} macht das rückgängig.",
       "audioStream": "Audio-Stream mit Unterstützung für HTTP-206-Partial-Content-Range-Anfragen und ein Medien-Token ({token}).",
       "videoStream": "Video-Stream mit Range-Spulen für MP4, MKV und WebM.",
       "playbackInfo": "Meldet, ob eine Datei live umgewandelt werden muss, bevor der Client den Stream anfordert.",
       "mangaPages": "Liefert die Seitenzahl und die Bildliste für CBZ/ZIP-Archive.",
       "bookFile": "Liefert die unveränderte EPUB/PDF-Datei für den Reader im Browser.",
       "progress": "Aktualisiert den Wiedergabe- bzw. Lesefortschritt. JSON-Body: {body}.",
-      "continue": "Das Regal „Weitermachen“ – alle angefangenen Titel des aktuellen Kontos, die neuesten zuerst.",
+      "continue": "Die Reihe „Weitermachen“ – alle angefangenen Titel des aktuellen Kontos, die neuesten zuerst.",
       "bookmarks": "Legt ein Lesezeichen mit Zeitstempel oder Seite an, optional mit Notiz.",
       "stats": "Serverweite Summen und eine vollständige Aufschlüsselung nach Medientyp (Speicher, Anzahl, Autoren, Reihen). Erfordert die Admin-Rolle.",
       "updateUser": "Ändert Benutzername und/oder Rolle eines Kontos. Erfordert die Admin-Rolle.",

@@ -14,12 +14,15 @@
   },
   "cards": {
     "surface": "Surface colours",
-    "cardStyle": "Shelf card style",
+    "cardStyle": "Card style",
     "navigation": "Sidebar and top bar",
     "totals": "Your totals",
     "version": "Version and updates",
     "libraryFolders": "Media folders",
     "metadataEditor": "Edit and match titles",
     "accounts": "Accounts and roles"
+  },
+  "words": {
+    "library": "library, libraries, my libraries"
   }
 }

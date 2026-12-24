@@ -339,7 +339,7 @@ async function finish(skipped) {
 
     const patch = { onboardingComplete: true };
     if (!skipped) {
-      // A skip shouldn't quietly narrow someone's shelf to whatever was pre-selected.
+      // A skip shouldn't quietly narrow someone's Home to whatever was pre-selected.
       patch.enabledMediaTypes = [...choices.mediaTypes];
       const personalAccent = !authStore.isAdmin && customizationStore.isCustomizationAllowed('accentColor');
       if (personalAccent && choices.accent !== customizationStore.effectiveAccentTheme(authStore.user)) {

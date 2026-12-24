@@ -15,8 +15,8 @@
   },
   "interests": {
     "title": "O que você veio fazer aqui?",
-    "text": "Vamos mostrar estes na sua estante e esconder o resto. Escolha quantos quiser.",
-    "pickOne": "Escolha pelo menos um para a sua estante não ficar vazia.",
+    "text": "Vamos mostrar estes no Início e esconder o resto. Escolha quantos quiser.",
+    "pickOne": "Escolha pelo menos um para o Início não ficar vazio.",
     "types": {
       "manga": { "label": "Mangá", "hint": "Quadrinhos e graphic novels" },
       "book": { "label": "Livros", "hint": "Leitura de EPUB e PDF" },
@@ -32,8 +32,8 @@
   },
   "done": {
     "title": "Tudo pronto",
-    "everything": "Sua estante está mostrando tudo. Pode começar.",
-    "tuned": "Sua estante está ajustada para {list}. Você pode adicionar mais quando quiser em Configurações."
+    "everything": "O Início está mostrando tudo. Pode começar.",
+    "tuned": "O Início está ajustado para {list}. Você pode adicionar mais quando quiser em Configurações."
   },
   "nav": {
     "startBrowsing": "Começar a explorar",

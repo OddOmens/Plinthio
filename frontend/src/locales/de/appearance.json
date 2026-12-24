@@ -39,7 +39,7 @@
     },
     "cardStyle": {
       "title": "Kartenstil",
-      "desc": "Wie viel jeder Titel in deinen Regalen zeigt."
+      "desc": "Wie viel die Karte jedes Titels zeigt."
     },
     "pauseScreen": {
       "title": "Pausenbildschirm",
@@ -63,7 +63,7 @@
     },
     "posterSize": {
       "title": "Postergröße",
-      "desc": "Wie groß Poster und Cover in deinen Regalen sind. Kompakt zeigt mehr in einer Reihe."
+      "desc": "Wie groß Poster und Cover sind. Kompakt zeigt mehr in einer Reihe."
     },
     "motion": {
       "title": "Bewegung",

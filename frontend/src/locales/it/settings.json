@@ -23,8 +23,8 @@
       "desc": "Chiaro o scuro, colori, navigazione, dimensione del testo, lingua"
     },
     "shelves": {
-      "label": "Scaffali",
-      "desc": "Tipi di contenuto, pagina iniziale, righe, viste"
+      "label": "Home ed esplorazione",
+      "desc": "Tipi di contenuto, pagina iniziale, righe, modi di sfogliare"
     },
     "hidden": {
       "label": "Nascosti",
@@ -171,20 +171,20 @@
     }
   },
   "shelves": {
-    "title": "Scaffali",
-    "description": "Cosa c'è sui tuoi scaffali e dove si apre Plinthio. Si salva man mano.",
+    "title": "Home ed esplorazione",
+    "description": "Cosa vedi nella Home e dove si apre Plinthio. Si salva man mano.",
     "mediaTypes": {
       "title": "Tipi di contenuto",
-      "desc": "Quali tipi di contenuto compaiono sui tuoi scaffali. Tienine almeno uno."
+      "desc": "Quali tipi di contenuto vedi nella Home e in Sfoglia. Tienine almeno uno."
     },
     "startOn": {
       "title": "Apri su",
-      "desc": "Lo scaffale su cui si apre Plinthio.",
+      "desc": "La pagina su cui si apre Plinthio.",
       "all": "Tutti i contenuti"
     },
     "homeRows": {
       "title": "Righe della Home",
-      "desc": "Le righe sopra il tuo scaffale nella Home. Disattiva quelle che non vuoi e metti le altre nel tuo ordine.",
+      "desc": "Le righe in cima alla Home. Disattiva quelle che non vuoi e metti le altre nel tuo ordine.",
       "moveUp": "Sposta su {row}",
       "moveDown": "Sposta giù {row}",
       "rows": {
@@ -194,8 +194,8 @@
       }
     },
     "views": {
-      "title": "Viste dello scaffale",
-      "desc": "Le viste sopra il tuo scaffale. Ognuna mostra una scheda per serie; Alfabetica c'è sempre.",
+      "title": "Modi di sfogliare",
+      "desc": "I pulsanti per raggruppare nella Home. Ognuna mostra una scheda per serie; Alfabetica c'è sempre.",
       "offByAdmin": "Disattivata dal tuo amministratore",
       "modes": {
         "alphabetical": {
@@ -238,7 +238,7 @@
     "description": "Quello che preferisci non vedere. Cambia solo il tuo account e puoi ripristinare tutto quando vuoi.",
     "libraries": {
       "title": "Cartelle multimediali",
-      "desc": "Disattiva una cartella multimediale e non vedrai più nulla di suo: né sui tuoi scaffali, né nella ricerca, né nelle app di lettura e sincronizzazione.",
+      "desc": "Disattiva una cartella multimediale e non vedrai più nulla di suo: né nella Home, né nella ricerca, né nelle app di lettura e sincronizzazione.",
       "none": "Ancora nessuna cartella multimediale."
     },
     "kids": {

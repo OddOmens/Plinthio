@@ -1,12 +1,12 @@
 {
-  "lists": "资料库",
+  "lists": "媒体库",
   "liveTv": "电视直播",
-  "searchLibrary": "搜索作品",
+  "searchLibrary": "搜索",
   "searchEverything": "搜索作品、作者、系列",
   "clearSearch": "清除搜索",
   "openMenu": "打开菜单",
   "closeMenu": "关闭菜单",
-  "backToShelves": "返回书架",
+  "backToShelves": "返回首页",
   "account": {
     "menuTitle": "帐户菜单（{name}）",
     "menuLabel": "{name} 的帐户菜单",

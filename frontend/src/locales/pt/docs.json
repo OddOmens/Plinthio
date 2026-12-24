@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Documentação",
-    "backToLibrary": "Voltar às estantes",
+    "backToLibrary": "Voltar ao Início",
     "serverStatus": "Status do servidor",
     "version": "Versão {version}"
   },
@@ -459,14 +459,14 @@
       "items": "Lista itens de mídia. Parâmetros de consulta: {params}.",
       "item": "Detalhes completos de um único item, incluindo metadados, vínculos de série/autor e o progresso do usuário que fez a requisição.",
       "series": "Todas as entradas de uma série, na ordem de leitura/exibição.",
-      "hide": "Oculta um item das suas próprias estantes (não afeta outros usuários). {unhide} desfaz isso.",
+      "hide": "Oculta um item só para você (não afeta outros usuários). {unhide} desfaz isso.",
       "audioStream": "Endpoint de streaming de áudio com suporte a requisições de intervalo HTTP 206 Partial Content e um token de mídia ({token}).",
       "videoStream": "Endpoint de streaming de vídeo com navegação por intervalos para MP4, MKV e WebM.",
       "playbackInfo": "Informa se um arquivo precisa de transcodificação na hora antes de o cliente pedir o stream.",
       "mangaPages": "Retorna o total de páginas e o manifesto de imagens de arquivos CBZ/ZIP.",
       "bookFile": "Serve o arquivo EPUB/PDF bruto para o leitor no navegador.",
       "progress": "Atualiza o progresso de reprodução/leitura. Corpo JSON: {body}.",
-      "continue": "A estante \"Continuar\" — todos os itens em andamento do usuário atual, dos mais recentes aos mais antigos.",
+      "continue": "A fileira \"Continuar\" — todos os itens em andamento do usuário atual, dos mais recentes aos mais antigos.",
       "bookmarks": "Cria um marcador por tempo ou por página, com uma nota opcional.",
       "stats": "Totais do servidor e um detalhamento completo por tipo de mídia (armazenamento, contagens, autores, séries). Exige a função de administrador.",
       "updateUser": "Atualiza o nome de usuário e/ou a função de um usuário. Exige a função de administrador.",

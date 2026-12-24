@@ -23,8 +23,8 @@
       "desc": "Licht of donker, kleuren, navigatie, tekstgrootte, taal"
     },
     "shelves": {
-      "label": "Planken",
-      "desc": "Mediatypen, startpagina, rijen, weergaven"
+      "label": "Home & bladeren",
+      "desc": "Mediatypen, startpagina, rijen, manieren om te bladeren"
     },
     "hidden": {
       "label": "Verborgen",
@@ -171,20 +171,20 @@
     }
   },
   "shelves": {
-    "title": "Planken",
-    "description": "Wat er op je planken staat en waar Plinthio opent. Wordt direct opgeslagen.",
+    "title": "Home & bladeren",
+    "description": "Wat je op Home ziet en waar Plinthio opent. Wordt direct opgeslagen.",
     "mediaTypes": {
       "title": "Mediatypen",
-      "desc": "Welke soorten media op je planken verschijnen. Houd er minstens één."
+      "desc": "Welke soorten media je op Home en onder Bladeren ziet. Houd er minstens één."
     },
     "startOn": {
       "title": "Beginnen op",
-      "desc": "De plank waarop Plinthio opent.",
+      "desc": "De pagina waarop Plinthio opent.",
       "all": "Alle media"
     },
     "homeRows": {
       "title": "Rijen op Home",
-      "desc": "De rijen boven je plank op Home. Zet uit wat je niet wilt en zet de rest in jouw volgorde.",
+      "desc": "De rijen bovenaan Home. Zet uit wat je niet wilt en zet de rest in jouw volgorde.",
       "moveUp": "{row} omhoog",
       "moveDown": "{row} omlaag",
       "rows": {
@@ -194,8 +194,8 @@
       }
     },
     "views": {
-      "title": "Plankweergaven",
-      "desc": "De weergaven boven je plank. Elke weergave toont één kaart per serie; Alfabetisch is er altijd.",
+      "title": "Manieren om te bladeren",
+      "desc": "De knoppen om te groeperen op Home. Elke weergave toont één kaart per serie; Alfabetisch is er altijd.",
       "offByAdmin": "Uitgezet door je admin",
       "modes": {
         "alphabetical": {
@@ -238,7 +238,7 @@
     "description": "Wat je liever niet ziet. Alleen je eigen account verandert, en je kunt alles altijd terughalen.",
     "libraries": {
       "title": "Mediamappen",
-      "desc": "Zet een mediamap uit en niets daaruit verschijnt nog bij jou: niet op je planken, niet in zoekresultaten en niet in je lees- en sync-apps.",
+      "desc": "Zet een mediamap uit en niets daaruit verschijnt nog bij jou: niet op Home, niet in zoekresultaten en niet in je lees- en sync-apps.",
       "none": "Nog geen mediamappen."
     },
     "kids": {

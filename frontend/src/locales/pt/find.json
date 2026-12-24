@@ -21,5 +21,8 @@
     "libraryFolders": "Pastas de mídia",
     "metadataEditor": "Editar e identificar títulos",
     "accounts": "Contas e funções"
+  },
+  "words": {
+    "library": "biblioteca, bibliotecas, minhas bibliotecas"
   }
 }

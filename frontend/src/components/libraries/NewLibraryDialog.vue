@@ -3,26 +3,20 @@
     <div @keydown.escape.stop="emit('close')">
       <FeatureModal :title="$t('navigation.libraries.new')" @close="emit('close')">
         <form :id="formId" class="flex flex-col gap-4" @submit.prevent="submit">
-          <fieldset class="min-w-0 flex flex-col gap-2">
-            <legend class="text-xs font-medium text-foreground mb-2">{{ $t('navigation.libraries.kind') }}</legend>
-            <label
-              v-for="option in KINDS"
-              :key="option.id"
-              :class="[
-                'flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition',
-                kind === option.id ? 'border-primary/60 bg-primary/5' : 'border-border hover:bg-muted/40'
-              ]"
-            >
-              <input v-model="kind" type="radio" name="kind" :value="option.id" class="mt-1 accent-primary flex-shrink-0" />
-              <component :is="option.icon" class="w-4 h-4 mt-0.5 text-muted-foreground flex-shrink-0" aria-hidden="true" />
-              <span class="min-w-0 flex flex-col gap-0.5">
-                <span class="text-sm font-medium text-foreground">{{ $t(option.label) }}</span>
-                <span class="text-xs text-muted-foreground leading-relaxed">{{ $t(option.desc) }}</span>
-              </span>
-            </label>
-          </fieldset>
+          <label class="flex flex-col gap-1 text-xs font-medium text-foreground">
+            {{ $t('navigation.libraries.name') }}
+            <input
+              ref="nameEl"
+              v-model="name"
+              type="text"
+              maxlength="200"
+              required
+              :placeholder="$t('navigation.libraries.namePlaceholder')"
+              :class="inputClass"
+            />
+          </label>
 
-          <fieldset v-if="kind === 'manual'" class="min-w-0">
+          <fieldset class="min-w-0">
             <legend class="text-xs font-medium text-foreground mb-2">{{ $t('navigation.libraries.holds') }}</legend>
             <div class="flex flex-wrap gap-1.5">
               <label
@@ -35,32 +29,33 @@
               >
                 <input v-model="holds" type="radio" name="holds" :value="option.id" class="sr-only" />
                 <component :is="option.icon" class="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
-                {{ $t(`lists.categories.${option.id}`) }}
+                {{ option.label }}
               </label>
             </div>
           </fieldset>
 
-          <label v-if="kind === 'manual'" class="flex flex-col gap-1 text-xs font-medium text-foreground">
-            {{ $t('navigation.libraries.name') }}
-            <input
-              ref="nameEl"
-              v-model="name"
-              type="text"
-              maxlength="200"
-              required
-              :placeholder="$t('navigation.libraries.namePlaceholder')"
-              :class="inputClass"
-            />
+          <label
+            :class="[
+              'flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition',
+              smart ? 'border-primary/60 bg-primary/5' : 'border-border hover:bg-muted/40'
+            ]"
+          >
+            <input v-model="smart" type="checkbox" class="mt-1 accent-primary flex-shrink-0" />
+            <component :is="SMART_LIST_ICON" class="w-4 h-4 mt-0.5 text-muted-foreground flex-shrink-0" aria-hidden="true" />
+            <span class="min-w-0 flex flex-col gap-0.5">
+              <span class="text-sm font-medium text-foreground">{{ $t('navigation.libraries.smart') }}</span>
+              <span class="text-xs text-muted-foreground leading-relaxed">{{ $t('navigation.libraries.smartDesc') }}</span>
+            </span>
           </label>
-          <p v-else class="text-xs text-muted-foreground">{{ $t('navigation.libraries.smartNext') }}</p>
+          <p v-if="smart" class="text-xs text-muted-foreground">{{ $t('navigation.libraries.smartNext') }}</p>
 
           <p v-if="error" role="alert" class="text-xs text-destructive">{{ error }}</p>
         </form>
 
         <template #footer>
           <button type="button" :class="secondaryBtn" @click="emit('close')">{{ $t('common.cancel') }}</button>
-          <button type="submit" :form="formId" :class="primaryBtn" :disabled="saving || (kind === 'manual' && !name.trim())">
-            {{ kind === 'manual' ? $t('common.create') : $t('navigation.libraries.next') }}
+          <button type="submit" :form="formId" :class="primaryBtn" :disabled="saving || !name.trim()">
+            {{ smart ? $t('navigation.libraries.next') : $t('common.create') }}
           </button>
         </template>
       </FeatureModal>
@@ -69,7 +64,7 @@
 </template>
 
 <script setup>
-import { ref, watch, nextTick, onMounted, onBeforeUnmount, useId } from 'vue';
+import { ref, nextTick, onMounted, onBeforeUnmount, useId } from 'vue';
 import { useRoute } from 'vue-router';
 import api from '../../api/client';
 import { MIXED_LIBRARY_ICON, SMART_LIST_ICON, LIST_CATEGORY_ICONS } from '../../composables/useNavItems';
@@ -78,47 +73,44 @@ import FeatureModal from '../features/FeatureModal.vue';
 import { inputClass, primaryBtn, secondaryBtn } from '../features/ui';
 import { t } from '../../i18n';
 
+// `smart` hands over { name, category } for the rules editor to carry on with.
 const emit = defineEmits(['close', 'created', 'smart']);
 
-const KINDS = [
-  { id: 'manual', icon: MIXED_LIBRARY_ICON, label: 'navigation.libraries.manual', desc: 'navigation.libraries.manualDesc' },
-  { id: 'smart', icon: SMART_LIST_ICON, label: 'navigation.libraries.smart', desc: 'navigation.libraries.smartDesc' }
-];
-
-// The same choices, in the same order, as the tabs of the Libraries page.
+const ANY = 'all';
+// The same choices, in the same order, as the filters of the Libraries page.
 const HOLDS = [
-  ...LIST_CATEGORIES.map((c) => ({ id: c.id, icon: LIST_CATEGORY_ICONS[c.id] })),
-  { id: 'mixed', icon: MIXED_LIBRARY_ICON }
+  { id: ANY, icon: MIXED_LIBRARY_ICON, get label() { return t('navigation.libraries.holdsAny'); } },
+  ...LIST_CATEGORIES.map((c) => ({ id: c.id, icon: LIST_CATEGORY_ICONS[c.id], get label() { return c.label; } }))
 ];
 
 const route = useRoute();
 const formId = useId();
-const kind = ref('manual');
-// Made from a tab of the Libraries page, it starts as that tab's kind.
-const holds = ref(HOLDS.some((h) => h.id === route.query.category) && route.path === '/lists' ? route.query.category : 'mixed');
+// Made while the Libraries page is filtered to one kind, it starts as that kind.
+const fromPage = route.path === '/lists' && HOLDS.some((h) => h.id === route.query.category) ? route.query.category : ANY;
+const holds = ref(fromPage);
+const smart = ref(false);
 const name = ref('');
 const nameEl = ref(null);
 const saving = ref(false);
 const error = ref('');
 let returnFocus = document.activeElement;
 
-watch(kind, (value) => { if (value === 'manual') nextTick(() => nameEl.value?.focus()); });
-
-// A mixed library is a 'collection', which takes any kind of title; one of a single kind is a
-// 'readlist', which can also keep titles the server doesn't have yet.
+// Both manual types can do the same things now. One kept to a kind of media is still made as a
+// 'readlist', because the Kobo sync, OPDS reading lists and older apps look for those by
+// category; one for any media is a 'collection', since a readlist can't keep an empty category.
 async function submit() {
-  if (kind.value === 'smart') {
-    // The rules editor opens next and takes over.
-    returnFocus = null;
-    emit('smart');
-    return;
-  }
   const value = name.value.trim();
   if (!value || saving.value) return;
+  if (smart.value) {
+    // The rules editor opens next and takes over.
+    returnFocus = null;
+    emit('smart', { name: value, category: holds.value });
+    return;
+  }
   saving.value = true;
   error.value = '';
   try {
-    const body = holds.value === 'mixed'
+    const body = holds.value === ANY
       ? { name: value, type: 'collection' }
       : { name: value, type: 'readlist', category: holds.value };
     const res = await api.post('/collections', body);

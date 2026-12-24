@@ -184,7 +184,7 @@
       "title": "Podcast wordt al gevolgd",
       "message": "Deze mediamap volgt die podcast al",
       "meaning": "Het feedadres staat al in deze podcastmap.",
-      "fix": "Open de podcast in plaats daarvan vanaf je plank. Wil je opnieuw beginnen, ontvolg hem dan eerst."
+      "fix": "Open in plaats daarvan de podcast die je al volgt. Wil je opnieuw beginnen, ontvolg hem dan eerst."
     },
     "P300": {
       "title": "Media niet gevonden",
@@ -370,7 +370,7 @@
       "title": "Al op de server",
       "message": "Die titel is al aan de server toegevoegd",
       "meaning": "Een verzoek voor deze titel is geaccepteerd en gemarkeerd als toegevoegd.",
-      "fix": "Zoek ernaar op de plank."
+      "fix": "Zoek ernaar."
     },
     "P505": {
       "title": "Verzoek kan niet meer worden ingetrokken",
@@ -569,8 +569,8 @@
     "libraryDeletedSuccessfully": "Mediamap verwijderd",
     "markedAllVolumesAsRead": "Alle delen als gelezen gemarkeerd",
     "markedAllVolumesAsUnread": "Alle delen als ongelezen gemarkeerd",
-    "itemHiddenFromShelf": "Item verborgen van de plank",
-    "itemRestoredToShelf": "Item teruggezet op de plank",
+    "itemHiddenFromShelf": "Item verborgen",
+    "itemRestoredToShelf": "Item weer zichtbaar",
     "seriesSettingsSaved": "Serie-instellingen opgeslagen",
     "libraryNeedsAName": "Een bibliotheek heeft een naam nodig",
     "libraryCreated": "Bibliotheek gemaakt",
@@ -587,7 +587,7 @@
     "copiesKeptMustBeBetween1": "Het aantal bewaarde kopieën moet tussen 1 en 365 liggen",
     "scanIntervalMustBeBetween5": "Het scaninterval moet tussen 5 minuten en 7 dagen liggen",
     "noBackupDestinationIsSet": "Er is geen back-uplocatie ingesteld",
-    "shelfViewsUpdated": "Plankweergaven bijgewerkt",
+    "shelfViewsUpdated": "Manieren om te bladeren bijgewerkt",
     "transcodingSettingsSaved": "Transcoderingsinstellingen opgeslagen",
     "backupScheduleUpdated": "Back-upschema bijgewerkt",
     "automaticScanningUpdated": "Automatisch scannen bijgewerkt",

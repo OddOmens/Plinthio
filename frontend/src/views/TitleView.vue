@@ -528,7 +528,7 @@
                 <p v-if="part.releaseDate" class="text-xs text-muted-foreground">{{ part.releaseDate.slice(0, 4) }}</p>
                 <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
                   <MissingFilmAction :part="part" compact />
-                  <AddToListButton :payload="partListPayload(part)" category="movies" compact />
+                  <AddToLibraryButton :payload="partListPayload(part)" compact />
                 </div>
               </div>
             </template>
@@ -1000,7 +1000,7 @@
                 <p v-if="entry.year" class="text-xs text-muted-foreground">{{ entry.year }}</p>
                 <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
                   <MissingFilmAction :part="entry.part" compact />
-                  <AddToListButton :payload="partListPayload(entry.part)" category="movies" compact />
+                  <AddToLibraryButton :payload="partListPayload(entry.part)" compact />
                 </div>
               </div>
             </template>
@@ -1238,12 +1238,7 @@
       @select-manga-page="handleMangaJump"
     />
 
-    <AddToFolderModal
-      :isOpen="!!libraryItem"
-      :item="libraryItem"
-      @close="libraryItem = null"
-      @updated="navStore.refresh()"
-    />
+    <AddToLibraryDialog v-if="libraryItem" :item="libraryItem" @close="libraryItem = null" />
 
     <MetadataSearchModal
       :is-open="editorOpen"
@@ -1278,12 +1273,12 @@ import { usePlayerStore } from '../stores/player';
 import { vocabFor, entryLabel, isTimeBased, isVideo, isListen, realCreator, seasonEpisode } from '../utils/mediaVocab';
 import { downloadKind } from '../stores/downloads';
 const BookmarksModal = defineAsyncComponent(() => import('../components/BookmarksModal.vue'));
-const AddToFolderModal = defineAsyncComponent(() => import('../components/AddToFolderModal.vue'));
+const AddToLibraryDialog = defineAsyncComponent(() => import('../components/libraries/AddToLibraryDialog.vue'));
 const MetadataSearchModal = defineAsyncComponent(() => import('../components/MetadataSearchModal.vue'));
 import RatingBar from '../components/RatingBar.vue';
 import MissingFilmAction from '../components/MissingFilmAction.vue';
 import AvailabilityBadge from '../components/AvailabilityBadge.vue';
-import AddToListButton from '../components/AddToListButton.vue';
+import AddToLibraryButton from '../components/libraries/AddToLibraryButton.vue';
 import ChapterEditor from '../components/features/ChapterEditor.vue';
 import EditionLinkModal from '../components/features/EditionLinkModal.vue';
 import { startParty } from '../utils/party';
@@ -1337,14 +1332,12 @@ import { useHiding } from '../composables/useHiding';
 import { useTitleMetadataEdit } from '../composables/useTitleMetadataEdit';
 import { parseServerDate } from '../utils/settingsFormat';
 import { useDownloadsStore } from '../stores/downloads';
-import { useNavStore } from '../stores/nav';
 
 const route = useRoute();
 const router = useRouter();
 const dialog = useDialogStore();
 const authStore = useAuthStore();
 const customizationStore = useCustomizationStore();
-const navStore = useNavStore();
 
 const loading = ref(true);
 const actionLoading = ref(false);

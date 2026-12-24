@@ -1,9 +1,9 @@
 {
   "nav": {
-    "backToShelf": "Zurück zum Regal",
-    "shelf": "Regal",
+    "backToShelf": "Zurück zur Startseite",
+    "shelf": "Startseite",
     "details": "Details",
-    "returnToShelf": "Zurück zum Regal"
+    "returnToShelf": "Zurück zur Startseite"
   },
   "errors": {
     "loadHint": "Diese Reihe konnte nicht geladen werden oder wurde entfernt.",
@@ -243,7 +243,7 @@
     "targetOther": "{name}, Sonstige",
     "targetAll": "alles von {name}",
     "confirmTitle": "Als Verlauf behalten?",
-    "confirmMessage": "{target} wird in Regalen und der Suche ausgeblendet und kann nicht abgespielt werden, bleibt aber hier – ausgegraut, mit dem Fortschritt aller. Lösche danach die Dateien, um Platz zu schaffen. Kommen sie zurück, wird alles von selbst wiederhergestellt.",
+    "confirmMessage": "{target} wird beim Stöbern und in der Suche ausgeblendet und kann nicht abgespielt werden, bleibt aber hier – ausgegraut, mit dem Fortschritt aller. Lösche danach die Dateien, um Platz zu schaffen. Kommen sie zurück, wird alles von selbst wiederhergestellt.",
     "confirmButton": "Als Verlauf behalten"
   },
   "kids": {

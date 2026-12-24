@@ -7,7 +7,6 @@
   },
   "smart": {
     "badge": "Libreria intelligente",
-    "newButton": "Nuova libreria intelligente",
     "newTitle": "Nuova libreria intelligente",
     "editTitle": "Modifica libreria intelligente",
     "editRules": "Modifica regole",
@@ -241,7 +240,7 @@
   },
   "history": {
     "title": "Importa ed esporta",
-    "description": "Porta qui i tuoi scaffali e voti da Goodreads o StoryGraph (la loro esportazione CSV), oppure scarica i tuoi nello stesso formato.",
+    "description": "Porta qui la tua cronologia di lettura e i tuoi voti da Goodreads o StoryGraph (la loro esportazione CSV), oppure scarica i tuoi nello stesso formato.",
     "export": "Scarica CSV",
     "chooseFile": "Importa un CSV…",
     "import": "Importa",

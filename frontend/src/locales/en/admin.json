@@ -47,7 +47,7 @@
       },
       "features": {
         "label": "Features",
-        "desc": "Shelf views, ratings, missing films, watch parties, requests and Seerr"
+        "desc": "Ways to browse, ratings, missing films, watch parties, requests and Seerr"
       },
       "playback": {
         "label": "Playback",
@@ -88,7 +88,7 @@
       "accent": "The highlight colour on buttons, badges and the current tab.",
       "pageWidth": "How wide pages get on a big screen.",
       "pauseScreen": "What appears after a couple of seconds paused; it fades when someone moves the mouse or touches the screen. Cast, crew and facts come from TMDB when a key is set.",
-      "cardStyle": "How much each title shows on the shelves."
+      "cardStyle": "How much each title's card shows."
     },
     "branding": {
       "title": "Name and sign-in notice",
@@ -138,7 +138,7 @@
       "writableFree": "The server can write there · {free} free.",
       "sameDisk": "It's on the same disk as the server's data, so it guards against mistakes but not a failed disk. A folder on another drive is better.",
       "otherDisk": "It's on a different disk from the server's data.",
-      "hint": "A folder as the server sees it. In Docker: anywhere under {media} that isn't read-only, or another drive mounted at {backups} (Docs → Backups & Data Safety).",
+      "hint": "A folder as the server sees it. In Docker: anywhere under {media} that isn't read-only, or another drive mounted at {backups} (Documents → Backups & data safety).",
       "keepThere": "Keep there",
       "copyFiles": "Also copy profile pictures, covers and HTTPS certificates",
       "copyServerKey": "Also copy the sign-in key",
@@ -174,7 +174,7 @@
     "title": "Features",
     "description": "What's switched on for everyone on this server. Changes save as you make them.",
     "shelfViews": {
-      "title": "Shelf views",
+      "title": "Ways to browse",
       "desc": "Alphabetical and Creator are always there. Turning one of the others off hides it for everyone."
     },
     "folderModes": {
@@ -207,7 +207,7 @@
       "title": "Movies and watching together",
       "missingFilms": {
         "label": "Show missing films in collections",
-        "desc": "A collection like Shrek or Star Wars also lists the films you don't have, greyed out with a Request button. They never appear on the Movies shelf. Needs a TMDB key."
+        "desc": "A collection like Shrek or Star Wars also lists the films you don't have, greyed out with a Request button. They never appear when browsing Movies. Needs a TMDB key."
       },
       "watchParties": {
         "label": "Watch parties",
@@ -1168,7 +1168,7 @@
     "keepAsHistory": "Keep as history",
     "offloaded": {
       "title": "Offloaded (kept as history)",
-      "hint": "Removed to free space and kept as history: hidden from shelves and search, shown greyed on their title page with everyone's progress. If the files come back, they're restored by themselves.",
+      "hint": "Removed to free space and kept as history: hidden from browsing and search, shown greyed on their title page with everyone's progress. If the files come back, they're restored by themselves.",
       "undo": "Undo"
     },
     "duplicates": {

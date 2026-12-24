@@ -1,12 +1,12 @@
 {
   "lists": "라이브러리",
   "liveTv": "실시간 TV",
-  "searchLibrary": "작품 검색",
+  "searchLibrary": "검색",
   "searchEverything": "제목, 저자, 시리즈 검색",
   "clearSearch": "검색어 지우기",
   "openMenu": "메뉴 열기",
   "closeMenu": "메뉴 닫기",
-  "backToShelves": "책장으로 돌아가기",
+  "backToShelves": "홈으로 돌아가기",
   "account": {
     "menuTitle": "계정 메뉴 ({name})",
     "menuLabel": "{name}의 계정 메뉴",

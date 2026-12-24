@@ -184,7 +184,7 @@
       "title": "Podcast já seguido",
       "message": "Esta pasta de mídia já segue esse podcast",
       "meaning": "O endereço do feed já está nesta pasta de podcasts.",
-      "fix": "Abra o podcast pela sua estante. Para recomeçar, deixe de segui-lo primeiro."
+      "fix": "Abra o podcast que você já segue. Para recomeçar, deixe de segui-lo primeiro."
     },
     "P300": {
       "title": "Mídia não encontrada",
@@ -370,7 +370,7 @@
       "title": "Já está no servidor",
       "message": "Esse título já foi adicionado ao servidor",
       "meaning": "Um pedido deste título foi aceito e marcado como adicionado.",
-      "fix": "Procure-o na estante."
+      "fix": "Procure-o."
     },
     "P505": {
       "title": "O pedido não pode mais ser retirado",
@@ -569,8 +569,8 @@
     "libraryDeletedSuccessfully": "Pasta de mídia excluída",
     "markedAllVolumesAsRead": "Todos os volumes marcados como lidos",
     "markedAllVolumesAsUnread": "Todos os volumes marcados como não lidos",
-    "itemHiddenFromShelf": "Item ocultado da estante",
-    "itemRestoredToShelf": "Item devolvido à estante",
+    "itemHiddenFromShelf": "Item ocultado",
+    "itemRestoredToShelf": "Item visível de novo",
     "seriesSettingsSaved": "Configurações da série salvas",
     "libraryNeedsAName": "A biblioteca precisa de um nome",
     "libraryCreated": "Biblioteca criada",
@@ -587,7 +587,7 @@
     "copiesKeptMustBeBetween1": "As cópias mantidas precisam ficar entre 1 e 365",
     "scanIntervalMustBeBetween5": "O intervalo de verificação precisa ficar entre 5 minutos e 7 dias",
     "noBackupDestinationIsSet": "Nenhum destino de backup foi definido",
-    "shelfViewsUpdated": "Visualizações da estante atualizadas",
+    "shelfViewsUpdated": "Formas de explorar atualizadas",
     "transcodingSettingsSaved": "Configurações de transcodificação salvas",
     "backupScheduleUpdated": "Agendamento de backup atualizado",
     "automaticScanningUpdated": "Verificação automática atualizada",

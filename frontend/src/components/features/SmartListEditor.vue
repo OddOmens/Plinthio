@@ -20,23 +20,23 @@
 
     <div class="flex flex-col gap-2">
       <div v-for="(c, i) in rules.conditions" :key="c.key" class="flex flex-wrap items-center gap-2 p-2 rounded-lg border border-border">
-        <select v-model="c.field" :aria-label="$t('features.smart.field')" :class="inputClass" class="py-1.5" @change="fieldChanged(c)">
+        <select v-model="c.field" :aria-label="$t('features.smart.field')" :class="inputClass" class="py-1.5 max-w-full" @change="fieldChanged(c)">
           <option v-for="f in FIELD_ORDER" :key="f" :value="f">{{ $t(`features.smart.fields.${f}`) }}</option>
         </select>
-        <select v-model="c.op" :aria-label="$t('features.smart.operator')" :class="inputClass" class="py-1.5">
+        <select v-model="c.op" :aria-label="$t('features.smart.operator')" :class="inputClass" class="py-1.5 max-w-full">
           <option v-for="op in FIELDS[c.field].ops" :key="op" :value="op">{{ $t(`features.smart.ops.${op}`) }}</option>
         </select>
         <template v-if="needsValue(c)">
-          <select v-if="FIELDS[c.field].value === 'mediaType'" v-model="c.value" :class="inputClass" class="py-1.5 flex-1">
+          <select v-if="FIELDS[c.field].value === 'mediaType'" v-model="c.value" :class="inputClass" class="py-1.5 flex-auto max-w-full">
             <option v-for="type in ALL_MEDIA_TYPES" :key="type" :value="type">{{ MEDIA_TYPE_LABELS[type] }}</option>
           </select>
-          <select v-else-if="FIELDS[c.field].value === 'progress'" v-model="c.value" :class="inputClass" class="py-1.5 flex-1">
+          <select v-else-if="FIELDS[c.field].value === 'progress'" v-model="c.value" :class="inputClass" class="py-1.5 flex-auto max-w-full">
             <option v-for="state in PROGRESS_STATES" :key="state" :value="state">{{ $t(`features.smart.progress.${state}`) }}</option>
           </select>
-          <select v-else-if="c.field === 'library'" v-model="c.value" :class="inputClass" class="py-1.5 flex-1">
+          <select v-else-if="c.field === 'library'" v-model="c.value" :class="inputClass" class="py-1.5 flex-auto max-w-full">
             <option v-for="lib in libraries" :key="lib.id" :value="String(lib.id)">{{ lib.name }}</option>
           </select>
-          <select v-else-if="c.field === 'inList'" v-model="c.value" :class="inputClass" class="py-1.5 flex-1">
+          <select v-else-if="c.field === 'inList'" v-model="c.value" :class="inputClass" class="py-1.5 flex-auto max-w-full">
             <option v-for="l in otherLists" :key="l.id" :value="l.id">{{ l.name }}</option>
           </select>
           <input v-else-if="FIELDS[c.field].value === 'text'" v-model="c.value" type="text" :class="inputClass" class="flex-1 min-w-[8rem] py-1.5" />
@@ -52,7 +52,8 @@
       </button>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+    <!-- Sized to the longest sort name, which runs long in some languages. -->
+    <div class="grid grid-cols-1 sm:grid-cols-[auto_minmax(7rem,auto)_1fr] gap-3">
       <label class="flex flex-col gap-1 text-xs font-medium text-foreground">
         {{ $t('features.smart.sort') }}
         <select v-model="rules.sort" :class="inputClass" class="py-1.5">
@@ -93,7 +94,7 @@ import { ref, reactive, computed, watch, onMounted } from 'vue';
 import { Plus, X, Loader2 } from '@lucide/vue';
 import api from '../../api/client';
 import I18nT from '../../i18n/I18nT.vue';
-import { ALL_MEDIA_TYPES, MEDIA_TYPE_LABELS } from '../../constants/media';
+import { ALL_MEDIA_TYPES, MEDIA_TYPE_LABELS, LIST_CATEGORIES } from '../../constants/media';
 import { coverUrl } from '../../utils/cover';
 import FeatureModal from './FeatureModal.vue';
 import { inputClass, primaryBtn, secondaryBtn, errorText } from './ui';
@@ -126,14 +127,19 @@ const UNIT = { durationHours: 'hours', addedWithinDays: 'days', readWithinDays: 
 const SORTS = ['title', 'added', 'release', 'recent', 'rating', 'duration', 'random'];
 const PROGRESS_STATES = ['unread', 'in_progress', 'finished', 'skipped'];
 
+// `category` is a new library's media scope ('all' for any); `name` what it was called before
+// the rules editor opened.
 const props = defineProps({
   list: { type: Object, default: null },
-  category: { type: String, default: 'read' }
+  category: { type: String, default: 'all' },
+  name: { type: String, default: '' }
 });
 const emit = defineEmits(['close', 'saved']);
 
+const scope = LIST_CATEGORIES.find((c) => c.id === props.category) || null;
+
 let nextKey = 0;
-const name = ref(props.list?.name || '');
+const name = ref(props.list?.name || props.name);
 const pinnedHome = ref(!!props.list?.pinned_home);
 const stored = props.list?.rules || {};
 const rules = reactive({
@@ -154,7 +160,7 @@ const needsValue = (c) => !['isSet', 'isNotSet'].includes(c.op) && FIELDS[c.fiel
 
 function defaultValue(field) {
   switch (FIELDS[field].value) {
-    case 'mediaType': return props.category === 'listen' ? 'audiobook' : 'book';
+    case 'mediaType': return scope?.mediaTypes[0] || 'book';
     case 'progress': return 'unread';
     case 'rating': return 4;
     case 'year': return new Date().getFullYear() - 10;
@@ -217,7 +223,7 @@ async function save() {
       const res = await api.put(`/collections/${props.list.id}`, { name: name.value.trim(), rules: payload.value, pinnedHome: pinnedHome.value });
       saved = res.data.collection || { id: props.list.id };
     } else {
-      const res = await api.post('/collections', { name: name.value.trim(), type: 'smart', category: props.category, rules: payload.value, pinnedHome: pinnedHome.value });
+      const res = await api.post('/collections', { name: name.value.trim(), type: 'smart', category: scope ? scope.id : 'all', rules: payload.value, pinnedHome: pinnedHome.value });
       saved = res.data.collection;
     }
     emit('saved', saved);
@@ -232,11 +238,13 @@ async function save() {
 onMounted(async () => {
   const [libs, lists] = await Promise.all([
     api.get('/libraries').catch(() => null),
-    api.get('/collections', { params: { type: 'readlist' } }).catch(() => null)
+    api.get('/collections').catch(() => null)
   ]);
   libraries.value = libs?.data?.libraries || [];
-  otherLists.value = lists?.data?.collections || [];
-  if (!rules.conditions.length) addCondition(props.list ? 'progress' : 'mediaType');
+  // "My library" rules look at the titles put in a library by hand.
+  otherLists.value = (lists?.data?.collections || []).filter((l) => l.type !== 'smart' && l.id !== props.list?.id);
+  // A new library for one kind of media starts with that kind as its first rule.
+  if (!rules.conditions.length) addCondition(!props.list && scope ? 'mediaType' : 'progress');
   runPreview();
 });
 </script>

@@ -184,7 +184,7 @@
       "title": "すでにフォロー中のポッドキャストです",
       "message": "このメディアフォルダはすでにそのポッドキャストをフォローしています",
       "meaning": "そのフィードのアドレスは、すでにこのポッドキャストフォルダにあります。",
-      "fix": "代わりに本棚からそのポッドキャストを開いてください。最初からやり直すには、先にフォローを解除してください。"
+      "fix": "代わりに、すでにフォローしているそのポッドキャストを開いてください。最初からやり直すには、先にフォローを解除してください。"
     },
     "P300": {
       "title": "メディアが見つかりません",
@@ -370,7 +370,7 @@
       "title": "すでにサーバーにあります",
       "message": "そのタイトルはすでにサーバーに追加されています",
       "meaning": "この作品のリクエストは承認され、追加済みになっています。",
-      "fix": "棚で探してください。"
+      "fix": "検索して探してください。"
     },
     "P505": {
       "title": "リクエストを取り下げられません",
@@ -569,8 +569,8 @@
     "libraryDeletedSuccessfully": "メディアフォルダを削除しました",
     "markedAllVolumesAsRead": "すべての巻を既読にしました",
     "markedAllVolumesAsUnread": "すべての巻を未読にしました",
-    "itemHiddenFromShelf": "項目を棚から非表示にしました",
-    "itemRestoredToShelf": "項目を棚に戻しました",
+    "itemHiddenFromShelf": "項目を非表示にしました",
+    "itemRestoredToShelf": "項目を再表示しました",
     "seriesSettingsSaved": "シリーズの設定を保存しました",
     "libraryNeedsAName": "ライブラリには名前が必要です",
     "libraryCreated": "ライブラリを作成しました",
@@ -587,7 +587,7 @@
     "copiesKeptMustBeBetween1": "保持するコピーの数は 1〜365 の範囲で指定してください",
     "scanIntervalMustBeBetween5": "スキャンの間隔は 5 分〜7 日の範囲で指定してください",
     "noBackupDestinationIsSet": "バックアップの保存先が設定されていません",
-    "shelfViewsUpdated": "棚の表示を更新しました",
+    "shelfViewsUpdated": "ブラウズ方法を更新しました",
     "transcodingSettingsSaved": "トランスコードの設定を保存しました",
     "backupScheduleUpdated": "バックアップのスケジュールを更新しました",
     "automaticScanningUpdated": "自動スキャンを更新しました",

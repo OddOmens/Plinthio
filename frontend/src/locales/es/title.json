@@ -1,9 +1,9 @@
 {
   "nav": {
-    "backToShelf": "Volver al estante",
-    "shelf": "Estante",
+    "backToShelf": "Volver a Inicio",
+    "shelf": "Inicio",
     "details": "Detalles",
-    "returnToShelf": "Volver al estante"
+    "returnToShelf": "Volver a Inicio"
   },
   "errors": {
     "loadHint": "No se pudo cargar esta serie o puede que se haya eliminado.",
@@ -246,7 +246,7 @@
     "targetOther": "{name}, otros",
     "targetAll": "todo {name}",
     "confirmTitle": "¿Guardar como historial?",
-    "confirmMessage": "{target} se ocultará de los estantes y de la búsqueda y no se podrá reproducir, pero seguirá aquí, en gris, con el progreso de todos. Después borra los archivos para liberar espacio. Si vuelven, se restaura solo.",
+    "confirmMessage": "{target} se ocultará al explorar y en la búsqueda y no se podrá reproducir, pero seguirá aquí, en gris, con el progreso de todos. Después borra los archivos para liberar espacio. Si vuelven, se restaura solo.",
     "confirmButton": "Guardar como historial"
   },
   "kids": {

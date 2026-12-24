@@ -32,7 +32,7 @@
   },
   "media": {
     "title": "O que você vai guardar aqui?",
-    "text": "Estes aparecem na sua estante. Depois, cada pessoa escolhe os seus também.",
+    "text": "Estes aparecem no Início. Depois, cada pessoa escolhe os seus também.",
     "types": {
       "audiobook": { "title": "Audiolivros", "desc": "Capítulos, marcadores e retomada." },
       "manga": { "title": "Mangá e quadrinhos", "desc": "Leitor página a página, simples ou dupla." },
@@ -56,7 +56,7 @@
     "path": "Caminho da pasta (no host ou no contêiner)",
     "types": {
       "audiobooks": "Audiolivros",
-      "manga": "Mangá / Quadrinhos",
+      "manga": "Mangá / quadrinhos",
       "books": "Livros e PDFs",
       "shows": "Séries de TV",
       "movies": "Filmes",
@@ -149,7 +149,7 @@
     },
     "https": {
       "title": "Conexão segura em casa",
-      "text": "O app instalado e os downloads offline precisam de HTTPS. O Plinthio também fica em {url} com um certificado próprio, que cada dispositivo instala uma vez (Documentação → Configuração do app PWA no celular). Ou use o Tailscale para ter um endereço confiável sem instalar nada."
+      "text": "O app instalado e os downloads offline precisam de HTTPS. O Plinthio também fica em {url} com um certificado próprio, que cada dispositivo instala uma vez; veja Documentação → Instalar o app (PWA). Ou use o Tailscale para ter um endereço confiável sem instalar nada."
     }
   },
   "finished": {

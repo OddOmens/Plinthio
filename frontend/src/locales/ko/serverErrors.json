@@ -28,7 +28,7 @@
       "title": "충돌",
       "message": "이미 있는 항목과 충돌해요",
       "meaning": "이름 중복처럼 기존 데이터와 충돌하는 작업이에요.",
-      "fix": "무엇이 충돌했는지는 메시지에 나와 있어요. 먼저 기존 항목의 이름을 바꾸거나 삭제하세요."
+      "fix": "무엇이 충돌했는지는 메시지에 나와 있어요. 먼저 기존 항목의 이름을 변경하거나 삭제하세요."
     },
     "P005": {
       "title": "요청이 너무 많음",
@@ -184,7 +184,7 @@
       "title": "이미 팔로우 중인 팟캐스트예요",
       "message": "이 미디어 폴더는 이미 그 팟캐스트를 팔로우하고 있어요",
       "meaning": "그 피드 주소는 이미 이 팟캐스트 폴더에 있어요.",
-      "fix": "대신 책장에서 팟캐스트를 여세요. 처음부터 다시 하려면 먼저 팔로우를 취소하세요."
+      "fix": "대신 이미 팔로우 중인 팟캐스트를 여세요. 처음부터 다시 하려면 먼저 팔로우를 취소하세요."
     },
     "P300": {
       "title": "미디어를 찾을 수 없음",
@@ -370,7 +370,7 @@
       "title": "이미 서버에 있음",
       "message": "그 작품은 이미 서버에 추가됐어요",
       "meaning": "이 콘텐츠의 요청이 수락되어 추가됨으로 표시됐어요.",
-      "fix": "책장에서 찾아보세요."
+      "fix": "검색해서 찾아보세요."
     },
     "P505": {
       "title": "더 이상 요청을 취소할 수 없음",
@@ -569,8 +569,8 @@
     "libraryDeletedSuccessfully": "미디어 폴더를 삭제했어요",
     "markedAllVolumesAsRead": "모든 권을 읽음으로 표시했어요",
     "markedAllVolumesAsUnread": "모든 권을 읽지 않음으로 표시했어요",
-    "itemHiddenFromShelf": "항목을 책장에서 숨겼어요",
-    "itemRestoredToShelf": "항목을 책장에 다시 표시했어요",
+    "itemHiddenFromShelf": "항목을 숨겼어요",
+    "itemRestoredToShelf": "항목을 다시 표시했어요",
     "seriesSettingsSaved": "시리즈 설정을 저장했어요",
     "libraryNeedsAName": "라이브러리 이름이 필요해요",
     "libraryCreated": "라이브러리를 만들었어요",
@@ -587,7 +587,7 @@
     "copiesKeptMustBeBetween1": "보관할 사본 수는 1~365개 사이여야 해요",
     "scanIntervalMustBeBetween5": "스캔 간격은 5분~7일 사이여야 해요",
     "noBackupDestinationIsSet": "백업 저장 위치가 설정되지 않았어요",
-    "shelfViewsUpdated": "책장 보기를 업데이트했어요",
+    "shelfViewsUpdated": "둘러보기 방식을 업데이트했어요",
     "transcodingSettingsSaved": "트랜스코딩 설정을 저장했어요",
     "backupScheduleUpdated": "백업 일정을 업데이트했어요",
     "automaticScanningUpdated": "자동 스캔 설정을 업데이트했어요",

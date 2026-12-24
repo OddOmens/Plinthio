@@ -23,8 +23,8 @@
       "desc": "Jasny lub ciemny, kolory, nawigacja, rozmiar tekstu, język"
     },
     "shelves": {
-      "label": "Półki",
-      "desc": "Typy mediów, strona startowa, rzędy, widoki"
+      "label": "Strona główna i przeglądanie",
+      "desc": "Typy mediów, strona startowa, rzędy, sposoby przeglądania"
     },
     "hidden": {
       "label": "Ukryte",
@@ -171,20 +171,20 @@
     }
   },
   "shelves": {
-    "title": "Półki",
-    "description": "Co jest na twoich półkach i gdzie otwiera się Plinthio. Zapisuje się na bieżąco.",
+    "title": "Strona główna i przeglądanie",
+    "description": "Co widzisz na stronie głównej i gdzie otwiera się Plinthio. Zapisuje się na bieżąco.",
     "mediaTypes": {
       "title": "Typy mediów",
-      "desc": "Jakie rodzaje mediów pojawiają się na twoich półkach. Zostaw co najmniej jeden."
+      "desc": "Jakie rodzaje mediów widzisz na stronie głównej i w sekcji Przeglądaj. Zostaw co najmniej jeden."
     },
     "startOn": {
       "title": "Strona startowa",
-      "desc": "Półka, na której otwiera się Plinthio.",
+      "desc": "Strona, na której otwiera się Plinthio.",
       "all": "Wszystkie media"
     },
     "homeRows": {
       "title": "Rzędy na stronie głównej",
-      "desc": "Rzędy nad twoją półką na stronie głównej. Wyłącz te, których nie chcesz, a resztę ułóż po swojemu.",
+      "desc": "Rzędy u góry strony głównej. Wyłącz te, których nie chcesz, a resztę ułóż po swojemu.",
       "moveUp": "Przenieś w górę: {row}",
       "moveDown": "Przenieś w dół: {row}",
       "rows": {
@@ -194,8 +194,8 @@
       }
     },
     "views": {
-      "title": "Widoki półki",
-      "desc": "Widoki nad twoją półką. Każdy pokazuje jedną kartę na serię; Alfabetycznie jest zawsze dostępne.",
+      "title": "Sposoby przeglądania",
+      "desc": "Przyciski grupowania na stronie głównej. Każda pokazuje jedną kartę na serię; Alfabetycznie jest zawsze dostępne.",
       "offByAdmin": "Wyłączone przez administratora",
       "modes": {
         "alphabetical": {
@@ -240,7 +240,7 @@
     "description": "To, czego wolisz nie widzieć. Zmienia się tylko twoje konto i wszystko możesz w każdej chwili przywrócić.",
     "libraries": {
       "title": "Foldery multimediów",
-      "desc": "Wyłącz folder multimediów, a nic z niego nie pojawi się u ciebie: ani na półkach, ani w wyszukiwaniu, ani w aplikacjach do czytania i synchronizacji.",
+      "desc": "Wyłącz folder multimediów, a nic z niego nie pojawi się u ciebie: ani na stronie głównej, ani w wyszukiwaniu, ani w aplikacjach do czytania i synchronizacji.",
       "none": "Nie ma jeszcze folderów multimediów."
     },
     "kids": {

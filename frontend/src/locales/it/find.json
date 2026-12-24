@@ -21,5 +21,8 @@
     "libraryFolders": "Cartelle multimediali",
     "metadataEditor": "Modifica e abbina i titoli",
     "accounts": "Account e ruoli"
+  },
+  "words": {
+    "library": "libreria, librerie, le mie librerie"
   }
 }

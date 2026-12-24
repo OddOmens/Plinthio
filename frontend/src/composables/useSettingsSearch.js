@@ -22,6 +22,12 @@ function english(key, params) {
   return params ? node.replace(/\{(\w+)\}/g, (match, name) => params[name] ?? match) : node;
 }
 
+// A section's or card's words in the reader's language (and English), from its `words` key.
+function localWords(key) {
+  if (!key) return [];
+  return [t(key), english(key)].join(',').split(',').map((word) => word.trim()).filter(Boolean);
+}
+
 function cardTitle(card) {
   if (typeof card.title === 'function') return { text: card.title(), english: '' };
   const params = card.params?.();
@@ -48,7 +54,7 @@ export function settingsEntries(page, { elsewhere = '' } = {}) {
       fields: {
         title: fold(label),
         english: fold(english(page.labelKey(section.id))),
-        keywords: (section.keywords || []).map(fold),
+        keywords: [...(section.keywords || []), ...localWords(section.words)].map(fold),
         other: fold([desc, english(page.descKey(section.id))].join(' ')),
         section: true
       }
@@ -68,7 +74,7 @@ export function settingsEntries(page, { elsewhere = '' } = {}) {
         fields: {
           title: fold(title.text),
           english: fold(title.english),
-          keywords: (card.keywords || []).map(fold),
+          keywords: [...(card.keywords || []), ...localWords(card.words)].map(fold),
           other: fold(label),
           section: false
         }

@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Documentación",
-    "backToLibrary": "Volver a los estantes",
+    "backToLibrary": "Volver a Inicio",
     "serverStatus": "Estado del servidor",
     "version": "Versión {version}"
   },
@@ -459,14 +459,14 @@
       "items": "Lista los elementos. Parámetros de consulta: {params}.",
       "item": "Todos los detalles de un elemento, incluidos los metadatos, los enlaces a serie y autor, y el progreso del usuario que hace la petición.",
       "series": "Todas las entradas de una serie, en orden de lectura o visionado.",
-      "hide": "Oculta un elemento de tus propias estanterías (no afecta a otros usuarios). {unhide} lo deshace.",
+      "hide": "Oculta un elemento solo para ti (no afecta a otros usuarios). {unhide} lo deshace.",
       "audioStream": "Endpoint de streaming de audio compatible con peticiones por rangos HTTP 206 Partial Content y con un token multimedia ({token}).",
       "videoStream": "Endpoint de streaming de vídeo con avance por rangos para MP4, MKV y WebM.",
       "playbackInfo": "Indica si un archivo necesita conversión sobre la marcha antes de que el cliente pida el stream.",
       "mangaPages": "Devuelve el número total de páginas y la lista de imágenes de los archivos CBZ/ZIP.",
       "bookFile": "Sirve el archivo EPUB/PDF original para el lector del navegador.",
       "progress": "Actualiza el progreso de reproducción o lectura. Cuerpo JSON: {body}.",
-      "continue": "La estantería «Continuar»: todos los elementos en curso del usuario actual, los más recientes primero.",
+      "continue": "La fila «Continuar»: todos los elementos en curso del usuario actual, los más recientes primero.",
       "bookmarks": "Crea un marcador por tiempo o por página, con una nota opcional.",
       "stats": "Totales de todo el servidor y un desglose completo por tipo de contenido (almacenamiento, cantidades, autores, series). Requiere el rol de administrador.",
       "updateUser": "Cambia el nombre de usuario o el rol de un usuario. Requiere el rol de administrador.",

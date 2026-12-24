@@ -50,7 +50,7 @@
     "label": "그룹 기준"
   },
   "search": {
-    "label": "이 책장 검색",
+    "label": "이 작품들 검색",
     "placeholder": "제목, 저자, 시리즈 검색",
     "clear": "검색어 지우기"
   },
@@ -106,7 +106,7 @@
   "empty": {
     "title": "미디어가 없어요",
     "noMatches": "일치하는 항목이 없어요. 다른 검색어를 쓰거나 필터를 지워 보세요",
-    "noLibrary": "관리 → 미디어 폴더에서 미디어 폴더를 추가하면 책장이 채워져요",
+    "noLibrary": "관리 → 미디어 폴더에서 미디어 폴더를 추가하면 홈이 채워져요",
     "goToSettings": "설정으로 이동"
   },
   "loadedMore": {
@@ -122,15 +122,14 @@
   },
   "deleteFolder": {
     "title": "라이브러리를 삭제할까요?",
-    "message": "\"{name}\" 라이브러리가 삭제돼요. 안에 있던 작품은 책장에 그대로 남아요.",
+    "message": "\"{name}\" 라이브러리가 삭제돼요. 안에 있던 작품은 서버에 그대로 남아요.",
     "confirm": "라이브러리 삭제"
   },
   "errors": {
     "createFolder": "라이브러리를 만들지 못했어요.",
     "deleteFolder": "라이브러리를 삭제하지 못했어요.",
     "removeItem": "항목을 제거하지 못했어요",
-    "updateFolder": "라이브러리를 업데이트하지 못했어요.",
-    "load": "책장을 불러오지 못했어요."
+    "load": "홈을 불러오지 못했어요."
   },
   "rootFolder": "루트",
   "series": {
@@ -155,7 +154,7 @@
     "cancelDownload": "다운로드 취소",
     "downloadOffline": "오프라인용 다운로드",
     "editMetadata": "세부 정보 편집…",
-    "hide": "책장에서 숨기기",
+    "hide": "숨기기",
     "pages": {
       "other": "{count}쪽"
     },
@@ -163,23 +162,14 @@
     "durationHours": "{hours}시간 {minutes}분",
     "durationMinutes": "{minutes}분"
   },
-  "folderModal": {
-    "title": "라이브러리에 추가",
-    "loading": "라이브러리를 불러오는 중…",
-    "loadFailed": "라이브러리를 불러오지 못했어요.",
-    "empty": "아직 라이브러리가 없어요. 아래에서 만들어 보세요.",
-    "newFolder": "새 라이브러리",
-    "placeholder": "예: 즐겨찾기, 데이트하는 밤",
-    "adding": "추가 중..."
-  },
   "hiding": {
     "series": {
       "confirmTitle": "{name}을(를) 숨길까요?",
-      "confirmMessage": "{name}의 모든 작품이 모든 미디어 폴더의 책장, 검색, 앱에서 사라집니다. 나중에 추가되는 작품도 포함됩니다. 내 계정만 바뀌며, 설정 → 숨김에서 다시 표시할 수 있습니다."
+      "confirmMessage": "{name}의 모든 작품이 모든 미디어 폴더에 걸쳐 홈, 검색, 앱에서 사라집니다. 나중에 추가되는 작품도 포함됩니다. 내 계정만 바뀌며, 설정 → 숨김에서 다시 표시할 수 있습니다."
     },
     "author": {
       "confirmTitle": "{name}의 작품을 모두 숨길까요?",
-      "confirmMessage": "{name}의 모든 작품이 모든 미디어 폴더의 책장, 검색, 앱에서 사라집니다. 나중에 추가되는 작품도 포함됩니다. 내 계정만 바뀌며, 설정 → 숨김에서 다시 표시할 수 있습니다."
+      "confirmMessage": "{name}의 모든 작품이 모든 미디어 폴더에 걸쳐 홈, 검색, 앱에서 사라집니다. 나중에 추가되는 작품도 포함됩니다. 내 계정만 바뀌며, 설정 → 숨김에서 다시 표시할 수 있습니다."
     },
     "confirm": "숨기기",
     "failed": "숨기지 못했습니다. 다시 시도해 주세요."

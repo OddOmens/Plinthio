@@ -50,37 +50,46 @@ Libraries page is in the top bar, after the media types, and in the side bar, wh
 lists each of your libraries with how many titles it holds (see
 [Configuration → Side bar and top bar](configuration.md#side-bar-and-top-bar)).
 
-- **New library** makes one under the tab you're on: **Movies**, **Shows**, **Anime**,
-  **Read** or **Listen** hold that kind of title, and **Mixed** holds any kind.
-- Open a library to **Rename** or **Delete** it. Deleting a library never removes titles
-  from the server.
+- Every library you have is on the one Libraries page, whatever kind it is and whichever app
+  made it. The filters at the top (**All**, **Movies**, **Shows**, **Anime**, **Read**,
+  **Listen**) show the libraries that hold that kind of title, or are kept to it, and the
+  search box finds one by name. A smart library has a wand next to its name.
+- **New library** (on the Libraries page, or the **+** in the side bar) asks for a name and,
+  if you like, **Only this kind of media**, so it only takes movies, say. Leave that on
+  **Any** for a library that takes anything. Tick **Smart library** to fill it from rules
+  instead: the rules editor opens next with the name already in it.
+- Open a library to **Rename**, **Delete** or **Show on Home** it. Deleting a library never
+  removes titles from the server.
 - Libraries show as cards with their first few covers, and a library's titles as a poster
-  grid, like the shelf.
+  grid.
 - Add titles from the server, or titles found by searching TMDB, MangaDex, Google Books and
   Open Library, all in one library. That makes a library a **watchlist** for things the
   server doesn't have: they're grey with a dashed outline and **Not on the server**, and
-  turn into normal posters (linking to their page) once the server has them. Mixed
-  libraries only take titles the server has.
-- **Add to library…** in a title's menu on the shelf, or **Add to library** on its page, puts
-  it in any of your libraries, or a new one.
-- A film missing from a collection has a **Library** button next to **Request**.
+  turn into normal posters (linking to their page) once the server has them.
+- **Add to library…** in a title's menu, or **Add to library** on its page, lists
+  every library the title can go in, ticked where it already is. Tap one to add or remove
+  the title, or make a new library right there.
+- A film missing from a collection has a **Library** button next to **Request**, which works
+  the same way.
 - Move titles earlier or later with the arrows on each poster.
 - A searched title you don't have can be **requested** straight from the library.
-- The shelf's **My libraries** view groups the shelf by the libraries you fill yourself, with
-  anything in none of them under "Not in a library".
-- The page's address is `/lists` (`/libraries` and the old `/read-lists` lead there too).
-- **Show on Home** on a library's page puts it on your Home page as a row.
+- **Group by → My libraries** groups what you're browsing by the same libraries the side
+  bar lists, with anything in none of the ones you fill yourself under "Not in a library".
+- The page's address is `/lists` (`/libraries` and the old `/read-lists` lead there too). A
+  library opens at `/lists?list=<id>`.
+- The side bar, Home and the Libraries page follow a change made anywhere else straight away.
 
 ### Smart libraries
 
-**New smart library** (at the top of the Libraries page) makes a library that fills itself
-from rules: type, progress, author, narrator, series, genre, publisher, language, format,
-media folder, your rating, length, pages, release year, when it was added or last opened,
-whether it has a linked edition, and whether it's in another of your libraries. Match all
-of the rules or any of them, sort (including shuffle), cap the number of titles, and keep
-one title per series (the next one to read). The editor shows what matches as you type. A
-smart library updates by itself as titles arrive and your progress changes, can be on Home,
-and can choose what a Kobo receives.
+A smart library fills itself from rules: type, progress, author, narrator, series, genre,
+publisher, language, format, media folder, your rating, length, pages, release year, when it
+was added or last opened, whether it has a linked edition, and whether it's in another of
+your libraries. Match all of the rules or any of them, sort (including shuffle), cap the
+number of titles, and keep one title per series (the next one to read). The editor shows
+what matches as you type, and a smart library made for one kind of media starts with that
+kind as its first rule. A smart library updates by itself as titles arrive and your progress
+changes, can be on Home, and can choose what a Kobo receives. Open it and use **Edit rules**
+to change them.
 
 ## Requests
 

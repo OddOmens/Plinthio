@@ -184,7 +184,7 @@
       "title": "Podcast già seguito",
       "message": "Questa cartella multimediale segue già quel podcast",
       "meaning": "L'indirizzo del feed è già in questa cartella di podcast.",
-      "fix": "Apri invece il podcast dal tuo scaffale. Per ricominciare da capo, smetti prima di seguirlo."
+      "fix": "Apri invece il podcast che segui già. Per ricominciare da capo, smetti prima di seguirlo."
     },
     "P300": {
       "title": "Contenuto non trovato",
@@ -370,7 +370,7 @@
       "title": "Già sul server",
       "message": "Questo titolo è già stato aggiunto al server",
       "meaning": "Una richiesta per questo titolo è stata accettata e segnata come aggiunta.",
-      "fix": "Cercalo nello scaffale."
+      "fix": "Cercalo."
     },
     "P505": {
       "title": "La richiesta non può più essere ritirata",
@@ -569,8 +569,8 @@
     "libraryDeletedSuccessfully": "Cartella multimediale eliminata",
     "markedAllVolumesAsRead": "Tutti i volumi segnati come letti",
     "markedAllVolumesAsUnread": "Tutti i volumi segnati come non letti",
-    "itemHiddenFromShelf": "Elemento nascosto dallo scaffale",
-    "itemRestoredToShelf": "Elemento ripristinato sullo scaffale",
+    "itemHiddenFromShelf": "Elemento nascosto",
+    "itemRestoredToShelf": "Elemento di nuovo visibile",
     "seriesSettingsSaved": "Impostazioni della serie salvate",
     "libraryNeedsAName": "La libreria ha bisogno di un nome",
     "libraryCreated": "Libreria creata",
@@ -587,7 +587,7 @@
     "copiesKeptMustBeBetween1": "Le copie conservate devono essere tra 1 e 365",
     "scanIntervalMustBeBetween5": "L'intervallo di scansione deve essere tra 5 minuti e 7 giorni",
     "noBackupDestinationIsSet": "Nessuna destinazione per i backup impostata",
-    "shelfViewsUpdated": "Viste dello scaffale aggiornate",
+    "shelfViewsUpdated": "Modi di sfogliare aggiornati",
     "transcodingSettingsSaved": "Impostazioni di transcodifica salvate",
     "backupScheduleUpdated": "Pianificazione dei backup aggiornata",
     "automaticScanningUpdated": "Scansione automatica aggiornata",

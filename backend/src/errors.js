@@ -237,7 +237,7 @@ export const ERROR_CODES = {
     title: 'Podcast already followed',
     message: 'This media folder already follows that podcast',
     meaning: 'The feed address is already in this podcasts folder.',
-    fix: 'Open the podcast from your shelf instead. To start over, unfollow it first.'
+    fix: 'Open the podcast you already follow instead. To start over, unfollow it first.'
   },
 
 
@@ -464,7 +464,7 @@ export const ERROR_CODES = {
     title: 'Already on the server',
     message: 'That title has already been added to the server',
     meaning: 'A request for this title was accepted and marked as added.',
-    fix: 'Search for it on the shelf.'
+    fix: 'Search for it.'
   },
   P505: {
     status: 403,

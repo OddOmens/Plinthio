@@ -44,7 +44,7 @@
   "modes": {
     "alphabetical": "Alphabetical",
     "alphabeticalShort": "A–Z",
-    "diskFolders": "Disk Folders",
+    "diskFolders": "Disk folders",
     "diskFoldersShort": "Disk",
     "customFolders": "My libraries",
     "customFoldersShort": "Libraries"
@@ -53,7 +53,7 @@
     "label": "Group by"
   },
   "search": {
-    "label": "Search this shelf",
+    "label": "Search these titles",
     "placeholder": "Search title, author, series",
     "clear": "Clear search"
   },
@@ -109,7 +109,7 @@
   "empty": {
     "title": "No media found",
     "noMatches": "Nothing matches — try a different search or clear the filters",
-    "noLibrary": "Add a media folder in Admin → Media folders to fill your shelf",
+    "noLibrary": "Add a media folder in Admin → Media folders to fill Home",
     "goToSettings": "Go to Settings"
   },
   "loadedMore": {
@@ -126,15 +126,14 @@
   },
   "deleteFolder": {
     "title": "Delete library?",
-    "message": "\"{name}\" will be deleted. The titles in it stay on your shelf.",
+    "message": "\"{name}\" will be deleted. The titles in it stay on the server.",
     "confirm": "Delete library"
   },
   "errors": {
     "createFolder": "Could not create the library.",
     "deleteFolder": "Could not delete the library.",
     "removeItem": "Failed to remove item",
-    "updateFolder": "Could not update the library.",
-    "load": "Could not load your shelf."
+    "load": "Could not load Home."
   },
   "rootFolder": "Root",
   "series": {
@@ -159,7 +158,7 @@
     "cancelDownload": "Cancel Download",
     "downloadOffline": "Download for Offline",
     "editMetadata": "Edit details…",
-    "hide": "Hide from Shelf",
+    "hide": "Hide",
     "pages": {
       "one": "{count} page",
       "other": "{count} pages"
@@ -168,23 +167,14 @@
     "durationHours": "{hours}h {minutes}m",
     "durationMinutes": "{minutes}m"
   },
-  "folderModal": {
-    "title": "Add to a library",
-    "loading": "Loading your libraries…",
-    "loadFailed": "Could not load your libraries.",
-    "empty": "You have no libraries yet. Make one below.",
-    "newFolder": "New library",
-    "placeholder": "e.g. Favorites, Date night",
-    "adding": "Adding..."
-  },
   "hiding": {
     "series": {
       "confirmTitle": "Hide {name}?",
-      "confirmMessage": "Everything in {name} disappears from your shelves, search and apps, in every media folder, including titles added later. Only your account changes; bring it back in Settings → Hidden."
+      "confirmMessage": "Everything in {name} disappears from Home, search and apps, in every media folder, including titles added later. Only your account changes; bring it back in Settings → Hidden."
     },
     "author": {
       "confirmTitle": "Hide everything by {name}?",
-      "confirmMessage": "Every title by {name} disappears from your shelves, search and apps, in every media folder, including titles added later. Only your account changes; bring it back in Settings → Hidden."
+      "confirmMessage": "Every title by {name} disappears from Home, search and apps, in every media folder, including titles added later. Only your account changes; bring it back in Settings → Hidden."
     },
     "confirm": "Hide",
     "failed": "Couldn't hide that. Try again."

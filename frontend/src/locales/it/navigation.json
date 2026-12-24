@@ -44,12 +44,9 @@
     "deleteMessage": "Sparisce solo la libreria. I titoli restano sul server e nessun file viene eliminato.",
     "name": "Nome",
     "namePlaceholder": "Film da maratona",
-    "kind": "Tipo di libreria",
-    "manual": "La riempi tu",
-    "manualDesc": "Scegli tu ogni titolo.",
     "smart": "Libreria intelligente",
     "smartDesc": "Si riempie da sola con i titoli che rispettano le regole che scegli.",
-    "smartNext": "Poi le darai un nome e sceglierai le regole.",
+    "smartNext": "Poi sceglierai le regole.",
     "next": "Avanti",
     "errors": {
       "create": "Impossibile creare la libreria.",
@@ -57,6 +54,7 @@
       "home": "Impossibile cambiare se compare nella Home.",
       "delete": "Impossibile eliminare la libreria."
     },
-    "holds": "Contiene"
+    "holds": "Solo questo tipo di contenuto",
+    "holdsAny": "Qualsiasi"
   }
 }

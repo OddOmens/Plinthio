@@ -38,7 +38,7 @@
   },
   "media": {
     "title": "Co będziesz tu trzymać?",
-    "text": "To pojawi się na twojej półce. Każdy może też później wybrać własne.",
+    "text": "To pojawi się na stronie głównej. Każdy może też później wybrać własne.",
     "types": {
       "audiobook": {
         "title": "Audiobooki",
@@ -175,7 +175,7 @@
     },
     "https": {
       "title": "Bezpieczne połączenie w domu",
-      "text": "Zainstalowana aplikacja i pobieranie offline wymagają HTTPS. Plinthio jest też dostępne pod adresem {url} z własnym certyfikatem, który każde urządzenie instaluje raz (Dokumentacja → Konfiguracja aplikacji mobilnej PWA). Możesz też użyć Tailscale, aby mieć zaufany adres bez instalowania czegokolwiek."
+      "text": "Zainstalowana aplikacja i pobieranie offline wymagają HTTPS. Plinthio jest też dostępne pod adresem {url} z własnym certyfikatem, który każde urządzenie instaluje raz; instrukcja jest w Dokumentacja → Aplikacja mobilna (PWA). Możesz też użyć Tailscale, aby mieć zaufany adres bez instalowania czegokolwiek."
     }
   },
   "finished": {

@@ -1,7 +1,7 @@
 {
   "live": "Live preview",
   "views": {
-    "shelf": "Shelf",
+    "shelf": "Home",
     "title": "Title",
     "login": "Sign-in",
     "pause": "Pause"
@@ -23,7 +23,7 @@
     "description": "A lighthouse keeper on a remote island finds a message in a bottle that pulls her back into the life she left behind."
   },
   "captions": {
-    "shelf": "The home shelf on a big screen: {layout} layout, {width} width and the {accent} accent.",
+    "shelf": "Home on a big screen: {layout} layout, {width} width and the {accent} accent.",
     "title": "A movie page with the rating, watch party and collection settings above.",
     "login": "The sign-in screen, with your server name and notice.",
     "pause": {

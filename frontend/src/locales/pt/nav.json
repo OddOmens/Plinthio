@@ -1,12 +1,12 @@
 {
   "lists": "Bibliotecas",
   "liveTv": "TV ao vivo",
-  "searchLibrary": "Pesquisar títulos",
+  "searchLibrary": "Pesquisar",
   "searchEverything": "Pesquisar títulos, autores, séries",
   "clearSearch": "Limpar pesquisa",
   "openMenu": "Abrir menu",
   "closeMenu": "Fechar menu",
-  "backToShelves": "Voltar às estantes",
+  "backToShelves": "Voltar ao Início",
   "account": {
     "menuTitle": "Menu da conta ({name})",
     "menuLabel": "Menu da conta de {name}",

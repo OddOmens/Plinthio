@@ -2,17 +2,16 @@
   "home": {
     "showOnHome": "在首页显示",
     "onHome": "已在首页",
-    "showOnHomeHint": "在首页上以一行显示此资料库",
+    "showOnHomeHint": "在首页上以一行显示此媒体库",
     "seeAll": "查看全部"
   },
   "smart": {
-    "badge": "智能资料库",
-    "newButton": "新建智能资料库",
-    "newTitle": "新建智能资料库",
-    "editTitle": "编辑智能资料库",
+    "badge": "智能媒体库",
+    "newTitle": "新建智能媒体库",
+    "editTitle": "编辑智能媒体库",
     "editRules": "编辑规则",
-    "intro": "智能资料库会根据规则自动填充，并在有新作品加入或你的进度变化时更新。",
-    "liveHint": "此资料库会根据规则自动更新。",
+    "intro": "智能媒体库会根据规则自动填充，并在有新作品加入或你的进度变化时更新。",
+    "liveHint": "此媒体库会根据规则自动更新。",
     "name": "名称",
     "namePlaceholder": "未读科幻、短篇有声书…",
     "matchSentence": "包含符合以下{choice}规则的作品",
@@ -48,7 +47,7 @@
       "addedWithinDays": "添加时间",
       "readWithinDays": "打开时间",
       "companion": "关联版本",
-      "inList": "我的资料库"
+      "inList": "我的媒体库"
     },
     "ops": {
       "is": "是",
@@ -233,7 +232,7 @@
   },
   "history": {
     "title": "导入和导出",
-    "description": "从 Goodreads 或 StoryGraph 导入你的书架和评分（使用它们的 CSV 导出文件），或以相同格式下载你的数据。",
+    "description": "从 Goodreads 或 StoryGraph 导入你的阅读记录和评分（使用它们的 CSV 导出文件），或以相同格式下载你的数据。",
     "export": "下载 CSV",
     "chooseFile": "导入 CSV…",
     "import": "导入",

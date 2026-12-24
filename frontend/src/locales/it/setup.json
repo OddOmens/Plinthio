@@ -38,7 +38,7 @@
   },
   "media": {
     "title": "Cosa terrai qui?",
-    "text": "Questi compaiono sul tuo scaffale. Più tardi ognuno potrà scegliere i propri.",
+    "text": "Questi compaiono nella Home. Più tardi ognuno potrà scegliere i propri.",
     "types": {
       "audiobook": {
         "title": "Audiolibri",
@@ -173,7 +173,7 @@
     },
     "https": {
       "title": "Connessione sicura a casa",
-      "text": "L'app installata e i download offline richiedono HTTPS. Plinthio è anche su {url} con un proprio certificato, che ogni dispositivo installa una volta (Documentazione → Configurazione dell'app PWA per dispositivi mobili). Oppure usa Tailscale per un indirizzo affidabile senza installare nulla."
+      "text": "L'app installata e i download offline richiedono HTTPS. Plinthio è anche su {url} con un proprio certificato, che ogni dispositivo installa una volta (Documentazione → Configurare l'app PWA per dispositivi mobili). Oppure usa Tailscale per un indirizzo affidabile senza installare nulla."
     }
   },
   "finished": {

@@ -10,7 +10,7 @@ These pages are the reference for running it, using it and working on it. The in
 | --- | --- |
 | [Plinthio Server for macOS and Windows](server-app.md) | The app that runs the server on a Mac or Windows PC: install, first run, start at login, where data lives, updating |
 | [Setup](setup.md) | Installing with Docker, first-run wizard, folder layout, HTTPS, hardware transcoding, updating, rolling back, bare-metal installs |
-| [Configuration](configuration.md) | Every environment variable, every admin setting in the app with its default, your own settings, the account menu, the side bar and top bar, and the shelf's toolbar and card styles |
+| [Configuration](configuration.md) | Every environment variable, every admin setting in the app with its default, your own settings, the account menu, the side bar and top bar, and the toolbar and card styles on Home |
 | [Media folders](libraries.md) | Media folder types and file formats, how to lay out folders, scanning, extras, missing files, metadata and artwork, health checks |
 | [Reading and listening](reading-and-listening.md) | Comics and manga, PDFs, EPUBs, audiobooks, skipped volumes, mark-read-up-to-here, bookmarks, offline downloads |
 | [Movies and shows](video.md) | Playback modes, transcoding, subtitles and audio tracks, skip buttons, pause screens, intro/credits markers, casting, title pages |

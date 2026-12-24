@@ -64,7 +64,7 @@
     "label": "Grupuj według"
   },
   "search": {
-    "label": "Szukaj na tej półce",
+    "label": "Szukaj wśród tych tytułów",
     "placeholder": "Szukaj tytułu, autora, serii",
     "clear": "Wyczyść wyszukiwanie"
   },
@@ -120,7 +120,7 @@
   "empty": {
     "title": "Nie znaleziono mediów",
     "noMatches": "Nic nie pasuje — spróbuj innego wyszukiwania lub wyczyść filtry",
-    "noLibrary": "Dodaj folder multimediów w Administracja → Foldery multimediów, aby zapełnić półkę",
+    "noLibrary": "Dodaj folder multimediów w Administracja → Foldery multimediów, aby zapełnić stronę główną",
     "goToSettings": "Przejdź do ustawień"
   },
   "loadedMore": {
@@ -139,15 +139,14 @@
   },
   "deleteFolder": {
     "title": "Usunąć bibliotekę?",
-    "message": "Biblioteka „{name}” zostanie usunięta. Tytuły z niej zostaną na półce.",
+    "message": "Biblioteka „{name}” zostanie usunięta. Tytuły z niej zostaną na serwerze.",
     "confirm": "Usuń bibliotekę"
   },
   "errors": {
     "createFolder": "Nie udało się utworzyć biblioteki.",
     "deleteFolder": "Nie udało się usunąć biblioteki.",
     "removeItem": "Nie udało się usunąć pozycji",
-    "updateFolder": "Nie udało się zaktualizować biblioteki.",
-    "load": "Nie udało się wczytać twojej półki."
+    "load": "Nie udało się wczytać strony głównej."
   },
   "rootFolder": "Katalog główny",
   "series": {
@@ -172,7 +171,7 @@
     "cancelDownload": "Anuluj pobieranie",
     "downloadOffline": "Pobierz do trybu offline",
     "editMetadata": "Edytuj szczegóły…",
-    "hide": "Ukryj na półce",
+    "hide": "Ukryj",
     "pages": {
       "one": "{count} strona",
       "few": "{count} strony",
@@ -183,23 +182,14 @@
     "durationHours": "{hours} godz. {minutes} min",
     "durationMinutes": "{minutes} min"
   },
-  "folderModal": {
-    "title": "Dodaj do biblioteki",
-    "loading": "Wczytywanie twoich bibliotek…",
-    "loadFailed": "Nie udało się wczytać twoich bibliotek.",
-    "empty": "Nie masz jeszcze bibliotek. Utwórz pierwszą poniżej.",
-    "newFolder": "Nowa biblioteka",
-    "placeholder": "np. Ulubione, Na randkę",
-    "adding": "Dodawanie..."
-  },
   "hiding": {
     "series": {
       "confirmTitle": "Ukryć {name}?",
-      "confirmMessage": "Wszystko z {name} zniknie z twoich półek, wyszukiwania i aplikacji, we wszystkich folderach multimediów, także tytuły dodane później. Zmienia się tylko twoje konto; przywrócisz to w Ustawienia → Ukryte."
+      "confirmMessage": "Wszystko z {name} zniknie ze strony głównej, wyszukiwania i aplikacji, we wszystkich folderach multimediów, także tytuły dodane później. Zmienia się tylko twoje konto; przywrócisz to w Ustawienia → Ukryte."
     },
     "author": {
       "confirmTitle": "Ukryć wszystko autorstwa {name}?",
-      "confirmMessage": "Każdy tytuł autorstwa {name} zniknie z twoich półek, wyszukiwania i aplikacji, we wszystkich folderach multimediów, także tytuły dodane później. Zmienia się tylko twoje konto; przywrócisz to w Ustawienia → Ukryte."
+      "confirmMessage": "Każdy tytuł autorstwa {name} zniknie ze strony głównej, wyszukiwania i aplikacji, we wszystkich folderach multimediów, także tytuły dodane później. Zmienia się tylko twoje konto; przywrócisz to w Ustawienia → Ukryte."
     },
     "confirm": "Ukryj",
     "failed": "Nie udało się tego ukryć. Spróbuj ponownie."

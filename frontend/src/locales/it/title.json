@@ -1,9 +1,9 @@
 {
   "nav": {
-    "backToShelf": "Torna allo scaffale",
-    "shelf": "Scaffale",
+    "backToShelf": "Torna alla Home",
+    "shelf": "Home",
     "details": "Dettagli",
-    "returnToShelf": "Torna allo scaffale"
+    "returnToShelf": "Torna alla Home"
   },
   "errors": {
     "loadHint": "Impossibile caricare questa serie, oppure potrebbe essere stata rimossa.",
@@ -243,7 +243,7 @@
     "targetOther": "{name}, altro",
     "targetAll": "tutto {name}",
     "confirmTitle": "Tenere come cronologia?",
-    "confirmMessage": "{target} verrà nascosto dagli scaffali e dalla ricerca e non potrà essere riprodotto, ma resterà qui, in grigio, con i progressi di tutti. Poi elimina i file per liberare spazio. Se tornano, viene ripristinato da solo.",
+    "confirmMessage": "{target} verrà nascosto durante la navigazione e nella ricerca e non potrà essere riprodotto, ma resterà qui, in grigio, con i progressi di tutti. Poi elimina i file per liberare spazio. Se tornano, viene ripristinato da solo.",
     "confirmButton": "Tieni come cronologia"
   },
   "kids": {

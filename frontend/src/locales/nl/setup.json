@@ -38,7 +38,7 @@
   },
   "media": {
     "title": "Wat ga je hier bewaren?",
-    "text": "Deze verschijnen op je plank. Iedereen kiest later ook zijn eigen.",
+    "text": "Deze verschijnen op Home. Iedereen kiest later ook zijn eigen.",
     "types": {
       "audiobook": {
         "title": "Luisterboeken",
@@ -142,7 +142,7 @@
     "domain": {
       "title": "Na de installatie: geef het een webadres",
       "text": "De Caddy-add-on geeft {url} met een echt certificaat. Daarvoor zijn een domein en doorgestuurde poorten 80 en 443 op je router nodig. Stap voor stap, inclusief hoe je controleert of je internetverbinding het toelaat: {docs}. Tot die tijd verandert er niets.",
-      "docs": "Documentatie → Toegang op afstand & Tailscale"
+      "docs": "Documentatie → Toegang op afstand en Tailscale"
     },
     "require2fa": "Tweestapsverificatie verplicht buitenshuis",
     "require2faText": "Optioneel, aangeraden. Inloggen van buiten het thuisnetwerk vraagt dan om een code uit een telefoonapp; thuis is een wachtwoord genoeg. Iedereen zonder tweestapsverificatie kan thuis nog inloggen en het daar instellen."
@@ -173,7 +173,7 @@
     },
     "https": {
       "title": "Beveiligde verbinding thuis",
-      "text": "De geïnstalleerde app en offline downloads hebben HTTPS nodig. Plinthio staat ook op {url} met een eigen certificaat, dat elk apparaat één keer installeert (Documentatie → PWA-app op mobiel instellen). Of gebruik Tailscale voor een vertrouwd adres zonder iets te installeren."
+      "text": "De geïnstalleerde app en offline downloads hebben HTTPS nodig. Plinthio staat ook op {url} met een eigen certificaat, dat elk apparaat één keer installeert (Documentatie → PWA-app voor mobiel instellen). Of gebruik Tailscale voor een vertrouwd adres zonder iets te installeren."
     }
   },
   "finished": {

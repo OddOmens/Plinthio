@@ -1,9 +1,9 @@
 {
   "nav": {
-    "backToShelf": "Wróć na półkę",
-    "shelf": "Półka",
+    "backToShelf": "Wróć na stronę główną",
+    "shelf": "Strona główna",
     "details": "Szczegóły",
-    "returnToShelf": "Wróć na półkę"
+    "returnToShelf": "Wróć na stronę główną"
   },
   "errors": {
     "loadHint": "Nie udało się wczytać tej serii albo została usunięta.",
@@ -259,7 +259,7 @@
     "targetOther": "{name}, inne",
     "targetAll": "{name} (całość)",
     "confirmTitle": "Zachować w historii?",
-    "confirmMessage": "{target} — zniknie z półek i wyszukiwania i nie da się tego odtworzyć, ale zostanie tutaj, wyszarzone, z postępami wszystkich osób. Potem usuń pliki, aby zwolnić miejsce. Jeśli wrócą, wszystko przywróci się samo.",
+    "confirmMessage": "{target} — zniknie z przeglądania i wyszukiwania i nie da się tego odtworzyć, ale zostanie tutaj, wyszarzone, z postępami wszystkich osób. Potem usuń pliki, aby zwolnić miejsce. Jeśli wrócą, wszystko przywróci się samo.",
     "confirmButton": "Zachowaj w historii"
   },
   "kids": {

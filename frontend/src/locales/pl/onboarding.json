@@ -15,8 +15,8 @@
   },
   "interests": {
     "title": "Co cię tu sprowadza?",
-    "text": "Pokażemy to na twojej półce, a resztę ukryjemy. Wybierz, ile chcesz.",
-    "pickOne": "Wybierz co najmniej jedno, aby półka nie była pusta.",
+    "text": "Pokażemy to na stronie głównej, a resztę ukryjemy. Wybierz, ile chcesz.",
+    "pickOne": "Wybierz co najmniej jedno, aby strona główna nie była pusta.",
     "types": {
       "manga": {
         "label": "Manga",
@@ -50,8 +50,8 @@
   },
   "done": {
     "title": "Wszystko gotowe",
-    "everything": "Twoja półka pokazuje wszystko. Zaczynaj.",
-    "tuned": "Twoja półka jest dopasowana do: {list}. W każdej chwili możesz dodać więcej w Ustawieniach."
+    "everything": "Strona główna pokazuje wszystko. Zaczynaj.",
+    "tuned": "Strona główna jest dopasowana do: {list}. W każdej chwili możesz dodać więcej w Ustawieniach."
   },
   "nav": {
     "startBrowsing": "Zacznij przeglądać",

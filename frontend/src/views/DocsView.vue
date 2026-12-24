@@ -15,6 +15,7 @@
         <div class="flex items-center gap-2 flex-shrink-0">
           <router-link
             to="/"
+            :aria-label="$t('docs.page.backToLibrary')"
             class="text-xs font-medium text-muted-foreground hover:text-foreground px-3 py-1.5 rounded-lg border border-border hover:bg-muted/40 transition flex items-center gap-1.5"
           >
             <ArrowLeft class="w-3.5 h-3.5" />

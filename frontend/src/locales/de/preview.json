@@ -1,7 +1,7 @@
 {
   "live": "Live-Vorschau",
   "views": {
-    "shelf": "Regal",
+    "shelf": "Startseite",
     "title": "Titel",
     "login": "Anmeldung",
     "pause": "Pause"
@@ -23,7 +23,7 @@
     "description": "Eine Leuchtturmwärterin auf einer abgelegenen Insel findet eine Flaschenpost, die sie zurück in das Leben zieht, das sie hinter sich gelassen hat."
   },
   "captions": {
-    "shelf": "Das Startregal auf einem großen Bildschirm – Navigation: {layout}, Breite: {width}, Akzentfarbe: {accent}.",
+    "shelf": "Die Startseite auf einem großen Bildschirm – Navigation: {layout}, Breite: {width}, Akzentfarbe: {accent}.",
     "title": "Eine Filmseite mit den Einstellungen für Bewertungen, Watch-Partys und Sammlungen von oben.",
     "login": "Der Anmeldebildschirm mit deinem Servernamen und Hinweis.",
     "pause": {

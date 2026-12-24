@@ -10,7 +10,7 @@
     "security": { "label": "Sécurité", "desc": "Mot de passe, double authentification, appareils" },
     "devices": { "label": "Appareils", "desc": "Où vous êtes connecté, associer une TV" },
     "appearance": { "label": "Apparence", "desc": "Clair ou sombre, couleurs, navigation, taille du texte, langue" },
-    "shelves": { "label": "Étagères", "desc": "Types de médias, page d'accueil, rangées, vues" },
+    "shelves": { "label": "Accueil et exploration", "desc": "Types de médias, page de démarrage, rangées, façons de parcourir" },
     "hidden": { "label": "Masqués", "desc": "Dossiers de médias, séries, auteurs et titres que vous avez masqués" },
     "recap": { "label": "Statistiques", "desc": "Graphiques de ce que vous avez regardé, écouté ou lu, et votre Récap de l'année" },
     "activity": { "label": "Connexions et historique", "desc": "Vos connexions récentes et ce que vous avez ouvert" },
@@ -105,20 +105,20 @@
     }
   },
   "shelves": {
-    "title": "Étagères",
-    "description": "Ce qui figure sur vos étagères et où Plinthio s'ouvre. Enregistré au fur et à mesure.",
+    "title": "Accueil et exploration",
+    "description": "Ce que vous voyez sur l'accueil et où Plinthio s'ouvre. Enregistré au fur et à mesure.",
     "mediaTypes": {
       "title": "Types de médias",
-      "desc": "Les types de médias affichés sur vos étagères. Gardez-en au moins un."
+      "desc": "Les types de médias que vous voyez sur l'accueil et dans Parcourir. Gardez-en au moins un."
     },
     "startOn": {
       "title": "Ouvrir sur",
-      "desc": "L'étagère sur laquelle Plinthio s'ouvre.",
+      "desc": "La page sur laquelle Plinthio s'ouvre.",
       "all": "Tous les médias"
     },
     "homeRows": {
       "title": "Rangées de l'accueil",
-      "desc": "Les rangées au-dessus de votre étagère sur l'accueil. Désactivez celles dont vous ne voulez pas et mettez les autres dans votre ordre.",
+      "desc": "Les rangées en haut de l'accueil. Désactivez celles dont vous ne voulez pas et mettez les autres dans votre ordre.",
       "moveUp": "Monter {row}",
       "moveDown": "Descendre {row}",
       "rows": {
@@ -128,8 +128,8 @@
       }
     },
     "views": {
-      "title": "Vues des étagères",
-      "desc": "Les vues au-dessus de votre étagère. Chacune affiche une carte par série ; la vue alphabétique est toujours présente.",
+      "title": "Façons de parcourir",
+      "desc": "Les boutons de regroupement de l'accueil. Chacun affiche une carte par série ; la vue alphabétique est toujours présente.",
       "offByAdmin": "Désactivé par votre admin",
       "modes": {
         "alphabetical": { "label": "Alphabétique", "desc": "Toujours activée. Toutes les séries et tous les titres de A à Z." },
@@ -160,7 +160,7 @@
     "description": "Ce que vous préférez ne pas voir. Seul votre compte change, et vous pouvez tout réafficher à tout moment.",
     "libraries": {
       "title": "Dossiers de médias",
-      "desc": "Désactivez un dossier de médias et plus rien n'en apparaît pour vous : ni sur vos étagères, ni dans la recherche, ni dans vos applis de lecture et de synchronisation.",
+      "desc": "Désactivez un dossier de médias et plus rien n'en apparaît pour vous : ni sur l'accueil, ni dans la recherche, ni dans vos applis de lecture et de synchronisation.",
       "none": "Aucun dossier de médias pour l'instant."
     },
     "kids": {

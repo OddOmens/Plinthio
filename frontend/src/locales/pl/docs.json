@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Dokumentacja",
-    "backToLibrary": "Wróć do półek",
+    "backToLibrary": "Wróć na stronę główną",
     "serverStatus": "Stan serwera",
     "version": "Wersja {version}"
   },
@@ -459,14 +459,14 @@
       "items": "Lista pozycji multimedialnych. Parametry zapytania: {params}.",
       "item": "Pełne szczegóły jednej pozycji, w tym metadane, powiązania z serią i autorem oraz postęp użytkownika wysyłającego żądanie.",
       "series": "Wszystkie pozycje należące do serii, w kolejności czytania lub oglądania.",
-      "hide": "Ukrywa pozycję na twoich półkach (nie wpływa na innych użytkowników). {unhide} to cofa.",
+      "hide": "Ukrywa pozycję tylko dla ciebie (nie wpływa na innych użytkowników). {unhide} to cofa.",
       "audioStream": "Punkt końcowy strumienia audio obsługujący żądania zakresów HTTP 206 Partial Content i token multimediów ({token}).",
       "videoStream": "Punkt końcowy strumieniowania wideo z przewijaniem zakresami dla MP4, MKV i WebM.",
       "playbackInfo": "Informuje, czy plik wymaga transkodowania w locie, zanim klient zażąda strumienia.",
       "mangaPages": "Zwraca łączną liczbę stron i manifest obrazów dla archiwów CBZ/ZIP.",
       "bookFile": "Udostępnia surowy plik EPUB/PDF dla czytnika w przeglądarce.",
       "progress": "Aktualizuje postęp odtwarzania lub czytania. Treść JSON: {body}.",
-      "continue": "Półka „Kontynuuj” — wszystkie rozpoczęte pozycje bieżącego użytkownika, od najnowszych.",
+      "continue": "Rząd „Kontynuuj” — wszystkie rozpoczęte pozycje bieżącego użytkownika, od najnowszych.",
       "bookmarks": "Tworzy zakładkę z sygnaturą czasu lub numerem strony, z opcjonalną notatką.",
       "stats": "Sumy dla całego serwera i pełny podział według typu multimediów (miejsce, liczby, autorzy, serie). Wymaga roli administratora.",
       "updateUser": "Aktualizuje nazwę i/lub rolę użytkownika. Wymaga roli administratora.",

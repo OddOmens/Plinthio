@@ -7,7 +7,6 @@
   },
   "smart": {
     "badge": "スマートライブラリ",
-    "newButton": "新しいスマートライブラリ",
     "newTitle": "新しいスマートライブラリ",
     "editTitle": "スマートライブラリを編集",
     "editRules": "ルールを編集",
@@ -233,7 +232,7 @@
   },
   "history": {
     "title": "インポートとエクスポート",
-    "description": "Goodreads や StoryGraph から本棚と評価を取り込んだり（各サービスの CSV エクスポート）、自分のデータを同じ形式でダウンロードしたりできます。",
+    "description": "Goodreads や StoryGraph から読書履歴と評価を取り込んだり（各サービスの CSV エクスポート）、自分のデータを同じ形式でダウンロードしたりできます。",
     "export": "CSV をダウンロード",
     "chooseFile": "CSV をインポート…",
     "import": "インポート",

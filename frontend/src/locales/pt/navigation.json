@@ -44,12 +44,9 @@
     "deleteMessage": "Só a biblioteca some. Os títulos continuam no servidor e nenhum arquivo é excluído.",
     "name": "Nome",
     "namePlaceholder": "Filmes para maratonar",
-    "kind": "Tipo de biblioteca",
-    "manual": "Você preenche",
-    "manualDesc": "Você escolhe cada título.",
     "smart": "Biblioteca inteligente",
     "smartDesc": "Se preenche sozinha com os títulos que seguem as regras que você escolher.",
-    "smartNext": "Em seguida, você dá um nome e escolhe as regras.",
+    "smartNext": "Em seguida, você escolhe as regras.",
     "next": "Próximo",
     "errors": {
       "create": "Não foi possível criar a biblioteca.",
@@ -57,6 +54,7 @@
       "home": "Não foi possível mudar se ela aparece no Início.",
       "delete": "Não foi possível excluir a biblioteca."
     },
-    "holds": "Contém"
+    "holds": "Só este tipo de mídia",
+    "holdsAny": "Qualquer"
   }
 }

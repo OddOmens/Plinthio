@@ -73,13 +73,13 @@ button. Sections are listed in [Administration](administration.md).
 | Appearance | **Navigation** | top bar | Top navigation bar or side bar |
 | Appearance | **Page width** | full width | Full width, or contained (centred, up to 1440px) |
 | Appearance | **Pause screen** | Details | What movies and shows show after a couple of seconds paused: Simple, Details, Cinematic or Bedtime. See [Movies and shows](video.md#pause-screens) |
-| Appearance | **Card style** | Detailed | How much each title shows on the shelves: Poster, Title, Detailed or List. See [The shelf](#the-shelf) |
+| Appearance | **Card style** | Detailed | How much each title's card shows: Poster, Title, Detailed or List. See [Home](#home) |
 | Appearance | **Sidebar and top bar** | every section and tab, built-in order | The side bar's sections in order and which are shown, and which tabs the top bar keeps, with its own **People can change this**. See [Side bar and top bar](#side-bar-and-top-bar) |
 | Appearance | **Name and sign-in notice** | "Plinthio", no notice | Server name (shown everywhere and in the browser tab) and a message on the sign-in page |
 | Appearance | **Custom CSS** | empty | CSS applied for every user. Docs → Custom CSS Styling lists the variables |
-| Features | **Shelf views** | all on | Whether **Disk folders** and **My libraries** are offered to everyone. Alphabetical and Creator are always there |
+| Features | **Ways to browse** | all on | Whether **Disk folders** and **My libraries** are offered to everyone. Alphabetical and Creator are always there |
 | Features | **Ratings** | all on | Personal stars, the server average, TMDB's world score. A switched-off rating isn't sent by the API either |
-| Features | **Show missing films in collections** | on | A collection also lists the films the server doesn't have, greyed out with a Request button. They never appear on the shelf |
+| Features | **Show missing films in collections** | on | A collection also lists the films the server doesn't have, greyed out with a Request button. They never appear when browsing Movies |
 | Features | **Requests: send to Seerr** | not set up | A Seerr server's address and API key. With it on, an approved request for a movie or show is sent there. See [Together → Requests](together.md#sending-accepted-requests-to-seerr) |
 | Features | **Watch parties** | off | Adds "Watch Together" to movies and episodes. Turning it off ends any party in progress |
 | Playback | **Subtitles** | off | Whether subtitles are on when a video starts, and in which language (each person's own, or one you pick). Each person can choose their own in Settings → Appearance. See [Subtitles by default](video.md#subtitles-by-default) |
@@ -88,7 +88,7 @@ button. Sections are listed in [Administration](administration.md).
 | Playback | **Opening sequence** | off, built-in clip | A short clip played before movies and/or episodes when someone presses Play. Replace it with your own 1–10 second MP4 (H.264, under 20 MB). See [Movies and shows](video.md#opening-sequence) |
 | Backups | **Automatic backups** | on, daily, keep 7 | Scheduled backups (every 6 h to weekly, keep 1–30), a second place to copy them to, **Back up now**, and download or delete existing backups |
 
-The Appearance section shows a **live preview** of the shelf, a title page, the sign-in screen
+The Appearance section shows a **live preview** of Home, a title page, the sign-in screen
 and the pause screen beside its settings; hovering a choice shows it before you pick.
 
 **Find a setting**, above the sections in Settings and in Admin, searches section names,
@@ -135,10 +135,10 @@ and the other way round. Press `/` to start typing.
   - **Language** is always yours to set.
   - **Motion:** **reduce motion** on this device: things appear instead of sliding, fading
     or zooming. Plinthio already does this when the device itself asks for reduced motion.
-- **Shelves:** which media types you see, the shelf you start on, which shelf views you use,
+- **Home & browsing:** which media types you see, the page you start on, which ways to browse you use,
   and the **Home rows**: switch Continue watching, Continue reading and listening, and the
   Live TV favourites row on or off, and put them in your own order.
-- **Hidden:** media folders, series, authors and titles you've hidden from your own shelves,
+- **Hidden:** media folders, series, authors and titles you've hidden from your own view,
   with a way to bring them back.
 - **Activity:** what you've read, watched and listened to, and your recent sign-ins.
 - **Apps & API keys:** the **reading apps** setup guide, and keys for apps and scripts.
@@ -180,11 +180,11 @@ the admin's layout.
 **People can change this** off, everyone gets the admin's layout; their own choices are kept
 for when it's back on, and folding sections stays personal.
 
-### The shelf
+### Home
 
-Above the shelf on Home:
+Above the titles on Home:
 
-- **Search** narrows the shelf you're on by title, author or series.
+- **Search** narrows what you're browsing by title, author or series.
 - **Sort** by title, date added, recently opened or release date. The button beside it flips
   the direction; each sort starts the natural way round (A to Z, or newest first).
 - **Filters:** progress (not started, in progress, finished, skipped), genre, and when it was
@@ -192,7 +192,7 @@ Above the shelf on Home:
   one card per collection or every film on its own. The button shows how many filters are
   set, and **Clear all** removes them.
 - **Group by** Alphabetical, Creator, Disk folders or My libraries (the last two when the
-  admin offers them and you use them; see Settings → Shelves).
+  admin offers them and you use them; see Settings → Home & browsing).
 - **View** (the button at the end) has the **card style** and the **poster size**.
 
 Card styles:
@@ -209,9 +209,9 @@ Appearance → Card style); when the admin turns off **People can change this**,
 shows **Set by admin** and everyone gets the default. Continue rows never use the list style.
 
 Search, sort, filters and grouping are kept in the page's address, so Back from a title
-brings the shelf back as you left it, and a link opens it the same way. A shelf narrowed to
+brings Home back as you left it, and a link opens it the same way. Home narrowed to
 one media folder or one of your libraries shows it as a chip in the toolbar; remove the chip
-to see the whole shelf again. Picking a media type does the same.
+to see everything again. Picking a media type does the same.
 
 ### Per user (Admin → Users → Edit, admins)
 

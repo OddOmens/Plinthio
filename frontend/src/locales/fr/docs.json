@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Documentation",
-    "backToLibrary": "Retour aux étagères",
+    "backToLibrary": "Retour à l'accueil",
     "serverStatus": "État du serveur",
     "version": "Version {version}"
   },
@@ -459,14 +459,14 @@
       "items": "Liste les éléments. Paramètres de requête : {params}.",
       "item": "Le détail complet d'un élément, avec ses métadonnées, ses liens vers la série et l'auteur, et la progression de l'utilisateur qui fait la requête.",
       "series": "Tous les éléments d'une série, dans l'ordre de lecture ou de visionnage.",
-      "hide": "Masque un élément de vos propres étagères (sans effet pour les autres utilisateurs). {unhide} annule l'opération.",
+      "hide": "Masque un élément pour vous seul (sans effet pour les autres utilisateurs). {unhide} annule l'opération.",
       "audioStream": "Point d'accès de streaming audio, avec prise en charge des requêtes par plages HTTP 206 Partial Content et d'un jeton de média ({token}).",
       "videoStream": "Point d'accès de streaming vidéo, avec navigation par plages pour MP4, MKV et WebM.",
       "playbackInfo": "Indique si un fichier doit être transcodé à la volée, avant que le client ne demande le flux.",
       "mangaPages": "Renvoie le nombre total de pages et la liste des images d'une archive CBZ/ZIP.",
       "bookFile": "Sert le fichier EPUB/PDF brut à la liseuse du navigateur.",
       "progress": "Met à jour la progression de lecture ou de visionnage. Corps JSON : {body}.",
-      "continue": "L'étagère « Reprendre » — tous les éléments en cours de l'utilisateur, du plus récent au plus ancien.",
+      "continue": "La rangée « Reprendre » — tous les éléments en cours de l'utilisateur, du plus récent au plus ancien.",
       "bookmarks": "Crée un marque-page horodaté ou paginé, avec une note facultative.",
       "stats": "Totaux du serveur et détail complet par type de média (stockage, nombres, auteurs, séries). Nécessite le rôle Administrateur.",
       "updateUser": "Modifie le nom d'utilisateur et/ou le rôle d'un utilisateur. Nécessite le rôle Administrateur.",

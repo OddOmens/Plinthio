@@ -7,7 +7,6 @@
   },
   "smart": {
     "badge": "스마트 라이브러리",
-    "newButton": "새 스마트 라이브러리",
     "newTitle": "새 스마트 라이브러리",
     "editTitle": "스마트 라이브러리 편집",
     "editRules": "규칙 편집",
@@ -233,7 +232,7 @@
   },
   "history": {
     "title": "가져오기 및 내보내기",
-    "description": "Goodreads나 StoryGraph에서 책장과 평점을 가져오거나(CSV 내보내기 파일), 내 데이터를 같은 형식으로 다운로드하세요.",
+    "description": "Goodreads나 StoryGraph에서 독서 기록과 평점을 가져오거나(CSV 내보내기 파일), 내 데이터를 같은 형식으로 다운로드하세요.",
     "export": "CSV 다운로드",
     "chooseFile": "CSV 가져오기…",
     "import": "가져오기",

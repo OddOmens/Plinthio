@@ -11,9 +11,15 @@ the admin update banner. Add entries under **Unreleased** as you go.
 
 ### Changed
 - **Libraries are yours.** Libraries are now the collections each person makes, like "Movies to binge" or "Date night shows": make one with **+** in the side bar or on the Libraries page, choose whether it holds one kind of title or any kind, and rename, delete or show it on Home from its menu. A title's page has **Add to library**. The folders an admin adds are now called **media folders** everywhere, and the side bar's "You" section is gone. See [Libraries](docs/together.md#libraries).
+- **Lists, smart lists and folders are one feature: libraries.** One Libraries page shows them all, with filters for each kind of media and a search. Every library opens in the same view, and one **Add to library** picker (on cards and title pages) replaces the separate list and folder buttons. A library can mix movies, shows and books, keep its own order and hold titles that aren't on the server yet. Existing lists and folders keep their titles and order.
+- **Shelves are now Home.** Settings → Shelves is **Home & browsing**, and its shelf views are **Ways to browse**. Searches and messages that meant the whole server no longer say "library" (the search box just says **Search**), and the setup steps use sentence case.
 
 ### Fixed
-- The shelf's **My libraries** view left out titles that were only in a library made on the Libraries page, and counted one library too many.
+- The **My libraries** way to browse on Home left out titles that were only in a library made on the Libraries page, and counted one library too many. Each library's count now matches the cards it shows, so a series counts once.
+- A Kobo can sync a library for reading made on the Libraries page, or a smart library for any media, and the OPDS reading lists feed has every library for reading.
+- A library's count in the side bar includes offloaded titles for every kind of library, as the library's page shows them.
+- A library's menu in the side bar opens below the whole row, and from the keyboard it starts on its first item. Confirmation questions start on Cancel when the action can't be undone, and return to where you were.
+- Library cards with a cover that fails to load show the placeholder instead of a broken image.
 
 ## [1.17.0] - 2026-12-24
 

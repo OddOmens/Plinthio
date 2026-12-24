@@ -15,8 +15,8 @@
   },
   "interests": {
     "title": "¿Qué te trae por aquí?",
-    "text": "Los mostraremos en tu estantería y ocultaremos el resto. Elige tantos como quieras.",
-    "pickOne": "Elige al menos uno para que tu estantería no esté vacía.",
+    "text": "Los mostraremos en Inicio y ocultaremos el resto. Elige tantos como quieras.",
+    "pickOne": "Elige al menos uno para que Inicio no esté vacío.",
     "types": {
       "manga": { "label": "Manga", "hint": "Cómics y novelas gráficas" },
       "book": { "label": "Libros", "hint": "Lectura de EPUB y PDF" },
@@ -32,8 +32,8 @@
   },
   "done": {
     "title": "Todo listo",
-    "everything": "Tu estantería lo muestra todo. ¡A disfrutar!",
-    "tuned": "Tu estantería está centrada en {list}. Puedes añadir más cuando quieras desde Ajustes."
+    "everything": "Inicio lo muestra todo. ¡A disfrutar!",
+    "tuned": "Inicio está centrado en {list}. Puedes añadir más cuando quieras desde Ajustes."
   },
   "nav": {
     "startBrowsing": "Empezar a explorar",

@@ -4,7 +4,7 @@
        like the real thing rather than a squashed version of it. Posters come from this
        server's own movies when it has any. -->
   <div class="bg-card border border-border rounded-xl p-3 flex flex-col gap-3">
-    <div class="flex items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
         <span class="relative flex w-2 h-2">
           <span class="absolute inline-flex h-full w-full rounded-full bg-primary opacity-60 animate-ping"></span>
@@ -19,7 +19,7 @@
           type="button"
           @click="$emit('update:view', v.id)"
           :class="[
-            'px-2 py-1 rounded-md font-medium transition',
+            'px-2 py-1 rounded-md font-medium whitespace-nowrap transition',
             view === v.id ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
           ]"
         >{{ v.label }}</button>

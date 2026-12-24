@@ -1,9 +1,9 @@
 {
   "nav": {
-    "backToShelf": "Retour à l'étagère",
-    "shelf": "Étagère",
+    "backToShelf": "Retour à l'accueil",
+    "shelf": "Accueil",
     "details": "Détails",
-    "returnToShelf": "Retour à l'étagère"
+    "returnToShelf": "Retour à l'accueil"
   },
   "errors": {
     "loadHint": "Impossible de charger cette série, ou elle a peut-être été supprimée.",
@@ -246,7 +246,7 @@
     "targetOther": "{name}, autres",
     "targetAll": "tout {name}",
     "confirmTitle": "Garder dans l'historique ?",
-    "confirmMessage": "{target} sera masqué des étagères et de la recherche et ne pourra plus être lu, mais restera ici, grisé, avec la progression de chacun. Supprimez ensuite les fichiers pour libérer l'espace. S'ils reviennent, tout est restauré automatiquement.",
+    "confirmMessage": "{target} n'apparaîtra plus en parcourant ni dans la recherche et ne pourra plus être lu, mais restera ici, grisé, avec la progression de chacun. Supprimez ensuite les fichiers pour libérer l'espace. S'ils reviennent, tout est restauré automatiquement.",
     "confirmButton": "Garder dans l'historique"
   },
   "kids": {

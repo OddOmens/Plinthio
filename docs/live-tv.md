@@ -1,6 +1,6 @@
 # Live TV
 
-Live channels with a programme guide, next to your own library. Live TV is **off** until an
+Live channels with a programme guide, next to everything else on your server. Live TV is **off** until an
 admin turns it on in **Admin → Live TV**.
 
 ## Where the channels come from

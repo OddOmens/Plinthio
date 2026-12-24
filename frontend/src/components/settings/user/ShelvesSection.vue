@@ -17,7 +17,7 @@
         <component :is="cat.icon" class="w-4.5 h-4.5 text-muted-foreground flex-shrink-0" />
         <span class="flex flex-col min-w-0">
           <span class="text-xs font-semibold text-foreground">{{ cat.label }}</span>
-          <span class="text-[12px] text-muted-foreground truncate">{{ cat.desc }}</span>
+          <span class="text-[12px] text-muted-foreground leading-snug">{{ cat.desc }}</span>
         </span>
       </label>
     </div>

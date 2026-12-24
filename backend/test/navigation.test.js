@@ -187,6 +187,25 @@ describe('GET /api/nav', () => {
     assert.deepEqual(adminBody.lists.map((l) => l.name), ['Admin picks']);
   });
 
+  test('an offloaded title still counts, as the library page lists it, whatever the type', async () => {
+    const made = {};
+    for (const type of ['collection', 'readlist']) {
+      made[type] = (await send(server.baseUrl, 'POST', '/collections', admin.token, { name: `Kept ${type}`, type, category: 'movies' })).body.collection;
+      await send(server.baseUrl, 'POST', `/collections/${made[type].id}/items`, admin.token, { itemId: id('d') });
+    }
+    const db = await open({ filename: path.join(server.dataDir, 'plinthio.sqlite'), driver: sqlite3.Database });
+    await db.run('PRAGMA busy_timeout = 5000');
+    await db.run("UPDATE items SET offloaded_at = datetime('now') WHERE id = ?", [id('d')]);
+    try {
+      const lists = (await nav(admin.token)).lists;
+      for (const type of ['collection', 'readlist']) assert.equal(lists.find((l) => l.id === made[type].id).count, 1, type);
+    } finally {
+      await db.run('UPDATE items SET offloaded_at = NULL WHERE id = ?', [id('d')]);
+      for (const type of ['collection', 'readlist']) await send(server.baseUrl, 'DELETE', `/collections/${made[type].id}`, admin.token);
+      await db.close();
+    }
+  });
+
   test('smart lists are counted in the background, never holding up the answer', async () => {
     const rules = { conditions: [{ field: 'mediaType', op: 'is', value: 'show' }] };
     const made = await send(server.baseUrl, 'POST', '/collections', admin.token, { name: 'All shows', type: 'smart', category: 'shows', rules });

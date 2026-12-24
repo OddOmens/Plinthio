@@ -1,7 +1,7 @@
 {
   "live": "Live voorbeeld",
   "views": {
-    "shelf": "Plank",
+    "shelf": "Home",
     "title": "Titel",
     "login": "Inloggen",
     "pause": "Pauze"
@@ -23,7 +23,7 @@
     "description": "Een vuurtorenwachter op een afgelegen eiland vindt een flessenpost die haar terugtrekt naar het leven dat ze achterliet."
   },
   "captions": {
-    "shelf": "De startplank op een groot scherm: navigatie {layout}, breedte {width} en accentkleur {accent}.",
+    "shelf": "Home op een groot scherm: navigatie {layout}, breedte {width} en accentkleur {accent}.",
     "title": "Een filmpagina met de instellingen voor beoordelingen, watchparty's en collecties hierboven.",
     "login": "Het inlogscherm, met de naam en mededeling van je server.",
     "pause": {

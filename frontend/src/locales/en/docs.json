@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Documentation",
-    "backToLibrary": "Back to shelves",
+    "backToLibrary": "Back to Home",
     "serverStatus": "Server Status",
     "version": "Version {version}"
   },
@@ -15,21 +15,21 @@
     },
     "items": {
       "overview": "Overview & Storage",
-      "media": "Supported Media",
-      "roles": "User Roles & Permissions",
-      "pwa": "PWA Mobile App Setup",
-      "remote": "Remote Access & Tailscale",
+      "media": "Supported media",
+      "roles": "User roles & permissions",
+      "pwa": "PWA mobile app setup",
+      "remote": "Remote access & Tailscale",
       "liveTv": "Live TV",
-      "shortcuts": "Keyboard Shortcuts",
-      "backups": "Backups & Data Safety",
+      "shortcuts": "Keyboard shortcuts",
+      "backups": "Backups & data safety",
       "api": "REST API & Webhooks",
       "css": "Custom CSS Styling",
       "troubleshooting": "Troubleshooting & FAQ",
-      "errors": "Error Codes"
+      "errors": "Error codes"
     }
   },
   "overview": {
-    "title": "Getting Started with Plinthio",
+    "title": "Getting started with Plinthio",
     "intro": "Plinthio is a fast, lightweight, self-hosted media server and modern PWA tailored for audiobooks, manga, comics, books, and video (movies, TV shows, and anime). It scans your existing folders directly — nothing gets copied, converted, or re-encoded on ingest — and builds a searchable catalog with covers, per-user reading and playback progress, bookmarks, and optional metadata enrichment.",
     "cards": {
       "audiobooks": {
@@ -64,7 +64,7 @@
       "personal": "Your own **Libraries** are something else: collections like \"Movies to binge\" or \"Date night shows\" that each person makes, renames and deletes for themselves under **Libraries**. Nobody else sees them, and they never change the media folders."
     },
     "storage": {
-      "title": "Docker Storage Layout",
+      "title": "Docker storage layout",
       "text": "Plinthio organizes data into configuration, metadata database, and read-only media mounts. Only the paths under {path} need to be backed up to preserve your server's state (users, progress, bookmarks, libraries, settings) — your media files live wherever you mount them and are never modified.",
       "paths": {
         "database": "SQLite database with WAL mode",
@@ -78,7 +78,7 @@
       }
     },
     "setup": {
-      "title": "Requirements & First-Time Setup",
+      "title": "Requirements & first-time setup",
       "docker": "Docker (or Docker Compose) is the supported way to run Plinthio — see {file} in the repository.",
       "firstLaunch": "On first launch, visiting the server with no admin account yet redirects to a one-time **Setup** screen to create the first admin user.",
       "afterSetup": "After setup, sign in and add your first media folder from **Admin → Media folders** to start scanning.",
@@ -86,7 +86,7 @@
     }
   },
   "media": {
-    "title": "Supported Media & Metadata",
+    "title": "Supported media & metadata",
     "intro": "Every media type Plinthio indexes, the file formats it recognizes, and where its cover art and descriptive metadata come from.",
     "audiobooks": "Formats: {m4b}, {mp3}, {flac}. Chapter markers embedded in M4B files are read directly and exposed in the player. Cover art is extracted from embedded album art when present. A book split into parts in one folder (Part01, Part02…) is listed as one book with a chapter per part.",
     "manga": "Formats: {cbz}, {zip}. Pages are decompressed in-memory on demand — no extraction to disk. Works out of the box with **MangaDex** as a free metadata source, no API key required.",
@@ -95,11 +95,11 @@
     "videoTitle": "{movieIcon} Movies, {tvIcon} TV Shows & {animeIcon} Anime",
     "video": "Formats: {mp4}, {mkv}, {webm}. Streaming uses HTTP range requests for scrubbing; content that a browser can't play natively is transcoded on the fly. Metadata and artwork use **TMDB (The Movie Database)**, which needs a free personal API key configured once by an admin under **Admin → Metadata**. Without a key configured, movies, shows and anime still scan and stream fine — they simply won't get automatic posters, summaries, or cast/season data.",
     "applying": {
-      "title": "Applying & Overriding Metadata",
+      "title": "Applying & overriding metadata",
       "text": "Admins and Editors can search external providers and apply a match to any item, or upload a custom cover directly, from an item's detail view. Manual edits are never overwritten by a re-scan — a scan only fills in fields that are still empty."
     },
     "cleanup": {
-      "title": "Title Cleanup & Batch Metadata Matching (Admin → Metadata)",
+      "title": "Title cleanup & batch metadata matching (Admin → Metadata)",
       "text": "When video files with scene-release tags (e.g., {example}) are scanned, the Title Cleaner parses the clean movie/show title and isolates the 4-digit release year.",
       "titleCleanup": "**Title Cleanup:** One-click batch cleanup updates database titles to human-readable names and preserves detected years.",
       "batchMatch": "**Batch TMDB Match:** Searches TMDB using the clean title and exact year to fetch official poster art, director, cast, synopses, and release dates for all selected items.",
@@ -107,7 +107,7 @@
     }
   },
   "roles": {
-    "title": "User Roles & Permissions",
+    "title": "User roles & permissions",
     "intro": "Every account on the server has exactly one role, controlling what they can see and change.",
     "admin": {
       "name": "Admin",
@@ -122,7 +122,7 @@
       "text": "Can browse, read, listen, and watch. Reading/listening/watching progress, bookmarks, hidden items, and libraries are all private to each account — a Viewer's progress never affects or appears for anyone else."
     },
     "manage": {
-      "title": "Managing Accounts (Admin Only)",
+      "title": "Managing accounts (admin only)",
       "intro": "From **Admin → Users** you can:",
       "add": "**Add User** — create a new account with a username, initial password, and role.",
       "role": "**Change role** — use the role dropdown next to any user (you cannot change your own role, so the server always keeps at least one admin able to manage roles).",
@@ -133,7 +133,7 @@
       "ownPassword": "Any user can change their own password from **Settings → Security**, which does require their current password."
     },
     "twoFactor": {
-      "title": "Two-Factor Sign-In (Optional)",
+      "title": "Two-factor sign-in (optional)",
       "intro": "With two-factor on, signing in asks for a 6-digit code from an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password, Bitwarden, Aegis…) as well as your password.",
       "turnOn": "**Turn it on** in Settings → Security: scan the QR code (or copy the key into the app), then type the code it shows.",
       "backupCodes": "**Save your backup codes.** Ten one-time codes for a lost phone, shown once. Each signs you in once instead of a code.",
@@ -142,7 +142,7 @@
       "required": "Admins can require it for sign-ins from **outside the home network** (Admin → Network). It's never required at home."
     },
     "guests": {
-      "title": "Temporary Guest Passes & Account Expiration Limits",
+      "title": "Temporary guest passes & account expiration limits",
       "intro": "Admins can assign time-boxed access limits to any user account (especially useful for house guests, friends borrowing an audiobook or comic series, or trial access).",
       "presetsTitle": "Duration Presets & Custom Cutoffs",
       "presets": "Choose from quick presets (**1 Day**, **3 Days**, **7 Days**, **14 Days**, **1 Month**, **3 Months**, **6 Months**, **1 Year**), a custom date/time picker, or **Forever / No Limit**.",
@@ -158,7 +158,7 @@
     }
   },
   "pwa": {
-    "title": "Mobile App & PWA Installation",
+    "title": "Mobile app & PWA installation",
     "intro": "Install Plinthio directly to your iOS or Android home screen for a native app experience with offline shell, edge-to-edge layout, and full media lockscreen controls.",
     "https": {
       "title": "Step 1: Secure connection (HTTPS)",
@@ -210,18 +210,18 @@
       "note": "Chrome may also show an automatic \"Install Plinthio\" banner or address-bar icon the first time you visit, once the manifest and service worker have loaded."
     },
     "safeArea": {
-      "title": "iOS Safe Area & Deprecation Notices",
+      "title": "iOS safe area & deprecation notices",
       "text": "Plinthio conforms to Apple's latest Web App guidelines, using modern {meta} and CSS viewport safe-area insets ({inset}) to prevent notch and home-bar overlap."
     },
     "gives": {
-      "title": "What the Installed App Gives You",
+      "title": "What the installed app gives you",
       "lockscreen": "**Lockscreen & background controls** for audiobook playback (play/pause, skip, chapter title) via the Media Session API.",
       "offline": "**Offline app shell** — the interface itself loads instantly even on a flaky connection; your media still streams live from your server.",
       "edgeToEdge": "**Edge-to-edge layout** with iOS home indicator and notch-safe spacing, plus mobile category pills and touch targets sized for one-handed use."
     }
   },
   "remote": {
-    "title": "Using Plinthio Away From Home",
+    "title": "Using Plinthio away from home",
     "intro": "Tailscale for you and people you trust, privately; a web address for guests who shouldn't need an app. Both optional.",
     "tailscale": {
       "title": "Option 1: Tailscale (Recommended & Easiest)",
@@ -379,7 +379,7 @@
     }
   },
   "shortcuts": {
-    "title": "Keyboard Shortcuts & Player Controls",
+    "title": "Keyboard shortcuts & player controls",
     "intro": "Every reader and player supports full-keyboard navigation on desktop, alongside the on-screen tap/swipe controls on mobile.",
     "keys": {
       "space": "Space",
@@ -398,22 +398,22 @@
       "searchBook": "Search the book"
     },
     "manga": {
-      "title": "Manga & Comic Reader",
+      "title": "Manga & comic reader",
       "note": "Left/right are automatically swapped when Right-to-Left mode is enabled, so the arrow keys always match the direction pages visually turn. Swipe left/right works identically on touch devices."
     },
     "video": {
-      "title": "Video Player (Movies, TV, Anime)"
+      "title": "Video player (movies, TV, anime)"
     },
     "epub": {
-      "title": "EPUB Book Reader"
+      "title": "EPUB book reader"
     },
     "audiobook": {
-      "title": "Audiobook Player",
+      "title": "Audiobook player",
       "text": "Controlled via tap targets in the full-screen player (play/pause, skip forward/back, chapter list, playback speed) and via your OS's lockscreen/notification media controls once installed as a PWA — no dedicated keyboard shortcuts, since it's designed for background listening."
     }
   },
   "backups": {
-    "title": "Backups & Data Safety",
+    "title": "Backups & data safety",
     "intro": "Everything Plinthio knows lives in one SQLite database: accounts, everyone's progress, bookmarks, highlights and notes, ratings, libraries, reader settings, media folders and settings. Plinthio backs it up by itself, and can copy those backups to a second place you choose.",
     "automatic": {
       "title": "Automatic backups (on by default)",
@@ -459,14 +459,14 @@
       "items": "List media items. Query params: {params}.",
       "item": "Full detail for a single item, including metadata, series/author links, and progress for the requesting user.",
       "series": "All entries belonging to a series, in reading/watch order.",
-      "hide": "Hide an item from your own shelves (does not affect other users). {unhide} reverses it.",
+      "hide": "Hide an item for yourself only (does not affect other users). {unhide} reverses it.",
       "audioStream": "Audio stream endpoint supporting HTTP 206 Partial Content range requests and a media token ({token}).",
       "videoStream": "Video streaming endpoint with range scrubbing for MP4, MKV, and WebM.",
       "playbackInfo": "Reports whether a file needs on-the-fly transcoding before the client requests the stream.",
       "mangaPages": "Returns total pages and image manifest for CBZ/ZIP archives.",
       "bookFile": "Serves the raw EPUB/PDF file for the in-browser reader.",
       "progress": "Update playback/reading progress. JSON body: {body}.",
-      "continue": "The \"Continue\" shelf — every in-progress item for the current user, most recent first.",
+      "continue": "The \"Continue\" row — every in-progress item for the current user, most recent first.",
       "bookmarks": "Create a timestamped or paginated bookmark with an optional note.",
       "stats": "Server-wide totals and a full per-media-type breakdown (storage, counts, authors, series). Requires the Admin role.",
       "updateUser": "Update a user's username and/or role. Requires the Admin role.",
@@ -489,7 +489,7 @@
     "apply": "To apply custom CSS, go to **Admin → Appearance → Custom CSS** (Admin only), paste your rules into the editor, use **{tryIt}** to check it live in your current tab before saving, then **{save}** to push it to every connected client."
   },
   "errors": {
-    "title": "Error Codes",
+    "title": "Error codes",
     "intro": "Every error Plinthio shows ends in a code like {example}. Look it up here to see what went wrong and how to fix it. API responses carry the same code in a {code} field, and admins also get the underlying cause in {detail}.",
     "searchPlaceholder": "Search codes, e.g. P301 or ffmpeg",
     "loadFailed": "Could not load the error code list from the server. The same list is in {file} in the repository.",
@@ -540,7 +540,7 @@
     },
     "awayFromHome": {
       "title": "Can't reach the server from my phone away from home",
-      "text": "See **Remote Access & Tailscale** — a raw local IP like {ip} only works on the same Wi-Fi network."
+      "text": "See **Remote access & Tailscale** — a raw local IP like {ip} only works on the same Wi-Fi network."
     }
   }
 }

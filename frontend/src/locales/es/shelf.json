@@ -56,7 +56,7 @@
     "label": "Agrupar por"
   },
   "search": {
-    "label": "Buscar en esta estantería",
+    "label": "Buscar en estos títulos",
     "placeholder": "Buscar título, autor, serie",
     "clear": "Borrar búsqueda"
   },
@@ -112,7 +112,7 @@
   "empty": {
     "title": "No se encontró contenido",
     "noMatches": "No hay coincidencias: prueba otra búsqueda o quita los filtros",
-    "noLibrary": "Añade una carpeta multimedia en Administración → Carpetas multimedia para llenar tu estantería",
+    "noLibrary": "Añade una carpeta multimedia en Administración → Carpetas multimedia para llenar Inicio",
     "goToSettings": "Ir a Ajustes"
   },
   "loadedMore": {
@@ -129,15 +129,14 @@
   },
   "deleteFolder": {
     "title": "¿Eliminar biblioteca?",
-    "message": "Se eliminará «{name}». Sus títulos siguen en tu estantería.",
+    "message": "Se eliminará «{name}». Sus títulos siguen en el servidor.",
     "confirm": "Eliminar biblioteca"
   },
   "errors": {
     "createFolder": "No se pudo crear la biblioteca.",
     "deleteFolder": "No se pudo eliminar la biblioteca.",
     "removeItem": "No se pudo quitar el elemento",
-    "updateFolder": "No se pudo actualizar la biblioteca.",
-    "load": "No se pudo cargar tu estantería."
+    "load": "No se pudo cargar Inicio."
   },
   "rootFolder": "Raíz",
   "series": {
@@ -168,7 +167,7 @@
     "cancelDownload": "Cancelar descarga",
     "downloadOffline": "Descargar sin conexión",
     "editMetadata": "Editar detalles…",
-    "hide": "Ocultar de la estantería",
+    "hide": "Ocultar",
     "pages": {
       "one": "{count} página",
       "other": "{count} páginas"
@@ -177,23 +176,14 @@
     "durationHours": "{hours} h {minutes} min",
     "durationMinutes": "{minutes} min"
   },
-  "folderModal": {
-    "title": "Añadir a una biblioteca",
-    "loading": "Cargando tus bibliotecas…",
-    "loadFailed": "No se pudieron cargar tus bibliotecas.",
-    "empty": "Aún no tienes bibliotecas. Crea una abajo.",
-    "newFolder": "Nueva biblioteca",
-    "placeholder": "p. ej. Favoritos, Noche de cita",
-    "adding": "Añadiendo…"
-  },
   "hiding": {
     "series": {
       "confirmTitle": "¿Ocultar {name}?",
-      "confirmMessage": "Todo lo de {name} desaparece de tus estanterías, la búsqueda y tus apps, en todas las carpetas multimedia, incluidos los títulos que se añadan después. Solo cambia tu cuenta; recupéralo en Ajustes → Ocultos."
+      "confirmMessage": "Todo lo de {name} desaparece de Inicio, la búsqueda y tus apps, en todas las carpetas multimedia, incluidos los títulos que se añadan después. Solo cambia tu cuenta; recupéralo en Ajustes → Ocultos."
     },
     "author": {
       "confirmTitle": "¿Ocultar todo de {name}?",
-      "confirmMessage": "Cada título de {name} desaparece de tus estanterías, la búsqueda y tus apps, en todas las carpetas multimedia, incluidos los que se añadan después. Solo cambia tu cuenta; recupéralo en Ajustes → Ocultos."
+      "confirmMessage": "Cada título de {name} desaparece de Inicio, la búsqueda y tus apps, en todas las carpetas multimedia, incluidos los que se añadan después. Solo cambia tu cuenta; recupéralo en Ajustes → Ocultos."
     },
     "confirm": "Ocultar",
     "failed": "No se pudo ocultar. Inténtalo de nuevo."

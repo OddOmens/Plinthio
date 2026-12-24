@@ -44,12 +44,9 @@
     "deleteMessage": "Nur die Bibliothek verschwindet. Die Titel darin bleiben auf dem Server, und keine Dateien werden gelöscht.",
     "name": "Name",
     "namePlaceholder": "Filme zum Durchschauen",
-    "kind": "Art der Bibliothek",
-    "manual": "Selbst füllen",
-    "manualDesc": "Du wählst jeden Titel selbst aus.",
     "smart": "Intelligente Bibliothek",
     "smartDesc": "Füllt sich selbst mit den Titeln, die zu deinen Regeln passen.",
-    "smartNext": "Als Nächstes gibst du ihr einen Namen und wählst die Regeln.",
+    "smartNext": "Als Nächstes wählst du die Regeln.",
     "next": "Weiter",
     "errors": {
       "create": "Die Bibliothek konnte nicht angelegt werden.",
@@ -57,6 +54,7 @@
       "home": "Konnte nicht ändern, ob sie auf der Startseite erscheint.",
       "delete": "Die Bibliothek konnte nicht gelöscht werden."
     },
-    "holds": "Enthält"
+    "holds": "Nur diese Medienart",
+    "holdsAny": "Alle"
   }
 }

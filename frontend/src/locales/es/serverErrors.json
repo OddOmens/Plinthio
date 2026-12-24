@@ -184,7 +184,7 @@
       "title": "Ya sigues ese podcast",
       "message": "Esta carpeta multimedia ya sigue ese podcast",
       "meaning": "La dirección del feed ya está en esta carpeta de podcasts.",
-      "fix": "Abre el podcast desde tu estantería. Para empezar de cero, deja de seguirlo primero."
+      "fix": "Abre el podcast que ya sigues. Para empezar de cero, deja de seguirlo primero."
     },
     "P300": {
       "title": "Contenido no encontrado",
@@ -370,7 +370,7 @@
       "title": "Ya está en el servidor",
       "message": "Ese título ya se ha añadido al servidor",
       "meaning": "Se aceptó una solicitud de este título y se marcó como añadido.",
-      "fix": "Búscalo en la estantería."
+      "fix": "Búscalo."
     },
     "P505": {
       "title": "La solicitud ya no se puede retirar",
@@ -569,8 +569,8 @@
     "libraryDeletedSuccessfully": "Carpeta multimedia eliminada",
     "markedAllVolumesAsRead": "Todos los tomos marcados como leídos",
     "markedAllVolumesAsUnread": "Todos los tomos marcados como no leídos",
-    "itemHiddenFromShelf": "Elemento ocultado del estante",
-    "itemRestoredToShelf": "Elemento devuelto al estante",
+    "itemHiddenFromShelf": "Elemento ocultado",
+    "itemRestoredToShelf": "Elemento visible de nuevo",
     "seriesSettingsSaved": "Ajustes de la serie guardados",
     "libraryNeedsAName": "La biblioteca necesita un nombre",
     "libraryCreated": "Biblioteca creada",
@@ -587,7 +587,7 @@
     "copiesKeptMustBeBetween1": "Las copias conservadas deben estar entre 1 y 365",
     "scanIntervalMustBeBetween5": "El intervalo de escaneo debe estar entre 5 minutos y 7 días",
     "noBackupDestinationIsSet": "No hay ningún destino de copias de seguridad configurado",
-    "shelfViewsUpdated": "Vistas de estantes actualizadas",
+    "shelfViewsUpdated": "Formas de explorar actualizadas",
     "transcodingSettingsSaved": "Ajustes de transcodificación guardados",
     "backupScheduleUpdated": "Programación de copias de seguridad actualizada",
     "automaticScanningUpdated": "Escaneo automático actualizado",

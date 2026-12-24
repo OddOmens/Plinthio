@@ -44,12 +44,9 @@
     "deleteMessage": "Seule la bibliothèque disparaît. Ses titres restent sur le serveur et aucun fichier n'est supprimé.",
     "name": "Nom",
     "namePlaceholder": "Films à enchaîner",
-    "kind": "Type de bibliothèque",
-    "manual": "À remplir vous-même",
-    "manualDesc": "Vous choisissez chaque titre.",
     "smart": "Bibliothèque intelligente",
     "smartDesc": "Se remplit toute seule avec les titres qui correspondent à vos règles.",
-    "smartNext": "Vous lui donnerez ensuite un nom et choisirez ses règles.",
+    "smartNext": "Vous choisirez ensuite ses règles.",
     "next": "Suivant",
     "errors": {
       "create": "Impossible de créer la bibliothèque.",
@@ -57,6 +54,7 @@
       "home": "Impossible de changer son affichage sur l'accueil.",
       "delete": "Impossible de supprimer la bibliothèque."
     },
-    "holds": "Contient"
+    "holds": "Uniquement ce type de média",
+    "holdsAny": "Tous"
   }
 }

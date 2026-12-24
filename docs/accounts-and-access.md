@@ -8,7 +8,7 @@ Roles are enforced by the server on every request, not only hidden in the app.
 | --- | :-: | :-: | :-: |
 | Read, watch, listen; progress, bookmarks, ratings, your own libraries | ✓ | ✓ | ✓ |
 | Request titles; join watch parties (and start one, when parties are on) | ✓ | ✓ | ✓ |
-| Hide titles, whole media folders and kids content from their own shelves | ✓ | ✓ | ✓ |
+| Hide titles, whole media folders and kids content from their own view | ✓ | ✓ | ✓ |
 | API keys and reading apps for themselves | ✓ | ✓ | ✓ |
 | Edit metadata, upload covers, series settings (name, reading direction, age rating) | | ✓ | ✓ |
 | Add series and titles to Kids Mode (the **Kids** button on title pages) | | ✓ | ✓ |
@@ -31,7 +31,7 @@ sees **unrated** titles.
 
 - A title's rating is its own, if it has one, otherwise its series' rating (set in the
   series settings, or read from `ComicInfo.xml`'s `AgeRating`).
-- The limit applies everywhere: shelves, search, Continue, libraries, direct links, file and
+- The limit applies everywhere: Home, search, Continue, libraries, direct links, file and
   page URLs, watch parties, OPDS, Mihon and KOReader.
 - **Admin → Health → Unrated** lists titles with no rating, which matters when accounts
   hide unrated titles.
@@ -62,13 +62,13 @@ Rules:
   limit.
 - A content limit still applies on top, so a Teen-rated series added to Kids Mode is still
   hidden from a kids account limited to Everyone.
-- Like content limits, it applies everywhere: shelves, search, direct links, files, watch
+- Like content limits, it applies everywhere: Home, search, direct links, files, watch
   parties (a kids account can't join, or be moved to, something outside it) and the reading
   apps.
 
 ## Hiding titles and media folders
 
-- **Anyone** can hide a title from their own shelves: the ⋯ menu on its card → Hide.
+- **Anyone** can hide a title from their own view: the ⋯ menu on its card → Hide.
   **Settings → Hidden** brings it back.
 - **Anyone** can hide a whole series, or everything by one author: the ⋯ menu on a card →
   **Hide Series** or **Hide Author**, or the same buttons on a title or series page. For TV it's

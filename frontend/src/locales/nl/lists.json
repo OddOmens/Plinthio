@@ -1,35 +1,25 @@
 {
   "title": "Bibliotheken",
-  "intro": "Maak je eigen bibliotheken, zoals ‘Films om te bingen’ of ‘Series voor date night’, en zet de titels in jouw volgorde. Alleen jij ziet ze, en ze kunnen titels bevatten die de server nog niet heeft.",
+  "intro": "Je eigen bibliotheken, zoals ‘Films om te bingen’ of ‘Series voor date night’. Vul er zelf een, in jouw volgorde en met titels die de server nog niet heeft, of maak een slimme bibliotheek die zichzelf vult op basis van regels. Alleen jij ziet ze.",
   "requests": "Verzoeken",
   "categories": {
+    "all": "Alle",
     "movies": "Films",
     "shows": "Series",
     "anime": "Anime",
     "read": "Lezen",
-    "listen": "Luisteren",
-    "mixed": "Gemengd"
+    "listen": "Luisteren"
   },
   "titleCount": {
     "one": "{count} titel",
     "other": "{count} titels"
   },
   "newList": "Nieuwe bibliotheek",
-  "newListName": {
-    "movies": "Films om te bingen",
-    "shows": "Series voor date night",
-    "anime": "Weekendanime",
-    "read": "Zomerboeken",
-    "listen": "Voor onderweg",
-    "mixed": "Voor regenachtige dagen"
-  },
-  "noLists": {
-    "movies": "Nog geen filmbibliotheken.",
-    "shows": "Nog geen seriebibliotheken.",
-    "anime": "Nog geen animebibliotheken.",
-    "read": "Nog geen leesbibliotheken.",
-    "listen": "Nog geen luisterbibliotheken.",
-    "mixed": "Nog geen gemengde bibliotheken. Een gemengde bibliotheek kan elk soort titel bevatten."
+  "index": {
+    "filter": "Filteren op soort media",
+    "search": "Bibliotheken zoeken",
+    "none": "Nog geen bibliotheken. Maak er een voor wat je maar wilt: een kijklijst, een leesvolgorde, je favorieten.",
+    "noMatch": "Geen bibliotheken gevonden."
   },
   "allLists": "Alle bibliotheken",
   "listFallback": "Bibliotheek",
@@ -41,7 +31,8 @@
   "empty": {
     "title": "Nog niets in deze bibliotheek",
     "hint": "Gebruik {addTitles} om naar van alles te zoeken, of het nu op de server staat of niet.",
-    "mixedHint": "Gebruik de drie puntjes ({dots}) bij een titel op je plank om die hier toe te voegen."
+    "mixedHint": "Gebruik de drie puntjes ({dots}) bij een titel om die hier toe te voegen.",
+    "smart": "Er voldoen nu geen titels aan de regels."
   },
   "moveEarlier": "Naar voren",
   "moveLater": "Naar achteren",
@@ -62,23 +53,24 @@
   "addButton": {
     "inNamed": "In {list}",
     "title": "Aan een van je bibliotheken toevoegen",
-    "list": "Bibliotheek",
-    "dialogLabel": "{title} aan een bibliotheek toevoegen",
-    "heading": "Aan een bibliotheek toevoegen",
+    "list": "Bibliotheek"
+  },
+  "picker": {
+    "title": "Aan een bibliotheek toevoegen",
     "loading": "Je bibliotheken laden…",
-    "newPlaceholder": "Nieuwe bibliotheek…",
-    "firstPlaceholder": "Geef je eerste bibliotheek een naam, bijv. Films om te bingen"
+    "loadFailed": "Kon je bibliotheken niet laden.",
+    "empty": "Nog geen van je bibliotheken kan dit bevatten. Maak er hieronder een.",
+    "newLibrary": "Nieuwe bibliotheek",
+    "namePlaceholder": "bv. Favorieten, Filmavond",
+    "updateFailed": "Kon de bibliotheek niet bijwerken.",
+    "createFailed": "Kon de bibliotheek niet maken."
   },
   "errors": {
     "loadLists": "Kon de bibliotheken niet laden.",
-    "loadYourLists": "Kon je bibliotheken niet laden.",
-    "createList": "Kon de bibliotheek niet maken.",
-    "createThatList": "Kon die bibliotheek niet maken.",
     "gone": "Die bibliotheek bestaat niet meer.",
     "loadList": "Kon deze bibliotheek niet laden.",
     "deleteList": "Kon die bibliotheek niet verwijderen.",
     "addTitle": "Kon die titel niet toevoegen.",
-    "addToList": "Kon het niet aan die bibliotheek toevoegen.",
     "request": "Kon dat verzoek niet versturen.",
     "reorder": "Kon de nieuwe volgorde niet opslaan.",
     "remove": "Kon dat item niet weghalen.",

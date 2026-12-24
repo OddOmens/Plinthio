@@ -39,7 +39,7 @@
     },
     "cardStyle": {
       "title": "Styl kart",
-      "desc": "Ile pokazuje każdy tytuł na Twoich półkach."
+      "desc": "Ile pokazuje karta każdego tytułu."
     },
     "pauseScreen": {
       "title": "Ekran pauzy",
@@ -63,7 +63,7 @@
     },
     "posterSize": {
       "title": "Rozmiar plakatów",
-      "desc": "Jak duże są plakaty i okładki na twoich półkach. Kompaktowy mieści więcej w rzędzie."
+      "desc": "Jak duże są plakaty i okładki. Kompaktowy mieści więcej w rzędzie."
     },
     "motion": {
       "title": "Ruch",

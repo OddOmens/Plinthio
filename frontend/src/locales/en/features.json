@@ -7,7 +7,6 @@
   },
   "smart": {
     "badge": "Smart library",
-    "newButton": "New smart library",
     "newTitle": "New smart library",
     "editTitle": "Edit smart library",
     "editRules": "Edit rules",
@@ -241,7 +240,7 @@
   },
   "history": {
     "title": "Import and export",
-    "description": "Bring your shelves and ratings from Goodreads or StoryGraph (their CSV export), or download yours in the same format.",
+    "description": "Bring your reading history and ratings from Goodreads or StoryGraph (their CSV export), or download yours in the same format.",
     "export": "Download CSV",
     "chooseFile": "Import a CSV…",
     "import": "Import",

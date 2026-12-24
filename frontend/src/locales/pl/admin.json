@@ -47,7 +47,7 @@
       },
       "features": {
         "label": "Funkcje",
-        "desc": "Widoki półki, oceny, brakujące filmy, wspólne seanse, prośby i Seerr"
+        "desc": "Sposoby przeglądania, oceny, brakujące filmy, wspólne seanse, prośby i Seerr"
       },
       "playback": {
         "label": "Odtwarzanie",
@@ -88,7 +88,7 @@
       "accent": "Kolor wyróżnienia na przyciskach, plakietkach i bieżącej karcie.",
       "pageWidth": "Jak szerokie są strony na dużym ekranie.",
       "pauseScreen": "Co pojawia się po kilku sekundach pauzy; znika, gdy ktoś poruszy myszą lub dotknie ekranu. Obsada, ekipa i ciekawostki pochodzą z TMDB, gdy ustawiony jest klucz.",
-      "cardStyle": "Ile pokazuje każdy tytuł na półkach."
+      "cardStyle": "Ile pokazuje karta każdego tytułu."
     },
     "branding": {
       "title": "Nazwa i komunikat logowania",
@@ -174,7 +174,7 @@
     "title": "Funkcje",
     "description": "Co jest włączone dla wszystkich na tym serwerze. Zmiany zapisują się na bieżąco.",
     "shelfViews": {
-      "title": "Widoki półki",
+      "title": "Sposoby przeglądania",
       "desc": "Widoki alfabetyczny i według twórcy są zawsze dostępne. Wyłączenie jednego z pozostałych widoków ukrywa go dla wszystkich."
     },
     "folderModes": {
@@ -207,7 +207,7 @@
       "title": "Filmy i wspólne seanse",
       "missingFilms": {
         "label": "Pokazuj brakujące filmy w kolekcjach",
-        "desc": "Kolekcja taka jak Shrek czy Gwiezdne wojny pokazuje też filmy, których nie masz — wyszarzone, z przyciskiem Poproś. Nigdy nie pojawiają się na półce Filmy. Wymaga klucza TMDB."
+        "desc": "Kolekcja taka jak Shrek czy Gwiezdne wojny pokazuje też filmy, których nie masz — wyszarzone, z przyciskiem Poproś. Nigdy nie pojawiają się podczas przeglądania filmów. Wymaga klucza TMDB."
       },
       "watchParties": {
         "label": "Wspólne seanse",
@@ -1224,7 +1224,7 @@
     "keepAsHistory": "Zachowaj w historii",
     "offloaded": {
       "title": "Zarchiwizowane (zachowane w historii)",
-      "hint": "Usunięte, aby zwolnić miejsce, i zachowane w historii: ukryte na półkach i w wyszukiwaniu, wyszarzone na stronie tytułu z postępami wszystkich. Jeśli pliki wrócą, zostaną przywrócone automatycznie.",
+      "hint": "Usunięte, aby zwolnić miejsce, i zachowane w historii: ukryte podczas przeglądania i w wyszukiwaniu, wyszarzone na stronie tytułu z postępami wszystkich. Jeśli pliki wrócą, zostaną przywrócone automatycznie.",
       "undo": "Cofnij"
     },
     "duplicates": {

@@ -44,12 +44,9 @@
     "deleteMessage": "Znika tylko biblioteka. Tytuły z niej zostają na serwerze i żadne pliki nie są usuwane.",
     "name": "Nazwa",
     "namePlaceholder": "Filmy na maraton",
-    "kind": "Rodzaj biblioteki",
-    "manual": "Wypełniasz sam",
-    "manualDesc": "Każdy tytuł wybierasz sam.",
     "smart": "Inteligentna biblioteka",
     "smartDesc": "Sama wypełnia się tytułami pasującymi do wybranych reguł.",
-    "smartNext": "Następnie nadasz jej nazwę i wybierzesz reguły.",
+    "smartNext": "Następnie wybierzesz reguły.",
     "next": "Dalej",
     "errors": {
       "create": "Nie udało się utworzyć biblioteki.",
@@ -57,6 +54,7 @@
       "home": "Nie udało się zmienić, czy jest na stronie głównej.",
       "delete": "Nie udało się usunąć biblioteki."
     },
-    "holds": "Zawiera"
+    "holds": "Tylko ten rodzaj mediów",
+    "holdsAny": "Dowolne"
   }
 }

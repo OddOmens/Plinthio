@@ -53,7 +53,7 @@
     "label": "Groeperen op"
   },
   "search": {
-    "label": "Deze plank doorzoeken",
+    "label": "Deze titels doorzoeken",
     "placeholder": "Zoek titel, auteur, serie",
     "clear": "Zoekopdracht wissen"
   },
@@ -109,7 +109,7 @@
   "empty": {
     "title": "Geen media gevonden",
     "noMatches": "Niets gevonden — probeer een andere zoekopdracht of wis de filters",
-    "noLibrary": "Voeg een mediamap toe in Admin → Mediamappen om je plank te vullen",
+    "noLibrary": "Voeg een mediamap toe in Admin → Mediamappen om Home te vullen",
     "goToSettings": "Naar Instellingen"
   },
   "loadedMore": {
@@ -118,7 +118,7 @@
   },
   "customFolders": {
     "heading": "Mijn bibliotheken",
-    "newPlaceholder": "Naam van de bibliotheek",
+    "newPlaceholder": "Bibliotheeknaam",
     "catchAll": "Overig",
     "delete": "Bibliotheek verwijderen",
     "empty": "Deze bibliotheek is leeg. Gebruik de drie puntjes ({dots}) bij een titel om die hier toe te voegen.",
@@ -126,15 +126,14 @@
   },
   "deleteFolder": {
     "title": "Bibliotheek verwijderen?",
-    "message": "‘{name}’ wordt verwijderd. De titels erin blijven op je plank staan.",
+    "message": "‘{name}’ wordt verwijderd. De titels erin blijven op de server.",
     "confirm": "Bibliotheek verwijderen"
   },
   "errors": {
     "createFolder": "Kon de bibliotheek niet maken.",
     "deleteFolder": "Kon de bibliotheek niet verwijderen.",
     "removeItem": "Item weghalen mislukt",
-    "updateFolder": "Kon de bibliotheek niet bijwerken.",
-    "load": "Kon je plank niet laden."
+    "load": "Kon Home niet laden."
   },
   "rootFolder": "Hoofdmap",
   "series": {
@@ -159,7 +158,7 @@
     "cancelDownload": "Download annuleren",
     "downloadOffline": "Downloaden voor offline",
     "editMetadata": "Details bewerken…",
-    "hide": "Verbergen van plank",
+    "hide": "Verbergen",
     "pages": {
       "one": "{count} pagina",
       "other": "{count} pagina's"
@@ -168,23 +167,14 @@
     "durationHours": "{hours}u {minutes}m",
     "durationMinutes": "{minutes}m"
   },
-  "folderModal": {
-    "title": "Aan een bibliotheek toevoegen",
-    "loading": "Je bibliotheken laden…",
-    "loadFailed": "Kon je bibliotheken niet laden.",
-    "empty": "Je hebt nog geen bibliotheken. Maak er hieronder een.",
-    "newFolder": "Nieuwe bibliotheek",
-    "placeholder": "bijv. Favorieten, Filmavond",
-    "adding": "Toevoegen..."
-  },
   "hiding": {
     "series": {
       "confirmTitle": "{name} verbergen?",
-      "confirmMessage": "Alles uit {name} verdwijnt uit je planken, zoekresultaten en apps, in elke mediamap, ook titels die later worden toegevoegd. Alleen je eigen account verandert; zet het terug via Instellingen → Verborgen."
+      "confirmMessage": "Alles uit {name} verdwijnt uit Home, zoekresultaten en apps, in elke mediamap, ook titels die later worden toegevoegd. Alleen je eigen account verandert; zet het terug via Instellingen → Verborgen."
     },
     "author": {
       "confirmTitle": "Alles van {name} verbergen?",
-      "confirmMessage": "Elke titel van {name} verdwijnt uit je planken, zoekresultaten en apps, in elke mediamap, ook titels die later worden toegevoegd. Alleen je eigen account verandert; zet het terug via Instellingen → Verborgen."
+      "confirmMessage": "Elke titel van {name} verdwijnt uit Home, zoekresultaten en apps, in elke mediamap, ook titels die later worden toegevoegd. Alleen je eigen account verandert; zet het terug via Instellingen → Verborgen."
     },
     "confirm": "Verbergen",
     "failed": "Dat kon niet worden verborgen. Probeer het opnieuw."

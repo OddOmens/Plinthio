@@ -15,8 +15,8 @@
   },
   "interests": {
     "title": "Cosa ti interessa?",
-    "text": "Mostreremo questi sul tuo scaffale e nasconderemo il resto. Scegline quanti vuoi.",
-    "pickOne": "Scegline almeno uno, così lo scaffale non resta vuoto.",
+    "text": "Mostreremo questi nella Home e nasconderemo il resto. Scegline quanti vuoi.",
+    "pickOne": "Scegline almeno uno, così la Home non resta vuota.",
     "types": {
       "manga": {
         "label": "Manga",
@@ -50,8 +50,8 @@
   },
   "done": {
     "title": "È tutto pronto",
-    "everything": "Il tuo scaffale mostra tutto. Buon divertimento.",
-    "tuned": "Il tuo scaffale è impostato su {list}. Puoi aggiungerne altri quando vuoi dalle Impostazioni."
+    "everything": "La Home mostra tutto. Buon divertimento.",
+    "tuned": "La Home è impostata su {list}. Puoi aggiungerne altri quando vuoi dalle Impostazioni."
   },
   "nav": {
     "startBrowsing": "Inizia a esplorare",

@@ -21,5 +21,8 @@
     "libraryFolders": "Dossiers de médias",
     "metadataEditor": "Modifier et identifier les titres",
     "accounts": "Comptes et rôles"
+  },
+  "words": {
+    "library": "bibliothèque, bibliothèques, mes bibliothèques"
   }
 }

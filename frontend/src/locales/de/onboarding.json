@@ -15,8 +15,8 @@
   },
   "interests": {
     "title": "Wofür bist du hier?",
-    "text": "Wir zeigen diese in deinem Regal und blenden den Rest aus. Wähle so viele, wie du möchtest.",
-    "pickOne": "Wähle mindestens eins, damit dein Regal nicht leer ist.",
+    "text": "Wir zeigen diese auf deiner Startseite und blenden den Rest aus. Wähle so viele, wie du möchtest.",
+    "pickOne": "Wähle mindestens eins, damit deine Startseite nicht leer ist.",
     "types": {
       "manga": { "label": "Manga", "hint": "Comics & Graphic Novels" },
       "book": { "label": "Bücher", "hint": "EPUB & PDF lesen" },
@@ -32,8 +32,8 @@
   },
   "done": {
     "title": "Alles bereit",
-    "everything": "Dein Regal zeigt alles. Viel Spaß!",
-    "tuned": "Dein Regal zeigt jetzt {list}. Du kannst jederzeit in den Einstellungen mehr hinzufügen."
+    "everything": "Deine Startseite zeigt alles. Viel Spaß!",
+    "tuned": "Deine Startseite zeigt jetzt {list}. Du kannst jederzeit in den Einstellungen mehr hinzufügen."
   },
   "nav": {
     "startBrowsing": "Loslegen",

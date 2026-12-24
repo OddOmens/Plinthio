@@ -56,7 +56,7 @@
     "label": "Gruppieren nach"
   },
   "search": {
-    "label": "Dieses Regal durchsuchen",
+    "label": "Diese Titel durchsuchen",
     "placeholder": "Titel, Autor, Reihe suchen",
     "clear": "Suche löschen"
   },
@@ -112,7 +112,7 @@
   "empty": {
     "title": "Keine Medien gefunden",
     "noMatches": "Keine Treffer – versuch eine andere Suche oder setz die Filter zurück",
-    "noLibrary": "Füge unter Verwaltung → Medienordner einen Medienordner hinzu, um dein Regal zu füllen",
+    "noLibrary": "Füge unter Verwaltung → Medienordner einen Medienordner hinzu, um deine Startseite zu füllen",
     "goToSettings": "Zu den Einstellungen"
   },
   "loadedMore": {
@@ -129,15 +129,14 @@
   },
   "deleteFolder": {
     "title": "Bibliothek löschen?",
-    "message": "„{name}“ wird gelöscht. Die Titel darin bleiben in deinem Regal.",
+    "message": "„{name}“ wird gelöscht. Die Titel darin bleiben auf dem Server.",
     "confirm": "Bibliothek löschen"
   },
   "errors": {
     "createFolder": "Die Bibliothek konnte nicht angelegt werden.",
     "deleteFolder": "Die Bibliothek konnte nicht gelöscht werden.",
     "removeItem": "Eintrag konnte nicht entfernt werden",
-    "updateFolder": "Die Bibliothek konnte nicht geändert werden.",
-    "load": "Dein Regal konnte nicht geladen werden."
+    "load": "Die Startseite konnte nicht geladen werden."
   },
   "rootFolder": "Stammordner",
   "series": {
@@ -162,7 +161,7 @@
     "cancelDownload": "Download abbrechen",
     "downloadOffline": "Offline verfügbar machen",
     "editMetadata": "Details bearbeiten…",
-    "hide": "Im Regal ausblenden",
+    "hide": "Ausblenden",
     "pages": {
       "one": "{count} Seite",
       "other": "{count} Seiten"
@@ -171,23 +170,14 @@
     "durationHours": "{hours} Std. {minutes} Min.",
     "durationMinutes": "{minutes} Min."
   },
-  "folderModal": {
-    "title": "Zu einer Bibliothek hinzufügen",
-    "loading": "Deine Bibliotheken werden geladen…",
-    "loadFailed": "Deine Bibliotheken konnten nicht geladen werden.",
-    "empty": "Du hast noch keine Bibliotheken. Leg unten eine an.",
-    "newFolder": "Neue Bibliothek",
-    "placeholder": "z. B. Favoriten, Filmabend",
-    "adding": "Wird hinzugefügt…"
-  },
   "hiding": {
     "series": {
       "confirmTitle": "{name} ausblenden?",
-      "confirmMessage": "Alles aus {name} verschwindet aus deinen Regalen, der Suche und deinen Apps, in allen Medienordnern, auch später hinzugefügte Titel. Das betrifft nur dein Konto; unter Einstellungen → Ausgeblendet holst du es zurück."
+      "confirmMessage": "Alles aus {name} verschwindet von der Startseite, aus der Suche und deinen Apps, in allen Medienordnern, auch später hinzugefügte Titel. Das betrifft nur dein Konto; unter Einstellungen → Ausgeblendet holst du es zurück."
     },
     "author": {
       "confirmTitle": "Alles von {name} ausblenden?",
-      "confirmMessage": "Jeder Titel von {name} verschwindet aus deinen Regalen, der Suche und deinen Apps, in allen Medienordnern, auch später hinzugefügte Titel. Das betrifft nur dein Konto; unter Einstellungen → Ausgeblendet holst du es zurück."
+      "confirmMessage": "Jeder Titel von {name} verschwindet von der Startseite, aus der Suche und deinen Apps, in allen Medienordnern, auch später hinzugefügte Titel. Das betrifft nur dein Konto; unter Einstellungen → Ausgeblendet holst du es zurück."
     },
     "confirm": "Ausblenden",
     "failed": "Das konnte nicht ausgeblendet werden. Versuch es noch einmal."

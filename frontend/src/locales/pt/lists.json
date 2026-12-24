@@ -1,35 +1,25 @@
 {
   "title": "Bibliotecas",
-  "intro": "Crie suas próprias bibliotecas, como \"Filmes para maratonar\" ou \"Séries para a noite a dois\", e organize os títulos na sua ordem. Só você as vê, e elas podem ter títulos que o servidor ainda não tem.",
+  "intro": "Suas próprias bibliotecas, como \"Filmes para maratonar\" ou \"Séries para a noite a dois\". Preencha uma você mesmo, na sua ordem e com títulos que o servidor ainda não tem, ou crie uma biblioteca inteligente que se preenche sozinha a partir de regras. Só você as vê.",
   "requests": "Pedidos",
   "categories": {
+    "all": "Todas",
     "movies": "Filmes",
     "shows": "Séries",
     "anime": "Anime",
     "read": "Ler",
-    "listen": "Ouvir",
-    "mixed": "Mistas"
+    "listen": "Ouvir"
   },
   "titleCount": {
     "one": "{count} título",
     "other": "{count} títulos"
   },
   "newList": "Nova biblioteca",
-  "newListName": {
-    "movies": "Filmes para maratonar",
-    "shows": "Séries para a noite a dois",
-    "anime": "Anime de fim de semana",
-    "read": "Leituras de verão",
-    "listen": "Para a viagem",
-    "mixed": "Para dias de chuva"
-  },
-  "noLists": {
-    "movies": "Ainda não há bibliotecas de filmes.",
-    "shows": "Ainda não há bibliotecas de séries.",
-    "anime": "Ainda não há bibliotecas de anime.",
-    "read": "Ainda não há bibliotecas de leitura.",
-    "listen": "Ainda não há bibliotecas para ouvir.",
-    "mixed": "Ainda não há bibliotecas mistas. Uma biblioteca mista aceita qualquer tipo de título."
+  "index": {
+    "filter": "Filtrar por tipo de mídia",
+    "search": "Pesquisar bibliotecas",
+    "none": "Ainda não há bibliotecas. Crie uma para o que quiser: uma lista para assistir, uma ordem de leitura, seus favoritos.",
+    "noMatch": "Nenhuma biblioteca corresponde."
   },
   "allLists": "Todas as bibliotecas",
   "listFallback": "Biblioteca",
@@ -41,7 +31,8 @@
   "empty": {
     "title": "Nada nesta biblioteca ainda",
     "hint": "Use {addTitles} para pesquisar qualquer coisa, esteja no servidor ou não.",
-    "mixedHint": "Use os três pontos ({dots}) de qualquer título da sua estante para adicioná-lo aqui."
+    "mixedHint": "Use os três pontos ({dots}) de qualquer título para adicioná-lo aqui.",
+    "smart": "No momento, nenhum título segue as regras dela."
   },
   "moveEarlier": "Mover para cima",
   "moveLater": "Mover para baixo",
@@ -62,23 +53,24 @@
   "addButton": {
     "inNamed": "Em {list}",
     "title": "Adicionar a uma das suas bibliotecas",
-    "list": "Biblioteca",
-    "dialogLabel": "Adicionar {title} a uma biblioteca",
-    "heading": "Adicionar a uma biblioteca",
+    "list": "Biblioteca"
+  },
+  "picker": {
+    "title": "Adicionar a uma biblioteca",
     "loading": "Carregando suas bibliotecas…",
-    "newPlaceholder": "Nova biblioteca…",
-    "firstPlaceholder": "Dê um nome à sua primeira biblioteca, ex.: Filmes para maratonar"
+    "loadFailed": "Não foi possível carregar suas bibliotecas.",
+    "empty": "Nenhuma das suas bibliotecas pode recebê-lo ainda. Crie uma abaixo.",
+    "newLibrary": "Nova biblioteca",
+    "namePlaceholder": "ex.: Favoritos, Noite a dois",
+    "updateFailed": "Não foi possível atualizar a biblioteca.",
+    "createFailed": "Não foi possível criar a biblioteca."
   },
   "errors": {
     "loadLists": "Não foi possível carregar as bibliotecas.",
-    "loadYourLists": "Não foi possível carregar suas bibliotecas.",
-    "createList": "Não foi possível criar a biblioteca.",
-    "createThatList": "Não foi possível criar essa biblioteca.",
     "gone": "Essa biblioteca não existe mais.",
     "loadList": "Não foi possível carregar esta biblioteca.",
     "deleteList": "Não foi possível excluir essa biblioteca.",
     "addTitle": "Não foi possível adicionar esse título.",
-    "addToList": "Não foi possível adicionar a essa biblioteca.",
     "request": "Não foi possível enviar esse pedido.",
     "reorder": "Não foi possível salvar a nova ordem.",
     "remove": "Não foi possível remover esse item.",

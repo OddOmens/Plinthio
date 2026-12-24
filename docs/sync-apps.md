@@ -75,8 +75,8 @@ breaks if the file is renamed.
 
 ### What syncs
 
-KOReader identifies a book by a fingerprint of the file. When that matches a book in your
-library, the position also moves Plinthio's progress:
+KOReader identifies a book by a fingerprint of the file. When that matches a book on the
+server, the position also moves Plinthio's progress:
 
 | Book | KOReader → Plinthio | Plinthio → KOReader |
 | --- | --- | --- |
@@ -122,8 +122,8 @@ progress goes both ways. No Kobo account or cable is needed after setup.
    `[OneStoreServices]` section, set `api_endpoint=` to that address.
 3. Eject the Kobo and tap **Sync**.
 
-By default every EPUB you can see is sent; choose one of your libraries (a smart library
-works too) under **Books to send** to send only those. MOBI, AZW3 and FB2 books are sent
+By default every EPUB you can see is sent; choose one of your libraries for reading, or a
+smart library for any media, under **Books to send** to send only the books in it. MOBI, AZW3 and FB2 books are sent
 too when the server has Calibre's `ebook-convert`. **Send everything again** makes the next
 sync start over. Removing a book on the Kobo takes it off that device's list. Removing the
 device here stops it syncing. The Kobo store isn't available on a Kobo pointed at Plinthio.
@@ -134,7 +134,7 @@ device here stops it syncing. The Kobo store isn't available on a Kobo pointed a
   **Settings → Sync & history**. Books with an ISBN that you finish or are reading, and your
   ratings, are sent every few hours, or now with **Sync now**.
 - **Import:** Goodreads' and StoryGraph's CSV exports can be imported there. Plinthio shows
-  what matches your library first, then marks those books finished (dated as in the export),
+  what matches titles on the server first, then marks those books finished (dated as in the export),
   sets your ratings, and puts your to-read shelf in a **Want to Read** list.
 - **Export:** **Download CSV** saves your books, audiobooks and manga in Goodreads' layout,
   which Goodreads, StoryGraph and Hardcover import.

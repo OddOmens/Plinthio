@@ -47,7 +47,7 @@
       },
       "features": {
         "label": "Fonctionnalités",
-        "desc": "Vues des étagères, notes, films manquants, soirées de visionnage, demandes et Seerr"
+        "desc": "Façons de parcourir, notes, films manquants, soirées de visionnage, demandes et Seerr"
       },
       "playback": {
         "label": "Lecture",
@@ -88,7 +88,7 @@
       "accent": "La couleur de mise en avant des boutons, des badges et de l'onglet actif.",
       "pageWidth": "La largeur des pages sur un grand écran.",
       "pauseScreen": "Ce qui s'affiche après quelques secondes de pause ; disparaît dès qu'on bouge la souris ou touche l'écran. La distribution, l'équipe et les infos viennent de TMDB si une clé est configurée.",
-      "cardStyle": "Ce que chaque titre affiche sur les étagères."
+      "cardStyle": "Ce qu'affiche la carte de chaque titre."
     },
     "branding": {
       "title": "Nom et message de connexion",
@@ -138,7 +138,7 @@
       "writableFree": "Le serveur peut y écrire · {free} libres.",
       "sameDisk": "Il est sur le même disque que les données du serveur : il protège des erreurs, mais pas d'une panne de disque. Mieux vaut un dossier sur un autre disque.",
       "otherDisk": "Il est sur un autre disque que les données du serveur.",
-      "hint": "Un dossier tel que le serveur le voit. Avec Docker : n'importe où sous {media} qui n'est pas en lecture seule, ou un autre disque monté sur {backups} (Documents → Backups & Data Safety).",
+      "hint": "Un dossier tel que le serveur le voit. Avec Docker : n'importe où sous {media} qui n'est pas en lecture seule, ou un autre disque monté sur {backups} (Documents → Sauvegardes et sécurité des données).",
       "keepThere": "Y conserver",
       "copyFiles": "Copier aussi les photos de profil, les couvertures et les certificats HTTPS",
       "copyServerKey": "Copier aussi la clé de connexion",
@@ -174,7 +174,7 @@
     "title": "Fonctionnalités",
     "description": "Ce qui est activé pour tout le monde sur ce serveur. Les modifications sont enregistrées au fur et à mesure.",
     "shelfViews": {
-      "title": "Vues des étagères",
+      "title": "Façons de parcourir",
       "desc": "Alphabétique et Créateur sont toujours disponibles. Désactiver une des autres vues la masque pour tout le monde."
     },
     "folderModes": {
@@ -207,7 +207,7 @@
       "title": "Films et visionnage à plusieurs",
       "missingFilms": {
         "label": "Afficher les films manquants des collections",
-        "desc": "Une collection comme Shrek ou Star Wars liste aussi les films que vous n'avez pas, grisés avec un bouton Demander. Ils n'apparaissent jamais dans l'étagère Films. Nécessite une clé TMDB."
+        "desc": "Une collection comme Shrek ou Star Wars liste aussi les films que vous n'avez pas, grisés avec un bouton Demander. Ils n'apparaissent jamais quand on parcourt les films. Nécessite une clé TMDB."
       },
       "watchParties": {
         "label": "Soirées de visionnage",
@@ -1168,7 +1168,7 @@
     "keepAsHistory": "Garder dans l'historique",
     "offloaded": {
       "title": "Archivés (gardés dans l'historique)",
-      "hint": "Supprimés pour libérer de la place et gardés dans l'historique : masqués des étagères et de la recherche, affichés grisés sur leur page avec la progression de chacun. Si les fichiers reviennent, ils sont restaurés automatiquement.",
+      "hint": "Supprimés pour libérer de la place et gardés dans l'historique : masqués des listes et de la recherche, affichés grisés sur leur page avec la progression de chacun. Si les fichiers reviennent, ils sont restaurés automatiquement.",
       "undo": "Annuler"
     },
     "duplicates": {

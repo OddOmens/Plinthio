@@ -71,7 +71,7 @@
     "failed": "failed"
   },
   "docsHint": "How to reach Plinthio from outside (Tailscale, or a web address for guests), step by step: {link}, or {file} on GitHub.",
-  "docsLink": "Docs → Remote Access & Tailscale",
+  "docsLink": "Documents → Remote access & Tailscale",
   "confirm": {
     "title": "Allow access from outside?",
     "message": "Anyone with an account (that's allowed away from home) will be able to sign in from the internet, once the server has a web address. Use strong passwords, and consider requiring two-factor away from home.",

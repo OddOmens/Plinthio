@@ -184,7 +184,7 @@
       "title": "已关注该播客",
       "message": "此媒体文件夹已关注该播客",
       "meaning": "该订阅源地址已在此播客文件夹中。",
-      "fix": "请直接在书架上打开该播客。如需重新开始，请先取消关注。"
+      "fix": "请直接打开你已关注的该播客。如需重新开始，请先取消关注。"
     },
     "P300": {
       "title": "未找到媒体",
@@ -343,21 +343,21 @@
       "fix": "重新加载此标题以查看当前详细信息，然后再次进行更改。"
     },
     "P500": {
-      "title": "找不到资料库",
-      "message": "该资料库已不存在",
-      "meaning": "该资料库不存在，或属于其他人。",
-      "fix": "刷新“资料库”页面。"
+      "title": "找不到媒体库",
+      "message": "该媒体库已不存在",
+      "meaning": "该媒体库不存在，或属于其他人。",
+      "fix": "刷新“媒体库”页面。"
     },
     "P501": {
-      "title": "作品类型与此资料库不符",
-      "message": "这种类型的作品不能放进此资料库",
-      "meaning": "在电影、剧集、动画、阅读或收听下创建的资料库只能放该类型的作品。",
-      "fix": "把它添加到对应类别的资料库，或添加到混合资料库。"
+      "title": "作品类型与此媒体库不符",
+      "message": "这种类型的作品不能放进此媒体库",
+      "meaning": "在电影、剧集、动画、阅读或收听下创建的媒体库只能放该类型的作品。",
+      "fix": "把它添加到对应类别的媒体库，或添加到混合媒体库。"
     },
     "P502": {
-      "title": "已在此资料库中",
-      "message": "该作品已在此资料库中",
-      "meaning": "这部作品之前已添加到此资料库。",
+      "title": "已在此媒体库中",
+      "message": "该作品已在此媒体库中",
+      "meaning": "这部作品之前已添加到此媒体库。",
       "fix": "无需操作。"
     },
     "P503": {
@@ -370,7 +370,7 @@
       "title": "已在服务器上",
       "message": "该作品已添加到服务器",
       "meaning": "对该作品的请求已被接受并标记为已添加。",
-      "fix": "在书架上搜索它。"
+      "fix": "搜索即可找到它。"
     },
     "P505": {
       "title": "请求已无法撤回",
@@ -391,8 +391,8 @@
       "fix": "请在“管理 → 功能 → 请求”中检查地址和 API 密钥。该地址必须是 Plinthio 服务器自身能访问的：在 Docker 中，`localhost` 指的是 Plinthio 容器，而不是运行它的机器。"
     },
     "P508": {
-      "title": "智能资料库规则无效",
-      "message": "智能资料库的规则无效",
+      "title": "智能媒体库规则无效",
+      "message": "智能媒体库的规则无效",
       "meaning": "某条规则使用了 Plinthio 不认识的字段或比较方式，或者值缺失、超出范围。消息中会指出是哪条规则。",
       "fix": "修正消息中指出的规则。如果是网页应用发送的，请刷新页面，以防缓存了旧版本。"
     },
@@ -569,14 +569,14 @@
     "libraryDeletedSuccessfully": "媒体文件夹已删除",
     "markedAllVolumesAsRead": "已将所有卷标记为已读",
     "markedAllVolumesAsUnread": "已将所有卷标记为未读",
-    "itemHiddenFromShelf": "已从书架隐藏",
-    "itemRestoredToShelf": "已恢复到书架",
+    "itemHiddenFromShelf": "已隐藏",
+    "itemRestoredToShelf": "已恢复显示",
     "seriesSettingsSaved": "系列设置已保存",
-    "libraryNeedsAName": "资料库需要一个名称",
-    "libraryCreated": "已创建资料库",
-    "libraryDeleted": "已删除资料库",
-    "addedToLibrary": "已添加到资料库",
-    "removedFromLibrary": "已从资料库移除",
+    "libraryNeedsAName": "媒体库需要一个名称",
+    "libraryCreated": "已创建媒体库",
+    "libraryDeleted": "已删除媒体库",
+    "addedToLibrary": "已添加到媒体库",
+    "removedFromLibrary": "已从媒体库移除",
     "readingOrderSaved": "阅读顺序已保存",
     "noValidItemIds": "没有有效的项目ID",
     "progressSaved": "进度已保存",
@@ -587,7 +587,7 @@
     "copiesKeptMustBeBetween1": "保留的副本数必须在1到365之间",
     "scanIntervalMustBeBetween5": "扫描间隔必须在5分钟到7天之间",
     "noBackupDestinationIsSet": "未设置备份位置",
-    "shelfViewsUpdated": "书架视图已更新",
+    "shelfViewsUpdated": "浏览方式已更新",
     "transcodingSettingsSaved": "转码设置已保存",
     "backupScheduleUpdated": "备份计划已更新",
     "automaticScanningUpdated": "自动扫描已更新",

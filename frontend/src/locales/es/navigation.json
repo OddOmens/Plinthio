@@ -44,12 +44,9 @@
     "deleteMessage": "Solo se elimina la biblioteca. Sus títulos siguen en el servidor y no se borra ningún archivo.",
     "name": "Nombre",
     "namePlaceholder": "Películas para maratón",
-    "kind": "Tipo de biblioteca",
-    "manual": "La llenas tú",
-    "manualDesc": "Tú eliges cada título.",
     "smart": "Biblioteca inteligente",
     "smartDesc": "Se llena sola con los títulos que cumplen las reglas que elijas.",
-    "smartNext": "A continuación le pondrás nombre y elegirás sus reglas.",
+    "smartNext": "A continuación elegirás sus reglas.",
     "next": "Siguiente",
     "errors": {
       "create": "No se pudo crear la biblioteca.",
@@ -57,6 +54,7 @@
       "home": "No se pudo cambiar si aparece en Inicio.",
       "delete": "No se pudo eliminar la biblioteca."
     },
-    "holds": "Contiene"
+    "holds": "Solo este tipo de contenido",
+    "holdsAny": "Cualquiera"
   }
 }

@@ -1,9 +1,9 @@
 {
   "nav": {
-    "backToShelf": "棚に戻る",
-    "shelf": "棚",
+    "backToShelf": "ホームに戻る",
+    "shelf": "ホーム",
     "details": "詳細",
-    "returnToShelf": "棚に戻る"
+    "returnToShelf": "ホームに戻る"
   },
   "errors": {
     "loadHint": "このシリーズを読み込めませんでした。削除された可能性があります。",
@@ -235,7 +235,7 @@
     "targetOther": "{name} その他",
     "targetAll": "{name}のすべて",
     "confirmTitle": "履歴として残しますか？",
-    "confirmMessage": "{target}は棚と検索から非表示になり再生できなくなりますが、全員の進捗とともにグレー表示でここに残ります。その後ファイルを削除して容量を空けてください。ファイルが戻れば自動的に復元されます。",
+    "confirmMessage": "{target}はブラウズと検索に表示されなくなり再生できなくなりますが、全員の進捗とともにグレー表示でここに残ります。その後ファイルを削除して容量を空けてください。ファイルが戻れば自動的に復元されます。",
     "confirmButton": "履歴として残す"
   },
   "kids": {

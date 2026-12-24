@@ -36,10 +36,10 @@ in case others want to explore it too.
 <table>
   <tr>
     <td width="50%"><img src="docs/screenshots/movie.webp" alt="A movie's title page with backdrop, poster, TMDB rating, progress and details" /><br /><sub><b>Title pages</b> with artwork, cast and crew, ratings and where you left off</sub></td>
-    <td width="50%"><img src="docs/screenshots/movies.webp" alt="The Movies shelf: a grid of film posters" /><br /><sub><b>Movies and shows</b>, one shelf model for every kind of media</sub></td>
+    <td width="50%"><img src="docs/screenshots/movies.webp" alt="Browsing Movies: a grid of film posters" /><br /><sub><b>Movies and shows</b>, browsed the same way as every kind of media</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/books.webp" alt="The Books shelf: a grid of book covers with reading progress" /><br /><sub><b>Books</b> with progress, finished badges and creator, folder or custom views</sub></td>
+    <td width="50%"><img src="docs/screenshots/books.webp" alt="Browsing Books: a grid of book covers with reading progress" /><br /><sub><b>Books</b> with progress, finished badges, and browsing by creator, folder or your own libraries</sub></td>
     <td width="50%"><img src="docs/screenshots/book-reader.webp" alt="The EPUB reader showing two columns of Pride and Prejudice" /><br /><sub><b>EPUB reader</b>: paged or scrolling, fonts, themes, search, bookmarks and notes</sub></td>
   </tr>
   <tr>
@@ -54,7 +54,7 @@ in case others want to explore it too.
 </p>
 <p align="center"><sub>The installable web app on a phone: Home, the audiobook player and the comic reader.</sub></p>
 
-<sub>The demo library uses public-domain and openly licensed works: films and shows with artwork from TMDB,
+<sub>The demo server uses public-domain and openly licensed works: films and shows with artwork from TMDB,
 <i>Little Nemo in Slumberland</i> by Winsor McCay (1905–1906, via Wikimedia Commons), and book covers drawn for the demo.</sub>
 
 ---
@@ -94,13 +94,13 @@ troubleshooting and the API in depth.
 
 ### 🎬 Movies, shows and anime
 * **Direct play** whenever the browser can (including HEVC on Chrome, Edge and Safari), **direct stream** (video copied, audio converted) for MKV and surround audio, and **transcoding** only when needed — on Intel QuickSync/VAAPI, NVIDIA NVENC, AMD AMF or Apple VideoToolbox when available. HLS with real seeking, adaptive quality, audio track switching, embedded and sidecar subtitles.
-* Title pages with cast & crew, seasons with episode stills, movie collections (with the films you don't have, requestable), and extras (trailers, featurettes) kept off the shelf.
+* Title pages with cast & crew, seasons with episode stills, movie collections (with the films you don't have, requestable), and extras (trailers, featurettes) kept out of browsing.
 * **Skip buttons** with per-person amounts (5 s to 5 min), **pause screens** (Details, Cinematic with TMDB facts, Bedtime clock), scrub previews, skip intro/credits, up-next, Chromecast and AirPlay.
 * **Watch parties:** watch together from different places, in sync, with chat.
 * **Live TV** (off by default): live channels with a programme guide, from public lists or your own M3U playlists, with easy filters by category, language, country and stream host. You choose which channels to add and are responsible for having the right to watch them.
 
-### 🗂️ Library
-* One shelf model for every type: **Alphabetical**, **Creator**, **Disk Folders** and **My libraries**, always one card per series; every title opens a detail page first.
+### 🗂️ Browsing and organizing
+* The same ways to browse for every type: **Alphabetical**, **Creator**, **Disk folders** and **My libraries**, always one card per series; every title opens a detail page first.
 * Automatic scanning (schedule + file watcher), moved-file detection, and **missing files kept** (hidden, progress intact) until an admin removes them.
 * Metadata from MangaDex, Google Books, Open Library and TMDB, single or in bulk; cover uploads; health checks for missing files, duplicates and more.
 * **Smart libraries** that fill themselves from rules (unread fantasy under 10 hours, recently added manga…), and any library can be a row on Home.
@@ -108,7 +108,7 @@ troubleshooting and the API in depth.
 
 ### 👪 Accounts
 * Admin / editor / viewer roles, enforced server-side. Content limits (Everyone/Teen/Mature, unrated on or off), **Kids Mode** (only what's been made kids-safe), expiring guest accounts, activity and sign-in history.
-* **Hide a series or an author** just for yourself, without touching anyone else's shelves.
+* **Hide a series or an author** just for yourself, without changing what anyone else sees.
 * **Recap and Stats:** hours watched and listened, reading time and pages, every title finished, on a dashboard you can arrange, plus a full play history.
 
 ### 📱 Apps and sync

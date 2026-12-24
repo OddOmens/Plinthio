@@ -175,7 +175,7 @@ when the server re-issues its certificate for a new address or before it expires
    adds that address automatically (a private IP or a `.local`-style name), since inside
    Docker the server can't see its own LAN address. To cover an address in advance, set
    `TLS_HOSTNAMES=192.168.1.20,nas.local` in `.env` next to the compose file.
-2. On each device, open **Docs → PWA Mobile App Setup** and tap **Download certificate**
+2. On each device, open **Documents → PWA mobile app setup** and tap **Download certificate**
    (or open `http://<server>:8088/api/tls/ca.crt`), then:
    - **iPhone / iPad:** Settings → Profile Downloaded → Install, then Settings → General →
      About → Certificate Trust Settings → turn on "Plinthio Local CA".

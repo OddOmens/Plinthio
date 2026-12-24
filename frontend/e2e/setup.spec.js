@@ -42,11 +42,11 @@ test('setup wizard creates the admin and the first media folder', async ({ page,
   await expect(page.getByText('Set up Tailscale')).toBeHidden();
   await next.click();
 
-  await expect(page.getByText('Review & Launch Plinthio')).toBeVisible();
+  await expect(page.getByText('Review & launch Plinthio')).toBeVisible();
   await expect(page.getByText('Step 7 of 7')).toBeVisible();
   await expect(page.getByText('Home only')).toBeVisible();
 
-  await page.getByRole('button', { name: 'Complete Setup & Launch' }).click();
+  await page.getByRole('button', { name: 'Complete setup & launch' }).click();
   // Optional two-factor for the new admin, then on to the app.
   await expect(page.getByText('Plinthio is ready')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Turn on two-factor' })).toBeVisible();

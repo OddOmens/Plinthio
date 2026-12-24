@@ -47,7 +47,7 @@
       },
       "features": {
         "label": "Functies",
-        "desc": "Plankweergaven, beoordelingen, ontbrekende films, watchparty's, verzoeken en Seerr"
+        "desc": "Manieren om te bladeren, beoordelingen, ontbrekende films, watchparty's, verzoeken en Seerr"
       },
       "playback": {
         "label": "Afspelen",
@@ -88,7 +88,7 @@
       "accent": "De accentkleur op knoppen, badges en het huidige tabblad.",
       "pageWidth": "Hoe breed pagina's worden op een groot scherm.",
       "pauseScreen": "Wat er verschijnt na een paar seconden pauze; het verdwijnt als iemand de muis beweegt of het scherm aanraakt. Cast, crew en weetjes komen van TMDB als er een sleutel is ingesteld.",
-      "cardStyle": "Hoeveel elke titel laat zien op de planken."
+      "cardStyle": "Hoeveel de kaart van elke titel laat zien."
     },
     "branding": {
       "title": "Naam en inlogmelding",
@@ -174,7 +174,7 @@
     "title": "Functies",
     "description": "Wat er voor iedereen op deze server aanstaat. Wijzigingen worden meteen opgeslagen.",
     "shelfViews": {
-      "title": "Plankweergaven",
+      "title": "Manieren om te bladeren",
       "desc": "Alfabetisch en Maker zijn er altijd. Een van de andere weergaven uitzetten verbergt die voor iedereen."
     },
     "folderModes": {
@@ -207,7 +207,7 @@
       "title": "Films en samen kijken",
       "missingFilms": {
         "label": "Ontbrekende films in collecties tonen",
-        "desc": "Een collectie zoals Shrek of Star Wars toont ook de films die je niet hebt, grijs, met een knop Aanvragen. Ze verschijnen nooit op de plank Films. Vereist een TMDB-sleutel."
+        "desc": "Een collectie zoals Shrek of Star Wars toont ook de films die je niet hebt, grijs, met een knop Aanvragen. Ze verschijnen nooit als je door Films bladert. Vereist een TMDB-sleutel."
       },
       "watchParties": {
         "label": "Watchparty's",
@@ -1168,7 +1168,7 @@
     "keepAsHistory": "Bewaren als geschiedenis",
     "offloaded": {
       "title": "Gearchiveerd (bewaard als geschiedenis)",
-      "hint": "Verwijderd om ruimte vrij te maken en bewaard als geschiedenis: verborgen in planken en zoekresultaten, grijs getoond op hun titelpagina met ieders voortgang. Als de bestanden terugkomen, worden ze vanzelf hersteld.",
+      "hint": "Verwijderd om ruimte vrij te maken en bewaard als geschiedenis: verborgen bij bladeren en in zoekresultaten, grijs getoond op hun titelpagina met ieders voortgang. Als de bestanden terugkomen, worden ze vanzelf hersteld.",
       "undo": "Ongedaan maken"
     },
     "duplicates": {

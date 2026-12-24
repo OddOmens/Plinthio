@@ -47,7 +47,7 @@
       },
       "features": {
         "label": "Funzioni",
-        "desc": "Viste dello scaffale, voti, film mancanti, watch party, richieste e Seerr"
+        "desc": "Modi di sfogliare, voti, film mancanti, watch party, richieste e Seerr"
       },
       "playback": {
         "label": "Riproduzione",
@@ -88,7 +88,7 @@
       "accent": "Il colore di risalto su pulsanti, badge e scheda attiva.",
       "pageWidth": "Quanto si allargano le pagine su uno schermo grande.",
       "pauseScreen": "Cosa appare dopo un paio di secondi di pausa; scompare quando qualcuno muove il mouse o tocca lo schermo. Cast, troupe e curiosità arrivano da TMDB quando è impostata una chiave.",
-      "cardStyle": "Quanto mostra ogni titolo sugli scaffali."
+      "cardStyle": "Quanto mostra la scheda di ogni titolo."
     },
     "branding": {
       "title": "Nome e avviso di accesso",
@@ -174,7 +174,7 @@
     "title": "Funzioni",
     "description": "Cosa è attivo per tutti su questo server. Le modifiche vengono salvate subito.",
     "shelfViews": {
-      "title": "Viste dello scaffale",
+      "title": "Modi di sfogliare",
       "desc": "Alfabetica e Autore ci sono sempre. Disattivare una delle altre viste la nasconde per tutti."
     },
     "folderModes": {
@@ -207,7 +207,7 @@
       "title": "Film e visione insieme",
       "missingFilms": {
         "label": "Mostra i film mancanti nelle saghe",
-        "desc": "Una saga come Shrek o Star Wars elenca anche i film che non hai, in grigio con un pulsante Richiedi. Non compaiono mai nello scaffale Film. Richiede una chiave TMDB."
+        "desc": "Una saga come Shrek o Star Wars elenca anche i film che non hai, in grigio con un pulsante Richiedi. Non compaiono mai quando sfogli i film. Richiede una chiave TMDB."
       },
       "watchParties": {
         "label": "Watch party",
@@ -1168,7 +1168,7 @@
     "keepAsHistory": "Tieni come cronologia",
     "offloaded": {
       "title": "Archiviati (tenuti come cronologia)",
-      "hint": "Rimossi per liberare spazio e tenuti come cronologia: nascosti da scaffali e ricerca, mostrati in grigio nella pagina del titolo con i progressi di tutti. Se i file tornano, vengono ripristinati da soli.",
+      "hint": "Rimossi per liberare spazio e tenuti come cronologia: nascosti da elenchi e ricerca, mostrati in grigio nella pagina del titolo con i progressi di tutti. Se i file tornano, vengono ripristinati da soli.",
       "undo": "Annulla"
     },
     "duplicates": {

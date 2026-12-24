@@ -39,7 +39,7 @@
     },
     "cardStyle": {
       "title": "Card style",
-      "desc": "How much each title shows on your shelves."
+      "desc": "How much each title's card shows."
     },
     "pauseScreen": {
       "title": "Pause screen",
@@ -63,7 +63,7 @@
     },
     "posterSize": {
       "title": "Poster size",
-      "desc": "How big posters and covers are on your shelves. Compact fits more in a row."
+      "desc": "How big posters and covers are. Compact fits more in a row."
     },
     "motion": {
       "title": "Motion",

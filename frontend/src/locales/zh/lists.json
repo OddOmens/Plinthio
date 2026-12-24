@@ -1,50 +1,41 @@
 {
-  "title": "资料库",
-  "intro": "创建你自己的资料库，比如“想一口气看完的电影”或“约会夜看的剧”，并按你的顺序排列。只有你能看到它们，里面也可以放服务器上还没有的作品。",
+  "title": "媒体库",
+  "intro": "你自己的媒体库，比如“想一口气看完的电影”或“约会夜看的剧”。你可以按自己的顺序亲手填充，也能放入服务器上还没有的作品；或者创建一个按规则自动填充的智能媒体库。只有你能看到它们。",
   "requests": "请求",
   "categories": {
+    "all": "全部",
     "movies": "电影",
     "shows": "剧集",
     "anime": "动画",
     "read": "阅读",
-    "listen": "收听",
-    "mixed": "混合"
+    "listen": "收听"
   },
   "titleCount": {
     "other": "{count}部作品"
   },
-  "newList": "新建资料库",
-  "newListName": {
-    "movies": "想一口气看完的电影",
-    "shows": "约会夜看的剧",
-    "anime": "周末动画",
-    "read": "夏日书单",
-    "listen": "自驾路上听",
-    "mixed": "下雨天看"
+  "newList": "新建媒体库",
+  "index": {
+    "filter": "按媒体类型筛选",
+    "search": "搜索媒体库",
+    "none": "还没有媒体库。为任何你喜欢的东西建一个吧：待看清单、阅读顺序、个人收藏。",
+    "noMatch": "没有匹配的媒体库。"
   },
-  "noLists": {
-    "movies": "还没有电影资料库。",
-    "shows": "还没有剧集资料库。",
-    "anime": "还没有动画资料库。",
-    "read": "还没有阅读资料库。",
-    "listen": "还没有收听资料库。",
-    "mixed": "还没有混合资料库。混合资料库可以放任何类型的作品。"
-  },
-  "allLists": "所有资料库",
-  "listFallback": "资料库",
+  "allLists": "所有媒体库",
+  "listFallback": "媒体库",
   "notInLibrary": "{count}部不在服务器上",
   "addTitles": "添加作品",
-  "deleteList": "删除资料库",
+  "deleteList": "删除媒体库",
   "inList": "已添加",
   "seriesTitle": "{series}：{title}",
   "empty": {
-    "title": "这个资料库里还没有内容",
+    "title": "这个媒体库里还没有内容",
     "hint": "使用“{addTitles}”搜索任何作品，不论服务器上有没有。",
-    "mixedHint": "点击书架上任意作品的三个点（{dots}），即可将其添加到这里。"
+    "mixedHint": "点击任意作品上的三个点（{dots}）即可将其添加到这里。",
+    "smart": "目前没有符合其规则的作品。"
   },
   "moveEarlier": "上移",
   "moveLater": "下移",
-  "removeFromList": "从资料库移除",
+  "removeFromList": "从媒体库移除",
   "request": "请求",
   "requestHint": "请管理员把它添加到服务器",
   "requestStatus": {
@@ -54,35 +45,36 @@
     "rejected": "已拒绝"
   },
   "deleteDialog": {
-    "title": "删除资料库？",
+    "title": "删除媒体库？",
     "message": "“{name}”将被删除。其中的作品仍保留在服务器上。",
-    "thisList": "这个资料库"
+    "thisList": "这个媒体库"
   },
   "addButton": {
     "inNamed": "在“{list}”中",
-    "title": "添加到你的某个资料库",
-    "list": "资料库",
-    "dialogLabel": "将{title}添加到资料库",
-    "heading": "添加到资料库",
-    "loading": "正在加载你的资料库…",
-    "newPlaceholder": "新建资料库…",
-    "firstPlaceholder": "为你的第一个资料库命名，例如：想一口气看完的电影"
+    "title": "添加到你的某个媒体库",
+    "list": "媒体库"
+  },
+  "picker": {
+    "title": "添加到媒体库",
+    "loading": "正在加载你的媒体库…",
+    "loadFailed": "无法加载你的媒体库。",
+    "empty": "你的媒体库都还放不下它。在下方新建一个吧。",
+    "newLibrary": "新建媒体库",
+    "namePlaceholder": "例如：收藏、约会夜",
+    "updateFailed": "无法更新媒体库。",
+    "createFailed": "无法创建媒体库。"
   },
   "errors": {
-    "loadLists": "无法加载资料库。",
-    "loadYourLists": "无法加载你的资料库。",
-    "createList": "无法创建资料库。",
-    "createThatList": "无法创建该资料库。",
-    "gone": "该资料库已不存在。",
-    "loadList": "无法加载此资料库。",
-    "deleteList": "无法删除该资料库。",
+    "loadLists": "无法加载媒体库。",
+    "gone": "该媒体库已不存在。",
+    "loadList": "无法加载此媒体库。",
+    "deleteList": "无法删除该媒体库。",
     "addTitle": "无法添加该作品。",
-    "addToList": "无法添加到该资料库。",
     "request": "无法发送该请求。",
     "reorder": "无法保存新的顺序。",
     "remove": "无法移除该条目。",
-    "rename": "无法重命名该资料库。"
+    "rename": "无法重命名该媒体库。"
   },
-  "libraryName": "资料库名称",
+  "libraryName": "媒体库名称",
   "rename": "重命名"
 }

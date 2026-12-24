@@ -37,26 +37,24 @@
     "actionsFor": "Opties voor {name}",
     "rename": "Naam wijzigen",
     "renameTitle": "Naam van bibliotheek wijzigen",
-    "showOnHome": "Tonen op Start",
-    "removeFromHome": "Van Start halen",
+    "showOnHome": "Tonen op Home",
+    "removeFromHome": "Van Home halen",
     "delete": "Verwijderen",
     "deleteTitle": "{name} verwijderen?",
     "deleteMessage": "Alleen de bibliotheek verdwijnt. De titels erin blijven op de server en er worden geen bestanden verwijderd.",
     "name": "Naam",
     "namePlaceholder": "Films om te bingen",
-    "kind": "Soort bibliotheek",
-    "manual": "Zelf vullen",
-    "manualDesc": "Je kiest zelf elke titel.",
     "smart": "Slimme bibliotheek",
     "smartDesc": "Vult zichzelf met de titels die aan jouw regels voldoen.",
-    "smartNext": "Daarna geef je hem een naam en kies je de regels.",
+    "smartNext": "Daarna kies je de regels.",
     "next": "Volgende",
     "errors": {
       "create": "Kon de bibliotheek niet maken.",
       "rename": "Kon de naam van de bibliotheek niet wijzigen.",
-      "home": "Kon niet wijzigen of hij op Start staat.",
+      "home": "Kon niet wijzigen of hij op Home staat.",
       "delete": "Kon de bibliotheek niet verwijderen."
     },
-    "holds": "Bevat"
+    "holds": "Alleen deze soort media",
+    "holdsAny": "Alles"
   }
 }

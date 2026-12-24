@@ -4,20 +4,20 @@ Every title opens its page first: the series with its volumes or books, or the s
 title's own page. You read or listen from there. **Start Reading** or **Continue Reading ·
 Page 42** always picks up at the right place.
 
-## The shelf
+## Ways to browse
 
-Each media type has four views, and every one shows one card per series (or per standalone
+Each media type has four ways to browse, and every one shows one card per series (or per standalone
 title), never loose volumes:
 
 - **Alphabetical**
 - **Creator:** labelled Author, Director or Studio to suit what you're browsing.
-- **Disk Folders:** how the files sit on disk.
+- **Disk folders:** how the files sit on disk.
 - **My libraries:** the libraries you fill yourself (see [Libraries](together.md#libraries)),
   independent of the disk. Anything in none of them is under "Not in a library".
 
-Admins can turn off Disk Folders and My libraries for everyone (**Admin → Features →
-Shelf views**). Each person picks which of the allowed views they use under **Settings →
-Shelves**.
+Admins can turn off Disk folders and My libraries for everyone (**Admin → Features →
+Ways to browse**). Each person picks which of the allowed ones they use under **Settings →
+Home & browsing**.
 
 Filters and sorting work across views: progress (unread, in progress, finished, skipped),
 genre, date added, and sort by title, newest, recently opened or release date. Search covers
@@ -78,7 +78,7 @@ The player stays at the bottom of the screen while you browse. Tap it for the fu
 - **±15 s** buttons in the player.
 - **Speed:** 0.5× to 4×, remembered per book and across devices.
 - **Up Next:** **Up Next** on an audiobook's or episode's page adds it to your queue (**Play Next** puts it first). When a title ends, the next one starts where you left it. The queue is in Now Playing, where you can reorder it, and follows your account to every device.
-- **Linked ebook:** when the library has the ebook of what's playing, the book button in Now Playing opens it at the same place.
+- **Linked ebook:** when the server has the ebook of what's playing, the book button in Now Playing opens it at the same place.
 - **Chapters:** editors can fix a book's chapters with **Chapters** on its page: type start times and titles, add one at the current position, or **Find on Audible** to take Audible's chapters (shift them by a few seconds if the intro differs). The file isn't changed, and **Use the file's chapters** goes back.
 - **Sleep timer:** 15, 30, 45 or 60 minutes, or the end of the chapter. It fades out over
   the last 10 seconds.
@@ -114,7 +114,7 @@ For manga, say because you watched the anime: skip volumes one at a time, or wit
 - Your read history isn't changed.
 - Opening a skipped volume un-skips it.
 
-The shelf's progress filter has a **Skipped** option, and **Unskip all** undoes the lot.
+The progress filter on Home has a **Skipped** option, and **Unskip all** undoes the lot.
 
 ## Offline downloads
 

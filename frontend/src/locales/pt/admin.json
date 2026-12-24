@@ -47,7 +47,7 @@
       },
       "features": {
         "label": "Recursos",
-        "desc": "Visualizações da estante, avaliações, filmes ausentes, sessões conjuntas, pedidos e Seerr"
+        "desc": "Formas de explorar, avaliações, filmes ausentes, sessões conjuntas, pedidos e Seerr"
       },
       "playback": {
         "label": "Reprodução",
@@ -88,7 +88,7 @@
       "accent": "A cor de destaque em botões, selos e na aba atual.",
       "pageWidth": "A largura máxima das páginas em uma tela grande.",
       "pauseScreen": "O que aparece após alguns segundos em pausa; some quando alguém mexe o mouse ou toca na tela. Elenco, equipe e informações vêm do TMDB quando há uma chave configurada.",
-      "cardStyle": "Quanto cada título mostra nas estantes."
+      "cardStyle": "Quanto o card de cada título mostra."
     },
     "branding": {
       "title": "Nome e aviso de login",
@@ -174,7 +174,7 @@
     "title": "Recursos",
     "description": "O que está ativado para todos neste servidor. As alterações são salvas na hora.",
     "shelfViews": {
-      "title": "Visualizações da estante",
+      "title": "Formas de explorar",
       "desc": "Alfabética e Criador estão sempre disponíveis. Desativar uma das outras visualizações a oculta para todos."
     },
     "folderModes": {
@@ -207,7 +207,7 @@
       "title": "Filmes e assistir juntos",
       "missingFilms": {
         "label": "Mostrar filmes ausentes nas coleções",
-        "desc": "Uma coleção como Shrek ou Star Wars também lista os filmes que você não tem, em cinza e com um botão Pedir. Eles nunca aparecem na estante de Filmes. Requer uma chave do TMDB."
+        "desc": "Uma coleção como Shrek ou Star Wars também lista os filmes que você não tem, em cinza e com um botão Pedir. Eles nunca aparecem ao explorar Filmes. Requer uma chave do TMDB."
       },
       "watchParties": {
         "label": "Sessões conjuntas",
@@ -1168,7 +1168,7 @@
     "keepAsHistory": "Manter no histórico",
     "offloaded": {
       "title": "Arquivados (mantidos no histórico)",
-      "hint": "Removidos para liberar espaço e mantidos no histórico: ocultos das estantes e da busca, exibidos em cinza na página do título com o progresso de todos. Se os arquivos voltarem, eles são restaurados sozinhos.",
+      "hint": "Removidos para liberar espaço e mantidos no histórico: ocultos ao explorar e na busca, exibidos em cinza na página do título com o progresso de todos. Se os arquivos voltarem, eles são restaurados sozinhos.",
       "undo": "Desfazer"
     },
     "duplicates": {

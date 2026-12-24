@@ -77,8 +77,8 @@
     />
     <RenameLibraryDialog v-if="renaming" :library="renaming" @close="renaming = null" />
     <Teleport to="body">
-      <div v-if="smartCategory" @keydown.escape.stop="smartCategory = null">
-        <SmartListEditor :category="smartCategory" @close="smartCategory = null" @saved="opened" />
+      <div v-if="smartDraft" @keydown.escape.stop="smartDraft = null">
+        <SmartListEditor :name="smartDraft.name" :category="smartDraft.category" @close="smartDraft = null" @saved="opened" />
       </div>
     </Teleport>
   </div>
@@ -92,7 +92,6 @@ import api from '../../api/client';
 import { useNavStore } from '../../stores/nav';
 import { useDialogStore } from '../../stores/dialog';
 import { libraryIcon } from '../../composables/useNavItems';
-import { LIST_CATEGORIES } from '../../constants/media';
 import { libraryLink, isLibraryOpen } from './libraryLinks';
 import SmartListEditor from '../features/SmartListEditor.vue';
 import LibraryMenu from './LibraryMenu.vue';
@@ -100,11 +99,9 @@ import NewLibraryDialog from './NewLibraryDialog.vue';
 import RenameLibraryDialog from './RenameLibraryDialog.vue';
 import { n, t } from '../../i18n';
 
-const props = defineProps({
+defineProps({
   creating: { type: Boolean, default: false },
-  drawer: { type: Boolean, default: false },
-  // The media type being browsed, which a new smart library starts from.
-  activeType: { type: String, default: '' }
+  drawer: { type: Boolean, default: false }
 });
 const emit = defineEmits(['update:creating', 'navigate']);
 
@@ -114,7 +111,8 @@ const navStore = useNavStore();
 const dialog = useDialogStore();
 
 const renaming = ref(null);
-const smartCategory = ref(null);
+// The name and media scope a new smart library was given, for the rules editor.
+const smartDraft = ref(null);
 
 const rows = computed(() => navStore.lists.map((library) => ({
   id: library.id,
@@ -130,17 +128,13 @@ const rows = computed(() => navStore.lists.map((library) => ({
 const onIndex = computed(() => route.path === '/lists' && !route.query.list);
 
 function opened(library) {
-  navStore.refresh();
+  navStore.changed();
   if (library?.id) router.push(libraryLink(library));
 }
 
-// A smart library's category only says which tab of the Libraries page shows it (its rules
-// pick the titles), so it starts from what's being browsed.
-function startSmart() {
+function startSmart(draft) {
   emit('update:creating', false);
-  const fromPage = route.path === '/lists' && route.query.category;
-  const fromType = LIST_CATEGORIES.find((c) => c.mediaTypes.includes(props.activeType))?.id;
-  smartCategory.value = LIST_CATEGORIES.find((c) => c.id === fromPage)?.id || fromType || 'movies';
+  smartDraft.value = draft;
 }
 
 const failed = (err, key) => dialog.alert({ type: 'error', message: err.response?.data?.error || t(key) });
@@ -174,7 +168,8 @@ async function remove(library) {
       const { collection, ...query } = route.query;
       router.replace({ path: '/', query });
     } else {
-      router.replace({ path: '/lists', query: route.query.category ? { category: route.query.category } : {} });
+      const { list, ...query } = route.query;
+      router.replace({ path: '/lists', query });
     }
   }
   navStore.changed();

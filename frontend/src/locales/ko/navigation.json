@@ -35,8 +35,8 @@
     "empty": "아직 라이브러리가 없어요",
     "emptyHint": "'정주행할 영화'나 '데이트 밤에 볼 드라마'처럼 나만의 라이브러리를 만들어 보세요.",
     "actionsFor": "{name} 옵션",
-    "rename": "이름 바꾸기",
-    "renameTitle": "라이브러리 이름 바꾸기",
+    "rename": "이름 변경",
+    "renameTitle": "라이브러리 이름 변경",
     "showOnHome": "홈에 표시",
     "removeFromHome": "홈에서 빼기",
     "delete": "삭제",
@@ -44,19 +44,17 @@
     "deleteMessage": "라이브러리만 사라집니다. 그 안의 작품은 서버에 그대로 있고, 파일은 삭제되지 않아요.",
     "name": "이름",
     "namePlaceholder": "정주행할 영화",
-    "kind": "라이브러리 종류",
-    "manual": "직접 채우기",
-    "manualDesc": "작품을 직접 골라 담아요.",
     "smart": "스마트 라이브러리",
     "smartDesc": "정한 규칙에 맞는 작품으로 저절로 채워져요.",
-    "smartNext": "다음 단계에서 이름을 정하고 규칙을 고릅니다.",
+    "smartNext": "다음 단계에서 규칙을 고릅니다.",
     "next": "다음",
     "errors": {
       "create": "라이브러리를 만들지 못했어요.",
-      "rename": "라이브러리 이름을 바꾸지 못했어요.",
+      "rename": "라이브러리 이름을 변경하지 못했어요.",
       "home": "홈 표시 여부를 바꾸지 못했어요.",
       "delete": "라이브러리를 삭제하지 못했어요."
     },
-    "holds": "담을 작품"
+    "holds": "이 미디어 종류만",
+    "holdsAny": "전체"
   }
 }

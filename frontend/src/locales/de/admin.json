@@ -47,7 +47,7 @@
       },
       "features": {
         "label": "Funktionen",
-        "desc": "Regalansichten, Bewertungen, fehlende Filme, Watch-Partys, Anfragen und Seerr"
+        "desc": "Gruppierungen, Bewertungen, fehlende Filme, Watch-Partys, Anfragen und Seerr"
       },
       "playback": {
         "label": "Wiedergabe",
@@ -88,7 +88,7 @@
       "accent": "Die Akzentfarbe auf Schaltflächen, Badges und dem aktuellen Tab.",
       "pageWidth": "Wie breit Seiten auf einem großen Bildschirm werden.",
       "pauseScreen": "Was nach ein paar Sekunden Pause erscheint; es blendet sich aus, sobald jemand die Maus bewegt oder den Bildschirm berührt. Besetzung, Crew und Fakten kommen von TMDB, wenn ein Schlüssel hinterlegt ist.",
-      "cardStyle": "Wie viel jeder Titel in den Regalen zeigt."
+      "cardStyle": "Wie viel die Karte jedes Titels zeigt."
     },
     "branding": {
       "title": "Name und Anmeldehinweis",
@@ -138,7 +138,7 @@
       "writableFree": "Der Server kann dort schreiben · {free} frei.",
       "sameDisk": "Er liegt auf derselben Festplatte wie die Serverdaten – das schützt vor Versehen, aber nicht vor einem Plattenausfall. Ein Ordner auf einem anderen Laufwerk ist besser.",
       "otherDisk": "Er liegt auf einer anderen Festplatte als die Serverdaten.",
-      "hint": "Ein Ordner, wie der Server ihn sieht. In Docker: irgendwo unter {media}, das nicht schreibgeschützt ist, oder ein anderes Laufwerk, eingebunden unter {backups} (Doku → Backups & Data Safety).",
+      "hint": "Ein Ordner, wie der Server ihn sieht. In Docker: irgendwo unter {media}, das nicht schreibgeschützt ist, oder ein anderes Laufwerk, eingebunden unter {backups} (Dokumente → Backups & Datensicherheit).",
       "keepThere": "Dort behalten",
       "copyFiles": "Auch Profilbilder, Cover und HTTPS-Zertifikate kopieren",
       "copyServerKey": "Auch den Anmeldeschlüssel kopieren",
@@ -174,7 +174,7 @@
     "title": "Funktionen",
     "description": "Was für alle auf diesem Server eingeschaltet ist. Änderungen werden sofort gespeichert.",
     "shelfViews": {
-      "title": "Regalansichten",
+      "title": "Gruppierungen",
       "desc": "Alphabetisch und Urheber gibt es immer. Wenn du eine der anderen Ansichten ausschaltest, ist sie für alle ausgeblendet."
     },
     "folderModes": {
@@ -207,7 +207,7 @@
       "title": "Filme und gemeinsam schauen",
       "missingFilms": {
         "label": "Fehlende Filme in Sammlungen zeigen",
-        "desc": "Eine Sammlung wie Shrek oder Star Wars listet auch die Filme, die du nicht hast – ausgegraut mit einem Anfragen-Button. Im Filme-Regal erscheinen sie nie. Braucht einen TMDB-Schlüssel."
+        "desc": "Eine Sammlung wie Shrek oder Star Wars listet auch die Filme, die du nicht hast – ausgegraut mit einem Anfragen-Button. In der Filmübersicht erscheinen sie nie. Braucht einen TMDB-Schlüssel."
       },
       "watchParties": {
         "label": "Watch-Partys",
@@ -1168,7 +1168,7 @@
     "keepAsHistory": "Als Verlauf behalten",
     "offloaded": {
       "title": "Archiviert (als Verlauf behalten)",
-      "hint": "Entfernt, um Platz zu schaffen, und als Verlauf behalten: in Regalen und Suche ausgeblendet, ausgegraut auf ihrer Titelseite mit dem Fortschritt aller. Kommen die Dateien zurück, werden sie von selbst wiederhergestellt.",
+      "hint": "Entfernt, um Platz zu schaffen, und als Verlauf behalten: beim Entdecken und in der Suche ausgeblendet, ausgegraut auf ihrer Titelseite mit dem Fortschritt aller. Kommen die Dateien zurück, werden sie von selbst wiederhergestellt.",
       "undo": "Rückgängig"
     },
     "duplicates": {

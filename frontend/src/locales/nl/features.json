@@ -1,13 +1,12 @@
 {
   "home": {
-    "showOnHome": "Tonen op Start",
-    "onHome": "Op Start",
+    "showOnHome": "Tonen op Home",
+    "onHome": "Op Home",
     "showOnHomeHint": "Deze bibliotheek als rij op je startpagina tonen",
     "seeAll": "Alles bekijken"
   },
   "smart": {
     "badge": "Slimme bibliotheek",
-    "newButton": "Nieuwe slimme bibliotheek",
     "newTitle": "Nieuwe slimme bibliotheek",
     "editTitle": "Slimme bibliotheek bewerken",
     "editRules": "Regels bewerken",
@@ -241,7 +240,7 @@
   },
   "history": {
     "title": "Importeren en exporteren",
-    "description": "Haal je planken en beoordelingen op uit Goodreads of StoryGraph (hun CSV-export), of download die van jou in hetzelfde formaat.",
+    "description": "Haal je leesgeschiedenis en beoordelingen op uit Goodreads of StoryGraph (hun CSV-export), of download die van jou in hetzelfde formaat.",
     "export": "CSV downloaden",
     "chooseFile": "Een CSV importeren…",
     "import": "Importeren",

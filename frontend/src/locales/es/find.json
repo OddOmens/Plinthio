@@ -21,5 +21,8 @@
     "libraryFolders": "Carpetas multimedia",
     "metadataEditor": "Editar y emparejar títulos",
     "accounts": "Cuentas y roles"
+  },
+  "words": {
+    "library": "biblioteca, bibliotecas, mis bibliotecas"
   }
 }

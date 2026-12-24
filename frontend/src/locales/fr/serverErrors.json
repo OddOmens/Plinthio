@@ -184,7 +184,7 @@
       "title": "Podcast déjà suivi",
       "message": "Ce dossier de médias suit déjà ce podcast",
       "meaning": "L'adresse du flux figure déjà dans ce dossier de podcasts.",
-      "fix": "Ouvrez plutôt le podcast depuis votre étagère. Pour repartir de zéro, cessez d'abord de le suivre."
+      "fix": "Ouvrez plutôt le podcast que vous suivez déjà. Pour repartir de zéro, cessez d'abord de le suivre."
     },
     "P300": {
       "title": "Média introuvable",
@@ -370,7 +370,7 @@
       "title": "Déjà sur le serveur",
       "message": "Ce titre a déjà été ajouté au serveur",
       "meaning": "Une demande pour ce titre a été acceptée et marquée comme ajoutée.",
-      "fix": "Cherchez-le sur l'étagère."
+      "fix": "Cherchez-le."
     },
     "P505": {
       "title": "La demande ne peut plus être retirée",
@@ -569,8 +569,8 @@
     "libraryDeletedSuccessfully": "Dossier de médias supprimé",
     "markedAllVolumesAsRead": "Tous les volumes marqués comme lus",
     "markedAllVolumesAsUnread": "Tous les volumes marqués comme non lus",
-    "itemHiddenFromShelf": "Élément masqué de l'étagère",
-    "itemRestoredToShelf": "Élément rétabli sur l'étagère",
+    "itemHiddenFromShelf": "Élément masqué",
+    "itemRestoredToShelf": "Élément de nouveau visible",
     "seriesSettingsSaved": "Réglages de la série enregistrés",
     "libraryNeedsAName": "Une bibliothèque doit avoir un nom",
     "libraryCreated": "Bibliothèque créée",
@@ -587,7 +587,7 @@
     "copiesKeptMustBeBetween1": "Le nombre de copies conservées doit être compris entre 1 et 365",
     "scanIntervalMustBeBetween5": "L'intervalle d'analyse doit être compris entre 5 minutes et 7 jours",
     "noBackupDestinationIsSet": "Aucune destination de sauvegarde n'est définie",
-    "shelfViewsUpdated": "Vues des étagères mises à jour",
+    "shelfViewsUpdated": "Façons de parcourir mises à jour",
     "transcodingSettingsSaved": "Réglages de transcodage enregistrés",
     "backupScheduleUpdated": "Planification des sauvegardes mise à jour",
     "automaticScanningUpdated": "Analyse automatique mise à jour",

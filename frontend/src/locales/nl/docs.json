@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Documentatie",
-    "backToLibrary": "Terug naar planken",
+    "backToLibrary": "Terug naar Home",
     "serverStatus": "Serverstatus",
     "version": "Versie {version}"
   },
@@ -459,14 +459,14 @@
       "items": "Media-items opvragen. Queryparameters: {params}.",
       "item": "Alle details van één item, inclusief metadata, koppelingen naar serie en auteur, en de voortgang van de gebruiker die het verzoek doet.",
       "series": "Alle onderdelen van een serie, in lees- of kijkvolgorde.",
-      "hide": "Een item verbergen op je eigen planken (heeft geen invloed op andere gebruikers). {unhide} maakt dat ongedaan.",
+      "hide": "Een item alleen voor jezelf verbergen (heeft geen invloed op andere gebruikers). {unhide} maakt dat ongedaan.",
       "audioStream": "Audiostream-endpoint met ondersteuning voor HTTP 206 Partial Content-range-verzoeken en een mediatoken ({token}).",
       "videoStream": "Videostream-endpoint met spoelen via ranges voor MP4, MKV en WebM.",
       "playbackInfo": "Meldt of een bestand direct moet worden omgezet voordat de client de stream opvraagt.",
       "mangaPages": "Geeft het totaal aantal pagina's en het afbeeldingsmanifest terug voor CBZ/ZIP-archieven.",
       "bookFile": "Levert het ruwe EPUB/PDF-bestand voor de lezer in de browser.",
       "progress": "Afspeel- of leesvoortgang bijwerken. JSON-body: {body}.",
-      "continue": "De plank ‘Verdergaan’ — elk item waarmee de huidige gebruiker bezig is, meest recente eerst.",
+      "continue": "De rij ‘Verdergaan’ — elk item waarmee de huidige gebruiker bezig is, meest recente eerst.",
       "bookmarks": "Een bladwijzer met tijdstempel of pagina aanmaken, met een optionele notitie.",
       "stats": "Totalen voor de hele server en een volledig overzicht per mediatype (opslag, aantallen, auteurs, series). Vereist de rol Admin.",
       "updateUser": "De gebruikersnaam en/of rol van een gebruiker bijwerken. Vereist de rol Admin.",
