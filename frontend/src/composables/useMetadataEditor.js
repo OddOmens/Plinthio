@@ -21,7 +21,7 @@ export const FIELDS = {
   genres: { column: 'genres', kind: 'list' },
   themes: { column: 'themes', kind: 'list' }
 };
-export const FIELD_NAMES = Object.keys(FIELDS);
+const FIELD_NAMES = Object.keys(FIELDS);
 // Edited as chips; the rest are plain text.
 const CHIP_FIELDS = new Set(['artists', 'genres', 'themes']);
 
@@ -88,7 +88,7 @@ export function parseLockList(value) {
 }
 
 /** Which fields a title of this type has; `many` leaves out the ones that are each title's own. */
-export function visibleFields(mediaType, { many = false } = {}) {
+function visibleFields(mediaType, { many = false } = {}) {
   const bookish = mediaType === 'book' || mediaType === 'audiobook';
   return FIELD_NAMES.filter((name) => {
     if (many && FIELDS[name].single) return false;

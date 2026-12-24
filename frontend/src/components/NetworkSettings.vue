@@ -21,7 +21,6 @@
       </div>
     </div>
 
-    <!-- Is Tailscale working, and how to set it up -->
     <SettingsCard id="network-tailscale" title="Tailscale" :icon="Waypoints">
       <template #actions>
         <button type="button" @click="showGuide = !showGuide" class="btn btn-secondary h-8">

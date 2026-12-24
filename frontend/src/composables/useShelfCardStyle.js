@@ -3,17 +3,9 @@ import { useAuthStore } from '../stores/auth';
 import { useCustomizationStore } from '../stores/customization';
 import { CARD_STYLES, DEFAULT_CARD_STYLE } from '../constants/appearance';
 
-export { CARD_STYLES, DEFAULT_CARD_STYLE };
-
 // Saved on the account; this device copy only covers the moment before the account and the
 // server's default are known, so a reload doesn't flash another style.
 const STORAGE_KEY = 'plinthio_card_style';
-
-// The person's own style when the admin lets people choose, else the admin's default, else
-// the detailed card.
-export function effectiveCardStyle(user) {
-  return useCustomizationStore().effectiveCardStyle(user);
-}
 
 function storedStyle() {
   try {
@@ -72,6 +64,8 @@ export function useShelfCardStyle() {
     const prefs = authStore.user?.preferences;
     return !!prefs && (customizationStore.configLoaded || CARD_STYLES.includes(prefs.shelfCardStyle));
   });
+  // The person's own style when the admin lets people choose, else the admin's default, else
+  // the detailed card.
   const cardStyle = computed(() => (known.value
     ? customizationStore.effectiveCardStyle(authStore.user)
     : storedStyle() || customizationStore.effectiveCardStyle(authStore.user)));

@@ -182,7 +182,7 @@
   },
   "posterSizes": {
     "compact": "Compacto",
-    "default": "Predeterminado",
+    "default": "Normal",
     "large": "Grande"
   },
   "fonts": {

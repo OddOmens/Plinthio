@@ -64,7 +64,6 @@
       </section>
       </template>
 
-      <!-- Lists → Show on Home -->
       <template v-if="showHomeRows">
         <section v-for="shelf in shownHomeShelves" :key="`shelf-${shelf.collection.id}`" class="shelf-fade-in flex flex-col gap-3">
           <div class="flex items-center justify-between">

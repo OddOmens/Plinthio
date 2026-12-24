@@ -54,8 +54,8 @@
             type="button"
             :aria-label="$t('navigation.more')"
             :title="$t('navigation.more')"
-            aria-haspopup="true"
             :aria-expanded="String(moreOpen)"
+            :aria-controls="moreOpen ? moreMenuId : undefined"
             @click="moreOpen = !moreOpen"
             @keydown.escape="closeMore"
             :class="[tabClass, overflowActive ? activeTab : idleTab]"
@@ -64,9 +64,10 @@
           </button>
           <div
             v-if="moreOpen"
+            :id="moreMenuId"
             class="fixed z-50 mt-2 w-52 rounded-xl border border-border bg-card shadow-lg shadow-black/5 py-1.5"
             :style="moreMenuStyle"
-            @keydown.escape="closeMore"
+            @keydown.escape="closeMoreAndFocus"
           >
             <template v-for="entry in overflow" :key="entry.id">
               <button
@@ -135,7 +136,7 @@
 </template>
 
 <script setup>
-import { computed, ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue';
+import { computed, ref, watch, nextTick, useId, onMounted, onBeforeUnmount } from 'vue';
 import { Search, X, MoreHorizontal } from '@lucide/vue';
 import AppLogo from './AppLogo.vue';
 import UserMenu from './UserMenu.vue';
@@ -198,7 +199,13 @@ const overflowActive = computed(() => overflow.value.some((e) => (e.kind === 'me
 
 const moreOpen = ref(false);
 const moreMenuStyle = ref({});
+const moreMenuId = useId();
 function closeMore() { moreOpen.value = false; }
+// Escape from inside the list removes the item that had focus; hand it back to More.
+function closeMoreAndFocus() {
+  moreOpen.value = false;
+  nextTick(() => moreBtn.value?.focus());
+}
 watch(moreOpen, (open) => {
   if (!open) return;
   const rect = moreBtn.value?.getBoundingClientRect();

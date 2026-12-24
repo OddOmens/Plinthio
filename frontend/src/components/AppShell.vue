@@ -60,7 +60,8 @@ const query = computed(() => (controlled.value ? props.searchQuery : localQuery.
 
 function filterType(type) {
   if (props.onFilterType) return props.onFilterType(type);
-  router.push(type && type !== 'all' ? { path: '/', query: { type } } : { path: '/' });
+  // The shelf reads a missing ?type as the person's start page, so All is spelled out too.
+  router.push(type ? { path: '/', query: { type } } : { path: '/' });
 }
 
 let searchTimer = null;
@@ -108,5 +109,5 @@ onMounted(() => {
 });
 onBeforeUnmount(() => clearTimeout(searchTimer));
 
-defineExpose({ focusSearch, headerHeight });
+defineExpose({ headerHeight });
 </script>

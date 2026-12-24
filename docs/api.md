@@ -182,8 +182,11 @@ response respects hidden titles, missing files, content limits and Kids Mode for
 `description`, `releaseDate`, `genres`, `themes`, `publisher`, `status`, `ageRating`, `isbn`,
 `language` and `coverUrl` (a cover from a provider search result). Only the fields sent are
 written; send `null` or `""` to clear one. `POST /metadata/apply-series` takes `applyToIds`
-(the entries to change) and the same fields except `title`, `volume` and `isbn`. A manga
-volume is renamed "<series>, Vol. N" only when `series` changes. Every value is checked first:
+(the entries to change, at most 5000) and the same fields except `title`, `volume` and `isbn`.
+A manga volume is renamed "<series>, Vol. N" only when `series` changes. A new `series` sent
+with exactly the entries `GET /items/series/:name` lists renames the whole series: its extras,
+entries hidden from the editor, series settings, Kids Mode allowance and hide rules follow. Sent
+with only some entries, it renames just those. Every value is checked first:
 one bad value (an unknown `ageRating`, a malformed `language`) refuses the whole request and
 writes nothing.
 

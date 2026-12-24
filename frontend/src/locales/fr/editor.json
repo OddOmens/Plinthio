@@ -142,10 +142,10 @@
     "other": "Modification de {count} titres"
   },
   "changes": {
-    "one": "{count} changement non enregistré",
-    "other": "{count} changements non enregistrés"
+    "one": "{count} changement",
+    "other": "{count} changements"
   },
-  "noChanges": "Aucun changement à enregistrer",
+  "noChanges": "Aucun changement",
   "saved": "Enregistré",
   "saveFailed": "Échec de l'enregistrement."
 }

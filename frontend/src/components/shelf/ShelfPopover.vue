@@ -31,7 +31,7 @@
             tabindex="-1"
             :class="isPhone
               ? 'sheet-panel w-full max-h-[85vh] overflow-y-auto rounded-t-2xl border-t border-border bg-card shadow-2xl px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))] text-sm text-foreground focus:outline-none'
-              : ['absolute top-full mt-2 z-40 bg-popover border border-border rounded-xl shadow-2xl p-3 text-xs text-foreground focus:outline-none', align === 'left' ? 'left-0' : 'right-0', panelClass]"
+              : ['absolute top-full mt-2 z-40 bg-popover border border-border rounded-xl shadow-2xl p-3 text-xs text-foreground focus:outline-none right-0', panelClass]"
           >
             <template v-if="isPhone">
               <div class="mx-auto mb-2 h-1 w-10 rounded-full bg-muted-foreground/30" aria-hidden="true" />
@@ -55,7 +55,6 @@ defineProps({
   // For an icon-only button, its accessible name.
   buttonLabel: { type: String, default: '' },
   buttonClass: { type: [String, Array, Object], default: '' },
-  align: { type: String, default: 'right' },
   panelClass: { type: String, default: 'w-72' }
 });
 

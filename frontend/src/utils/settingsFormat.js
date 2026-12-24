@@ -1,26 +1,19 @@
-import { Podcast, Headphones, FileImage, Book, Film, Tv, Sparkles } from '@lucide/vue';
 import { t, d, n } from '../i18n';
+import { MEDIA_TYPE_ICONS } from '../constants/media';
+
+export { mediaTypeIcon } from '../constants/media';
 
 // Media type labels/icons and date, size and duration formatting for Settings and Admin.
 
-const mediaType = (id, icon) => ({
-  icon,
+const mediaType = (id) => ({
+  icon: MEDIA_TYPE_ICONS[id],
   get label() { return t(`settings.mediaTypes.${id}.label`); },
   get desc() { return t(`settings.mediaTypes.${id}.desc`); }
 });
-export const MEDIA_TYPE_INFO = {
-  movie: mediaType('movie', Film),
-  show: mediaType('show', Tv),
-  anime: mediaType('anime', Sparkles),
-  book: mediaType('book', Book),
-  manga: mediaType('manga', FileImage),
-  audiobook: mediaType('audiobook', Headphones),
-  podcast: mediaType('podcast', Podcast)
-};
 export const MEDIA_TYPE_ORDER = ['movie', 'show', 'anime', 'book', 'manga', 'audiobook', 'podcast'];
+export const MEDIA_TYPE_INFO = Object.fromEntries(MEDIA_TYPE_ORDER.map((id) => [id, mediaType(id)]));
 
 export const mediaTypeLabel = (type) => MEDIA_TYPE_INFO[type]?.label || type;
-export const mediaTypeIcon = (type) => MEDIA_TYPE_INFO[type]?.icon || Book;
 
 // SQLite's CURRENT_TIMESTAMP is UTC but stored without a timezone marker
 // ("YYYY-MM-DD HH:MM:SS"), which the JS Date constructor otherwise misreads as local time.

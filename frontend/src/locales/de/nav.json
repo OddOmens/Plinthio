@@ -11,7 +11,6 @@
     "menuTitle": "Kontomenü ({name})",
     "menuLabel": "Kontomenü von {name}",
     "someone": "Benutzer",
-    "avatar": "Avatar",
     "expires": "Konto läuft ab: {date}",
     "expired": "Abgelaufen",
     "hoursLeft": "noch {count} Std.",

@@ -16,6 +16,6 @@ export const DEFAULT_PAGE_WIDTH = 'full';
 export const PAUSE_SCREENS = ['simple', 'details', 'cinematic', 'bedtime'];
 export const DEFAULT_PAUSE_SCREEN = 'details';
 
-// How much of each title a library shelf card shows (frontend composables/useShelfCardStyle.js).
+// How much of each title a library shelf card shows (frontend constants/appearance.js).
 export const CARD_STYLES = ['poster', 'title', 'detailed', 'list'];
 export const DEFAULT_CARD_STYLE = 'detailed';

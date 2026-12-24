@@ -64,7 +64,7 @@
       "allLibraries": "Todas as bibliotecas",
       "allMediaTypes": "Todos os tipos de mídia",
       "needsCleanup": "Precisa de limpeza",
-      "searchPlaceholder": "Filtrar por título ou nome do arquivo...",
+      "searchPlaceholder": "Filtrar por título ou arquivo…",
       "ignored": "Ignorados ({count})",
       "label": "Mostrar"
     },

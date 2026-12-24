@@ -249,7 +249,7 @@
       "desc": "Okładka z tytułem pod spodem."
     },
     "detailed": {
-      "label": "Szczegółowy",
+      "label": "Szczegóły",
       "desc": "Okładka, tytuł, twórca, długość i postęp na karcie."
     },
     "list": {

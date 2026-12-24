@@ -57,7 +57,7 @@
   },
   "search": {
     "label": "Rechercher dans cette étagère",
-    "placeholder": "Rechercher un titre, un auteur, une série…",
+    "placeholder": "Chercher titre, auteur, série…",
     "clear": "Effacer la recherche"
   },
   "filters": {

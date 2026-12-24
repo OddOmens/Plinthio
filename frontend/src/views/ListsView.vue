@@ -30,7 +30,7 @@
             class="h-8.5 px-3 rounded-lg text-sm font-medium transition flex items-center gap-1.5 flex-shrink-0 whitespace-nowrap"
             :class="category === cat.id ? 'bg-background text-foreground shadow-sm font-semibold' : 'text-muted-foreground hover:text-foreground'"
           >
-            <component :is="CATEGORY_ICONS[cat.id]" class="w-4 h-4" />
+            <component :is="LIST_CATEGORY_ICONS[cat.id]" class="w-4 h-4" />
             {{ cat.label }}
           </button>
         </div>
@@ -283,13 +283,14 @@ import { ref, computed, watch, onMounted, nextTick } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import {
   ListOrdered, ChevronLeft, ChevronRight, X, ArrowLeft, Plus, Check, Trash2, Send, Inbox, ImageOff,
-  Film, Tv, Sparkles, BookOpen, Headphones, Wand2, Pin
+  Wand2, Pin
 } from '@lucide/vue';
 import SmartListEditor from '../components/features/SmartListEditor.vue';
 import api from '../api/client';
 import { coverUrl as buildCoverUrl } from '../utils/cover';
 import { externalTitlePayload, SOURCE_LABELS } from '../utils/externalTitle';
 import { LIST_CATEGORIES, REQUEST_STATUSES } from '../constants/media';
+import { LIST_CATEGORY_ICONS } from '../composables/useNavItems';
 import { useDialogStore } from '../stores/dialog';
 import { useNavStore } from '../stores/nav';
 import ExternalTitleSearch from '../components/ExternalTitleSearch.vue';
@@ -297,8 +298,6 @@ import AvailabilityBadge from '../components/AvailabilityBadge.vue';
 import AppShell from '../components/AppShell.vue';
 import { t } from '../i18n';
 import I18nT from '../i18n/I18nT.vue';
-
-const CATEGORY_ICONS = { movies: Film, shows: Tv, anime: Sparkles, read: BookOpen, listen: Headphones };
 
 const route = useRoute();
 const router = useRouter();

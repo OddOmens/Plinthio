@@ -12,7 +12,7 @@ import { ITEM_ID_RE } from '../utils/ids.js';
 import { snapshotProgress, recordProgressChanges } from '../services/playHistory.js';
 import { joinedFileFor } from '../services/joinedAudio.js';
 import { companionIdFor, visibleItem } from '../services/companions.js';
-import { parseLocks } from '../services/metadataLocks.js';
+import { parseLocks, newestMetadataStamp } from '../services/metadataLocks.js';
 
 const router = express.Router();
 
@@ -25,7 +25,7 @@ const LIST_COLUMNS = `
 `;
 
 // searchIn scopes. Without one, search also covers long-form metadata (description, cast,
-// genre, publisher), which is what clients have always had.
+// genre, publisher); older clients that send no searchIn rely on this.
 const SEARCH_FIELDS = {
   all: ['i.title', 'i.author', 'i.series', 'i.description', 'i.genres', 'i.themes', 'i.artists', 'i.publisher', 'i.isbn'],
   title: ['i.title'],
@@ -313,7 +313,7 @@ router.get('/series/:name', handle(async (req, res) => {
   const shared = (column) => (items.every((i) => i[column] === items[0][column]) ? items[0][column] ?? null : null);
   const lockedFields = parseLocks(items.flatMap((i) => i.locked_fields || []));
   // The newest change to any entry: what a series save sends back as expectedUpdatedAt.
-  const metadataUpdatedAt = items.reduce((max, i) => ((i.metadata_updated_at || '') > max ? i.metadata_updated_at : max), '') || null;
+  const metadataUpdatedAt = newestMetadataStamp(items);
   const totalPages = items.reduce((sum, i) => sum + (i.total_pages || 0), 0);
   // Read wins over skipped.
   const isSkipped = (i) => !i.is_finished && i.is_skipped;

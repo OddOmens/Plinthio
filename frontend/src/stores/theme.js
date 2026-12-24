@@ -22,7 +22,7 @@ const FONT_FILES = {
 };
 
 // The tint of the page, cards and menus, the same six as the iOS app, each with a light and a
-// dark version (assets/main.css [data-surface]). Midnight is the original look.
+// dark version (assets/main.css [data-surface]). Midnight is the default.
 export const SURFACES = ['midnight', 'graphite', 'black', 'ocean', 'dusk', 'mocha'];
 
 const KEYS = {

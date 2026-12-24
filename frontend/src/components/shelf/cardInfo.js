@@ -16,7 +16,7 @@ export function typeLabel(mediaType) {
   return te(key) ? t(key) : mediaType;
 }
 
-export function formatDuration(sec) {
+function formatDuration(sec) {
   if (!sec) return '';
   const h = Math.floor(sec / 3600);
   const m = Math.floor((sec % 3600) / 60);

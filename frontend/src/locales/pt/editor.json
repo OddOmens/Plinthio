@@ -142,10 +142,10 @@
     "other": "Editando {count} títulos"
   },
   "changes": {
-    "one": "{count} alteração não salva",
-    "other": "{count} alterações não salvas"
+    "one": "{count} alteração",
+    "other": "{count} alterações"
   },
-  "noChanges": "Nenhuma alteração por salvar",
+  "noChanges": "Sem alterações",
   "saved": "Salvo",
   "saveFailed": "Não foi possível salvar."
 }

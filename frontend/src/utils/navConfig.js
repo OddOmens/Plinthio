@@ -3,8 +3,8 @@
 // which checks the shape again on save.
 import { ALL_MEDIA_TYPES } from '../constants/media';
 
-export const NAV_SECTIONS = ['browse', 'libraries', 'lists', 'collections', 'you'];
-export const TOPBAR_TABS = ['all', ...ALL_MEDIA_TYPES, 'lists', 'live'];
+const NAV_SECTIONS = ['browse', 'libraries', 'lists', 'collections', 'you'];
+const TOPBAR_TABS = ['all', ...ALL_MEDIA_TYPES, 'lists', 'live'];
 
 export const DEFAULT_NAVIGATION = Object.freeze({
   order: NAV_SECTIONS,

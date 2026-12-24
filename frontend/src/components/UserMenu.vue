@@ -111,7 +111,8 @@ import { useAuthStore } from '../stores/auth';
 import { useThemeStore } from '../stores/theme';
 import { THEME_MODE_OPTIONS } from '../constants/appearance';
 import UserAvatar from './UserAvatar.vue';
-import { ChevronDown, HelpCircle, Settings, ShieldCheck, LogOut, Download, Inbox, Bug, Sparkles, BarChart3 } from '@lucide/vue';
+import { ChevronDown, HelpCircle, Settings, ShieldCheck, LogOut, Bug } from '@lucide/vue';
+import { PERSONAL_PAGES } from '../composables/useNavItems';
 import { reportProblemUrl, serverVersion } from '../utils/reportProblem';
 import api from '../api/client';
 import { t, te, d } from '../i18n';
@@ -136,6 +137,8 @@ const menuEl = ref(null);
 const menuId = useId();
 const reportUrl = ref('');
 const pendingRequests = ref(0);
+// Which item gets focus when the menu opens: ArrowUp on the button starts from the last one.
+let focusStart = 0;
 
 const menuLabel = computed(() => t('nav.account.menuLabel', { name: authStore.user?.username || t('nav.account.someone') }));
 
@@ -143,7 +146,9 @@ const menuLabel = computed(() => t('nav.account.menuLabel', { name: authStore.us
 // editors see how many requests are waiting.
 watch(open, (isOpen) => {
   if (!isOpen) return;
-  nextTick(() => focusItem(0));
+  const start = focusStart;
+  focusStart = 0;
+  nextTick(() => focusItem(start));
   if (authStore.isAdmin) {
     serverVersion().then((version) => { reportUrl.value = reportProblemUrl(version); });
   }
@@ -162,17 +167,24 @@ const themeModes = computed(() => THEME_MODE_OPTIONS.map((opt) => ({
   label: opt.id === 'system' ? t('nav.menu.system') : opt.label
 })));
 
+const personalPage = Object.fromEntries(PERSONAL_PAGES.map((p) => [p.id, p]));
+// The page labels are getters, so reading them inside the computed keeps them in the current language.
+const menuEntry = (p, extra = {}) => ({ id: p.id, icon: p.icon, label: p.label, to: p.to, ...extra });
+
 const groups = computed(() => {
   const showPending = authStore.isEditor && pendingRequests.value > 0;
   return [
     {
       id: 'places',
       items: [
-        { id: 'downloads', icon: Download, label: t('nav.menu.downloads'), to: '/downloads' },
-        { id: 'requests', icon: Inbox, label: t('nav.menu.requests'), to: showPending ? '/requests?scope=all' : '/requests', badge: showPending ? pendingRequests.value : 0 },
+        menuEntry(personalPage.downloads),
+        menuEntry(personalPage.requests, {
+          to: showPending ? '/requests?scope=all' : personalPage.requests.to,
+          badge: showPending ? pendingRequests.value : 0
+        }),
         { id: 'docs', icon: HelpCircle, label: t('nav.menu.docs'), to: '/docs' },
-        { id: 'stats', icon: BarChart3, label: t('recap.settings.title'), to: '/stats' },
-        { id: 'recap', icon: Sparkles, label: t('recap.entry'), to: '/recap' },
+        menuEntry(personalPage.stats),
+        menuEntry(personalPage.recap),
         // Admins run the server, so bug reports come from them; the link pre-fills the GitHub
         // form with the version and browser.
         authStore.isAdmin && { id: 'report', icon: Bug, label: t('nav.menu.reportProblem'), external: true, href: reportUrl.value }
@@ -209,7 +221,7 @@ const expirationLabel = computed(() => {
 // The same fields toLocaleString() shows, in the reader's language.
 const DATE_TIME = { year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' };
 
-// Shown lower-case and capitalised by CSS, like the raw role it replaces.
+// Shown lower-case and capitalised by CSS.
 const roleLabel = computed(() => {
   const role = authStore.user?.role;
   return role && te(`nav.roles.${role}`) ? t(`nav.roles.${role}`) : role;
@@ -249,8 +261,8 @@ function onKeydown(e) {
   if (!open.value) {
     if (e.target === triggerEl.value && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
       e.preventDefault();
+      focusStart = e.key === 'ArrowUp' ? -1 : 0;
       open.value = true;
-      if (e.key === 'ArrowUp') nextTick(() => focusItem(-1));
     }
     return;
   }

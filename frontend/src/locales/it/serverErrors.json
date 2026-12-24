@@ -142,7 +142,7 @@
       "title": "Dispositivo Kobo non riconosciuto",
       "message": "Questo Kobo non è collegato a nessun account su questo server",
       "meaning": "L'indirizzo con cui un e-reader Kobo si sincronizza contiene un token del dispositivo, e questo server non ha nessun dispositivo con quel token: è stato rimosso, oppure l'indirizzo è stato scritto male.",
-      "fix": "In Impostazioni → Sincronizzazione e cronologia → Kobo, aggiungi di nuovo il dispositivo e copia il suo nuovo indirizzo nell'impostazione `api_endpoint` del Kobo."
+      "fix": "In Impostazioni → Sync e cronologia → Kobo, aggiungi di nuovo il dispositivo e copia il suo nuovo indirizzo nell'impostazione `api_endpoint` del Kobo."
     },
     "P200": {
       "title": "Cartella della libreria non trovata",
@@ -334,7 +334,7 @@
       "title": "Hardcover ha rifiutato la richiesta",
       "message": "Hardcover non ha accettato la richiesta",
       "meaning": "Plinthio non è riuscito ad aggiornare il tuo account Hardcover: il token è stato rifiutato (scade dopo un anno), oppure Hardcover non ha risposto.",
-      "fix": "Copia un nuovo token API da hardcover.app → Settings → API e salvalo in Impostazioni → Sincronizzazione e cronologia → Hardcover."
+      "fix": "Copia un nuovo token API da hardcover.app → Settings → API e salvalo in Impostazioni → Sync e cronologia → Hardcover."
     },
     "P407": {
       "title": "Modificato altrove",

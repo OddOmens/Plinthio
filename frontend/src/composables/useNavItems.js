@@ -3,29 +3,20 @@
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import {
-  Layers, Headphones, Podcast, FileImage, Book, Tv, Film, Sparkles, ListOrdered, RadioTower,
+  Layers, Headphones, Podcast, Tv, Film, Sparkles, ListOrdered, RadioTower,
   Download, Inbox, BarChart3, Wand2, BookOpen, FolderHeart, LibraryBig, User
 } from '@lucide/vue';
 import { useAuthStore } from '../stores/auth';
-import { ALL_MEDIA_TYPES } from '../constants/media';
+import { ALL_MEDIA_TYPES, MEDIA_TYPE_ICONS, mediaTypeIcon } from '../constants/media';
 import { useLiveNav } from '../components/live/useLiveNav';
 import { t } from '../i18n';
 
-export const MEDIA_TAB_ICONS = {
-  all: Layers,
-  audiobook: Headphones,
-  podcast: Podcast,
-  manga: FileImage,
-  book: Book,
-  show: Tv,
-  movie: Film,
-  anime: Sparkles
-};
+const MEDIA_TAB_ICONS = { all: Layers, ...MEDIA_TYPE_ICONS };
 // The order the tabs appear in, everywhere.
-export const MEDIA_TAB_ORDER = ['all', 'audiobook', 'podcast', 'manga', 'book', 'show', 'movie', 'anime'];
+const MEDIA_TAB_ORDER = ['all', ...ALL_MEDIA_TYPES];
 
 // Labels are getters so they follow the current language.
-export function mediaTab(value) {
+function mediaTab(value) {
   return {
     id: value,
     value,
@@ -37,11 +28,11 @@ export function mediaTab(value) {
 
 const ALL_MEDIA_TABS = MEDIA_TAB_ORDER.map(mediaTab);
 
-export const LISTS_TAB = {
+const LISTS_TAB = {
   id: 'lists', kind: 'place', to: '/lists', icon: ListOrdered,
   get label() { return t('nav.lists'); }
 };
-export const LIVE_TAB = {
+const LIVE_TAB = {
   id: 'live', kind: 'place', to: '/live', icon: RadioTower,
   get label() { return t('nav.liveTv'); }
 };
@@ -54,7 +45,7 @@ export const PERSONAL_PAGES = [
   page('recap', '/recap', Sparkles, 'recap.entry')
 ];
 // Following podcast feeds; only editors can change anything there.
-export const PODCASTS_PAGE = page('podcasts', '/podcasts', Podcast, 'features.podcasts.title');
+const PODCASTS_PAGE = page('podcasts', '/podcasts', Podcast, 'features.podcasts.title');
 
 export const SECTION_ICONS = {
   browse: Layers,
@@ -69,7 +60,7 @@ export const LIST_CATEGORY_ICONS = { movies: Film, shows: Tv, anime: Sparkles, r
 export const SMART_LIST_ICON = Wand2;
 
 export function libraryIcon(mediaType) {
-  return MEDIA_TAB_ICONS[mediaType] || LibraryBig;
+  return mediaTypeIcon(mediaType, LibraryBig);
 }
 
 /** Every top bar tab id with its icon and label, for the settings. */
@@ -98,5 +89,5 @@ export function useNavItems() {
     return route.path === tab.to;
   }
 
-  return { mediaTabs, placeTabs, personalPages, showLiveTv, onLists, onLive, isPlaceActive };
+  return { mediaTabs, placeTabs, personalPages, isPlaceActive };
 }

@@ -102,11 +102,13 @@
   >
     <div
       v-if="mobileOpen"
+      ref="drawerEl"
       role="dialog"
       aria-modal="true"
       :aria-label="$t('navigation.menu')"
       class="md:hidden fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] bg-background border-r border-border flex flex-col safe-top safe-bottom"
       @keydown.escape="closeDrawer"
+      @keydown.tab="trapTab"
     >
       <div class="flex items-center justify-between px-4 h-[56px] sm:h-[60px] border-b border-border flex-shrink-0">
         <router-link to="/" @click="closeDrawer" class="flex items-center gap-2.5 min-w-0 group">
@@ -166,11 +168,34 @@ navStore.load();
 const mobileOpen = ref(false);
 const openBtn = ref(null);
 const closeBtn = ref(null);
+const drawerEl = ref(null);
 
 function closeDrawer() {
   if (!mobileOpen.value) return;
   mobileOpen.value = false;
   nextTick(() => openBtn.value?.focus());
+}
+
+// The page behind the backdrop is covered, so Tab cycles inside the drawer.
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+function trapTab(event) {
+  const root = drawerEl.value;
+  if (!root) return;
+  const items = [...root.querySelectorAll(FOCUSABLE)].filter((el) => el.offsetParent !== null);
+  if (!items.length) return;
+  const first = items[0];
+  const last = items[items.length - 1];
+  const active = document.activeElement;
+  if (!root.contains(active) || active === root) {
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+  } else if (event.shiftKey && active === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && active === last) {
+    event.preventDefault();
+    first.focus();
+  }
 }
 
 watch(mobileOpen, (open) => { if (open) nextTick(() => closeBtn.value?.focus()); });

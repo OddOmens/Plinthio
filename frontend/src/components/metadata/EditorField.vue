@@ -1,14 +1,14 @@
 <template>
   <div class="min-w-0" :class="wide ? 'sm:col-span-2' : ''">
-    <div class="flex items-center justify-between gap-2 mb-1.5 min-h-6">
-      <label :for="id" class="text-xs font-medium text-foreground flex items-center gap-1.5 min-w-0">
-        <span class="truncate">{{ label }}</span>
+    <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-1.5 min-h-6">
+      <label :for="id" class="text-xs font-medium text-foreground flex items-center gap-1.5 min-w-0 max-w-full">
+        <span class="break-words min-w-0">{{ label }}</span>
         <span v-if="dirty" class="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" aria-hidden="true" :title="$t('editor.changed')" />
       </label>
       <button
         v-if="lock"
         type="button"
-        class="h-6 px-1.5 -mr-1.5 rounded-md flex items-center gap-1 text-[11px] font-medium transition flex-shrink-0"
+        class="h-6 px-1.5 -mr-1.5 ml-auto rounded-md flex items-center gap-1 text-[11px] font-medium whitespace-nowrap transition flex-shrink-0"
         :class="lock.locked ? 'text-amber-600 dark:text-amber-400 hover:bg-amber-500/10' : 'text-muted-foreground/70 hover:text-foreground hover:bg-muted'"
         :aria-pressed="String(!!lock.locked && !lock.some)"
         :aria-label="lock.locked ? $t('editor.lock.unlock', { field: label }) : $t('editor.lock.lock', { field: label })"

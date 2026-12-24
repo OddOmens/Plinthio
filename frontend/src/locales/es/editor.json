@@ -142,8 +142,8 @@
     "other": "Editando {count} títulos"
   },
   "changes": {
-    "one": "{count} cambio sin guardar",
-    "other": "{count} cambios sin guardar"
+    "one": "{count} cambio",
+    "other": "{count} cambios"
   },
   "noChanges": "Sin cambios por guardar",
   "saved": "Guardado",

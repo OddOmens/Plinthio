@@ -12,7 +12,7 @@
     "shelves": { "label": "Estanterías", "desc": "Tipos de medios, página de inicio, filas, vistas" },
     "hidden": { "label": "Ocultos", "desc": "Bibliotecas, series, autores y títulos que has ocultado" },
     "recap": { "label": "Estadísticas", "desc": "Gráficos de lo que has reproducido y tu Resumen del año" },
-    "activity": { "label": "Inicios de sesión e historial", "desc": "Tus inicios de sesión recientes y lo que has abierto" },
+    "activity": { "label": "Accesos e historial", "desc": "Tus inicios de sesión recientes y lo que has abierto" },
     "apps": { "label": "Apps y claves de API", "desc": "Mihon, KOReader, OPDS, scripts" },
     "sync": { "label": "Sincronización e historial", "desc": "Kobo, Hardcover, Goodreads, objetivo anual" }
   },
@@ -175,7 +175,7 @@
     "unhideFailed": "No se pudo volver a mostrar ese título"
   },
   "activity": {
-    "title": "Inicios de sesión e historial",
+    "title": "Accesos e historial",
     "description": "Lo que has leído, visto y escuchado, y tus inicios de sesión recientes.",
     "recent": "Actividad reciente",
     "tiles": {

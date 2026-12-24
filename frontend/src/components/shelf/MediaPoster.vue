@@ -2,9 +2,10 @@
   <!-- Size, shape and border come from the caller; the default slot holds the badges. -->
   <div class="relative overflow-hidden bg-muted/40">
     <div v-if="!loaded" class="absolute inset-0 bg-muted/60 animate-pulse" />
+    <!-- Decorative: the card shows the title beside the cover. -->
     <img
       :src="failed || !src ? fallback : src"
-      :alt="alt"
+      alt=""
       loading="lazy"
       decoding="async"
       class="w-full h-full object-cover transition-opacity duration-300"
@@ -29,7 +30,6 @@ import { placeholderCover } from '../../utils/placeholder';
 
 const props = defineProps({
   src: { type: String, default: '' },
-  alt: { type: String, default: '' },
   // Shown on the stand-in cover when there's no art or it fails to load.
   name: { type: String, default: '' },
   progress: { type: Number, default: 0 },

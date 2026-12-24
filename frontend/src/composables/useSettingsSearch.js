@@ -4,7 +4,7 @@ import { t, englishNamespace } from '../i18n';
 // Lower case, accents dropped (é → e, ł → l), so "theme", "thème" and "THEME" all meet.
 // Only Latin combining marks go: dropping the Japanese voicing marks would turn が into か.
 const FOLDED = { ł: 'l', ß: 'ss', ø: 'o', æ: 'ae', œ: 'oe', đ: 'd', ı: 'i' };
-export function fold(text) {
+function fold(text) {
   return String(text || '')
     .toLowerCase()
     .normalize('NFD')

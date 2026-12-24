@@ -22,7 +22,6 @@
         {{ $t('downloads.unsupported') }}
       </p>
 
-      <!-- Storage -->
       <div v-if="downloads.supported" class="rounded-xl border border-border bg-card p-4 flex flex-col gap-2">
         <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
           <span class="font-medium text-foreground">{{ $t('downloads.summary', { size: formatBytes(downloads.totalBytes), count: downloads.list.length }) }}</span>
@@ -36,7 +35,6 @@
         </p>
       </div>
 
-      <!-- In progress -->
       <section v-if="activeList.length" class="flex flex-col gap-2">
         <h2 class="text-sm font-semibold text-foreground">{{ $t('downloads.downloading') }}</h2>
         <div v-for="entry in activeList" :key="entry.id" class="rounded-xl border border-border bg-card p-3 flex items-center gap-3">
@@ -60,7 +58,6 @@
         </div>
       </section>
 
-      <!-- Downloaded -->
       <section v-if="downloads.list.length" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div v-for="entry in downloads.list" :key="entry.id" class="rounded-xl border border-border bg-card p-3 flex gap-3">
           <button type="button" @click="openEntry(entry)" class="w-16 aspect-[2/3] rounded-lg overflow-hidden bg-muted flex-shrink-0" :aria-label="$t('downloads.openItem', { title: entry.item.title })">

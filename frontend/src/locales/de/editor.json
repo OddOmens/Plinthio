@@ -142,10 +142,10 @@
     "other": "{count} Titel bearbeiten"
   },
   "changes": {
-    "one": "{count} ungespeicherte Änderung",
-    "other": "{count} ungespeicherte Änderungen"
+    "one": "{count} Änderung",
+    "other": "{count} Änderungen"
   },
-  "noChanges": "Keine ungespeicherten Änderungen",
+  "noChanges": "Keine Änderungen",
   "saved": "Gespeichert",
   "saveFailed": "Speichern fehlgeschlagen."
 }

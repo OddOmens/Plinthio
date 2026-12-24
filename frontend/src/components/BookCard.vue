@@ -154,7 +154,7 @@ import { t, n } from '../i18n';
 const props = defineProps({
   item: { type: Object, required: true },
   inCustomFolder: { type: Boolean, default: false },
-  // composables/useShelfCardStyle CARD_STYLES.
+  // One of CARD_STYLES (constants/appearance.js).
   variant: { type: String, default: 'detailed' },
   // Off inside a one-type shelf, where every card would say the same thing.
   showType: { type: Boolean, default: true }

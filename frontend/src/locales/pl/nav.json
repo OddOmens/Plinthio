@@ -11,7 +11,6 @@
     "menuTitle": "Menu konta ({name})",
     "menuLabel": "Menu konta użytkownika {name}",
     "someone": "użytkownik",
-    "avatar": "Awatar",
     "expires": "Konto wygasa: {date}",
     "expired": "Wygasło",
     "hoursLeft": "Zostało {count} godz.",

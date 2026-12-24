@@ -15,7 +15,7 @@ import { t } from '../../i18n';
 
 const card = (id, title, keywords = [], extra = {}) => ({ id, title, keywords, ...extra });
 
-export const userSections = [
+const userSections = [
   {
     id: 'profile',
     group: 'account',
@@ -122,7 +122,7 @@ export const userSections = [
   }
 ];
 
-export const adminSections = [
+const adminSections = [
   {
     id: 'overview',
     group: 'server',

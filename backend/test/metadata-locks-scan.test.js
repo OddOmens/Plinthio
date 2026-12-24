@@ -21,6 +21,8 @@ const { getDb } = await import('../src/config/database.js');
 const { config } = await import('../src/config/env.js');
 const { scanLibrary } = await import('../src/services/scanner.js');
 const { matchItemMetadata } = await import('../src/services/metadataMatch.js');
+const { extractMangaMetadata } = await import('../src/services/metadata.js');
+const { extractVideoFrameCover } = await import('../src/services/videoFrame.js');
 
 const sha = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const jpeg = (r, g, b) => sharp({ create: { width: 40, height: 60, channels: 3, background: { r, g, b } } }).jpeg().toBuffer();
@@ -97,6 +99,27 @@ describe('automatic updates keep what a person set', () => {
     assert.equal(item.path, moved);
     assert.deepEqual([item.title, item.series, item.cover_path], ['Hand Title', 'Hand Series', `${id}.jpg`]);
     assert.equal(sha(path.join(config.coversDir, item.cover_path)), uploaded);
+  });
+
+  test('art uploaded while a file is being read is not written over', async () => {
+    const file = place('Manga/Slow/Slow v01.cbz', await comic(2));
+    const coverFile = (itemId) => path.join(config.coversDir, `${itemId}.jpg`);
+    const uploads = {};
+    // `keep` is asked right before the art is stored; an upload lands just then.
+    const uploadMeanwhile = (itemId) => async () => {
+      fs.writeFileSync(coverFile(itemId), await jpeg(10, 10, 220));
+      uploads[itemId] = sha(coverFile(itemId));
+      return true;
+    };
+
+    const meta = await extractMangaMetadata(file, 'slow-manga', { keep: uploadMeanwhile('slow-manga') });
+    assert.equal(meta.coverPath, null);
+    assert.equal(meta.totalPages, 2);
+    assert.equal(sha(coverFile('slow-manga')), uploads['slow-manga']);
+
+    assert.equal(await extractVideoFrameCover(TINY_MP4, 'slow-frame', 1, { keep: uploadMeanwhile('slow-frame') }), null);
+    assert.equal(sha(coverFile('slow-frame')), uploads['slow-frame']);
+    assert.ok(!fs.readdirSync(config.coversDir).some((name) => name.endsWith('.tmp')), 'no temp files are left');
   });
 
   test('a changed file with no art of its own keeps the cover it had', async () => {
@@ -202,6 +225,25 @@ describe('automatic updates keep what a person set', () => {
     assert.equal(result.added, 0);
     const rows = await db.all("SELECT id, path, title, missing_since FROM items WHERE library_id = 'lib-upgrades'");
     assert.deepEqual(rows, [{ id, path: better, title: 'Edited Pilot', missing_since: null }]);
+  });
+
+  test('an upgraded episode of a show renamed by hand takes over its row too', async () => {
+    const first = place('Renamed/Shogun/Shogun.S01E01.720p.mp4', fs.readFileSync(TINY_MP4));
+    await addLibrary('lib-renamed', 'shows', path.join(mediaRoot, 'Renamed'));
+    await scanLibrary('lib-renamed');
+    const db = await getDb();
+    const { id } = await db.get('SELECT id FROM items WHERE path = ?', [first]);
+    await db.run(`UPDATE items SET series = 'Shōgun (2024)', locked_fields = '["series"]' WHERE id = ?`, [id]);
+    await db.run("INSERT INTO users (id, username, password_hash, role) VALUES ('u-renamed', 'renamed-viewer', 'x', 'viewer')");
+    await db.run("INSERT INTO user_progress (user_id, item_id, current_time, is_finished) VALUES ('u-renamed', ?, 300, 1)", [id]);
+
+    fs.rmSync(first);
+    const better = place('Renamed/Shogun/Shogun.S01E01.1080p.mp4', Buffer.concat([fs.readFileSync(TINY_MP4), Buffer.alloc(256)]));
+    const result = await scanLibrary('lib-renamed');
+    assert.equal(result.added, 0);
+    const rows = await db.all("SELECT id, path, series, missing_since FROM items WHERE library_id = 'lib-renamed'");
+    assert.deepEqual(rows, [{ id, path: better, series: 'Shōgun (2024)', missing_since: null }]);
+    assert.equal((await db.get('SELECT is_finished FROM user_progress WHERE item_id = ?', [id])).is_finished, 1);
   });
 
   test('an upgraded film is matched to its row by the id its folder carries', async () => {

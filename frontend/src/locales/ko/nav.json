@@ -11,7 +11,6 @@
     "menuTitle": "계정 메뉴 ({name})",
     "menuLabel": "{name}의 계정 메뉴",
     "someone": "사용자",
-    "avatar": "아바타",
     "expires": "계정 만료: {date}",
     "expired": "만료됨",
     "hoursLeft": "{count}시간 남음",

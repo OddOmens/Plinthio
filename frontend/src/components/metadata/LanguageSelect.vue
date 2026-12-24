@@ -1,6 +1,7 @@
 <template>
   <div v-if="custom" class="flex gap-2">
     <input
+      ref="inputEl"
       :id="id"
       :value="modelValue"
       :disabled="disabled"
@@ -10,11 +11,11 @@
       spellcheck="false"
       @input="$emit('update:modelValue', $event.target.value)"
     />
-    <button type="button" class="btn btn-ghost flex-shrink-0" :disabled="disabled" @click="custom = false">
+    <button type="button" class="btn btn-ghost flex-shrink-0" :disabled="disabled" @click="showList">
       {{ $t('editor.language.list') }}
     </button>
   </div>
-  <select v-else :id="id" :value="selectValue" :disabled="disabled" class="field" @change="onChange">
+  <select v-else ref="selectEl" :id="id" :value="selectValue" :disabled="disabled" class="field" @change="onChange">
     <option value="">{{ emptyLabel || $t('editor.language.notSet') }}</option>
     <option v-for="option in options" :key="option.code" :value="option.code">{{ option.label }}</option>
     <option :value="OTHER">{{ $t('editor.language.other') }}</option>
@@ -22,7 +23,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, nextTick } from 'vue';
 import { languageName } from '../../i18n';
 
 // A book's language as a list of common ones, with "Other…" for any other code.
@@ -38,6 +39,8 @@ const OTHER = '__other';
 const COMMON = ['en', 'de', 'es', 'fr', 'it', 'nl', 'pl', 'pt', 'pt-BR', 'ja', 'ko', 'zh', 'ru', 'sv', 'da', 'no', 'fi', 'cs', 'tr', 'ar', 'he', 'hi'];
 
 const custom = ref(false);
+const inputEl = ref(null);
+const selectEl = ref(null);
 const value = computed(() => String(props.modelValue || '').trim());
 const options = computed(() => {
   const codes = COMMON.some((code) => code.toLowerCase() === value.value.toLowerCase()) || !value.value
@@ -53,8 +56,14 @@ function onChange(event) {
   if (event.target.value === OTHER) {
     custom.value = true;
     event.target.value = selectValue.value;
+    nextTick(() => inputEl.value?.focus());
     return;
   }
   emit('update:modelValue', event.target.value);
+}
+
+function showList() {
+  custom.value = false;
+  nextTick(() => selectEl.value?.focus());
 }
 </script>

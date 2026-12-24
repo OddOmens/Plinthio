@@ -4,8 +4,8 @@ import { SHELF_MODES } from '../utils/shelfModes';
 // live in the URL, so Back from a title and a shared link both land on the same shelf.
 // Defaults are left out to keep a plain shelf at a bare "/".
 export const SORTS = ['title', 'added', 'recent', 'release'];
-export const STATUSES = ['unread', 'in_progress', 'finished', 'skipped'];
-export const ADDED_WITHIN = ['7', '30', '90'];
+const STATUSES = ['unread', 'in_progress', 'finished', 'skipped'];
+const ADDED_WITHIN = ['7', '30', '90'];
 const QUERY_KEYS = ['q', 'search', 'sort', 'dir', 'status', 'genre', 'added', 'group', 'library', 'collection'];
 
 // Titles read A to Z; every other sort starts with the newest.

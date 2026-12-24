@@ -51,9 +51,9 @@ export const PAUSE_SCREEN_OPTIONS = [
   option('pauseScreens', 'bedtime')
 ];
 
-// How much of each title a library card shows; 'detailed' is the card the shelf always had.
+// How much of each title a library card shows; 'detailed' is the default.
 // The server knows the same ids (backend config/appearance.js CARD_STYLES).
-export const CARD_STYLE_OPTIONS = [
+const CARD_STYLE_OPTIONS = [
   option('cardStyles', 'poster', { icon: RectangleVertical }),
   option('cardStyles', 'title', { icon: GalleryVerticalEnd }),
   option('cardStyles', 'detailed', { icon: LayoutGrid }),
@@ -132,7 +132,7 @@ const SURFACE_COLORS = {
   dusk: { dark: ['#0b0912', '#151221', '#211d35', '#a39dc4'], light: ['#f3f0fa', '#fcfbff', '#e6e0f4', '#6a6290'] },
   mocha: { dark: ['#0e0b09', '#191411', '#271f19', '#b0a296'], light: ['#f6f1ea', '#fffdf9', '#ebe3d8', '#7b6d5f'] }
 };
-export const SURFACE_OPTIONS = Object.entries(SURFACE_COLORS).map(([id, colors]) => ({
+const SURFACE_OPTIONS = Object.entries(SURFACE_COLORS).map(([id, colors]) => ({
   id,
   colors,
   labelFor: (dark) => t(`appearance.surfaces.${id}.${dark ? 'dark' : 'light'}`),

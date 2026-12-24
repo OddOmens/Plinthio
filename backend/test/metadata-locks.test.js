@@ -215,6 +215,18 @@ describe('metadata edits are kept', () => {
     assert.deepEqual([(await row(VOL1)).title, (await row(VOL2)).title], ['New Manga, Vol. 1', 'New Manga, Vol. 2']);
   });
 
+  test('renaming a manga series keeps a volume title someone typed', async () => {
+    let res = await post(`/metadata/apply/${VOL2}`, { title: 'New Manga, Vol. 2: Romance Dawn' });
+    assert.equal(res.status, 200);
+    res = await post('/metadata/apply-series', { applyToIds: [VOL1, VOL2], series: 'Newer Manga' });
+    assert.equal(res.status, 200);
+    assert.deepEqual([(await row(VOL1)).title, (await row(VOL2)).title], ['Newer Manga, Vol. 1', 'New Manga, Vol. 2: Romance Dawn']);
+
+    // The generated title was locked when written, and still follows the next rename.
+    await post('/metadata/apply-series', { applyToIds: [VOL1, VOL2], series: 'Newest Manga' });
+    assert.deepEqual([(await row(VOL1)).title, (await row(VOL2)).title], ['Newest Manga, Vol. 1', 'New Manga, Vol. 2: Romance Dawn']);
+  });
+
   test('a series save reports covers it could not download', async () => {
     const res = await post('/metadata/apply-series', { applyToIds: [VOL1, VOL2], coverUrl: 'http://example.invalid/cover.jpg', status: 'Ongoing' });
     assert.equal(res.status, 200);
@@ -246,6 +258,67 @@ describe('metadata edits are kept', () => {
     const stored = await row(EP1);
     assert.equal(stored.series, 'Renamed Show');
     assert.ok(JSON.parse(stored.locked_fields).includes('series'));
+  });
+
+  test('renaming a series in its editor renames the whole series, its extras and its settings', async () => {
+    const [A, B, HIDDEN, EXTRA, OTHER] = ['a', 'b', 'c', 'd', 'e'].map((c) => c.repeat(32));
+    await db.run("INSERT INTO libraries (id, name, path, type) VALUES ('tv2', 'TV 2', '/tmp/locks-tv2', 'shows')");
+    for (const [itemId, title, volume, extraType] of [[A, 'One', 1.001, null], [B, 'Two', 1.002, null], [HIDDEN, 'Three', 1.003, null], [EXTRA, 'Trailer', null, 'trailer']]) {
+      await db.run(
+        `INSERT INTO items (id, library_id, title, path, media_type, format, series, volume, extra_type)
+         VALUES (?, 'tv2', ?, ?, 'show', 'mkv', 'Shogun', ?, ?)`,
+        [itemId, title, `/tmp/locks-tv2/${itemId}.mkv`, volume, extraType]
+      );
+    }
+    // The same name in another library is a different show.
+    await db.run(`INSERT INTO items (id, library_id, title, path, media_type, format, series, volume)
+      VALUES (?, 'tv', 'Elsewhere', '/tmp/tv/elsewhere.mkv', 'show', 'mkv', 'Shogun', 1.001)`, [OTHER]);
+    await db.run("INSERT INTO item_visibility (item_id, user_id, hidden_by) VALUES (?, NULL, 'admin')", [HIDDEN]);
+    await db.run("INSERT INTO series_settings (id, library_id, series_name, reading_direction) VALUES ('ss1', 'tv2', 'Shogun', 'rtl')");
+    await db.run("INSERT INTO kids_titles (id, library_id, series) VALUES ('k1', 'tv2', 'Shogun')");
+    // Someone else hid the show, here and in every library.
+    await db.run("INSERT INTO users (id, username, password_hash, role) VALUES ('viewer-1', 'viewer-1', 'x', 'viewer')");
+    await db.run("INSERT INTO user_hidden_rules (id, user_id, kind, library_id, value) VALUES ('h1', 'viewer-1', 'series', 'tv2', 'shogun')");
+    await db.run("INSERT INTO user_hidden_rules (id, user_id, kind, library_id, value) VALUES ('h2', 'viewer-1', 'series', '', 'Shogun')");
+
+    const { series } = await get(`/items/series/Shogun?library=tv2`);
+    assert.deepEqual(series.volumes.map((v) => v.id).sort(), [A, B]);
+    const res = await post('/metadata/apply-series', { applyToIds: series.volumes.map((v) => v.id), series: 'Shōgun (2024)' });
+    assert.equal(res.status, 200, await res.clone().text());
+
+    for (const itemId of [A, B, HIDDEN, EXTRA]) {
+      const stored = await row(itemId);
+      assert.equal(stored.series, 'Shōgun (2024)', itemId);
+      assert.ok(JSON.parse(stored.locked_fields).includes('series'));
+    }
+    assert.equal((await row(OTHER)).series, 'Shogun');
+    assert.deepEqual(await db.all("SELECT series_name, reading_direction FROM series_settings WHERE library_id = 'tv2'"), [{ series_name: 'Shōgun (2024)', reading_direction: 'rtl' }]);
+    assert.deepEqual(await db.all("SELECT series FROM kids_titles WHERE library_id = 'tv2'"), [{ series: 'Shōgun (2024)' }]);
+    const rules = await db.all("SELECT library_id, value FROM user_hidden_rules WHERE user_id = 'viewer-1' AND kind = 'series' ORDER BY library_id");
+    assert.deepEqual(rules, [{ library_id: '', value: 'Shogun' }, { library_id: 'tv2', value: 'Shōgun (2024)' }]);
+  });
+
+  test('renaming some entries of a series leaves the rest and its settings alone', async () => {
+    const [A, B] = ['a', 'b'].map((c) => c.repeat(32));
+    const res = await post('/metadata/apply-series', { applyToIds: [A], series: 'Split Off' });
+    assert.equal(res.status, 200);
+    assert.deepEqual([(await row(A)).series, (await row(B)).series], ['Split Off', 'Shōgun (2024)']);
+    assert.equal((await db.get("SELECT COUNT(*) n FROM series_settings WHERE library_id = 'tv2' AND series_name = 'Shōgun (2024)'")).n, 1);
+    assert.equal((await db.get("SELECT COUNT(*) n FROM kids_titles WHERE library_id = 'tv2' AND series = 'Shōgun (2024)'")).n, 1);
+  });
+
+  test('a series save takes a bounded number of ids', async () => {
+    const res = await post('/metadata/apply-series', { applyToIds: Array.from({ length: 5001 }, (_, i) => String(i)), status: 'Ended' });
+    assert.equal(res.status, 400);
+  });
+
+  test('tidying titles leaves a locked release date empty', async () => {
+    await post(`/metadata/apply/${MOVIE}`, { title: 'Frame.Film.2019.1080p.BluRay', releaseDate: '', locks: { title: false } });
+    const res = await post('/metadata/admin/batch-clean-titles', { itemIds: [MOVIE] });
+    assert.equal((await res.json()).updatedCount, 1);
+    const stored = await row(MOVIE);
+    assert.deepEqual([stored.title, stored.release_date], ['Frame Film', null]);
+    await post(`/metadata/apply/${MOVIE}`, { locks: { releaseDate: false } });
   });
 
   test('tidying titles leaves a locked title alone', async () => {

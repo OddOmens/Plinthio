@@ -11,7 +11,6 @@
     "menuTitle": "Menu du compte ({name})",
     "menuLabel": "Menu du compte de {name}",
     "someone": "utilisateur",
-    "avatar": "Avatar",
     "expires": "Le compte expire le {date}",
     "expired": "Expiré",
     "hoursLeft": {

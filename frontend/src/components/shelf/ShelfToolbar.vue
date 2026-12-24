@@ -16,15 +16,15 @@
           @click="group = mode.id"
           :aria-pressed="String(group === mode.id)"
           :class="[
-            'h-9 min-h-[36px] px-2 sm:px-3.5 rounded-lg text-xs font-medium transition-all flex items-center justify-center gap-1.5 whitespace-nowrap flex-1 sm:flex-none min-w-0 active:scale-95',
+            'h-9 min-h-[36px] px-2 sm:px-3.5 rounded-lg text-xs font-medium transition-all flex items-center justify-center gap-1.5 whitespace-nowrap flex-1 sm:flex-none active:scale-95',
             group === mode.id
               ? 'bg-background text-foreground shadow-sm font-semibold'
               : 'text-muted-foreground hover:text-foreground hover:bg-background/50'
           ]"
         >
-          <!-- On a phone only the chosen mode keeps its icon, to leave room for labels. -->
-          <component :is="mode.icon" class="w-3.5 h-3.5 flex-shrink-0" :class="group === mode.id ? '' : 'hidden sm:block'" />
-          <span class="sm:hidden truncate">{{ mode.short }}</span>
+          <!-- No icons on a phone, so every short name fits whole; a row that still doesn't scrolls. -->
+          <component :is="mode.icon" class="w-3.5 h-3.5 flex-shrink-0 hidden sm:block" />
+          <span class="sm:hidden">{{ mode.short }}</span>
           <span class="hidden sm:inline">{{ mode.label }}</span>
         </button>
       </div>
@@ -81,7 +81,7 @@
             :value="sort"
             :aria-label="$t('shelf.sort.label')"
             :title="$t('shelf.sort.label')"
-            class="field h-10 sm:h-9 flex-1 sm:flex-none sm:w-44 font-medium"
+            class="field h-10 sm:h-9 flex-1 sm:flex-none sm:w-auto sm:min-w-[11rem] sm:max-w-[15rem] font-medium"
             @change="setSort($event.target.value)"
           >
             <option v-for="option in sortOptions" :key="option.id" :value="option.id">{{ option.label }}</option>
@@ -163,7 +163,7 @@
         :label="$t('shelf.view.label')"
         :button-label="$t('shelf.view.label')"
         button-class="btn btn-secondary btn-icon h-10 w-10 sm:h-9 sm:w-9"
-        panel-class="w-80"
+        panel-class="w-96"
         class="ml-auto"
       >
         <template #button>
@@ -180,7 +180,7 @@
             <label v-for="option in styleOptions" :key="option.id" :class="tileClass(cardStyle === option.id, cardStyleLocked)">
               <input v-model="cardStyle" type="radio" name="shelf-card-style" :value="option.id" class="sr-only" />
               <component :is="option.icon" class="w-4 h-4" />
-              <span class="truncate max-w-full">{{ option.label }}</span>
+              <span class="max-w-full text-center leading-tight break-words">{{ option.label }}</span>
             </label>
           </div>
         </fieldset>
@@ -197,7 +197,7 @@
                 @change="themeStore.setPosterSize(option.id)"
               />
               <component :is="option.icon" class="w-4 h-4" />
-              <span class="truncate max-w-full">{{ option.label }}</span>
+              <span class="max-w-full text-center leading-tight break-words">{{ option.label }}</span>
             </label>
           </div>
           <p class="field-hint">{{ $t('shelf.view.thisDevice') }}</p>

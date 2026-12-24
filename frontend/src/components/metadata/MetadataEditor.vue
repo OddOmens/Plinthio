@@ -192,17 +192,17 @@
         </div>
 
         <footer class="flex items-center gap-2 px-4 sm:px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] border-t border-border bg-card flex-shrink-0">
-          <p class="flex-1 min-w-0 text-xs flex items-center gap-1.5 truncate" role="status">
+          <p class="flex-1 min-w-0 text-xs leading-snug flex items-center gap-1.5" role="status">
             <template v-if="saveState === 'saving'">
-              <Loader2 class="w-3.5 h-3.5 animate-spin text-muted-foreground" />
-              <span class="text-muted-foreground">{{ $t('common.saving') }}</span>
+              <Loader2 class="w-3.5 h-3.5 animate-spin text-muted-foreground flex-shrink-0" />
+              <span class="min-w-0 break-words text-muted-foreground">{{ $t('common.saving') }}</span>
             </template>
             <template v-else-if="saveState === 'saved' && !changeCount">
-              <CheckCircle2 class="w-3.5 h-3.5 text-emerald-500" />
-              <span class="text-foreground font-medium">{{ $t('editor.saved') }}</span>
+              <CheckCircle2 class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0" />
+              <span class="min-w-0 break-words text-foreground font-medium">{{ $t('editor.saved') }}</span>
             </template>
-            <span v-else-if="changeCount" class="text-foreground font-medium">{{ $t('editor.changes', { count: changeCount }) }}</span>
-            <span v-else class="text-muted-foreground">{{ $t('editor.noChanges') }}</span>
+            <span v-else-if="changeCount" class="min-w-0 break-words text-foreground font-medium">{{ $t('editor.changes', { count: changeCount }) }}</span>
+            <span v-else class="min-w-0 break-words text-muted-foreground">{{ $t('editor.noChanges') }}</span>
           </p>
           <button type="button" class="btn btn-ghost" @click="requestClose">{{ changeCount ? $t('common.cancel') : $t('common.done') }}</button>
           <button type="button" class="btn btn-primary min-w-[5.5rem]" :disabled="!canSave" @click="save">

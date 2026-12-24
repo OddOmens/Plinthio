@@ -81,7 +81,7 @@
     "label": "Orden",
     "title": "Título",
     "added": "Fecha de adición",
-    "recent": "Abiertos recientemente",
+    "recent": "Recientes",
     "release": "Fecha de estreno",
     "ascending": "Ascendente",
     "descending": "Descendente"
@@ -105,7 +105,7 @@
     },
     "sizes": {
       "compact": "Compacto",
-      "default": "Predeterminado",
+      "default": "Normal",
       "large": "Grande"
     }
   },

@@ -114,20 +114,39 @@ export async function coverJpeg(buffer) {
     .toBuffer();
 }
 
-// Written beside the cover and renamed over it, so nobody reads half a file.
-export function writeCoverFile(itemId, jpeg) {
-  const coverFilename = `${itemId}.jpg`;
-  const fullPath = path.join(config.coversDir, coverFilename);
-  const tempPath = `${fullPath}.${process.pid}.${Date.now()}.tmp`;
+let stageSequence = 0;
+
+// Written beside the cover and renamed over it later, so nobody reads half a file and a save
+// that's refused in the end can drop it without touching the cover in use.
+export function stageCoverFile(itemId, jpeg) {
+  const filename = `${itemId}.jpg`;
+  const tempPath = `${path.join(config.coversDir, filename)}.${process.pid}.${++stageSequence}.tmp`;
   try {
     fs.writeFileSync(tempPath, jpeg);
-    fs.renameSync(tempPath, fullPath);
   } catch (err) {
-    try { fs.unlinkSync(tempPath); } catch (e) { /* never written */ }
+    discardCoverFile({ tempPath });
     throw err;
   }
-  clearCoverCaches(itemId);
-  return coverFilename;
+  return { itemId, filename, tempPath };
+}
+
+export function commitCoverFile(staged) {
+  try {
+    fs.renameSync(staged.tempPath, path.join(config.coversDir, staged.filename));
+  } catch (err) {
+    discardCoverFile(staged);
+    throw err;
+  }
+  clearCoverCaches(staged.itemId);
+  return staged.filename;
+}
+
+export function discardCoverFile(staged) {
+  if (staged?.tempPath) fs.rmSync(staged.tempPath, { force: true });
+}
+
+export function writeCoverFile(itemId, jpeg) {
+  return commitCoverFile(stageCoverFile(itemId, jpeg));
 }
 
 export async function saveCoverJpeg(buffer, itemId) {

@@ -141,7 +141,7 @@ const props = defineProps({
   // { name, author, mediaType, libraryId, volumes: [ ...items ] } — any media type
   series: { type: Object, required: true },
   removable: { type: Boolean, default: false },
-  // composables/useShelfCardStyle CARD_STYLES.
+  // One of CARD_STYLES (constants/appearance.js).
   variant: { type: String, default: 'detailed' },
   // Off inside a one-type shelf, where every card would say the same thing.
   showType: { type: Boolean, default: true }

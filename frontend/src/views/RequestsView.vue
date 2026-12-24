@@ -10,7 +10,6 @@
         </div>
       </div>
 
-      <!-- New request -->
       <section class="border border-border rounded-2xl bg-card p-4 flex flex-col gap-3">
         <h2 class="text-sm font-semibold text-foreground flex items-center gap-2">
           <Send class="w-4 h-4 text-primary" />
@@ -37,7 +36,6 @@
         </ExternalTitleSearch>
       </section>
 
-      <!-- Mine / review queue -->
       <div class="flex flex-col gap-3">
         <div class="flex items-center gap-2 flex-wrap">
           <div class="flex gap-1 p-1 rounded-xl bg-secondary">
@@ -155,7 +153,6 @@
                 </button>
               </p>
 
-              <!-- Review actions -->
               <div v-if="scope === 'all'" class="flex flex-col gap-2 mt-1">
                 <input
                   v-model="responseNotes[req.id]"

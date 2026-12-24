@@ -59,7 +59,7 @@
       <!-- Text sample ("Aa") at the size the option stands for. -->
       <span v-else-if="opt.sample" aria-hidden="true" class="w-7 h-5 flex items-center justify-center font-semibold text-muted-foreground flex-shrink-0 leading-none" :class="opt.sample" :style="opt.fontFamily ? { fontFamily: opt.fontFamily } : null">Aa</span>
 
-      <div class="min-w-0">
+      <div class="min-w-0" :class="swatches ? 'w-full' : ''">
         <span class="text-xs text-foreground block break-words" :class="swatches ? '' : 'font-semibold'">{{ opt.label }}</span>
         <span v-if="opt.desc && !swatches" class="text-[12px] text-muted-foreground">{{ opt.desc }}</span>
       </div>
@@ -71,7 +71,7 @@
 import { computed } from 'vue';
 
 // Narrowest a tile may get before the row drops a column, in rem so it grows with the text.
-const TILE_MIN = { swatch: 4.5, short: 6, wide: 12 };
+const TILE_MIN = { swatch: 6.75, short: 6, wide: 12 };
 
 const props = defineProps({
   // [{ id, label, desc?, swatch?, surface?, diagram?, icon?, sample?, fontFamily? }]

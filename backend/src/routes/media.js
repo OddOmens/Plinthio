@@ -7,7 +7,7 @@ import { config } from '../config/env.js';
 import { authenticateToken } from '../middleware/auth.js';
 import { getMangaPagesList, extractMangaPage } from '../services/archive.js';
 import { pickPageWidth, resizedMangaPage } from '../services/pageImages.js';
-import { getThumbnailPath, getOrCreateThumbnail, THUMB_WIDTHS, coverPathCache, invalidateCoverCache } from '../services/thumbnails.js';
+import { getThumbnailPath, getOrCreateThumbnail, THUMB_WIDTHS, coverPathCache } from '../services/thumbnails.js';
 import { isItemHiddenForUser } from '../services/visibility.js';
 import { escapeXml } from '../utils/xml.js';
 import { sendRangedFile, streamFile, SEND_OPTS } from '../utils/fileStream.js';
@@ -19,9 +19,6 @@ import { requireLibraryFile } from '../utils/libraryPath.js';
 import { joinedFileFor } from '../services/joinedAudio.js';
 import { ensureEpub, CONVERTIBLE_FORMATS } from '../services/ebookFormats.js';
 import { VIDEO_MEDIA_TYPES } from '../config/mediaTypes.js';
-
-// Older code imports it from here.
-export { invalidateCoverCache };
 
 // Reading a book/comic/audiobook file: a disconnected drive or unreadable file is P302/P301,
 // anything else the generic P000.

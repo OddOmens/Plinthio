@@ -64,7 +64,7 @@
       "allLibraries": "すべてのライブラリ",
       "allMediaTypes": "すべてのメディアの種類",
       "needsCleanup": "整理が必要",
-      "searchPlaceholder": "タイトルまたはファイル名で絞り込み…",
+      "searchPlaceholder": "タイトル・ファイル名で絞り込み",
       "ignored": "無視中（{count}）",
       "label": "表示"
     },

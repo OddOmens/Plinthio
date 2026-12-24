@@ -249,7 +249,7 @@
       "desc": "La copertina con il titolo sotto."
     },
     "detailed": {
-      "label": "Dettagliata",
+      "label": "Dettagli",
       "desc": "Copertina, titolo, autore, durata e avanzamento su una scheda."
     },
     "list": {

@@ -31,7 +31,7 @@
             <option value="edited">{{ $t('metadata.manager.sort.edited') }}</option>
           </select>
         </template>
-        <div class="relative flex-1 min-w-[12rem]">
+        <div class="relative basis-full sm:basis-auto sm:flex-1 sm:min-w-[12rem]">
           <Search class="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
           <input
             v-model="searchQuery"

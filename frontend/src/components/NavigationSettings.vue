@@ -17,7 +17,10 @@
       class="mb-4 rounded-lg border border-border bg-muted/40 px-3 py-2.5 text-xs text-muted-foreground flex items-start gap-2"
     >
       <Lock class="w-3.5 h-3.5 mt-px flex-shrink-0" aria-hidden="true" />
-      <span><span class="font-semibold text-foreground">{{ $t('navigation.settings.lockedTitle') }}.</span> {{ $t('navigation.settings.locked') }}</span>
+      <div class="min-w-0">
+        <p class="font-semibold text-foreground">{{ $t('navigation.settings.lockedTitle') }}</p>
+        <p class="mt-0.5">{{ $t('navigation.settings.locked') }}</p>
+      </div>
     </div>
 
     <div class="flex flex-col gap-5" :class="ready ? '' : 'opacity-60 pointer-events-none'" :aria-busy="!ready">
@@ -64,7 +67,8 @@
       <fieldset class="min-w-0">
         <legend class="text-xs font-semibold text-foreground">{{ $t('navigation.settings.topbarTitle') }}</legend>
         <p class="text-[12px] text-muted-foreground mt-0.5 mb-2">{{ $t('navigation.settings.topbarDesc') }}</p>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <!-- Columns no narrower than the longest tab name, so each stays whole on one line. -->
+        <div class="grid grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-2">
           <label
             v-for="tab in TOPBAR_TAB_ITEMS"
             :key="tab.id"
@@ -76,13 +80,13 @@
           >
             <input
               type="checkbox"
-              class="rounded border-border accent-primary focus:ring-ring"
+              class="flex-shrink-0 rounded border-border accent-primary focus:ring-ring"
               :checked="!layout.topbar.hidden.includes(tab.id)"
               :disabled="locked"
               @change="showTab(tab.id, $event.target.checked)"
             />
             <component :is="tab.icon" class="w-4 h-4 text-muted-foreground flex-shrink-0" aria-hidden="true" />
-            <span class="truncate">{{ tab.label }}</span>
+            <span class="whitespace-nowrap">{{ tab.label }}</span>
           </label>
         </div>
       </fieldset>

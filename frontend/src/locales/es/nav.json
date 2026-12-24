@@ -11,7 +11,6 @@
     "menuTitle": "Menú de la cuenta ({name})",
     "menuLabel": "Menú de la cuenta de {name}",
     "someone": "usuario",
-    "avatar": "Avatar",
     "expires": "La cuenta caduca: {date}",
     "expired": "Caducada",
     "hoursLeft": {

@@ -26,7 +26,7 @@ export function sourceLabel(source) {
 
 // A book is found by title and author: a title alone brings up every summary and study
 // guide of it first.
-export function defaultQuery(item, { many = false } = {}) {
+function defaultQuery(item, { many = false } = {}) {
   if (!item) return '';
   if ((item.media_type === 'book' || item.media_type === 'audiobook') && !many && item.title) {
     const author = item.author && item.author !== 'Unknown Author' ? item.author.split(',')[0].trim() : '';

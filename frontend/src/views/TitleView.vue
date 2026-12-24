@@ -160,9 +160,12 @@
                   <Book v-else-if="!smartCtaState.isFinished" class="w-4 h-4 group-hover:scale-110 transition-transform" />
                   <BookOpen v-else class="w-4 h-4 group-hover:scale-110 transition-transform" />
                   <span class="whitespace-nowrap">{{ smartCtaState.label }}</span>
-                  <!-- On a phone the detail truncates rather than wrapping the button. -->
-                  <span v-if="smartCtaState.subLabel" class="min-w-0 truncate text-xs font-normal opacity-80 tabular-nums">
-                    · {{ smartCtaState.subLabel }}
+                  <!-- Only an entry's own title may clip; numbered labels and the position stay whole. -->
+                  <span v-if="smartCtaState.which || smartCtaState.position" class="min-w-0 flex items-center gap-1 text-xs font-normal opacity-80 tabular-nums">
+                    <span>·</span>
+                    <span v-if="smartCtaState.which" :class="smartCtaState.whichIsTitle ? 'min-w-0 truncate' : 'whitespace-nowrap'">{{ smartCtaState.which }}</span>
+                    <span v-if="smartCtaState.which && smartCtaState.position">·</span>
+                    <span v-if="smartCtaState.position" class="whitespace-nowrap">{{ smartCtaState.position }}</span>
                   </span>
                 </button>
 
@@ -193,7 +196,7 @@
                   </button>
                   <template v-if="showActionMenu">
                     <div class="fixed inset-0 z-40" @click="showActionMenu = false" />
-                    <div role="menu" class="absolute right-0 top-full mt-2 z-50 w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-border bg-card shadow-2xl py-1.5 text-left">
+                    <div role="menu" class="absolute right-0 top-full mt-2 z-50 w-max min-w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-border bg-card shadow-2xl py-1.5 text-left">
                       <button
                         v-for="action in phoneMenuActions"
                         :key="action.key"
@@ -203,7 +206,7 @@
                         class="w-full h-11 px-3.5 flex items-center gap-3 text-sm font-medium text-foreground hover:bg-muted/70 disabled:opacity-50 transition"
                       >
                         <component :is="action.icon" class="w-4 h-4 flex-shrink-0" :class="[action.iconClass, action.spin ? 'animate-spin' : '']" />
-                        <span class="truncate">{{ action.label }}</span>
+                        <span class="whitespace-nowrap">{{ action.label }}</span>
                       </button>
                     </div>
                   </template>
@@ -543,13 +546,13 @@
               <button
                 type="button"
                 @click="showFilterSheet = true"
-                class="sm:hidden h-9 min-w-0 flex-1 px-3 rounded-lg bg-card hover:bg-muted text-foreground border border-border text-xs font-medium transition flex items-center gap-1.5 active:scale-95"
+                class="sm:hidden h-9 flex-shrink-0 px-3 rounded-lg bg-card hover:bg-muted text-foreground border border-border text-xs font-medium transition flex items-center gap-1.5 active:scale-95"
                 :class="activeFilterTab !== 'all' ? '!border-primary/60 bg-primary/5' : ''"
                 aria-haspopup="dialog"
                 :aria-label="$t('title.filter.label', { label: activeFilterLabel })"
               >
                 <ListFilter class="w-3.5 h-3.5 flex-shrink-0 text-muted-foreground" />
-                <span class="truncate">{{ activeFilterLabel }}</span>
+                <span class="whitespace-nowrap">{{ activeFilterLabel }}</span>
                 <span class="font-mono text-[11px] opacity-75 flex-shrink-0">({{ activeFilterCount }})</span>
                 <ChevronDown class="w-3.5 h-3.5 ml-auto flex-shrink-0 text-muted-foreground" />
               </button>
@@ -725,7 +728,7 @@
                   >
                     <Book v-if="!vol.is_finished && !hasStarted(vol)" class="w-3.5 h-3.5 flex-shrink-0" />
                     <BookOpen v-else class="w-3.5 h-3.5 flex-shrink-0" />
-                    <span class="truncate">{{ vol.is_finished ? $t('title.volume.again') : (hasStarted(vol) ? $t('common.resume') : vocab.verb) }}</span>
+                    <span class="whitespace-nowrap">{{ vol.is_finished ? $t('title.volume.again') : (hasStarted(vol) ? $t('common.resume') : vocab.verb) }}</span>
                   </button>
                   <button
                     @click="openVolumeSheet(vol)"
@@ -1264,7 +1267,7 @@ const VideoPlayer = defineAsyncComponent(() => import('../components/VideoPlayer
 // as a user gesture, or browsers mute it.
 import IntroSequence from '../components/IntroSequence.vue';
 import { usePlayerStore } from '../stores/player';
-import { vocabFor, entryLabel, isTimeBased, isVideo, isListen, realCreator } from '../utils/mediaVocab';
+import { vocabFor, entryLabel, isTimeBased, isVideo, isListen, realCreator, seasonEpisode } from '../utils/mediaVocab';
 import { downloadKind } from '../stores/downloads';
 const BookmarksModal = defineAsyncComponent(() => import('../components/BookmarksModal.vue'));
 const MetadataSearchModal = defineAsyncComponent(() => import('../components/MetadataSearchModal.vue'));
@@ -1458,23 +1461,27 @@ const filteredVolumes = computed(() => {
 
 const smartCtaState = computed(() => {
   if (!series.value || !series.value.nextVolume) {
-    return { label: typed('start'), subLabel: '', isResume: false, isFinished: false };
+    return { label: typed('start'), which: '', position: '', isResume: false, isFinished: false };
   }
   const next = series.value.nextVolume;
   // A single title needs no "Vol 1" — the page is already about it.
   const which = series.value.volumeCount > 1 ? entryLabel(next) : '';
+  // Unnumbered entries are labelled by their own title.
+  const whichIsTitle = next.volume == null;
 
   if (!next.is_finished && hasStarted(next)) {
     return {
       label: typed('continue'),
-      subLabel: [which, positionLabel(next, true)].filter(Boolean).join(' · '),
+      which,
+      whichIsTitle,
+      position: positionLabel(next, true),
       isResume: true,
       isFinished: false
     };
   } else if (coveredCount.value === series.value.volumeCount && series.value.volumeCount > 0) {
-    return { label: typed('again'), subLabel: which, isResume: false, isFinished: true };
+    return { label: typed('again'), which, whichIsTitle, position: '', isResume: false, isFinished: true };
   }
-  return { label: typed('start'), subLabel: which, isResume: false, isFinished: false };
+  return { label: typed('start'), which, whichIsTitle, position: '', isResume: false, isFinished: false };
 });
 
 const downloads = useDownloadsStore();
@@ -2019,13 +2026,10 @@ const infoRows = computed(() => {
   return rows;
 });
 
-// Episodes store season + episode/1000 in `volume` (see the scanner), so S02E05 is 2.005.
 // Season 0 is specials. An episode with no number goes under "Other".
 function getSeasonEpisode(item) {
   if (item?.volume == null) return { season: null, episode: null };
-  const v = Number(item.volume);
-  const season = Math.floor(v);
-  const episode = Math.round((v - season) * 1000);
+  const { season, episode } = seasonEpisode(item.volume);
   return { season, episode: episode > 0 ? episode : null };
 }
 

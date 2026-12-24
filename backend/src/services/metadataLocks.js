@@ -13,6 +13,12 @@ const REQUEST_NAMES = { releaseDate: 'release_date', ageRating: 'age_rating', co
 // items.metadata_updated_at, to the millisecond so two saves in one second still differ.
 export const METADATA_STAMP = "strftime('%Y-%m-%d %H:%M:%f', 'now')";
 
+// The newest metadata_updated_at of a set of rows (a series), or null. A series editor sends it
+// back as expectedUpdatedAt and a series P407 answers with it, so both must come from here.
+export function newestMetadataStamp(rows) {
+  return rows.reduce((max, row) => ((row.metadata_updated_at || '') > max ? row.metadata_updated_at : max), '') || null;
+}
+
 export function lockFieldName(name) {
   const field = REQUEST_NAMES[name] || name;
   return LOCKABLE.has(field) ? field : null;
@@ -87,7 +93,8 @@ export function addLockSql(field) {
 export function coverProtected(item) {
   return item?.cover_source === 'upload' || isLocked(item, 'cover');
 }
-export const COVER_PROTECTED_SQL = `(cover_source = 'upload' OR ${lockedSql('cover')})`;
+// COALESCE keeps it true or false, never NULL, so NOT of it works in a WHERE.
+export const COVER_PROTECTED_SQL = `(COALESCE(cover_source, '') = 'upload' OR ${lockedSql('cover')})`;
 
 // Read fresh, for writers that decide after a slow download.
 export async function coverProtectedNow(db, itemId) {

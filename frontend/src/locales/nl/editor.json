@@ -142,10 +142,10 @@
     "other": "{count} titels bewerken"
   },
   "changes": {
-    "one": "{count} niet-opgeslagen wijziging",
-    "other": "{count} niet-opgeslagen wijzigingen"
+    "one": "{count} wijziging",
+    "other": "{count} wijzigingen"
   },
-  "noChanges": "Geen niet-opgeslagen wijzigingen",
+  "noChanges": "Geen wijzigingen",
   "saved": "Opgeslagen",
   "saveFailed": "Opslaan mislukt."
 }

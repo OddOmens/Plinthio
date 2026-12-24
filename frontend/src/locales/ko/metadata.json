@@ -64,7 +64,7 @@
       "allLibraries": "모든 라이브러리",
       "allMediaTypes": "모든 미디어 유형",
       "needsCleanup": "정리 필요",
-      "searchPlaceholder": "제목이나 파일 이름으로 필터…",
+      "searchPlaceholder": "제목·파일명으로 필터",
       "ignored": "무시함({count})",
       "label": "보기"
     },

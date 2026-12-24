@@ -45,7 +45,7 @@
           <label class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer">
             <input type="checkbox" class="w-4 h-4 rounded border-border text-primary flex-shrink-0" :checked="!hidden.has(id)" @change="toggle(id)" />
             <span class="min-w-0">
-              <span class="block text-sm text-foreground truncate" :class="hidden.has(id) ? 'text-muted-foreground line-through' : ''">{{ $t(`recap.modules.${id}`) }}</span>
+              <span class="block text-sm text-foreground whitespace-nowrap" :class="hidden.has(id) ? 'text-muted-foreground line-through' : ''">{{ $t(`recap.modules.${id}`) }}</span>
               <span v-if="!applies(id)" class="block text-[11px] text-muted-foreground">{{ $t('recap.board.notNow') }}</span>
             </span>
           </label>

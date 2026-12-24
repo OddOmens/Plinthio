@@ -51,8 +51,8 @@
                     <component :is="item.icon" class="w-4 h-4" :class="shownId === item.id ? 'md:text-primary' : ''" />
                   </span>
                   <span class="flex-1 min-w-0">
-                    <span class="block text-sm md:text-xs font-medium text-foreground md:text-current truncate" :class="shownId === item.id ? 'md:font-semibold' : ''">{{ item.label }}</span>
-                    <span v-if="item.desc" class="block text-[12px] md:text-[11px] md:leading-snug font-normal text-muted-foreground truncate md:whitespace-normal md:line-clamp-2">{{ item.desc }}</span>
+                    <span class="block text-sm md:text-xs md:leading-snug font-medium text-foreground md:text-current break-words" :class="shownId === item.id ? 'md:font-semibold' : ''">{{ item.label }}</span>
+                    <span v-if="item.desc" class="block text-[12px] md:text-[11px] md:leading-snug font-normal text-muted-foreground break-words">{{ item.desc }}</span>
                   </span>
                   <span v-if="item.badge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-primary/15 text-primary flex-shrink-0">{{ item.badge }}</span>
                   <ChevronRight class="w-4 h-4 text-muted-foreground md:hidden flex-shrink-0" />

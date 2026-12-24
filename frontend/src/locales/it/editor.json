@@ -142,8 +142,8 @@
     "other": "Modifica di {count} titoli"
   },
   "changes": {
-    "one": "{count} modifica non salvata",
-    "other": "{count} modifiche non salvate"
+    "one": "{count} modifica",
+    "other": "{count} modifiche"
   },
   "noChanges": "Nessuna modifica da salvare",
   "saved": "Salvato",

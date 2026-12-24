@@ -11,6 +11,7 @@ import { clearCoverCaches } from './thumbnails.js';
 import { fetchVideoArtwork, isVideoArtworkAvailable } from './artwork.js';
 import sharp from 'sharp';
 import { extractVideoFrameCover, FRAME_LEGACY_WIDTH } from './videoFrame.js';
+import { placeCover } from './coverFile.js';
 import { backfillMovieCredits } from './credits.js';
 import { markArrivedRequests } from './requestAutomation.js';
 import { findCoverInFolder, looksLikeImage } from '../utils/imageFile.js';
@@ -25,7 +26,7 @@ import { VIDEO_EXTS } from './subtitles.js';
 import { fileProviderIds, hasProviderIdTag, stripProviderIdTags } from './providerIds.js';
 import { VIDEO_MEDIA_TYPES } from '../config/mediaTypes.js';
 import { AUDIO_EXTS, COMIC_EXTS as MANGA_EXTS, BOOK_EXTS } from '../utils/extensions.js';
-import { coverProtected, isLocked, lockedSql, unlessLocked, METADATA_STAMP } from './metadataLocks.js';
+import { coverProtected, isLocked, lockedSql, unlessLocked, METADATA_STAMP, COVER_PROTECTED_SQL } from './metadataLocks.js';
 
 // Per-library lock so the same library isn't walked twice at once (double inserts, prune races).
 const scanningLibraryIds = new Set();
@@ -143,10 +144,15 @@ export async function scanLibrary(libraryId) {
 
     // A file that replaced a gone one under a new name and size (an upgrade by a download
     // manager) takes over its row, so edits, art and history stay. Only when exactly one gone
-    // row is the same title: an episode with the same series and number, or a film with the
-    // same provider id. Ids both sides know must agree.
+    // row is the same title: an episode with the same number and series (or, for a series a
+    // person renamed, the same show folder), or a film with the same provider id. Ids both
+    // sides know must agree.
     const goneRows = dbItemsBefore.filter((i) => !discoveredPathSet.has(i.path) && !i.extra_type);
-    const upgradedMatch = (mediaType, meta, onDisk) => {
+    const showFolder = (p) => {
+      const [top, ...rest] = path.relative(library.path, p).split(path.sep);
+      return rest.length && top && top !== '..' ? top : null;
+    };
+    const upgradedMatch = (mediaType, meta, onDisk, filePath) => {
       if (!VIDEO_MEDIA_TYPES.includes(mediaType)) return null;
       const ids = onDisk?.ids() || null;
       const idsAgree = (c) => !ids || ['tmdb', 'imdb', 'tvdb'].every((kind) =>
@@ -158,7 +164,10 @@ export async function scanLibrary(libraryId) {
       } else {
         if (!meta.series || meta.volume == null) return null;
         const key = seriesKey(meta.series);
-        same = (c) => c.volume === meta.volume && !!c.series && seriesKey(c.series) === key;
+        const folder = showFolder(filePath);
+        same = (c) => c.volume === meta.volume && !!c.series && (
+          seriesKey(c.series) === key || (!!folder && isLocked(c, 'series') && showFolder(c.path) === folder)
+        );
       }
       const found = goneRows.filter((c) => !claimedOrphanIds.has(c.id) && c.media_type === mediaType && same(c) && idsAgree(c));
       return found.length === 1 ? found[0] : null;
@@ -242,6 +251,8 @@ export async function scanLibrary(libraryId) {
       // A changed file is read again, but art a person uploaded or locked stays.
       const current = existing ? await db.get('SELECT cover_path, cover_source, locked_fields FROM items WHERE id = ?', [itemId]) : null;
       const writeCover = !(current && keepsCover(current));
+      // Asked again right before art is stored, since reading the file can take minutes.
+      const keep = existing ? () => keepsCoverNow(db, itemId) : null;
 
       // Refuse playlists/scripts disguised as media (ffmpeg would open whatever they list).
       // Only text-looking files are probed, since real media is binary.
@@ -256,10 +267,10 @@ export async function scanLibrary(libraryId) {
 
       if (AUDIO_EXTS.has(ext) && library.type === 'podcasts') {
         mediaType = 'podcast';
-        meta = await podcastEpisodeMeta(db, library, filePath, await extractAudiobookMetadata(filePath, itemId, { writeCover }));
+        meta = await podcastEpisodeMeta(db, library, filePath, await extractAudiobookMetadata(filePath, itemId, { writeCover, keep }));
       } else if (AUDIO_EXTS.has(ext)) {
         mediaType = 'audiobook';
-        meta = await extractAudiobookMetadata(filePath, itemId, { writeCover });
+        meta = await extractAudiobookMetadata(filePath, itemId, { writeCover, keep });
         if (group) {
           // Named for the book (the parts' shared album, else their folder), not "Part 1".
           meta.title = group.album || path.basename(path.dirname(filePath));
@@ -269,15 +280,15 @@ export async function scanLibrary(libraryId) {
         }
       } else if (MANGA_EXTS.has(ext)) {
         mediaType = 'manga';
-        meta = await extractMangaMetadata(filePath, itemId, { writeCover });
+        meta = await extractMangaMetadata(filePath, itemId, { writeCover, keep });
       } else if (BOOK_EXTS.has(ext)) {
         mediaType = 'book';
-        meta = await extractBookMetadata(filePath, itemId, { writeCover });
+        meta = await extractBookMetadata(filePath, itemId, { writeCover, keep });
       } else if (VIDEO_EXTS.has(ext)) {
         if (library.type === 'shows') mediaType = 'show';
         else if (library.type === 'anime') mediaType = 'anime';
         else mediaType = 'movie';
-        meta = await extractVideoMetadata(filePath, itemId, mediaType, { writeCover });
+        meta = await extractVideoMetadata(filePath, itemId, mediaType, { writeCover, keep });
       }
 
       if (!meta) continue;
@@ -295,7 +306,7 @@ export async function scanLibrary(libraryId) {
           mediaType,
           year: parsedFile.year,
           tmdbId: onDisk?.ids().tmdb,
-          keep: existing ? () => keepsCoverNow(db, itemId) : null
+          keep
         });
         if (meta.coverPath) coverSource = 'tmdb';
       }
@@ -303,7 +314,7 @@ export async function scanLibrary(libraryId) {
       const format = group ? group.joined.ext : ext.replace('.', '');
 
       if (!existing) {
-        const back = offloadedMatch(mediaType, meta) || (!extras.has(filePath) && upgradedMatch(mediaType, meta, onDisk));
+        const back = offloadedMatch(mediaType, meta) || (!extras.has(filePath) && upgradedMatch(mediaType, meta, onDisk, filePath));
         if (back) {
           itemId = back.id;
           existing = back;
@@ -319,6 +330,7 @@ export async function scanLibrary(libraryId) {
       }
 
       if (existing) {
+        const replacingProtected = coverProtected(current || existing);
         await db.run(
           `UPDATE items SET
             ${unlessLocked('title', '?')}, ${unlessLocked('author', '?')},
@@ -327,8 +339,10 @@ export async function scanLibrary(libraryId) {
             series = CASE WHEN ${lockedSql('series')} OR (media_type IN ('movie', 'book') AND ? IS NULL) THEN series ELSE ? END,
             volume = CASE WHEN ${lockedSql('volume')} OR (media_type = 'book' AND ? IS NULL) THEN volume ELSE ? END,
             path = ?, missing_since = NULL,
-            -- A file with no art of its own keeps the cover it had.
-            cover_path = COALESCE(?, cover_path), cover_source = CASE WHEN ? IS NULL THEN cover_source ELSE ? END,
+            -- A file with no art of its own keeps the cover it had, and art uploaded while the
+            -- file was read stays (protected art whose file had gone is replaced on purpose).
+            cover_path = CASE WHEN ${COVER_PROTECTED_SQL} AND NOT ? THEN cover_path ELSE COALESCE(?, cover_path) END,
+            cover_source = CASE WHEN (${COVER_PROTECTED_SQL} AND NOT ?) OR ? IS NULL THEN cover_source ELSE ? END,
             ${meta.coverPath ? `metadata_updated_at = ${METADATA_STAMP},` : ''}
             -- A file for an offloaded title that had gone means it's back; one offloaded
             -- ahead of deleting its file (never gone) stays offloaded.
@@ -347,7 +361,9 @@ export async function scanLibrary(libraryId) {
             meta.volume,
             meta.volume,
             filePath,
+            replacingProtected ? 1 : 0,
             meta.coverPath,
+            replacingProtected ? 1 : 0,
             meta.coverPath,
             coverSource,
             isRename ? 1 : 0,
@@ -655,7 +671,12 @@ async function refreshBookMetadata(db, itemId, filePath) {
   if (!item) return;
   let meta;
   try {
-    meta = await extractBookMetadata(filePath, itemId, { writeCover: !item.cover_path });
+    // Reading a large PDF can take a while; art set meanwhile is kept.
+    const keep = async () => {
+      const now = await db.get('SELECT cover_path, cover_source, locked_fields FROM items WHERE id = ?', [itemId]);
+      return !now || !!now.cover_path || coverProtected(now);
+    };
+    meta = await extractBookMetadata(filePath, itemId, { writeCover: !item.cover_path && !coverProtected(item), keep });
   } catch (err) {
     logger.warn('scan', `Could not re-read book metadata for ${filePath}: ${err.message}`);
     return;
@@ -667,15 +688,23 @@ async function refreshBookMetadata(db, itemId, filePath) {
   const author = !locked('author') && (!item.author || item.author === 'Unknown Author') ? meta.author : item.author;
   const series = locked('series') ? item.series : item.series || meta.series || null;
   const volume = locked('volume') ? item.volume : item.volume ?? (series && series === meta.series ? meta.volume : null);
-  const coverPath = item.cover_path || meta.coverPath || null;
 
-  await db.run(
-    `UPDATE items SET title = ?, author = ?, series = ?, volume = ?, cover_path = ?, updated_at = CURRENT_TIMESTAMP
+  // Each field is only replaced while it's unlocked and still what was read before the file
+  // was, so an edit saved meanwhile stays.
+  const unchanged = (field, column = field) => `CASE WHEN ${lockedSql(field)} OR ${column} IS NOT ? THEN ${column} ELSE ? END`;
+  const result = await db.run(
+    `UPDATE items SET title = ${unchanged('title')}, author = ${unchanged('author')}, series = ${unchanged('series')},
+       volume = ${unchanged('volume')},
+       cover_path = CASE WHEN ${lockedSql('cover')} OR cover_path IS NOT NULL THEN cover_path ELSE ? END,
+       updated_at = CURRENT_TIMESTAMP
      WHERE id = ?`,
-    [title, author, series, volume, coverPath, itemId]
+    [item.title, title, item.author, author, item.series, series, item.volume, volume, meta.coverPath || null, itemId]
   );
   await saveBookFields(db, itemId, meta);
-  if (!item.cover_path && coverPath) clearCoverCaches(itemId);
+  if (meta.coverPath && result.changes) {
+    const now = await db.get('SELECT cover_path FROM items WHERE id = ?', [itemId]);
+    if (now?.cover_path === meta.coverPath) clearCoverCaches(itemId);
+  }
 }
 
 /**
@@ -767,11 +796,11 @@ async function backfillArtwork(db, library) {
     // 1. Folder art inside library roots (not for extras: that's the film's poster).
     let folderCover = item.extra_type ? null : findCoverInFolder(path.dirname(item.path));
     if (folderCover) folderCover = realPathInRoots(folderCover, await getLibraryRoots(), 'scan');
+    const keep = () => keepsCoverNow(db, item.id);
     if (folderCover) {
-      const coverFilename = `${item.id}.jpg`;
       try {
-        fs.copyFileSync(folderCover, path.join(config.coversDir, coverFilename));
-        coverPath = coverFilename;
+        coverPath = await placeCover(item.id, (tempPath) => fs.copyFileSync(folderCover, tempPath), keep);
+        if (!coverPath) continue;
         coverSource = 'folder';
       } catch (e) {
         // Unreadable: try the next source.
@@ -788,7 +817,7 @@ async function backfillArtwork(db, library) {
         mediaType: item.media_type,
         year: parsed.year,
         tmdbId: item.tmdb_id,
-        keep: () => keepsCoverNow(db, item.id)
+        keep
       });
       if (coverPath) coverSource = 'tmdb';
     }
@@ -797,16 +826,20 @@ async function backfillArtwork(db, library) {
     if (!coverPath && (!provisional || legacyFrame) && VIDEO_MEDIA_TYPES.includes(item.media_type)) {
       // Older rows may point outside library roots.
       const source = realPathInRoots(item.path, await getLibraryRoots(), 'scan');
-      coverPath = source ? await extractVideoFrameCover(source, item.id, item.duration) : null;
+      coverPath = source ? await extractVideoFrameCover(source, item.id, item.duration, { keep }) : null;
       if (coverPath) coverSource = 'frame';
     }
 
     if (!coverPath) continue;
 
-    await db.run(
-      `UPDATE items SET cover_path = ?, cover_source = ?, metadata_updated_at = ${METADATA_STAMP}, updated_at = CURRENT_TIMESTAMP WHERE id = ?`,
-      [coverPath, coverSource, item.id]
+    // Art uploaded in the moment since `keep` was asked stays; protected art whose file had
+    // gone is replaced on purpose.
+    const result = await db.run(
+      `UPDATE items SET cover_path = ?, cover_source = ?, metadata_updated_at = ${METADATA_STAMP}, updated_at = CURRENT_TIMESTAMP
+       WHERE id = ? AND (? OR NOT ${COVER_PROTECTED_SQL})`,
+      [coverPath, coverSource, item.id, coverProtected(item) ? 1 : 0]
     );
+    if (result.changes === 0) continue;
     clearCoverCaches(item.id);
     filled++;
   }

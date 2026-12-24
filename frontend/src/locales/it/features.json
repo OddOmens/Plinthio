@@ -176,7 +176,7 @@
     }
   },
   "sync": {
-    "title": "Sincronizzazione e cronologia",
+    "title": "Sync e cronologia",
     "description": "Invia libri a un Kobo, tieni aggiornato Hardcover, importa la tua cronologia da Goodreads o StoryGraph e fissa un obiettivo per l'anno."
   },
   "goal": {

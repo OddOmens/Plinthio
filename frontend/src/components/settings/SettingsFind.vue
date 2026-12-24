@@ -58,25 +58,25 @@
         role="option"
         :aria-selected="String(index === active)"
         :class="[
-          'flex items-center gap-3 px-3.5 py-2.5 md:px-2.5 md:py-2 md:rounded-lg cursor-pointer select-none transition',
+          'flex items-start gap-3 px-3.5 py-2.5 md:px-2.5 md:py-2 md:rounded-lg cursor-pointer select-none transition',
           index === active ? 'bg-muted' : 'hover:bg-muted/50'
         ]"
         @mousemove="active = index"
         @click="pick(entry)"
       >
-        <span class="w-8 h-8 md:w-6 md:h-6 rounded-lg md:rounded-md bg-muted flex items-center justify-center flex-shrink-0" :class="index === active ? 'md:bg-background' : ''">
+        <span class="w-8 h-8 md:w-6 md:h-6 rounded-lg md:rounded-md bg-muted flex items-center justify-center flex-shrink-0 md:mt-px" :class="index === active ? 'md:bg-background' : ''">
           <component :is="entry.icon" class="w-4 h-4 md:w-3.5 md:h-3.5 text-muted-foreground" />
         </span>
         <span class="min-w-0 flex-1">
-          <span class="block text-sm md:text-xs font-medium text-foreground truncate">{{ entry.title }}</span>
-          <span class="flex items-center gap-1 text-[12px] md:text-[11px] text-muted-foreground min-w-0">
+          <span class="block text-sm md:text-xs md:leading-snug font-medium text-foreground break-words">{{ entry.title }}</span>
+          <span class="flex flex-wrap items-center gap-x-1 text-[12px] md:text-[11px] md:leading-snug text-muted-foreground min-w-0">
             <template v-for="(part, i) in entry.crumb" :key="i">
               <ChevronRight v-if="i" class="w-3 h-3 flex-shrink-0" />
-              <span :class="['truncate', entry.elsewhere && i === 0 ? 'text-primary font-medium flex-shrink-0' : '']">{{ part }}</span>
+              <span :class="['min-w-0 break-words', entry.elsewhere && i === 0 ? 'text-primary font-medium whitespace-nowrap' : '']">{{ part }}</span>
             </template>
           </span>
         </span>
-        <ArrowUpRight v-if="entry.elsewhere" class="w-3.5 h-3.5 text-muted-foreground flex-shrink-0" />
+        <ArrowUpRight v-if="entry.elsewhere" class="w-3.5 h-3.5 mt-0.5 text-muted-foreground flex-shrink-0" />
       </li>
     </ul>
 
