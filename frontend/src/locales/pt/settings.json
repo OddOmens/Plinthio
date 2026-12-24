@@ -38,6 +38,14 @@
       "signInFailed": "{user} não conseguiu entrar",
       "viewed": "{user} viu {title}",
       "viewing": "{user} está vendo {title}"
+    },
+    "reasons": {
+      "wrongPassword": "Senha incorreta",
+      "unknownUser": "Usuário desconhecido",
+      "expired": "Conta expirada",
+      "homeOnly": "Só na rede de casa",
+      "needsTwoFactorAway": "Precisa de duas etapas fora de casa",
+      "wrongCode": "Código de duas etapas incorreto"
     }
   },
   "mediaTypes": {

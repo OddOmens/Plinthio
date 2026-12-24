@@ -130,10 +130,17 @@ extends it.
   Wrong two-factor codes there (turning two-factor on or off, new backup codes) are counted
   on their own and only a right code clears them, so a right password doesn't reset them.
   Signing in isn't affected.
-- From outside the home network, a sign-in that's refused because the account is home-only,
-  expired, or has no two-factor where that's required gets the same "Invalid username or
-  password" as a wrong password, so guessing can't confirm a password. The real reason is in
-  Admin → Logs. At home each keeps its own message.
+- From outside the home network, every refused sign-in gets the same answer, whether the
+  password was wrong or the account is home-only, expired, or has no two-factor where that's
+  required: "Wrong username or password. Away from home, an account may also need two-factor
+  or be limited to the home network; ask the server's admin." (still code P107, so the apps
+  treat it as before). Guessing can't confirm a password that way. At home each keeps its own
+  message.
+- The real reason is kept in the sign-in history: **Admin → Activity** shows it next to each
+  failed sign-in (Wrong password, Unknown username, Account expired, Home network only, Needs
+  two-factor away from home, Wrong two-factor code), as do Admin → Network's recent outside
+  sign-ins and Admin → Logs. Each person sees their own in **Settings → Sign-ins & history**.
+  The sign-in page never shows it.
 - A username that matches no account is recorded in the sign-in history and logs as its
   first two characters and its length only: it's often a password typed into the wrong box.
 - Image, audio and video URLs carry a separate **media token**. It's valid for 24 hours,
@@ -210,9 +217,15 @@ Whether an account can be used outside the home network. See
   keys. Admins can't switch it off for themselves while away.
 - **Admin → Network → Require two-factor away from home**: accounts without two-factor can
   then only sign in at home, where they can set it up. A session started at home on such an
-  account stops working away from home too (P112). API keys aren't affected.
+  account stops working away from home too (P112). API keys aren't affected. From outside,
+  such an account is only told the username or password is wrong (see above), so while it's
+  on, Admin → Network lists the accounts it turns away and Admin → Users marks each one
+  **Refused away from home**. Tell those people to sign in at home and turn on two-factor in
+  Settings → Security. An account like that is also asked to, as a skippable step of its
+  first-run welcome.
 - Admin → Users shows who has two-factor, who's home-only, and where each person last signed
-  in from (home, Tailscale or outside). Admin → Network lists recent sign-ins from outside.
+  in from (home, Tailscale or outside). Admin → Network lists recent sign-ins from outside,
+  with the reason for any that failed.
 
 ## API keys
 

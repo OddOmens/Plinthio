@@ -40,6 +40,13 @@
     },
     "text": "O servidor está aberto para a internet. É altamente recomendado ativar a verificação em duas etapas para administradores (Configurações → Segurança)."
   },
+  "refusedAway": {
+    "title": {
+      "one": "{count} conta será recusada fora de casa",
+      "other": "{count} contas serão recusadas fora de casa"
+    },
+    "text": "Fora de casa a verificação em duas etapas é exigida e estas contas não a têm. De fora, elas só veem que o usuário ou a senha estão incorretos, então avise: dá para entrar em casa e ativá-la em Configurações → Segurança."
+  },
   "settings": {
     "title": "Quem pode se conectar",
     "remoteAccess": {

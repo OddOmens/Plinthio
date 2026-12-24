@@ -38,6 +38,14 @@
       "signInFailed": "{user} konnte sich nicht anmelden",
       "viewed": "{user} hat {title} angesehen",
       "viewing": "{user} sieht gerade {title}"
+    },
+    "reasons": {
+      "wrongPassword": "Falsches Passwort",
+      "unknownUser": "Unbekannter Benutzername",
+      "expired": "Konto abgelaufen",
+      "homeOnly": "Nur im Heimnetz",
+      "needsTwoFactorAway": "Unterwegs ist Zwei-Faktor nötig",
+      "wrongCode": "Falscher Zwei-Faktor-Code"
     }
   },
   "mediaTypes": {

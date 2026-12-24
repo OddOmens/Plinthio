@@ -40,6 +40,13 @@
     },
     "text": "De server is bereikbaar vanaf internet. Tweestapsverificatie aanzetten voor admins (Instellingen → Beveiliging) wordt sterk aangeraden."
   },
+  "refusedAway": {
+    "title": {
+      "one": "{count} account wordt buitenshuis geweigerd",
+      "other": "{count} accounts worden buitenshuis geweigerd"
+    },
+    "text": "Buitenshuis is tweestapsverificatie verplicht en deze accounts hebben die niet. Van buitenaf horen ze alleen dat de gebruikersnaam of het wachtwoord verkeerd is, dus laat het ze weten: ze kunnen thuis inloggen en het aanzetten via Instellingen → Beveiliging."
+  },
   "settings": {
     "title": "Wie verbinding mag maken",
     "remoteAccess": {

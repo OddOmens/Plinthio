@@ -52,6 +52,11 @@
     "title": "Proteggi il tuo account",
     "text": "Facoltativo. La verifica in due passaggi chiede un codice dal telefono quando accedi, così la sola password non basta. Puoi attivarla ora o più tardi in Impostazioni → Sicurezza."
   },
+  "awayTwoFactor": {
+    "title": "Verifica in due passaggi fuori casa",
+    "text": "Questo server chiede la verifica in due passaggi quando accedi fuori casa, con i dati mobili o un'altra rete. Il tuo account non ce l'ha ancora, quindi finché non la configuri le app e il web ti faranno accedere solo da casa.",
+    "later": "Puoi farlo anche più tardi in Impostazioni → Sicurezza, ma solo da casa."
+  },
   "done": {
     "title": "È tutto pronto",
     "everything": "La Home mostra tutto. Buon divertimento.",

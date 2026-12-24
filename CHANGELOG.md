@@ -24,6 +24,7 @@ the admin update banner. Add entries under **Unreleased** as you go.
 - A library's count in the side bar includes offloaded titles for every kind of library, as the library's page shows them.
 - A library's menu in the side bar opens below the whole row, and from the keyboard it starts on its first item. Confirmation questions start on Cancel when the action can't be undone, and return to where you were.
 - Library cards with a cover that fails to load show the placeholder instead of a broken image.
+- With **Require two-factor away from home** on, an account without two-factor signing in from outside only heard "Invalid username or password", even with the right password. That answer now says an account may also need two-factor or be limited to the home network (it is still the same for every refused sign-in from outside, so it confirms nothing). The real reason is kept in the sign-in history and shown in Admin → Activity and in your own Settings → Sign-ins & history. Admin → Network lists the accounts two-factor turns away, Admin → Users marks them, and their first-run welcome offers to set two-factor up.
 
 ## [1.17.0] - 2026-12-24
 

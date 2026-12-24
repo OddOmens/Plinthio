@@ -142,6 +142,17 @@ export async function outsideAccessProblem(req, user, { session = false } = {}) 
   return null;
 }
 
+// True for an account that may be used away from home but will be refused there, because
+// the server asks for two-factor away from home and the account has none. Admin → Network
+// lists these and Admin → Users marks them, since from outside they only hear "wrong password".
+// An expired account is left out: it can't sign in anywhere, so "home only" would be wrong.
+export function refusedAwayWithoutTwoFactor(settings, user, now = Date.now()) {
+  if (!settings?.remoteAccess || !settings.require2faOutside || !user) return false;
+  if (user.remote_access === 0 || user.remote_access === false) return false;
+  if (user.expires_at && new Date(user.expires_at).getTime() <= now) return false;
+  return !hasTwoFactor(user);
+}
+
 export async function outsideAccessError(req, user, options) {
   return (await outsideAccessProblem(req, user, options))?.code || null;
 }

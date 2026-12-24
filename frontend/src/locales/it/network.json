@@ -40,6 +40,13 @@
     },
     "text": "Il server è aperto a internet. È vivamente consigliato attivare la verifica in due passaggi per gli amministratori (Impostazioni → Sicurezza)."
   },
+  "refusedAway": {
+    "title": {
+      "one": "{count} account verrà rifiutato fuori casa",
+      "other": "{count} account verranno rifiutati fuori casa"
+    },
+    "text": "Fuori casa è richiesta la verifica in due passaggi e questi account non ce l'hanno. Da fuori sentono solo che nome utente o password sono errati, quindi avvisali: possono accedere da casa e attivarla in Impostazioni → Sicurezza."
+  },
   "settings": {
     "title": "Chi può connettersi",
     "remoteAccess": {

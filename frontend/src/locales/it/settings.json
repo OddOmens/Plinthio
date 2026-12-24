@@ -68,6 +68,14 @@
       "signInFailed": "{user} non è riuscito ad accedere",
       "viewed": "{user} ha visto {title}",
       "viewing": "{user} sta guardando {title}"
+    },
+    "reasons": {
+      "wrongPassword": "Password errata",
+      "unknownUser": "Nome utente sconosciuto",
+      "expired": "Account scaduto",
+      "homeOnly": "Solo rete di casa",
+      "needsTwoFactorAway": "Serve la verifica fuori casa",
+      "wrongCode": "Codice di verifica errato"
     }
   },
   "mediaTypes": {

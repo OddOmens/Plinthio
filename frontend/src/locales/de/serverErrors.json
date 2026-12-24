@@ -93,8 +93,8 @@
     "P107": {
       "title": "Falscher Benutzername oder falsches Passwort",
       "message": "Ungültiger Benutzername oder ungültiges Passwort",
-      "meaning": "Die Anmeldedaten passen zu keinem Konto.",
-      "fix": "Prüfe Benutzername und Passwort. Ein Admin kann ein Passwort unter Verwaltung → Benutzer zurücksetzen."
+      "meaning": "Die Anmeldedaten passen zu keinem Konto. Unterwegs bekommt jede abgelehnte Anmeldung diesen Code, damit ein Rateversuch nie ein Passwort bestätigt: auch ein Konto nur für zu Hause, ein abgelaufenes oder eines ohne Zwei-Faktor, wo sie verlangt wird.",
+      "fix": "Prüfe Benutzername und Passwort. Den wahren Grund sehen Admins unter Verwaltung → Aktivität und die Person selbst unter Einstellungen → Anmeldungen & Verlauf. Ein Admin kann ein Passwort unter Verwaltung → Benutzer zurücksetzen."
     },
     "P108": {
       "title": "Zu viele Anmeldeversuche",
@@ -697,7 +697,8 @@
     "enterTheAddressOfYourOtherServer": "Gib die Adresse deines anderen Servers ein, beginnend mit http:// oder https://",
     "enterAnApiKeyOrAUsername": "Gib einen API-Schlüssel oder Benutzername und Passwort ein",
     "enterTheUsername": "Gib den Benutzernamen ein",
-    "listUpTo50ServerNames": "Gib bis zu 50 Servernamen oder -adressen ein, eine pro Zeile"
+    "listUpTo50ServerNames": "Gib bis zu 50 Servernamen oder -adressen ein, eine pro Zeile",
+    "wrongUsernameOrPasswordAway": "Falscher Benutzername oder falsches Passwort. Unterwegs kann ein Konto auch Zwei-Faktor brauchen oder auf das Heimnetz beschränkt sein; frag den Admin des Servers."
   },
   "patterns": {
     "noMetadataSource": "Noch keine Metadatenquelle für {type}",

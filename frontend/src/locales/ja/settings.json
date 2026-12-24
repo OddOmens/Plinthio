@@ -38,6 +38,14 @@
       "signInFailed": "{user}のサインインに失敗しました",
       "viewed": "{user}が{title}を閲覧しました",
       "viewing": "{user}が{title}を閲覧中"
+    },
+    "reasons": {
+      "wrongPassword": "パスワードが違う",
+      "unknownUser": "不明なユーザー名",
+      "expired": "アカウントの期限切れ",
+      "homeOnly": "自宅のネットワークのみ",
+      "needsTwoFactorAway": "外出先では 2 段階認証が必要",
+      "wrongCode": "2 段階認証のコードが違う"
     }
   },
   "mediaTypes": {

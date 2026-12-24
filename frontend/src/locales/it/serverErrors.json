@@ -93,8 +93,8 @@
     "P107": {
       "title": "Nome utente o password errati",
       "message": "Nome utente o password non validi",
-      "meaning": "I dati di accesso non corrispondono a nessun account.",
-      "fix": "Controlla nome utente e password. Un amministratore può reimpostare una password in Amministrazione → Utenti."
+      "meaning": "I dati di accesso non corrispondono a nessun account. Fuori casa ogni accesso rifiutato riceve questo codice, così un tentativo non conferma mai una password: anche un account solo per casa, uno scaduto o uno senza verifica in due passaggi dove è richiesta.",
+      "fix": "Controlla nome utente e password. Un amministratore vede il vero motivo in Amministrazione → Attività, e il titolare dell'account in Impostazioni → Accessi e cronologia. Un amministratore può reimpostare una password in Amministrazione → Utenti."
     },
     "P108": {
       "title": "Troppi tentativi di accesso",
@@ -697,7 +697,8 @@
     "enterTheAddressOfYourOtherServer": "Inserisci l'indirizzo dell'altro server, che inizi con http:// o https://",
     "enterAnApiKeyOrAUsername": "Inserisci una chiave API, oppure nome utente e password",
     "enterTheUsername": "Inserisci il nome utente",
-    "listUpTo50ServerNames": "Indica fino a 50 nomi o indirizzi di server, uno per riga"
+    "listUpTo50ServerNames": "Indica fino a 50 nomi o indirizzi di server, uno per riga",
+    "wrongUsernameOrPasswordAway": "Nome utente o password errati. Fuori casa un account può anche richiedere la verifica in due passaggi o essere limitato alla rete di casa; chiedi all'amministratore del server."
   },
   "patterns": {
     "noMetadataSource": "Ancora nessuna fonte di metadati per {type}",

@@ -52,6 +52,11 @@
     "title": "Chroń swoje konto",
     "text": "Opcjonalne. Weryfikacja dwuetapowa prosi przy logowaniu o kod z telefonu, więc samo hasło nie wystarczy. Możesz ją włączyć teraz lub później w Ustawienia → Bezpieczeństwo."
   },
+  "awayTwoFactor": {
+    "title": "Weryfikacja dwuetapowa poza domem",
+    "text": "Ten serwer wymaga weryfikacji dwuetapowej przy logowaniu poza domem, przez dane komórkowe albo inną sieć. Twoje konto jeszcze jej nie ma, więc dopóki jej nie skonfigurujesz, aplikacje i strona zalogują cię tylko w domu.",
+    "later": "Możesz to zrobić też później w Ustawienia → Bezpieczeństwo, ale tylko w domu."
+  },
   "done": {
     "title": "Wszystko gotowe",
     "everything": "Strona główna pokazuje wszystko. Zaczynaj.",

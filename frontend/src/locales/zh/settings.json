@@ -68,6 +68,14 @@
       "signInFailed": "{user} 登录失败",
       "viewed": "{user} 看过“{title}”",
       "viewing": "{user} 正在看“{title}”"
+    },
+    "reasons": {
+      "wrongPassword": "密码错误",
+      "unknownUser": "未知用户名",
+      "expired": "帐户已过期",
+      "homeOnly": "仅限家庭网络",
+      "needsTwoFactorAway": "离家时需要两步验证",
+      "wrongCode": "两步验证码错误"
     }
   },
   "mediaTypes": {

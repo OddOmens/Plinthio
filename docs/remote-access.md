@@ -41,7 +41,11 @@ it sees Tailscale and Funnel working. The setup wizard offers the same guide.
   from a phone app; at home a password is enough, so anyone can sign in there and set
   two-factor up. It's checked on every request, not just at sign-in: a phone that signed in
   at home on an account without two-factor stops working when it leaves (P112) and works
-  again when it's back. API keys and the reading apps that use them aren't affected.
+  again when it's back. API keys and the reading apps that use them aren't affected. Signing
+  in from outside without two-factor is answered like a wrong password (so a guess can't
+  confirm one), with a hint that two-factor may be needed. While this is on, Admin → Network
+  lists the accounts it turns away and Admin → Users marks them **Refused away from home**,
+  and the account itself is asked to set two-factor up in its first-run welcome.
 
 **Admin → Users**, per person: **Can use Plinthio away from home**. Turn it off for, say, the
 kids' accounts. Every request is checked, not just sign-in, so a phone that signed in at home
@@ -372,7 +376,7 @@ how to report a problem.
 | Admin → Network says "home" from a phone on mobile data | Plinthio can't see the real address. Docker Desktop never can (use Tailscale); with your own proxy, set `TRUST_PROXY` (above) |
 | "Available at home only" from outside | Outside access is off: Admin → Network |
 | "Available at home only" at home, through your own reverse proxy | Plinthio doesn't trust the proxy, so it treats everyone behind it as outside. Set `TRUST_PROXY` to the proxy's address ([above](#already-have-a-reverse-proxy)) and restart |
-| "Invalid username or password" away from home with the right password | From outside, a home-only account, an expired one, or one without two-factor where it's required all get the same answer as a wrong password, so guessing can't confirm a password. Admin → Logs says which it was |
+| "Wrong username or password. Away from home, an account may also need two-factor…" with the right password | From outside, a home-only account, an expired one, or one without two-factor where it's required all get the same answer as a wrong password, so guessing can't confirm a password. Admin → Activity shows the real reason next to the failed sign-in (so do Admin → Logs and, for your own account, Settings → Sign-ins & history). Admin → Network lists every account turned away for lacking two-factor |
 | "Open Plinthio by its IP address" during first-time setup | Setup only runs under an IP address or a home-network name. Use `http://<server-ip>:8088` for the wizard; your domain works once it's set up |
 | "This account is for home use only" (P110) | Admin → Users → the account → allow it away from home |
 | "Two-factor needed away from home" (P112) | Sign in at home once and turn on two-factor in Settings → Security |

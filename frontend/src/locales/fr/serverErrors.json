@@ -93,8 +93,8 @@
     "P107": {
       "title": "Nom d'utilisateur ou mot de passe incorrect",
       "message": "Nom d'utilisateur ou mot de passe invalide",
-      "meaning": "Les identifiants ne correspondent à aucun compte.",
-      "fix": "Vérifiez le nom d'utilisateur et le mot de passe. Un admin peut réinitialiser un mot de passe dans Administration → Utilisateurs."
+      "meaning": "Les identifiants ne correspondent à aucun compte. Hors de la maison, toute connexion refusée reçoit ce code, pour qu'une tentative ne confirme jamais un mot de passe : aussi un compte réservé à la maison, un compte expiré ou un compte sans double authentification là où elle est exigée.",
+      "fix": "Vérifiez le nom d'utilisateur et le mot de passe. Un admin voit la vraie raison dans Administration → Activité, et le titulaire du compte dans Paramètres → Connexions et historique. Un admin peut réinitialiser un mot de passe dans Administration → Utilisateurs."
     },
     "P108": {
       "title": "Trop de tentatives de connexion",
@@ -697,7 +697,8 @@
     "enterTheAddressOfYourOtherServer": "Saisissez l'adresse de votre autre serveur, en commençant par http:// ou https://",
     "enterAnApiKeyOrAUsername": "Saisissez une clé API, ou un nom d'utilisateur et un mot de passe",
     "enterTheUsername": "Saisissez le nom d'utilisateur",
-    "listUpTo50ServerNames": "Indiquez jusqu'à 50 noms ou adresses de serveurs, un par ligne"
+    "listUpTo50ServerNames": "Indiquez jusqu'à 50 noms ou adresses de serveurs, un par ligne",
+    "wrongUsernameOrPasswordAway": "Nom d'utilisateur ou mot de passe incorrect. Hors de la maison, un compte peut aussi exiger la double authentification ou être limité au réseau de la maison ; demandez à l'admin du serveur."
   },
   "patterns": {
     "noMetadataSource": "Pas encore de source de métadonnées pour {type}",

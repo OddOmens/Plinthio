@@ -93,8 +93,8 @@
     "P107": {
       "title": "Usuario o contraseña incorrectos",
       "message": "Usuario o contraseña no válidos",
-      "meaning": "Los datos de inicio de sesión no coinciden con ninguna cuenta.",
-      "fix": "Revisa el usuario y la contraseña. Un administrador puede restablecer una contraseña en Administración → Usuarios."
+      "meaning": "Los datos de acceso no coinciden con ninguna cuenta. Fuera de casa, todo inicio de sesión rechazado recibe este código, para que adivinar nunca confirme una contraseña: también una cuenta solo para casa, una caducada o una sin verificación en dos pasos donde se exige.",
+      "fix": "Revisa el usuario y la contraseña. Un administrador ve el motivo real en Administración → Actividad, y el titular de la cuenta en Ajustes → Accesos e historial. Un administrador puede restablecer una contraseña en Administración → Usuarios."
     },
     "P108": {
       "title": "Demasiados intentos de inicio de sesión",
@@ -697,7 +697,8 @@
     "enterTheAddressOfYourOtherServer": "Introduce la dirección de tu otro servidor, empezando por http:// o https://",
     "enterAnApiKeyOrAUsername": "Introduce una clave de API, o un usuario y una contraseña",
     "enterTheUsername": "Introduce el nombre de usuario",
-    "listUpTo50ServerNames": "Indica hasta 50 nombres o direcciones de servidores, uno por línea"
+    "listUpTo50ServerNames": "Indica hasta 50 nombres o direcciones de servidores, uno por línea",
+    "wrongUsernameOrPasswordAway": "Usuario o contraseña incorrectos. Fuera de casa, una cuenta también puede necesitar verificación en dos pasos o estar limitada a la red de casa; pregunta al administrador del servidor."
   },
   "patterns": {
     "noMetadataSource": "Todavía no hay fuente de metadatos para {type}",

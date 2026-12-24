@@ -108,9 +108,9 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 ### P107: Wrong username or password
 
-*HTTP 401.* The sign-in details did not match an account.
+*HTTP 401.* The sign-in details did not match an account. Away from home, every refused sign-in gets this code, so a guess never confirms a password: a home-only account, an expired one, or one without two-factor where it is required too.
 
-**What to do:** Check the username and password. An admin can reset a password in Admin → Users.
+**What to do:** Check the username and password. An admin sees the real reason in Admin → Activity, and the account owner in Settings → Sign-ins & history. An admin can reset a password in Admin → Users.
 
 ### P108: Too many sign-in attempts
 

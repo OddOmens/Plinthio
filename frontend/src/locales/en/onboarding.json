@@ -34,6 +34,11 @@
     "title": "Protect your account",
     "text": "Optional. Two-factor asks for a code from your phone when you sign in, so a password alone isn't enough. You can turn it on now or later in Settings → Security."
   },
+  "awayTwoFactor": {
+    "title": "Two-factor for away from home",
+    "text": "This server asks for two-factor when you sign in away from home, on mobile data or another network. Your account doesn't have it yet, so until you set it up, the apps and the web will only sign you in at home.",
+    "later": "You can also do this later in Settings → Security, but only from home."
+  },
   "done": {
     "title": "You're all set",
     "everything": "Home is showing everything. Dive in.",

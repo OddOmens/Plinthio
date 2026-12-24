@@ -1119,6 +1119,8 @@
       "twoFactorTitle": "Accede anche con un codice da un'app di autenticazione",
       "homeOnly": "Solo casa",
       "homeOnlyTitle": "Può usare Plinthio solo dalla rete di casa",
+      "refusedAway": "Rifiutato fuori casa",
+      "refusedAwayTitle": "Fuori casa è richiesta la verifica in due passaggi e questo account non ce l'ha, quindi per ora può accedere solo da casa",
       "kids": "Bambini",
       "unratedHidden": "Anche i titoli senza classificazione sono nascosti",
       "unratedAllowed": "I titoli senza classificazione sono consentiti"

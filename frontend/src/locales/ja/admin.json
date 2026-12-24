@@ -1093,6 +1093,8 @@
       "twoFactorTitle": "認証アプリのコードも使ってサインインします",
       "homeOnly": "自宅のみ",
       "homeOnlyTitle": "自宅のネットワークからのみPlinthioを使用できます",
+      "refusedAway": "外出先では拒否",
+      "refusedAwayTitle": "外出先では 2 段階認証が必須ですが、このアカウントは設定していないため、今は自宅でのみサインインできます",
       "kids": "キッズ",
       "unratedHidden": "レーティングのないタイトルも非表示",
       "unratedAllowed": "レーティングのないタイトルも表示"

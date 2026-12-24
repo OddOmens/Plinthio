@@ -1093,6 +1093,8 @@
       "twoFactorTitle": "인증 앱의 코드로도 로그인해요",
       "homeOnly": "집에서만",
       "homeOnlyTitle": "집 네트워크에서만 Plinthio를 쓸 수 있어요",
+      "refusedAway": "집 밖에서 거부됨",
+      "refusedAwayTitle": "집 밖에서는 2단계 인증이 필수인데 이 계정은 설정하지 않아서 지금은 집에서만 로그인할 수 있어요",
       "kids": "키즈",
       "unratedHidden": "등급 없는 타이틀도 숨겨져요",
       "unratedAllowed": "등급 없는 타이틀도 허용돼요"

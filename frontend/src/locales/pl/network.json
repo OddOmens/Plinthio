@@ -42,6 +42,15 @@
     },
     "text": "Serwer jest otwarty na internet. Zdecydowanie zalecamy włączenie weryfikacji dwuetapowej dla administratorów (Ustawienia → Bezpieczeństwo)."
   },
+  "refusedAway": {
+    "title": {
+      "one": "{count} konto zostanie odrzucone poza domem",
+      "few": "{count} konta zostaną odrzucone poza domem",
+      "many": "{count} kont zostanie odrzuconych poza domem",
+      "other": "{count} konta zostaną odrzucone poza domem"
+    },
+    "text": "Poza domem wymagana jest weryfikacja dwuetapowa, a te konta jej nie mają. Z zewnątrz słyszą tylko, że nazwa użytkownika lub hasło są złe, więc daj im znać: mogą zalogować się w domu i włączyć ją w Ustawienia → Bezpieczeństwo."
+  },
   "settings": {
     "title": "Kto może się łączyć",
     "remoteAccess": {

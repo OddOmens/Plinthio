@@ -79,6 +79,8 @@ const sectionProps = computed(() => ({
   kids: { libraries: libraries.value },
   playback: { libraries: libraries.value },
   users: { users: users.value, onChanged: loadUsers },
+  // Its settings decide who Users marks as refused away from home.
+  network: { onChanged: loadUsers },
   activity: { users: users.value },
   recap: { users: users.value }
 }));

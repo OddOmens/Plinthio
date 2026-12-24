@@ -93,8 +93,8 @@
     "P107": {
       "title": "Verkeerde gebruikersnaam of wachtwoord",
       "message": "Ongeldige gebruikersnaam of wachtwoord",
-      "meaning": "De inloggegevens kwamen niet overeen met een account.",
-      "fix": "Controleer de gebruikersnaam en het wachtwoord. Een admin kan een wachtwoord opnieuw instellen via Admin → Gebruikers."
+      "meaning": "De inloggegevens passen bij geen enkel account. Buitenshuis krijgt elke geweigerde inlog deze code, zodat raden nooit een wachtwoord bevestigt: ook een account dat alleen thuis mag, een verlopen account of een account zonder tweestapsverificatie waar die verplicht is.",
+      "fix": "Controleer de gebruikersnaam en het wachtwoord. Een admin ziet de echte reden via Admin → Activiteit, en de eigenaar van het account via Instellingen → Inlogs & geschiedenis. Een admin kan een wachtwoord opnieuw instellen via Admin → Gebruikers."
     },
     "P108": {
       "title": "Te veel inlogpogingen",
@@ -697,7 +697,8 @@
     "enterTheAddressOfYourOtherServer": "Voer het adres van je andere server in, beginnend met http:// of https://",
     "enterAnApiKeyOrAUsername": "Voer een API-sleutel in, of een gebruikersnaam en wachtwoord",
     "enterTheUsername": "Voer de gebruikersnaam in",
-    "listUpTo50ServerNames": "Geef maximaal 50 servernamen of -adressen op, één per regel"
+    "listUpTo50ServerNames": "Geef maximaal 50 servernamen of -adressen op, één per regel",
+    "wrongUsernameOrPasswordAway": "Verkeerde gebruikersnaam of wachtwoord. Buitenshuis kan een account ook tweestapsverificatie nodig hebben of alleen thuis werken; vraag het de beheerder van de server."
   },
   "patterns": {
     "noMetadataSource": "Nog geen metadatabron voor {type}",

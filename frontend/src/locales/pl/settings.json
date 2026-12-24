@@ -68,6 +68,14 @@
       "signInFailed": "{user}: nieudane logowanie",
       "viewed": "{user} — wyświetlono: {title}",
       "viewing": "{user} — teraz: {title}"
+    },
+    "reasons": {
+      "wrongPassword": "Złe hasło",
+      "unknownUser": "Nieznana nazwa użytkownika",
+      "expired": "Konto wygasło",
+      "homeOnly": "Tylko sieć domowa",
+      "needsTwoFactorAway": "Poza domem wymaga 2FA",
+      "wrongCode": "Zły kod weryfikacji"
     }
   },
   "mediaTypes": {

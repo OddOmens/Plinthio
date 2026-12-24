@@ -93,8 +93,8 @@
     "P107": {
       "title": "Usuário ou senha incorretos",
       "message": "Usuário ou senha inválidos",
-      "meaning": "Os dados de login não correspondem a nenhuma conta.",
-      "fix": "Confira o usuário e a senha. Um administrador pode redefinir uma senha em Administração → Usuários."
+      "meaning": "Os dados de login não correspondem a nenhuma conta. Fora de casa, todo login recusado recebe este código, para que um palpite nunca confirme uma senha: também uma conta só para casa, uma expirada ou uma sem verificação em duas etapas onde ela é exigida.",
+      "fix": "Confira o usuário e a senha. Um administrador vê o motivo real em Administração → Atividade, e o dono da conta em Configurações → Logins e histórico. Um administrador pode redefinir uma senha em Administração → Usuários."
     },
     "P108": {
       "title": "Tentativas de login demais",
@@ -697,7 +697,8 @@
     "enterTheAddressOfYourOtherServer": "Digite o endereço do seu outro servidor, começando com http:// ou https://",
     "enterAnApiKeyOrAUsername": "Digite uma chave de API, ou um usuário e uma senha",
     "enterTheUsername": "Digite o nome de usuário",
-    "listUpTo50ServerNames": "Informe até 50 nomes ou endereços de servidores, um por linha"
+    "listUpTo50ServerNames": "Informe até 50 nomes ou endereços de servidores, um por linha",
+    "wrongUsernameOrPasswordAway": "Usuário ou senha incorretos. Fora de casa, uma conta também pode precisar de verificação em duas etapas ou ser limitada à rede de casa; fale com o administrador do servidor."
   },
   "patterns": {
     "noMetadataSource": "Ainda não há fonte de metadados para {type}",

@@ -38,6 +38,14 @@
       "signInFailed": "{user} n'a pas réussi à se connecter",
       "viewed": "{user} a consulté {title}",
       "viewing": "{user} consulte {title}"
+    },
+    "reasons": {
+      "wrongPassword": "Mot de passe incorrect",
+      "unknownUser": "Nom d'utilisateur inconnu",
+      "expired": "Compte expiré",
+      "homeOnly": "Réseau de la maison uniquement",
+      "needsTwoFactorAway": "Double authentification requise hors de la maison",
+      "wrongCode": "Code de double authentification incorrect"
     }
   },
   "mediaTypes": {

@@ -38,6 +38,14 @@
       "signInFailed": "{user} no pudo iniciar sesión",
       "viewed": "{user} vio {title}",
       "viewing": "{user} está viendo {title}"
+    },
+    "reasons": {
+      "wrongPassword": "Contraseña incorrecta",
+      "unknownUser": "Usuario desconocido",
+      "expired": "Cuenta caducada",
+      "homeOnly": "Solo red de casa",
+      "needsTwoFactorAway": "Necesita dos pasos fuera de casa",
+      "wrongCode": "Código de dos pasos incorrecto"
     }
   },
   "mediaTypes": {

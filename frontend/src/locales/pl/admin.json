@@ -1171,6 +1171,8 @@
       "twoFactorTitle": "Loguje się też kodem z aplikacji uwierzytelniającej",
       "homeOnly": "Tylko w domu",
       "homeOnlyTitle": "Może używać Plinthio tylko w sieci domowej",
+      "refusedAway": "Odrzucane poza domem",
+      "refusedAwayTitle": "Poza domem wymagana jest weryfikacja dwuetapowa, a to konto jej nie ma, więc na razie zaloguje się tylko w domu",
       "kids": "Dzieci",
       "unratedHidden": "Tytuły bez kategorii też są ukryte",
       "unratedAllowed": "Tytuły bez kategorii są dozwolone"
