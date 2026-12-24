@@ -1113,6 +1113,8 @@
       "twoFactorTitle": "Signs in with a code from an authenticator app too",
       "homeOnly": "Home only",
       "homeOnlyTitle": "Can only use Plinthio from the home network",
+      "refusedAway": "Refused away from home",
+      "refusedAwayTitle": "Two-factor is required away from home and this account has none, so for now it can only sign in at home",
       "kids": "Kids",
       "unratedHidden": "Unrated titles are hidden too",
       "unratedAllowed": "Unrated titles are allowed"

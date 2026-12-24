@@ -93,8 +93,8 @@
     "P107": {
       "title": "Nome utente o password errati",
       "message": "Nome utente o password non validi",
-      "meaning": "I dati di accesso non corrispondono a nessun account.",
-      "fix": "Controlla nome utente e password. Un amministratore può reimpostare una password in Amministrazione → Utenti."
+      "meaning": "I dati di accesso non corrispondono a nessun account. Fuori casa ogni accesso rifiutato riceve questo codice, così un tentativo non conferma mai una password: anche un account solo per casa, uno scaduto o uno senza verifica in due passaggi dove è richiesta.",
+      "fix": "Controlla nome utente e password. Un amministratore vede il vero motivo in Amministrazione → Attività, e il titolare dell'account in Impostazioni → Accessi e cronologia. Un amministratore può reimpostare una password in Amministrazione → Utenti."
     },
     "P108": {
       "title": "Troppi tentativi di accesso",
@@ -633,7 +633,8 @@
     "youCanHaveUpTo": "Puoi avere al massimo 500 canali preferiti",
     "theNumberInTheSeriesMust": "Il numero nella serie deve essere un numero positivo",
     "thatIsbnIsNotValid": "Questo ISBN non è valido. Controlla le cifre (10 o 13).",
-    "languageMustBeALanguageCode": "La lingua deve essere un codice di lingua come \"en\" o \"pt-BR\"."
+    "languageMustBeALanguageCode": "La lingua deve essere un codice di lingua come \"en\" o \"pt-BR\".",
+    "wrongUsernameOrPasswordAway": "Nome utente o password errati. Fuori casa un account può anche richiedere la verifica in due passaggi o essere limitato alla rete di casa; chiedi all'amministratore del server."
   },
   "patterns": {
     "noMetadataSource": "Ancora nessuna fonte di metadati per {type}",

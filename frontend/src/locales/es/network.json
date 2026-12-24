@@ -40,6 +40,13 @@
     },
     "text": "El servidor está abierto a internet. Se recomienda encarecidamente activar la verificación en dos pasos para los administradores (Ajustes → Seguridad)."
   },
+  "refusedAway": {
+    "title": {
+      "one": "{count} cuenta será rechazada fuera de casa",
+      "other": "{count} cuentas serán rechazadas fuera de casa"
+    },
+    "text": "Fuera de casa se exige la verificación en dos pasos y estas cuentas no la tienen. Desde fuera solo se les dice que el usuario o la contraseña son incorrectos, así que avísales: pueden iniciar sesión en casa y activarla en Ajustes → Seguridad."
+  },
   "settings": {
     "title": "Quién puede conectarse",
     "remoteAccess": {

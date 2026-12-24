@@ -14,7 +14,7 @@ import { sendError } from '../errors.js';
 import { handle, serverError } from '../utils/http.js';
 import { normalizeUsername, USERNAME_RULE } from '../utils/username.js';
 import { AGE_RATINGS, LIBRARY_ID_PATTERN, MAX_HIDDEN_LIBRARIES } from '../services/visibility.js';
-import { requestLocation } from '../services/network.js';
+import { requestLocation, getNetworkSettings, refusedAwayWithoutTwoFactor } from '../services/network.js';
 import { logger, oneLineError } from '../services/logger.js';
 import { dropUser as dropPartyMember } from '../services/party.js';
 import { listSessions, getSession, revokeSession, revokeUserSessions, presentSession, currentSessionId } from '../services/sessions.js';
@@ -348,9 +348,12 @@ router.get('/', requireAdmin, handle(async (req, res) => {
   const db = await getDb();
   const users = await db.all(`SELECT id, username, role, avatar, preferences, expires_at, created_at, last_login_at,
       last_login_network, max_age_rating, allow_unrated, kids_mode, remote_access, totp_enabled_at FROM users ORDER BY created_at ASC`);
+  const network = await getNetworkSettings(db);
   const parsed = users.map(({ totp_enabled_at: totpOn, ...u }) => ({
     ...u,
     two_factor: !!totpOn,
+    // Refused away from home until they set up two-factor (Admin → Network has the setting).
+    refused_away_without_two_factor: refusedAwayWithoutTwoFactor(network, { ...u, totp_enabled_at: totpOn }),
     preferences: u.preferences ? JSON.parse(u.preferences) : {}
   }));
   res.json({ users: parsed });

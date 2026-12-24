@@ -93,8 +93,8 @@
     "P107": {
       "title": "Wrong username or password",
       "message": "Invalid username or password",
-      "meaning": "The sign-in details did not match an account.",
-      "fix": "Check the username and password. An admin can reset a password in Admin → Users."
+      "meaning": "The sign-in details did not match an account. Away from home, every refused sign-in gets this code, so a guess never confirms a password: a home-only account, an expired one, or one without two-factor where it is required too.",
+      "fix": "Check the username and password. An admin sees the real reason in Admin → Activity, and the account owner in Settings → Sign-ins & history. An admin can reset a password in Admin → Users."
     },
     "P108": {
       "title": "Too many sign-in attempts",
@@ -633,7 +633,8 @@
     "youCanHaveUpTo": "You can have up to 500 favourite channels",
     "theNumberInTheSeriesMust": "The number in the series must be a positive number",
     "thatIsbnIsNotValid": "That ISBN is not valid. Check the digits (10 or 13).",
-    "languageMustBeALanguageCode": "Language must be a language code such as \"en\" or \"pt-BR\"."
+    "languageMustBeALanguageCode": "Language must be a language code such as \"en\" or \"pt-BR\".",
+    "wrongUsernameOrPasswordAway": "Wrong username or password. Away from home, an account may also need two-factor or be limited to the home network; ask the server's admin."
   },
   "patterns": {
     "noMetadataSource": "No metadata source for {type} yet",

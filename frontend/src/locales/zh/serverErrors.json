@@ -93,8 +93,8 @@
     "P107": {
       "title": "用户名或密码错误",
       "message": "用户名或密码无效",
-      "meaning": "登录信息与任何帐户都不匹配。",
-      "fix": "检查用户名和密码。管理员可以在“管理 → 用户”中重置密码。"
+      "meaning": "登录信息与任何帐户都不匹配。离家时，所有被拒绝的登录都会得到此代码，这样猜测永远无法确认密码：仅限在家的帐户、已过期的帐户，或在要求两步验证时未设置的帐户也是如此。",
+      "fix": "检查用户名和密码。管理员可在“管理 → 活动”中看到真实原因，帐户本人可在“设置 → 登录与历史”中看到。管理员可以在“管理 → 用户”中重置密码。"
     },
     "P108": {
       "title": "登录尝试次数过多",
@@ -633,7 +633,8 @@
     "youCanHaveUpTo": "最多可以收藏500个频道",
     "theNumberInTheSeriesMust": "系列中的序号必须是正数",
     "thatIsbnIsNotValid": "该 ISBN 无效。请检查数字（10 位或 13 位）。",
-    "languageMustBeALanguageCode": "语言必须是语言代码，例如“en”或“pt-BR”。"
+    "languageMustBeALanguageCode": "语言必须是语言代码，例如“en”或“pt-BR”。",
+    "wrongUsernameOrPasswordAway": "用户名或密码错误。离家时，帐户也可能需要两步验证，或仅限家庭网络使用；请询问服务器管理员。"
   },
   "patterns": {
     "noMetadataSource": "暂无{type}的元数据来源",

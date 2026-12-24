@@ -93,8 +93,8 @@
     "P107": {
       "title": "Zła nazwa użytkownika lub hasło",
       "message": "Nieprawidłowa nazwa użytkownika lub hasło",
-      "meaning": "Dane logowania nie pasują do żadnego konta.",
-      "fix": "Sprawdź nazwę użytkownika i hasło. Administrator może zresetować hasło w Administracja → Użytkownicy."
+      "meaning": "Dane logowania nie pasują do żadnego konta. Poza domem każde odrzucone logowanie dostaje ten kod, żeby zgadywanie nigdy nie potwierdziło hasła: także konto tylko do użytku w domu, wygasłe albo bez weryfikacji dwuetapowej tam, gdzie jest wymagana.",
+      "fix": "Sprawdź nazwę użytkownika i hasło. Administrator widzi prawdziwy powód w Administracja → Aktywność, a właściciel konta w Ustawienia → Logowania i historia. Administrator może zresetować hasło w Administracja → Użytkownicy."
     },
     "P108": {
       "title": "Za dużo prób logowania",
@@ -633,7 +633,8 @@
     "youCanHaveUpTo": "Możesz mieć maksymalnie 500 ulubionych kanałów",
     "theNumberInTheSeriesMust": "Numer w serii musi być liczbą dodatnią",
     "thatIsbnIsNotValid": "Ten ISBN jest nieprawidłowy. Sprawdź cyfry (10 lub 13).",
-    "languageMustBeALanguageCode": "Język musi być kodem języka, np. „en” lub „pt-BR”."
+    "languageMustBeALanguageCode": "Język musi być kodem języka, np. „en” lub „pt-BR”.",
+    "wrongUsernameOrPasswordAway": "Zła nazwa użytkownika lub hasło. Poza domem konto może też wymagać weryfikacji dwuetapowej albo działać tylko w sieci domowej; zapytaj administratora serwera."
   },
   "patterns": {
     "noMetadataSource": "Brak jeszcze źródła metadanych dla typu {type}",

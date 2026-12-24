@@ -68,6 +68,14 @@
       "signInFailed": "{user} kon niet inloggen",
       "viewed": "{user} heeft {title} bekeken",
       "viewing": "{user} bekijkt {title}"
+    },
+    "reasons": {
+      "wrongPassword": "Verkeerd wachtwoord",
+      "unknownUser": "Onbekende gebruikersnaam",
+      "expired": "Account verlopen",
+      "homeOnly": "Alleen thuisnetwerk",
+      "needsTwoFactorAway": "Tweestaps nodig buitenshuis",
+      "wrongCode": "Verkeerde verificatiecode"
     }
   },
   "mediaTypes": {

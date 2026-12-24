@@ -93,8 +93,8 @@
     "P107": {
       "title": "Usuário ou senha incorretos",
       "message": "Usuário ou senha inválidos",
-      "meaning": "Os dados de login não correspondem a nenhuma conta.",
-      "fix": "Confira o usuário e a senha. Um administrador pode redefinir uma senha em Administração → Usuários."
+      "meaning": "Os dados de login não correspondem a nenhuma conta. Fora de casa, todo login recusado recebe este código, para que um palpite nunca confirme uma senha: também uma conta só para casa, uma expirada ou uma sem verificação em duas etapas onde ela é exigida.",
+      "fix": "Confira o usuário e a senha. Um administrador vê o motivo real em Administração → Atividade, e o dono da conta em Configurações → Logins e histórico. Um administrador pode redefinir uma senha em Administração → Usuários."
     },
     "P108": {
       "title": "Tentativas de login demais",
@@ -633,7 +633,8 @@
     "youCanHaveUpTo": "Você pode ter até 500 canais favoritos",
     "theNumberInTheSeriesMust": "O número na série precisa ser um número positivo",
     "thatIsbnIsNotValid": "Esse ISBN não é válido. Confira os dígitos (10 ou 13).",
-    "languageMustBeALanguageCode": "O idioma precisa ser um código de idioma como \"en\" ou \"pt-BR\"."
+    "languageMustBeALanguageCode": "O idioma precisa ser um código de idioma como \"en\" ou \"pt-BR\".",
+    "wrongUsernameOrPasswordAway": "Usuário ou senha incorretos. Fora de casa, uma conta também pode precisar de verificação em duas etapas ou ser limitada à rede de casa; fale com o administrador do servidor."
   },
   "patterns": {
     "noMetadataSource": "Ainda não há fonte de metadados para {type}",

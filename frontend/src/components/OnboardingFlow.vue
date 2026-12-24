@@ -167,6 +167,25 @@
             </div>
           </section>
 
+          <!-- In place of the step above when this server asks for two-factor away from home and
+               this account has none: from outside, its sign-ins would only be told "wrong
+               password", so say why now, while they're at home and can set it up. -->
+          <section v-else-if="step === 'awayTwoFactor'" class="flex flex-col gap-6">
+            <header class="text-center space-y-3">
+              <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center">
+                <ShieldAlert class="w-6 h-6" />
+              </div>
+              <h2 class="text-2xl font-bold tracking-tight text-foreground">{{ $t('onboarding.awayTwoFactor.title') }}</h2>
+              <p class="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
+                {{ $t('onboarding.awayTwoFactor.text') }}
+              </p>
+            </header>
+            <div class="rounded-2xl border border-border bg-card p-5">
+              <TwoFactorSetup required-away @done="next" />
+            </div>
+            <p class="text-center text-xs text-muted-foreground">{{ $t('onboarding.awayTwoFactor.later') }}</p>
+          </section>
+
           <section v-else-if="step === 'done'" class="flex flex-col items-center text-center gap-5">
             <div class="w-16 h-16 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
               <Check class="w-8 h-8" />
@@ -184,7 +203,7 @@
               type="button"
               @click="back"
               :disabled="stepIndex === 0 || saving"
-              class="h-11 px-4 rounded-xl text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition disabled:opacity-0 disabled:pointer-events-none"
+              class="h-11 px-4 rounded-xl text-sm font-medium whitespace-nowrap text-muted-foreground hover:text-foreground hover:bg-muted transition disabled:opacity-0 disabled:pointer-events-none"
             >
               {{ $t('common.back') }}
             </button>
@@ -195,7 +214,7 @@
                 type="button"
                 @click="finish(true)"
                 :disabled="saving"
-                class="h-11 px-4 rounded-xl text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition disabled:opacity-50"
+                class="h-11 px-4 rounded-xl text-sm font-medium whitespace-nowrap text-muted-foreground hover:text-foreground hover:bg-muted transition disabled:opacity-50"
               >
                 {{ $t('common.skip') }}
               </button>
@@ -203,10 +222,10 @@
                 type="button"
                 @click="next"
                 :disabled="saving || (step === 'interests' && choices.mediaTypes.length === 0)"
-                class="h-11 px-6 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 text-sm font-semibold transition shadow-md shadow-primary/20 active:scale-95 disabled:opacity-50 flex items-center gap-2"
+                class="h-11 px-6 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 text-sm font-semibold whitespace-nowrap transition shadow-md shadow-primary/20 active:scale-95 disabled:opacity-50 flex items-center gap-2"
               >
                 <Loader2 v-if="saving" class="w-4 h-4 animate-spin" />
-                <span>{{ step === 'done' ? $t('onboarding.nav.startBrowsing') : step === 'security' ? $t('onboarding.nav.notNow') : $t('common.continue') }}</span>
+                <span>{{ step === 'done' ? $t('onboarding.nav.startBrowsing') : (step === 'security' || step === 'awayTwoFactor') ? $t('onboarding.nav.notNow') : $t('common.continue') }}</span>
                 <ArrowRight v-if="step !== 'done' && !saving" class="w-4 h-4" />
               </button>
             </div>
@@ -222,7 +241,8 @@ import { ACCENT_OPTIONS, optionLabel, surfaceOptions } from '../constants/appear
 import AppLogo from './AppLogo.vue';
 import OptionTiles from './OptionTiles.vue';
 import TwoFactorSetup from './TwoFactorSetup.vue';
-import { ref, reactive, computed, onBeforeUnmount } from 'vue';
+import { ref, reactive, computed, onMounted, onBeforeUnmount } from 'vue';
+import api from '../api/client';
 import { useAuthStore } from '../stores/auth';
 import { useThemeStore } from '../stores/theme';
 import { useCustomizationStore } from '../stores/customization';
@@ -231,7 +251,7 @@ import { ALL_MEDIA_TYPES } from '../constants/media';
 import { t, list, storedLanguageChoice } from '../i18n';
 import {
   Headphones, FileImage, Book, Tv, Film, Sparkles,
-  Check, ArrowRight, Loader2, Moon, Sun
+  Check, ArrowRight, Loader2, Moon, Sun, ShieldAlert
 } from '@lucide/vue';
 
 const emit = defineEmits(['done']);
@@ -243,12 +263,25 @@ const save = useSaveStatus();
 
 const serverName = computed(() => customizationStore.serverName || 'Plinthio');
 
+// Whether this account will be refused away from home until it has two-factor (GET /auth/2fa).
+// Until that answers, the general security step shows; the swap keeps the step count the same.
+const twoFactorNeededAway = ref(false);
+onMounted(async () => {
+  try {
+    const status = (await api.get('/auth/2fa')).data;
+    twoFactorNeededAway.value = !!status.neededAway && !status.enabled;
+  } catch (e) {
+    // An older server, or offline: the general step is still right.
+  }
+});
+
 // Accent color is offered to all users when allowed by the server admin.
 const steps = computed(() => {
   const allowAccent = authStore.isAdmin || customizationStore.isCustomizationAllowed('accentColor');
+  const security = twoFactorNeededAway.value ? 'awayTwoFactor' : 'security';
   return allowAccent
-    ? ['welcome', 'theme', 'accent', 'interests', 'security', 'done']
-    : ['welcome', 'theme', 'interests', 'security', 'done'];
+    ? ['welcome', 'theme', 'accent', 'interests', security, 'done']
+    : ['welcome', 'theme', 'interests', security, 'done'];
 });
 
 const stepIndex = ref(0);

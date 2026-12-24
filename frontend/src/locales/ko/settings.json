@@ -38,6 +38,14 @@
       "signInFailed": "{user} 님의 로그인 실패",
       "viewed": "{user} 님이 {title} 봄",
       "viewing": "{user} 님이 {title} 보는 중"
+    },
+    "reasons": {
+      "wrongPassword": "잘못된 비밀번호",
+      "unknownUser": "알 수 없는 사용자 이름",
+      "expired": "계정 만료",
+      "homeOnly": "집 네트워크 전용",
+      "needsTwoFactorAway": "외부에서는 2단계 인증 필요",
+      "wrongCode": "잘못된 2단계 인증 코드"
     }
   },
   "mediaTypes": {

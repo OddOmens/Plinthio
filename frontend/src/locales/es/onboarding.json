@@ -30,6 +30,11 @@
     "title": "Protege tu cuenta",
     "text": "Opcional. La verificación en dos pasos pide un código de tu teléfono al iniciar sesión, así que la contraseña sola no basta. Puedes activarla ahora o más tarde en Ajustes → Seguridad."
   },
+  "awayTwoFactor": {
+    "title": "Verificación en dos pasos fuera de casa",
+    "text": "Este servidor pide la verificación en dos pasos cuando inicias sesión fuera de casa, con datos móviles u otra red. Tu cuenta aún no la tiene, así que hasta que la configures, las apps y la web solo te dejarán entrar en casa.",
+    "later": "También puedes hacerlo más tarde en Ajustes → Seguridad, pero solo desde casa."
+  },
   "done": {
     "title": "Todo listo",
     "everything": "Inicio lo muestra todo. ¡A disfrutar!",

@@ -1113,6 +1113,8 @@
       "twoFactorTitle": "Meldet sich zusätzlich mit einem Code aus einer Authenticator-App an",
       "homeOnly": "Nur zu Hause",
       "homeOnlyTitle": "Kann Plinthio nur im Heimnetz nutzen",
+      "refusedAway": "Unterwegs abgelehnt",
+      "refusedAwayTitle": "Unterwegs ist Zwei-Faktor verlangt und dieses Konto hat keine, daher klappt die Anmeldung vorerst nur zu Hause",
       "kids": "Kinder",
       "unratedHidden": "Titel ohne Freigabe sind ebenfalls ausgeblendet",
       "unratedAllowed": "Titel ohne Freigabe sind erlaubt"

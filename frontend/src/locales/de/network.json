@@ -40,6 +40,13 @@
     },
     "text": "Der Server ist aus dem Internet erreichbar. Die Zwei-Faktor-Anmeldung für Admins (Einstellungen → Sicherheit) wird dringend empfohlen."
   },
+  "refusedAway": {
+    "title": {
+      "one": "{count} Konto wird unterwegs abgelehnt",
+      "other": "{count} Konten werden unterwegs abgelehnt"
+    },
+    "text": "Unterwegs ist Zwei-Faktor verlangt, und diese Konten haben sie nicht. Von außerhalb hören sie nur, Benutzername oder Passwort seien falsch, also sag ihnen Bescheid: Sie können sich zu Hause anmelden und sie unter Einstellungen → Sicherheit einschalten."
+  },
   "settings": {
     "title": "Wer sich verbinden darf",
     "remoteAccess": {

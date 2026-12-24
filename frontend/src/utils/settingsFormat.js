@@ -15,6 +15,22 @@ export const MEDIA_TYPE_INFO = Object.fromEntries(MEDIA_TYPE_ORDER.map((id) => [
 
 export const mediaTypeLabel = (type) => MEDIA_TYPE_INFO[type]?.label || type;
 
+// Why a sign-in failed, from the sign-in history's reason. Away from home the person signing in
+// is only told "wrong username or password", whatever it was; this is the real reason, for
+// admins and for the account's owner. Empty for attempts from before reasons were kept.
+const SIGN_IN_REASONS = {
+  P107: 'wrongPassword',
+  unknown_user: 'unknownUser',
+  P103: 'expired',
+  P110: 'homeOnly',
+  P112: 'needsTwoFactorAway',
+  P111: 'wrongCode'
+};
+export function signInReasonLabel(reason) {
+  const key = SIGN_IN_REASONS[reason];
+  return key ? t(`settings.activityList.reasons.${key}`) : '';
+}
+
 // SQLite's CURRENT_TIMESTAMP is UTC but stored without a timezone marker
 // ("YYYY-MM-DD HH:MM:SS"), which the JS Date constructor otherwise misreads as local time.
 export function parseServerDate(value) {

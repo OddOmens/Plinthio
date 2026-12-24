@@ -1113,6 +1113,8 @@
       "twoFactorTitle": "Se connecte aussi avec un code d'une application d'authentification",
       "homeOnly": "Maison uniquement",
       "homeOnlyTitle": "Ne peut utiliser Plinthio que depuis le réseau de la maison",
+      "refusedAway": "Refusé hors de la maison",
+      "refusedAwayTitle": "La double authentification est exigée hors de la maison et ce compte ne l'a pas : pour l'instant, il ne peut se connecter qu'à la maison",
       "kids": "Enfant",
       "unratedHidden": "Les titres non classés sont aussi masqués",
       "unratedAllowed": "Les titres non classés sont autorisés"

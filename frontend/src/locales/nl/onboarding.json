@@ -48,6 +48,11 @@
     "title": "Bescherm je account",
     "text": "Optioneel. Tweestapsverificatie vraagt bij het inloggen om een code van je telefoon, zodat een wachtwoord alleen niet genoeg is. Je kunt het nu aanzetten of later in Instellingen → Beveiliging."
   },
+  "awayTwoFactor": {
+    "title": "Tweestapsverificatie buitenshuis",
+    "text": "Deze server vraagt om tweestapsverificatie als je buitenshuis inlogt, via mobiele data of een ander netwerk. Je account heeft die nog niet, dus tot je het instelt laten de apps en het web je alleen thuis inloggen.",
+    "later": "Je kunt dit ook later doen via Instellingen → Beveiliging, maar alleen thuis."
+  },
   "done": {
     "title": "Je bent er klaar voor",
     "everything": "Home toont alles. Duik erin.",

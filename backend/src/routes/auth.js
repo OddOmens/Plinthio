@@ -15,7 +15,7 @@ import { ALL_MEDIA_TYPES } from '../config/mediaTypes.js';
 import { handle, serverError } from '../utils/http.js';
 import { sendError } from '../errors.js';
 import { normalizeUsername, USERNAME_RULE } from '../utils/username.js';
-import { requestLocation, outsideAccessError, outsideAccessProblem, saveNetworkSettings, UNTRUSTED_PROXY_HINT } from '../services/network.js';
+import { requestLocation, outsideAccessError, outsideAccessProblem, saveNetworkSettings, getNetworkSettings, refusedAwayWithoutTwoFactor, UNTRUSTED_PROXY_HINT } from '../services/network.js';
 import { isPrivateHostName, tlsSettings } from '../services/tls.js';
 import {
   newSecret, otpauthUri, verifyTotp, sealSecret, openSecret, newRecoveryCodes, useRecoveryCode,
@@ -290,7 +290,9 @@ async function issueSession(req, res, db, user, where, { via, name = null, extra
 //   3. home-only account from outside
 //   4. two-factor: a challenge for /login/2fa, or refusal from outside without 2FA where required
 // From outside, 3, 4's refusal and expiry answer like a wrong password, so they don't confirm
-// a correct guess; the real reason is logged.
+// a correct guess. That answer still says what else it might be (AWAY_SIGN_IN_MESSAGE), and
+// the real reason goes to the log and the sign-in history, where admins and the account's
+// owner can see it.
 //
 // Per-account limit on wrong passwords from outside, on top of the per-address one. Home
 // sign-ins are never held back, so outsiders can't lock the household out.
@@ -326,6 +328,10 @@ function noteOutsideFail(username) {
   }
   outsideFails.set(key, { count: 1, since: now });
 }
+
+// Every refused sign-in from outside gets exactly this, wrong password included, so it gives
+// nothing away. It keeps P107 and its status for the apps, which show the text as it comes.
+export const AWAY_SIGN_IN_MESSAGE = 'Wrong username or password. Away from home, an account may also need two-factor or be limited to the home network; ask the server\'s admin.';
 
 // Wrong 2FA codes per account (each correct password starts a fresh challenge, and addresses
 // are cheap). Home and away counted separately, so an outsider can't lock out the owner.
@@ -384,18 +390,19 @@ router.post('/login', async (req, res) => {
       return sendError(req, res, 'P108');
     }
 
-    // Recorded, logged with the real reason, and counted against the account from outside.
-    const fail = async (reason, code = 'P107') => {
+    // Recorded with the real reason, logged, and counted against the account from outside.
+    const fail = async (logLine, code = 'P107', reason = code) => {
       if (loc.away) noteOutsideFail(username);
-      await recordLoginAttempt(db, { userId: user?.id || null, username: shown, success: false, ip, userAgent, network: loc.where });
-      logger.warn('auth', reason, { ip });
-      return sendError(req, res, loc.away ? 'P107' : code);
+      await recordLoginAttempt(db, { userId: user?.id || null, username: shown, success: false, ip, userAgent, network: loc.where, reason });
+      logger.warn('auth', logLine, { ip });
+      if (loc.away) return sendError(req, res, 'P107', { message: AWAY_SIGN_IN_MESSAGE, extra: { away: true } });
+      return sendError(req, res, code);
     };
 
     if (!user) {
       // Same bcrypt time as a real account, so timing doesn't reveal which usernames exist.
       await bcrypt.compare(password, DUMMY_HASH);
-      return fail(`Failed sign-in attempt for unknown username "${shown}"`);
+      return fail(`Failed sign-in attempt for unknown username "${shown}"`, 'P107', 'unknown_user');
     }
 
     const isValid = await bcrypt.compare(password, user.password_hash);
@@ -487,7 +494,7 @@ router.post('/login/2fa', async (req, res) => {
       // They have the password, so outside wrong codes also count toward the outside lock.
       const result = codeLock.fail(lockKey);
       if (loc.away) noteOutsideFail(user.username);
-      await recordLoginAttempt(db, { userId: user.id, username: user.username, success: false, ip, userAgent, network: pending.where });
+      await recordLoginAttempt(db, { userId: user.id, username: user.username, success: false, ip, userAgent, network: pending.where, reason: 'P111' });
       logger.warn('auth', result.held
         ? `${result.count} wrong two-factor codes for "${user.username}" ${loc.away ? 'from outside' : 'at home'}: whoever is trying has the password. Code entry ${loc.away ? 'from outside' : 'at home'} is held for ${result.minutes} minutes`
         : `Wrong two-factor code for "${user.username}"`, { ip });
@@ -629,11 +636,11 @@ router.get('/access', handle(async (req, res) => {
   });
 }));
 
-async function recordLoginAttempt(db, { userId, username, success, ip, userAgent, network = null }) {
+async function recordLoginAttempt(db, { userId, username, success, ip, userAgent, network = null, reason = null }) {
   try {
     await db.run(
-      'INSERT INTO login_history (user_id, username, success, ip_address, user_agent, network) VALUES (?, ?, ?, ?, ?, ?)',
-      [userId, username, success ? 1 : 0, ip, userAgent, network]
+      'INSERT INTO login_history (user_id, username, success, ip_address, user_agent, network, reason) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      [userId, username, success ? 1 : 0, ip, userAgent, network, success ? null : reason]
     );
   } catch (err) {
     // Sign-in tracking must never break login
@@ -723,12 +730,16 @@ function sessionOnly(req, res, next) {
   next();
 }
 
+// neededAway: the server asks for two-factor away from home and this account may be used
+// there, so without it the account only signs in at home (onboarding says so).
 async function twoFactorStatus(db, userId) {
-  const row = await db.get('SELECT totp_enabled_at, totp_recovery FROM users WHERE id = ?', [userId]);
+  const row = await db.get('SELECT totp_enabled_at, totp_recovery, remote_access FROM users WHERE id = ?', [userId]);
+  const settings = await getNetworkSettings(db);
   return {
     enabled: !!row?.totp_enabled_at,
     enabledAt: row?.totp_enabled_at || null,
-    recoveryCodesLeft: row?.totp_enabled_at ? recoveryCodesLeft(row.totp_recovery) : 0
+    recoveryCodesLeft: row?.totp_enabled_at ? recoveryCodesLeft(row.totp_recovery) : 0,
+    neededAway: refusedAwayWithoutTwoFactor(settings, row ? { remote_access: row.remote_access } : null)
   };
 }
 

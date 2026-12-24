@@ -1113,6 +1113,8 @@
       "twoFactorTitle": "Logt ook in met een code uit een authenticator-app",
       "homeOnly": "Alleen thuis",
       "homeOnlyTitle": "Kan Plinthio alleen via het thuisnetwerk gebruiken",
+      "refusedAway": "Buitenshuis geweigerd",
+      "refusedAwayTitle": "Buitenshuis is tweestapsverificatie verplicht en dit account heeft die niet, dus inloggen lukt voorlopig alleen thuis",
       "kids": "Kinderen",
       "unratedHidden": "Titels zonder classificatie zijn ook verborgen",
       "unratedAllowed": "Titels zonder classificatie zijn toegestaan"

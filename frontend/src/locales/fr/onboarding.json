@@ -30,6 +30,11 @@
     "title": "Protégez votre compte",
     "text": "Facultatif. La double authentification demande un code depuis votre téléphone à la connexion : un mot de passe seul ne suffit plus. Vous pouvez l'activer maintenant ou plus tard dans Paramètres → Sécurité."
   },
+  "awayTwoFactor": {
+    "title": "Double authentification hors de la maison",
+    "text": "Ce serveur demande la double authentification quand vous vous connectez hors de la maison, en données mobiles ou sur un autre réseau. Votre compte ne l'a pas encore : tant qu'elle n'est pas configurée, les applis et le web ne vous connecteront qu'à la maison.",
+    "later": "Vous pouvez aussi le faire plus tard dans Paramètres → Sécurité, mais seulement depuis la maison."
+  },
   "done": {
     "title": "Tout est prêt",
     "everything": "L'accueil affiche tout. À vous de jouer.",

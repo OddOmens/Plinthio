@@ -38,6 +38,14 @@
       "signInFailed": "{user} failed to sign in",
       "viewed": "{user} viewed {title}",
       "viewing": "{user} is viewing {title}"
+    },
+    "reasons": {
+      "wrongPassword": "Wrong password",
+      "unknownUser": "Unknown username",
+      "expired": "Account expired",
+      "homeOnly": "Home network only",
+      "needsTwoFactorAway": "Needs two-factor away from home",
+      "wrongCode": "Wrong two-factor code"
     }
   },
   "mediaTypes": {

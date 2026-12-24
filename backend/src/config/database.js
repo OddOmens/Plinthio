@@ -105,7 +105,10 @@ async function initSchema(db) {
     'totp_secret TEXT', 'totp_pending TEXT', 'totp_enabled_at DATETIME', 'totp_last_step INTEGER',
     'totp_recovery TEXT', 'remote_access INTEGER DEFAULT 1', 'last_login_network TEXT', 'totp_pending_at TEXT'
   ]);
-  await addColumns(db, 'login_history', ['network TEXT']);
+  // reason: why a failed attempt failed (P107 wrong password, P103 expired, P110 home-only
+  // account, P112 no two-factor away from home, P111 wrong code, unknown_user). Away from home
+  // every one of these is answered as a wrong password, so this is where the truth is kept.
+  await addColumns(db, 'login_history', ['network TEXT', 'reason TEXT']);
 
   // One row per signed-in device (services/sessions.js); its session and media tokens carry
   // the id as `sid`. via: password | two-factor | code | setup, NULL for a sign-in from before

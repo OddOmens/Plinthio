@@ -93,8 +93,8 @@
     "P107": {
       "title": "Usuario o contraseña incorrectos",
       "message": "Usuario o contraseña no válidos",
-      "meaning": "Los datos de inicio de sesión no coinciden con ninguna cuenta.",
-      "fix": "Revisa el usuario y la contraseña. Un administrador puede restablecer una contraseña en Administración → Usuarios."
+      "meaning": "Los datos de acceso no coinciden con ninguna cuenta. Fuera de casa, todo inicio de sesión rechazado recibe este código, para que adivinar nunca confirme una contraseña: también una cuenta solo para casa, una caducada o una sin verificación en dos pasos donde se exige.",
+      "fix": "Revisa el usuario y la contraseña. Un administrador ve el motivo real en Administración → Actividad, y el titular de la cuenta en Ajustes → Accesos e historial. Un administrador puede restablecer una contraseña en Administración → Usuarios."
     },
     "P108": {
       "title": "Demasiados intentos de inicio de sesión",
@@ -633,7 +633,8 @@
     "youCanHaveUpTo": "Puedes tener 500 canales favoritos como máximo",
     "theNumberInTheSeriesMust": "El número en la serie debe ser un número positivo",
     "thatIsbnIsNotValid": "Ese ISBN no es válido. Revisa los dígitos (10 o 13).",
-    "languageMustBeALanguageCode": "El idioma debe ser un código de idioma como «en» o «pt-BR»."
+    "languageMustBeALanguageCode": "El idioma debe ser un código de idioma como «en» o «pt-BR».",
+    "wrongUsernameOrPasswordAway": "Usuario o contraseña incorrectos. Fuera de casa, una cuenta también puede necesitar verificación en dos pasos o estar limitada a la red de casa; pregunta al administrador del servidor."
   },
   "patterns": {
     "noMetadataSource": "Todavía no hay fuente de metadatos para {type}",

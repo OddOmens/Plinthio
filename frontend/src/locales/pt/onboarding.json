@@ -30,6 +30,11 @@
     "title": "Proteja sua conta",
     "text": "Opcional. A verificação em duas etapas pede um código do seu celular quando você entra, então só a senha não basta. Você pode ativar agora ou depois em Configurações → Segurança."
   },
+  "awayTwoFactor": {
+    "title": "Verificação em duas etapas fora de casa",
+    "text": "Este servidor pede verificação em duas etapas quando você entra fora de casa, por dados móveis ou outra rede. Sua conta ainda não a tem, então até você configurar, os apps e a web só vão deixar você entrar em casa.",
+    "later": "Você também pode fazer isso depois em Configurações → Segurança, mas só de casa."
+  },
   "done": {
     "title": "Tudo pronto",
     "everything": "O Início está mostrando tudo. Pode começar.",

@@ -81,6 +81,27 @@
       </p>
     </div>
 
+    <!-- From outside these accounts only hear "wrong username or password", so the admin is
+         the one who can tell them why. -->
+    <div
+      v-if="report.settings.remoteAccess && report.settings.require2faOutside && report.accounts.refusedAwayWithoutTwoFactor?.length"
+      id="network-refused-away"
+      class="scroll-mt-24 rounded-xl border border-amber-500/40 bg-amber-500/5 p-4 text-xs text-muted-foreground leading-relaxed flex items-start gap-3"
+    >
+      <ShieldAlert class="w-5 h-5 text-amber-500 flex-shrink-0" />
+      <div class="min-w-0">
+        <p class="text-sm font-semibold text-foreground">{{ $t('network.refusedAway.title', { count: report.accounts.refusedAwayWithoutTwoFactor.length }) }}</p>
+        <p class="mt-0.5">{{ $t('network.refusedAway.text') }}</p>
+        <ul class="mt-2 flex flex-wrap gap-1.5">
+          <li
+            v-for="a in report.accounts.refusedAwayWithoutTwoFactor"
+            :key="a.id"
+            class="px-2 py-0.5 rounded-md bg-background border border-border text-foreground font-medium [overflow-wrap:anywhere]"
+          >{{ a.username }}</li>
+        </ul>
+      </div>
+    </div>
+
     <SettingsCard id="network-remote" :title="$t('network.settings.title')">
       <div class="divide-y divide-border">
         <ToggleRow
@@ -124,6 +145,7 @@
         <li v-for="(s, i) in report.recentOutsideSignIns" :key="i" class="px-4 sm:px-5 py-2.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs">
           <span class="font-medium text-foreground">{{ s.username }}</span>
           <span :class="s.success ? 'text-emerald-500' : 'text-destructive'">{{ s.success ? $t('network.recent.signedIn') : $t('network.recent.failed') }}</span>
+          <span v-if="!s.success && signInReasonLabel(s.reason)" class="text-muted-foreground">{{ signInReasonLabel(s.reason) }}</span>
           <span class="font-mono text-muted-foreground">{{ s.ip_address }}</span>
           <span class="text-muted-foreground ml-auto">{{ formatTime(s.created_at) }}</span>
         </li>
@@ -147,8 +169,9 @@ import SectionHeader from './settings/SectionHeader.vue';
 import SettingsCard from './settings/SettingsCard.vue';
 import ToggleRow from './settings/ToggleRow.vue';
 import { t, d } from '../i18n';
-import { parseServerDate } from '../utils/settingsFormat';
+import { parseServerDate, signInReasonLabel } from '../utils/settingsFormat';
 
+const emit = defineEmits(['changed']);
 const dialog = useDialogStore();
 const report = ref(null);
 const loading = ref(false);
@@ -203,6 +226,7 @@ async function save(patch) {
   error.value = '';
   try {
     report.value = (await api.patch('/admin/network', patch)).data;
+    emit('changed');
   } catch (err) {
     error.value = err.response?.data?.error || t('network.errors.save');
   } finally {

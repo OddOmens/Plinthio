@@ -93,8 +93,8 @@
     "P107": {
       "title": "Falscher Benutzername oder falsches Passwort",
       "message": "Ungültiger Benutzername oder ungültiges Passwort",
-      "meaning": "Die Anmeldedaten passen zu keinem Konto.",
-      "fix": "Prüfe Benutzername und Passwort. Ein Admin kann ein Passwort unter Verwaltung → Benutzer zurücksetzen."
+      "meaning": "Die Anmeldedaten passen zu keinem Konto. Unterwegs bekommt jede abgelehnte Anmeldung diesen Code, damit ein Rateversuch nie ein Passwort bestätigt: auch ein Konto nur für zu Hause, ein abgelaufenes oder eines ohne Zwei-Faktor, wo sie verlangt wird.",
+      "fix": "Prüfe Benutzername und Passwort. Den wahren Grund sehen Admins unter Verwaltung → Aktivität und die Person selbst unter Einstellungen → Anmeldungen & Verlauf. Ein Admin kann ein Passwort unter Verwaltung → Benutzer zurücksetzen."
     },
     "P108": {
       "title": "Zu viele Anmeldeversuche",
@@ -633,7 +633,8 @@
     "youCanHaveUpTo": "Du kannst bis zu 500 Sender als Favoriten haben",
     "theNumberInTheSeriesMust": "Die Nummer in der Reihe muss eine positive Zahl sein",
     "thatIsbnIsNotValid": "Diese ISBN ist ungültig. Prüfe die Ziffern (10 oder 13).",
-    "languageMustBeALanguageCode": "Die Sprache muss ein Sprachcode wie „en“ oder „pt-BR“ sein."
+    "languageMustBeALanguageCode": "Die Sprache muss ein Sprachcode wie „en“ oder „pt-BR“ sein.",
+    "wrongUsernameOrPasswordAway": "Falscher Benutzername oder falsches Passwort. Unterwegs kann ein Konto auch Zwei-Faktor brauchen oder auf das Heimnetz beschränkt sein; frag den Admin des Servers."
   },
   "patterns": {
     "noMetadataSource": "Noch keine Metadatenquelle für {type}",

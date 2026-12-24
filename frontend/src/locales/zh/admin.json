@@ -1087,6 +1087,8 @@
       "twoFactorTitle": "登录时还需要验证器应用中的验证码",
       "homeOnly": "仅限在家",
       "homeOnlyTitle": "只能在家庭网络中使用Plinthio",
+      "refusedAway": "离家时被拒绝",
+      "refusedAwayTitle": "离家时要求两步验证，而此帐户尚未设置，所以目前只能在家登录",
       "kids": "儿童",
       "unratedHidden": "未分级的作品也会隐藏",
       "unratedAllowed": "允许未分级的作品"
