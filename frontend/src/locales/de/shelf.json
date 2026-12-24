@@ -57,7 +57,7 @@
   },
   "search": {
     "label": "Dieses Regal durchsuchen",
-    "placeholder": "Titel, Autor, Reihe suchen …",
+    "placeholder": "Titel, Autor, Reihe suchen",
     "clear": "Suche löschen"
   },
   "filters": {
@@ -82,7 +82,7 @@
     "title": "Titel",
     "added": "Hinzugefügt am",
     "recent": "Zuletzt geöffnet",
-    "release": "Erscheinungsdatum",
+    "release": "Erschienen am",
     "ascending": "Aufsteigend",
     "descending": "Absteigend"
   },

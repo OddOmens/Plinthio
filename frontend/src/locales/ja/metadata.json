@@ -34,7 +34,7 @@
     "unrated": "指定なし",
     "descriptionPlaceholder": "あらすじ・説明",
     "externalSources": "外部ソース",
-    "searchPlaceholder": "タイトルを検索…",
+    "searchPlaceholder": "タイトルを検索",
     "year": "年",
     "yearHint": "公開年で絞り込み（例: 2002）",
     "searchingProvider": "{provider} を検索中…",

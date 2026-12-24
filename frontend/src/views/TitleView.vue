@@ -77,15 +77,16 @@
         </div>
       </section>
 
-      <!-- With a banner the poster rises into it on wide full-width pages, so the hero mustn't clip. -->
-      <section class="relative border-b border-border/60" :class="backdropUrl ? '' : 'overflow-hidden'">
-        <template v-if="!backdropUrl">
+      <!-- Only the blurred cover is clipped, not the hero: with a banner the poster rises into it
+           on wide pages, and the phone's More menu hangs below the hero. -->
+      <section class="relative border-b border-border/60">
+        <div v-if="!backdropUrl" class="absolute inset-0 overflow-hidden pointer-events-none">
           <div
-            class="absolute inset-0 opacity-20 dark:opacity-25 blur-3xl scale-125 pointer-events-none bg-center bg-cover"
+            class="absolute inset-0 opacity-20 dark:opacity-25 blur-3xl scale-125 bg-center bg-cover"
             :style="{ backgroundImage: `url(${primaryCoverUrl})` }"
           />
-          <div class="absolute inset-0 bg-gradient-to-b from-background/30 via-background/70 to-background pointer-events-none" />
-        </template>
+          <div class="absolute inset-0 bg-gradient-to-b from-background/30 via-background/70 to-background" />
+        </div>
 
         <div class="relative page-width mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
           <div class="flex flex-col sm:flex-row gap-6 lg:gap-10 items-center sm:items-start">

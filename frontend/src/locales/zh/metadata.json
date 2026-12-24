@@ -34,7 +34,7 @@
     "unrated": "未分级",
     "descriptionPlaceholder": "剧情梗概 / 简介",
     "externalSources": "外部来源",
-    "searchPlaceholder": "搜索标题...",
+    "searchPlaceholder": "搜索标题",
     "year": "年份",
     "yearHint": "按发行年份筛选（例如2002）",
     "searchingProvider": "正在搜索 {provider}...",
@@ -64,7 +64,7 @@
       "allLibraries": "所有媒体库",
       "allMediaTypes": "所有媒体类型",
       "needsCleanup": "需要清理",
-      "searchPlaceholder": "按标题或文件名筛选...",
+      "searchPlaceholder": "按标题或文件名筛选",
       "ignored": "已忽略（{count}）",
       "label": "显示"
     },

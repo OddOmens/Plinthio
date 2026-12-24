@@ -54,7 +54,7 @@
   },
   "search": {
     "label": "Search this shelf",
-    "placeholder": "Search title, author, series…",
+    "placeholder": "Search title, author, series",
     "clear": "Clear search"
   },
   "filters": {

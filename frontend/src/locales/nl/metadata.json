@@ -34,7 +34,7 @@
     "unrated": "Niet geclassificeerd",
     "descriptionPlaceholder": "Samenvatting / beschrijving",
     "externalSources": "externe bronnen",
-    "searchPlaceholder": "Titel zoeken...",
+    "searchPlaceholder": "Titel zoeken",
     "year": "Jaar",
     "yearHint": "Filteren op releasejaar (bijv. 2002)",
     "searchingProvider": "Zoeken in {provider}...",
@@ -64,7 +64,7 @@
       "allLibraries": "Alle bibliotheken",
       "allMediaTypes": "Alle mediatypen",
       "needsCleanup": "Moet opgeschoond",
-      "searchPlaceholder": "Filteren op titel of bestandsnaam...",
+      "searchPlaceholder": "Filteren op titel of bestandsnaam",
       "ignored": "Genegeerd ({count})",
       "label": "Tonen"
     },

@@ -65,7 +65,7 @@
   },
   "search": {
     "label": "Szukaj na tej półce",
-    "placeholder": "Szukaj tytułu, autora, serii…",
+    "placeholder": "Szukaj tytułu, autora, serii",
     "clear": "Wyczyść wyszukiwanie"
   },
   "filters": {
@@ -89,7 +89,7 @@
     "label": "Kolejność sortowania",
     "title": "Tytuł",
     "added": "Data dodania",
-    "recent": "Ostatnio otwierane",
+    "recent": "Ostatnio otwarte",
     "release": "Data wydania",
     "ascending": "Rosnąco",
     "descending": "Malejąco"

@@ -97,13 +97,14 @@
           </button>
         </div>
 
+        <!-- Just the icon on a phone, so the sort order beside it has room for its longest name. -->
         <ShelfPopover
           :label="$t('shelf.filters.title')"
-          :button-class="['btn btn-secondary h-10 sm:h-9', activeCount ? 'border-primary/60 text-foreground' : '']"
+          :button-class="['btn btn-secondary h-10 sm:h-9 px-3 sm:px-3.5', activeCount ? 'border-primary/60 text-foreground' : '']"
         >
           <template #button>
             <SlidersHorizontal class="w-4 h-4" />
-            <span>{{ $t('shelf.filters.title') }}</span>
+            <span class="sr-only sm:not-sr-only">{{ $t('shelf.filters.title') }}</span>
             <span v-if="activeCount" class="min-w-[1.25rem] h-5 px-1 rounded-full bg-primary text-primary-foreground text-[11px] font-semibold flex items-center justify-center">{{ $n(activeCount) }}</span>
           </template>
           <template #default="{ close }">

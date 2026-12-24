@@ -1,7 +1,7 @@
 <template>
   <SectionHeader :title="$t('admin.metadata.title')" :description="$t('admin.metadata.description')" />
 
-  <div role="tablist" :aria-label="$t('admin.metadata.title')" class="flex items-center gap-1 bg-muted/60 p-0.5 rounded-lg border border-border self-start max-w-full overflow-x-auto no-scrollbar" @keydown="onTabKey">
+  <div role="tablist" :aria-label="$t('admin.metadata.title')" class="flex flex-wrap items-center gap-1 bg-muted/60 p-0.5 rounded-lg border border-border self-start max-w-full" @keydown="onTabKey">
     <button
       v-for="entry in TABS"
       :id="`metadata-tab-${entry.id}`"

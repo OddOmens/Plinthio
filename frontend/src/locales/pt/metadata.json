@@ -34,7 +34,7 @@
     "unrated": "Sem classificação",
     "descriptionPlaceholder": "Sinopse / descrição",
     "externalSources": "fontes externas",
-    "searchPlaceholder": "Pesquisar título...",
+    "searchPlaceholder": "Pesquisar título",
     "year": "Ano",
     "yearHint": "Filtrar por ano de lançamento (ex.: 2002)",
     "searchingProvider": "Pesquisando no {provider}...",
@@ -64,7 +64,7 @@
       "allLibraries": "Todas as bibliotecas",
       "allMediaTypes": "Todos os tipos de mídia",
       "needsCleanup": "Precisa de limpeza",
-      "searchPlaceholder": "Filtrar por título ou arquivo…",
+      "searchPlaceholder": "Filtrar por título ou arquivo",
       "ignored": "Ignorados ({count})",
       "label": "Mostrar"
     },

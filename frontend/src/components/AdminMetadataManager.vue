@@ -44,7 +44,7 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-1 bg-muted/60 p-0.5 rounded-lg border border-border overflow-x-auto no-scrollbar self-start max-w-full" role="group" :aria-label="$t('metadata.manager.filters.label')">
+      <div class="flex flex-wrap items-center gap-1 bg-muted/60 p-0.5 rounded-lg border border-border self-start max-w-full" role="group" :aria-label="$t('metadata.manager.filters.label')">
         <button
           v-for="pill in pills"
           :key="pill.id"

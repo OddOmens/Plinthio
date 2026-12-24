@@ -20,7 +20,7 @@
         </div>
 
         <!-- Category tabs, like the shelf's -->
-        <div class="flex items-center gap-1 bg-muted/50 p-1 rounded-xl border border-border overflow-x-auto no-scrollbar self-start max-w-full" role="tablist">
+        <div class="flex flex-wrap items-center gap-1 bg-muted/50 p-1 rounded-xl border border-border self-start max-w-full" role="tablist">
           <button
             v-for="cat in LIST_CATEGORIES"
             :key="cat.id"

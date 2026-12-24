@@ -809,9 +809,9 @@
         "notSet": "Non définie"
       },
       "keyLabel": "Clé API TMDB",
-      "placeholderReplace": "Collez une nouvelle clé pour la remplacer",
-      "placeholderOptional": "Collez votre propre clé TMDB (facultatif)",
-      "placeholderToken": "Collez votre jeton d'accès en lecture de l'API TMDB",
+      "placeholderReplace": "Collez une nouvelle clé",
+      "placeholderOptional": "Votre clé TMDB (facultatif)",
+      "placeholderToken": "Collez le jeton de lecture TMDB",
       "saveKey": "Enregistrer la clé",
       "useBuiltIn": "Utiliser la clé intégrée",
       "getOne": "Obtenez-en une gratuitement sur {link}.",
@@ -829,8 +829,8 @@
         "notSet": "Non définie"
       },
       "keyLabel": "Clé API Google Books",
-      "placeholder": "Collez une clé API Google Books (facultatif)",
-      "placeholderReplace": "Collez une nouvelle clé pour la remplacer",
+      "placeholder": "Clé Google Books (facultatif)",
+      "placeholderReplace": "Collez une nouvelle clé",
       "saveKey": "Enregistrer la clé",
       "getOne": "Créez-en une gratuitement dans {link} : activez la Books API, puis Identifiants → Créer des identifiants → Clé API.",
       "getOneLink": "Google Cloud Console"
@@ -845,7 +845,7 @@
       },
       "keyLabel": "Clé API Comic Vine",
       "placeholder": "Collez une clé API Comic Vine",
-      "placeholderReplace": "Collez une nouvelle clé pour la remplacer",
+      "placeholderReplace": "Collez une nouvelle clé",
       "saveKey": "Enregistrer la clé",
       "getOne": "Obtenez-en une gratuitement sur {link} une fois connecté.",
       "getOneLink": "la page API de Comic Vine"

@@ -36,7 +36,7 @@
           <div
             role="tablist"
             :aria-label="$t('editor.sections')"
-            class="flex md:flex-col gap-1 px-3 md:px-2 py-2 md:py-3 border-b md:border-b-0 md:border-r border-border overflow-x-auto no-scrollbar flex-shrink-0 md:w-48"
+            class="flex flex-wrap md:flex-nowrap md:flex-col gap-1 px-3 md:px-2 py-2 md:py-3 border-b md:border-b-0 md:border-r border-border flex-shrink-0 md:w-48"
             @keydown="onTabKey"
           >
             <button

@@ -809,9 +809,9 @@
         "notSet": "Nicht gesetzt"
       },
       "keyLabel": "TMDB-API-Schlüssel",
-      "placeholderReplace": "Neuen Schlüssel einfügen, um ihn zu ersetzen",
-      "placeholderOptional": "Eigenen TMDB-Schlüssel einfügen (optional)",
-      "placeholderToken": "Dein TMDB-API-Lesezugriffstoken einfügen",
+      "placeholderReplace": "Neuen Schlüssel einfügen",
+      "placeholderOptional": "Eigener TMDB-Schlüssel (optional)",
+      "placeholderToken": "TMDB-Lesetoken einfügen",
       "saveKey": "Schlüssel speichern",
       "useBuiltIn": "Eingebauten Schlüssel nutzen",
       "getOne": "Hol dir kostenlos einen unter {link}.",
@@ -829,8 +829,8 @@
         "notSet": "Nicht gesetzt"
       },
       "keyLabel": "Google-Books-API-Schlüssel",
-      "placeholder": "Google-Books-API-Schlüssel einfügen (optional)",
-      "placeholderReplace": "Neuen Schlüssel einfügen, um ihn zu ersetzen",
+      "placeholder": "Google-Books-Schlüssel (optional)",
+      "placeholderReplace": "Neuen Schlüssel einfügen",
       "saveKey": "Schlüssel speichern",
       "getOne": "Erstelle einen kostenlos in der {link}: Books API aktivieren, dann Anmeldedaten → Anmeldedaten erstellen → API-Schlüssel.",
       "getOneLink": "Google Cloud Console"
@@ -844,8 +844,8 @@
         "notSet": "Nicht gesetzt"
       },
       "keyLabel": "Comic-Vine-API-Schlüssel",
-      "placeholder": "Comic-Vine-API-Schlüssel einfügen",
-      "placeholderReplace": "Neuen Schlüssel einfügen, um ihn zu ersetzen",
+      "placeholder": "Comic-Vine-Schlüssel einfügen",
+      "placeholderReplace": "Neuen Schlüssel einfügen",
       "saveKey": "Schlüssel speichern",
       "getOne": "Hol dir einen kostenlos auf {link}, sobald du angemeldet bist.",
       "getOneLink": "der API-Seite von Comic Vine"

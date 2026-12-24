@@ -57,7 +57,7 @@
   },
   "search": {
     "label": "Rechercher dans cette étagère",
-    "placeholder": "Chercher titre, auteur, série…",
+    "placeholder": "Chercher titre, auteur, série",
     "clear": "Effacer la recherche"
   },
   "filters": {
@@ -81,7 +81,7 @@
     "label": "Ordre de tri",
     "title": "Titre",
     "added": "Date d'ajout",
-    "recent": "Ouverts récemment",
+    "recent": "Derniers ouverts",
     "release": "Date de sortie",
     "ascending": "Croissant",
     "descending": "Décroissant"

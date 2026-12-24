@@ -51,7 +51,7 @@
   },
   "search": {
     "label": "この棚を検索",
-    "placeholder": "タイトル、著者、シリーズを検索…",
+    "placeholder": "タイトル、著者、シリーズを検索",
     "clear": "検索をクリア"
   },
   "filters": {

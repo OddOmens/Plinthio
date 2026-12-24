@@ -96,7 +96,7 @@
       </nav>
 
       <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
-        <div class="relative hidden sm:block w-48 md:w-64 lg:w-52 xl:w-64">
+        <div class="relative hidden sm:block w-52 md:w-64 lg:w-56 xl:w-64">
           <Search class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
           <input
             type="text"
@@ -105,7 +105,8 @@
             @keydown.enter="$emit('submit-search', $event.target.value)"
             :placeholder="$t('nav.searchLibrary')"
             :aria-label="$t('nav.searchLibrary')"
-            class="w-full h-9 bg-muted/50 border border-border rounded-xl pl-8.5 pr-8 text-xs lg:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 focus:bg-background transition"
+            :class="searchQuery ? 'pr-8' : 'pr-3'"
+            class="w-full h-9 bg-muted/50 border border-border rounded-xl pl-8.5 text-xs lg:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 focus:bg-background transition"
           />
           <button :aria-label="$t('nav.clearSearch')"
             v-if="searchQuery"

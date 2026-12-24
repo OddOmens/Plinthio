@@ -54,7 +54,7 @@
   },
   "search": {
     "label": "Pesquisar nesta estante",
-    "placeholder": "Pesquisar título, autor, série…",
+    "placeholder": "Pesquisar título, autor, série",
     "clear": "Limpar pesquisa"
   },
   "filters": {
@@ -79,7 +79,7 @@
     "title": "Título",
     "added": "Data de adição",
     "recent": "Recentes",
-    "release": "Data de lançamento",
+    "release": "Lançamento",
     "ascending": "Crescente",
     "descending": "Decrescente"
   },

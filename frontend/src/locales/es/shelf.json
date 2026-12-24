@@ -57,7 +57,7 @@
   },
   "search": {
     "label": "Buscar en esta estantería",
-    "placeholder": "Buscar título, autor, serie…",
+    "placeholder": "Buscar título, autor, serie",
     "clear": "Borrar búsqueda"
   },
   "filters": {

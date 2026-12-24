@@ -812,7 +812,7 @@
         "notSet": "未设置"
       },
       "keyLabel": "Google Books API 密钥",
-      "placeholder": "粘贴 Google Books API 密钥（可选）",
+      "placeholder": "Google Books API 密钥（可选）",
       "placeholderReplace": "粘贴新密钥以替换",
       "saveKey": "保存密钥",
       "getOne": "可在 {link} 免费创建：启用 Books API，然后依次选择“凭据”→“创建凭据”→“API 密钥”。",

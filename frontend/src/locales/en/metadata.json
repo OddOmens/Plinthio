@@ -34,7 +34,7 @@
     "unrated": "Unrated",
     "descriptionPlaceholder": "Synopsis / description",
     "externalSources": "external sources",
-    "searchPlaceholder": "Search title...",
+    "searchPlaceholder": "Search title",
     "year": "Year",
     "yearHint": "Filter by release year (e.g. 2002)",
     "searchingProvider": "Searching {provider}...",
@@ -64,7 +64,7 @@
       "allLibraries": "All Libraries",
       "allMediaTypes": "All Media Types",
       "needsCleanup": "Needs Cleanup",
-      "searchPlaceholder": "Filter by title or file name...",
+      "searchPlaceholder": "Filter by title or file name",
       "ignored": "Ignored ({count})",
       "label": "Show"
     },

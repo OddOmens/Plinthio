@@ -54,7 +54,7 @@
   },
   "search": {
     "label": "Cerca in questo scaffale",
-    "placeholder": "Cerca titolo, autore, serie…",
+    "placeholder": "Cerca titolo, autore, serie",
     "clear": "Cancella ricerca"
   },
   "filters": {

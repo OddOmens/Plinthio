@@ -54,7 +54,7 @@
   },
   "search": {
     "label": "Deze plank doorzoeken",
-    "placeholder": "Zoek titel, auteur, serie…",
+    "placeholder": "Zoek titel, auteur, serie",
     "clear": "Zoekopdracht wissen"
   },
   "filters": {
@@ -77,7 +77,7 @@
   "sort": {
     "label": "Sorteervolgorde",
     "title": "Titel",
-    "added": "Datum toegevoegd",
+    "added": "Toegevoegd op",
     "recent": "Recent geopend",
     "release": "Releasedatum",
     "ascending": "Oplopend",

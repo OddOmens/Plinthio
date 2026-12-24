@@ -51,7 +51,7 @@
   },
   "search": {
     "label": "이 책장 검색",
-    "placeholder": "제목, 저자, 시리즈 검색…",
+    "placeholder": "제목, 저자, 시리즈 검색",
     "clear": "검색어 지우기"
   },
   "filters": {

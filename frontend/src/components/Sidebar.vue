@@ -17,7 +17,8 @@
           @keydown.enter="$emit('submit-search', $event.target.value)"
           :placeholder="$t('nav.searchLibrary')"
           :aria-label="$t('nav.searchLibrary')"
-          class="w-full h-10 bg-muted/50 border border-border rounded-xl pl-10 pr-9 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 focus:bg-background transition"
+          :class="searchQuery ? 'pr-9' : 'pr-3'"
+          class="w-full h-10 bg-muted/50 border border-border rounded-xl pl-10 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 focus:bg-background transition"
         />
         <button :aria-label="$t('nav.clearSearch')"
           v-if="searchQuery"
