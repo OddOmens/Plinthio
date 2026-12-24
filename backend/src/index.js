@@ -205,9 +205,11 @@ app.use('/api/kosync', mediaLimiter, kosyncRoutes);
 // Kobo e-readers, signed in by the device token in the path (routes/kobo.js).
 app.use('/kobo/:token', mediaLimiter, koboDevice);
 
+// AUTH_RATE_LIMIT exists for the browser tests, whose whole run signs in from one address.
+const authRateLimit = /^[1-9]\d*$/.test(process.env.AUTH_RATE_LIMIT || '') ? Number(process.env.AUTH_RATE_LIMIT) : 60;
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 60,
+  max: authRateLimit,
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'Too many authentication attempts. Please try again later.', code: 'P108' },

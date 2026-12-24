@@ -35,6 +35,7 @@ test('an account refused away from home: what it hears, its welcome step, and wh
     await next.click(); // theme
     await next.click(); // accent
     await next.click(); // interests
+    await page.getByRole('button', { name: 'Not now' }).click(); // import from another app
     await expect(page.getByRole('heading', { name: 'Two-factor for away from home' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Turn on two-factor' })).toBeVisible();
     // Required here, so the shared setup card mustn't call it optional.
