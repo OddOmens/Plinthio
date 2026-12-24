@@ -152,6 +152,8 @@ describe('reading uploads', () => {
     }, { file: 'KoboReader.sqlite' });
     assert.deepEqual(rows, [{ Title: 'Dune' }]);
     await assert.rejects(files.withSqlite(buffer, (upload) => upload.all('INSERT INTO content VALUES (?, ?)', ['X', 1]), { file: 'k.sqlite' }), (e) => e.plinthioCode === 'P511');
+    await assert.rejects(files.withSqlite(buffer, (upload) => upload.get("WITH n AS (SELECT 1) DELETE FROM content"), { file: 'k.sqlite' }), (e) => e.plinthioCode === 'P511');
+    await assert.rejects(files.withSqlite(buffer, (upload) => upload.all('PRAGMA journal_mode = DELETE'), { file: 'k.sqlite' }), (e) => e.plinthioCode === 'P511');
     // A query that runs on and on is stopped.
     await assert.rejects(files.withSqlite(buffer, (upload) => upload.all('WITH RECURSIVE c(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM c) SELECT COUNT(*) FROM c'), { timeoutMs: 200 }), (e) => e.plinthioCode === 'P512');
     // Rows are counted across every query on the file, and stop the reading past the budget.

@@ -217,6 +217,14 @@ export async function withSqlite(buffer, fn, { file = null, timeoutMs = QUERY_MS
       }
     };
     let rowsLeft = maxFileRows;
+    // Read-only and immutable aren't honoured on every platform (an INSERT went through on
+    // Windows), so anything but a plain read is refused before it reaches SQLite.
+    const readOnly = (sql) => {
+      const text = String(sql).trim();
+      if (/^SELECT\b/i.test(text)) return;
+      if (/^WITH\b/i.test(text) && !/\b(INSERT|UPDATE|DELETE|REPLACE)\b/i.test(text)) return;
+      throw fileError('P511', file);
+    };
     const each = (sql, params) => new Promise((resolve, reject) => {
       const rows = [];
       let over = false;
@@ -238,8 +246,8 @@ export async function withSqlite(buffer, fn, { file = null, timeoutMs = QUERY_MS
       });
     });
     const api = {
-      all: (sql, params = []) => timed(() => each(sql, params)),
-      get: (sql, params = []) => timed(() => db.get(sql, params)),
+      all: (sql, params = []) => timed(async () => { readOnly(sql); return each(sql, params); }),
+      get: (sql, params = []) => timed(async () => { readOnly(sql); return db.get(sql, params); }),
       tables: async () => new Set((await api.all("SELECT name FROM sqlite_master WHERE type = 'table'")).map((r) => r.name)),
       // A table's column names, lower case, to check a version's schema before reading it.
       columns: async (table) => new Set((await api.all('SELECT name FROM pragma_table_info(?)', [table])).map((r) => String(r.name).toLowerCase()))
