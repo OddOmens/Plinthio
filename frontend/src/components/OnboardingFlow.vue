@@ -155,6 +155,8 @@
             </p>
           </section>
 
+          <OnboardingImport v-else-if="step === 'import'" @imported="imported = true" />
+
           <section v-else-if="step === 'security'" class="flex flex-col gap-6">
             <header class="text-center space-y-2">
               <h2 class="text-2xl font-bold tracking-tight text-foreground">{{ $t('onboarding.security.title') }}</h2>
@@ -184,7 +186,7 @@
               type="button"
               @click="back"
               :disabled="stepIndex === 0 || saving"
-              class="h-11 px-4 rounded-xl text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition disabled:opacity-0 disabled:pointer-events-none"
+              class="h-11 px-3 sm:px-4 rounded-xl text-sm font-medium whitespace-nowrap text-muted-foreground hover:text-foreground hover:bg-muted transition disabled:opacity-0 disabled:pointer-events-none"
             >
               {{ $t('common.back') }}
             </button>
@@ -195,7 +197,7 @@
                 type="button"
                 @click="finish(true)"
                 :disabled="saving"
-                class="h-11 px-4 rounded-xl text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition disabled:opacity-50"
+                class="h-11 px-3 sm:px-4 rounded-xl text-sm font-medium whitespace-nowrap text-muted-foreground hover:text-foreground hover:bg-muted transition disabled:opacity-50"
               >
                 {{ $t('common.skip') }}
               </button>
@@ -203,10 +205,10 @@
                 type="button"
                 @click="next"
                 :disabled="saving || (step === 'interests' && choices.mediaTypes.length === 0)"
-                class="h-11 px-6 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 text-sm font-semibold transition shadow-md shadow-primary/20 active:scale-95 disabled:opacity-50 flex items-center gap-2"
+                class="h-11 px-4 sm:px-6 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 text-sm font-semibold whitespace-nowrap transition shadow-md shadow-primary/20 active:scale-95 disabled:opacity-50 flex items-center gap-2"
               >
                 <Loader2 v-if="saving" class="w-4 h-4 animate-spin" />
-                <span>{{ step === 'done' ? $t('onboarding.nav.startBrowsing') : step === 'security' ? $t('onboarding.nav.notNow') : $t('common.continue') }}</span>
+                <span class="whitespace-nowrap">{{ nextLabel }}</span>
                 <ArrowRight v-if="step !== 'done' && !saving" class="w-4 h-4" />
               </button>
             </div>
@@ -222,6 +224,7 @@ import { ACCENT_OPTIONS, optionLabel, surfaceOptions } from '../constants/appear
 import AppLogo from './AppLogo.vue';
 import OptionTiles from './OptionTiles.vue';
 import TwoFactorSetup from './TwoFactorSetup.vue';
+import OnboardingImport from './OnboardingImport.vue';
 import { ref, reactive, computed, onBeforeUnmount } from 'vue';
 import { useAuthStore } from '../stores/auth';
 import { useThemeStore } from '../stores/theme';
@@ -247,13 +250,21 @@ const serverName = computed(() => customizationStore.serverName || 'Plinthio');
 const steps = computed(() => {
   const allowAccent = authStore.isAdmin || customizationStore.isCustomizationAllowed('accentColor');
   return allowAccent
-    ? ['welcome', 'theme', 'accent', 'interests', 'security', 'done']
-    : ['welcome', 'theme', 'interests', 'security', 'done'];
+    ? ['welcome', 'theme', 'accent', 'interests', 'import', 'security', 'done']
+    : ['welcome', 'theme', 'interests', 'import', 'security', 'done'];
 });
 
 const stepIndex = ref(0);
 const step = computed(() => steps.value[stepIndex.value]);
 const saving = ref(false);
+// After an import on its step, moving on no longer reads as declining one.
+const imported = ref(false);
+
+const nextLabel = computed(() => {
+  if (step.value === 'done') return t('onboarding.nav.startBrowsing');
+  if (step.value === 'security' || (step.value === 'import' && !imported.value)) return t('onboarding.nav.notNow');
+  return t('common.continue');
+});
 
 // An admin's pick here is the server's default, so it starts from that rather than from an
 // accent of their own.

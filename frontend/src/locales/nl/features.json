@@ -253,36 +253,57 @@
   },
   "importApps": {
     "title": "Importeren uit een andere app",
-    "description": "Haal je markeringen, leesgeschiedenis, beoordelingen en collecties over uit een andere lees-app. Je ziet wat er verandert voordat er iets wordt opgeslagen. Er wordt niets verwijderd, en je eigen beoordelingen en verdere voortgang blijven zoals ze zijn.",
+    "description": "Haal over wat je in een andere app, op een andere server of in een tracker hebt gelezen, beluisterd en bekeken: afgeronde titels met hun datums, voortgang, beoordelingen, markeringen en lijsten. Je ziet wat er verandert voordat er iets wordt opgeslagen. Er wordt niets verwijderd, en je eigen beoordelingen en verdere voortgang blijven zoals ze zijn.",
     "source": "App om uit te importeren",
-    "sources": {
-      "bookorbit": {
-        "name": "BookOrbit",
-        "desc": "Markeringen en notities, leesstatus en voortgang, beoordelingen, eerdere leesbeurten en collecties",
-        "steps": "Download in BookOrbit een of meer van deze bestanden en kies ze hier allemaal tegelijk:",
-        "highlights": "Markeringen: Annotations → Export → JSON. Het tabblad Highlights van een boek exporteert alleen dat boek. CSV en Markdown werken ook, maar Markdown heeft geen posities, dus die markeringen worden alleen op hun tekst geplaatst.",
-        "books": "Status, voortgang en beoordelingen: open een bibliotheek in tabelweergave en kies Export Metadata. Kies alle overeenkomende boeken, CSV of JSON, de canonieke kolommen en vink Include personal data aan.",
-        "history": "Eerdere leesbeurten met hun datums: Reading history → Export → CSV of JSON, voor de hele periode.",
-        "collections": "Collecties: open een collectie in tabelweergave en gebruik Export Metadata op dezelfde manier. Elk van die bestanden wordt een van je bibliotheken."
-      }
+    "group": "Soort app",
+    "groups": {
+      "reading": "Lezen",
+      "servers": "Leesservers",
+      "trackers": "Trackers",
+      "video": "Videoservers"
     },
+    "inputLabel": "Importeren uit",
+    "inputs": {
+      "files": "Exportbestanden",
+      "server": "Server",
+      "username": "Gebruikersnaam"
+    },
+    "howTo": "Zo krijg je je geschiedenis",
     "chooseFiles": "Bestanden kiezen",
-    "filesHint": "Tot 6 bestanden van elk 16 MB. Markeringen komen bij EPUB-boeken.",
-    "working": "Titels worden gekoppeld en markeringen geplaatst. Bij een grote bibliotheek kan dat een minuut duren.",
+    "filesLimit": "Tot {count} bestanden van elk {size}.",
+    "working": "Je titels worden gelezen en gekoppeld. Bij een grote bibliotheek kan dat een minuut duren.",
+    "serverUrl": "Serveradres",
+    "signInWith": "Inloggen met",
+    "auth": {
+      "apiKey": "API-sleutel",
+      "password": "Gebruikersnaam en wachtwoord"
+    },
+    "apiKey": "API-sleutel",
+    "account": "Gebruikersnaam",
+    "preview": "Voorbeeld",
+    "keyHint": "De sleutel of het wachtwoord wordt alleen voor deze import gebruikt en niet bewaard.",
     "fileKinds": {
       "highlights": "Markeringen",
       "books": "Boekgegevens",
-      "history": "Leesgeschiedenis"
+      "history": "Leesgeschiedenis",
+      "server": "Server",
+      "account": "Account"
     },
     "fileLine": "{file} · {kind}",
     "kinds": {
       "finished": "Als gelezen gemarkeerd",
       "reads": "Eerdere leesbeurten",
       "progress": "Leesvoortgang",
+      "readingTime": "Leestijd",
+      "watched": "Gemarkeerd als gezien",
+      "plays": "Eerder gekeken",
+      "resume": "Hervatpunten",
       "ratings": "Beoordelingen",
       "toRead": "Wil ik lezen",
+      "watchlist": "Kijklijst",
       "libraries": "Bibliotheekitems",
-      "highlights": "Markeringen"
+      "highlights": "Markeringen",
+      "bookmarks": "Bladwijzers"
     },
     "count": {
       "add": "Toe te voegen: {count}",
@@ -292,7 +313,6 @@
       "added": "Toegevoegd: {count}"
     },
     "keptHint": "Jouw versie gehouden: deze server heeft al je beoordeling, of voortgang die verder of recenter is, dus die blijft zoals hij is.",
-    "highlightLimit": "{file} bevat precies 5.000 markeringen, het maximum dat BookOrbit in één export zet, dus er kunnen er ontbreken. Exporteer de boeken met de meeste markeringen ook via hun tabblad Highlights.",
     "libraryName": "Naam van de bibliotheek",
     "libraryFrom": "{file} · Titels: {count}",
     "libraryDefault": "Collectie {n}",
@@ -301,6 +321,7 @@
       "other": "{count} titels zonder match"
     },
     "titleBy": "{title} — {author}",
+    "titleYear": "{title} ({year})",
     "withReason": "{text} ({reason})",
     "unplaced": {
       "one": "{count} markering kan niet worden geplaatst",
@@ -313,7 +334,8 @@
       "notFound": "tekst niet gevonden in de kopie op deze server",
       "noText": "een paginanotitie zonder tekst",
       "unreadable": "het bestand van het boek kon niet worden gelezen",
-      "limit": "meer dan een boek kan bevatten (5000)"
+      "limit": "meer dan een boek kan bevatten (5000)",
+      "noEpisode": "die afleveringen staan hier niet"
     },
     "import": "Importeren",
     "nothing": "Niets nieuws te importeren: alles uit deze bestanden staat hier al of heeft geen match op deze server.",

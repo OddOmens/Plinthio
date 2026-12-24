@@ -1,0 +1,32 @@
+{
+  "_about": "What a Plex Media Server answers with Accept: application/json, shaped after its API docs (identity, library sections, a section's /all listing with includeGuids=1). Made-up library, no one's real data. viewOffset and duration are milliseconds, lastViewedAt seconds since 1970, userRating 0-10.",
+  "identity": { "MediaContainer": { "size": 0, "claimed": true, "machineIdentifier": "0f1e2d3c4b5a69788796a5b4c3d2e1f0aabbccdd", "version": "1.41.3.9314-a0bfb8370" } },
+  "sections": [
+    { "key": "1", "type": "movie", "title": "Films", "agent": "tv.plex.agents.movie" },
+    { "key": "2", "type": "show", "title": "TV", "agent": "tv.plex.agents.series" },
+    { "key": "3", "type": "artist", "title": "Music", "agent": "tv.plex.agents.music" }
+  ],
+  "movies": [
+    { "ratingKey": "101", "type": "movie", "title": "Heat", "year": 1995, "guid": "plex://movie/5d776830880197001ec90fab", "Guid": [{ "id": "imdb://tt0113277" }, { "id": "tmdb://949" }, { "id": "tvdb://1231" }],
+      "viewCount": 2, "lastViewedAt": 1772398800, "userRating": 8.0, "duration": 10200000, "Media": [{ "Part": [{ "file": "/data/Movies/Heat (1995)/Heat (1995).mkv" }] }] },
+    { "ratingKey": "102", "type": "movie", "title": "Amélie", "originalTitle": "Le Fabuleux Destin d'Amélie Poulain", "year": 2001, "guid": "com.plexapp.agents.imdb://tt0211915?lang=en",
+      "viewOffset": 1800000, "lastViewedAt": 1764583200, "duration": 7300000 },
+    { "ratingKey": "103", "type": "movie", "title": "Alien", "year": 1979, "guid": "plex://movie/5d7768244de0ee001fcc8c41", "Guid": [{ "id": "tmdb://348" }], "duration": 7020000 }
+  ],
+  "shows": [
+    { "ratingKey": "200", "type": "show", "title": "The Expanse", "year": 2015, "guid": "plex://show/5d9c086c46115600200aa2fe", "Guid": [{ "id": "tvdb://280619" }, { "id": "tmdb://63639" }, { "id": "imdb://tt3230854" }], "userRating": 9.0 },
+    { "ratingKey": "300", "type": "show", "title": "Firefly", "year": 2002, "guid": "com.plexapp.agents.thetvdb://78874?lang=en" },
+    { "ratingKey": "400", "type": "show", "title": "Sousou no Frieren", "year": 2023, "guid": "com.plexapp.agents.hama://tvdb-424536?lang=en" }
+  ],
+  "episodes": [
+    { "ratingKey": "2102", "type": "episode", "title": "The Big Empty", "grandparentRatingKey": "200", "grandparentTitle": "The Expanse", "parentIndex": 1, "index": 2, "guid": "plex://episode/5d9c1276e9d5a1001f4f2e53", "Guid": [{ "id": "tvdb://5352441" }],
+      "viewCount": 1, "lastViewedAt": 1673380800, "duration": 2700000 },
+    { "ratingKey": "2103", "type": "episode", "title": "Remember the Cant", "grandparentRatingKey": "200", "grandparentTitle": "The Expanse", "parentIndex": 1, "index": 3,
+      "viewOffset": 600000, "lastViewedAt": 1673472600, "duration": 2700000 },
+    { "ratingKey": "2201", "type": "episode", "title": "Dulcinea", "grandparentRatingKey": "200", "grandparentTitle": "The Expanse", "parentIndex": 1, "index": 1, "duration": 2700000 },
+    { "ratingKey": "3101", "type": "episode", "title": "Serenity", "grandparentRatingKey": "300", "grandparentTitle": "Firefly", "parentIndex": 1, "index": 1, "guid": "com.plexapp.agents.thetvdb://78874/1/1?lang=en",
+      "viewCount": 1, "lastViewedAt": 1609531200, "userRating": 10.0 },
+    { "ratingKey": "4101", "type": "episode", "title": "The Journey's End", "grandparentRatingKey": "400", "grandparentTitle": "Sousou no Frieren", "parentIndex": 1, "index": 1, "viewCount": 1, "lastViewedAt": 1704481200 },
+    { "ratingKey": "4900", "type": "episode", "title": "Recap", "grandparentRatingKey": "400", "grandparentTitle": "Sousou no Frieren", "viewCount": 1, "lastViewedAt": 1704567600 }
+  ]
+}

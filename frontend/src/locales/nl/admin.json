@@ -259,6 +259,12 @@
         },
         "hint": "Een geaccepteerde film of serie gaat door naar Seerr als dat hieronder aanstaat. Een verzoek wordt vanzelf als toegevoegd gemarkeerd zodra een scan de titel vindt."
       }
+    },
+    "importServers": {
+      "title": "Servers waaruit iedereen mag importeren",
+      "desc": "Iedereen kan importeren uit servers op internet. Servers in je lokale netwerk, en deze machine, zijn alleen voor beheerders, tenzij ze hier staan.",
+      "label": "Servernamen of -adressen",
+      "hint": "Eén per regel, zoals jellyfin.lan of 192.168.1.20. Dan kan iedereen op deze server eruit importeren met een eigen sleutel of eigen inloggegevens."
     }
   },
   "kids": {

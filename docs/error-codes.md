@@ -436,11 +436,11 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 *HTTP 400.* A file uploaded to Settings → Sync & history → Import from another app is not one of the exports Plinthio reads for the app chosen there, or it was changed after it was downloaded. The response names the file.
 
-**What to do:** Upload the files the other app downloads, unchanged. For BookOrbit: the highlights export (JSON, CSV or Markdown), Export Metadata from the table view with personal data included (CSV or JSON), and the reading history (CSV or JSON). The steps are in the Reading apps guide.
+**What to do:** Upload the files the other app downloads, unchanged. The card lists the files each app gives and how to download them.
 
 ### P512: Import too large
 
-*HTTP 413.* An import takes up to 6 files of up to 16 MB each, with up to 200,000 rows between them.
+*HTTP 413.* An import takes up to 6 files, each up to the size the card shows for that app (16 MB for most exports, more for database files), with up to 200,000 rows between them. A server import stops at the same number of rows.
 
 **What to do:** Import in parts: export one library, collection or year at a time from the other app, and import each.
 
@@ -449,6 +449,48 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 *HTTP 404.* A preview is kept for a day and can be confirmed once. It was already imported, cancelled, replaced by a newer preview, or is more than a day old.
 
 **What to do:** Choose the files again to get a fresh preview, then confirm it.
+
+### P514: Other server unreachable
+
+*HTTP 502.* Importing from another server needs Plinthio itself to connect to it. The address did not answer, or answered too slowly.
+
+**What to do:** Check the address, including http or https and the port. It must be one the Plinthio server can reach: inside Docker, `localhost` is the Plinthio container, not the machine it runs on.
+
+### P515: Other server refused the sign-in
+
+*HTTP 502.* The server answered, but turned down the API key, token or username and password that were entered.
+
+**What to do:** Create a new API key on the other server, or check the username and password, and try again. They are used for this one import and not kept.
+
+### P516: Not the expected server
+
+*HTTP 502.* Something answered at the address, but not as the app chosen for the import does: it may be another app, a version Plinthio cannot read, a page in front of the server, or an answer too large to read.
+
+**What to do:** Check that the address opens the other app in a browser, and choose the matching app on the card. If the server sits behind a reverse proxy, use the address that reaches the app itself.
+
+### P517: Address not allowed for imports
+
+*HTTP 403.* Addresses on the local network, and the machine Plinthio runs on, are only for admins, unless an admin has listed the server under Admin → Features → Servers people may import from. Some addresses are never used.
+
+**What to do:** Ask an admin to add the server to Servers people may import from, or to run the import for you.
+
+### P518: Archive too large to unpack
+
+*HTTP 413.* A ZIP or compressed file holds more files, or unpacks to more data, than an import reads, or it is protected with a password.
+
+**What to do:** Upload the export as the other app made it. If it really is that large, export a smaller part, such as one year or one list, and import each.
+
+### P519: Account not found
+
+*HTTP 404.* The other service has no account with that username, or its list is private, so there is nothing Plinthio can read.
+
+**What to do:** Check the spelling of the username. If the list is private, make it public on the other service for the import, or download its export file and upload that instead.
+
+### P520: Other service busy
+
+*HTTP 503.* The other app or service answered that too many requests were made, or that it is temporarily unavailable.
+
+**What to do:** Wait a few minutes and run the import again. Nothing from the stopped attempt was saved.
 
 ## Watch parties
 

@@ -1,0 +1,50 @@
+[
+  {
+    "rank": 1,
+    "id": 60001,
+    "listed_at": "2024-05-01T10:00:00.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "title": "Perfect Days",
+      "year": 2023,
+      "ids": {
+        "trakt": 852416,
+        "slug": "perfect-days-2023",
+        "imdb": "tt27503384",
+        "tmdb": 976893
+      }
+    }
+  },
+  {
+    "rank": 2,
+    "id": 60002,
+    "listed_at": "2024-05-02T10:00:00.000Z",
+    "notes": null,
+    "type": "episode",
+    "episode": {
+      "season": 2,
+      "number": 1,
+      "title": "Safe",
+      "ids": {
+        "trakt": 1301,
+        "tvdb": 5001301,
+        "imdb": null,
+        "tmdb": 1001301
+      }
+    },
+    "show": {
+      "title": "The Expanse",
+      "year": 2015,
+      "ids": {
+        "trakt": 77199,
+        "slug": "the-expanse",
+        "tvdb": 280619,
+        "imdb": "tt3230854",
+        "tmdb": 63639,
+        "tvrage": null
+      },
+      "aired_episodes": 62
+    }
+  }
+]

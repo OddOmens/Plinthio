@@ -253,36 +253,57 @@
   },
   "importApps": {
     "title": "Import from another app",
-    "description": "Bring your highlights, reading history, ratings and collections from another reading app. You see what will change before anything is saved. Nothing is removed, and your own ratings and progress that is further along stay as they are.",
+    "description": "Bring what you've read, listened to and watched from another app, server or tracker: finished titles with their dates, progress, ratings, highlights and lists. You see what will change before anything is saved. Nothing is removed, and your own ratings and progress that is further along stay as they are.",
     "source": "App to import from",
-    "sources": {
-      "bookorbit": {
-        "name": "BookOrbit",
-        "desc": "Highlights and notes, reading status and progress, ratings, past reads and collections",
-        "steps": "In BookOrbit, download any of these files, then choose them all here at once:",
-        "highlights": "Highlights: Annotations → Export → JSON. A book's Highlights tab exports just that book. CSV and Markdown work too, but Markdown has no positions, so its highlights are placed by their text alone.",
-        "books": "Status, progress and ratings: open a library in table view, then Export Metadata. Choose all matching books, CSV or JSON, the canonical columns, and tick Include personal data.",
-        "history": "Past reads with their dates: Reading history → Export → CSV or JSON, for all time.",
-        "collections": "Collections: open a collection in table view and use Export Metadata the same way. Each of these files becomes one of your libraries."
-      }
+    "group": "Kind of app",
+    "groups": {
+      "reading": "Reading",
+      "servers": "Reading servers",
+      "trackers": "Trackers",
+      "video": "Video servers"
     },
+    "inputLabel": "Import from",
+    "inputs": {
+      "files": "Export files",
+      "server": "Server",
+      "username": "Username"
+    },
+    "howTo": "How to get your history",
     "chooseFiles": "Choose files",
-    "filesHint": "Up to 6 files, 16 MB each. Highlights are added to EPUB books.",
-    "working": "Matching titles and placing highlights. A large library can take a minute.",
+    "filesLimit": "Up to {count} files, {size} each.",
+    "working": "Reading and matching your titles. A large library can take a minute.",
+    "serverUrl": "Server address",
+    "signInWith": "Sign in with",
+    "auth": {
+      "apiKey": "API key",
+      "password": "Username and password"
+    },
+    "apiKey": "API key",
+    "account": "Username",
+    "preview": "Preview",
+    "keyHint": "The key or password is used for this import only and isn't kept.",
     "fileKinds": {
       "highlights": "Highlights",
       "books": "Book details",
-      "history": "Reading history"
+      "history": "Reading history",
+      "server": "Server",
+      "account": "Account"
     },
     "fileLine": "{file} · {kind}",
     "kinds": {
       "finished": "Marked finished",
       "reads": "Past reads",
       "progress": "Reading progress",
+      "readingTime": "Reading time",
+      "watched": "Marked watched",
+      "plays": "Past watches",
+      "resume": "Resume points",
       "ratings": "Ratings",
       "toRead": "Want to read",
+      "watchlist": "Watchlist",
       "libraries": "Library entries",
-      "highlights": "Highlights"
+      "highlights": "Highlights",
+      "bookmarks": "Bookmarks"
     },
     "count": {
       "add": "To add: {count}",
@@ -292,7 +313,6 @@
       "added": "Added: {count}"
     },
     "keptHint": "Kept yours: this server already has your rating, or progress that is further along or more recent, so it stays as it is.",
-    "highlightLimit": "{file} holds exactly 5,000 highlights, the most BookOrbit puts in one export, so some may be missing. Export the books with the most highlights from their Highlights tab as well.",
     "libraryName": "Library name",
     "libraryFrom": "{file} · Titles: {count}",
     "libraryDefault": "Collection {n}",
@@ -301,6 +321,7 @@
       "other": "{count} titles weren't matched"
     },
     "titleBy": "{title} — {author}",
+    "titleYear": "{title} ({year})",
     "withReason": "{text} ({reason})",
     "unplaced": {
       "one": "{count} highlight can't be placed",
@@ -313,7 +334,8 @@
       "notFound": "text not found in this server's copy",
       "noText": "a page note without text",
       "unreadable": "the book's file couldn't be read",
-      "limit": "more than one book can hold (5,000)"
+      "limit": "more than one book can hold (5,000)",
+      "noEpisode": "those episodes aren't here"
     },
     "import": "Import",
     "nothing": "Nothing new to import: everything in these files is already here or has no match on this server.",

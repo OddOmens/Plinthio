@@ -1,0 +1,92 @@
+{
+  "anilist": {
+    "name": "AniList",
+    "desc": "按用户名导入动画和漫画列表：集数、卷数、评分、完成日期和自定义列表",
+    "intro": "输入你的 AniList 用户名。只能读取公开列表：",
+    "steps": {
+      "1": "用户名就在你的个人资料地址中：anilist.co/user/YourName",
+      "2": "如果你的列表是私密的，请在导入期间设为公开，或在 AniList 的列表设置中导出为 XML，再通过 MyAnimeList 导入该文件。",
+      "3": "你的自定义列表会变成资料库，确认前可以为它们命名。"
+    },
+    "hint": "只会向 AniList 发送你的用户名。",
+    "warnings": {
+      "chaptersOnly": "{file}：部分漫画只记录了话数，因此无法把它们的卷标记为已读。"
+    }
+  },
+  "myanimelist": {
+    "name": "MyAnimeList",
+    "desc": "动画和漫画列表：已看集数、已读卷数、评分、完成日期和计划观看",
+    "intro": "在 MyAnimeList 导出你的两个列表，然后在这里同时选择这两个文件：",
+    "steps": {
+      "1": "登录 myanimelist.net 后，打开 myanimelist.net/panel.php?go=export。",
+      "2": "选择 Anime List 并点击 Export My List，然后对 Manga List 执行同样的操作。下载的是 .xml.gz 文件，无需解压。",
+      "3": "如果使用 Kitsu，请在 Kitsu 的设置中把资料库导出为 MyAnimeList XML 文件，然后在这里选择该文件。"
+    },
+    "hint": "本服务器已与 AniList 匹配的剧集按 ID 查找，其他按标题查找。后续季度（如 Season 2）会对应到该剧的那一季。",
+    "fileKinds": {
+      "animeList": "动画列表",
+      "mangaList": "漫画列表"
+    },
+    "warnings": {
+      "chaptersOnly": "{file}：部分漫画只记录了话数，因此无法把它们的卷标记为已读。"
+    }
+  },
+  "letterboxd": {
+    "name": "Letterboxd",
+    "desc": "看过的电影及日期、评分、待看清单和片单",
+    "intro": "在 letterboxd.com 导出你的数据，然后在这里选择 ZIP 文件：",
+    "steps": {
+      "1": "打开 Settings，进入 Data 选项卡，选择 Export your data。",
+      "2": "选择下载的 ZIP 文件。也可以单独选择其中的文件，例如 diary.csv。"
+    },
+    "hint": "Letterboxd 没有电影 ID，因此按片名和年份匹配。每个片单都会成为你的一个媒体库。",
+    "fileKinds": {
+      "export": "Letterboxd 导出",
+      "diary": "观影日记",
+      "ratings": "评分",
+      "watched": "看过的电影",
+      "watchlist": "待看清单",
+      "list": "片单"
+    }
+  },
+  "imdb": {
+    "name": "IMDb",
+    "desc": "评分、待看清单和片单",
+    "intro": "在 imdb.com 导出需要的内容，然后在这里一次选择所有 CSV 文件：",
+    "steps": {
+      "1": "评分：打开 Your ratings，选择 Export。",
+      "2": "待看清单：打开 Watchlist，选择 Export。",
+      "3": "片单：打开一个片单，选择 Export。每个片单都会成为你的一个媒体库。",
+      "4": "IMDb 会准备文件，准备好后在 Your exports 下载。"
+    },
+    "hint": "评过分的电影会标记为已看，但没有日期，因为 IMDb 不记录观看时间。评过分的剧集只导入评分。",
+    "fileKinds": {
+      "ratings": "评分",
+      "watchlist": "待看清单",
+      "list": "片单"
+    },
+    "warnings": {
+      "episodes": "{file} 中有单集评分。IMDb 没有说明它们属于哪部剧，因此不予导入。"
+    }
+  },
+  "trakt": {
+    "name": "Trakt",
+    "desc": "每次观看及日期、评分、续播位置、待看清单和片单",
+    "intro": "在 trakt.tv 申请导出数据，然后在这里选择 ZIP 文件：",
+    "steps": {
+      "1": "打开 Settings，进入 Data，开始导出。",
+      "2": "准备好后，Trakt 会通过电子邮件发送链接。下载 ZIP 文件并在这里选择。也可以单独选择其中的 JSON 文件。"
+    },
+    "hint": "电影和剧集按 TMDB、IMDb 和 TVDB ID 匹配。你的每个片单都会成为你的一个媒体库。",
+    "fileKinds": {
+      "export": "Trakt 导出",
+      "history": "观看记录",
+      "watched": "已看",
+      "ratings": "评分",
+      "playback": "已暂停",
+      "watchlist": "待看清单",
+      "list": "片单",
+      "lists": "片单名称"
+    }
+  }
+}

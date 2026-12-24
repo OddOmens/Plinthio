@@ -1,0 +1,78 @@
+{
+  "audiobookshelf": {
+    "name": "Audiobookshelf",
+    "desc": "Hörfortschritt, beendete Bücher, Lesezeichen, E-Book-Fortschritt, Sammlungen und Playlists",
+    "serverIntro": "Gib die Adresse ein, unter der du Audiobookshelf öffnest, und melde dich an. Übernommen wird nur der Verlauf deines eigenen Kontos.",
+    "serverSteps": {
+      "1": "API-Schlüssel (Audiobookshelf 2.26 und neuer): Ein Admin öffnet Settings → API Keys, erstellt einen Schlüssel für deinen Benutzer und kopiert ihn.",
+      "2": "Bei älteren Versionen findet ein Admin dein API-Token auf deiner Benutzerseite unter Settings → Users.",
+      "3": "Oder melde dich mit deinem Audiobookshelf-Benutzernamen und Passwort an."
+    },
+    "filesIntro": "Den Server gibt es nicht mehr? Wähle stattdessen eine seiner Sicherungen:",
+    "filesSteps": {
+      "1": "Öffne in Audiobookshelf Settings → Backups und lade eine Sicherung herunter (eine .audiobookshelf-Datei). Sicherungen ab Version 2.3 funktionieren.",
+      "2": "Ist die Sicherung größer als 128 MB, wähle stattdessen absdatabase.sqlite aus dem config-Ordner des Servers.",
+      "3": "Eine Sicherung enthält alle Konten. Übernommen wird nur das mit deinem Benutzernamen hier."
+    },
+    "hint": "Bücher werden über die ISBN gefunden, über ihre Datei, wenn beide Server denselben Ordner lesen, oder über Titel und Autor.",
+    "urlPlaceholder": "http://192.168.1.10:13378",
+    "fileKinds": {
+      "backup": "Sicherung"
+    },
+    "warnings": {
+      "notFound": "Ein Teil des Fortschritts in {file} gehört zu Titeln, die es dort nicht mehr gibt, und wurde ausgelassen.",
+      "whichAccount": "{file} enthält mehrere Konten, aber keines mit deinem Benutzernamen hier, daher wurde nichts daraus übernommen. Importiere stattdessen vom Server und melde dich mit deinem eigenen Konto an."
+    }
+  },
+  "kavita": {
+    "name": "Kavita",
+    "desc": "Gelesene und angefangene Kapitel, Bewertungen, Merkliste, Leselisten und Sammlungen",
+    "intro": "Gib die Adresse ein, unter der du Kavita öffnest, und einen Schlüssel aus deinem eigenen Kavita-Konto:",
+    "steps": {
+      "1": "Öffne in Kavita User Settings → Manage Auth Keys und erstelle einen Schlüssel. In Versionen vor 0.8.9 kopierst du stattdessen den API-Schlüssel unter User Settings → 3rd Party Clients.",
+      "2": "Nimm den Schlüssel deines eigenen Kontos: Importiert wird, was dieses Konto gelesen hat.",
+      "3": "Deine Leselisten und Sammlungen werden hier zu Bibliotheken. Benenne sie in der Vorschau oder lass einen Namen leer, um eine auszulassen."
+    },
+    "keyLabel": "Auth Key",
+    "urlPlaceholder": "http://192.168.1.10:5000",
+    "hint": "Kavita speichert kein Datum fürs Beenden. Ein bis zur letzten Seite gelesenes Kapitel gilt daher am Tag des letzten Lesens als beendet.",
+    "warnings": {
+      "tooMany": "{file} hat mehr Serien, als ein Import abfragen kann, daher fehlen einige aus Leselisten oder Sammlungen."
+    }
+  },
+  "komga": {
+    "name": "Komga",
+    "desc": "Gelesene und angefangene Bücher mit Seiten und Datum, Leselisten und Sammlungen",
+    "intro": "Gib die Adresse ein, unter der du Komga öffnest, dann einen API-Schlüssel oder deine Komga-Anmeldung:",
+    "steps": {
+      "1": "API-Schlüssel (ab Komga 1.20): Öffne in Komga Account Settings → API Keys, erzeuge einen Schlüssel und kopiere ihn. Komga zeigt ihn nur einmal an.",
+      "2": "Oder wähle Benutzername und Passwort und gib die E-Mail-Adresse und das Passwort ein, mit denen du dich bei Komga anmeldest.",
+      "3": "Leselisten und Sammlungen werden hier zu Bibliotheken. Benenne sie in der Vorschau oder lass einen Namen leer, um eine auszulassen."
+    },
+    "urlPlaceholder": "http://192.168.1.10:25600",
+    "hint": "Benötigt Komga 1.19 oder neuer. Komga speichert keine Bewertungen und keine Merkliste, daher gibt es davon nichts zu übernehmen."
+  },
+  "calibre": {
+    "name": "Calibre / Calibre-Web",
+    "desc": "Lesestatus, Bewertungen, Tags, Bücherregale, Kobo-Fortschritt und Markierungen",
+    "intro": "Wähle die metadata.db deiner calibre-Bibliothek. Für Calibre-Web oder Calibre-Web Automated wähle zusätzlich dessen app.db, zusammen mit der metadata.db dieser Bibliothek:",
+    "steps": {
+      "1": "Die metadata.db liegt im obersten Ordner deiner calibre-Bibliothek. Wähle in calibre ein Buch und drücke O (Enthaltenden Ordner öffnen): Der Bibliotheksordner liegt zwei Ebenen darüber. Schließe calibre vorher, damit die Datei aktuell ist.",
+      "2": "Calibre-Web und Calibre-Web Automated legen die app.db in ihrem Konfigurationsordner ab (mit Docker der Ordner, der unter /config eingebunden ist).",
+      "3": "Die app.db enthält das Gelesene aller Calibre-Web-Konten. Hat nur ein Konto etwas, wird das von diesem Konto übernommen.",
+      "4": "Tags und Bücherregale werden hier zu Bibliotheken. Du benennst sie in der Vorschau."
+    },
+    "hint": "Plinthio liest eine private Kopie jeder Datei und löscht sie danach. Markierungen aus dem E-Book-Betrachter von calibre kommen zu EPUB-Büchern, wenn ihr Text darin gefunden wird.",
+    "fileKinds": {
+      "library": "calibre-Bibliothek",
+      "calibreWeb": "Calibre-Web-Konten"
+    },
+    "warnings": {
+      "needsLibrary": "{file} kennt Bücher nur unter calibres Nummern. Wähle die Datei noch einmal zusammen mit der metadata.db der Bibliothek, die Calibre-Web nutzt.",
+      "manyLibraries": "{file} wurde ausgelassen: Wähle die Datei nur mit der einen metadata.db, die Calibre-Web nutzt, denn zwei Bibliotheken nummerieren ihre Bücher gleich.",
+      "manyAccounts": "{file} enthält Gelesenes von mehr als einem Calibre-Web-Konto. Davon wurde nichts übernommen, nur was die Bibliothek selbst enthält.",
+      "manyTags": "{file} hat mehr als 30 Tags, daher wurden aus den Tags keine Bibliotheken.",
+      "otherReaders": "{file} enthält Markierungen mehrerer Nutzer des calibre-Servers. Übernommen wurden nur die aus dem Betrachter von calibre und die ohne Anmeldung gemachten."
+    }
+  }
+}

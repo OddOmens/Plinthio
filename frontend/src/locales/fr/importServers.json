@@ -1,0 +1,78 @@
+{
+  "audiobookshelf": {
+    "name": "Audiobookshelf",
+    "desc": "Progression d'écoute, livres terminés, signets, progression des ebooks, collections et listes de lecture",
+    "serverIntro": "Saisissez l'adresse à laquelle vous ouvrez Audiobookshelf, puis connectez-vous. Seul l'historique de votre propre compte est importé.",
+    "serverSteps": {
+      "1": "Clé d'API (Audiobookshelf 2.26 et ultérieur) : un administrateur ouvre Settings → API Keys, crée une clé pour votre utilisateur et la copie.",
+      "2": "Sur les versions plus anciennes, un administrateur trouve votre jeton d'API sur la page de votre utilisateur, dans Settings → Users.",
+      "3": "Ou connectez-vous avec votre nom d'utilisateur et votre mot de passe Audiobookshelf."
+    },
+    "filesIntro": "Le serveur n'existe plus ? Choisissez plutôt l'une de ses sauvegardes :",
+    "filesSteps": {
+      "1": "Dans Audiobookshelf, ouvrez Settings → Backups et téléchargez une sauvegarde (un fichier .audiobookshelf). Les sauvegardes à partir de la version 2.3 fonctionnent.",
+      "2": "Si la sauvegarde dépasse 128 Mo, choisissez plutôt absdatabase.sqlite dans le dossier config du serveur.",
+      "3": "Une sauvegarde contient tous les comptes. Seul celui qui porte votre nom d'utilisateur ici est importé."
+    },
+    "hint": "Les livres sont retrouvés par ISBN, par leur fichier quand les deux serveurs lisent le même dossier, ou par titre et auteur.",
+    "urlPlaceholder": "http://192.168.1.10:13378",
+    "fileKinds": {
+      "backup": "Sauvegarde"
+    },
+    "warnings": {
+      "notFound": "Une partie de la progression de {file} concerne des titres qui n'y sont plus ; elle a été laissée de côté.",
+      "whichAccount": "{file} contient plusieurs comptes et aucun ne porte votre nom d'utilisateur ici, donc rien n'en a été importé. Importez plutôt depuis le serveur, connecté avec votre propre compte."
+    }
+  },
+  "kavita": {
+    "name": "Kavita",
+    "desc": "Chapitres lus et en cours, notes, à lire, listes de lecture et collections",
+    "intro": "Saisissez l'adresse à laquelle vous ouvrez Kavita et une clé de votre propre compte Kavita :",
+    "steps": {
+      "1": "Dans Kavita, ouvrez User Settings → Manage Auth Keys et créez une clé. Avant la version 0.8.9, copiez plutôt la clé API dans User Settings → 3rd Party Clients.",
+      "2": "Utilisez la clé de votre propre compte : l'import reprend ce que ce compte a lu.",
+      "3": "Vos listes de lecture et collections deviennent ici des bibliothèques. Nommez-les dans l'aperçu, ou laissez un nom vide pour en ignorer une."
+    },
+    "keyLabel": "Clé d'authentification",
+    "urlPlaceholder": "http://192.168.1.10:5000",
+    "hint": "Kavita n'enregistre pas de date de fin : un chapitre lu jusqu'à la dernière page compte comme terminé le jour de sa dernière lecture.",
+    "warnings": {
+      "tooMany": "{file} contient plus de séries qu'un import ne peut en interroger, certaines des listes de lecture ou collections ont donc été laissées de côté."
+    }
+  },
+  "komga": {
+    "name": "Komga",
+    "desc": "Livres lus et en cours, avec pages et dates, listes de lecture et collections",
+    "intro": "Saisissez l'adresse à laquelle vous ouvrez Komga, puis une clé API ou vos identifiants Komga :",
+    "steps": {
+      "1": "Clé API (Komga 1.20 ou ultérieur) : dans Komga, ouvrez Account Settings → API Keys, générez une clé et copiez-la. Komga ne l'affiche qu'une fois.",
+      "2": "Ou choisissez Nom d'utilisateur et mot de passe, puis saisissez l'e-mail et le mot de passe avec lesquels vous vous connectez à Komga.",
+      "3": "Les listes de lecture et collections deviennent ici des bibliothèques. Nommez-les dans l'aperçu, ou laissez un nom vide pour en ignorer une."
+    },
+    "urlPlaceholder": "http://192.168.1.10:25600",
+    "hint": "Nécessite Komga 1.19 ou ultérieur. Komga ne garde ni notes ni liste à lire, il n'y a donc rien de tel à reprendre."
+  },
+  "calibre": {
+    "name": "Calibre / Calibre-Web",
+    "desc": "Statut de lecture, notes, étiquettes, étagères, progression Kobo et surlignages",
+    "intro": "Choisissez le fichier metadata.db de votre bibliothèque calibre. Pour Calibre-Web ou Calibre-Web Automated, choisissez aussi son app.db, avec le metadata.db de cette bibliothèque :",
+    "steps": {
+      "1": "metadata.db se trouve dans le dossier principal de votre bibliothèque calibre. Dans calibre, sélectionnez un livre et appuyez sur O (Ouvrir le dossier contenant) : le dossier de la bibliothèque est deux niveaux au-dessus. Fermez d'abord calibre pour que le fichier soit à jour.",
+      "2": "Calibre-Web et Calibre-Web Automated gardent app.db dans leur dossier de configuration (avec Docker, le dossier monté sur /config).",
+      "3": "app.db contient les lectures de tous les comptes Calibre-Web. Si un seul compte en a, ce sont les siennes qui sont importées.",
+      "4": "Les étiquettes et les étagères deviennent ici des bibliothèques. Vous les nommez dans l'aperçu."
+    },
+    "hint": "Plinthio lit une copie privée de chaque fichier et la supprime ensuite. Les surlignages de la visionneuse de livres numériques de calibre sont ajoutés aux livres EPUB quand leur texte y est trouvé.",
+    "fileKinds": {
+      "library": "bibliothèque calibre",
+      "calibreWeb": "comptes Calibre-Web"
+    },
+    "warnings": {
+      "needsLibrary": "{file} ne désigne les livres que par les numéros de calibre. Choisissez-le à nouveau avec le metadata.db de la bibliothèque utilisée par Calibre-Web.",
+      "manyLibraries": "{file} a été ignoré : choisissez-le avec le seul metadata.db utilisé par Calibre-Web, car deux bibliothèques numérotent leurs livres de la même façon.",
+      "manyAccounts": "{file} contient les lectures de plusieurs comptes Calibre-Web, donc aucune n'a été importée, seulement ce que contient la bibliothèque elle-même.",
+      "manyTags": "{file} compte plus de 30 étiquettes, donc les étiquettes n'ont pas été transformées en bibliothèques.",
+      "otherReaders": "{file} contient des surlignages de plusieurs utilisateurs du serveur calibre, donc seuls ceux faits dans la visionneuse de calibre ou sans connexion ont été importés."
+    }
+  }
+}

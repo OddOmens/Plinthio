@@ -1,0 +1,92 @@
+{
+  "anilist": {
+    "name": "AniList",
+    "desc": "사용자 이름으로 애니와 만화 목록: 에피소드, 권, 점수, 완료 날짜, 사용자 목록",
+    "intro": "AniList 사용자 이름을 입력하세요. 공개 목록만 읽을 수 있습니다:",
+    "steps": {
+      "1": "사용자 이름은 프로필 주소에 있습니다: anilist.co/user/YourName",
+      "2": "목록이 비공개라면 가져오는 동안 공개로 바꾸거나, AniList 목록 설정에서 XML로 내보낸 뒤 그 파일을 MyAnimeList로 가져오세요.",
+      "3": "사용자 목록은 라이브러리가 되며, 확인하기 전에 이름을 정할 수 있습니다."
+    },
+    "hint": "AniList에는 사용자 이름만 보냅니다.",
+    "warnings": {
+      "chaptersOnly": "{file}: 일부 만화는 화수로만 기록되어 있어 권을 읽음으로 표시하지 못했습니다."
+    }
+  },
+  "myanimelist": {
+    "name": "MyAnimeList",
+    "desc": "애니와 만화 목록: 본 에피소드, 읽은 권, 점수, 완료 날짜, 볼 예정",
+    "intro": "MyAnimeList에서 두 목록을 내보낸 다음, 여기서 두 파일을 한꺼번에 선택하세요:",
+    "steps": {
+      "1": "myanimelist.net에 로그인한 상태에서 myanimelist.net/panel.php?go=export를 엽니다.",
+      "2": "Anime List를 고르고 Export My List를 누른 뒤, Manga List도 똑같이 합니다. 내려받은 파일은 .xml.gz이며 압축을 풀 필요가 없습니다.",
+      "3": "Kitsu에서는 Kitsu 설정에서 라이브러리를 MyAnimeList XML 파일로 내보내고 그 파일을 여기서 선택합니다."
+    },
+    "hint": "이 서버가 AniList와 연결한 작품은 ID로, 나머지는 제목으로 찾습니다. Season 2 같은 이후 시즌은 그 작품의 해당 시즌에 반영됩니다.",
+    "fileKinds": {
+      "animeList": "애니 목록",
+      "mangaList": "만화 목록"
+    },
+    "warnings": {
+      "chaptersOnly": "{file}: 일부 만화는 화수로만 기록되어 있어 권을 읽음으로 표시하지 못했습니다."
+    }
+  },
+  "letterboxd": {
+    "name": "Letterboxd",
+    "desc": "본 영화와 날짜, 평점, 볼 목록, 리스트",
+    "intro": "letterboxd.com에서 데이터를 내보낸 다음 여기에서 ZIP 파일을 선택하세요:",
+    "steps": {
+      "1": "Settings를 열고 Data 탭에서 Export your data를 선택하세요.",
+      "2": "다운로드된 ZIP 파일을 선택하세요. diary.csv처럼 안에 있는 파일을 따로 선택해도 돼요."
+    },
+    "hint": "Letterboxd에는 영화 ID가 없어 제목과 연도로 맞춰요. 각 리스트는 라이브러리가 돼요.",
+    "fileKinds": {
+      "export": "Letterboxd 내보내기",
+      "diary": "다이어리",
+      "ratings": "평점",
+      "watched": "본 영화",
+      "watchlist": "볼 목록",
+      "list": "리스트"
+    }
+  },
+  "imdb": {
+    "name": "IMDb",
+    "desc": "평점, 볼 목록, 리스트",
+    "intro": "imdb.com에서 원하는 항목을 내보낸 다음 여기에서 CSV 파일을 한꺼번에 선택하세요:",
+    "steps": {
+      "1": "평점: Your ratings를 열고 Export를 선택하세요.",
+      "2": "볼 목록: Watchlist를 열고 Export를 선택하세요.",
+      "3": "리스트: 리스트를 열고 Export를 선택하세요. 각 리스트는 라이브러리가 돼요.",
+      "4": "IMDb가 파일을 준비해요. 준비되면 Your exports에서 다운로드하세요."
+    },
+    "hint": "평점을 준 영화는 날짜 없이 본 것으로 표시돼요. IMDb는 언제 봤는지 기록하지 않기 때문이에요. 평점을 준 시리즈는 평점만 가져와요.",
+    "fileKinds": {
+      "ratings": "평점",
+      "watchlist": "볼 목록",
+      "list": "리스트"
+    },
+    "warnings": {
+      "episodes": "{file}에 개별 에피소드의 평점이 있어요. IMDb가 어느 시리즈의 에피소드인지 알려 주지 않아 제외해요."
+    }
+  },
+  "trakt": {
+    "name": "Trakt",
+    "desc": "날짜가 있는 모든 시청 기록, 평점, 이어보기 위치, 볼 목록, 리스트",
+    "intro": "trakt.tv에서 데이터 내보내기를 요청한 다음 여기에서 ZIP 파일을 선택하세요:",
+    "steps": {
+      "1": "Settings를 열고 Data에서 내보내기를 시작하세요.",
+      "2": "준비되면 Trakt가 링크를 이메일로 보내 줘요. ZIP 파일을 다운로드해 여기에서 선택하세요. 안에 있는 JSON 파일을 따로 선택해도 돼요."
+    },
+    "hint": "영화와 시리즈는 TMDB, IMDb, TVDB ID로 맞춰요. 각 리스트는 라이브러리가 돼요.",
+    "fileKinds": {
+      "export": "Trakt 내보내기",
+      "history": "시청 기록",
+      "watched": "시청함",
+      "ratings": "평점",
+      "playback": "일시정지한 작품",
+      "watchlist": "볼 목록",
+      "list": "리스트",
+      "lists": "리스트 이름"
+    }
+  }
+}

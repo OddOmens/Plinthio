@@ -26,6 +26,10 @@
       "anime": { "label": "Anime", "hint": "Séries legendadas e dubladas" }
     }
   },
+  "import": {
+    "title": "Traga seu histórico",
+    "text": "Opcional. Vindo de outro app? Importe o que você leu, ouviu e assistiu, com avaliações e progresso. Você também pode fazer isso depois em Configurações → Sincronização e histórico."
+  },
   "security": {
     "title": "Proteja sua conta",
     "text": "Opcional. A verificação em duas etapas pede um código do seu celular quando você entra, então só a senha não basta. Você pode ativar agora ou depois em Configurações → Segurança."

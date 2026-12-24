@@ -6,33 +6,52 @@ import { normalizeTitle, authorKey } from './companions.js';
 import { normalizeIsbn } from './bookMetadata.js';
 import { fetchJson } from './providerHttp.js';
 
-// RFC 4180: quoted fields may hold commas, quotes ("") and line breaks.
-export function parseCsv(text) {
+// RFC 4180: quoted fields may hold commas, quotes ("") and line breaks. Fields are sliced
+// from the text rather than built a character at a time, which would make a long cell a rope
+// many times its size. Past maxRows rows, or maxColumns cells in one row, it stops with a
+// RangeError.
+export function parseCsv(text, { maxRows = Infinity, maxColumns = Infinity } = {}) {
   const rows = [];
   let row = [];
   let field = '';
-  let quoted = false;
-  const s = String(text || '').replace(/^﻿/, '');
-  for (let i = 0; i < s.length; i++) {
-    const c = s[i];
-    if (quoted) {
-      if (c === '"') {
-        if (s[i + 1] === '"') { field += '"'; i++; } else quoted = false;
-      } else field += c;
-    } else if (c === '"' && field === '') quoted = true;
-    else if (c === ',') { row.push(field); field = ''; }
-    else if (c === '\n' || c === '\r') {
-      if (c === '\r' && s[i + 1] === '\n') i++;
-      row.push(field);
-      field = '';
-      if (row.length > 1 || row[0] !== '') rows.push(row);
-      row = [];
-    } else field += c;
-  }
-  if (field !== '' || row.length) {
+  const s = String(text || '').replace(/^\uFEFF/, '');
+  const endField = () => {
+    if (row.length >= maxColumns) throw new RangeError('Too many CSV columns');
     row.push(field);
-    if (row.length > 1 || row[0] !== '') rows.push(row);
+    field = '';
+  };
+  const endRow = () => {
+    endField();
+    if (row.length > 1 || row[0] !== '') {
+      if (rows.length >= maxRows) throw new RangeError('Too many CSV rows');
+      rows.push(row);
+    }
+    row = [];
+  };
+  const delimiter = /[,\r\n]/g;
+  let i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (c === '"' && field === '') {
+      let close = i + 1;
+      while ((close = s.indexOf('"', close)) >= 0 && s[close + 1] === '"') close += 2;
+      if (close < 0) close = s.length;
+      field = s.slice(i + 1, close).replaceAll('""', '"');
+      i = close + 1;
+    } else if (c === ',') {
+      endField();
+      i++;
+    } else if (c === '\n' || c === '\r') {
+      endRow();
+      i += c === '\r' && s[i + 1] === '\n' ? 2 : 1;
+    } else {
+      delimiter.lastIndex = i;
+      const next = delimiter.exec(s)?.index ?? s.length;
+      field += s.slice(i, next);
+      i = next;
+    }
   }
+  if (field !== '' || row.length) endRow();
   return rows;
 }
 

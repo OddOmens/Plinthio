@@ -1,0 +1,39 @@
+{
+  "data": {
+    "MediaListCollection": {
+      "hasNextChunk": false,
+      "lists": [
+        {
+          "name": "Completed",
+          "isCustomList": false,
+          "entries": [
+            {
+              "status": "COMPLETED",
+              "score": 75,
+              "progress": 2,
+              "progressVolumes": null,
+              "completedAt": { "year": 2017, "month": 6, "day": 17 },
+              "media": {
+                "id": 20958, "idMal": 25777, "format": "TV", "episodes": 2, "volumes": null, "seasonYear": 2017,
+                "title": { "english": "Attack on Titan Season 2", "romaji": "Shingeki no Kyojin Season 2", "native": "進撃の巨人 Season2" },
+                "synonyms": []
+              }
+            },
+            {
+              "status": "COMPLETED",
+              "score": 0,
+              "progress": 1,
+              "progressVolumes": null,
+              "completedAt": { "year": 2017, "month": 5, "day": null },
+              "media": {
+                "id": 21519, "idMal": 32281, "format": "MOVIE", "episodes": 1, "volumes": null, "seasonYear": 2016,
+                "title": { "english": "Your Name.", "romaji": "Kimi no Na wa.", "native": "君の名は。" },
+                "synonyms": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

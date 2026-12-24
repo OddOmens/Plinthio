@@ -259,6 +259,12 @@
         },
         "hint": "An approved movie or show goes on to Seerr when that is switched on below. A request is marked as added by itself once a scan finds the title."
       }
+    },
+    "importServers": {
+      "title": "Servers people may import from",
+      "desc": "Anyone can import from servers on the internet. Servers on your local network, and this machine, are for admins, unless they're listed here.",
+      "label": "Server names or addresses",
+      "hint": "One per line, such as jellyfin.lan or 192.168.1.20. Everyone on this server can then import from them with their own key or sign-in."
     }
   },
   "kids": {

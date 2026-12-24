@@ -15,6 +15,7 @@ import { downloadCover } from './artwork.js';
 import { parseMediaTitle } from './titleCleaner.js';
 import { logger } from './logger.js';
 import { resetCredits } from './credits.js';
+import { rememberAniListIds } from './anilist.js';
 import { unlessLocked, coverProtected, coverProtectedNow, METADATA_STAMP } from './metadataLocks.js';
 
 // Media types a metadata provider exists for (see services/externalMetadata.js).
@@ -248,6 +249,9 @@ export async function matchItemMetadata(db, item, {
   await saveMatchedRating(db, item.id, matchedRating);
   if (best.source === 'tmdb') {
     await resetCredits(db, item, best.externalId);
+  } else if (best.source === 'anilist') {
+    // Read back, so a show or series is found under the name the match just gave it.
+    await rememberAniListIds(db, await db.get('SELECT * FROM items WHERE id = ?', [item.id]), best.externalId, best.malId);
   }
 
   const updated = await db.get('SELECT * FROM items WHERE id = ?', [item.id]);

@@ -1,0 +1,67 @@
+{
+  "bookorbit": {
+    "name": "BookOrbit",
+    "desc": "Subrayados y notas, estado y progreso de lectura, valoraciones, lecturas anteriores y colecciones",
+    "intro": "En BookOrbit, descarga cualquiera de estos archivos y elígelos todos aquí a la vez:",
+    "steps": {
+      "1": "Subrayados: Annotations → Export → JSON. La pestaña Highlights de un libro exporta solo ese libro. CSV y Markdown también sirven, pero Markdown no guarda posiciones, así que sus subrayados se colocan solo por su texto.",
+      "2": "Estado, progreso y valoraciones: abre una biblioteca en vista de tabla y usa Export Metadata. Elige todos los libros que coinciden, CSV o JSON, las columnas canónicas y marca Include personal data.",
+      "3": "Lecturas anteriores con sus fechas: Reading history → Export → CSV o JSON, de todo el tiempo.",
+      "4": "Colecciones: abre una colección en vista de tabla y usa Export Metadata igual. Cada uno de esos archivos se convierte en una de tus bibliotecas."
+    },
+    "hint": "Los subrayados se añaden a libros EPUB.",
+    "warnings": {
+      "highlightLimit": "{file} tiene exactamente 5.000 subrayados, el máximo que BookOrbit pone en una exportación, así que puede que falten algunos. Exporta también los libros con más subrayados desde su pestaña Highlights."
+    }
+  },
+  "koreader": {
+    "name": "KOReader",
+    "desc": "Libros terminados, tiempo de lectura, progreso, valoraciones, subrayados, notas y marcadores",
+    "intro": "Copia estos archivos de tu lector electrónico y elígelos aquí todos a la vez:",
+    "steps": {
+      "1": "Estadísticas de lectura: statistics.sqlite3, en la carpeta de ajustes de KOReader (koreader/settings, o .adds/koreader/settings en un Kobo). Contiene tus libros terminados, el tiempo de lectura y cuándo leíste cada uno por última vez.",
+      "2": "Subrayados, notas, marcadores, estado y valoraciones: KOReader los guarda en una carpeta .sdr junto a cada libro. Comprime en ZIP la carpeta con tus libros y elige el ZIP; solo se leen las carpetas .sdr. También sirve un solo archivo metadata.epub.lua.",
+      "3": "Si KOReader guarda los metadatos de los libros en su propia carpeta, comprime en ZIP koreader/docsettings o koreader/hashdocsettings."
+    },
+    "hint": "Los libros se emparejan primero por la huella de archivo de KOReader y después por título y autor. Los subrayados se añaden a libros EPUB. Cada archivo puede ocupar hasta 128 MB.",
+    "fileKinds": {
+      "statistics": "Estadísticas de lectura",
+      "sidecars": "Ajustes de libros",
+      "device": "Estadísticas y ajustes de libros"
+    }
+  },
+  "readwise": {
+    "name": "Readwise",
+    "desc": "Subrayados y notas de Kindle, Apple Books, Kobo y más",
+    "intro": "En readwise.io, exporta tus subrayados como archivo CSV y elígelo aquí:",
+    "steps": {
+      "1": "Abre readwise.io/export y elige CSV.",
+      "2": "Elige aquí el archivo descargado. Los subrayados que ya tienes no se añaden otra vez."
+    },
+    "hint": "Los subrayados se añaden a los libros EPUB que contienen su texto. El resto aparece en una lista."
+  },
+  "kindle": {
+    "name": "Kindle",
+    "desc": "Subrayados, notas y marcadores",
+    "intro": "Conecta tu Kindle a un ordenador con un cable USB y elige aquí su archivo de recortes:",
+    "steps": {
+      "1": "Abre la unidad del Kindle y, dentro, la carpeta documents.",
+      "2": "Elige My Clippings.txt. Puedes añadir a la vez archivos de varios Kindle."
+    },
+    "hint": "Los subrayados se añaden a los libros EPUB cuando su texto aparece en ellos, y los marcadores a los PDF en su página. El archivo no incluye el progreso de lectura.",
+    "warnings": {
+      "clippingLimit": "{file} tiene subrayados que la editorial no permite copiar del libro. Se dejan fuera."
+    }
+  },
+  "kobo": {
+    "name": "Kobo",
+    "desc": "Subrayados y notas, estado y progreso de lectura, fechas de finalización, valoraciones y colecciones",
+    "intro": "Conecta tu eReader Kobo a un ordenador con un cable USB y elige aquí su base de datos:",
+    "steps": {
+      "1": "Haz que el ordenador muestre los archivos ocultos: la carpeta que necesitas empieza por un punto.",
+      "2": "Abre la unidad KOBOeReader y, dentro, la carpeta .kobo.",
+      "3": "Elige KoboReader.sqlite. Plinthio solo lo lee; en el eReader no cambia nada."
+    },
+    "hint": "Los subrayados se añaden a los libros EPUB cuando su texto aparece en ellos. Los marcadores se quedan en el eReader."
+  }
+}

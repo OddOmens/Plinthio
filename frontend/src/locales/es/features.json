@@ -253,36 +253,57 @@
   },
   "importApps": {
     "title": "Importar desde otra app",
-    "description": "Trae tus subrayados, tu historial de lectura, valoraciones y colecciones desde otra app de lectura. Verás qué va a cambiar antes de guardar nada. No se quita nada, y tus valoraciones y el progreso más avanzado se quedan como están.",
+    "description": "Trae lo que has leído, escuchado y visto en otra app, servidor o tracker: títulos terminados con sus fechas, progreso, valoraciones, subrayados y listas. Verás qué va a cambiar antes de guardar nada. No se quita nada, y tus valoraciones y el progreso más avanzado se quedan como están.",
     "source": "App desde la que importar",
-    "sources": {
-      "bookorbit": {
-        "name": "BookOrbit",
-        "desc": "Subrayados y notas, estado y progreso de lectura, valoraciones, lecturas anteriores y colecciones",
-        "steps": "En BookOrbit, descarga cualquiera de estos archivos y elígelos todos aquí a la vez:",
-        "highlights": "Subrayados: Annotations → Export → JSON. La pestaña Highlights de un libro exporta solo ese libro. CSV y Markdown también sirven, pero Markdown no guarda posiciones, así que sus subrayados se colocan solo por su texto.",
-        "books": "Estado, progreso y valoraciones: abre una biblioteca en vista de tabla y usa Export Metadata. Elige todos los libros que coinciden, CSV o JSON, las columnas canónicas y marca Include personal data.",
-        "history": "Lecturas anteriores con sus fechas: Reading history → Export → CSV o JSON, de todo el tiempo.",
-        "collections": "Colecciones: abre una colección en vista de tabla y usa Export Metadata igual. Cada uno de esos archivos se convierte en una de tus bibliotecas."
-      }
+    "group": "Tipo de app",
+    "groups": {
+      "reading": "Lectura",
+      "servers": "Servidores de lectura",
+      "trackers": "Trackers",
+      "video": "Servidores de vídeo"
     },
+    "inputLabel": "Importar desde",
+    "inputs": {
+      "files": "Archivos exportados",
+      "server": "Servidor",
+      "username": "Usuario"
+    },
+    "howTo": "Cómo conseguir tu historial",
     "chooseFiles": "Elegir archivos",
-    "filesHint": "Hasta 6 archivos de 16 MB cada uno. Los subrayados se añaden a libros EPUB.",
-    "working": "Buscando los títulos y colocando los subrayados. Con una biblioteca grande puede tardar un minuto.",
+    "filesLimit": "Hasta {count} archivos de {size} cada uno.",
+    "working": "Leyendo y emparejando tus títulos. Con una biblioteca grande puede tardar un minuto.",
+    "serverUrl": "Dirección del servidor",
+    "signInWith": "Iniciar sesión con",
+    "auth": {
+      "apiKey": "Clave de API",
+      "password": "Usuario y contraseña"
+    },
+    "apiKey": "Clave de API",
+    "account": "Usuario",
+    "preview": "Vista previa",
+    "keyHint": "La clave o la contraseña se usan solo para esta importación y no se guardan.",
     "fileKinds": {
       "highlights": "Subrayados",
       "books": "Datos de los libros",
-      "history": "Historial de lectura"
+      "history": "Historial de lectura",
+      "server": "Servidor",
+      "account": "Cuenta"
     },
     "fileLine": "{file} · {kind}",
     "kinds": {
       "finished": "Marcados como leídos",
       "reads": "Lecturas anteriores",
       "progress": "Progreso de lectura",
+      "readingTime": "Tiempo de lectura",
+      "watched": "Marcados como vistos",
+      "plays": "Visionados anteriores",
+      "resume": "Puntos para continuar",
       "ratings": "Valoraciones",
       "toRead": "Quiero leer",
+      "watchlist": "Lista para ver",
       "libraries": "Entradas de biblioteca",
-      "highlights": "Subrayados"
+      "highlights": "Subrayados",
+      "bookmarks": "Marcadores"
     },
     "count": {
       "add": "Por añadir: {count}",
@@ -292,7 +313,6 @@
       "added": "Añadidos: {count}"
     },
     "keptHint": "Se queda lo tuyo: este servidor ya tiene tu valoración, o un progreso más avanzado o más reciente, así que se queda como está.",
-    "highlightLimit": "{file} tiene exactamente 5.000 subrayados, el máximo que BookOrbit pone en una exportación, así que puede que falten algunos. Exporta también los libros con más subrayados desde su pestaña Highlights.",
     "libraryName": "Nombre de la biblioteca",
     "libraryFrom": "{file} · Títulos: {count}",
     "libraryDefault": "Colección {n}",
@@ -301,6 +321,7 @@
       "other": "{count} títulos sin coincidencia"
     },
     "titleBy": "{title} — {author}",
+    "titleYear": "{title} ({year})",
     "withReason": "{text} ({reason})",
     "unplaced": {
       "one": "No se puede colocar {count} subrayado",
@@ -313,7 +334,8 @@
       "notFound": "el texto no está en la copia de este servidor",
       "noText": "una nota de página sin texto",
       "unreadable": "no se pudo leer el archivo del libro",
-      "limit": "más de los que caben en un libro (5000)"
+      "limit": "más de los que caben en un libro (5000)",
+      "noEpisode": "esos episodios no están aquí"
     },
     "import": "Importar",
     "nothing": "No hay nada nuevo que importar: todo lo de estos archivos ya está aquí o no tiene coincidencia en este servidor.",

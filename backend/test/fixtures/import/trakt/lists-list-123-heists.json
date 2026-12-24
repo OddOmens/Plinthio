@@ -1,0 +1,32 @@
+[
+  {
+    "rank": 1,
+    "id": 50001,
+    "listed_at": "2024-06-01T10:00:00.000Z",
+    "notes": "The diner scene",
+    "type": "movie",
+    "movie": {
+      "title": "Heat",
+      "year": 1995,
+      "ids": {
+        "trakt": 1050,
+        "slug": "heat-1995",
+        "imdb": "tt0113277",
+        "tmdb": 949
+      }
+    }
+  },
+  {
+    "rank": 2,
+    "id": 50002,
+    "listed_at": "2024-06-01T10:00:00.000Z",
+    "notes": null,
+    "type": "person",
+    "person": {
+      "name": "Somebody",
+      "ids": {
+        "trakt": 1
+      }
+    }
+  }
+]

@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import sqlite3 from 'sqlite3';
 import { open } from 'sqlite';
 import { config } from './env.js';
@@ -304,6 +306,10 @@ async function initSchema(db) {
   // audio_parts: an audiobook in parts, played from a joined copy (services/joinedAudio.js):
   // { file, parts, signature }. NULL for a single file.
   await addColumns(db, 'items', ['audio_parts TEXT']);
+
+  // AniList and MyAnimeList ids, kept when an AniList result is picked or matched, so an
+  // anime or manga list imported later finds the title exactly instead of by name.
+  await addColumns(db, 'items', ['anilist_id TEXT', 'mal_id TEXT']);
 
   // KOReader file and file-name hashes, filled lazily by routes/kosync.js, plus its raw last
   // position (an EPUB XPointer only KOReader understands).
@@ -981,6 +987,9 @@ async function initSchema(db) {
   `);
   // Previews nobody confirmed hold the files' highlights and notes: gone after a day.
   await db.run("DELETE FROM import_runs WHERE created_at < datetime('now', '-24 hours')");
+  // Uploads and database copies an import was reading when the server stopped. They can be
+  // another app's database, with its accounts' passwords and tokens.
+  fs.rmSync(path.join(config.cacheDir, 'import'), { recursive: true, force: true });
 
   const { backfillPlayHistory } = await import('../services/playHistory.js');
   await backfillPlayHistory(db);

@@ -26,6 +26,10 @@
       "anime": { "label": "Anime", "hint": "Series subtituladas y dobladas" }
     }
   },
+  "import": {
+    "title": "Trae tu historial",
+    "text": "¿Vienes de otra app? Es opcional: importa lo que has leído, escuchado y visto, con valoraciones y progreso. También puedes hacerlo más tarde en Ajustes → Sincronización e historial."
+  },
   "security": {
     "title": "Protege tu cuenta",
     "text": "Opcional. La verificación en dos pasos pide un código de tu teléfono al iniciar sesión, así que la contraseña sola no basta. Puedes activarla ahora o más tarde en Ajustes → Seguridad."

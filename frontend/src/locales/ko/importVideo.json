@@ -1,0 +1,50 @@
+{
+  "emby": {
+    "name": "Emby",
+    "desc": "날짜, 이어보기 위치, 평점, 즐겨찾기가 포함된 시청한 영화와 에피소드",
+    "intro": "Emby 서버 주소를 입력하고 로그인하세요:",
+    "steps": {
+      "1": "Emby을(를) 열 때 쓰는 주소를 사용하세요(예: http://192.168.1.10:8096).",
+      "2": "본인의 Emby 사용자 이름과 비밀번호로 로그인하세요. 본인의 기록만 읽습니다.",
+      "3": "관리자는 대신 API 키(Settings → Advanced → API Keys)를 사용하고, 기록을 가져올 사용자 이름을 입력할 수 있습니다."
+    },
+    "hint": "영화와 시리즈는 TMDB, IMDb, TVDB ID로 맞추므로 두 서버 모두 메타데이터를 받아 두어야 합니다.",
+    "keyLabel": "API 키",
+    "urlPlaceholder": "http://192.168.1.10:8096",
+    "warnings": {
+      "unnumbered": "{file}: 시즌 번호나 에피소드 번호가 없는 에피소드가 있어 제외했습니다."
+    }
+  },
+  "jellyfin": {
+    "name": "Jellyfin",
+    "desc": "날짜, 이어보기 위치, 평점, 즐겨찾기가 포함된 시청한 영화와 에피소드",
+    "intro": "Jellyfin 서버 주소를 입력하고 로그인하세요:",
+    "steps": {
+      "1": "Jellyfin을(를) 열 때 쓰는 주소를 사용하세요(예: http://192.168.1.10:8096).",
+      "2": "본인의 Jellyfin 사용자 이름과 비밀번호로 로그인하세요. 본인의 기록만 읽습니다.",
+      "3": "관리자는 대신 API 키(Dashboard → API Keys)를 사용하고, 기록을 가져올 사용자 이름을 입력할 수 있습니다."
+    },
+    "hint": "영화와 시리즈는 TMDB, IMDb, TVDB ID로 맞추므로 두 서버 모두 메타데이터를 받아 두어야 합니다.",
+    "keyLabel": "API 키",
+    "urlPlaceholder": "http://192.168.1.10:8096",
+    "warnings": {
+      "unnumbered": "{file}: 시즌 번호나 에피소드 번호가 없는 에피소드가 있어 제외했습니다."
+    }
+  },
+  "plex": {
+    "name": "Plex",
+    "desc": "날짜, 이어보기 위치, 평점이 포함된 시청한 영화와 에피소드",
+    "intro": "Plex Media Server 주소와 X-Plex-Token을 입력하세요:",
+    "steps": {
+      "1": "서버 자체의 주소를 사용하세요(예: http://192.168.1.10:32400).",
+      "2": "토큰을 찾으려면 Plex Web에서 아무 영화나 열고 ⋯ → Get Info → View XML을 선택한 뒤, 주소 표시줄에서 X-Plex-Token= 뒤의 값을 복사하세요.",
+      "3": "토큰은 한 계정의 것입니다. Plex Home의 각 사용자는 자기 토큰으로 가져옵니다."
+    },
+    "hint": "plex.tv에만 저장된 기록과 Plex 워치리스트는 서버에 없으므로 읽을 수 없습니다.",
+    "keyLabel": "X-Plex-Token",
+    "urlPlaceholder": "http://192.168.1.10:32400",
+    "warnings": {
+      "unnumbered": "{file}: 시즌 번호나 에피소드 번호가 없는 에피소드가 있어 제외했습니다."
+    }
+  }
+}

@@ -44,6 +44,10 @@
       }
     }
   },
+  "import": {
+    "title": "Neem je geschiedenis mee",
+    "text": "Optioneel. Kom je van een andere app? Importeer wat je hebt gelezen, beluisterd en bekeken, met beoordelingen en voortgang. Dit kan ook later bij Instellingen → Sync en geschiedenis."
+  },
   "security": {
     "title": "Bescherm je account",
     "text": "Optioneel. Tweestapsverificatie vraagt bij het inloggen om een code van je telefoon, zodat een wachtwoord alleen niet genoeg is. Je kunt het nu aanzetten of later in Instellingen → Beveiliging."

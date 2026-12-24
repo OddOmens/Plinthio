@@ -412,12 +412,12 @@
       "title": "Nie rozpoznano pliku eksportu",
       "message": "Ten plik nie jest eksportem, który Plinthio potrafi zaimportować z tej aplikacji",
       "meaning": "Plik przesłany w Ustawienia → Synchronizacja i historia → Import z innej aplikacji nie jest żadnym z eksportów, które Plinthio czyta dla wybranej tam aplikacji, albo został zmieniony po pobraniu. Odpowiedź podaje nazwę pliku.",
-      "fix": "Prześlij bez zmian pliki pobrane z drugiej aplikacji. Dla BookOrbit: eksport zakreśleń (JSON, CSV lub Markdown), Export Metadata z widoku tabeli z danymi osobistymi (CSV lub JSON) i historię czytania (CSV lub JSON). Kroki są w przewodniku po aplikacjach do czytania."
+      "fix": "Prześlij bez zmian pliki pobrane z drugiej aplikacji. Karta podaje, jakie pliki daje każda aplikacja i jak je pobrać."
     },
     "P512": {
       "title": "Import jest za duży",
       "message": "Te pliki są za duże, by zaimportować je naraz",
-      "meaning": "Import przyjmuje do 6 plików po maksymalnie 16 MB, łącznie do 200 000 wierszy.",
+      "meaning": "Import przyjmuje do 6 plików, każdy do rozmiaru podanego na karcie dla tej aplikacji (16 MB dla większości eksportów, więcej dla plików bazy danych), łącznie do 200 000 wierszy. Import z serwera kończy się na tej samej liczbie wierszy.",
       "fix": "Importuj w częściach: eksportuj z drugiej aplikacji po jednej bibliotece, kolekcji lub roku i importuj każdy plik osobno."
     },
     "P513": {
@@ -425,6 +425,48 @@
       "message": "Ten podgląd importu wygasł. Wybierz pliki jeszcze raz.",
       "meaning": "Podgląd jest przechowywany przez jeden dzień i można go potwierdzić raz. Został już zaimportowany, anulowany, zastąpiony nowszym podglądem albo ma ponad dzień.",
       "fix": "Wybierz pliki jeszcze raz, by dostać nowy podgląd, i potwierdź go."
+    },
+    "P514": {
+      "title": "Inny serwer jest nieosiągalny",
+      "message": "Nie udało się połączyć z tym serwerem",
+      "meaning": "Import z innego serwera wymaga, by Plinthio sam się z nim połączył. Adres nie odpowiedział albo odpowiadał zbyt wolno.",
+      "fix": "Sprawdź adres, w tym http lub https i port. Musi być osiągalny dla samego serwera Plinthio: w Dockerze `localhost` to kontener Plinthio, a nie komputer, na którym działa."
+    },
+    "P515": {
+      "title": "Inny serwer odrzucił logowanie",
+      "message": "Ten serwer nie przyjął klucza ani danych logowania",
+      "meaning": "Serwer odpowiedział, ale odrzucił wpisany klucz API, token albo nazwę użytkownika i hasło.",
+      "fix": "Utwórz nowy klucz API na drugim serwerze albo sprawdź nazwę użytkownika i hasło, i spróbuj ponownie. Są używane tylko do tego jednego importu i nie są zapisywane."
+    },
+    "P516": {
+      "title": "To nie ten serwer",
+      "message": "Pod tym adresem nie ma wybranego rodzaju serwera albo odpowiedź jest dla Plinthio niezrozumiała",
+      "meaning": "Coś odpowiedziało pod tym adresem, ale nie tak, jak aplikacja wybrana do importu: może to inna aplikacja, wersja, której Plinthio nie umie odczytać, strona przed serwerem albo odpowiedź zbyt duża, by ją odczytać.",
+      "fix": "Sprawdź, czy adres otwiera drugą aplikację w przeglądarce, i wybierz na karcie pasującą aplikację. Jeśli serwer stoi za odwrotnym proxy, użyj adresu, który prowadzi do samej aplikacji."
+    },
+    "P517": {
+      "title": "Adres niedozwolony dla importu",
+      "message": "Import z tego adresu jest na tym serwerze niedozwolony",
+      "meaning": "Adresy w sieci lokalnej i komputer, na którym działa Plinthio, są tylko dla administratorów, chyba że administrator dodał serwer w Administracja → Funkcje → Serwery, z których każdy może importować. Niektóre adresy nie są używane nigdy.",
+      "fix": "Poproś administratora o dodanie serwera do listy „Serwery, z których każdy może importować” albo o wykonanie importu za ciebie."
+    },
+    "P518": {
+      "title": "Archiwum za duże do rozpakowania",
+      "message": "To archiwum zawiera za dużo, by je zaimportować",
+      "meaning": "Plik ZIP lub skompresowany zawiera więcej plików albo rozpakowuje się do większej ilości danych, niż odczytuje import, lub jest chroniony hasłem.",
+      "fix": "Prześlij eksport w takiej postaci, w jakiej utworzyła go druga aplikacja. Jeśli naprawdę jest tak duży, wyeksportuj mniejszą część, np. jeden rok lub jedną listę, i zaimportuj każdą osobno."
+    },
+    "P519": {
+      "title": "Nie znaleziono konta",
+      "message": "Nie znaleziono konta ani publicznej listy o tej nazwie",
+      "meaning": "Druga usługa nie ma konta o tej nazwie użytkownika albo jego lista jest prywatna, więc Plinthio nie ma czego odczytać.",
+      "fix": "Sprawdź pisownię nazwy użytkownika. Jeśli lista jest prywatna, na czas importu ustaw ją w drugiej usłudze jako publiczną albo pobierz jej plik eksportu i prześlij go zamiast tego."
+    },
+    "P520": {
+      "title": "Inna usługa jest zajęta",
+      "message": "Druga usługa ogranicza liczbę żądań. Spróbuj ponownie za kilka minut.",
+      "meaning": "Druga aplikacja lub usługa odpowiedziała, że wysłano zbyt wiele żądań albo że jest chwilowo niedostępna.",
+      "fix": "Poczekaj kilka minut i uruchom import ponownie. Z przerwanej próby nic nie zostało zapisane."
     },
     "P600": {
       "title": "Wspólne seanse są wyłączone",
@@ -651,7 +693,11 @@
     "youCanHaveUpTo": "Możesz mieć maksymalnie 500 ulubionych kanałów",
     "theNumberInTheSeriesMust": "Numer w serii musi być liczbą dodatnią",
     "thatIsbnIsNotValid": "Ten ISBN jest nieprawidłowy. Sprawdź cyfry (10 lub 13).",
-    "languageMustBeALanguageCode": "Język musi być kodem języka, np. „en” lub „pt-BR”."
+    "languageMustBeALanguageCode": "Język musi być kodem języka, np. „en” lub „pt-BR”.",
+    "enterTheAddressOfYourOtherServer": "Wpisz adres drugiego serwera, zaczynając od http:// lub https://",
+    "enterAnApiKeyOrAUsername": "Wpisz klucz API albo nazwę użytkownika i hasło",
+    "enterTheUsername": "Wpisz nazwę użytkownika",
+    "listUpTo50ServerNames": "Podaj do 50 nazw lub adresów serwerów, po jednym w wierszu"
   },
   "patterns": {
     "noMetadataSource": "Brak jeszcze źródła metadanych dla typu {type}",

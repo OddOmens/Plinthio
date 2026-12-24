@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { signIn, bookId } from './helpers.js';
+import { ADMIN, signIn, bookId } from './helpers.js';
 
 // Importing from another app: choose an export, check the preview, confirm, and find the
 // highlight drawn in the book. The file follows BookOrbit's highlights export (JSON).
@@ -40,7 +40,9 @@ test('import highlights from BookOrbit: preview, confirm, and see them in the bo
   await page.goto('/settings?tab=sync');
   const card = page.locator('#sync-import');
   await expect(card.getByRole('radio', { name: /BookOrbit/ })).toHaveAttribute('aria-checked', 'true');
+  // The steps and limits come from the app's own entry (importReading.json, GET /import/sources).
   await expect(card.getByText('Annotations → Export → JSON', { exact: false })).toBeVisible();
+  await expect(card.getByText('Up to 6 files, 16 MB each.')).toBeVisible();
 
   await card.locator('input[type=file]').setInputFiles({ name: 'library-annotations-2026-12-24.json', mimeType: 'application/json', buffer: Buffer.from(exportFile()) });
   const preview = card.getByTestId('import-preview');
@@ -74,4 +76,28 @@ test('import highlights from BookOrbit: preview, confirm, and see them in the bo
   await notebook.getByRole('tab', { name: /Highlights/ }).click();
   await notebook.getByText(PASSAGE, { exact: false }).click();
   await expect(page.locator(`g.plinthio-hl[data-id="${imported.id}"]`)).toBeAttached({ timeout: 15_000 });
+});
+
+test('the welcome steps offer an import, and after one, moving on no longer says Not now', async ({ page, request }) => {
+  const admin = await (await request.post('/api/auth/login', { data: ADMIN })).json();
+  const user = { username: 'newimporter', password: 'newimporter-pass-1' };
+  expect((await request.post('/api/users', { headers: { Authorization: `Bearer ${admin.token}` }, data: user })).ok()).toBeTruthy();
+
+  await page.goto('/login');
+  await page.getByLabel('Username').fill(user.username);
+  await page.getByLabel('Password', { exact: true }).fill(user.password);
+  await page.getByRole('button', { name: 'Sign In' }).click();
+  const next = page.getByRole('button', { name: 'Continue' });
+  await expect(page.getByText(/Welcome to/)).toBeVisible();
+  for (let i = 0; i < 4; i++) await next.click(); // welcome, theme, accent, interests
+  await expect(page.getByRole('heading', { name: 'Bring your history' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Not now' })).toBeVisible();
+
+  await page.locator('input[type=file]').setInputFiles({ name: 'annotations.json', mimeType: 'application/json', buffer: Buffer.from(exportFile()) });
+  const preview = page.getByTestId('import-preview');
+  await preview.getByRole('button', { name: 'Import', exact: true }).click();
+  await expect(preview.getByText('Imported.', { exact: false })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Not now' })).toHaveCount(0);
+  await next.click();
+  await expect(page.getByRole('button', { name: 'Not now' })).toBeVisible(); // two-factor
 });

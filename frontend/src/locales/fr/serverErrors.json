@@ -412,12 +412,12 @@
       "title": "Fichier d'export non reconnu",
       "message": "Ce fichier n'est pas un export que Plinthio peut importer depuis cette application",
       "meaning": "Un fichier envoyé dans Paramètres → Synchro et historique → Importer depuis une autre application n'est pas un des exports que Plinthio lit pour l'application choisie, ou il a été modifié après le téléchargement. La réponse indique le fichier.",
-      "fix": "Envoyez tels quels les fichiers téléchargés depuis l'autre application. Pour BookOrbit : l'export des surlignages (JSON, CSV ou Markdown), Export Metadata depuis la vue tableau avec les données personnelles (CSV ou JSON) et l'historique de lecture (CSV ou JSON). Les étapes sont dans le guide des applications de lecture."
+      "fix": "Envoyez tels quels les fichiers téléchargés depuis l'autre application. La carte indique les fichiers que fournit chaque application et comment les télécharger."
     },
     "P512": {
       "title": "Import trop volumineux",
       "message": "Ces fichiers sont trop volumineux pour être importés en une fois",
-      "meaning": "Un import accepte jusqu'à 6 fichiers de 16 Mo chacun au plus, avec 200 000 lignes au total.",
+      "meaning": "Un import accepte jusqu'à 6 fichiers, chacun jusqu'à la taille indiquée sur la carte pour cette application (16 Mo pour la plupart des exports, davantage pour les fichiers de base de données), avec 200 000 lignes au total. Un import depuis un serveur s'arrête au même nombre de lignes.",
       "fix": "Importez en plusieurs fois : exportez une bibliothèque, une collection ou une année à la fois depuis l'autre application, et importez chaque fichier."
     },
     "P513": {
@@ -425,6 +425,48 @@
       "message": "Cet aperçu d'import a expiré. Choisissez à nouveau les fichiers.",
       "meaning": "Un aperçu est gardé un jour et ne peut être confirmé qu'une fois. Il a déjà été importé, annulé, remplacé par un aperçu plus récent, ou date de plus d'un jour.",
       "fix": "Choisissez à nouveau les fichiers pour obtenir un nouvel aperçu, puis confirmez-le."
+    },
+    "P514": {
+      "title": "Autre serveur injoignable",
+      "message": "Impossible de joindre ce serveur",
+      "meaning": "Pour importer depuis un autre serveur, Plinthio doit s'y connecter lui-même. L'adresse n'a pas répondu, ou trop lentement.",
+      "fix": "Vérifiez l'adresse, y compris http ou https et le port. Elle doit être joignable par le serveur Plinthio lui-même : dans Docker, `localhost` désigne le conteneur Plinthio, pas la machine qui l'héberge."
+    },
+    "P515": {
+      "title": "L'autre serveur a refusé la connexion",
+      "message": "Ce serveur n'a pas accepté la clé ou les identifiants",
+      "meaning": "Le serveur a répondu, mais a refusé la clé API, le jeton ou le nom d'utilisateur et le mot de passe saisis.",
+      "fix": "Créez une nouvelle clé API sur l'autre serveur, ou vérifiez le nom d'utilisateur et le mot de passe, puis réessayez. Ils servent uniquement à cet import et ne sont pas conservés."
+    },
+    "P516": {
+      "title": "Pas le serveur attendu",
+      "message": "Cette adresse n'est pas le type de serveur choisi, ou elle a répondu d'une façon que Plinthio ne comprend pas",
+      "meaning": "Quelque chose a répondu à cette adresse, mais pas comme l'application choisie pour l'import : il peut s'agir d'une autre application, d'une version que Plinthio ne sait pas lire, d'une page placée devant le serveur, ou d'une réponse trop volumineuse pour être lue.",
+      "fix": "Vérifiez que l'adresse ouvre l'autre application dans un navigateur, et choisissez l'application correspondante sur la carte. Si le serveur est derrière un proxy inverse, utilisez l'adresse qui mène à l'application elle-même."
+    },
+    "P517": {
+      "title": "Adresse non autorisée pour les imports",
+      "message": "Importer depuis cette adresse n'est pas autorisé sur ce serveur",
+      "meaning": "Les adresses du réseau local, et la machine qui héberge Plinthio, sont réservées aux administrateurs, sauf si un administrateur a ajouté le serveur dans Administration → Fonctionnalités → Serveurs depuis lesquels tout le monde peut importer. Certaines adresses ne sont jamais utilisées.",
+      "fix": "Demandez à un administrateur d'ajouter le serveur à Serveurs depuis lesquels tout le monde peut importer, ou de faire l'import pour vous."
+    },
+    "P518": {
+      "title": "Archive trop volumineuse",
+      "message": "Cette archive contient trop de données pour être importée",
+      "meaning": "Un fichier ZIP ou compressé contient plus de fichiers, ou se décompresse en plus de données, qu'un import n'en lit, ou il est protégé par un mot de passe.",
+      "fix": "Envoyez l'export tel que l'autre application l'a créé. S'il est vraiment aussi volumineux, exportez une plus petite partie, par exemple une année ou une liste, et importez chacune."
+    },
+    "P519": {
+      "title": "Compte introuvable",
+      "message": "Aucun compte ni liste publique n'a été trouvé sous ce nom",
+      "meaning": "L'autre service n'a aucun compte avec ce nom d'utilisateur, ou sa liste est privée : Plinthio ne peut donc rien lire.",
+      "fix": "Vérifiez l'orthographe du nom d'utilisateur. Si la liste est privée, rendez-la publique sur l'autre service le temps de l'import, ou téléchargez son fichier d'export et envoyez-le à la place."
+    },
+    "P520": {
+      "title": "Autre service occupé",
+      "message": "L'autre service limite les requêtes. Réessayez dans quelques minutes.",
+      "meaning": "L'autre application ou service a répondu que trop de requêtes avaient été faites, ou qu'il est temporairement indisponible.",
+      "fix": "Attendez quelques minutes et relancez l'import. Rien de la tentative interrompue n'a été enregistré."
     },
     "P600": {
       "title": "Les soirées de visionnage sont désactivées",
@@ -651,7 +693,11 @@
     "youCanHaveUpTo": "Vous pouvez avoir jusqu'à 500 chaînes favorites",
     "theNumberInTheSeriesMust": "Le numéro dans la série doit être un nombre positif",
     "thatIsbnIsNotValid": "Cet ISBN n'est pas valide. Vérifiez les chiffres (10 ou 13).",
-    "languageMustBeALanguageCode": "La langue doit être un code de langue comme « en » ou « pt-BR »."
+    "languageMustBeALanguageCode": "La langue doit être un code de langue comme « en » ou « pt-BR ».",
+    "enterTheAddressOfYourOtherServer": "Saisissez l'adresse de votre autre serveur, en commençant par http:// ou https://",
+    "enterAnApiKeyOrAUsername": "Saisissez une clé API, ou un nom d'utilisateur et un mot de passe",
+    "enterTheUsername": "Saisissez le nom d'utilisateur",
+    "listUpTo50ServerNames": "Indiquez jusqu'à 50 noms ou adresses de serveurs, un par ligne"
   },
   "patterns": {
     "noMetadataSource": "Pas encore de source de métadonnées pour {type}",

@@ -156,8 +156,8 @@ describe('reading BookOrbit exports', () => {
     assert.deepEqual(historyJson.rows[0], { bookId: '20', title: 'Pride and Prejudice', author: 'Jane Austen', format: 'epub', outcome: 'completed', finishedOn: '2026-11-30', rating: 4.5 });
   });
 
-  test('files join per book: finishes from the history, half stars from the latest read', () => {
-    const { files, bundle } = readUploads('bookorbit', [
+  test('files join per book: finishes from the history, half stars from the latest read', async () => {
+    const { files, bundle } = await readUploads('bookorbit', [
       file('library-annotations.csv', HIGHLIGHTS_CSV),
       file('bookorbit-library-all-matching.csv', metadataCsv('library', META_ROWS)),
       file('reading-history-all.csv', HISTORY_CSV)
@@ -172,20 +172,20 @@ describe('reading BookOrbit exports', () => {
     assert.equal(bundle.titles.find((t) => t.title === 'Not On This Server').mediaType, 'audiobook');
   });
 
-  test('a collection page export becomes a library, named after the file when it was renamed', () => {
-    const named = readUploads('bookorbit', [file('Favourites.csv', metadataCsv('collection', META_ROWS.slice(0, 1)))]).bundle;
+  test('a collection page export becomes a library, named after the file when it was renamed', async () => {
+    const named = (await readUploads('bookorbit', [file('Favourites.csv', metadataCsv('collection', META_ROWS.slice(0, 1)))])).bundle;
     assert.deepEqual(named.libraries, [{ key: 'library-1', name: 'Favourites', file: 'Favourites.csv' }]);
     assert.deepEqual(named.titles[0].libraries, ['library-1']);
-    const unnamed = readUploads('bookorbit', [file('bookorbit-collection-all-matching-2026-12-24.csv', metadataCsv('collection', META_ROWS.slice(0, 1)))]).bundle;
+    const unnamed = (await readUploads('bookorbit', [file('bookorbit-collection-all-matching-2026-12-24.csv', metadataCsv('collection', META_ROWS.slice(0, 1)))])).bundle;
     assert.equal(unnamed.libraries[0].name, null);
   });
 
-  test('rows without the book id join a large library quickly', () => {
+  test('rows without the book id join a large library quickly', async () => {
     const n = 3000;
     const books = metadataCsv('library', Array.from({ length: n }, (_, i) => `${i + 1},1,Books,present,Book Number ${i},,Author ${i},,,,,,,,,,,,,,,,,,,,1,epub,epub,1,,,read,,,`));
     const history = `finished_on,started_on,title,authors,outcome,format,rating\n${Array.from({ length: n }, (_, i) => `2025-01-02,,Book Number ${i},Author ${i},completed,epub,`).join('\n')}\n`;
     const started = Date.now();
-    const { bundle } = readUploads('bookorbit', [file('books.csv', books), file('history.csv', history)]);
+    const { bundle } = await readUploads('bookorbit', [file('books.csv', books), file('history.csv', history)]);
     assert.ok(Date.now() - started < 3000, `took ${Date.now() - started} ms`);
     assert.equal(bundle.titles.length, n, 'each history row joined its book');
     assert.deepEqual(bundle.titles[5].finishes, ['2025-01-02']);

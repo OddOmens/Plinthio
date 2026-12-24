@@ -44,6 +44,10 @@
       }
     }
   },
+  "import": {
+    "title": "Porta la tua cronologia",
+    "text": "Facoltativo. Arrivi da un'altra app? Importa ciò che hai letto, ascoltato e guardato, con valutazioni e avanzamento. Puoi farlo anche più tardi in Impostazioni → Sync e cronologia."
+  },
   "security": {
     "title": "Proteggi il tuo account",
     "text": "Facoltativo. La verifica in due passaggi chiede un codice dal telefono quando accedi, così la sola password non basta. Puoi attivarla ora o più tardi in Impostazioni → Sicurezza."

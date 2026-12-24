@@ -44,6 +44,10 @@
       }
     }
   },
+  "import": {
+    "title": "Przenieś swoją historię",
+    "text": "Opcjonalnie. Przechodzisz z innej aplikacji? Zaimportuj historię czytania, słuchania i oglądania z ocenami i postępem. Możesz to zrobić też później w Ustawienia → Synchronizacja i historia."
+  },
   "security": {
     "title": "Chroń swoje konto",
     "text": "Opcjonalne. Weryfikacja dwuetapowa prosi przy logowaniu o kod z telefonu, więc samo hasło nie wystarczy. Możesz ją włączyć teraz lub później w Ustawienia → Bezpieczeństwo."

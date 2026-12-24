@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Heists",
+    "description": "One last job",
+    "privacy": "private",
+    "share_link": "https://trakt.tv/lists/123",
+    "type": "personal",
+    "display_numbers": false,
+    "allow_comments": true,
+    "sort_by": "rank",
+    "sort_how": "asc",
+    "created_at": "2024-06-01T10:00:00.000Z",
+    "updated_at": "2024-06-01T10:00:00.000Z",
+    "item_count": 2,
+    "comment_count": 0,
+    "likes": 0,
+    "ids": {
+      "trakt": 123,
+      "slug": "heists"
+    }
+  }
+]

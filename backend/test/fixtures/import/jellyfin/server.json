@@ -1,0 +1,30 @@
+{
+  "_about": "What a Jellyfin 10.10 server answers for one user, shaped after its OpenAPI spec (PublicSystemInfo, UserDto, BaseItemDto with UserItemDataDto, AuthenticationResult). Emby answers with the same shapes. Made-up library and users, no one's real data. Ticks are 100 ns; times are UTC.",
+  "info": { "LocalAddress": "http://127.0.0.1:8096", "ServerName": "Den", "Version": "10.10.7", "ProductName": "Jellyfin Server", "OperatingSystem": "", "Id": "4c1f0e7a9b2d4e1f8a3c5d6e7f809a1b", "StartupWizardCompleted": true },
+  "users": [
+    { "Name": "Reader", "Id": "5f0a1b2c3d4e4f5a8b9c0d1e2f3a4b5c", "HasPassword": true },
+    { "Name": "Guest", "Id": "9e8d7c6b5a4948f7a6b5c4d3e2f1a0b9", "HasPassword": false }
+  ],
+  "items": [
+    { "Id": "m-heat", "Name": "Heat", "Type": "Movie", "ProductionYear": 1995, "ProviderIds": { "Tmdb": "949", "Imdb": "tt0113277" }, "RunTimeTicks": 102000000000, "Path": "/media/Movies/Heat (1995)/Heat (1995).mkv",
+      "UserData": { "PlaybackPositionTicks": 0, "PlayCount": 2, "IsFavorite": true, "Played": true, "LastPlayedDate": "2026-03-01T21:00:00.0000000Z", "Rating": 8, "Key": "949" } },
+    { "Id": "m-amelie", "Name": "Amélie", "OriginalTitle": "Le Fabuleux Destin d'Amélie Poulain", "Type": "Movie", "ProductionYear": 2001, "ProviderIds": {}, "RunTimeTicks": 73000000000,
+      "UserData": { "PlaybackPositionTicks": 18000000000, "PlayedPercentage": 24.66, "PlayCount": 0, "IsFavorite": false, "Played": false, "LastPlayedDate": "2026-12-01T10:00:00.0000000Z" } },
+    { "Id": "m-paprika", "Name": "Paprika", "Type": "Movie", "ProductionYear": 2006, "ProviderIds": { "Tmdb": "4977" },
+      "UserData": { "PlaybackPositionTicks": 0, "PlayCount": 0, "IsFavorite": true, "Played": false } },
+    { "Id": "m-alien", "Name": "Alien", "Type": "Movie", "ProductionYear": 1979, "ProviderIds": { "Tmdb": "348" },
+      "UserData": { "PlaybackPositionTicks": 0, "PlayCount": 0, "IsFavorite": false, "Played": false } },
+    { "Id": "s-expanse", "Name": "The Expanse", "Type": "Series", "ProductionYear": 2015, "ProviderIds": { "Tvdb": "280619", "Tmdb": "63639", "Imdb": "tt3230854" },
+      "UserData": { "PlaybackPositionTicks": 0, "PlayCount": 0, "IsFavorite": false, "Played": false, "Rating": 9 } },
+    { "Id": "s-frieren", "Name": "Frieren: Beyond Journey's End", "OriginalTitle": "葬送のフリーレン", "Type": "Series", "ProductionYear": 2023, "ProviderIds": { "AniList": "154587", "Tvdb": "424536" },
+      "UserData": { "PlaybackPositionTicks": 0, "PlayCount": 0, "IsFavorite": true, "Played": false } },
+    { "Id": "e-ex102", "Name": "The Big Empty", "Type": "Episode", "SeriesId": "s-expanse", "SeriesName": "The Expanse", "ParentIndexNumber": 1, "IndexNumber": 2, "ProviderIds": { "Tvdb": "5352441" }, "RunTimeTicks": 27000000000, "Path": "/media/Shows/The Expanse/Season 01/The Expanse S01E02.mkv",
+      "UserData": { "PlaybackPositionTicks": 0, "PlayCount": 1, "IsFavorite": false, "Played": true, "LastPlayedDate": "2023-01-10T20:00:00.0000000Z" } },
+    { "Id": "e-ex103", "Name": "Remember the Cant", "Type": "Episode", "SeriesId": "s-expanse", "SeriesName": "The Expanse", "ParentIndexNumber": 1, "IndexNumber": 3, "ProviderIds": {}, "RunTimeTicks": 27000000000,
+      "UserData": { "PlaybackPositionTicks": 6000000000, "PlayCount": 0, "IsFavorite": false, "Played": false, "LastPlayedDate": "2023-01-11T21:30:00.0000000Z" } },
+    { "Id": "e-fr01", "Name": "The Journey's End", "Type": "Episode", "SeriesId": "s-frieren", "SeriesName": "Frieren: Beyond Journey's End", "ParentIndexNumber": 1, "IndexNumber": 1, "ProviderIds": {},
+      "UserData": { "PlaybackPositionTicks": 0, "PlayCount": 1, "IsFavorite": false, "Played": true, "LastPlayedDate": "2024-01-05T19:00:00.0000000Z" } },
+    { "Id": "e-loose", "Name": "Behind the Scenes", "Type": "Episode", "SeriesId": "s-expanse", "SeriesName": "The Expanse", "ProviderIds": {},
+      "UserData": { "PlaybackPositionTicks": 0, "PlayCount": 1, "IsFavorite": false, "Played": true, "LastPlayedDate": "2023-02-01T20:00:00.0000000Z" } }
+  ]
+}

@@ -271,36 +271,57 @@
   },
   "importApps": {
     "title": "Import z innej aplikacji",
-    "description": "Przenieś zakreślenia, historię czytania, oceny i kolekcje z innej aplikacji do czytania. Zanim cokolwiek zostanie zapisane, zobaczysz, co się zmieni. Nic nie zostanie usunięte, a twoje oceny i dalszy postęp zostaną bez zmian.",
+    "description": "Przenieś historię czytania, słuchania i oglądania z innej aplikacji, serwera lub trackera: ukończone tytuły z datami, postęp, oceny, zakreślenia i listy. Zanim cokolwiek zostanie zapisane, zobaczysz, co się zmieni. Nic nie zostanie usunięte, a twoje oceny i dalszy postęp zostaną bez zmian.",
     "source": "Aplikacja, z której importujesz",
-    "sources": {
-      "bookorbit": {
-        "name": "BookOrbit",
-        "desc": "Zakreślenia i notatki, stan i postęp czytania, oceny, wcześniejsze lektury i kolekcje",
-        "steps": "W BookOrbit pobierz dowolne z tych plików, a potem wybierz je tu wszystkie naraz:",
-        "highlights": "Zakreślenia: Annotations → Export → JSON. Karta Highlights książki eksportuje tylko tę książkę. CSV i Markdown też działają, ale Markdown nie ma pozycji, więc te zakreślenia są umieszczane tylko na podstawie tekstu.",
-        "books": "Stan, postęp i oceny: otwórz bibliotekę w widoku tabeli i wybierz Export Metadata. Wybierz wszystkie pasujące książki, CSV lub JSON, kolumny kanoniczne i zaznacz Include personal data.",
-        "history": "Wcześniejsze lektury z datami: Reading history → Export → CSV lub JSON, za cały okres.",
-        "collections": "Kolekcje: otwórz kolekcję w widoku tabeli i użyj Export Metadata w ten sam sposób. Każdy taki plik staje się jedną z twoich bibliotek."
-      }
+    "group": "Rodzaj aplikacji",
+    "groups": {
+      "reading": "Czytanie",
+      "servers": "Serwery do czytania",
+      "trackers": "Trackery",
+      "video": "Serwery wideo"
     },
+    "inputLabel": "Importuj z",
+    "inputs": {
+      "files": "Pliki eksportu",
+      "server": "Serwer",
+      "username": "Nazwa użytkownika"
+    },
+    "howTo": "Jak zdobyć swoją historię",
     "chooseFiles": "Wybierz pliki",
-    "filesHint": "Do 6 plików po 16 MB. Zakreślenia trafiają do książek EPUB.",
-    "working": "Dopasowuję tytuły i umieszczam zakreślenia. Przy dużej bibliotece może to potrwać minutę.",
+    "filesLimit": "Do {count} plików po {size}.",
+    "working": "Odczytywanie i dopasowywanie tytułów. Przy dużej bibliotece może to potrwać minutę.",
+    "serverUrl": "Adres serwera",
+    "signInWith": "Zaloguj się przez",
+    "auth": {
+      "apiKey": "Klucz API",
+      "password": "Nazwa użytkownika i hasło"
+    },
+    "apiKey": "Klucz API",
+    "account": "Nazwa użytkownika",
+    "preview": "Podgląd",
+    "keyHint": "Klucz lub hasło jest używane tylko do tego importu i nie jest zapisywane.",
     "fileKinds": {
       "highlights": "Zakreślenia",
       "books": "Dane książek",
-      "history": "Historia czytania"
+      "history": "Historia czytania",
+      "server": "Serwer",
+      "account": "Konto"
     },
     "fileLine": "{file} · {kind}",
     "kinds": {
       "finished": "Oznaczone jako przeczytane",
       "reads": "Wcześniejsze lektury",
       "progress": "Postęp czytania",
+      "readingTime": "Czas czytania",
+      "watched": "Oznaczone jako obejrzane",
+      "plays": "Wcześniejsze seanse",
+      "resume": "Miejsca wznowienia",
       "ratings": "Oceny",
       "toRead": "Chcę przeczytać",
+      "watchlist": "Do obejrzenia",
       "libraries": "Pozycje w bibliotekach",
-      "highlights": "Zakreślenia"
+      "highlights": "Zakreślenia",
+      "bookmarks": "Zakładki"
     },
     "count": {
       "add": "Do dodania: {count}",
@@ -310,7 +331,6 @@
       "added": "Dodano: {count}"
     },
     "keptHint": "Zostają twoje: ten serwer ma już twoją ocenę albo postęp, który jest dalej lub nowszy, więc zostaje bez zmian.",
-    "highlightLimit": "{file} zawiera dokładnie 5000 zakreśleń, najwięcej, ile BookOrbit umieszcza w jednym eksporcie, więc części może brakować. Wyeksportuj też książki z największą liczbą zakreśleń z ich karty Highlights.",
     "libraryName": "Nazwa biblioteki",
     "libraryFrom": "{file} · Tytuły: {count}",
     "libraryDefault": "Kolekcja {n}",
@@ -321,6 +341,7 @@
       "other": "Nie dopasowano {count} tytułu"
     },
     "titleBy": "{title} — {author}",
+    "titleYear": "{title} ({year})",
     "withReason": "{text} ({reason})",
     "unplaced": {
       "one": "Nie da się umieścić {count} zakreślenia",
@@ -335,7 +356,8 @@
       "notFound": "nie znaleziono tekstu w kopii na tym serwerze",
       "noText": "notatka do strony bez tekstu",
       "unreadable": "nie udało się odczytać pliku książki",
-      "limit": "więcej, niż zmieści jedna książka (5000)"
+      "limit": "więcej, niż zmieści jedna książka (5000)",
+      "noEpisode": "tych odcinków tu nie ma"
     },
     "import": "Importuj",
     "nothing": "Nie ma nic nowego do zaimportowania: wszystko z tych plików już tu jest albo nie ma odpowiednika na tym serwerze.",

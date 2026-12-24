@@ -244,36 +244,57 @@
   },
   "importApps": {
     "title": "ほかのアプリから読み込む",
-    "description": "ほかの読書アプリから、ハイライト、読書履歴、評価、コレクションを移せます。保存する前に何が変わるかを確認できます。削除されるものはなく、あなたの評価やより先まで進んだ進み具合はそのままです。",
+    "description": "ほかのアプリ、サーバー、トラッカーから、読んだもの・聴いたもの・観たものを移せます。読み終えた・観終えた作品とその日付、進み具合、評価、ハイライト、リストが対象です。保存する前に何が変わるかを確認できます。削除されるものはなく、あなたの評価やより先まで進んだ進み具合はそのままです。",
     "source": "読み込み元のアプリ",
-    "sources": {
-      "bookorbit": {
-        "name": "BookOrbit",
-        "desc": "ハイライトとメモ、読書状況と進み具合、評価、過去の読了、コレクション",
-        "steps": "BookOrbit で次のうち必要なファイルをダウンロードし、ここでまとめて選んでください:",
-        "highlights": "ハイライト: Annotations → Export → JSON。本の Highlights タブからは、その本の分だけ書き出せます。CSV と Markdown も使えますが、Markdown には位置がないため、そのハイライトは本文の一致だけで配置されます。",
-        "books": "状況・進み具合・評価: ライブラリをテーブル表示で開き、Export Metadata を選びます。条件に合うすべての本、CSV か JSON、標準の列を選び、Include personal data にチェックを入れます。",
-        "history": "過去の読了と日付: Reading history → Export → CSV または JSON（全期間）。",
-        "collections": "コレクション: コレクションをテーブル表示で開き、同じように Export Metadata を使います。そのファイルはそれぞれあなたのライブラリになります。"
-      }
+    "group": "アプリの種類",
+    "groups": {
+      "reading": "読書",
+      "servers": "読書サーバー",
+      "trackers": "トラッカー",
+      "video": "動画サーバー"
     },
+    "inputLabel": "読み込み元",
+    "inputs": {
+      "files": "エクスポートファイル",
+      "server": "サーバー",
+      "username": "ユーザー名"
+    },
+    "howTo": "履歴の取り出し方",
     "chooseFiles": "ファイルを選ぶ",
-    "filesHint": "1 ファイル 16 MB まで、最大 6 ファイル。ハイライトは EPUB の本に追加されます。",
-    "working": "作品を照合し、ハイライトを配置しています。大きなライブラリでは 1 分ほどかかることがあります。",
+    "filesLimit": "1 ファイル {size} まで、最大 {count} ファイル。",
+    "working": "作品を読み込んで照合しています。大きなライブラリでは 1 分ほどかかることがあります。",
+    "serverUrl": "サーバーのアドレス",
+    "signInWith": "サインイン方法",
+    "auth": {
+      "apiKey": "APIキー",
+      "password": "ユーザー名とパスワード"
+    },
+    "apiKey": "APIキー",
+    "account": "ユーザー名",
+    "preview": "プレビュー",
+    "keyHint": "キーやパスワードはこの読み込みにだけ使われ、保存されません。",
     "fileKinds": {
       "highlights": "ハイライト",
       "books": "本の詳細",
-      "history": "読書履歴"
+      "history": "読書履歴",
+      "server": "サーバー",
+      "account": "アカウント"
     },
     "fileLine": "{file}・{kind}",
     "kinds": {
       "finished": "読了済み",
       "reads": "過去の読了",
       "progress": "読書の進み具合",
+      "readingTime": "読書時間",
+      "watched": "視聴済み",
+      "plays": "過去の視聴",
+      "resume": "再開位置",
       "ratings": "評価",
       "toRead": "読みたい",
+      "watchlist": "ウォッチリスト",
       "libraries": "ライブラリの項目",
-      "highlights": "ハイライト"
+      "highlights": "ハイライト",
+      "bookmarks": "ブックマーク"
     },
     "count": {
       "add": "追加: {count}",
@@ -283,7 +304,6 @@
       "added": "追加済み: {count}"
     },
     "keptHint": "こちらを維持: このサーバーにすでに評価があるか、進み具合がより先・より新しいため、そのままにします。",
-    "highlightLimit": "{file} にはちょうど 5,000 件のハイライトがあり、BookOrbit が 1 回で書き出せる上限なので、一部が欠けているかもしれません。ハイライトの多い本は Highlights タブからも書き出してください。",
     "libraryName": "ライブラリ名",
     "libraryFrom": "{file}・作品数: {count}",
     "libraryDefault": "コレクション {n}",
@@ -291,6 +311,7 @@
       "other": "{count}作品が一致しませんでした"
     },
     "titleBy": "{title}（{author}）",
+    "titleYear": "{title}（{year}）",
     "withReason": "{text}（{reason}）",
     "unplaced": {
       "other": "{count} 件のハイライトを配置できません"
@@ -302,7 +323,8 @@
       "notFound": "このサーバーの本に本文が見つかりません",
       "noText": "本文のないページメモ",
       "unreadable": "本のファイルを読み込めませんでした",
-      "limit": "1冊に入る上限（5,000件）を超えています"
+      "limit": "1冊に入る上限（5,000件）を超えています",
+      "noEpisode": "それらのエピソードはここにありません"
     },
     "import": "読み込む",
     "nothing": "新しく読み込むものはありません。これらのファイルの内容は登録済みか、このサーバーに一致するものがありません。",

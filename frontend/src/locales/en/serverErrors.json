@@ -412,12 +412,12 @@
       "title": "Export file not recognised",
       "message": "That file is not an export Plinthio can import from this app",
       "meaning": "A file uploaded to Settings → Sync & history → Import from another app is not one of the exports Plinthio reads for the app chosen there, or it was changed after it was downloaded. The response names the file.",
-      "fix": "Upload the files the other app downloads, unchanged. For BookOrbit: the highlights export (JSON, CSV or Markdown), Export Metadata from the table view with personal data included (CSV or JSON), and the reading history (CSV or JSON). The steps are in the Reading apps guide."
+      "fix": "Upload the files the other app downloads, unchanged. The card lists the files each app gives and how to download them."
     },
     "P512": {
       "title": "Import too large",
       "message": "Those files are too large to import at once",
-      "meaning": "An import takes up to 6 files of up to 16 MB each, with up to 200,000 rows between them.",
+      "meaning": "An import takes up to 6 files, each up to the size the card shows for that app (16 MB for most exports, more for database files), with up to 200,000 rows between them. A server import stops at the same number of rows.",
       "fix": "Import in parts: export one library, collection or year at a time from the other app, and import each."
     },
     "P513": {
@@ -425,6 +425,48 @@
       "message": "This import preview has expired. Choose the files again.",
       "meaning": "A preview is kept for a day and can be confirmed once. It was already imported, cancelled, replaced by a newer preview, or is more than a day old.",
       "fix": "Choose the files again to get a fresh preview, then confirm it."
+    },
+    "P514": {
+      "title": "Other server unreachable",
+      "message": "Could not reach that server",
+      "meaning": "Importing from another server needs Plinthio itself to connect to it. The address did not answer, or answered too slowly.",
+      "fix": "Check the address, including http or https and the port. It must be one the Plinthio server can reach: inside Docker, `localhost` is the Plinthio container, not the machine it runs on."
+    },
+    "P515": {
+      "title": "Other server refused the sign-in",
+      "message": "That server did not accept the key or sign-in",
+      "meaning": "The server answered, but turned down the API key, token or username and password that were entered.",
+      "fix": "Create a new API key on the other server, or check the username and password, and try again. They are used for this one import and not kept."
+    },
+    "P516": {
+      "title": "Not the expected server",
+      "message": "That address is not the kind of server chosen, or it answered in a way Plinthio does not understand",
+      "meaning": "Something answered at the address, but not as the app chosen for the import does: it may be another app, a version Plinthio cannot read, a page in front of the server, or an answer too large to read.",
+      "fix": "Check that the address opens the other app in a browser, and choose the matching app on the card. If the server sits behind a reverse proxy, use the address that reaches the app itself."
+    },
+    "P517": {
+      "title": "Address not allowed for imports",
+      "message": "Importing from that address is not allowed on this server",
+      "meaning": "Addresses on the local network, and the machine Plinthio runs on, are only for admins, unless an admin has listed the server under Admin → Features → Servers people may import from. Some addresses are never used.",
+      "fix": "Ask an admin to add the server to Servers people may import from, or to run the import for you."
+    },
+    "P518": {
+      "title": "Archive too large to unpack",
+      "message": "That archive holds too much to import",
+      "meaning": "A ZIP or compressed file holds more files, or unpacks to more data, than an import reads, or it is protected with a password.",
+      "fix": "Upload the export as the other app made it. If it really is that large, export a smaller part, such as one year or one list, and import each."
+    },
+    "P519": {
+      "title": "Account not found",
+      "message": "No account or public list was found under that name",
+      "meaning": "The other service has no account with that username, or its list is private, so there is nothing Plinthio can read.",
+      "fix": "Check the spelling of the username. If the list is private, make it public on the other service for the import, or download its export file and upload that instead."
+    },
+    "P520": {
+      "title": "Other service busy",
+      "message": "The other service is limiting requests. Try again in a few minutes.",
+      "meaning": "The other app or service answered that too many requests were made, or that it is temporarily unavailable.",
+      "fix": "Wait a few minutes and run the import again. Nothing from the stopped attempt was saved."
     },
     "P600": {
       "title": "Watch parties are turned off",
@@ -651,7 +693,11 @@
     "youCanHaveUpTo": "You can have up to 500 favourite channels",
     "theNumberInTheSeriesMust": "The number in the series must be a positive number",
     "thatIsbnIsNotValid": "That ISBN is not valid. Check the digits (10 or 13).",
-    "languageMustBeALanguageCode": "Language must be a language code such as \"en\" or \"pt-BR\"."
+    "languageMustBeALanguageCode": "Language must be a language code such as \"en\" or \"pt-BR\".",
+    "enterTheAddressOfYourOtherServer": "Enter the address of your other server, starting with http:// or https://",
+    "enterAnApiKeyOrAUsername": "Enter an API key, or a username and password",
+    "enterTheUsername": "Enter the username",
+    "listUpTo50ServerNames": "List up to 50 server names or addresses, one per line"
   },
   "patterns": {
     "noMetadataSource": "No metadata source for {type} yet",

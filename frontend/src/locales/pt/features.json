@@ -253,36 +253,57 @@
   },
   "importApps": {
     "title": "Importar de outro app",
-    "description": "Traga seus destaques, histórico de leitura, avaliações e coleções de outro app de leitura. Você vê o que vai mudar antes de qualquer coisa ser salva. Nada é removido, e suas avaliações e o progresso mais adiantado ficam como estão.",
+    "description": "Traga o que você leu, ouviu e assistiu em outro app, servidor ou tracker: títulos concluídos com as datas, progresso, avaliações, destaques e listas. Você vê o que vai mudar antes de qualquer coisa ser salva. Nada é removido, e suas avaliações e o progresso mais adiantado ficam como estão.",
     "source": "App de onde importar",
-    "sources": {
-      "bookorbit": {
-        "name": "BookOrbit",
-        "desc": "Destaques e notas, status e progresso de leitura, avaliações, leituras anteriores e coleções",
-        "steps": "No BookOrbit, baixe qualquer um destes arquivos e escolha todos aqui de uma vez:",
-        "highlights": "Destaques: Annotations → Export → JSON. A aba Highlights de um livro exporta só esse livro. CSV e Markdown também funcionam, mas o Markdown não tem posições, então esses destaques são posicionados só pelo texto.",
-        "books": "Status, progresso e avaliações: abra uma biblioteca na visualização em tabela e use Export Metadata. Escolha todos os livros correspondentes, CSV ou JSON, as colunas canônicas e marque Include personal data.",
-        "history": "Leituras anteriores com as datas: Reading history → Export → CSV ou JSON, de todo o período.",
-        "collections": "Coleções: abra uma coleção na visualização em tabela e use Export Metadata do mesmo jeito. Cada um desses arquivos vira uma das suas bibliotecas."
-      }
+    "group": "Tipo de app",
+    "groups": {
+      "reading": "Leitura",
+      "servers": "Servidores de leitura",
+      "trackers": "Trackers",
+      "video": "Servidores de vídeo"
     },
+    "inputLabel": "Importar de",
+    "inputs": {
+      "files": "Arquivos exportados",
+      "server": "Servidor",
+      "username": "Nome de usuário"
+    },
+    "howTo": "Como obter seu histórico",
     "chooseFiles": "Escolher arquivos",
-    "filesHint": "Até 6 arquivos de 16 MB cada. Os destaques vão para livros EPUB.",
-    "working": "Associando os títulos e posicionando os destaques. Uma biblioteca grande pode levar um minuto.",
+    "filesLimit": "Até {count} arquivos de {size} cada.",
+    "working": "Lendo e combinando seus títulos. Com uma biblioteca grande, pode levar um minuto.",
+    "serverUrl": "Endereço do servidor",
+    "signInWith": "Entrar com",
+    "auth": {
+      "apiKey": "Chave de API",
+      "password": "Usuário e senha"
+    },
+    "apiKey": "Chave de API",
+    "account": "Nome de usuário",
+    "preview": "Prévia",
+    "keyHint": "A chave ou senha é usada só nesta importação e não é guardada.",
     "fileKinds": {
       "highlights": "Destaques",
       "books": "Dados dos livros",
-      "history": "Histórico de leitura"
+      "history": "Histórico de leitura",
+      "server": "Servidor",
+      "account": "Conta"
     },
     "fileLine": "{file} · {kind}",
     "kinds": {
       "finished": "Marcados como lidos",
       "reads": "Leituras anteriores",
       "progress": "Progresso de leitura",
+      "readingTime": "Tempo de leitura",
+      "watched": "Marcados como assistidos",
+      "plays": "Sessões anteriores",
+      "resume": "Pontos para continuar",
       "ratings": "Avaliações",
       "toRead": "Quero ler",
+      "watchlist": "Para assistir",
       "libraries": "Itens de biblioteca",
-      "highlights": "Destaques"
+      "highlights": "Destaques",
+      "bookmarks": "Marcadores"
     },
     "count": {
       "add": "A adicionar: {count}",
@@ -292,7 +313,6 @@
       "added": "Adicionados: {count}"
     },
     "keptHint": "Mantido o seu: este servidor já tem sua avaliação, ou um progresso mais adiantado ou mais recente, então ele fica como está.",
-    "highlightLimit": "{file} tem exatamente 5.000 destaques, o máximo que o BookOrbit coloca em uma exportação, então alguns podem estar faltando. Exporte também os livros com mais destaques pela aba Highlights deles.",
     "libraryName": "Nome da biblioteca",
     "libraryFrom": "{file} · Títulos: {count}",
     "libraryDefault": "Coleção {n}",
@@ -301,6 +321,7 @@
       "other": "{count} títulos sem correspondência"
     },
     "titleBy": "{title} — {author}",
+    "titleYear": "{title} ({year})",
     "withReason": "{text} ({reason})",
     "unplaced": {
       "one": "Não é possível posicionar {count} destaque",
@@ -313,7 +334,8 @@
       "notFound": "texto não encontrado na cópia deste servidor",
       "noText": "uma nota de página sem texto",
       "unreadable": "não foi possível ler o arquivo do livro",
-      "limit": "mais do que cabe em um livro (5.000)"
+      "limit": "mais do que cabe em um livro (5.000)",
+      "noEpisode": "esses episódios não estão aqui"
     },
     "import": "Importar",
     "nothing": "Nada de novo a importar: tudo o que está nestes arquivos já está aqui ou não tem correspondência neste servidor.",

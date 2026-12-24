@@ -118,6 +118,13 @@ font and poster size are each device's own choice, so they aren't here.
 Ways to browse (Disk folders, My libraries), which ratings show, missing films in movie
 collections, and watch parties.
 
+**Servers people may import from:** importing from another server (Settings → Sync & history →
+Import from another app) makes Plinthio itself connect to that server. Anyone can import from a
+server on the internet; servers on your local network, and the machine Plinthio runs on, are
+for admins, so the import can't be used to look around your network. List a server here, by
+name or address, one per line, and everyone can import from it with their own key or
+sign-in. Keys and passwords are used for the one import and never kept.
+
 ## Playback
 
 Hardware acceleration (with **Test**, which runs a real encode), converted copies and the

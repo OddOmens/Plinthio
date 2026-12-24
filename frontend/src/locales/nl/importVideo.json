@@ -1,0 +1,50 @@
+{
+  "emby": {
+    "name": "Emby",
+    "desc": "Bekeken films en afleveringen met datums, hervatpunten, beoordelingen en favorieten",
+    "intro": "Vul het adres van je Emby-server in en log in:",
+    "steps": {
+      "1": "Gebruik het adres waarop je Emby opent, bijvoorbeeld http://192.168.1.10:8096.",
+      "2": "Log in met je eigen Emby-gebruikersnaam en wachtwoord. Alleen je eigen geschiedenis wordt gelezen.",
+      "3": "Beheerders kunnen in plaats daarvan een API-sleutel gebruiken (Settings → Advanced → API Keys) en de gebruikersnaam invullen wiens geschiedenis je wilt overnemen."
+    },
+    "hint": "Films en series worden gekoppeld via hun TMDB-, IMDb- of TVDB-id's, dus beide servers moeten metadata hebben opgehaald.",
+    "keyLabel": "API-sleutel",
+    "urlPlaceholder": "http://192.168.1.10:8096",
+    "warnings": {
+      "unnumbered": "{file}: sommige afleveringen hebben geen seizoens- of afleveringsnummer en zijn overgeslagen."
+    }
+  },
+  "jellyfin": {
+    "name": "Jellyfin",
+    "desc": "Bekeken films en afleveringen met datums, hervatpunten, beoordelingen en favorieten",
+    "intro": "Vul het adres van je Jellyfin-server in en log in:",
+    "steps": {
+      "1": "Gebruik het adres waarop je Jellyfin opent, bijvoorbeeld http://192.168.1.10:8096.",
+      "2": "Log in met je eigen Jellyfin-gebruikersnaam en wachtwoord. Alleen je eigen geschiedenis wordt gelezen.",
+      "3": "Beheerders kunnen in plaats daarvan een API-sleutel gebruiken (Dashboard → API Keys) en de gebruikersnaam invullen wiens geschiedenis je wilt overnemen."
+    },
+    "hint": "Films en series worden gekoppeld via hun TMDB-, IMDb- of TVDB-id's, dus beide servers moeten metadata hebben opgehaald.",
+    "keyLabel": "API-sleutel",
+    "urlPlaceholder": "http://192.168.1.10:8096",
+    "warnings": {
+      "unnumbered": "{file}: sommige afleveringen hebben geen seizoens- of afleveringsnummer en zijn overgeslagen."
+    }
+  },
+  "plex": {
+    "name": "Plex",
+    "desc": "Bekeken films en afleveringen met datums, hervatpunten en beoordelingen",
+    "intro": "Vul het adres van je Plex Media Server en je X-Plex-Token in:",
+    "steps": {
+      "1": "Gebruik het eigen adres van de server, bijvoorbeeld http://192.168.1.10:32400.",
+      "2": "Open voor het token een willekeurige film in Plex Web, kies ⋯ → Get Info → View XML en kopieer wat na X-Plex-Token= in de adresbalk staat.",
+      "3": "Een token hoort bij één account: iedereen in een Plex Home importeert met een eigen token."
+    },
+    "hint": "Geschiedenis die alleen op plex.tv staat en de Plex-watchlist staan niet op je server en kunnen niet worden gelezen.",
+    "keyLabel": "X-Plex-Token",
+    "urlPlaceholder": "http://192.168.1.10:32400",
+    "warnings": {
+      "unnumbered": "{file}: sommige afleveringen hebben geen seizoens- of afleveringsnummer en zijn overgeslagen."
+    }
+  }
+}

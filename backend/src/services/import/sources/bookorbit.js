@@ -7,7 +7,8 @@
 import { parseCsv, importKey } from '../../readingImport.js';
 import { normalizeIsbn } from '../../bookMetadata.js';
 import { PlinthioError } from '../../../errors.js';
-import { mediaTypeForFormat, titleAuthorKey } from '../model.js';
+import { headerKey } from './_files.js';
+import { mediaTypeForFormat, titleAuthorKey, cleanText as str, isoDate, isoTime, toNumber as num } from '../model.js';
 
 // BookOrbit's palette, KOReader's own hexes and Kobo's firmware colours, by name.
 const NAMED = {
@@ -41,28 +42,7 @@ export function highlightColor(value) {
   return best;
 }
 
-const str = (v, max = 500) => {
-  if (v === null || v === undefined) return null;
-  const s = String(Array.isArray(v) ? v.join(', ') : v).trim();
-  return s ? s.slice(0, max) : null;
-};
-// A real calendar day: 2024-13-01 or 2024-02-30 is skipped like a missing date.
-const isoDate = (v) => {
-  const d = String(v || '').slice(0, 10);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return null;
-  const at = Date.parse(`${d}T12:00:00Z`);
-  return !Number.isNaN(at) && new Date(at).toISOString().slice(0, 10) === d ? d : null;
-};
-const isoTime = (v) => (v && !Number.isNaN(Date.parse(v)) ? new Date(v).toISOString() : null);
-const num = (v) => {
-  if (v === null || v === undefined || v === '') return null;
-  const n = Number(v);
-  return Number.isFinite(n) ? n : null;
-};
 const bookIdOf = (v) => (v === null || v === undefined || v === '' ? null : String(v).slice(0, 64));
-
-// Header names, lower case without spaces or punctuation, so "Book Title" is "booktitle".
-const headerKey = (h) => String(h).toLowerCase().replace(/[^a-z0-9]/g, '');
 
 // What one upload may hold. The row budget is shared by all files of an import (index.js);
 // a file over it, or with more columns than any export has, stops before its rows are built.
@@ -272,6 +252,9 @@ function libraryName(fileName) {
 
 export default {
   id: 'bookorbit',
+  group: 'reading',
+  ns: 'importReading',
+  input: 'files',
   accept: ['.json', '.csv', '.md'],
   readFile,
   // Every file's rows, put together per book. BookOrbit's book id joins the files that have

@@ -128,7 +128,12 @@ const userSections = [
       card('sync-goal', 'features.goal.title', ['goal', 'reading goal', 'challenge'], { params: () => ({ year: new Date().getFullYear() }) }),
       card('sync-kobo', 'features.kobo.title', ['kobo', 'e-reader', 'ereader']),
       card('sync-hardcover', 'features.hardcover.title', ['hardcover', 'reading tracker']),
-      card('sync-import', 'features.importApps.title', ['import', 'bookorbit', 'highlights', 'annotations', 'collections', 'migrate', 'move from', 'switch from'], { words: 'find.words.importApps' }),
+      card('sync-import', 'features.importApps.title', [
+        'import', 'highlights', 'annotations', 'bookmarks', 'collections', 'migrate', 'move from', 'switch from', 'watch history', 'watched', 'watchlist', 'tracker',
+        // The apps people import from, so searching for the one they're leaving finds this.
+        'bookorbit', 'koreader', 'readwise', 'kindle', 'my clippings', 'kobo', 'audiobookshelf', 'calibre', 'calibre-web', 'kavita', 'komga',
+        'anilist', 'myanimelist', 'kitsu', 'letterboxd', 'imdb', 'trakt', 'jellyfin', 'emby', 'plex'
+      ], { words: 'find.words.importApps' }),
       card('sync-history', 'features.history.title', ['csv', 'goodreads', 'storygraph', 'import', 'export'])
     ]
   }
@@ -246,7 +251,8 @@ const adminSections = [
       card('features-ratings', 'admin.features.ratings.title', ['ratings', 'stars', 'reviews', 'scores']),
       card('features-movies', 'admin.features.movies.title', ['missing films', 'collections', 'watch party', 'watch together']),
       card('features-requests', 'admin.features.requests.title', ['requests', 'auto accept', 'approve']),
-      card('features-seerr', 'admin.features.requests.seerrTitle', ['seerr', 'requests', 'media requests'])
+      card('features-seerr', 'admin.features.requests.seerrTitle', ['seerr', 'requests', 'media requests']),
+      card('features-import-servers', 'admin.features.importServers.title', ['import', 'servers', 'local network', 'lan', 'allow'])
     ]
   },
   {

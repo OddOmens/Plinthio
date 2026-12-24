@@ -26,6 +26,10 @@
       "anime": { "label": "Anime", "hint": "Mit Untertiteln & synchronisiert" }
     }
   },
+  "import": {
+    "title": "Bring deinen Verlauf mit",
+    "text": "Optional. Kommst du von einer anderen App? Importiere, was du gelesen, gehört und geschaut hast, mit Bewertungen und Fortschritt. Das geht auch später unter Einstellungen → Sync & Verlauf."
+  },
   "security": {
     "title": "Schütze dein Konto",
     "text": "Optional. Die Zwei-Faktor-Anmeldung fragt beim Anmelden nach einem Code von deinem Handy, sodass ein Passwort allein nicht reicht. Du kannst sie jetzt oder später unter Einstellungen → Sicherheit einschalten."

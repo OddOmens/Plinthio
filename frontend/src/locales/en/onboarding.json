@@ -26,6 +26,10 @@
       "anime": { "label": "Anime", "hint": "Subbed & dubbed series" }
     }
   },
+  "import": {
+    "title": "Bring your history",
+    "text": "Optional. Coming from another app? Import what you've read, listened to and watched, with ratings and progress. You can also do this later in Settings → Sync & history."
+  },
   "security": {
     "title": "Protect your account",
     "text": "Optional. Two-factor asks for a code from your phone when you sign in, so a password alone isn't enough. You can turn it on now or later in Settings → Security."

@@ -259,6 +259,12 @@
         },
         "hint": "Um filme ou série aceito segue para o Seerr se isso estiver ativado abaixo. Um pedido é marcado sozinho como adicionado quando uma verificação encontra o título."
       }
+    },
+    "importServers": {
+      "title": "Servidores de onde todos podem importar",
+      "desc": "Qualquer pessoa pode importar de servidores na internet. Servidores da sua rede local, e esta máquina, são só para administradores, a menos que estejam nesta lista.",
+      "label": "Nomes ou endereços de servidores",
+      "hint": "Um por linha, como jellyfin.lan ou 192.168.1.20. Assim todos neste servidor podem importar deles com a própria chave ou o próprio login."
     }
   },
   "kids": {

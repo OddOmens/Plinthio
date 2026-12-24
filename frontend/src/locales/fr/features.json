@@ -253,36 +253,57 @@
   },
   "importApps": {
     "title": "Importer depuis une autre application",
-    "description": "Récupérez vos surlignages, votre historique de lecture, vos notes et vos collections depuis une autre application de lecture. Vous voyez ce qui va changer avant que quoi que ce soit soit enregistré. Rien n'est supprimé, et vos notes et une progression plus avancée restent telles quelles.",
+    "description": "Récupérez ce que vous avez lu, écouté et regardé dans une autre application, sur un autre serveur ou dans un tracker : titres terminés avec leurs dates, progression, notes, surlignages et listes. Vous voyez ce qui va changer avant que quoi que ce soit soit enregistré. Rien n'est supprimé, et vos notes et une progression plus avancée restent telles quelles.",
     "source": "Application d'origine",
-    "sources": {
-      "bookorbit": {
-        "name": "BookOrbit",
-        "desc": "Surlignages et annotations, statut et progression de lecture, notes, lectures passées et collections",
-        "steps": "Dans BookOrbit, téléchargez les fichiers voulus parmi ceux-ci, puis choisissez-les tous ici en une fois :",
-        "highlights": "Surlignages : Annotations → Export → JSON. L'onglet Highlights d'un livre n'exporte que ce livre. CSV et Markdown fonctionnent aussi, mais Markdown n'a pas de positions : ses surlignages sont placés d'après leur texte seul.",
-        "books": "Statut, progression et notes : ouvrez une bibliothèque en vue tableau, puis Export Metadata. Choisissez tous les livres correspondants, CSV ou JSON, les colonnes canoniques, et cochez Include personal data.",
-        "history": "Lectures passées avec leurs dates : Reading history → Export → CSV ou JSON, depuis le début.",
-        "collections": "Collections : ouvrez une collection en vue tableau et utilisez Export Metadata de la même façon. Chacun de ces fichiers devient une de vos bibliothèques."
-      }
+    "group": "Type d'application",
+    "groups": {
+      "reading": "Lecture",
+      "servers": "Serveurs de lecture",
+      "trackers": "Trackers",
+      "video": "Serveurs vidéo"
     },
+    "inputLabel": "Importer depuis",
+    "inputs": {
+      "files": "Fichiers d'export",
+      "server": "Serveur",
+      "username": "Nom d'utilisateur"
+    },
+    "howTo": "Comment récupérer votre historique",
     "chooseFiles": "Choisir des fichiers",
-    "filesHint": "Jusqu'à 6 fichiers de 16 Mo chacun. Les surlignages vont sur les livres EPUB.",
-    "working": "Recherche des titres et placement des surlignages. Une grande bibliothèque peut prendre une minute.",
+    "filesLimit": "Jusqu'à {count} fichiers de {size} chacun.",
+    "working": "Lecture et association de vos titres. Avec une grande bibliothèque, cela peut prendre une minute.",
+    "serverUrl": "Adresse du serveur",
+    "signInWith": "Se connecter avec",
+    "auth": {
+      "apiKey": "Clé API",
+      "password": "Nom d'utilisateur et mot de passe"
+    },
+    "apiKey": "Clé API",
+    "account": "Nom d'utilisateur",
+    "preview": "Aperçu",
+    "keyHint": "La clé ou le mot de passe sert uniquement à cet import et n'est pas conservé.",
     "fileKinds": {
       "highlights": "Surlignages",
       "books": "Détails des livres",
-      "history": "Historique de lecture"
+      "history": "Historique de lecture",
+      "server": "Serveur",
+      "account": "Compte"
     },
     "fileLine": "{file} · {kind}",
     "kinds": {
       "finished": "Marqués comme lus",
       "reads": "Lectures passées",
       "progress": "Progression de lecture",
+      "readingTime": "Temps de lecture",
+      "watched": "Marqués comme vus",
+      "plays": "Visionnages passés",
+      "resume": "Points de reprise",
       "ratings": "Notes",
       "toRead": "À lire",
+      "watchlist": "À regarder",
       "libraries": "Entrées de bibliothèque",
-      "highlights": "Surlignages"
+      "highlights": "Surlignages",
+      "bookmarks": "Signets"
     },
     "count": {
       "add": "À ajouter : {count}",
@@ -292,7 +313,6 @@
       "added": "Ajoutés : {count}"
     },
     "keptHint": "Les vôtres gardés : ce serveur a déjà votre note, ou une progression plus avancée ou plus récente, donc elle reste telle quelle.",
-    "highlightLimit": "{file} contient exactement 5 000 surlignages, le maximum que BookOrbit met dans un export, il en manque donc peut-être. Exportez aussi les livres les plus surlignés depuis leur onglet Highlights.",
     "libraryName": "Nom de la bibliothèque",
     "libraryFrom": "{file} · Titres : {count}",
     "libraryDefault": "Collection {n}",
@@ -301,6 +321,7 @@
       "other": "{count} titres sans correspondance"
     },
     "titleBy": "{title} — {author}",
+    "titleYear": "{title} ({year})",
     "withReason": "{text} ({reason})",
     "unplaced": {
       "one": "{count} surlignage ne peut pas être placé",
@@ -313,7 +334,8 @@
       "notFound": "texte introuvable dans la copie de ce serveur",
       "noText": "une note de page sans texte",
       "unreadable": "le fichier du livre n'a pas pu être lu",
-      "limit": "plus qu'un livre ne peut en contenir (5 000)"
+      "limit": "plus qu'un livre ne peut en contenir (5 000)",
+      "noEpisode": "ces épisodes ne sont pas ici"
     },
     "import": "Importer",
     "nothing": "Rien de nouveau à importer : tout ce que contiennent ces fichiers est déjà ici ou n'a pas de correspondance sur ce serveur.",

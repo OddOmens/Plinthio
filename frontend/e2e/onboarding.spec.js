@@ -24,6 +24,10 @@ test('a viewer picks their own accent in onboarding, without changing the server
   await page.getByRole('button', { name: pick, exact: true }).click();
   await next.click(); // accent
   await next.click(); // interests
+  // Bringing history from another app is offered, and skipped.
+  await expect(page.getByRole('heading', { name: 'Bring your history' })).toBeVisible();
+  await expect(page.getByRole('radio', { name: /BookOrbit/ })).toHaveAttribute('aria-checked', 'true');
+  await page.getByRole('button', { name: 'Not now' }).click();
   await page.getByRole('button', { name: 'Not now' }).click(); // two-factor
   // Finishing saves in the background; read the account back only once that has landed.
   const saved = page.waitForResponse((r) => r.url().endsWith('/api/users/preferences') && r.request().method() === 'PATCH');

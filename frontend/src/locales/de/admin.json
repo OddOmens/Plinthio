@@ -259,6 +259,12 @@
         },
         "hint": "Ein angenommener Film oder eine Serie geht an Seerr weiter, wenn das unten eingeschaltet ist. Eine Anfrage wird von selbst als hinzugefügt markiert, sobald ein Scan den Titel findet."
       }
+    },
+    "importServers": {
+      "title": "Server, aus denen alle importieren dürfen",
+      "desc": "Aus Servern im Internet kann jeder importieren. Server in deinem lokalen Netzwerk und dieser Rechner sind Admins vorbehalten, außer sie stehen hier.",
+      "label": "Servernamen oder -adressen",
+      "hint": "Einer pro Zeile, etwa jellyfin.lan oder 192.168.1.20. Dann kann jeder auf diesem Server mit eigenem Schlüssel oder eigener Anmeldung daraus importieren."
     }
   },
   "kids": {

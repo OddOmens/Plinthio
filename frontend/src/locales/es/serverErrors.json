@@ -412,12 +412,12 @@
       "title": "Archivo de exportación no reconocido",
       "message": "Ese archivo no es una exportación que Plinthio pueda importar de esta app",
       "meaning": "Un archivo subido en Ajustes → Sincronización e historial → Importar desde otra app no es una de las exportaciones que Plinthio lee para la app elegida ahí, o se modificó después de descargarlo. La respuesta indica el archivo.",
-      "fix": "Sube sin cambios los archivos que descarga la otra app. Para BookOrbit: la exportación de subrayados (JSON, CSV o Markdown), Export Metadata desde la vista de tabla con los datos personales incluidos (CSV o JSON) y el historial de lectura (CSV o JSON). Los pasos están en la guía de apps de lectura."
+      "fix": "Sube sin cambios los archivos que descarga la otra app. La tarjeta indica qué archivos da cada app y cómo descargarlos."
     },
     "P512": {
       "title": "Importación demasiado grande",
       "message": "Esos archivos son demasiado grandes para importarlos de una vez",
-      "meaning": "Una importación admite hasta 6 archivos de hasta 16 MB cada uno, con hasta 200.000 filas entre todos.",
+      "meaning": "Una importación admite hasta 6 archivos, cada uno del tamaño máximo que indica la tarjeta para esa app (16 MB para la mayoría de las exportaciones, más para archivos de base de datos), con hasta 200.000 filas entre todos. Una importación desde un servidor se detiene en el mismo número de filas.",
       "fix": "Importa por partes: exporta desde la otra app una biblioteca, una colección o un año cada vez, e importa cada archivo."
     },
     "P513": {
@@ -425,6 +425,48 @@
       "message": "Esta vista previa de la importación ha caducado. Vuelve a elegir los archivos.",
       "meaning": "Una vista previa se guarda un día y se puede confirmar una vez. Ya se importó, se canceló, se sustituyó por una vista previa más reciente o tiene más de un día.",
       "fix": "Vuelve a elegir los archivos para obtener una vista previa nueva y confírmala."
+    },
+    "P514": {
+      "title": "Otro servidor inalcanzable",
+      "message": "No se pudo conectar con ese servidor",
+      "meaning": "Para importar desde otro servidor, el propio Plinthio tiene que conectarse a él. La dirección no respondió o respondió demasiado despacio.",
+      "fix": "Revisa la dirección, incluidos http o https y el puerto. Debe ser una a la que llegue el propio servidor de Plinthio: dentro de Docker, `localhost` es el contenedor de Plinthio, no la máquina donde se ejecuta."
+    },
+    "P515": {
+      "title": "El otro servidor rechazó el inicio de sesión",
+      "message": "Ese servidor no aceptó la clave ni el inicio de sesión",
+      "meaning": "El servidor respondió, pero rechazó la clave de API, el token o el usuario y la contraseña que se introdujeron.",
+      "fix": "Crea una clave de API nueva en el otro servidor, o revisa el usuario y la contraseña, y vuelve a intentarlo. Se usan solo para esta importación y no se guardan."
+    },
+    "P516": {
+      "title": "No es el servidor esperado",
+      "message": "Esa dirección no es el tipo de servidor elegido, o respondió de una forma que Plinthio no entiende",
+      "meaning": "Algo respondió en la dirección, pero no como lo hace la app elegida para la importación: puede ser otra app, una versión que Plinthio no sabe leer, una página delante del servidor o una respuesta demasiado grande para leerla.",
+      "fix": "Comprueba que la dirección abre la otra app en un navegador y elige la app correspondiente en la tarjeta. Si el servidor está detrás de un proxy inverso, usa la dirección que llega a la propia app."
+    },
+    "P517": {
+      "title": "Dirección no permitida para importar",
+      "message": "En este servidor no se permite importar desde esa dirección",
+      "meaning": "Las direcciones de la red local, y la máquina donde se ejecuta Plinthio, son solo para administradores, salvo que un administrador haya añadido el servidor en Administración → Funciones → Servidores desde los que todos pueden importar. Algunas direcciones nunca se usan.",
+      "fix": "Pide a un administrador que añada el servidor a Servidores desde los que todos pueden importar, o que haga la importación por ti."
+    },
+    "P518": {
+      "title": "Archivo comprimido demasiado grande",
+      "message": "Ese archivo comprimido contiene demasiado para importarlo",
+      "meaning": "Un ZIP o archivo comprimido contiene más archivos, o se descomprime en más datos, de los que lee una importación, o está protegido con contraseña.",
+      "fix": "Sube la exportación tal como la creó la otra app. Si de verdad es tan grande, exporta una parte más pequeña, como un año o una lista, e impórtalas por separado."
+    },
+    "P519": {
+      "title": "Cuenta no encontrada",
+      "message": "No se encontró ninguna cuenta ni lista pública con ese nombre",
+      "meaning": "El otro servicio no tiene ninguna cuenta con ese nombre de usuario, o su lista es privada, así que Plinthio no puede leer nada.",
+      "fix": "Revisa cómo está escrito el nombre de usuario. Si la lista es privada, hazla pública en el otro servicio para la importación, o descarga su archivo de exportación y súbelo en su lugar."
+    },
+    "P520": {
+      "title": "Otro servicio ocupado",
+      "message": "El otro servicio está limitando las solicitudes. Vuelve a intentarlo en unos minutos.",
+      "meaning": "La otra app o servicio respondió que se hicieron demasiadas solicitudes, o que no está disponible de momento.",
+      "fix": "Espera unos minutos y vuelve a hacer la importación. No se guardó nada del intento detenido."
     },
     "P600": {
       "title": "Las watch parties están desactivadas",
@@ -651,7 +693,11 @@
     "youCanHaveUpTo": "Puedes tener 500 canales favoritos como máximo",
     "theNumberInTheSeriesMust": "El número en la serie debe ser un número positivo",
     "thatIsbnIsNotValid": "Ese ISBN no es válido. Revisa los dígitos (10 o 13).",
-    "languageMustBeALanguageCode": "El idioma debe ser un código de idioma como «en» o «pt-BR»."
+    "languageMustBeALanguageCode": "El idioma debe ser un código de idioma como «en» o «pt-BR».",
+    "enterTheAddressOfYourOtherServer": "Introduce la dirección de tu otro servidor, empezando por http:// o https://",
+    "enterAnApiKeyOrAUsername": "Introduce una clave de API, o un usuario y una contraseña",
+    "enterTheUsername": "Introduce el nombre de usuario",
+    "listUpTo50ServerNames": "Indica hasta 50 nombres o direcciones de servidores, uno por línea"
   },
   "patterns": {
     "noMetadataSource": "Todavía no hay fuente de metadatos para {type}",

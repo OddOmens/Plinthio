@@ -26,6 +26,10 @@
       "anime": { "label": "Anime", "hint": "Séries en VOSTFR et VF" }
     }
   },
+  "import": {
+    "title": "Apportez votre historique",
+    "text": "Facultatif. Vous venez d'une autre application ? Importez ce que vous avez lu, écouté et regardé, avec vos notes et votre progression. Vous pourrez aussi le faire plus tard dans Paramètres → Synchro et historique."
+  },
   "security": {
     "title": "Protégez votre compte",
     "text": "Facultatif. La double authentification demande un code depuis votre téléphone à la connexion : un mot de passe seul ne suffit plus. Vous pouvez l'activer maintenant ou plus tard dans Paramètres → Sécurité."

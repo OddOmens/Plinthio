@@ -244,36 +244,57 @@
   },
   "importApps": {
     "title": "다른 앱에서 가져오기",
-    "description": "다른 독서 앱의 하이라이트, 독서 기록, 평점, 컬렉션을 가져와요. 저장하기 전에 무엇이 바뀌는지 볼 수 있어요. 지워지는 것은 없고, 내 평점과 더 앞선 진행률은 그대로예요.",
+    "description": "다른 앱, 서버, 트래커에서 읽고 듣고 본 기록을 가져와요. 다 읽거나 다 본 작품과 날짜, 진행률, 평점, 하이라이트, 목록이 포함돼요. 저장하기 전에 무엇이 바뀌는지 볼 수 있어요. 지워지는 것은 없고, 내 평점과 더 앞선 진행률은 그대로예요.",
     "source": "가져올 앱",
-    "sources": {
-      "bookorbit": {
-        "name": "BookOrbit",
-        "desc": "하이라이트와 메모, 읽기 상태와 진행률, 평점, 지난 독서, 컬렉션",
-        "steps": "BookOrbit에서 아래 파일 중 원하는 것을 내려받은 다음, 여기에서 한꺼번에 고르세요:",
-        "highlights": "하이라이트: Annotations → Export → JSON. 책의 Highlights 탭에서는 그 책만 내보내요. CSV와 Markdown도 되지만 Markdown에는 위치가 없어서 그 하이라이트는 본문 내용으로만 자리를 찾아요.",
-        "books": "상태, 진행률, 평점: 라이브러리를 표 보기로 열고 Export Metadata를 고르세요. 조건에 맞는 모든 책, CSV 또는 JSON, 기본 열을 고르고 Include personal data에 체크하세요.",
-        "history": "날짜가 있는 지난 독서: Reading history → Export → CSV 또는 JSON, 전체 기간으로요.",
-        "collections": "컬렉션: 컬렉션을 표 보기로 열고 같은 방법으로 Export Metadata를 쓰세요. 이 파일은 각각 내 라이브러리가 돼요."
-      }
+    "group": "앱 종류",
+    "groups": {
+      "reading": "독서",
+      "servers": "독서 서버",
+      "trackers": "트래커",
+      "video": "동영상 서버"
     },
+    "inputLabel": "가져올 곳",
+    "inputs": {
+      "files": "내보낸 파일",
+      "server": "서버",
+      "username": "사용자 이름"
+    },
+    "howTo": "기록을 꺼내는 방법",
     "chooseFiles": "파일 고르기",
-    "filesHint": "파일당 16MB, 최대 6개까지예요. 하이라이트는 EPUB 책에 추가돼요.",
-    "working": "작품을 맞추고 하이라이트 자리를 찾는 중이에요. 라이브러리가 크면 1분쯤 걸릴 수 있어요.",
+    "filesLimit": "파일당 {size}, 최대 {count}개까지예요.",
+    "working": "작품을 읽고 맞춰 보는 중이에요. 라이브러리가 크면 1분쯤 걸릴 수 있어요.",
+    "serverUrl": "서버 주소",
+    "signInWith": "로그인 방법",
+    "auth": {
+      "apiKey": "API 키",
+      "password": "사용자 이름과 비밀번호"
+    },
+    "apiKey": "API 키",
+    "account": "사용자 이름",
+    "preview": "미리 보기",
+    "keyHint": "키나 비밀번호는 이번 가져오기에만 쓰이고 저장되지 않아요.",
     "fileKinds": {
       "highlights": "하이라이트",
       "books": "책 정보",
-      "history": "독서 기록"
+      "history": "독서 기록",
+      "server": "서버",
+      "account": "계정"
     },
     "fileLine": "{file} · {kind}",
     "kinds": {
       "finished": "다 읽음으로 표시",
       "reads": "지난 독서",
       "progress": "읽기 진행률",
+      "readingTime": "독서 시간",
+      "watched": "본 것으로 표시",
+      "plays": "지난 시청",
+      "resume": "이어 보기 위치",
       "ratings": "평점",
       "toRead": "읽고 싶어요",
+      "watchlist": "볼 목록",
       "libraries": "라이브러리 항목",
-      "highlights": "하이라이트"
+      "highlights": "하이라이트",
+      "bookmarks": "책갈피"
     },
     "count": {
       "add": "추가 예정: {count}",
@@ -283,7 +304,6 @@
       "added": "추가됨: {count}"
     },
     "keptHint": "내 것 유지: 이 서버에 이미 평점이 있거나, 진행률이 더 앞서거나 더 최근이라 그대로 둬요.",
-    "highlightLimit": "{file}에는 하이라이트가 딱 5,000개 있어요. BookOrbit이 한 번에 내보내는 최대치라 빠진 것이 있을 수 있어요. 하이라이트가 많은 책은 Highlights 탭에서도 내보내 주세요.",
     "libraryName": "라이브러리 이름",
     "libraryFrom": "{file} · 작품: {count}",
     "libraryDefault": "컬렉션 {n}",
@@ -291,6 +311,7 @@
       "other": "작품 {count}개를 찾지 못했어요"
     },
     "titleBy": "{title} — {author}",
+    "titleYear": "{title} ({year})",
     "withReason": "{text} ({reason})",
     "unplaced": {
       "other": "하이라이트 {count}개는 자리를 찾을 수 없어요"
@@ -302,7 +323,8 @@
       "notFound": "이 서버의 책에서 본문을 찾지 못했어요",
       "noText": "본문 없는 페이지 메모예요",
       "unreadable": "책 파일을 읽지 못했어요",
-      "limit": "책 한 권에 넣을 수 있는 수(5,000개)를 넘어요"
+      "limit": "책 한 권에 넣을 수 있는 수(5,000개)를 넘어요",
+      "noEpisode": "그 에피소드는 여기에 없어요"
     },
     "import": "가져오기",
     "nothing": "새로 가져올 것이 없어요. 이 파일의 내용은 이미 여기에 있거나 이 서버에 맞는 작품이 없어요.",

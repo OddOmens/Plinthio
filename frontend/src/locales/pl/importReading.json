@@ -1,0 +1,67 @@
+{
+  "bookorbit": {
+    "name": "BookOrbit",
+    "desc": "Zakreślenia i notatki, stan i postęp czytania, oceny, wcześniejsze lektury i kolekcje",
+    "intro": "W BookOrbit pobierz dowolne z tych plików, a potem wybierz je tu wszystkie naraz:",
+    "steps": {
+      "1": "Zakreślenia: Annotations → Export → JSON. Karta Highlights książki eksportuje tylko tę książkę. CSV i Markdown też działają, ale Markdown nie ma pozycji, więc te zakreślenia są umieszczane tylko na podstawie tekstu.",
+      "2": "Stan, postęp i oceny: otwórz bibliotekę w widoku tabeli i wybierz Export Metadata. Wybierz wszystkie pasujące książki, CSV lub JSON, kolumny kanoniczne i zaznacz Include personal data.",
+      "3": "Wcześniejsze lektury z datami: Reading history → Export → CSV lub JSON, za cały okres.",
+      "4": "Kolekcje: otwórz kolekcję w widoku tabeli i użyj Export Metadata w ten sam sposób. Każdy taki plik staje się jedną z twoich bibliotek."
+    },
+    "hint": "Zakreślenia trafiają do książek EPUB.",
+    "warnings": {
+      "highlightLimit": "{file} zawiera dokładnie 5000 zakreśleń, najwięcej, ile BookOrbit umieszcza w jednym eksporcie, więc części może brakować. Wyeksportuj też książki z największą liczbą zakreśleń z ich karty Highlights."
+    }
+  },
+  "koreader": {
+    "name": "KOReader",
+    "desc": "Przeczytane książki, czas czytania, postęp, oceny, zakreślenia, notatki i zakładki",
+    "intro": "Skopiuj te pliki z czytnika, a potem wybierz je tutaj wszystkie naraz:",
+    "steps": {
+      "1": "Statystyki czytania: statistics.sqlite3 w folderze ustawień KOReadera (koreader/settings, a na Kobo .adds/koreader/settings). Są w nim przeczytane książki, czas czytania i data ostatniego czytania każdej z nich.",
+      "2": "Zakreślenia, notatki, zakładki, status i oceny: KOReader trzyma je w folderze .sdr obok każdej książki. Spakuj do ZIP folder z książkami i wybierz ten plik; odczytywane są tylko foldery .sdr. Pojedynczy plik metadata.epub.lua też zadziała.",
+      "3": "Jeśli KOReader trzyma metadane książek we własnym folderze, spakuj do ZIP koreader/docsettings lub koreader/hashdocsettings."
+    },
+    "hint": "Książki są dopasowywane najpierw po odcisku pliku z KOReadera, potem po tytule i autorze. Zakreślenia trafiają do książek EPUB. Każdy plik może mieć do 128 MB.",
+    "fileKinds": {
+      "statistics": "Statystyki czytania",
+      "sidecars": "Ustawienia książek",
+      "device": "Statystyki i ustawienia książek"
+    }
+  },
+  "readwise": {
+    "name": "Readwise",
+    "desc": "Zakreślenia i notatki z Kindle, Apple Books, Kobo i innych",
+    "intro": "Na readwise.io wyeksportuj zakreślenia jako plik CSV, a potem wybierz go tutaj:",
+    "steps": {
+      "1": "Otwórz readwise.io/export i wybierz CSV.",
+      "2": "Wybierz tutaj pobrany plik. Zakreślenia, które już masz, nie zostaną dodane ponownie."
+    },
+    "hint": "Zakreślenia trafiają do książek EPUB, które zawierają ich tekst. Pozostałe są wypisane na liście."
+  },
+  "kindle": {
+    "name": "Kindle",
+    "desc": "Zakreślenia, notatki i zakładki",
+    "intro": "Podłącz Kindle do komputera kablem USB, a potem wybierz tu jego plik z wycinkami:",
+    "steps": {
+      "1": "Otwórz dysk Kindle, a na nim folder documents.",
+      "2": "Wybierz My Clippings.txt. Pliki z kilku czytników Kindle możesz dodać razem."
+    },
+    "hint": "Zakreślenia trafiają do książek EPUB, gdy ich tekst się w nich znajdzie, a zakładki do plików PDF na ich stronę. Plik nie zawiera postępu czytania.",
+    "warnings": {
+      "clippingLimit": "{file} zawiera zakreślenia, których wydawca nie pozwala skopiować z książki. Zostają pominięte."
+    }
+  },
+  "kobo": {
+    "name": "Kobo",
+    "desc": "Zakreślenia i notatki, stan i postęp czytania, daty ukończenia, oceny i kolekcje",
+    "intro": "Podłącz czytnik Kobo do komputera kablem USB, a potem wybierz tu jego bazę danych:",
+    "steps": {
+      "1": "Włącz na komputerze pokazywanie ukrytych plików: potrzebny folder zaczyna się od kropki.",
+      "2": "Otwórz dysk KOBOeReader, a na nim folder .kobo.",
+      "3": "Wybierz KoboReader.sqlite. Plinthio tylko go odczytuje; na czytniku nic się nie zmienia."
+    },
+    "hint": "Zakreślenia trafiają do książek EPUB, gdy ich tekst się w nich znajdzie. Zakładki zostają na czytniku."
+  }
+}

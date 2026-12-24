@@ -9,6 +9,7 @@ const QUERY = `query ($search: String, $type: MediaType) {
   Page(perPage: 10) {
     media(search: $search, type: $type, isAdult: false, sort: SEARCH_MATCH) {
       id
+      idMal
       status
       title { romaji english native }
       description(asHtml: false)
@@ -49,6 +50,7 @@ function anilistResult(media, type) {
   return {
     source: 'anilist',
     externalId: String(media.id),
+    malId: media.idMal ? String(media.idMal) : null,
     title,
     subtitle: english && romaji && romaji !== english ? romaji : (media.title?.native || null),
     // Manga credit "Story", "Art" or "Story & Art"; anime credit a director.
@@ -78,4 +80,22 @@ export async function searchAniList(query, type) {
     cacheMs: CACHE_MS
   });
   return (data.data?.Page?.media || []).map((media) => anilistResult(media, type));
+}
+
+const ID = /^\d{1,10}$/;
+
+// Keeps the AniList and MyAnimeList ids of a picked or matched AniList result, so imports
+// from either list find the title exactly. They belong to a whole show or manga series, so
+// every episode or volume of it gets them, as with a TMDB id (services/credits.js).
+export async function rememberAniListIds(db, item, anilistId, malId = null) {
+  const anilist = ID.test(String(anilistId || '')) ? String(anilistId) : null;
+  if (!anilist) return;
+  const mal = ID.test(String(malId || '')) ? String(malId) : null;
+  const series = item.media_type !== 'movie' && item.series;
+  if (series) {
+    await db.run('UPDATE items SET anilist_id = ?, mal_id = COALESCE(?, mal_id) WHERE media_type = ? AND library_id = ? AND series = ?',
+      [anilist, mal, item.media_type, item.library_id, item.series]);
+  } else {
+    await db.run('UPDATE items SET anilist_id = ?, mal_id = COALESCE(?, mal_id) WHERE id = ?', [anilist, mal, item.id]);
+  }
 }

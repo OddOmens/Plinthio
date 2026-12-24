@@ -1,0 +1,78 @@
+{
+  "audiobookshelf": {
+    "name": "Audiobookshelf",
+    "desc": "Luistervoortgang, uitgelezen boeken, bladwijzers, e-bookvoortgang, collecties en afspeellijsten",
+    "serverIntro": "Vul het adres in waarop je Audiobookshelf opent en meld je aan. Alleen de geschiedenis van je eigen account wordt overgenomen.",
+    "serverSteps": {
+      "1": "API-sleutel (Audiobookshelf 2.26 en nieuwer): een beheerder opent Settings → API Keys, maakt een sleutel voor jouw gebruiker en kopieert die.",
+      "2": "Bij oudere versies vindt een beheerder je API-token op de pagina van je gebruiker onder Settings → Users.",
+      "3": "Of meld je aan met je gebruikersnaam en wachtwoord van Audiobookshelf."
+    },
+    "filesIntro": "Is de server al weg? Kies dan een van zijn back-ups:",
+    "filesSteps": {
+      "1": "Open in Audiobookshelf Settings → Backups en download een back-up (een .audiobookshelf-bestand). Back-ups vanaf versie 2.3 werken.",
+      "2": "Is de back-up groter dan 128 MB, kies dan absdatabase.sqlite uit de config-map van de server.",
+      "3": "Een back-up bevat alle accounts. Alleen het account met jouw gebruikersnaam hier wordt overgenomen."
+    },
+    "hint": "Boeken worden gevonden via het ISBN, via hun bestand als beide servers dezelfde map lezen, of via titel en auteur.",
+    "urlPlaceholder": "http://192.168.1.10:13378",
+    "fileKinds": {
+      "backup": "Back-up"
+    },
+    "warnings": {
+      "notFound": "Een deel van de voortgang in {file} hoort bij titels die daar niet meer zijn en is weggelaten.",
+      "whichAccount": "{file} bevat meerdere accounts en geen ervan heeft jouw gebruikersnaam hier, dus er is niets uit overgenomen. Importeer in plaats daarvan vanaf de server, aangemeld met je eigen account."
+    }
+  },
+  "kavita": {
+    "name": "Kavita",
+    "desc": "Gelezen en begonnen hoofdstukken, beoordelingen, wil ik lezen, leeslijsten en collecties",
+    "intro": "Vul het adres in waarop je Kavita opent en een sleutel van je eigen Kavita-account:",
+    "steps": {
+      "1": "Open in Kavita User Settings → Manage Auth Keys en maak een sleutel aan. In versies vóór 0.8.9 kopieer je in plaats daarvan de API-sleutel onder User Settings → 3rd Party Clients.",
+      "2": "Gebruik de sleutel van je eigen account: de import haalt op wat dat account gelezen heeft.",
+      "3": "Je leeslijsten en collecties worden hier bibliotheken. Geef ze een naam in het voorbeeld, of laat een naam leeg om er een over te slaan."
+    },
+    "keyLabel": "Auth-sleutel",
+    "urlPlaceholder": "http://192.168.1.10:5000",
+    "hint": "Kavita bewaart geen einddatums, dus een hoofdstuk dat tot de laatste pagina is gelezen, telt als uitgelezen op de dag dat het voor het laatst gelezen is.",
+    "warnings": {
+      "tooMany": "{file} heeft meer series dan één import kan opvragen, dus een deel uit leeslijsten of collecties is weggelaten."
+    }
+  },
+  "komga": {
+    "name": "Komga",
+    "desc": "Gelezen en begonnen boeken, met pagina's en datums, leeslijsten en collecties",
+    "intro": "Vul het adres in waarop je Komga opent, en daarna een API-sleutel of je Komga-aanmelding:",
+    "steps": {
+      "1": "API-sleutel (Komga 1.20 of nieuwer): open in Komga Account Settings → API Keys, maak een sleutel aan en kopieer die. Komga toont hem maar één keer.",
+      "2": "Of kies Gebruikersnaam en wachtwoord en vul het e-mailadres en wachtwoord in waarmee je je bij Komga aanmeldt.",
+      "3": "Leeslijsten en collecties worden hier bibliotheken. Geef ze een naam in het voorbeeld, of laat een naam leeg om er een over te slaan."
+    },
+    "urlPlaceholder": "http://192.168.1.10:25600",
+    "hint": "Werkt met Komga 1.19 of nieuwer. Komga bewaart geen beoordelingen of wil-ik-lezenlijst, dus die zijn er niet om over te nemen."
+  },
+  "calibre": {
+    "name": "Calibre / Calibre-Web",
+    "desc": "Leesstatus, beoordelingen, tags, planken, Kobo-voortgang en markeringen",
+    "intro": "Kies de metadata.db van je calibre-bibliotheek. Kies voor Calibre-Web of Calibre-Web Automated ook de app.db, samen met de metadata.db van die bibliotheek:",
+    "steps": {
+      "1": "metadata.db staat in de bovenste map van je calibre-bibliotheek. Selecteer in calibre een boek en druk op O (Bevattende map openen): de bibliotheekmap ligt twee niveaus hoger. Sluit calibre eerst, zodat het bestand actueel is.",
+      "2": "Calibre-Web en Calibre-Web Automated bewaren app.db in hun configuratiemap (met Docker de map die op /config is gekoppeld).",
+      "3": "app.db bevat wat alle Calibre-Web-accounts hebben gelezen. Als maar één account iets heeft, komt dat van dat account over.",
+      "4": "Tags en planken worden hier bibliotheken. Je geeft ze een naam in het voorbeeld."
+    },
+    "hint": "Plinthio leest een privékopie van elk bestand en verwijdert die daarna. Markeringen uit de e-booklezer van calibre komen bij EPUB-boeken als hun tekst erin wordt gevonden.",
+    "fileKinds": {
+      "library": "calibre-bibliotheek",
+      "calibreWeb": "Calibre-Web-accounts"
+    },
+    "warnings": {
+      "needsLibrary": "{file} noemt boeken alleen bij de nummers van calibre. Kies het opnieuw samen met de metadata.db van de bibliotheek die Calibre-Web gebruikt.",
+      "manyLibraries": "{file} is overgeslagen: kies het met alleen de metadata.db die Calibre-Web gebruikt, want twee bibliotheken nummeren hun boeken op dezelfde manier.",
+      "manyAccounts": "{file} bevat leesgegevens van meer dan één Calibre-Web-account, dus daarvan is niets overgenomen, alleen wat de bibliotheek zelf bevat.",
+      "manyTags": "{file} heeft meer dan 30 tags, dus van de tags zijn geen bibliotheken gemaakt.",
+      "otherReaders": "{file} bevat markeringen van meerdere gebruikers van de calibre-server, dus alleen die uit de lezer van calibre of zonder aanmelding zijn overgenomen."
+    }
+  }
+}

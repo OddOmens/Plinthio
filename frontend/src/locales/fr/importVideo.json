@@ -1,0 +1,50 @@
+{
+  "emby": {
+    "name": "Emby",
+    "desc": "Films et épisodes vus avec leurs dates, points de reprise, notes et favoris",
+    "intro": "Saisissez l'adresse de votre serveur Emby, puis connectez-vous :",
+    "steps": {
+      "1": "Utilisez l'adresse à laquelle vous ouvrez Emby, par exemple http://192.168.1.10:8096.",
+      "2": "Connectez-vous avec votre propre nom d'utilisateur et mot de passe Emby. Seul votre historique est lu.",
+      "3": "Les administrateurs peuvent utiliser une clé d'API à la place (Settings → Advanced → API Keys) et indiquer l'utilisateur dont l'historique doit être repris."
+    },
+    "hint": "Les films et séries sont reconnus par leurs identifiants TMDB, IMDb ou TVDB : les deux serveurs doivent donc avoir récupéré les métadonnées.",
+    "keyLabel": "Clé d'API",
+    "urlPlaceholder": "http://192.168.1.10:8096",
+    "warnings": {
+      "unnumbered": "{file} : certains épisodes n'ont pas de numéro de saison ou d'épisode et ont été ignorés."
+    }
+  },
+  "jellyfin": {
+    "name": "Jellyfin",
+    "desc": "Films et épisodes vus avec leurs dates, points de reprise, notes et favoris",
+    "intro": "Saisissez l'adresse de votre serveur Jellyfin, puis connectez-vous :",
+    "steps": {
+      "1": "Utilisez l'adresse à laquelle vous ouvrez Jellyfin, par exemple http://192.168.1.10:8096.",
+      "2": "Connectez-vous avec votre propre nom d'utilisateur et mot de passe Jellyfin. Seul votre historique est lu.",
+      "3": "Les administrateurs peuvent utiliser une clé d'API à la place (Dashboard → API Keys) et indiquer l'utilisateur dont l'historique doit être repris."
+    },
+    "hint": "Les films et séries sont reconnus par leurs identifiants TMDB, IMDb ou TVDB : les deux serveurs doivent donc avoir récupéré les métadonnées.",
+    "keyLabel": "Clé d'API",
+    "urlPlaceholder": "http://192.168.1.10:8096",
+    "warnings": {
+      "unnumbered": "{file} : certains épisodes n'ont pas de numéro de saison ou d'épisode et ont été ignorés."
+    }
+  },
+  "plex": {
+    "name": "Plex",
+    "desc": "Films et épisodes vus avec leurs dates, points de reprise et notes",
+    "intro": "Saisissez l'adresse de votre Plex Media Server et votre X-Plex-Token :",
+    "steps": {
+      "1": "Utilisez l'adresse du serveur lui-même, par exemple http://192.168.1.10:32400.",
+      "2": "Pour trouver le jeton, ouvrez un film dans Plex Web, choisissez ⋯ → Get Info → View XML, puis copiez ce qui suit X-Plex-Token= dans la barre d'adresse.",
+      "3": "Un jeton appartient à un seul compte : chaque membre d'un Plex Home importe avec le sien."
+    },
+    "hint": "L'historique conservé uniquement sur plex.tv et la watchlist Plex ne sont pas sur votre serveur et ne peuvent pas être lus.",
+    "keyLabel": "X-Plex-Token",
+    "urlPlaceholder": "http://192.168.1.10:32400",
+    "warnings": {
+      "unnumbered": "{file} : certains épisodes n'ont pas de numéro de saison ou d'épisode et ont été ignorés."
+    }
+  }
+}

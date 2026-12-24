@@ -412,12 +412,12 @@
       "title": "Exportbestand niet herkend",
       "message": "Dat bestand is geen export die Plinthio uit deze app kan importeren",
       "meaning": "Een bestand dat is geüpload bij Instellingen → Sync en geschiedenis → Importeren uit een andere app is geen van de exports die Plinthio leest voor de daar gekozen app, of het is na het downloaden veranderd. Het antwoord noemt het bestand.",
-      "fix": "Upload de bestanden die de andere app downloadt, ongewijzigd. Voor BookOrbit: de export van markeringen (JSON, CSV of Markdown), Export Metadata uit de tabelweergave met persoonlijke gegevens (CSV of JSON) en de leesgeschiedenis (CSV of JSON). De stappen staan in de handleiding voor lees-apps."
+      "fix": "Upload de bestanden die de andere app downloadt, ongewijzigd. De kaart vermeldt welke bestanden elke app geeft en hoe je ze downloadt."
     },
     "P512": {
       "title": "Import te groot",
       "message": "Die bestanden zijn te groot om in één keer te importeren",
-      "meaning": "Een import neemt tot 6 bestanden van elk maximaal 16 MB, met samen tot 200.000 regels.",
+      "meaning": "Een import neemt tot 6 bestanden, elk tot de grootte die de kaart voor die app aangeeft (16 MB voor de meeste exports, meer voor databasebestanden), met samen tot 200.000 regels. Een import vanaf een server stopt bij hetzelfde aantal regels.",
       "fix": "Importeer in delen: exporteer in de andere app telkens één bibliotheek, collectie of jaar, en importeer elk bestand."
     },
     "P513": {
@@ -425,6 +425,48 @@
       "message": "Dit importvoorbeeld is verlopen. Kies de bestanden opnieuw.",
       "meaning": "Een voorbeeld blijft een dag bewaard en kan één keer worden bevestigd. Het is al geïmporteerd, geannuleerd, vervangen door een nieuwer voorbeeld of ouder dan een dag.",
       "fix": "Kies de bestanden opnieuw voor een nieuw voorbeeld en bevestig dat."
+    },
+    "P514": {
+      "title": "Andere server onbereikbaar",
+      "message": "Die server was niet bereikbaar",
+      "meaning": "Voor een import vanaf een andere server moet Plinthio er zelf verbinding mee maken. Het adres antwoordde niet, of te traag.",
+      "fix": "Controleer het adres, ook http of https en de poort. Het moet bereikbaar zijn voor de Plinthio-server zelf: binnen Docker is `localhost` de Plinthio-container, niet de machine waarop die draait."
+    },
+    "P515": {
+      "title": "Andere server weigerde de aanmelding",
+      "message": "Die server accepteerde de sleutel of aanmelding niet",
+      "meaning": "De server antwoordde, maar weigerde de ingevoerde API-sleutel, het token of de gebruikersnaam en het wachtwoord.",
+      "fix": "Maak een nieuwe API-sleutel op de andere server, of controleer de gebruikersnaam en het wachtwoord, en probeer het opnieuw. Ze worden alleen voor deze ene import gebruikt en niet bewaard."
+    },
+    "P516": {
+      "title": "Niet de verwachte server",
+      "message": "Op dat adres draait niet het gekozen soort server, of Plinthio begrijpt het antwoord niet",
+      "meaning": "Er antwoordde iets op het adres, maar niet zoals de app die voor de import is gekozen: misschien een andere app, een versie die Plinthio niet kan lezen, een pagina vóór de server, of een antwoord dat te groot is om te lezen.",
+      "fix": "Controleer of het adres de andere app in een browser opent, en kies de bijpassende app op de kaart. Staat de server achter een reverse proxy, gebruik dan het adres dat de app zelf bereikt."
+    },
+    "P517": {
+      "title": "Adres niet toegestaan voor imports",
+      "message": "Importeren vanaf dat adres is op deze server niet toegestaan",
+      "meaning": "Adressen in het lokale netwerk, en de machine waarop Plinthio draait, zijn alleen voor beheerders, tenzij een beheerder de server heeft toegevoegd bij Admin → Functies → Servers waaruit iedereen mag importeren. Sommige adressen worden nooit gebruikt.",
+      "fix": "Vraag een beheerder om de server toe te voegen aan Servers waaruit iedereen mag importeren, of om de import voor je te doen."
+    },
+    "P518": {
+      "title": "Archief te groot om uit te pakken",
+      "message": "Dat archief bevat te veel om te importeren",
+      "meaning": "Een ZIP- of gecomprimeerd bestand bevat meer bestanden, of pakt uit tot meer gegevens, dan een import leest, of het is beveiligd met een wachtwoord.",
+      "fix": "Upload de export zoals de andere app hem heeft gemaakt. Is hij echt zo groot, exporteer dan een kleiner deel, zoals één jaar of één lijst, en importeer ze apart."
+    },
+    "P519": {
+      "title": "Account niet gevonden",
+      "message": "Er is geen account of openbare lijst met die naam gevonden",
+      "meaning": "De andere dienst heeft geen account met die gebruikersnaam, of de lijst is privé, dus Plinthio kan niets lezen.",
+      "fix": "Controleer de spelling van de gebruikersnaam. Is de lijst privé, maak hem dan voor de import openbaar bij de andere dienst, of download het exportbestand en upload dat."
+    },
+    "P520": {
+      "title": "Andere dienst bezet",
+      "message": "De andere dienst beperkt het aantal verzoeken. Probeer het over een paar minuten opnieuw.",
+      "meaning": "De andere app of dienst antwoordde dat er te veel verzoeken zijn gedaan, of dat hij tijdelijk niet beschikbaar is.",
+      "fix": "Wacht een paar minuten en start de import opnieuw. Van de afgebroken poging is niets opgeslagen."
     },
     "P600": {
       "title": "Watchparty's staan uit",
@@ -651,7 +693,11 @@
     "youCanHaveUpTo": "Je kunt maximaal 500 favoriete zenders hebben",
     "theNumberInTheSeriesMust": "Het nummer in de reeks moet een positief getal zijn",
     "thatIsbnIsNotValid": "Dat ISBN is niet geldig. Controleer de cijfers (10 of 13).",
-    "languageMustBeALanguageCode": "De taal moet een taalcode zijn, zoals \"en\" of \"pt-BR\"."
+    "languageMustBeALanguageCode": "De taal moet een taalcode zijn, zoals \"en\" of \"pt-BR\".",
+    "enterTheAddressOfYourOtherServer": "Voer het adres van je andere server in, beginnend met http:// of https://",
+    "enterAnApiKeyOrAUsername": "Voer een API-sleutel in, of een gebruikersnaam en wachtwoord",
+    "enterTheUsername": "Voer de gebruikersnaam in",
+    "listUpTo50ServerNames": "Geef maximaal 50 servernamen of -adressen op, één per regel"
   },
   "patterns": {
     "noMetadataSource": "Nog geen metadatabron voor {type}",
