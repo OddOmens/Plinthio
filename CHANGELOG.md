@@ -9,6 +9,8 @@ the admin update banner. Add entries under **Unreleased** as you go.
 
 ## [Unreleased]
 
+## [1.18.0] - 2026-12-24
+
 ### Added
 - **Import from other apps.** Settings → Sync & history → **Import from another app** brings your history over from other reading apps and e-readers, reading and comic servers, film and anime trackers, and media servers. Bring finished books, films and episodes with the date of every read or watch, reading progress and resume points, reading time, ratings on any scale (turned into half stars), want-to-read lists and watchlists, highlights with their notes, bookmarks, and collections, shelves and lists as libraries. Each app shows the steps for its export files, or reads its server directly with an address and a key or your sign-in, used for that one import and never kept; trackers can also be read by username. A preview shows what will be added, what's already here and what has no match before anything is saved. Titles match exactly by the ids, ISBNs, file fingerprints or file names the other app keeps, then by title in any script. Highlights are placed at the same passage in your EPUB, so they show in the reader straight away. Importing again adds nothing twice, nothing is removed, and your own ratings and progress that is further along are kept. Your welcome steps offer the import as well, and it can be skipped. See [Importing from other apps](docs/sync-apps.md#importing-from-other-apps).
 - **Servers people may import from** (Admin → Features): servers on your local network can only be imported from by admins, unless they are listed here.

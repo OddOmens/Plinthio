@@ -1,6 +1,6 @@
 {
   "name": "plinthio-server-app",
-  "version": "1.17.0",
+  "version": "1.18.0",
   "private": true,
   "description": "Plinthio Server for macOS and Windows: runs a Plinthio server on this computer from the menu bar or system tray",
   "scripts": {
