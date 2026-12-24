@@ -20,6 +20,7 @@ delete process.env.TMDB_API_KEY;
 const { getDb } = await import('../src/config/database.js');
 const { config } = await import('../src/config/env.js');
 const { scanLibrary } = await import('../src/services/scanner.js');
+const { writeCoverFile } = await import('../src/services/artwork.js');
 const { matchItemMetadata } = await import('../src/services/metadataMatch.js');
 const { extractMangaMetadata } = await import('../src/services/metadata.js');
 const { extractVideoFrameCover } = await import('../src/services/videoFrame.js');
@@ -51,8 +52,10 @@ async function comic(pages) {
 // What POST /metadata/cover and /apply leave behind: the uploaded file, marked and locked.
 async function editByHand(itemId, fields) {
   const db = await getDb();
+  // Through the app's own writer: a background thumbnail render may still hold the old cover
+  // open, and Windows won't let a plain write replace it.
+  writeCoverFile(itemId, await jpeg(10, 10, 220));
   const cover = path.join(config.coversDir, `${itemId}.jpg`);
-  fs.writeFileSync(cover, await jpeg(10, 10, 220));
   const sets = Object.keys(fields).map((f) => `${f} = ?`);
   await db.run(
     `UPDATE items SET ${[...sets, "cover_path = ?", "cover_source = 'upload'", 'locked_fields = ?'].join(', ')} WHERE id = ?`,

@@ -3,6 +3,7 @@ import path from 'path';
 import sharp from 'sharp';
 import { config } from '../config/env.js';
 import { clearCoverCaches } from './thumbnails.js';
+import { replaceFile } from './coverFile.js';
 import { searchExternalMetadata, getTmdbApiKey, fetchTmdbPosterUrl } from './externalMetadata.js';
 import { logger } from './logger.js';
 import { USER_AGENT } from './providerHttp.js';
@@ -132,7 +133,7 @@ export function stageCoverFile(itemId, jpeg) {
 
 export function commitCoverFile(staged) {
   try {
-    fs.renameSync(staged.tempPath, path.join(config.coversDir, staged.filename));
+    replaceFile(staged.tempPath, path.join(config.coversDir, staged.filename));
   } catch (err) {
     discardCoverFile(staged);
     throw err;
