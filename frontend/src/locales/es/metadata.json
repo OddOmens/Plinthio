@@ -3,17 +3,12 @@
     "title": "Título",
     "author": "Autor",
     "authors": "Autor(es)",
-    "director": "Director",
     "directors": "Director(es)",
     "artists": "Artista(s)",
-    "artistsShort": "Artistas",
     "narrators": "Narrador(es)",
-    "narratorsShort": "Narradores",
-    "cast": "Reparto",
     "castActors": "Reparto / actores",
     "series": "Serie",
     "releaseDate": "Fecha de estreno",
-    "date": "Fecha",
     "ageRating": "Clasificación por edad",
     "status": "Estado",
     "publisher": "Editorial",
@@ -23,8 +18,7 @@
     "cover": "Portada",
     "isbn": "ISBN",
     "language": "Idioma",
-    "seriesNumber": "Número en la serie",
-    "seriesNumberShort": "N.º"
+    "seriesNumber": "Número en la serie"
   },
   "ageRatings": {
     "everyone": "Todos los públicos",
@@ -33,32 +27,16 @@
     "explicit": "Explícito"
   },
   "edit": {
-    "title": "Editar metadatos",
-    "appliesToAll": {
-      "one": "Se aplica a {count} volumen",
-      "other": "Se aplica a los {count} volúmenes"
-    },
-    "coverPreview": "Vista previa de la portada",
-    "replaceCover": "Reemplazar portada",
-    "coverSaving": "Guardando",
-    "setForSeries": "Para la serie",
-    "replace": "Reemplazar",
     "unknownAuthor": "Autor desconocido",
-    "commaSeparated": "Separados por comas",
-    "commaSeparatedActors": "Actores separados por comas",
     "seriesName": "Nombre de la serie",
     "releaseDateExample": "p. ej. 2019 o 2019-06-26",
     "sameAsSeries": "Igual que la serie",
     "unrated": "Sin clasificar",
-    "statusExample": "p. ej. En curso, Finalizada",
     "descriptionPlaceholder": "Sinopsis / descripción",
-    "saving": "Guardando…",
-    "searchToFill": "Buscar en {provider} para completar la información que falta",
     "externalSources": "fuentes externas",
-    "searchPlaceholder": "Buscar título…",
+    "searchPlaceholder": "Buscar título",
     "year": "Año",
     "yearHint": "Filtrar por año de estreno (p. ej. 2002)",
-    "searching": "Buscando…",
     "searchingProvider": "Buscando en {provider}…",
     "noResults": "No hay resultados. Prueba con otra búsqueda.",
     "searchedAs": "Se buscó como: {query}",
@@ -66,16 +44,6 @@
     "resultCast": "Reparto: {names}",
     "resultArt": "Dibujo: {names}",
     "resultNarrators": "Narrado por {names}",
-    "useAll": "Usar todo",
-    "uploadFailed": "No se pudo subir esa imagen.",
-    "searchFailed": "No se pudo buscar en los proveedores de metadatos; consulta la consola del navegador para ver los detalles.",
-    "savedTitle": "Metadatos guardados",
-    "savedSeries": {
-      "one": "Se actualizó {count} elemento de la serie.",
-      "other": "Se actualizaron los {count} elementos de la serie."
-    },
-    "savedOne": "Se actualizó «{title}».",
-    "saveFailed": "No se pudieron guardar los metadatos; consulta la consola del navegador para ver los detalles.",
     "seriesNumberExample": "p. ej. 2",
     "isbnExample": "10 o 13 dígitos",
     "languageExample": "p. ej. en, fr, pt-BR",
@@ -92,23 +60,13 @@
   "manager": {
     "title": "Limpieza de títulos y coincidencias",
     "description": "Quita las etiquetas de release de los nombres de archivo y obtén pósteres, sinopsis, reparto y fechas de estreno de TMDB.",
-    "stats": {
-      "total": "Total de elementos",
-      "totalHint": "Todo el contenido indexado",
-      "dirty": "Títulos por limpiar",
-      "dirtyHint": "Aún parece un nombre de archivo",
-      "missingCover": "Sin imagen",
-      "missingCoverHint": "Sin póster ni portada",
-      "missingMeta": "Sin sinopsis / fecha",
-      "missingMetaHint": "Falta la sinopsis de TMDB"
-    },
     "filters": {
       "allLibraries": "Todas las bibliotecas",
       "allMediaTypes": "Todos los tipos de medios",
-      "tvShows": "Series de TV",
       "needsCleanup": "Por limpiar",
-      "searchPlaceholder": "Filtrar por título o nombre de archivo…",
-      "ignored": "Ignorados ({count})"
+      "searchPlaceholder": "Filtrar por título o archivo",
+      "ignored": "Ignorados ({count})",
+      "label": "Mostrar"
     },
     "batch": {
       "selectAll": "Seleccionar todo ({count})",
@@ -127,7 +85,10 @@
       "ignoreCount": "Ignorar información que falta ({count})",
       "ignoreHint": "Dejar de señalar el póster y los detalles que faltan en los títulos elegidos, para vídeos caseros y todo lo que no tenga nada que buscar en internet",
       "unignoreCount": "Volver a señalar ({count})",
-      "unignoreHint": "Volver a contar el póster y los detalles que faltan en los títulos elegidos"
+      "unignoreHint": "Volver a contar el póster y los detalles que faltan en los títulos elegidos",
+      "editCount": "Editar detalles ({count})",
+      "editHint": "Cambia géneros, clasificación por edad, serie u otros detalles de todos los títulos seleccionados a la vez",
+      "overwritePostersHint": "Permite que Buscar metadatos reemplace pósteres que vinieron de un escaneo o de una coincidencia anterior. Los pósteres subidos y bloqueados siempre se conservan."
     },
     "summary": {
       "matched": "{matched} de {total} encontrados.",
@@ -149,7 +110,9 @@
     "dismiss": "Cerrar",
     "list": {
       "analyzing": "Analizando títulos y metadatos…",
-      "empty": "No hay elementos que coincidan con los filtros seleccionados."
+      "empty": "No hay elementos que coincidan con los filtros seleccionados.",
+      "loadMore": "Cargar más",
+      "showing": "Mostrando {shown} de {total}"
     },
     "badges": {
       "frameTag": "FOTOGRAMA",
@@ -162,7 +125,14 @@
       "noSynopsis": "Sin sinopsis",
       "noDate": "Sin fecha",
       "ignored": "Ignorado",
-      "ignoredByLibrary": "Ignorado en toda su biblioteca (Administración → Metadatos → Vídeos caseros)"
+      "ignoredByLibrary": "Ignorado en toda su biblioteca (Administración → Metadatos → Vídeos caseros)",
+      "chosen": "Elegido",
+      "chosenHint": "Subido o elegido a mano: los escaneos y coincidencias conservan este póster",
+      "locked": {
+        "one": "{count} bloqueado",
+        "other": "{count} bloqueados"
+      },
+      "lockedHint": "Bloqueados, así que los escaneos y coincidencias los conservan: {fields}"
     },
     "cleanLabel": "Limpio:",
     "actions": {
@@ -211,6 +181,12 @@
       "confirm": "Empezar",
       "itemFallback": "elemento",
       "progress": "Buscando {current} de {total}: {title}"
+    },
+    "sort": {
+      "label": "Orden",
+      "title": "Título",
+      "added": "Añadidos recientemente",
+      "edited": "Editados recientemente"
     }
   }
 }

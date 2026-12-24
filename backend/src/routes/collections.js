@@ -4,7 +4,7 @@ import { getDb } from '../config/database.js';
 import { authenticateToken } from '../middleware/auth.js';
 import { handle, serverError } from '../utils/http.js';
 import { sendError } from '../errors.js';
-import { shapeItems, shapeItem } from '../services/itemView.js';
+import { shapeItems } from '../services/itemView.js';
 import { accessSql, knownSql } from '../services/visibility.js';
 import { LIST_CATEGORIES, categoryForMediaType } from '../config/mediaTypes.js';
 import { matchLibraryTitles, latestRequestStatuses } from '../services/listMatching.js';

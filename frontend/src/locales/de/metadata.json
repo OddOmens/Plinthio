@@ -3,17 +3,12 @@
     "title": "Titel",
     "author": "Autor",
     "authors": "Autor(en)",
-    "director": "Regie",
     "directors": "Regie",
     "artists": "Zeichner",
-    "artistsShort": "Zeichner",
     "narrators": "Sprecher",
-    "narratorsShort": "Sprecher",
-    "cast": "Besetzung",
     "castActors": "Besetzung",
     "series": "Reihe",
     "releaseDate": "Erscheinungsdatum",
-    "date": "Datum",
     "ageRating": "Altersfreigabe",
     "status": "Status",
     "publisher": "Verlag",
@@ -23,8 +18,7 @@
     "cover": "Cover",
     "isbn": "ISBN",
     "language": "Sprache",
-    "seriesNumber": "Nummer in der Reihe",
-    "seriesNumberShort": "Nr."
+    "seriesNumber": "Nummer in der Reihe"
   },
   "ageRatings": {
     "everyone": "Alle",
@@ -33,32 +27,16 @@
     "explicit": "Explizit"
   },
   "edit": {
-    "title": "Metadaten bearbeiten",
-    "appliesToAll": {
-      "one": "Gilt für {count} Band",
-      "other": "Gilt für alle {count} Bände"
-    },
-    "coverPreview": "Cover-Vorschau",
-    "replaceCover": "Cover ersetzen",
-    "coverSaving": "Speichern",
-    "setForSeries": "Für Reihe",
-    "replace": "Ersetzen",
     "unknownAuthor": "Unbekannter Autor",
-    "commaSeparated": "Durch Kommas getrennt",
-    "commaSeparatedActors": "Darsteller, durch Kommas getrennt",
     "seriesName": "Name der Reihe",
     "releaseDateExample": "z. B. 2019 oder 2019-06-26",
     "sameAsSeries": "Wie die Reihe",
     "unrated": "Ohne Freigabe",
-    "statusExample": "z. B. Laufend, Abgeschlossen",
     "descriptionPlaceholder": "Inhaltsangabe / Beschreibung",
-    "saving": "Wird gespeichert…",
-    "searchToFill": "{provider} durchsuchen, um fehlende Infos zu ergänzen",
     "externalSources": "Externe Quellen",
-    "searchPlaceholder": "Titel suchen…",
+    "searchPlaceholder": "Titel suchen",
     "year": "Jahr",
     "yearHint": "Nach Erscheinungsjahr filtern (z. B. 2002)",
-    "searching": "Suche läuft…",
     "searchingProvider": "{provider} wird durchsucht…",
     "noResults": "Keine Ergebnisse. Versuch einen anderen Suchbegriff.",
     "searchedAs": "Gesucht als: {query}",
@@ -66,16 +44,6 @@
     "resultCast": "Mit: {names}",
     "resultArt": "Zeichnungen: {names}",
     "resultNarrators": "Gelesen von {names}",
-    "useAll": "Alles übernehmen",
-    "uploadFailed": "Das Bild konnte nicht hochgeladen werden.",
-    "searchFailed": "Die Suche bei den Metadatenanbietern ist fehlgeschlagen – Details findest du in der Browserkonsole.",
-    "savedTitle": "Metadaten gespeichert",
-    "savedSeries": {
-      "one": "{count} Eintrag der Reihe aktualisiert.",
-      "other": "Alle {count} Einträge der Reihe aktualisiert."
-    },
-    "savedOne": "„{title}“ aktualisiert.",
-    "saveFailed": "Die Metadaten konnten nicht gespeichert werden – Details findest du in der Browserkonsole.",
     "seriesNumberExample": "z. B. 2",
     "isbnExample": "10 oder 13 Ziffern",
     "languageExample": "z. B. en, fr, pt-BR",
@@ -92,23 +60,13 @@
   "manager": {
     "title": "Titelbereinigung und Abgleich",
     "description": "Entferne Release-Tags aus Dateinamen und hole Poster, Inhaltsangaben, Besetzung und Erscheinungsdaten von TMDB.",
-    "stats": {
-      "total": "Medien gesamt",
-      "totalHint": "Alle indexierten Inhalte",
-      "dirty": "Titel bereinigen",
-      "dirtyHint": "Sieht noch wie ein Dateiname aus",
-      "missingCover": "Fehlende Bilder",
-      "missingCoverHint": "Kein Poster und kein Cover",
-      "missingMeta": "Fehlende Inhaltsangabe / Datum",
-      "missingMetaHint": "Inhaltsangabe von TMDB fehlt"
-    },
     "filters": {
       "allLibraries": "Alle Bibliotheken",
       "allMediaTypes": "Alle Medientypen",
-      "tvShows": "Serien",
       "needsCleanup": "Zu bereinigen",
-      "searchPlaceholder": "Nach Titel oder Dateiname filtern…",
-      "ignored": "Ignoriert ({count})"
+      "searchPlaceholder": "Nach Titel oder Dateiname filtern",
+      "ignored": "Ignoriert ({count})",
+      "label": "Anzeigen"
     },
     "batch": {
       "selectAll": "Alle auswählen ({count})",
@@ -124,7 +82,10 @@
       "ignoreCount": "Fehlende Infos ignorieren ({count})",
       "ignoreHint": "Fehlendes Poster und fehlende Details der ausgewählten Titel nicht mehr melden – für Heimvideos und alles, wozu es online nichts gibt",
       "unignoreCount": "Wieder melden ({count})",
-      "unignoreHint": "Fehlendes Poster und fehlende Details der ausgewählten Titel wieder mitzählen"
+      "unignoreHint": "Fehlendes Poster und fehlende Details der ausgewählten Titel wieder mitzählen",
+      "editCount": "Details bearbeiten ({count})",
+      "editHint": "Genres, Altersfreigabe, Reihe oder andere Details aller ausgewählten Titel auf einmal ändern",
+      "overwritePostersHint": "Metadaten suchen darf Poster ersetzen, die aus einem Scan oder früheren Abgleich stammen. Hochgeladene und gesperrte Poster bleiben immer."
     },
     "summary": {
       "matched": "{matched} von {total} gefunden.",
@@ -146,7 +107,9 @@
     "dismiss": "Schließen",
     "list": {
       "analyzing": "Titel und Metadaten werden analysiert…",
-      "empty": "Keine Medien passen zu den gewählten Filtern."
+      "empty": "Keine Medien passen zu den gewählten Filtern.",
+      "loadMore": "Mehr laden",
+      "showing": "{shown} von {total}"
     },
     "badges": {
       "frameTag": "STANDBILD",
@@ -159,7 +122,14 @@
       "noSynopsis": "Keine Inhaltsangabe",
       "noDate": "Kein Datum",
       "ignored": "Ignoriert",
-      "ignoredByLibrary": "Für die ganze Bibliothek ignoriert (Verwaltung → Metadaten → Heimvideos)"
+      "ignoredByLibrary": "Für die ganze Bibliothek ignoriert (Verwaltung → Metadaten → Heimvideos)",
+      "chosen": "Gewählt",
+      "chosenHint": "Hochgeladen oder von Hand gewählt: Scans und Abgleiche behalten dieses Poster",
+      "locked": {
+        "one": "{count} gesperrt",
+        "other": "{count} gesperrt"
+      },
+      "lockedHint": "Gesperrt, Scans und Abgleiche behalten sie: {fields}"
     },
     "cleanLabel": "Bereinigt:",
     "actions": {
@@ -208,6 +178,12 @@
       "confirm": "Abgleich starten",
       "itemFallback": "Eintrag",
       "progress": "Abgleich {current} von {total}: {title}"
+    },
+    "sort": {
+      "label": "Reihenfolge",
+      "title": "Titel",
+      "added": "Zuletzt hinzugefügt",
+      "edited": "Zuletzt bearbeitet"
     }
   }
 }

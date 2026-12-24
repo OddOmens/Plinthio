@@ -2,10 +2,12 @@ import { getDb } from '../config/database.js';
 import { fetchTmdbDetails, findTmdbId, findTmdbIdByExternalId, getTmdbApiKey } from './externalMetadata.js';
 import { cleanSearchTitle, parseMediaTitle } from './titleCleaner.js';
 import { logger } from './logger.js';
+import { VIDEO_MEDIA_TYPES } from '../config/mediaTypes.js';
+import { isLocked, lockedSql } from './metadataLocks.js';
 
 // Cast, crew and studios from TMDB, fetched on first page open and cached on the item for a
 // month. Misses are cached too, so unknown titles aren't searched on every open.
-export const CREDIT_TYPES = new Set(['movie', 'show', 'anime']);
+export const CREDIT_TYPES = new Set(VIDEO_MEDIA_TYPES);
 const CREDITS_MAX_AGE_DAYS = 30;
 // Cached credits missing a newer field count as stale (json_type is NULL for a missing key,
 // 'null' for a known-empty one).
@@ -98,28 +100,31 @@ export async function ensureCredits(db, item) {
   return withCollection(db, item, parse(row?.credits_json));
 }
 
-// A film not yet in a collection joins its TMDB one (if the library has two of it).
+// A film not yet in a collection joins its TMDB one (if the library has two of it). One whose
+// collection was set or cleared by hand (a locked series) keeps it.
 async function withCollection(db, item, credits) {
-  if (item.media_type === 'movie' && !item.series && credits?.collection) {
+  if (item.media_type === 'movie' && !item.series && !isLocked(item, 'series') && credits?.collection) {
     await assignCollection(db, item.library_id, credits.collection);
   }
   return credits;
 }
 
 // Groups a library's films into their TMDB collection once it holds at least two. Films
-// already in a collection (e.g. set by hand) are left alone.
+// already in a collection, or taken out of one by hand, are left alone.
 export async function assignCollection(db, libraryId, collection) {
   const films = await db.all(
-    `SELECT id, series FROM items
+    `SELECT id, series, locked_fields FROM items
      WHERE library_id = ? AND media_type = 'movie' AND extra_type IS NULL
        AND json_extract(credits_json, '$.collection') = ?`,
     [libraryId, collection]
   );
-  if (films.length < 2) return;
-  const loose = films.filter((f) => !f.series).map((f) => f.id);
+  const optedOut = (f) => !f.series && isLocked(f, 'series');
+  if (films.filter((f) => !optedOut(f)).length < 2) return;
+  const loose = films.filter((f) => !f.series && !optedOut(f)).map((f) => f.id);
   if (!loose.length) return;
   await db.run(
-    `UPDATE items SET series = ?, updated_at = CURRENT_TIMESTAMP WHERE id IN (${loose.map(() => '?').join(', ')})`,
+    `UPDATE items SET series = ?, updated_at = CURRENT_TIMESTAMP
+     WHERE id IN (${loose.map(() => '?').join(', ')}) AND series IS NULL AND NOT ${lockedSql('series')}`,
     [collection, ...loose]
   );
   logger.info('metadata', `Grouped ${loose.length} film(s) into "${collection}"`);

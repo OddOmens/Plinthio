@@ -10,7 +10,7 @@
   "accent": {
     "title": "Scegli un colore",
     "text": "Lo usano pulsanti, evidenziazioni e barre di avanzamento.",
-    "admin": "Come amministratore, lo imposti per tutto il server. Ognuno può scegliere il proprio nelle Impostazioni, se lo consenti (Amministrazione → Riproduzione).",
+    "admin": "Come amministratore, lo imposti per tutto il server. Ognuno può scegliere il proprio nelle Impostazioni, se lo consenti (Amministrazione → Aspetto).",
     "personal": "Vale solo per te; puoi cambiarlo quando vuoi nelle Impostazioni."
   },
   "interests": {

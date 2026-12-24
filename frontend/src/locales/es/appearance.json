@@ -1,9 +1,25 @@
 {
   "section": {
     "title": "Apariencia",
-    "description": "Cómo ves Plinthio. Los cambios aparecen en la vista previa y se guardan al momento, solo para tu cuenta.",
-    "locked": "Tu administrador define cómo se ve Plinthio en este servidor, así que no puedes cambiarlo aquí. La vista previa muestra lo que ven todos."
+    "description": "Cómo ves Plinthio. Los cambios aparecen en la vista previa y se guardan al momento. Cada ajuste indica si va con tu cuenta o se queda en este dispositivo.",
+    "locked": "Tu administrador define cómo se ve Plinthio en este servidor, así que no puedes cambiar aquí los ajustes marcados con «Lo define tu administrador». Los que se guardan en este dispositivo los sigues eligiendo tú."
   },
+  "scope": {
+    "device": "Este dispositivo",
+    "account": "Tu cuenta",
+    "deviceHint": "Solo se guarda en este dispositivo, para que tu teléfono, tu ordenador y tu tele se vean cada uno a su manera.",
+    "accountHint": "Se guarda en tu cuenta, así que te acompaña en cada dispositivo donde inicies sesión.",
+    "lockedHint": "Tu administrador lo ha fijado para todo el servidor."
+  },
+  "groups": {
+    "theme": "Tema",
+    "layout": "Diseño",
+    "text": "Texto",
+    "playback": "Reproducción",
+    "language": "Idioma",
+    "motion": "Movimiento"
+  },
+  "jumpTo": "Ir a",
   "language": {
     "auto": "Automático",
     "desc": "El idioma en el que te habla Plinthio. Automático sigue a tu navegador."
@@ -21,6 +37,10 @@
       "title": "Ancho de página",
       "desc": "Qué tan anchas se ven las páginas en una pantalla grande. El ancho completo muestra más pósteres por fila."
     },
+    "cardStyle": {
+      "title": "Estilo de tarjeta",
+      "desc": "Cuánto muestra cada título en las estanterías de tu biblioteca."
+    },
     "pauseScreen": {
       "title": "Pantalla de pausa",
       "desc": "Lo que aparece tras unos segundos en pausa en una película o un episodio."
@@ -32,6 +52,10 @@
     "themeMode": {
       "title": "Claro u oscuro",
       "desc": "«Como el dispositivo» sigue el ajuste claro u oscuro de tu dispositivo cuando cambia."
+    },
+    "surface": {
+      "title": "Tema de color",
+      "desc": "El tono de la página, las tarjetas y los menús. Cada uno tiene una versión oscura y otra clara, según «Claro u oscuro» más arriba."
     },
     "font": {
       "title": "Tipo de letra",
@@ -64,6 +88,44 @@
     "fuchsia": "Fucsia",
     "pink": "Rosa",
     "rose": "Rosado"
+  },
+  "surfaces": {
+    "midnight": {
+      "dark": "Medianoche",
+      "light": "Nieve",
+      "darkDesc": "Casi negro, el aspecto clásico",
+      "lightDesc": "Blanco limpio y neutro"
+    },
+    "graphite": {
+      "dark": "Grafito",
+      "light": "Niebla",
+      "darkDesc": "Gris neutro más suave",
+      "lightDesc": "Gris frío y suave"
+    },
+    "black": {
+      "dark": "Negro",
+      "light": "Papel",
+      "darkDesc": "Negro puro para pantallas OLED",
+      "lightDesc": "Blanco papel luminoso"
+    },
+    "ocean": {
+      "dark": "Océano",
+      "light": "Cielo",
+      "darkDesc": "Negro azulado profundo",
+      "lightDesc": "Azul pálido"
+    },
+    "dusk": {
+      "dark": "Anochecer",
+      "light": "Lavanda",
+      "darkDesc": "Negro violáceo",
+      "lightDesc": "Violeta pálido"
+    },
+    "mocha": {
+      "dark": "Moca",
+      "light": "Arena",
+      "darkDesc": "Negro marrón cálido",
+      "lightDesc": "Crema cálido"
+    }
   },
   "layouts": {
     "topnav": {
@@ -113,10 +175,6 @@
     "large": "Grande",
     "xlarge": "Muy grande"
   },
-  "device": {
-    "title": "Este dispositivo",
-    "desc": "Esto se guarda en este dispositivo, para que tu teléfono, tu ordenador y tu tele se vean cada uno como mejor les va."
-  },
   "themeModes": {
     "system": "Como el dispositivo",
     "light": "Claro",
@@ -124,7 +182,7 @@
   },
   "posterSizes": {
     "compact": "Compacto",
-    "default": "Predeterminado",
+    "default": "Normal",
     "large": "Grande"
   },
   "fonts": {
@@ -165,6 +223,38 @@
         "label": "Activados",
         "desc": "Los vídeos empiezan con subtítulos si los tienen."
       }
+    }
+  },
+  "admin": {
+    "groups": {
+      "personalise": "Personalización",
+      "defaults": "Predeterminado para todos",
+      "defaultsDesc": "Lo que ve todo el mundo hasta que elige lo suyo en Ajustes → Apariencia.",
+      "branding": "Marca",
+      "css": "CSS personalizado"
+    },
+    "peopleCanChange": "Cada persona puede cambiarlo",
+    "peopleCanChangeOn": "Cada persona puede elegir lo suyo en Ajustes → Apariencia.",
+    "peopleCanChangeOff": "Todos usan el valor predeterminado de arriba.",
+    "personalisationOff": "Activa «{setting}» arriba para que cada persona pueda cambiarlo.",
+    "ownLook": "Tu propio aspecto está en Ajustes → Apariencia"
+  },
+  "cardStyles": {
+    "poster": {
+      "label": "Póster",
+      "desc": "Solo la portada, para que quepan más títulos en pantalla."
+    },
+    "title": {
+      "label": "Título",
+      "desc": "La portada con el título debajo."
+    },
+    "detailed": {
+      "label": "Detallada",
+      "desc": "Portada, título, autor, duración y progreso en una tarjeta."
+    },
+    "list": {
+      "label": "Lista",
+      "desc": "Una fila por título, con una portada pequeña."
     }
   }
 }

@@ -88,15 +88,6 @@
     "tableCaptionDays": "Uren per dag"
   },
   "top": {
-    "title": "Favorieten",
-    "shows": "Series",
-    "movies": "Films",
-    "audiobooks": "Luisterboeken",
-    "books": "Boeken",
-    "manga": "Manga & strips",
-    "authors": "Auteurs",
-    "genres": "Genres",
-    "titles": "Meest afgespeeld",
     "finishedTimes": "{count}× afgerond"
   },
   "estimated": "Een deel hiervan ({percent}) is geschat uit de tijd voordat de afspeelgeschiedenis werd bijgehouden, dus het is bij benadering.",
@@ -108,7 +99,6 @@
     "openRecap": "Je Terugblik openen",
     "share": "Vergelijken met anderen",
     "shareDesc": "Laat je totalen (uren en pagina's, nooit titels) zien aan anderen op deze server die dit ook hebben aangezet, en zie die van hen.",
-    "compareTitle": "Vergeleken met anderen",
     "compareDesc": "Alleen mensen die ‘Vergelijken met anderen’ hebben aangezet, staan hier.",
     "server": "De hele server",
     "serverDesc": "Iedereen op deze server samen, jij ook. Zonder namen."
@@ -193,7 +183,6 @@
       "kicker": "Iedereen op {server}",
       "headline": "Samen: {time}",
       "people": "{count} mensen speelden iets af",
-      "share": "Jij was {percent} daarvan",
       "compare": "Onder wie vergelijkt",
       "you": "daarvan was jij"
     },

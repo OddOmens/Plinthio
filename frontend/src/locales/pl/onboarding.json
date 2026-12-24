@@ -10,7 +10,7 @@
   "accent": {
     "title": "Wybierz kolor akcentu",
     "text": "Używają go przyciski, wyróżnienia i paski postępu.",
-    "admin": "Jako administrator ustawiasz go dla całego serwera. Inni mogą wybrać własny w Ustawieniach, jeśli na to pozwolisz (Administracja → Odtwarzanie).",
+    "admin": "Jako administrator ustawiasz go dla całego serwera. Inni mogą wybrać własny w Ustawieniach, jeśli na to pozwolisz (Administracja → Wygląd).",
     "personal": "Jest tylko dla ciebie; zmienisz go w każdej chwili w Ustawieniach."
   },
   "interests": {

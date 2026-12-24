@@ -1,0 +1,27 @@
+{
+  "label": "Znajdź ustawienie",
+  "clear": "Wyczyść wyszukiwanie",
+  "shortcut": "Naciśnij /, aby wyszukać",
+  "results": {
+    "one": "{count} wynik",
+    "few": "{count} wyniki",
+    "many": "{count} wyników",
+    "other": "{count} wyniku"
+  },
+  "empty": "Nic nie pasuje do „{query}”.",
+  "emptyHint": "Spróbuj innego słowa, np. hasło, ciemny, napisy lub kopia.",
+  "elsewhere": {
+    "admin": "Administracja",
+    "settings": "Twoje ustawienia"
+  },
+  "cards": {
+    "surface": "Kolory powierzchni",
+    "cardStyle": "Styl kart biblioteki",
+    "navigation": "Pasek boczny i górny",
+    "totals": "Twoje sumy",
+    "version": "Wersja i aktualizacje",
+    "libraryFolders": "Foldery bibliotek",
+    "metadataEditor": "Edycja i dopasowywanie tytułów",
+    "accounts": "Konta i role"
+  }
+}

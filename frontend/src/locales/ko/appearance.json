@@ -1,9 +1,25 @@
 {
   "section": {
     "title": "모양",
-    "description": "나에게 보이는 Plinthio의 모양이에요. 변경 사항은 미리 보기에 표시되고 바로 저장되며, 내 계정에만 적용돼요.",
-    "locked": "이 서버에서 Plinthio의 모양은 관리자가 정하므로 여기서는 바꿀 수 없어요. 미리 보기에는 모두에게 보이는 모습이 나와요."
+    "description": "나에게 보이는 Plinthio의 모양이에요. 변경 사항은 미리 보기에 표시되고 바로 저장돼요. 각 설정에 내 계정에 저장되는지, 이 기기에만 남는지 표시돼요.",
+    "locked": "이 서버에서 Plinthio의 모양은 관리자가 정하므로 '관리자가 설정함'으로 표시된 설정은 여기서 바꿀 수 없어요. 이 기기에 저장되는 설정은 여전히 직접 고를 수 있어요."
   },
+  "scope": {
+    "device": "이 기기",
+    "account": "내 계정",
+    "deviceHint": "이 기기에만 저장돼요. 휴대폰, 컴퓨터, TV를 각각 다른 모습으로 쓸 수 있어요.",
+    "accountHint": "내 계정에 저장되어 로그인하는 모든 기기에서 적용돼요.",
+    "lockedHint": "관리자가 서버의 모든 사람에게 적용되도록 정했어요."
+  },
+  "groups": {
+    "theme": "테마",
+    "layout": "레이아웃",
+    "text": "글자",
+    "playback": "재생",
+    "language": "언어",
+    "motion": "움직임"
+  },
+  "jumpTo": "바로 가기",
   "language": {
     "auto": "자동",
     "desc": "Plinthio가 표시되는 언어예요. 자동은 브라우저 설정을 따라요."
@@ -21,6 +37,10 @@
       "title": "페이지 너비",
       "desc": "큰 화면에서 페이지가 얼마나 넓어지는지 정해요. 전체 너비는 한 줄에 더 많은 포스터를 보여 줘요."
     },
+    "cardStyle": {
+      "title": "카드 스타일",
+      "desc": "라이브러리 책장에서 각 작품이 얼마나 많은 정보를 보여 줄지 정해요."
+    },
     "pauseScreen": {
       "title": "일시정지 화면",
       "desc": "영화나 에피소드를 일시정지하고 몇 초 뒤에 나타나는 화면이에요."
@@ -32,6 +52,10 @@
     "themeMode": {
       "title": "라이트 또는 다크",
       "desc": "‘기기 설정 따르기’는 기기의 라이트/다크 설정이 바뀌면 따라가요."
+    },
+    "surface": {
+      "title": "색상 테마",
+      "desc": "페이지, 카드, 메뉴의 색조예요. 각각 다크와 라이트 버전이 있고, 위의 '라이트 또는 다크' 설정을 따라요."
     },
     "font": {
       "title": "글꼴",
@@ -64,6 +88,44 @@
     "fuchsia": "자홍",
     "pink": "분홍",
     "rose": "장미색"
+  },
+  "surfaces": {
+    "midnight": {
+      "dark": "미드나이트",
+      "light": "스노",
+      "darkDesc": "검정에 가까운 기본 모습",
+      "lightDesc": "깔끔하고 중립적인 흰색"
+    },
+    "graphite": {
+      "dark": "그래파이트",
+      "light": "포그",
+      "darkDesc": "더 부드러운 중립 회색",
+      "lightDesc": "차분하고 연한 회색"
+    },
+    "black": {
+      "dark": "블랙",
+      "light": "페이퍼",
+      "darkDesc": "OLED 화면을 위한 완전한 검정",
+      "lightDesc": "밝은 종이 같은 흰색"
+    },
+    "ocean": {
+      "dark": "오션",
+      "light": "스카이",
+      "darkDesc": "깊은 푸른빛 검정",
+      "lightDesc": "연한 파랑"
+    },
+    "dusk": {
+      "dark": "더스크",
+      "light": "라벤더",
+      "darkDesc": "보랏빛 검정",
+      "lightDesc": "연한 보라"
+    },
+    "mocha": {
+      "dark": "모카",
+      "light": "샌드",
+      "darkDesc": "따뜻한 갈색빛 검정",
+      "lightDesc": "따뜻한 크림색"
+    }
   },
   "layouts": {
     "topnav": {
@@ -113,10 +175,6 @@
     "large": "크게",
     "xlarge": "아주 크게"
   },
-  "device": {
-    "title": "이 기기",
-    "desc": "여기부터는 이 기기에 저장돼요. 휴대폰, 컴퓨터, TV를 각각 알맞은 모습으로 쓸 수 있어요."
-  },
   "themeModes": {
     "system": "기기 설정 따르기",
     "light": "라이트",
@@ -165,6 +223,38 @@
         "label": "켜기",
         "desc": "자막이 있으면 동영상이 자막과 함께 시작돼요."
       }
+    }
+  },
+  "admin": {
+    "groups": {
+      "personalise": "개인 설정",
+      "defaults": "모두의 기본값",
+      "defaultsDesc": "각자 설정 → 모양에서 직접 고르기 전까지 모두에게 보이는 모습이에요.",
+      "branding": "브랜딩",
+      "css": "사용자 지정 CSS"
+    },
+    "peopleCanChange": "각자 바꿀 수 있음",
+    "peopleCanChangeOn": "각자 설정 → 모양에서 직접 고를 수 있어요.",
+    "peopleCanChangeOff": "모두 위의 기본값을 사용해요.",
+    "personalisationOff": "각자 바꿀 수 있게 하려면 위의 '{setting}'을(를) 켜세요.",
+    "ownLook": "내 모양은 설정 → 모양에서 바꿀 수 있어요"
+  },
+  "cardStyles": {
+    "poster": {
+      "label": "포스터",
+      "desc": "표지만 보여 줘서 화면에 가장 많은 작품이 들어가요."
+    },
+    "title": {
+      "label": "제목",
+      "desc": "표지 아래에 제목을 보여 줘요."
+    },
+    "detailed": {
+      "label": "자세히",
+      "desc": "표지, 제목, 만든 사람, 길이, 진행률을 카드에 보여 줘요."
+    },
+    "list": {
+      "label": "목록",
+      "desc": "작품마다 한 줄씩, 작은 표지와 함께 보여 줘요."
     }
   }
 }

@@ -1,20 +1,18 @@
 <template>
   <SectionHeader :title="$t('features.sync.title')" :description="$t('features.sync.description')" />
 
-  <!-- Yearly reading goal -->
-  <ReadingGoalCard />
+  <ReadingGoalCard id="sync-goal" />
 
-  <!-- Kobo -->
-  <SettingsCard :title="$t('features.kobo.title')" :description="$t('features.kobo.description')" :icon="TabletSmartphone">
+  <SettingsCard id="sync-kobo" :title="$t('features.kobo.title')" :description="$t('features.kobo.description')" :icon="TabletSmartphone">
     <div class="flex flex-col gap-3">
       <div v-if="newDevice" class="rounded-lg border border-primary/40 bg-primary/5 p-3 flex flex-col gap-2">
         <p class="text-xs font-semibold text-foreground">{{ $t('features.kobo.addressTitle') }}</p>
         <p class="text-[12px] text-muted-foreground leading-relaxed">{{ $t('features.kobo.addressHowTo') }}</p>
         <div class="flex gap-2">
           <input :value="newDevice.apiEndpoint" readonly class="field font-mono flex-1 min-w-0" :aria-label="$t('features.kobo.addressTitle')" @focus="$event.target.select()" />
-          <button type="button" class="btn btn-secondary flex-shrink-0" @click="copy(newDevice.apiEndpoint)">
-            <Check v-if="copied" class="w-3.5 h-3.5 text-emerald-500" /><Copy v-else class="w-3.5 h-3.5" />
-            {{ copied ? $t('common.copied') : $t('common.copy') }}
+          <button type="button" class="btn btn-secondary flex-shrink-0" @click="copy(newDevice.apiEndpoint, 'kobo')">
+            <Check v-if="copiedId === 'kobo'" class="w-3.5 h-3.5 text-emerald-500" /><Copy v-else class="w-3.5 h-3.5" />
+            {{ copiedId === 'kobo' ? $t('common.copied') : $t('common.copy') }}
           </button>
         </div>
         <code class="text-[11px] font-mono bg-muted rounded px-2 py-1 break-all">api_endpoint={{ newDevice.apiEndpoint }}</code>
@@ -44,8 +42,7 @@
     </div>
   </SettingsCard>
 
-  <!-- Hardcover -->
-  <SettingsCard :title="$t('features.hardcover.title')" :description="$t('features.hardcover.description')" :icon="RefreshCcw">
+  <SettingsCard id="sync-hardcover" :title="$t('features.hardcover.title')" :description="$t('features.hardcover.description')" :icon="RefreshCcw">
     <div class="flex flex-col gap-3">
       <template v-if="hardcover.connected">
         <p class="text-xs text-foreground">{{ $t('features.hardcover.connectedAs', { name: hardcover.username || '—' }) }}</p>
@@ -70,8 +67,7 @@
     </div>
   </SettingsCard>
 
-  <!-- Import / export -->
-  <SettingsCard :title="$t('features.history.title')" :description="$t('features.history.description')" :icon="FileSpreadsheet">
+  <SettingsCard id="sync-history" :title="$t('features.history.title')" :description="$t('features.history.description')" :icon="FileSpreadsheet">
     <div class="flex flex-col gap-3">
       <div class="flex flex-wrap gap-2">
         <button type="button" class="btn btn-secondary" :disabled="busy" @click="exportCsv"><Download class="w-3.5 h-3.5" /> {{ $t('features.history.export') }}</button>
@@ -110,19 +106,32 @@ import { t } from '../../../i18n';
 import { useDialogStore } from '../../../stores/dialog';
 import { formatDateTime } from '../../../utils/settingsFormat';
 import { errorText } from '../../features/ui';
+import { useCopy } from '../../../composables/useCopy';
 import SectionHeader from '../SectionHeader.vue';
 import SettingsCard from '../SettingsCard.vue';
 import ReadingGoalCard from '../../features/ReadingGoalCard.vue';
 
 const dialog = useDialogStore();
+const { copiedId, copy } = useCopy();
 const busy = ref(false);
 
-// ── Kobo ──
+// One thing at a time across the cards; a failure is shown on the card it came from.
+async function busyCall(errorRef, fn) {
+  busy.value = true;
+  errorRef.value = '';
+  try {
+    await fn();
+  } catch (err) {
+    errorRef.value = errorText(err);
+  } finally {
+    busy.value = false;
+  }
+}
+
 const kobo = reactive({ devices: [], converter: true });
 const lists = ref([]);
 const deviceName = ref('');
 const newDevice = ref(null);
-const copied = ref(false);
 const koboError = ref('');
 
 async function loadKobo() {
@@ -139,17 +148,7 @@ async function loadKobo() {
   }
 }
 
-async function koboCall(fn) {
-  busy.value = true;
-  koboError.value = '';
-  try {
-    await fn();
-  } catch (err) {
-    koboError.value = errorText(err);
-  } finally {
-    busy.value = false;
-  }
-}
+const koboCall = (fn) => busyCall(koboError, fn);
 const addDevice = () => koboCall(async () => {
   const res = await api.post('/kobo/devices', { name: deviceName.value || 'Kobo' });
   newDevice.value = res.data;
@@ -171,32 +170,12 @@ async function removeDevice(d) {
     await loadKobo();
   });
 }
-async function copy(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    copied.value = true;
-    setTimeout(() => { copied.value = false; }, 2000);
-  } catch {
-    // Selecting the field still lets them copy by hand.
-  }
-}
 
-// ── Hardcover ──
 const hardcover = ref({ connected: false });
 const hardcoverToken = ref('');
 const hardcoverError = ref('');
 const syncResult = ref(null);
-async function hardcoverCall(fn) {
-  busy.value = true;
-  hardcoverError.value = '';
-  try {
-    await fn();
-  } catch (err) {
-    hardcoverError.value = errorText(err);
-  } finally {
-    busy.value = false;
-  }
-}
+const hardcoverCall = (fn) => busyCall(hardcoverError, fn);
 const connectHardcover = () => hardcoverCall(async () => {
   const res = await api.put('/reading/hardcover', { token: hardcoverToken.value });
   hardcover.value = res.data;
@@ -213,7 +192,6 @@ const disconnectHardcover = () => hardcoverCall(async () => {
   syncResult.value = null;
 });
 
-// ── Import / export ──
 const importFile = ref(null);
 const importPreview = ref(null);
 const historyError = ref('');

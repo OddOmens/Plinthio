@@ -64,6 +64,7 @@
 import { ref } from 'vue';
 import { BookmarkPlus, BookmarkCheck, Check, ListOrdered, X } from '@lucide/vue';
 import api from '../api/client';
+import { useNavStore } from '../stores/nav';
 import { t } from '../i18n';
 
 // `payload`: what POST /collections/:id/external takes (see utils/externalTitle.js).
@@ -74,6 +75,7 @@ const props = defineProps({
   compact: { type: Boolean, default: false }
 });
 
+const navStore = useNavStore();
 const showing = ref(false);
 const loading = ref(false);
 const busy = ref(false);
@@ -113,6 +115,8 @@ async function addTo(list) {
   }
   added.value = new Set(added.value).add(list.id);
   savedTo.value = list.name;
+  // The side bar counts each list.
+  navStore.refresh();
   busy.value = false;
   showing.value = false;
 }

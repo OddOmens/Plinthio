@@ -3,17 +3,12 @@
     "title": "Title",
     "author": "Author",
     "authors": "Author(s)",
-    "director": "Director",
     "directors": "Director(s)",
     "artists": "Artist(s)",
-    "artistsShort": "Artists",
     "narrators": "Narrator(s)",
-    "narratorsShort": "Narrators",
-    "cast": "Cast",
     "castActors": "Cast / Actors",
     "series": "Series",
     "releaseDate": "Release Date",
-    "date": "Date",
     "ageRating": "Age Rating",
     "status": "Status",
     "publisher": "Publisher",
@@ -23,8 +18,7 @@
     "cover": "Cover",
     "isbn": "ISBN",
     "language": "Language",
-    "seriesNumber": "Number in series",
-    "seriesNumberShort": "No."
+    "seriesNumber": "Number in series"
   },
   "ageRatings": {
     "everyone": "Everyone",
@@ -33,32 +27,16 @@
     "explicit": "Explicit"
   },
   "edit": {
-    "title": "Edit Metadata",
-    "appliesToAll": {
-      "one": "Applies to all {count} volumes",
-      "other": "Applies to all {count} volumes"
-    },
-    "coverPreview": "Cover preview",
-    "replaceCover": "Replace cover art",
-    "coverSaving": "Saving",
-    "setForSeries": "Set for series",
-    "replace": "Replace",
     "unknownAuthor": "Unknown Author",
-    "commaSeparated": "Comma separated",
-    "commaSeparatedActors": "Comma separated actors",
     "seriesName": "Series name",
     "releaseDateExample": "e.g. 2019 or 2019-06-26",
     "sameAsSeries": "Same as series",
     "unrated": "Unrated",
-    "statusExample": "e.g. Ongoing, Completed",
     "descriptionPlaceholder": "Synopsis / description",
-    "saving": "Saving...",
-    "searchToFill": "Search {provider} to fill in missing info",
     "externalSources": "external sources",
-    "searchPlaceholder": "Search title...",
+    "searchPlaceholder": "Search title",
     "year": "Year",
     "yearHint": "Filter by release year (e.g. 2002)",
-    "searching": "Searching...",
     "searchingProvider": "Searching {provider}...",
     "noResults": "No results found. Try a different search term.",
     "searchedAs": "Searched as: {query}",
@@ -66,16 +44,6 @@
     "resultCast": "Cast: {names}",
     "resultArt": "Art: {names}",
     "resultNarrators": "Narrated by {names}",
-    "useAll": "Use All",
-    "uploadFailed": "Could not upload that image.",
-    "searchFailed": "Failed to search metadata providers — see browser console for details.",
-    "savedTitle": "Metadata saved",
-    "savedSeries": {
-      "one": "Updated all {count} items in the series.",
-      "other": "Updated all {count} items in the series."
-    },
-    "savedOne": "Updated \"{title}\".",
-    "saveFailed": "Failed to save metadata — see browser console for details.",
     "seriesNumberExample": "e.g. 2",
     "isbnExample": "10 or 13 digits",
     "languageExample": "e.g. en, fr, pt-BR",
@@ -92,23 +60,13 @@
   "manager": {
     "title": "Title cleanup and matching",
     "description": "Clean release tags from file names, and match posters, overviews, cast and release dates from TMDB.",
-    "stats": {
-      "total": "Total Media Items",
-      "totalHint": "All indexed content",
-      "dirty": "Needs Title Cleanup",
-      "dirtyHint": "Still looks like a file name",
-      "missingCover": "Missing Artwork",
-      "missingCoverHint": "No poster or cover file",
-      "missingMeta": "Missing Overview / Date",
-      "missingMetaHint": "Needs TMDB synopsis match"
-    },
     "filters": {
       "allLibraries": "All Libraries",
       "allMediaTypes": "All Media Types",
-      "tvShows": "TV Shows",
       "needsCleanup": "Needs Cleanup",
-      "searchPlaceholder": "Filter by title or file name...",
-      "ignored": "Ignored ({count})"
+      "searchPlaceholder": "Filter by title or file name",
+      "ignored": "Ignored ({count})",
+      "label": "Show"
     },
     "batch": {
       "selectAll": "Select All ({count})",
@@ -124,7 +82,10 @@
       "ignoreCount": "Ignore Missing Info ({count})",
       "ignoreHint": "Stop flagging the selected titles' missing poster and details, for home videos and anything else with nothing to find online",
       "unignoreCount": "Flag Again ({count})",
-      "unignoreHint": "Count the selected titles' missing poster and details again"
+      "unignoreHint": "Count the selected titles' missing poster and details again",
+      "editCount": "Edit Details ({count})",
+      "editHint": "Change genres, age rating, series or other details on every selected title at once",
+      "overwritePostersHint": "Let Find Metadata replace posters that came from a scan or an earlier match. Uploaded and locked posters are always kept."
     },
     "summary": {
       "matched": "Matched {matched} of {total}.",
@@ -146,7 +107,9 @@
     "dismiss": "Dismiss",
     "list": {
       "analyzing": "Analyzing media titles and metadata...",
-      "empty": "No media items found matching the selected filters."
+      "empty": "No media items found matching the selected filters.",
+      "loadMore": "Load more",
+      "showing": "Showing {shown} of {total}"
     },
     "badges": {
       "frameTag": "FRAME",
@@ -159,7 +122,14 @@
       "noSynopsis": "No Synopsis",
       "noDate": "No Date",
       "ignored": "Ignored",
-      "ignoredByLibrary": "Ignored for its whole library (Admin → Metadata → Home videos)"
+      "ignoredByLibrary": "Ignored for its whole library (Admin → Metadata → Home videos)",
+      "chosen": "Chosen",
+      "chosenHint": "Uploaded or picked by hand: scans and matches keep this poster",
+      "locked": {
+        "one": "{count} locked",
+        "other": "{count} locked"
+      },
+      "lockedHint": "Locked, so scans and matches keep them: {fields}"
     },
     "cleanLabel": "Clean:",
     "actions": {
@@ -208,6 +178,12 @@
       "confirm": "Start Matching",
       "itemFallback": "item",
       "progress": "Matching {current} of {total}: {title}"
+    },
+    "sort": {
+      "label": "Order",
+      "title": "Title",
+      "added": "Recently added",
+      "edited": "Recently edited"
     }
   }
 }

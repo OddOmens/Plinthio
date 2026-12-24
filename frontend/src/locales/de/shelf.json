@@ -52,9 +52,16 @@
     "customFolders": "Eigene Ordner",
     "customFoldersShort": "Eigene"
   },
+  "group": {
+    "label": "Gruppieren nach"
+  },
+  "search": {
+    "label": "Dieses Regal durchsuchen",
+    "placeholder": "Titel, Autor, Reihe suchen",
+    "clear": "Suche löschen"
+  },
   "filters": {
     "progress": "Fortschritt",
-    "status": "Status",
     "notStarted": "Nicht begonnen",
     "inProgress": "Begonnen",
     "finished": "Abgeschlossen",
@@ -64,19 +71,43 @@
     "thisWeek": "Diese Woche",
     "thisMonth": "Diesen Monat",
     "last3Months": "Letzte 3 Monate",
-    "clear": "Filter zurücksetzen"
+    "clear": "Filter zurücksetzen",
+    "title": "Filter",
+    "any": "Alle",
+    "clearAll": "Alle zurücksetzen",
+    "done": "Fertig"
   },
   "sort": {
     "label": "Sortierung",
-    "title": "A–Z",
-    "added": "Neueste",
+    "title": "Titel",
+    "added": "Hinzugefügt am",
     "recent": "Zuletzt geöffnet",
-    "release": "Erscheinungsdatum"
+    "release": "Erschienen am",
+    "ascending": "Aufsteigend",
+    "descending": "Absteigend"
   },
   "collections": {
     "label": "Filmreihen",
     "grouped": "Reihen",
     "all": "Alle Filme"
+  },
+  "view": {
+    "label": "Ansichtsoptionen",
+    "cardStyle": "Kartenstil",
+    "posterSize": "Postergröße",
+    "thisDevice": "Die Postergröße wird nur auf diesem Gerät gespeichert.",
+    "lockedHint": "Dein Admin hat den Kartenstil für alle festgelegt.",
+    "styles": {
+      "poster": "Poster",
+      "title": "Titel",
+      "detailed": "Detailliert",
+      "list": "Liste"
+    },
+    "sizes": {
+      "compact": "Kompakt",
+      "default": "Standard",
+      "large": "Groß"
+    }
   },
   "empty": {
     "title": "Keine Medien gefunden",
@@ -129,7 +160,7 @@
     "removeDownload": "Download entfernen",
     "cancelDownload": "Download abbrechen",
     "downloadOffline": "Offline verfügbar machen",
-    "editMetadata": "Metadaten bearbeiten…",
+    "editMetadata": "Details bearbeiten…",
     "hide": "Im Regal ausblenden",
     "pages": {
       "one": "{count} Seite",
@@ -159,5 +190,11 @@
     },
     "confirm": "Ausblenden",
     "failed": "Das konnte nicht ausgeblendet werden. Versuch es noch einmal."
+  },
+  "scope": {
+    "library": "Bibliothek",
+    "collection": "Sammlung",
+    "remove": "Nicht mehr nur {name} zeigen",
+    "collectionMissing": "Diese Sammlung gibt es nicht mehr, oder sie enthält nichts, was du sehen kannst."
   }
 }

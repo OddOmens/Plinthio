@@ -1,9 +1,25 @@
 {
   "section": {
     "title": "Apparence",
-    "description": "L'apparence de Plinthio pour vous. Les changements s'affichent dans l'aperçu et sont enregistrés aussitôt, pour votre compte uniquement.",
-    "locked": "Votre administrateur définit l'apparence de Plinthio sur ce serveur : ces réglages ne peuvent donc pas être modifiés ici. L'aperçu montre ce que tout le monde voit."
+    "description": "L'apparence de Plinthio pour vous. Les changements s'affichent dans l'aperçu et sont enregistrés aussitôt. Chaque réglage indique s'il suit votre compte ou reste sur cet appareil.",
+    "locked": "Votre administrateur définit l'apparence de Plinthio sur ce serveur : les réglages marqués « Défini par votre administrateur » ne peuvent donc pas être modifiés ici. Ceux gardés sur cet appareil restent à votre choix."
   },
+  "scope": {
+    "device": "Cet appareil",
+    "account": "Votre compte",
+    "deviceHint": "Gardé sur cet appareil uniquement : votre téléphone, votre ordinateur et votre télé peuvent chacun avoir leur propre apparence.",
+    "accountHint": "Enregistré dans votre compte : il vous suit sur chaque appareil où vous êtes connecté.",
+    "lockedHint": "Votre administrateur l'a fixé pour tout le serveur."
+  },
+  "groups": {
+    "theme": "Thème",
+    "layout": "Disposition",
+    "text": "Texte",
+    "playback": "Lecture",
+    "language": "Langue",
+    "motion": "Mouvement"
+  },
+  "jumpTo": "Aller à",
   "language": {
     "auto": "Automatique",
     "desc": "La langue dans laquelle Plinthio s'affiche pour vous. Automatique suit votre navigateur."
@@ -21,6 +37,10 @@
       "title": "Largeur de page",
       "desc": "La largeur des pages sur un grand écran. La pleine largeur affiche plus d'affiches par ligne."
     },
+    "cardStyle": {
+      "title": "Style des cartes",
+      "desc": "Ce que chaque titre affiche sur les étagères de votre bibliothèque."
+    },
     "pauseScreen": {
       "title": "Écran de pause",
       "desc": "Ce qui s'affiche après quelques secondes de pause sur un film ou un épisode."
@@ -32,6 +52,10 @@
     "themeMode": {
       "title": "Clair ou sombre",
       "desc": "« Comme l'appareil » suit le réglage clair ou sombre de votre appareil quand il change."
+    },
+    "surface": {
+      "title": "Thème de couleur",
+      "desc": "La teinte de la page, des cartes et des menus. Chacun existe en version sombre et claire, selon « Clair ou sombre » ci-dessus."
     },
     "font": {
       "title": "Police",
@@ -64,6 +88,44 @@
     "fuchsia": "Fuchsia",
     "pink": "Rose",
     "rose": "Rose vif"
+  },
+  "surfaces": {
+    "midnight": {
+      "dark": "Minuit",
+      "light": "Neige",
+      "darkDesc": "Presque noir, le look classique",
+      "lightDesc": "Blanc net et neutre"
+    },
+    "graphite": {
+      "dark": "Graphite",
+      "light": "Brume",
+      "darkDesc": "Gris neutre plus doux",
+      "lightDesc": "Gris froid et doux"
+    },
+    "black": {
+      "dark": "Noir",
+      "light": "Papier",
+      "darkDesc": "Noir pur pour les écrans OLED",
+      "lightDesc": "Blanc papier lumineux"
+    },
+    "ocean": {
+      "dark": "Océan",
+      "light": "Ciel",
+      "darkDesc": "Noir bleuté profond",
+      "lightDesc": "Bleu pâle"
+    },
+    "dusk": {
+      "dark": "Crépuscule",
+      "light": "Lavande",
+      "darkDesc": "Noir violacé",
+      "lightDesc": "Violet pâle"
+    },
+    "mocha": {
+      "dark": "Moka",
+      "light": "Sable",
+      "darkDesc": "Noir brun chaleureux",
+      "lightDesc": "Crème chaleureux"
+    }
   },
   "layouts": {
     "topnav": {
@@ -113,10 +175,6 @@
     "large": "Grande",
     "xlarge": "Très grande"
   },
-  "device": {
-    "title": "Cet appareil",
-    "desc": "Ces réglages restent sur cet appareil : votre téléphone, votre ordinateur et votre télé peuvent chacun avoir l'apparence qui leur convient."
-  },
   "themeModes": {
     "system": "Comme l'appareil",
     "light": "Clair",
@@ -165,6 +223,38 @@
         "label": "Activés",
         "desc": "Les vidéos démarrent avec les sous-titres quand elles en ont."
       }
+    }
+  },
+  "admin": {
+    "groups": {
+      "personalise": "Personnalisation",
+      "defaults": "Par défaut pour tous",
+      "defaultsDesc": "Ce que tout le monde voit jusqu'à choisir le sien dans Paramètres → Apparence.",
+      "branding": "Identité",
+      "css": "CSS personnalisé"
+    },
+    "peopleCanChange": "Chacun peut le changer",
+    "peopleCanChangeOn": "Chacun peut choisir le sien dans Paramètres → Apparence.",
+    "peopleCanChangeOff": "Tout le monde a la valeur par défaut ci-dessus.",
+    "personalisationOff": "Activez « {setting} » ci-dessus pour que chacun puisse le changer.",
+    "ownLook": "Votre propre apparence se trouve dans Paramètres → Apparence"
+  },
+  "cardStyles": {
+    "poster": {
+      "label": "Affiche",
+      "desc": "Seulement la couverture, pour en voir le plus possible à l'écran."
+    },
+    "title": {
+      "label": "Titre",
+      "desc": "La couverture avec le titre en dessous."
+    },
+    "detailed": {
+      "label": "Détaillée",
+      "desc": "Couverture, titre, auteur, durée et progression sur une carte."
+    },
+    "list": {
+      "label": "Liste",
+      "desc": "Une ligne par titre, avec une petite couverture."
     }
   }
 }

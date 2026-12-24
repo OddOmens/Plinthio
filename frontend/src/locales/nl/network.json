@@ -3,6 +3,7 @@
   "description": "Waar Plinthio vandaan gebruikt kan worden, en tweestapsverificatie buiten de deur.",
   "checkAgain": "Opnieuw controleren",
   "device": {
+    "title": "Dit apparaat",
     "connectingFrom": "Dit apparaat maakt verbinding vanaf {where}",
     "where": {
       "home": "je thuisnetwerk",
@@ -40,6 +41,7 @@
     "text": "De server is bereikbaar vanaf internet. Tweestapsverificatie aanzetten voor admins (Instellingen → Beveiliging) wordt sterk aangeraden."
   },
   "settings": {
+    "title": "Wie verbinding mag maken",
     "remoteAccess": {
       "title": "Toegang van buiten het thuisnetwerk toestaan",
       "text": "Uit: alleen apparaten thuis (en op Tailscale, hieronder) kunnen inloggen of iets gebruiken; internet krijgt ‘alleen thuis beschikbaar’. Aan: iedereen met een account dat buitenshuis mag, kan overal vandaan inloggen. Dit bepaalt alleen wie erin mag: om de server vanaf internet te bereiken heb je ook Tailscale Funnel (geen domein nodig) of een webadres (de add-on voor een openbaar adres) nodig."
@@ -55,6 +57,7 @@
     }
   },
   "accounts": {
+    "title": "Accounts en tweestapsverificatie",
     "total": "Accounts",
     "withTwoFactor": "Met tweestapsverificatie",
     "homeOnly": "Alleen thuis",

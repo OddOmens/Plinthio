@@ -49,9 +49,16 @@
     "customFolders": "Pastas personalizadas",
     "customFoldersShort": "Minhas"
   },
+  "group": {
+    "label": "Agrupar por"
+  },
+  "search": {
+    "label": "Pesquisar nesta estante",
+    "placeholder": "Pesquisar título, autor, série",
+    "clear": "Limpar pesquisa"
+  },
   "filters": {
     "progress": "Progresso",
-    "status": "Status",
     "notStarted": "Não iniciado",
     "inProgress": "Em andamento",
     "finished": "Concluído",
@@ -61,19 +68,43 @@
     "thisWeek": "Esta semana",
     "thisMonth": "Este mês",
     "last3Months": "Últimos 3 meses",
-    "clear": "Limpar filtros"
+    "clear": "Limpar filtros",
+    "title": "Filtros",
+    "any": "Qualquer",
+    "clearAll": "Limpar tudo",
+    "done": "Concluído"
   },
   "sort": {
     "label": "Ordem",
-    "title": "A–Z",
-    "added": "Mais recentes",
-    "recent": "Abertos recentemente",
-    "release": "Data de lançamento"
+    "title": "Título",
+    "added": "Data de adição",
+    "recent": "Recentes",
+    "release": "Lançamento",
+    "ascending": "Crescente",
+    "descending": "Decrescente"
   },
   "collections": {
     "label": "Coleções de filmes",
     "grouped": "Coleções",
     "all": "Todos os filmes"
+  },
+  "view": {
+    "label": "Opções de exibição",
+    "cardStyle": "Estilo dos cartões",
+    "posterSize": "Tamanho dos pôsteres",
+    "thisDevice": "O tamanho dos pôsteres é salvo apenas neste dispositivo.",
+    "lockedHint": "Seu administrador escolheu o estilo dos cartões para todos.",
+    "styles": {
+      "poster": "Pôster",
+      "title": "Título",
+      "detailed": "Detalhado",
+      "list": "Lista"
+    },
+    "sizes": {
+      "compact": "Compacto",
+      "default": "Padrão",
+      "large": "Grande"
+    }
   },
   "empty": {
     "title": "Nenhuma mídia encontrada",
@@ -126,7 +157,7 @@
     "removeDownload": "Remover download",
     "cancelDownload": "Cancelar download",
     "downloadOffline": "Baixar para ver offline",
-    "editMetadata": "Editar metadados...",
+    "editMetadata": "Editar detalhes…",
     "hide": "Ocultar da estante",
     "pages": {
       "one": "{count} página",
@@ -156,5 +187,11 @@
     },
     "confirm": "Ocultar",
     "failed": "Não foi possível ocultar. Tente novamente."
+  },
+  "scope": {
+    "library": "Biblioteca",
+    "collection": "Coleção",
+    "remove": "Parar de mostrar só {name}",
+    "collectionMissing": "Esta coleção não existe mais ou não tem nada que você possa ver."
   }
 }

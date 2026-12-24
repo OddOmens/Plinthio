@@ -1,8 +1,8 @@
 {
   "lists": "リスト",
   "liveTv": "ライブTV",
-  "searchLibrary": "ライブラリを検索...",
-  "searchEverything": "タイトル、著者、シリーズを検索...",
+  "searchLibrary": "ライブラリを検索",
+  "searchEverything": "タイトル、著者、シリーズを検索",
   "clearSearch": "検索をクリア",
   "openMenu": "メニューを開く",
   "closeMenu": "メニューを閉じる",
@@ -11,7 +11,6 @@
     "menuTitle": "アカウントメニュー（{name}）",
     "menuLabel": "{name}のアカウントメニュー",
     "someone": "ユーザー",
-    "avatar": "アバター",
     "expires": "アカウントの有効期限：{date}",
     "expired": "期限切れ",
     "hoursLeft": "残り{count}時間",
@@ -27,8 +26,8 @@
     "requests": "リクエスト",
     "docs": "ドキュメント",
     "reportProblem": "問題を報告",
-    "lightMode": "ライトモード",
-    "darkMode": "ダークモード",
+    "theme": "テーマ",
+    "system": "システム",
     "logOut": "ログアウト"
   },
   "update": {

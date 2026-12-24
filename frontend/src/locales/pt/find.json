@@ -1,0 +1,25 @@
+{
+  "label": "Buscar configuração",
+  "clear": "Limpar busca",
+  "shortcut": "Pressione / para buscar",
+  "results": {
+    "one": "{count} resultado",
+    "other": "{count} resultados"
+  },
+  "empty": "Nada corresponde a “{query}”.",
+  "emptyHint": "Tente outra palavra, como senha, escuro, legendas ou backup.",
+  "elsewhere": {
+    "admin": "Administração",
+    "settings": "Suas configurações"
+  },
+  "cards": {
+    "surface": "Cores das superfícies",
+    "cardStyle": "Estilo dos cartões",
+    "navigation": "Barra lateral e barra superior",
+    "totals": "Seus totais",
+    "version": "Versão e atualizações",
+    "libraryFolders": "Pastas das bibliotecas",
+    "metadataEditor": "Editar e identificar títulos",
+    "accounts": "Contas e funções"
+  }
+}

@@ -25,7 +25,7 @@ This page starts from what you see instead.
 | P202 "permission denied" | The container user (`PUID`/`PGID`, default 1000) can't read the folder. Fix ownership or permissions on the host, or set `PUID`/`PGID` |
 | New files don't appear | The watcher can miss events on network shares. The periodic scan (every 60 min by default) picks them up, or press Scan. Check automatic scanning is on (Admin → Libraries) |
 | A title vanished | Its file is missing: renamed, moved to another library, or its drive dropped. It's in Admin → Health → Missing files. Put the file back and it returns with progress intact |
-| Series split in two, or volumes in the wrong series | File names or `ComicInfo.xml` disagree. Admin → Health → Clashing volume numbers helps. Fix the names, or set the series in Edit Metadata |
+| Series split in two, or volumes in the wrong series | File names or `ComicInfo.xml` disagree. Admin → Health → Clashing volume numbers helps. Fix the names, or set the series with Edit details on the title page |
 | Episodes in the wrong order, or specials mixed in | Use `S01E02`-style names. Specials are season 0 (`S00E01`) |
 | Trailers on the Movies shelf | Put them in a `Trailers/` folder or name them `-trailer`. See [Libraries → Extras](libraries.md#extras) |
 | Movies not grouped into a collection | Collections need a TMDB key, and at least two films of the collection in the library. Grouping happens when a film's page is first opened or after a scan |

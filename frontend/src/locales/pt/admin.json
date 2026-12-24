@@ -5,7 +5,7 @@
       "server": "Servidor",
       "library": "Biblioteca",
       "people": "Pessoas",
-      "settings": "Configurações",
+      "settings": "Configurações do servidor",
       "system": "Sistema"
     },
     "items": {
@@ -23,7 +23,7 @@
       },
       "metadata": {
         "label": "Metadados",
-        "desc": "Chave do TMDB e correspondência de títulos"
+        "desc": "Fontes ligadas ou não, chaves do TMDB, Google Books e Comic Vine, vídeos caseiros, edição de títulos"
       },
       "kids": {
         "label": "Modo infantil",
@@ -43,15 +43,15 @@
       },
       "appearance": {
         "label": "Aparência",
-        "desc": "Padrões, nome, CSS personalizado"
+        "desc": "Aparência do servidor, o que cada um pode mudar, nome, CSS personalizado"
       },
       "features": {
         "label": "Recursos",
-        "desc": "Visualizações da estante, avaliações, sessões conjuntas"
+        "desc": "Visualizações da estante, avaliações, filmes ausentes, sessões conjuntas, pedidos e Seerr"
       },
       "playback": {
         "label": "Reprodução",
-        "desc": "Aceleração por hardware, vinheta de abertura"
+        "desc": "Legendas, aceleração por hardware, cópias convertidas, vinheta de abertura"
       },
       "liveTv": {
         "label": "TV ao vivo",
@@ -82,13 +82,13 @@
     "description": "Como o Plinthio aparece para todos: os padrões do servidor, o nome dele e o seu próprio CSS. As alterações são salvas na hora.",
     "personalize": {
       "label": "Permitir personalização",
-      "desc": "Cada pessoa pode escolher a própria cor, navegação, largura e tela de pausa em Configurações → Aparência. Desative para usar o visual do servidor para todos."
+      "desc": "Cada pessoa pode escolher a própria cor, navegação, largura, tela de pausa e estilo dos cartões em Configurações → Aparência. Desative para usar o visual do servidor para todos."
     },
-    "usersCanChange": "Usuários podem alterar",
     "cards": {
       "accent": "A cor de destaque em botões, selos e na aba atual.",
       "pageWidth": "A largura máxima das páginas em uma tela grande.",
-      "pauseScreen": "O que aparece após alguns segundos em pausa; some quando alguém mexe o mouse ou toca na tela. Elenco, equipe e informações vêm do TMDB quando há uma chave configurada."
+      "pauseScreen": "O que aparece após alguns segundos em pausa; some quando alguém mexe o mouse ou toca na tela. Elenco, equipe e informações vêm do TMDB quando há uma chave configurada.",
+      "cardStyle": "Quanto cada título mostra nas estantes da biblioteca."
     },
     "branding": {
       "title": "Nome e aviso de login",
@@ -809,9 +809,9 @@
         "notSet": "Não definida"
       },
       "keyLabel": "Chave da API do TMDB",
-      "placeholderReplace": "Cole uma nova chave para substituí-la",
-      "placeholderOptional": "Cole sua própria chave do TMDB (opcional)",
-      "placeholderToken": "Cole seu API Read Access Token do TMDB",
+      "placeholderReplace": "Cole uma nova chave",
+      "placeholderOptional": "Sua chave do TMDB (opcional)",
+      "placeholderToken": "Cole o token de leitura do TMDB",
       "saveKey": "Salvar chave",
       "useBuiltIn": "Usar chave embutida",
       "getOne": "Obtenha uma de graça em {link}.",
@@ -829,8 +829,8 @@
         "notSet": "Não definida"
       },
       "keyLabel": "Chave de API do Google Books",
-      "placeholder": "Cole uma chave de API do Google Books (opcional)",
-      "placeholderReplace": "Cole uma nova chave para substituí-la",
+      "placeholder": "Chave do Google Books (opcional)",
+      "placeholderReplace": "Cole uma nova chave",
       "saveKey": "Salvar chave",
       "getOne": "Crie uma de graça no {link}: ative a Books API e depois Credenciais → Criar credenciais → Chave de API.",
       "getOneLink": "Google Cloud Console"
@@ -844,8 +844,8 @@
         "notSet": "Não definida"
       },
       "keyLabel": "Chave de API do Comic Vine",
-      "placeholder": "Cole uma chave de API do Comic Vine",
-      "placeholderReplace": "Cole uma nova chave para substituí-la",
+      "placeholder": "Cole uma chave do Comic Vine",
+      "placeholderReplace": "Cole uma nova chave",
       "saveKey": "Salvar chave",
       "getOne": "Consiga uma grátis na {link} depois de entrar.",
       "getOneLink": "página da API do Comic Vine"

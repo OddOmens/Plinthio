@@ -14,13 +14,17 @@
       "label": "Sicurezza",
       "desc": "Password, verifica in due passaggi, dispositivi"
     },
+    "devices": {
+      "label": "Dispositivi",
+      "desc": "Dove hai effettuato l'accesso, collegare una TV"
+    },
     "appearance": {
       "label": "Aspetto",
-      "desc": "Colore, navigazione, larghezza, schermata di pausa"
+      "desc": "Chiaro o scuro, colori, navigazione, dimensione del testo, lingua"
     },
     "shelves": {
       "label": "Scaffali",
-      "desc": "Tipi di contenuto, pagina iniziale, viste"
+      "desc": "Tipi di contenuto, pagina iniziale, righe, viste"
     },
     "hidden": {
       "label": "Nascosti",
@@ -28,24 +32,23 @@
     },
     "recap": {
       "label": "Statistiche",
-      "desc": "Il tuo Riepilogo e cosa hai riprodotto"
+      "desc": "Grafici di cosa hai riprodotto e il tuo Riepilogo dell'anno"
     },
     "activity": {
-      "label": "Attività",
-      "desc": "Le tue statistiche e i tuoi accessi"
+      "label": "Accessi e cronologia",
+      "desc": "I tuoi accessi recenti e cosa hai aperto"
     },
     "apps": {
       "label": "App e chiavi API",
       "desc": "Mihon, KOReader, OPDS, script"
     },
     "sync": {
-      "label": "Sincronizzazione e cronologia",
+      "label": "Sync e cronologia",
       "desc": "Kobo, Hardcover, Goodreads, obiettivo annuale"
     }
   },
   "layout": {
     "backTo": "Torna a {title}",
-    "backToShelves": "Torna agli scaffali",
     "sections": "Sezioni di {title}"
   },
   "saveStatus": {
@@ -251,7 +254,7 @@
     "unhideFailed": "Impossibile mostrare di nuovo quel titolo"
   },
   "activity": {
-    "title": "Attività",
+    "title": "Accessi e cronologia",
     "description": "Cosa hai letto, guardato e ascoltato, e i tuoi accessi recenti.",
     "recent": "Attività recente",
     "tiles": {

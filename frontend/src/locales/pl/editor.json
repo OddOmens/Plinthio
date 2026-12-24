@@ -1,0 +1,165 @@
+{
+  "title": "Edytuj szczegóły",
+  "sections": "Sekcje",
+  "tabs": {
+    "details": "Szczegóły",
+    "people": "Osoby",
+    "description": "Opis",
+    "tags": "Tagi",
+    "artwork": "Grafika",
+    "identify": "Rozpoznaj"
+  },
+  "changed": "Zmienione",
+  "loading": "Wczytywanie bieżących szczegółów…",
+  "loadFailed": "Nie udało się wczytać bieżących szczegółów.",
+  "manyHint": "Zmiany tutaj dotyczą wszystkich. Pole, którego nie zmienisz, zachowuje u każdego własną wartość.",
+  "mixed": "Różne: zostaw puste, aby każdy zachował swoją wartość",
+  "mixedShort": "Różne",
+  "renameHint": "Zapisanie zmieni nazwę serii we wszystkich pozycjach.",
+  "statusPlaceholder": "np. Trwa, Zakończona",
+  "statuses": {
+    "ongoing": "Trwa",
+    "completed": "Ukończona",
+    "hiatus": "Wstrzymana",
+    "cancelled": "Anulowana",
+    "ended": "Zakończona",
+    "returning": "Będzie kontynuowana"
+  },
+  "ageRatingHint": "Używane przez kontrolę rodzicielską (Administracja → Użytkownicy).",
+  "people": {
+    "commaHint": "Oddziel nazwiska przecinkami.",
+    "chipHint": "Po każdym nazwisku naciśnij Enter albo wpisz przecinek."
+  },
+  "description": {
+    "count": {
+      "one": "{number} znak",
+      "few": "{number} znaki",
+      "many": "{number} znaków",
+      "other": "{number} znaki"
+    }
+  },
+  "tags": {
+    "hint": "Wybierz gatunek, który jest już w bibliotece, albo wpisz nowy.",
+    "addGenre": "Dodaj gatunek",
+    "addTheme": "Dodaj motyw",
+    "remove": "Usuń {name}"
+  },
+  "artwork": {
+    "currentPoster": "Obecny plakat",
+    "newPoster": "Nowy plakat",
+    "newTag": "Nowy",
+    "none": "Brak plakatu",
+    "staged": "Zostanie zapisany po naciśnięciu Zapisz.",
+    "previewFailed": "Ten link nie wczytuje się tu jako obraz. Może zadziała po zapisaniu, albo spróbuj innego.",
+    "keepCurrent": "Zostaw obecny",
+    "lockedTitle": "Wybrany ręcznie",
+    "unlockedTitle": "Niezablokowany",
+    "lockedHint": "Skanowanie i automatyczne dopasowania zachowują ten plakat.",
+    "unlockedHint": "Skanowanie lub automatyczne dopasowanie może zastąpić ten plakat.",
+    "removeLock": "Zdejmij blokadę",
+    "addLock": "Zablokuj",
+    "uploadLabel": "Z urządzenia",
+    "upload": "Wybierz obraz",
+    "uploadHint": "JPEG, PNG lub WebP, do 15 MB. Możesz też upuścić go na plakat.",
+    "uploadHintMany": "Ustawia ten sam plakat dla wszystkich. JPEG, PNG lub WebP, do 15 MB.",
+    "linkLabel": "Z linku",
+    "useLink": "Użyj linku",
+    "fromSearch": "Z wyszukiwania",
+    "useFrom": "Użyj plakatu {title} z {source}",
+    "searchFirst": "Wyszukaj w zakładce Rozpoznaj, aby wybrać tu plakat od dostawcy.",
+    "notImage": "Ten plik nie jest obrazem.",
+    "tooBig": "Ten obraz ma ponad 15 MB.",
+    "badLink": "Wpisz link zaczynający się od http:// lub https://.",
+    "failed": "Nie udało się pobrać nowego plakatu, więc zachowano poprzedni. Pozostałe zmiany zostały zapisane.",
+    "someFailed": {
+      "one": "Nie udało się pobrać nowego plakatu dla {count} tytułu, więc zachował stary.",
+      "few": "Nie udało się pobrać nowego plakatu dla {count} tytułów, więc zachowały stare.",
+      "many": "Nie udało się pobrać nowego plakatu dla {count} tytułów, więc zachowały stare.",
+      "other": "Nie udało się pobrać nowego plakatu dla {count} tytułów, więc zachowały stare."
+    }
+  },
+  "identify": {
+    "intro": "Wyszukaj w {provider} i weź potrzebne szczegóły. Nic nie zostanie zapisane, dopóki nie naciśniesz Zapisz.",
+    "queryLabel": "Szukany tytuł",
+    "failed": "Wyszukiwanie się nie powiodło. Sprawdź Administracja → Metadane → Źródła i spróbuj ponownie.",
+    "useAll": "Użyj wszystkiego",
+    "useMatch": "Użyj tego wyniku",
+    "compareTitle": "Wybierz, co wziąć z {source}",
+    "nothingNew": "Nic w tym wyniku nie różni się od obecnych danych.",
+    "use": "Użyj",
+    "field": "Pole",
+    "current": "Teraz",
+    "poster": "Plakat",
+    "empty": "(puste)",
+    "syncEpisodes": "Zaktualizuj też tytuł, opis i datę emisji każdego odcinka",
+    "useSelected": "Użyj zaznaczonych",
+    "applied": {
+      "one": "Wypełniono {count} pole. Sprawdź je i naciśnij Zapisz.",
+      "few": "Wypełniono {count} pola. Sprawdź je i naciśnij Zapisz.",
+      "many": "Wypełniono {count} pól. Sprawdź je i naciśnij Zapisz.",
+      "other": "Wypełniono {count} pola. Sprawdź je i naciśnij Zapisz."
+    },
+    "appliedSkipped": {
+      "one": "Wypełniono {count} pole, a zablokowane ({skipped}) zostawiono bez zmian. Naciśnij Zapisz, aby zachować zmiany.",
+      "few": "Wypełniono {count} pola, a zablokowane ({skipped}) zostawiono bez zmian. Naciśnij Zapisz, aby zachować zmiany.",
+      "many": "Wypełniono {count} pól, a zablokowane ({skipped}) zostawiono bez zmian. Naciśnij Zapisz, aby zachować zmiany.",
+      "other": "Wypełniono {count} pola, a zablokowane ({skipped}) zostawiono bez zmian. Naciśnij Zapisz, aby zachować zmiany."
+    }
+  },
+  "lock": {
+    "locked": "Zablokowane: skanowanie i automatyczne dopasowania tego nie zmieniają. Kliknij, aby odblokować.",
+    "unlocked": "Niezablokowane: skanowanie lub automatyczne dopasowanie może to zmienić. Kliknij, aby zablokować.",
+    "some": "Zablokowane w niektórych. Kliknij, aby odblokować we wszystkich.",
+    "pending": "Zapisana zmiana zostaje zablokowana, by skanowanie i dopasowania jej nie cofnęły. Kliknij, aby zapisać bez blokady.",
+    "lock": "Zablokuj: {field}",
+    "unlock": "Odblokuj: {field}",
+    "tagLocked": "Zablokowane",
+    "tagPending": "Zablokuje się po zapisie",
+    "tagUnlocking": "Odblokuje się po zapisie",
+    "tagSome": "Częściowo zablokowane"
+  },
+  "language": {
+    "notSet": "Nie ustawiono",
+    "other": "Inny…",
+    "list": "Lista"
+  },
+  "errors": {
+    "titleRequired": "Tytuł nie może być pusty.",
+    "number": "Wpisz liczbę, np. 2 lub 2.5.",
+    "isbn": "ISBN ma 10 lub 13 cyfr.",
+    "language": "Użyj kodu języka, np. en, fr lub pt-BR.",
+    "date": "Daty najlepiej sortują się jako rok (2019) lub pełna data (2019-06-26)."
+  },
+  "conflict": {
+    "message": "To zostało zmienione gdzie indziej po otwarciu, więc nic nie zapisano.",
+    "reload": "Wczytaj ponownie",
+    "reloaded": "Wczytano najnowsze szczegóły. Twoje zmiany tutaj zostały; sprawdź je i zapisz ponownie."
+  },
+  "discard": {
+    "title": "Odrzucić zmiany?",
+    "message": {
+      "one": "Masz {count} niezapisaną zmianę. Zamknąć bez zapisywania?",
+      "few": "Masz {count} niezapisane zmiany. Zamknąć bez zapisywania?",
+      "many": "Masz {count} niezapisanych zmian. Zamknąć bez zapisywania?",
+      "other": "Masz {count} niezapisane zmiany. Zamknąć bez zapisywania?"
+    },
+    "confirm": "Odrzuć",
+    "keep": "Edytuj dalej"
+  },
+  "editingMany": "Edycja: {things}",
+  "editingTitles": {
+    "one": "Edycja {count} tytułu",
+    "few": "Edycja {count} tytułów",
+    "many": "Edycja {count} tytułów",
+    "other": "Edycja {count} tytułów"
+  },
+  "changes": {
+    "one": "{count} niezapisana zmiana",
+    "few": "{count} niezapisane zmiany",
+    "many": "{count} niezapisanych zmian",
+    "other": "{count} niezapisane zmiany"
+  },
+  "noChanges": "Brak niezapisanych zmian",
+  "saved": "Zapisano",
+  "saveFailed": "Nie udało się zapisać."
+}

@@ -17,6 +17,9 @@ import { AGE_RATINGS, LIBRARY_ID_PATTERN, MAX_HIDDEN_LIBRARIES } from '../servic
 import { requestLocation } from '../services/network.js';
 import { logger, oneLineError } from '../services/logger.js';
 import { dropUser as dropPartyMember } from '../services/party.js';
+import { listSessions, getSession, revokeSession, revokeUserSessions, presentSession, currentSessionId } from '../services/sessions.js';
+import { normalizeNavigationPref, NavigationError } from '../services/navigation.js';
+import { LAYOUT_MODES, PAGE_WIDTHS, CARD_STYLES } from '../config/appearance.js';
 
 const router = express.Router();
 const VALID_ROLES = ['admin', 'editor', 'viewer'];
@@ -36,6 +39,30 @@ function validStatsLayout(value) {
     && Object.keys(layout).every((k) => ['hidden', 'order'].includes(k))
     && (layout.hidden === undefined || idList(layout.hidden))
     && (layout.order === undefined || idList(layout.order)));
+}
+
+// Look settings a person can choose (null clears one, so the server's default applies). The
+// layout, page width and card style exist only in the web app, so they must be one it knows.
+// Accent and pause screen are also written by the TV and phone apps, which may offer an id
+// this server doesn't have yet; any id is kept and the web falls back to the default.
+const APPEARANCE_PREFS = {
+  layoutMode: LAYOUT_MODES,
+  pageWidth: PAGE_WIDTHS,
+  shelfCardStyle: CARD_STYLES,
+  accentTheme: null,
+  pauseScreen: null
+};
+const APPEARANCE_ID = /^[a-z][a-z0-9-]{0,39}$/;
+
+function appearanceProblem(patch) {
+  for (const [key, allowed] of Object.entries(APPEARANCE_PREFS)) {
+    if (!(key in patch) || patch[key] === null) continue;
+    const value = patch[key];
+    if (allowed ? !allowed.includes(value) : typeof value !== 'string' || !APPEARANCE_ID.test(value)) {
+      return allowed ? `${key} must be one of ${allowed.join(', ')}` : `${key} must be a theme id`;
+    }
+  }
+  return null;
 }
 
 function tooDeep(value, levels) {
@@ -205,6 +232,17 @@ router.patch('/preferences', handle(async (req, res) => {
   if ('statsLayout' in patch && !validStatsLayout(patch.statsLayout)) {
     return res.status(400).json({ error: 'statsLayout must map me / admin to lists of module ids' });
   }
+  const appearanceError = appearanceProblem(patch);
+  if (appearanceError) return res.status(400).json({ error: appearanceError });
+  // The side bar and top bar layout (services/navigation.js); unknown section ids are dropped.
+  if ('navigation' in patch) {
+    try {
+      patch.navigation = normalizeNavigationPref(patch.navigation);
+    } catch (err) {
+      if (err instanceof NavigationError) return res.status(400).json({ error: err.message });
+      throw err;
+    }
+  }
   if (tooDeep(patch, MAX_PREFERENCE_DEPTH)) {
     return res.status(400).json({ error: 'Preferences are nested too deeply' });
   }
@@ -260,6 +298,7 @@ router.patch('/password', requireSession, handle(async (req, res) => {
     'UPDATE users SET password_hash = ?, token_version = token_version + 1, updated_at = CURRENT_TIMESTAMP WHERE id = ?',
     [newHash, userId]
   );
+  await revokeUserSessions(db, userId);
   let revoked = 0;
   if (revokeApiKeys === true) {
     revoked = (await db.run('DELETE FROM api_keys WHERE user_id = ?', [userId])).changes || 0;
@@ -485,6 +524,7 @@ router.post('/:id/two-factor/reset', requireAdmin, requireSession, someoneElse, 
          totp_recovery = NULL, token_version = token_version + 1, updated_at = CURRENT_TIMESTAMP WHERE id = ?`,
     [target.id]
   );
+  await revokeUserSessions(db, target.id);
   invalidateUserCache(target.id);
   dropPartyMember(target.id);
   logger.warn('auth', `Two-factor for "${target.username}" was reset by admin ${req.user.username}`);
@@ -538,10 +578,32 @@ router.patch('/:id/password', requireAdmin, requireSession, someoneElse, handle(
     'UPDATE users SET password_hash = ?, token_version = token_version + 1, updated_at = CURRENT_TIMESTAMP WHERE id = ?',
     [newHash, req.params.id]
   );
+  await revokeUserSessions(db, req.params.id);
   invalidateUserCache(req.params.id);
   dropPartyMember(req.params.id);
 
   res.json({ message: 'Password reset successfully' });
+}));
+
+// Someone's signed-in devices, and signing one out (a lost phone, a TV they've given away).
+// Session admins only, like the other routes that sign people out.
+router.get('/:id/sessions', requireAdmin, requireSession, handle(async (req, res) => {
+  const db = await getDb();
+  const target = await db.get('SELECT id FROM users WHERE id = ?', [req.params.id]);
+  if (!target) return res.status(404).json({ error: 'User not found' });
+  const currentSid = target.id === req.user.id ? currentSessionId(req) : null;
+  res.json({ sessions: await listSessions(db, target.id, currentSid), currentIsLegacy: target.id === req.user.id && !req.sessionId });
+}));
+
+router.delete('/:id/sessions/:sid', requireAdmin, requireSession, handle(async (req, res) => {
+  const db = await getDb();
+  const target = await db.get('SELECT id, username FROM users WHERE id = ?', [req.params.id]);
+  if (!target) return res.status(404).json({ error: 'User not found' });
+  const row = await getSession(db, target.id, req.params.sid);
+  if (!row || !(await revokeSession(db, target.id, row.id))) return sendError(req, res, 'P002', { message: 'No such device' });
+  const shown = presentSession(row);
+  logger.info('auth', `Admin "${req.user.username}" signed out a device of "${target.username}" (${shown.name ? `"${shown.name}", ` : ''}${shown.description})`, { ip: req.ip });
+  res.json({ ok: true });
 }));
 
 // Never your own role, so the server can't end up with no admin.

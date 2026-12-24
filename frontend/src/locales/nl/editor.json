@@ -1,0 +1,151 @@
+{
+  "title": "Details bewerken",
+  "sections": "Onderdelen",
+  "tabs": {
+    "details": "Details",
+    "people": "Personen",
+    "description": "Beschrijving",
+    "tags": "Labels",
+    "artwork": "Afbeeldingen",
+    "identify": "Herkennen"
+  },
+  "changed": "Gewijzigd",
+  "loading": "Huidige details laden…",
+  "loadFailed": "De huidige details konden niet worden geladen.",
+  "manyHint": "Wijzigingen hier gelden voor allemaal. Een veld dat je laat zoals het is, houdt bij elk de eigen waarde.",
+  "mixed": "Verschilt: laat leeg om bij elk de eigen waarde te houden",
+  "mixedShort": "Verschilt",
+  "renameHint": "Bij opslaan krijgt de reeks voor elk onderdeel de nieuwe naam.",
+  "statusPlaceholder": "bijv. Lopend, Voltooid",
+  "statuses": {
+    "ongoing": "Lopend",
+    "completed": "Voltooid",
+    "hiatus": "Gepauzeerd",
+    "cancelled": "Geannuleerd",
+    "ended": "Afgelopen",
+    "returning": "Komt terug"
+  },
+  "ageRatingHint": "Gebruikt door ouderlijk toezicht (Admin → Gebruikers).",
+  "people": {
+    "commaHint": "Scheid namen met komma's.",
+    "chipHint": "Druk op Enter of typ een komma na elke naam."
+  },
+  "description": {
+    "count": {
+      "one": "{number} teken",
+      "other": "{number} tekens"
+    }
+  },
+  "tags": {
+    "hint": "Kies een genre dat al in je bibliotheek staat of typ een nieuw.",
+    "addGenre": "Genre toevoegen",
+    "addTheme": "Thema toevoegen",
+    "remove": "{name} verwijderen"
+  },
+  "artwork": {
+    "currentPoster": "Huidige poster",
+    "newPoster": "Nieuwe poster",
+    "newTag": "Nieuw",
+    "none": "Geen poster",
+    "staged": "Wordt bewaard als je op Opslaan drukt.",
+    "previewFailed": "Die link laadt hier niet als afbeelding. Bij opslaan werkt hij misschien wel, of probeer een andere.",
+    "keepCurrent": "Huidige houden",
+    "lockedTitle": "Zelf gekozen",
+    "unlockedTitle": "Niet vergrendeld",
+    "lockedHint": "Scans en automatische koppelingen houden deze poster.",
+    "unlockedHint": "Een scan of automatische koppeling kan deze poster vervangen.",
+    "removeLock": "Vergrendeling opheffen",
+    "addLock": "Vergrendelen",
+    "uploadLabel": "Van je apparaat",
+    "upload": "Afbeelding kiezen",
+    "uploadHint": "JPEG, PNG of WebP, tot 15 MB. Je kunt hem ook op de poster slepen.",
+    "uploadHintMany": "Geeft ze allemaal dezelfde poster. JPEG, PNG of WebP, tot 15 MB.",
+    "linkLabel": "Van een link",
+    "useLink": "Link gebruiken",
+    "fromSearch": "Uit een zoekopdracht",
+    "useFrom": "Poster van {title} uit {source} gebruiken",
+    "searchFirst": "Zoek bij Herkennen om hier een poster van een bron te kiezen.",
+    "notImage": "Dat bestand is geen afbeelding.",
+    "tooBig": "Die afbeelding is groter dan 15 MB.",
+    "badLink": "Vul een link in die begint met http:// of https://.",
+    "failed": "De nieuwe poster kon niet worden gedownload, dus de oude is behouden. De andere wijzigingen zijn opgeslagen.",
+    "someFailed": {
+      "one": "De nieuwe poster kon voor {count} titel niet worden gedownload; die houdt de oude.",
+      "other": "De nieuwe poster kon voor {count} titels niet worden gedownload; die houden de oude."
+    }
+  },
+  "identify": {
+    "intro": "Zoek bij {provider} en neem de details over die je wilt. Er wordt niets bewaard tot je op Opslaan drukt.",
+    "queryLabel": "Titel om te zoeken",
+    "failed": "Het zoeken lukte niet. Controleer Admin → Metadata → Bronnen en probeer het opnieuw.",
+    "useAll": "Alles overnemen",
+    "useMatch": "Deze treffer gebruiken",
+    "compareTitle": "Kies wat je overneemt van {source}",
+    "nothingNew": "Niets in deze treffer verschilt van wat er nu staat.",
+    "use": "Overnemen",
+    "field": "Veld",
+    "current": "Nu",
+    "poster": "Poster",
+    "empty": "(leeg)",
+    "syncEpisodes": "Ook de titel, samenvatting en uitzenddatum van elke aflevering bijwerken",
+    "useSelected": "Selectie overnemen",
+    "applied": {
+      "one": "{count} veld ingevuld. Controleer het en druk dan op Opslaan.",
+      "other": "{count} velden ingevuld. Controleer ze en druk dan op Opslaan."
+    },
+    "appliedSkipped": {
+      "one": "{count} veld ingevuld en {skipped} vergrendelde gelaten zoals ze waren. Druk op Opslaan om de wijzigingen te bewaren.",
+      "other": "{count} velden ingevuld en {skipped} vergrendelde gelaten zoals ze waren. Druk op Opslaan om de wijzigingen te bewaren."
+    }
+  },
+  "lock": {
+    "locked": "Vergrendeld: scans en automatische koppelingen laten dit zoals het is. Klik om te ontgrendelen.",
+    "unlocked": "Niet vergrendeld: een scan of automatische koppeling kan dit wijzigen. Klik om te vergrendelen.",
+    "some": "Bij sommige vergrendeld. Klik om het bij allemaal te ontgrendelen.",
+    "pending": "Een opgeslagen wijziging wordt vergrendeld, zodat scans en koppelingen hem houden. Klik om zonder vergrendeling op te slaan.",
+    "lock": "{field} vergrendelen",
+    "unlock": "{field} ontgrendelen",
+    "tagLocked": "Vergrendeld",
+    "tagPending": "Vergrendelt bij opslaan",
+    "tagUnlocking": "Ontgrendelt bij opslaan",
+    "tagSome": "Deels vergrendeld"
+  },
+  "language": {
+    "notSet": "Niet ingesteld",
+    "other": "Andere…",
+    "list": "Lijst"
+  },
+  "errors": {
+    "titleRequired": "De titel mag niet leeg zijn.",
+    "number": "Gebruik een getal, zoals 2 of 2.5.",
+    "isbn": "Een ISBN heeft 10 of 13 cijfers.",
+    "language": "Gebruik een taalcode zoals en, fr of pt-BR.",
+    "date": "Datums sorteren het best als jaar (2019) of volledige datum (2019-06-26)."
+  },
+  "conflict": {
+    "message": "Dit is ergens anders gewijzigd nadat je het opende, dus er is niets opgeslagen.",
+    "reload": "Opnieuw laden",
+    "reloaded": "Opnieuw geladen met de nieuwste details. Je wijzigingen hier blijven staan; controleer ze en sla opnieuw op."
+  },
+  "discard": {
+    "title": "Wijzigingen weggooien?",
+    "message": {
+      "one": "Je hebt {count} niet-opgeslagen wijziging. Sluiten zonder op te slaan?",
+      "other": "Je hebt {count} niet-opgeslagen wijzigingen. Sluiten zonder op te slaan?"
+    },
+    "confirm": "Weggooien",
+    "keep": "Verder bewerken"
+  },
+  "editingMany": "{things} bewerken",
+  "editingTitles": {
+    "one": "{count} titel bewerken",
+    "other": "{count} titels bewerken"
+  },
+  "changes": {
+    "one": "{count} wijziging",
+    "other": "{count} wijzigingen"
+  },
+  "noChanges": "Geen wijzigingen",
+  "saved": "Opgeslagen",
+  "saveFailed": "Opslaan mislukt."
+}

@@ -5,7 +5,7 @@
       "server": "服务器",
       "library": "媒体库",
       "people": "用户",
-      "settings": "设置",
+      "settings": "服务器设置",
       "system": "系统"
     },
     "items": {
@@ -23,7 +23,7 @@
       },
       "metadata": {
         "label": "元数据",
-        "desc": "TMDB密钥和标题匹配"
+        "desc": "来源开关、TMDB/Google Books/Comic Vine 密钥、家庭录像、编辑标题"
       },
       "kids": {
         "label": "儿童模式",
@@ -43,15 +43,15 @@
       },
       "appearance": {
         "label": "外观",
-        "desc": "默认值、名称、自定义CSS"
+        "desc": "服务器外观、每个人可更改的内容、名称、自定义CSS"
       },
       "features": {
         "label": "功能",
-        "desc": "书架视图、评分、一起看"
+        "desc": "书架视图、评分、缺少的电影、一起看、请求和 Seerr"
       },
       "playback": {
         "label": "播放",
-        "desc": "硬件加速、片头短片"
+        "desc": "字幕、硬件加速、转换副本、片头短片"
       },
       "liveTv": {
         "label": "电视直播",
@@ -82,13 +82,13 @@
     "description": "Plinthio对所有人的外观：服务器默认值、名称和你自己的CSS。更改会即时保存。",
     "personalize": {
       "label": "允许用户个性化",
-      "desc": "每个人都可以在“设置 → 外观”中选择自己的颜色、导航、宽度和暂停画面。关闭后所有人都使用服务器的外观。"
+      "desc": "每个人都可以在“设置 → 外观”中选择自己的颜色、导航、宽度、暂停画面和卡片样式。关闭后所有人都使用服务器的外观。"
     },
-    "usersCanChange": "用户可更改",
     "cards": {
       "accent": "按钮、徽章和当前标签页上的强调色。",
       "pageWidth": "在大屏幕上页面的最大宽度。",
-      "pauseScreen": "暂停几秒后显示的内容；移动鼠标或触摸屏幕时会淡出。设置了密钥后，演职人员和相关信息来自TMDB。"
+      "pauseScreen": "暂停几秒后显示的内容；移动鼠标或触摸屏幕时会淡出。设置了密钥后，演职人员和相关信息来自TMDB。",
+      "cardStyle": "媒体库书架上每个作品显示多少信息。"
     },
     "branding": {
       "title": "名称和登录提示",
@@ -812,7 +812,7 @@
         "notSet": "未设置"
       },
       "keyLabel": "Google Books API 密钥",
-      "placeholder": "粘贴 Google Books API 密钥（可选）",
+      "placeholder": "Google Books API 密钥（可选）",
       "placeholderReplace": "粘贴新密钥以替换",
       "saveKey": "保存密钥",
       "getOne": "可在 {link} 免费创建：启用 Books API，然后依次选择“凭据”→“创建凭据”→“API 密钥”。",

@@ -55,4 +55,37 @@ describe('PATCH /api/users/preferences', () => {
     const arrayBody = await patch(['not', 'an', 'object']);
     assert.equal(arrayBody.status, 400);
   });
+
+  test('look settings: web-only ones must be known, shared ones any theme id, null clears', async () => {
+    for (const body of [
+      { layoutMode: 'floating' }, { pageWidth: 'huge' }, { shelfCardStyle: 'mosaic' },
+      { layoutMode: 1 }, { accentTheme: 42 }, { pauseScreen: ['details'] }, { accentTheme: '<b>red</b>' }, { accentTheme: '' }
+    ]) {
+      const res = await patch(body);
+      assert.equal(res.status, 400, JSON.stringify(body));
+    }
+
+    const saved = await patch({ layoutMode: 'sidebar', pageWidth: 'contained', shelfCardStyle: 'list', accentTheme: 'teal', pauseScreen: 'bedtime' });
+    assert.equal(saved.status, 200);
+    assert.equal(saved.body.preferences.shelfCardStyle, 'list');
+
+    // An id another app knows and this server doesn't yet is kept; the web falls back.
+    const newer = await patch({ accentTheme: 'aurora', pauseScreen: 'ambient' });
+    assert.equal(newer.status, 200);
+    assert.equal(newer.body.preferences.accentTheme, 'aurora');
+
+    const cleared = await patch({ layoutMode: null, shelfCardStyle: null, accentTheme: null });
+    assert.equal(cleared.status, 200);
+    assert.equal(cleared.body.preferences.layoutMode, null);
+    assert.equal(cleared.body.preferences.shelfCardStyle, null);
+    assert.equal(cleared.body.preferences.pageWidth, 'contained', 'keys not named are kept');
+  });
+
+  test('a refused look setting saves nothing else from the same request', async () => {
+    await patch({ defaultView: 'all' });
+    const refused = await patch({ defaultView: 'movie', shelfCardStyle: 'mosaic' });
+    assert.equal(refused.status, 400);
+    const me = await (await fetch(`${server.baseUrl}/api/auth/me`, { headers: authed(token) })).json();
+    assert.equal(me.user.preferences.defaultView, 'all');
+  });
 });

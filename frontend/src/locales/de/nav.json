@@ -1,8 +1,8 @@
 {
   "lists": "Listen",
   "liveTv": "Live-TV",
-  "searchLibrary": "Bibliothek durchsuchen...",
-  "searchEverything": "Titel, Autoren, Reihen suchen...",
+  "searchLibrary": "Bibliothek durchsuchen",
+  "searchEverything": "Titel, Autoren, Reihen suchen",
   "clearSearch": "Suche löschen",
   "openMenu": "Menü öffnen",
   "closeMenu": "Menü schließen",
@@ -11,7 +11,6 @@
     "menuTitle": "Kontomenü ({name})",
     "menuLabel": "Kontomenü von {name}",
     "someone": "Benutzer",
-    "avatar": "Avatar",
     "expires": "Konto läuft ab: {date}",
     "expired": "Abgelaufen",
     "hoursLeft": "noch {count} Std.",
@@ -30,8 +29,8 @@
     "requests": "Anfragen",
     "docs": "Dokumente",
     "reportProblem": "Problem melden",
-    "lightMode": "Heller Modus",
-    "darkMode": "Dunkler Modus",
+    "theme": "Design",
+    "system": "System",
     "logOut": "Abmelden"
   },
   "update": {

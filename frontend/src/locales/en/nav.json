@@ -1,8 +1,8 @@
 {
   "lists": "Lists",
   "liveTv": "Live TV",
-  "searchLibrary": "Search library...",
-  "searchEverything": "Search titles, authors, series...",
+  "searchLibrary": "Search library",
+  "searchEverything": "Search titles, authors, series",
   "clearSearch": "Clear search",
   "openMenu": "Open menu",
   "closeMenu": "Close menu",
@@ -11,7 +11,6 @@
     "menuTitle": "Account menu ({name})",
     "menuLabel": "Account menu for {name}",
     "someone": "user",
-    "avatar": "Avatar",
     "expires": "Account expires: {date}",
     "expired": "Expired",
     "hoursLeft": "{count}h left",
@@ -27,8 +26,8 @@
     "requests": "Requests",
     "docs": "Documents",
     "reportProblem": "Report a problem",
-    "lightMode": "Light Mode",
-    "darkMode": "Dark Mode",
+    "theme": "Theme",
+    "system": "System",
     "logOut": "Log out"
   },
   "update": {

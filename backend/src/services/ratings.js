@@ -2,6 +2,7 @@ import { lookupTmdbRating } from './externalMetadata.js';
 import { cleanSearchTitle, parseMediaTitle } from './titleCleaner.js';
 import { logger } from './logger.js';
 import { setSetting } from './settings.js';
+import { VIDEO_MEDIA_TYPES } from '../config/mediaTypes.js';
 
 // Admin rating display switches; default on, stored as 'true'/'false'.
 export const RATING_SETTING_KEYS = {
@@ -31,7 +32,7 @@ export async function saveRatingSettings(db, updates) {
 }
 
 // Only video has an external rating source (TMDB).
-export const EXTERNAL_RATING_TYPES = new Set(['movie', 'show', 'anime']);
+export const EXTERNAL_RATING_TYPES = new Set(VIDEO_MEDIA_TYPES);
 
 // Scores (and misses) are re-checked weekly.
 const EXTERNAL_RATING_MAX_AGE_DAYS = 7;

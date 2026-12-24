@@ -1,0 +1,72 @@
+{
+  "title": "Dispositivos",
+  "description": "Dónde has iniciado sesión y cómo vincular una TV, un lector electrónico o una app.",
+  "signedIn": {
+    "title": "Con sesión iniciada",
+    "desc": "Cada navegador, teléfono, TV y app con sesión iniciada en tu cuenta. Si no reconoces alguno, cierra su sesión.",
+    "empty": "No hay dispositivos con sesión iniciada.",
+    "legacy": "Este dispositivo inició sesión antes de que los dispositivos aparecieran aquí. Aparecerá cuando renueve su sesión, normalmente la próxima vez que abra Plinthio.",
+    "signOutOthers": "Cerrar sesión en los demás dispositivos",
+    "othersTitle": "¿Cerrar sesión en los demás dispositivos?",
+    "othersMessage": "Todos los demás dispositivos con sesión iniciada en tu cuenta tendrán que volver a iniciarla. Este seguirá conectado y tus claves de API seguirán funcionando.",
+    "othersDone": {
+      "one": "Sesión cerrada en {count} dispositivo",
+      "other": "Sesión cerrada en {count} dispositivos"
+    },
+    "othersNone": "No había otros dispositivos con sesión iniciada",
+    "othersFailed": "No se pudo cerrar la sesión en los demás dispositivos",
+    "everywhere": "Para cerrar también la sesión en este dispositivo y revocar tus claves de API, usa «{action}» en Seguridad.",
+    "everywhereLink": "Abrir Seguridad"
+  },
+  "row": {
+    "thisDevice": "Este dispositivo",
+    "where": {
+      "home": "En casa",
+      "tailscale": "Por Tailscale",
+      "outside": "Fuera de casa"
+    },
+    "via": {
+      "password": "Inició sesión {when} con contraseña",
+      "two-factor": "Inició sesión {when} con verificación en dos pasos",
+      "code": "Inició sesión {when} con un código",
+      "setup": "Inició sesión {when} en la configuración",
+      "unknown": "Inició sesión {when}"
+    },
+    "active": "Activo {when}",
+    "activeNow": "Activo ahora",
+    "rename": "Cambiar nombre",
+    "renameLabel": "Cambiar el nombre de {device}",
+    "nameLabel": "Nombre del dispositivo",
+    "nameHint": "Hasta 40 caracteres. Déjalo vacío para usar el nombre que da el propio dispositivo.",
+    "signOut": "Cerrar sesión",
+    "signOutLabel": "Cerrar sesión en {device}"
+  },
+  "confirm": {
+    "title": "¿Cerrar sesión en este dispositivo?",
+    "message": "{device} tendrá que volver a iniciar sesión.",
+    "someoneMessage": "{device} tendrá que volver a iniciar sesión antes de que {user} pueda usar Plinthio en él.",
+    "currentTitle": "¿Cerrar sesión aquí?",
+    "currentMessage": "Es el dispositivo que estás usando. Volverás a la página de inicio de sesión.",
+    "failed": "No se pudo cerrar la sesión en ese dispositivo"
+  },
+  "link": {
+    "title": "Vincular un dispositivo",
+    "desc": "Una TV u otro dispositivo puede mostrar un código corto en lugar de pedir tu contraseña. Introduce el código para iniciar sesión en él con tu cuenta.",
+    "button": "Introducir un código"
+  },
+  "kobo": {
+    "title": "Lectores Kobo",
+    "desc": "Sincroniza libros y progreso de lectura con un Kobo mediante su propio enlace."
+  },
+  "apiKeys": {
+    "desc": "Para scripts y apps que inician sesión con una clave en lugar de una contraseña."
+  },
+  "security": {
+    "seeDevices": "Ver tus dispositivos"
+  },
+  "admin": {
+    "title": "Dispositivos",
+    "desc": "Dónde ha iniciado sesión {user}. Un dispositivo cuya sesión cierres tendrá que volver a iniciarla.",
+    "empty": "{user} no tiene ninguna sesión iniciada ahora mismo."
+  }
+}

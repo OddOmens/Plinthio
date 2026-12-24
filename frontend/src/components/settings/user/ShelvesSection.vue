@@ -3,7 +3,7 @@
     <SaveStatus :status="save.status.value" :message="save.message.value" />
   </SectionHeader>
 
-  <SettingsCard :title="$t('settings.shelves.mediaTypes.title')" :description="$t('settings.shelves.mediaTypes.desc')">
+  <SettingsCard id="shelves-media-types" :title="$t('settings.shelves.mediaTypes.title')" :description="$t('settings.shelves.mediaTypes.desc')">
     <div class="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3 gap-2.5">
       <label
         v-for="cat in mediaCategories"
@@ -23,7 +23,7 @@
     </div>
   </SettingsCard>
 
-  <SettingsCard :title="$t('settings.shelves.startOn.title')" :description="$t('settings.shelves.startOn.desc')">
+  <SettingsCard id="shelves-start-page" :title="$t('settings.shelves.startOn.title')" :description="$t('settings.shelves.startOn.desc')">
     <OptionTiles
       :label="$t('settings.shelves.startOn.title')"
       :options="startupOptions"
@@ -32,7 +32,7 @@
     />
   </SettingsCard>
 
-  <SettingsCard :title="$t('settings.shelves.homeRows.title')" :description="$t('settings.shelves.homeRows.desc')">
+  <SettingsCard id="shelves-home-rows" :title="$t('settings.shelves.homeRows.title')" :description="$t('settings.shelves.homeRows.desc')">
     <ul class="divide-y divide-border">
       <li v-for="(row, index) in homeRowList" :key="row.id" class="flex items-center gap-2 py-2.5 first:pt-0 last:pb-0">
         <div class="flex flex-col">
@@ -69,7 +69,7 @@
     </ul>
   </SettingsCard>
 
-  <SettingsCard :title="$t('settings.shelves.views.title')" :description="$t('settings.shelves.views.desc')">
+  <SettingsCard id="shelves-shelf-views" :title="$t('settings.shelves.views.title')" :description="$t('settings.shelves.views.desc')">
     <div class="divide-y divide-border">
       <ToggleRow
         v-for="mode in availableFilterModes"
@@ -113,14 +113,28 @@ const save = useSaveStatus();
 // Mapped inside a computed: spreading the getters copies the wording of the moment.
 const mediaCategories = computed(() => MEDIA_TYPE_ORDER.map((id) => ({ id, ...MEDIA_TYPE_INFO[id] })));
 
-const stored = authStore.user?.preferences || {};
-const prefs = ref({
-  enabledMediaTypes: stored.enabledMediaTypes || ALL_MEDIA_TYPES,
-  enabledGroupingModes: userShelfModes(stored.enabledGroupingModes),
-  defaultView: stored.defaultView || 'all',
-  homeRows: { order: homeRowOrder(stored.homeRows), hidden: hiddenHomeRows(stored.homeRows) }
-});
-let savedPrefs = JSON.stringify(prefs.value);
+// This screen's choices, read from the account's preferences (missing ones at their defaults).
+function fromPreferences(preferences) {
+  const stored = preferences || {};
+  return {
+    enabledMediaTypes: stored.enabledMediaTypes || ALL_MEDIA_TYPES,
+    enabledGroupingModes: userShelfModes(stored.enabledGroupingModes),
+    defaultView: stored.defaultView || 'all',
+    homeRows: { order: homeRowOrder(stored.homeRows), hidden: hiddenHomeRows(stored.homeRows) }
+  };
+}
+
+// What's sent for each key. Alphabetical can't be switched off, so there's always a view.
+function toPreferences(value) {
+  return {
+    enabledMediaTypes: [...value.enabledMediaTypes],
+    enabledGroupingModes: [...new Set(['series', ...(value.enabledGroupingModes || [])])],
+    defaultView: value.defaultView,
+    homeRows: { order: [...value.homeRows.order], hidden: [...value.homeRows.hidden] }
+  };
+}
+
+const prefs = ref(fromPreferences(authStore.user?.preferences));
 
 // "All" plus each type that's switched on.
 const startupOptions = computed(() => [
@@ -197,41 +211,50 @@ onMounted(async () => {
   }
 });
 
-// Saves a moment after each change.
+// Saved a moment after each change, through authStore.patchPreferences like every other
+// preference, so its ordering guard covers these too. Only the keys that changed are sent;
+// the server merges them into the rest (onboardingComplete and all).
 let timer = null;
-// Saves can overlap; only the newest one's answer is kept as what the server has.
-let saveId = 0;
+const lastSent = Object.fromEntries(Object.entries(toPreferences(prefs.value)).map(([key, value]) => [key, JSON.stringify(value)]));
+
 watch(prefs, (value) => {
   if (!value.enabledMediaTypes?.length) {
     // Keep at least one type: undo the last untick.
-    prefs.value.enabledMediaTypes = JSON.parse(savedPrefs).enabledMediaTypes || ALL_MEDIA_TYPES;
+    prefs.value.enabledMediaTypes = JSON.parse(lastSent.enabledMediaTypes);
     return;
   }
   if (value.defaultView !== 'all' && !value.enabledMediaTypes.includes(value.defaultView)) {
     prefs.value.defaultView = 'all';
     return;
   }
-  if (JSON.stringify(value) === savedPrefs) return;
   clearTimeout(timer);
   timer = setTimeout(savePreferences, 400);
 }, { deep: true });
 
 async function savePreferences() {
-  const id = ++saveId;
-  const sent = JSON.stringify(prefs.value);
-  // Alphabetical can't be switched off, so there's always a view.
-  const body = {
-    ...prefs.value,
-    enabledGroupingModes: [...new Set(['series', ...(prefs.value.enabledGroupingModes || [])])]
-  };
-  const { ok, data } = await save.run(() => api.patch('/users/preferences', body));
-  if (!ok || id !== saveId) return;
-  // Keep what the server stored (these keys merged into the rest), not just this screen's
-  // keys: dropping `onboardingComplete` would pop the onboarding flow open on the spot.
-  if (authStore.user) {
-    authStore.user.preferences = data.data.preferences || { ...authStore.user.preferences, ...body };
-    authStore.persistUser();
+  const patch = {};
+  for (const [key, value] of Object.entries(toPreferences(prefs.value))) {
+    const json = JSON.stringify(value);
+    if (json === lastSent[key]) continue;
+    patch[key] = value;
+    lastSent[key] = json;
   }
-  savedPrefs = sent;
+  if (!Object.keys(patch).length) return;
+  let ok = true;
+  await authStore.patchPreferences(patch, async (request) => {
+    const result = await save.run(request);
+    ok = result.ok;
+    return result;
+  });
+  if (ok) return;
+  // The account's copy has been put back; show the same here, for each key not changed again
+  // since.
+  const restored = fromPreferences(authStore.user?.preferences);
+  const now = toPreferences(prefs.value);
+  for (const key of Object.keys(patch)) {
+    if (JSON.stringify(now[key]) !== JSON.stringify(patch[key])) continue;
+    lastSent[key] = JSON.stringify(toPreferences(restored)[key]);
+    prefs.value[key] = restored[key];
+  }
 }
 </script>

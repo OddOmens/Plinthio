@@ -4,6 +4,7 @@ import crypto from 'crypto';
 import { execFile } from 'child_process';
 import { config } from '../config/env.js';
 import { PlinthioError } from '../errors.js';
+import { placeCover } from './coverFile.js';
 
 // PDF pages are rendered to cached JPEGs (pdftoppm) on first request, so every reader and API
 // serves PDFs through the same page URLs as a CBZ. 1600px long side ≈ 200-400 KB a page.
@@ -147,14 +148,12 @@ export function sweepPdfPageCache(maxAgeMs) {
   }
 }
 
-/** Writes page one as the item's cover; returns its filename or null. */
-export async function extractPdfCover(filePath, itemId) {
+/** Writes page one as the item's cover; returns its filename or null. `keep` as for placeCover. */
+export async function extractPdfCover(filePath, itemId, { keep = null } = {}) {
   try {
     const page = await renderPdfPage(filePath, 0, { longSide: 900 });
     if (!page) return null;
-    const coverFilename = `${itemId}.jpg`;
-    fs.copyFileSync(page, path.join(config.coversDir, coverFilename));
-    return coverFilename;
+    return await placeCover(itemId, (tempPath) => fs.copyFileSync(page, tempPath), keep);
   } catch (err) {
     return null;
   }

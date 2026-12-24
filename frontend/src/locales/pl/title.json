@@ -87,10 +87,7 @@
     "publisher": "Wydawca",
     "released": "Premiera",
     "runtime": "Czas trwania",
-    "length": "Długość",
     "pages": "Strony",
-    "cast": "Obsada",
-    "status": "Status",
     "format": "Format",
     "fileSize": "Rozmiar pliku",
     "library": "Biblioteka",
@@ -191,7 +188,9 @@
     "moreFor": "Więcej: {label}",
     "actions": "Działania: {label}",
     "markNotStarted": "Oznacz jako nierozpoczęte",
-    "markNotStartedShort": "Jako nierozpoczęte"
+    "markNotStartedShort": "Jako nierozpoczęte",
+    "edit": "Edytuj szczegóły",
+    "editFor": "Edytuj szczegóły: {label}"
   },
   "skip": {
     "skippedHint": "Pominięte — dotknij, aby przywrócić",
@@ -231,8 +230,9 @@
     "watchTogetherTitle": "Obejrzyj to razem z osobami w innych miejscach",
     "resetHistory": "Wyczyść historię",
     "resetHistoryTitle": "Wyczyść swoją historię dla tej pozycji",
-    "editMetadata": "Edytuj metadane",
-    "metadataOne": "Przeszukaj dostawców metadanych i zastosuj do tego tytułu",
+    "editDetails": "Edytuj szczegóły",
+    "editDetailsTitle": "Zmień tytuł, osoby, plakat lub dopasowanie",
+    "editSeriesTitle": "Zmień szczegóły wspólne dla wszystkich pozycji, plakat lub dopasowanie",
     "undoOffload": "Cofnij archiwizację",
     "undoOffloadTitle": "Pokaż znów jako dostępne na serwerze: {target}",
     "keepAsHistory": "Zachowaj w historii",
@@ -755,14 +755,6 @@
         "many": "Pobierz {count} nieukończonych filmów do użytku offline",
         "other": "Pobierz {count} nieukończonych filmów do użytku offline"
       }
-    },
-    "metadataAll": {
-      "manga": "Przeszukaj dostawców metadanych i zastosuj do wszystkich tomów",
-      "book": "Przeszukaj dostawców metadanych i zastosuj do wszystkich książek",
-      "audiobook": "Przeszukaj dostawców metadanych i zastosuj do wszystkich książek",
-      "show": "Przeszukaj dostawców metadanych i zastosuj do wszystkich odcinków",
-      "anime": "Przeszukaj dostawców metadanych i zastosuj do wszystkich odcinków",
-      "movie": "Przeszukaj dostawców metadanych i zastosuj do wszystkich filmów"
     },
     "totalUnits": {
       "manga": "Łącznie tomów",

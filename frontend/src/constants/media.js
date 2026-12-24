@@ -1,8 +1,23 @@
-// Every indexable media type; the default when a user has no `enabledMediaTypes`, so a new
-// library type shows up without anyone changing settings.
+import { Headphones, Podcast, FileImage, Book, Tv, Film, Sparkles } from '@lucide/vue';
 import { t } from '../i18n';
 
+// Every indexable media type; the default when a user has no `enabledMediaTypes`, so a new
+// library type shows up without anyone changing settings.
 export const ALL_MEDIA_TYPES = ['audiobook', 'podcast', 'manga', 'book', 'show', 'movie', 'anime'];
+
+export const MEDIA_TYPE_ICONS = {
+  audiobook: Headphones,
+  podcast: Podcast,
+  manga: FileImage,
+  book: Book,
+  show: Tv,
+  movie: Film,
+  anime: Sparkles
+};
+
+export function mediaTypeIcon(type, fallback = Book) {
+  return MEDIA_TYPE_ICONS[type] || fallback;
+}
 
 // List categories and their media types. `searchTypes` are what "add from search" queries;
 // audiobooks have no provider, so Listen searches books. Mirrors backend config/mediaTypes.js.

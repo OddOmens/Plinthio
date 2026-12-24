@@ -1,0 +1,38 @@
+{
+  "sections": {
+    "browse": "Bladeren",
+    "libraries": "Bibliotheken",
+    "lists": "Lijsten",
+    "collections": "Collecties",
+    "you": "Jij"
+  },
+  "sidebarLabel": "Bibliotheeknavigatie",
+  "topbarLabel": "Mediatypen",
+  "menu": "Menu",
+  "more": "Meer",
+  "counting": "Bezig met tellen",
+  "settings": {
+    "title": "Zijbalk en bovenbalk",
+    "desc": "Kies wat de zijbalk toont en in welke volgorde, en welke tabbladen de bovenbalk houdt.",
+    "adminDesc": "De navigatie waarmee iedereen begint. Iedereen kan een eigen indeling maken, tenzij je dat uitzet.",
+    "sectionsTitle": "Onderdelen van de zijbalk",
+    "sectionsDesc": "In deze volgorde in de zijbalk en het telefoonmenu. Lege onderdelen blijven weg.",
+    "topbarTitle": "Tabbladen in de bovenbalk",
+    "topbarDesc": "Tabbladen die niet passen, komen onder Meer.",
+    "moveUp": "{section} omhoog",
+    "moveDown": "{section} omlaag",
+    "lockedTitle": "Ingesteld door de beheerder",
+    "locked": "Je beheerder heeft de navigatie voor iedereen op deze server gekozen.",
+    "userCanChange": "Iedereen mag dit aanpassen",
+    "userCanChangeDesc": "Staat dit uit, dan krijgt iedereen deze indeling. Eigen keuzes blijven bewaard voor als het weer aan staat.",
+    "reset": "Standaard gebruiken",
+    "loadError": "De navigatie-instellingen konden niet worden geladen.",
+    "sectionDescs": {
+      "browse": "Mediatypen, Lijsten en Live tv",
+      "libraries": "Elke bibliotheek, met hoeveel titels erin staan",
+      "lists": "Je lijsten en slimme lijsten",
+      "collections": "Je eigen mappen op de plank",
+      "you": "Downloads, Verzoeken, Statistieken en Terugblik"
+    }
+  }
+}

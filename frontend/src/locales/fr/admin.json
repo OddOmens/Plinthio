@@ -5,7 +5,7 @@
       "server": "Serveur",
       "library": "Bibliothèque",
       "people": "Personnes",
-      "settings": "Réglages",
+      "settings": "Réglages du serveur",
       "system": "Système"
     },
     "items": {
@@ -23,7 +23,7 @@
       },
       "metadata": {
         "label": "Métadonnées",
-        "desc": "Clé TMDB et identification des titres"
+        "desc": "Sources activées ou non, clés TMDB, Google Books et Comic Vine, vidéos perso, modification des titres"
       },
       "kids": {
         "label": "Mode Enfants",
@@ -43,15 +43,15 @@
       },
       "appearance": {
         "label": "Apparence",
-        "desc": "Valeurs par défaut, nom, CSS personnalisé"
+        "desc": "Apparence du serveur, ce que chacun peut changer, nom, CSS personnalisé"
       },
       "features": {
         "label": "Fonctionnalités",
-        "desc": "Vues des étagères, notes, soirées de visionnage"
+        "desc": "Vues des étagères, notes, films manquants, soirées de visionnage, demandes et Seerr"
       },
       "playback": {
         "label": "Lecture",
-        "desc": "Accélération matérielle, générique d'ouverture"
+        "desc": "Sous-titres, accélération matérielle, copies converties, générique d'ouverture"
       },
       "liveTv": {
         "label": "TV en direct",
@@ -82,13 +82,13 @@
     "description": "L'apparence de Plinthio pour tout le monde : les valeurs par défaut du serveur, son nom et votre propre CSS. Les modifications sont enregistrées au fur et à mesure.",
     "personalize": {
       "label": "Autoriser la personnalisation",
-      "desc": "Chaque personne peut choisir sa couleur, sa navigation, sa largeur et son écran de pause dans Paramètres → Apparence. Désactivez pour imposer l'apparence du serveur à tout le monde."
+      "desc": "Chaque personne peut choisir sa couleur, sa navigation, sa largeur, son écran de pause et son style de cartes dans Paramètres → Apparence. Désactivez pour imposer l'apparence du serveur à tout le monde."
     },
-    "usersCanChange": "Modifiable par les utilisateurs",
     "cards": {
       "accent": "La couleur de mise en avant des boutons, des badges et de l'onglet actif.",
       "pageWidth": "La largeur des pages sur un grand écran.",
-      "pauseScreen": "Ce qui s'affiche après quelques secondes de pause ; disparaît dès qu'on bouge la souris ou touche l'écran. La distribution, l'équipe et les infos viennent de TMDB si une clé est configurée."
+      "pauseScreen": "Ce qui s'affiche après quelques secondes de pause ; disparaît dès qu'on bouge la souris ou touche l'écran. La distribution, l'équipe et les infos viennent de TMDB si une clé est configurée.",
+      "cardStyle": "Ce que chaque titre affiche sur les étagères de la bibliothèque."
     },
     "branding": {
       "title": "Nom et message de connexion",
@@ -809,9 +809,9 @@
         "notSet": "Non définie"
       },
       "keyLabel": "Clé API TMDB",
-      "placeholderReplace": "Collez une nouvelle clé pour la remplacer",
-      "placeholderOptional": "Collez votre propre clé TMDB (facultatif)",
-      "placeholderToken": "Collez votre jeton d'accès en lecture de l'API TMDB",
+      "placeholderReplace": "Collez une nouvelle clé",
+      "placeholderOptional": "Votre clé TMDB (facultatif)",
+      "placeholderToken": "Collez le jeton de lecture TMDB",
       "saveKey": "Enregistrer la clé",
       "useBuiltIn": "Utiliser la clé intégrée",
       "getOne": "Obtenez-en une gratuitement sur {link}.",
@@ -829,8 +829,8 @@
         "notSet": "Non définie"
       },
       "keyLabel": "Clé API Google Books",
-      "placeholder": "Collez une clé API Google Books (facultatif)",
-      "placeholderReplace": "Collez une nouvelle clé pour la remplacer",
+      "placeholder": "Clé Google Books (facultatif)",
+      "placeholderReplace": "Collez une nouvelle clé",
       "saveKey": "Enregistrer la clé",
       "getOne": "Créez-en une gratuitement dans {link} : activez la Books API, puis Identifiants → Créer des identifiants → Clé API.",
       "getOneLink": "Google Cloud Console"
@@ -845,7 +845,7 @@
       },
       "keyLabel": "Clé API Comic Vine",
       "placeholder": "Collez une clé API Comic Vine",
-      "placeholderReplace": "Collez une nouvelle clé pour la remplacer",
+      "placeholderReplace": "Collez une nouvelle clé",
       "saveKey": "Enregistrer la clé",
       "getOne": "Obtenez-en une gratuitement sur {link} une fois connecté.",
       "getOneLink": "la page API de Comic Vine"

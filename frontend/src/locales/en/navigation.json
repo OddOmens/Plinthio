@@ -1,0 +1,38 @@
+{
+  "sections": {
+    "browse": "Browse",
+    "libraries": "Libraries",
+    "lists": "Lists",
+    "collections": "Collections",
+    "you": "You"
+  },
+  "sidebarLabel": "Library navigation",
+  "topbarLabel": "Media types",
+  "menu": "Menu",
+  "more": "More",
+  "counting": "Counting",
+  "settings": {
+    "title": "Sidebar and top bar",
+    "desc": "Choose what the side bar shows and in what order, and which tabs the top bar keeps.",
+    "adminDesc": "The navigation everyone starts with. People can set up their own unless you turn that off.",
+    "sectionsTitle": "Side bar sections",
+    "sectionsDesc": "Shown in this order in the side bar and the phone menu. Sections with nothing in them stay out.",
+    "topbarTitle": "Top bar tabs",
+    "topbarDesc": "Tabs that don't fit go under More.",
+    "moveUp": "Move {section} up",
+    "moveDown": "Move {section} down",
+    "lockedTitle": "Set by admin",
+    "locked": "Your admin has chosen the navigation for everyone on this server.",
+    "userCanChange": "People can change this",
+    "userCanChangeDesc": "When off, everyone gets this layout. Their own choices are kept for when it's back on.",
+    "reset": "Use the default",
+    "loadError": "Couldn't load the navigation settings.",
+    "sectionDescs": {
+      "browse": "Media types, Lists and Live TV",
+      "libraries": "Each library, with how many titles it holds",
+      "lists": "Your lists and smart lists",
+      "collections": "Your shelf folders",
+      "you": "Downloads, Requests, Stats and Recap"
+    }
+  }
+}

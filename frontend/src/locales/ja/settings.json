@@ -8,17 +8,17 @@
     },
     "profile": { "label": "プロフィール", "desc": "写真と役割" },
     "security": { "label": "セキュリティ", "desc": "パスワード、2 段階認証、デバイス" },
-    "appearance": { "label": "外観", "desc": "カラー、ナビゲーション、幅、一時停止画面" },
-    "shelves": { "label": "本棚", "desc": "メディアの種類、開始ページ、表示" },
+    "devices": { "label": "デバイス", "desc": "サインイン中の場所、テレビのリンク" },
+    "appearance": { "label": "外観", "desc": "ライト/ダーク、カラー、ナビゲーション、文字サイズ、言語" },
+    "shelves": { "label": "本棚", "desc": "メディアの種類、開始ページ、ホームの行、表示" },
     "hidden": { "label": "非表示", "desc": "非表示にしたライブラリ、シリーズ、著者、作品" },
-    "recap": { "label": "統計", "desc": "あなたの振り返りと再生した作品" },
-    "activity": { "label": "アクティビティ", "desc": "統計とサインイン履歴" },
+    "recap": { "label": "統計", "desc": "再生した作品のグラフと、年間の振り返り" },
+    "activity": { "label": "サインインと履歴", "desc": "最近のサインインと開いた作品" },
     "apps": { "label": "アプリと API キー", "desc": "Mihon、KOReader、OPDS、スクリプト" },
     "sync": { "label": "同期と履歴", "desc": "Kobo、Hardcover、Goodreads、年間目標" }
   },
   "layout": {
     "backTo": "{title}に戻る",
-    "backToShelves": "本棚に戻る",
     "sections": "{title}のセクション"
   },
   "saveStatus": {
@@ -175,7 +175,7 @@
     "unhideFailed": "タイトルを再表示できませんでした"
   },
   "activity": {
-    "title": "アクティビティ",
+    "title": "サインインと履歴",
     "description": "読んだもの、観たもの、聴いたもの、そして最近のサインインです。",
     "recent": "最近のアクティビティ",
     "tiles": {

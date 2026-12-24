@@ -9,7 +9,7 @@ do. Everything is JSON under `/api`.
 | --- | --- | --- |
 | API key | `X-API-Key: plinthio_…` | Scripts, dashboards, Home Assistant |
 | API key over HTTP Basic | `Authorization: Basic base64(username:key)` | Apps that only do username/password: OPDS readers, Mihon |
-| Session token | `POST /api/auth/login` → `{ token }` (or, with two-factor on, `{ twoFactorRequired, challenge }` and then `POST /api/auth/login/2fa` with `{ challenge, code }` or `{ challenge, recoveryCode }`), then `Authorization: Bearer <token>` | The web app. Lasts 7 days, renewed by `POST /api/auth/refresh` (a session token only: an API key can't be exchanged for one) |
+| Session token | `POST /api/auth/login` → `{ token }` (or, with two-factor on, `{ twoFactorRequired, challenge }` and then `POST /api/auth/login/2fa` with `{ challenge, code }` or `{ challenge, recoveryCode }`), then `Authorization: Bearer <token>` | The web app. Lasts 7 days, renewed by `POST /api/auth/refresh` (a session token only: an API key can't be exchanged for one). Each sign-in is a device of its own, listed by `GET /api/auth/sessions` and signed out on its own |
 | Media token | `POST /api/auth/media-token` → `{ mediaToken }`, then `?token=<mediaToken>` | URLs that can't carry headers (`<img>`, `<video>`). Only accepted on `/api/media/*`, valid 24 h |
 | Komga session cookie | Set by `/api/v1` and `/api/v2` after a key sign-in | Mihon's tracker. Only honoured on those paths |
 | kosync headers | `x-auth-user: <username>`, `x-auth-key: md5(key)` | KOReader. Only on `/api/kosync` |
@@ -69,12 +69,16 @@ response respects hidden titles, missing files, content limits and Kids Mode for
 | `POST /auth/login` · `GET /auth/me` · `POST /auth/refresh` | public / V | Sign in, who am I, renew. From outside the home network every refused sign-in is P107, whatever the reason |
 | `POST /auth/media-token` | V | Media token for URLs |
 | `POST /auth/sign-out-everywhere` | V (session only, not API keys) | Revoke every token for your account and delete its API keys. Returns `apiKeysRevoked` |
+| `GET /auth/sessions` | V (session only, not API keys) | Your signed-in devices, most recently used first: `{ sessions: [{ id, name, description, client, network, ip, via, createdAt, lastSeenAt, current }], currentIsLegacy }`. Each sign-in is its own session, and its session and media tokens carry the session's id as `sid`. `description` is worked out from the device's user agent (`Safari on iPhone`, `Plinthio for Google TV`); `client` is `browser`, `ios-app`, `tv-app`, `android-app`, `desktop-app`, `server-app` or `other`; `network` is `home`, `tailscale` or `outside` as of its last use; `via` is how it signed in (`password`, `two-factor`, `code`, `setup`, or `null` for a sign-in from before devices were listed). `current` marks the device asking. `currentIsLegacy` is `true` when the asking token is from before devices were listed: it gets a session when it's renewed with `POST /auth/refresh` (renewing the same old token again gives the same session, and signing that session out ends the old token too). Last use is noted at most every five minutes. A session idle for longer than a token lasts (plus a day) drops off the list |
+| `PATCH /auth/sessions/:id` | V (session only, not API keys) | Name one of your devices: `{ name }`, up to 40 characters; `null` or an empty name clears it (a device signed in with a code starts with the name it gave). Returns `{ session }`. P001 for a name that's too long, P002 for a device that isn't yours |
+| `DELETE /auth/sessions/:id` | V (session only, not API keys) | Sign one of your devices out: its tokens, media tokens included, stop working at once with the same P101 a signed-out token gets. Signing out the device asking is allowed (the app then signs out). Returns `{ ok: true }`; P002 for a device that isn't yours |
+| `POST /auth/sessions/sign-out-others` | V (session only, not API keys) | Sign out every device but this one. Returns `{ count }`. API keys are untouched |
 | `POST /auth/login/2fa` | public | Second step of a two-factor sign-in: `{ challenge, code }` or `{ challenge, recoveryCode }`. Five tries per challenge (P111, then P113); ten wrong codes for one account hold it (P108) |
 | `POST /auth/device/start` · `/device/poll` | public | Sign a TV in with a code instead of a password. A server that can do this says `deviceSignIn: true` in `GET /health`, so an app knows before offering it. `start` takes `{ deviceName? }` and returns `code` (eight characters, to show on screen), `deviceToken` (the device's own secret), `expiresIn` and `interval` (seconds) and `verifyPath` (the web app's page for entering the code). The device then sends `{ deviceToken }` to `poll` every `interval` seconds: `{ status: "pending" }` while it waits, `{ status: "denied" }` if it was refused, and once approved `{ status: "approved", token, mediaToken, user }`, an ordinary session, given once. P114 when the code has expired or been used. A device outside the home is held to the same rules as a sign-in from there (P109, P110, P112) |
 | `POST /auth/device/lookup` · `/device/approve` · `/device/deny` | V (session only, not API keys) | Answer a code from the account it should sign in. All take `{ code }`. `lookup` returns `deviceName`, `where` (`home`, `tailscale` or `outside`) and `expiresIn` without answering it. A wrong or expired code is P114; ten wrong codes hold code entry for that account (P108) |
 | `GET /auth/access` | public | Whether this device is home, Tailscale or outside, and whether it may sign in from there |
 | `GET /auth/2fa` · `POST /auth/2fa/setup` · `/2fa/enable` · `/2fa/disable` · `/2fa/recovery-codes` | V (session only, not API keys) | Two-factor for your own account: status, start with `{ password }` (returns the `otpauth://` link and key; P107 for a wrong password), confirm with `{ code }` (this signs out every other session and returns a fresh `token` and `mediaToken` for this one), turn off or make new backup codes with `{ password, code }` (or `recoveryCode`) |
-| `PATCH /users/preferences` | V | Your preferences (merged, not replaced; any keys, up to 64 KB in all). `hiddenLibraries` (library ids) and `hideKids` (true/false) hide whole libraries and kids content from you (also listed by `GET /hidden`) |
+| `PATCH /users/preferences` | V | Your preferences (merged, not replaced; any keys, up to 64 KB in all). `hiddenLibraries` (library ids) and `hideKids` (true/false) hide whole libraries and kids content from you (also listed by `GET /hidden`). `navigation` is your side bar and top bar layout, sent whole: `{ order, hidden, collapsed, topbar: { hidden } }` (see `GET /nav`); unknown ids are dropped, a wrong shape is a 400, `null` clears it. `layoutMode` (`topnav`, `sidebar`), `pageWidth` (`full`, `contained`) and `shelfCardStyle` (`poster`, `title`, `detailed`, `list`) must be one of those values; `accentTheme` and `pauseScreen` take any short id; `null` clears any of them |
 | `PATCH /users/password` | V (session only, not API keys) | `{ currentPassword, newPassword, revokeApiKeys? }`. Signs out every session. API keys are kept unless `revokeApiKeys` is `true`; the answer has `apiKeys` (how many remain) and `apiKeysRevoked`. A wrong current password is P107 |
 | `POST /users/avatar` · `DELETE /users/avatar` · `GET /users/:id/avatar` | V | Profile picture. Reading one needs no sign-in (an `<img>` can't send one), but a home-only server refuses it from outside |
 | `GET /keys` · `POST /keys` · `DELETE /keys/:id` | V (session only, not API keys) | Your API keys. Making one takes `{ name, password }` (your account password; P107 if it's wrong or missing) and returns the key once |
@@ -83,15 +87,17 @@ response respects hidden titles, missing files, content limits and Kids Mode for
 
 | Route | Who | |
 | --- | --- | --- |
+| `GET /nav` (`?fresh=1` skips the short cache) | V | What the side bar shows, for you. `libraries: [{ id, name, type, mediaType, count }]` (libraries you've hidden left out; `count` is what the shelf shows: a series once, a title outside one on its own; visible titles only), `mediaTypes: { <mediaType>: count }` counted the same way, `lists: [{ id, name, type, category, count }]` (your own; `type` is `readlist`, `smart` or `collection`; `count` is visible titles plus titles not on the server). A smart list's `count` is `null` until it has been counted in the background; `pendingCounts: true` means asking again shortly gives fresher ones. Also `navigation: { order, hidden, collapsed, topbar: { hidden }, source }` (the layout in effect: `source` is `user`, `admin` or `default`), `defaults: { order, hidden, topbar }` (the admin's, else the built-in) and `userCanChange` (false: the admin's layout is used and a personal one is ignored; `collapsed` stays personal). Section ids: `browse`, `libraries`, `lists`, `collections`, `you`. Top bar tab ids: `all`, the media types, `lists`, `live`. Counts are cached per person for 30 seconds |
+| `GET /nav/defaults` · `PUT /nav/defaults` `{ order, hidden, topbar: { hidden }, userCanChange }` | A | Everyone's default navigation layout, and whether people may change their own. Unknown ids are dropped, the order is completed with any missing sections, a wrong shape is P001. Returns `{ defaults }` |
 | `GET /libraries` | V | Libraries with item counts. A Kids Mode or content-limited account gets only the libraries it can see something in, counted by what it can see |
 | `POST /libraries` · `DELETE /libraries/:id` · `POST /libraries/:id/scan` · `GET /libraries/browse` | A | Manage libraries and scans |
 | `PATCH /libraries/:id` `{ kidsAllowed, ignoreMissingMetadata }` | E | Kids Mode for a whole library; stop flagging its missing posters and details |
-| `GET /items` | V | Visible titles. Filters: `libraryId`, `mediaType`, `author`, `series`, `search`, `progress` (`unread`, `in_progress`, `finished`, `skipped`), `genre`, `addedWithinDays`, `sort`, `limit`, `offset` |
-| `GET /items/:id` · `/items/:id/extras` · `/credits` · `/collection` · `/chapters` | V | One title, its extras, TMDB credits and facts, its collection, audiobook or video chapters. A title gives `companion` (its linked edition's id and type) and `custom_fields` (Calibre columns); chapters give `source` (`file`, `manual`, `audible`) |
+| `GET /items` | V | Visible titles. Filters: `libraryId`, `mediaType`, `author`, `series`, `search`, `searchIn` (`all` by default: title, author, series, description, genres, themes, cast and artists, publisher, ISBN; or just `title`, `author` (author, narrators and artists) or `series`), `progress` (`unread`, `in_progress`, `finished`, `skipped`), `genre`, `addedWithinDays`, `sort` (`title` A to Z ignoring case, `added` newest first, `release` newest first, `recent` last opened first; titles with no date or progress come last), `order` (`asc` or `desc`, flips the sort), `limit`, `offset`. Each title includes `release_date` |
+| `GET /items/:id` · `/items/:id/extras` · `/credits` · `/collection` · `/chapters` | V | One title, its extras, TMDB credits and facts, its collection, audiobook or video chapters. A title gives `companion` (its linked edition's id and type), `custom_fields` (Calibre columns), `locked_fields` and `metadata_updated_at` (see [Editing metadata](#editing-metadata)); chapters give `source` (`file`, `manual`, `audible`) |
 | `GET /items/:id/companion` · `POST /items/:id/companion/handoff` `{ percent? }` | V | The linked ebook or audiobook, with the mapped position; carry your place to it |
 | `PUT /items/:id/companion` `{ itemId }` · `DELETE /items/:id/companion` · `POST /items/companions/match` | E | Link, unlink, link every matching pair. P510 when either is already linked |
 | `PUT /items/:id/chapters` `{ chapters: [{ title, start }] }` · `DELETE /items/:id/chapters` · `POST /items/:id/chapters/audible` `{ asin?, region?, offset?, preview? }` | E | Fix an audiobook's chapters. Without an ASIN, Audible matches to pick from. P405 when none are found |
-| `GET /items/series` · `/items/series/:name?library=&type=` | V | Series list and one series (volumes, counts, next volume) |
+| `GET /items/series` · `/items/series/:name?library=&type=` | V | Series list and one series (volumes, counts, next volume). A series also gives `age_rating` and `language` when every entry has the same one (otherwise `null`), `lockedFields` (fields locked on any entry) and `metadata_updated_at` (the newest of its entries') |
 | `POST /items/series/:name/mark-read` · `/mark-unread` | V | Whole series |
 | `GET /items/genres` · `/items/authors` · `/items/folders` | V | Filter data and disk folders |
 | `POST /items/:id/hide` · `/unhide` (`{ global: true }` for admins) | V / A | Hide for yourself, or for everyone |
@@ -170,14 +176,58 @@ response respects hidden titles, missing files, content limits and Kids Mode for
 | --- | --- | --- |
 | `GET /metadata/search?mediaType=&query=&year=&language=` | V (not Kids Mode) | Search providers; 30 a minute per account unless you're an editor. Results a provider marks as adult are never returned to a content-limited account. For books, `language` picks Open Library's edition, and `notices` lists a provider that didn't answer and why (`quota`, `rejected`, `unreachable`) |
 | `GET /metadata/details?source=&externalId=&isbn=&region=` | V | The rest of one search result: Open Library's description, Audnexus's ISBN and genres for Audible, a Comic Vine series' creators |
-| `POST /metadata/apply/:itemId` · `/metadata/cover/:itemId` · `/metadata/series-cover` | E | Apply a match, upload covers |
-| `GET /metadata/admin/items` · `POST /metadata/admin/match-single/:itemId` · `/batch-match` · `/batch-clean-titles` · `/ignore-missing` `{ itemIds, ignored }` | E | Bulk tools |
+| `POST /metadata/apply/:itemId` · `/metadata/apply-series` | E | Save edited fields or a chosen match, for one title or every entry of a series. See [Editing metadata](#editing-metadata) |
+| `POST /metadata/cover/:itemId` · `/metadata/series-cover` | E | Upload a cover (multipart field `cover`), for one title (the answer includes the updated `item`) or every entry of a series (`series`, `libraryId`, `mediaType`). Uploaded art is marked `cover_source: "upload"` and its `cover` is locked |
+| `GET /metadata/admin/items?sort=title\|added\|edited` · `POST /metadata/admin/match-single/:itemId` · `/batch-match` · `/batch-clean-titles` · `/ignore-missing` `{ itemIds, ignored }` | E | Bulk tools. The list echoes the `sort` it used (`title` by default). Matching and title cleanup skip locked fields and never replace an uploaded or locked cover, even with `overwriteCover` |
+
+#### Editing metadata
+
+`POST /metadata/apply/:itemId` takes any of `title`, `author`, `artists`, `series`, `volume`,
+`description`, `releaseDate`, `genres`, `themes`, `publisher`, `status`, `ageRating`, `isbn`,
+`language` and `coverUrl` (a cover from a provider search result). Only the fields sent are
+written; send `null` or `""` to clear one. `POST /metadata/apply-series` takes `applyToIds`
+(the entries to change, at most 5000) and the same fields except `title`, `volume` and `isbn`.
+A manga volume is renamed "<series>, Vol. N" only when `series` changes. A new `series` sent
+with exactly the entries `GET /items/series/:name` lists renames the whole series: its extras,
+entries hidden from the editor, series settings, Kids Mode allowance and hide rules follow. Sent
+with only some entries, it renames just those. Every value is checked first:
+one bad value (an unknown `ageRating`, a malformed `language`) refuses the whole request and
+writes nothing.
+
+**Locks.** Every field a save writes is locked for that title: scans, auto-match, title
+cleanup and TMDB collections leave it as it is, so a hand edit isn't undone when a file is
+upgraded or retagged. A cover picked with `coverUrl` or uploaded is locked the same way.
+`locks: { "<field>": true | false }` locks or unlocks fields explicitly (the request names
+above, e.g. `releaseDate`, plus `cover`); `false` wins over a field sent in the same request,
+and a request may carry only `locks`. Titles list their locks as `locked_fields`, an array of
+`title`, `author`, `artists`, `series`, `volume`, `description`, `release_date`, `genres`,
+`themes`, `publisher`, `status`, `age_rating`, `language`, `isbn` and `cover`. A person saving
+a locked field can still change it. Unlocking `cover` also clears the `upload` mark, so scans
+and matches may replace that art again.
+
+**Conflicts.** Send `expectedUpdatedAt` with the `metadata_updated_at` the editor loaded (from
+`GET /items/:id`, or the series' for `apply-series`). If the title was changed since, by
+another person, device or a scan, nothing is written and the answer is HTTP 409 with P407 and
+the current values: `item` for one title, `metadata_updated_at` for a series. Reload and try
+again. `metadata_updated_at` only moves when a title's details or artwork change, unlike
+`updated_at`, which chapter edits and conversions move too. Without `expectedUpdatedAt` the
+last save wins, as before.
+
+**Covers that fail.** When `coverUrl` can't be downloaded, the other fields are still saved
+and the answer carries `coverError` (a message to show) next to `item`. `apply-series`
+answers `{ updatedCount, coverErrors }`, the number of entries whose cover couldn't be saved.
+
+```bash
+curl -X POST -H "X-API-Key: $KEY" -H 'content-type: application/json' \
+  -d '{"description":"Fixed by hand.","locks":{"title":true},"expectedUpdatedAt":"2026-12-23 10:15:02.481"}' \
+  http://plinthio:8088/api/metadata/apply/<itemId>
+```
 
 ### Server
 
 | Route | Who | |
 | --- | --- | --- |
-| `GET /customization` · `PATCH` | public / A | Branding, theme, layout, ratings display, collections, parties, pause screen, opening sequence switches, and `subtitles: { on, language }` (whether subtitles start on, and in which language: `auto` for each person's own, or an ISO 639-1 code). A person's own choice is `preferences.subtitles = { mode: "on" \| "off", language }` |
+| `GET /customization` · `PATCH` | public / A | Branding, theme, layout, ratings display, collections, parties, pause screen, opening sequence switches, and `subtitles: { on, language }` (whether subtitles start on, and in which language: `auto` for each person's own, or an ISO 639-1 code). A person's own choice is `preferences.subtitles = { mode: "on" \| "off", language }`. `cardStyle` (`poster`, `title`, `detailed`, `list`; `detailed` by default) is the shelf card style for everyone, and `userCustomization.cardStyle` says whether people may pick their own (`preferences.shelfCardStyle`) |
 | `POST /customization/intro` · `DELETE` | A | Upload (multipart field `intro`) or remove the opening sequence clip |
 | `GET /media/intro` | V | The opening sequence clip (range requests; `?v=` is the upload version) |
 | `GET /settings/filters` · `PATCH` | V / A | Which shelf views are offered |
@@ -190,6 +240,7 @@ response respects hidden titles, missing files, content limits and Kids Mode for
 | `GET /admin/logs` · `DELETE` | A | Server log |
 | `GET /users` · `POST /users` · `PATCH /users/:id` · `/:id/role` · `/:id/password` · `/:id/extend` · `DELETE /users/:id` | A | Accounts. `PATCH` takes `remoteAccess` (may use Plinthio away from home). `/:id/password` needs a signed-in session (not an API key) and refuses your own account |
 | `POST /users/:id/two-factor/reset` | A | Turn off someone's two-factor and sign them out. Needs a signed-in session (not an API key) and refuses your own account |
+| `GET /users/:id/sessions` · `DELETE /users/:id/sessions/:sid` | A | Someone's signed-in devices, in the same shape as `GET /auth/sessions` (`current` is only ever set on your own), and signing one of them out (`{ ok: true }`, P002 when it isn't theirs). Needs a signed-in session (not an API key). Signing someone's device out is recorded in Admin → Logs |
 | `GET /admin/network` · `PATCH` | A | Away-from-home settings (`remoteAccess`, `tailscaleIsHome`, `require2faOutside`), where this device connects from, proxy warning, recent outside sign-ins |
 | `GET /system/update` | A | Update check status |
 | `GET /health` · `GET /errors` | public | Health check (with version) and the error catalog |

@@ -188,7 +188,7 @@
 
         <section class="flex flex-col gap-2">
           <h3 class="reader-label">{{ $t('reader.display.font') }}</h3>
-          <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
+          <div class="flex flex-wrap gap-1.5">
             <button
               v-for="f in FONT_OPTIONS"
               :key="f.id"
@@ -216,19 +216,19 @@
         <section class="grid grid-cols-1 gap-4">
           <div class="flex flex-col gap-2">
             <h3 class="reader-label">{{ $t('reader.display.lineSpacing') }}</h3>
-            <div class="grid grid-cols-3 gap-1.5">
+            <div class="flex flex-wrap gap-1.5">
               <button v-for="o in LINE_HEIGHT_OPTIONS" :key="o.id" type="button" @click="prefs.lineHeight = o.id" :aria-pressed="String(prefs.lineHeight === o.id)" :class="['reader-choice', prefs.lineHeight === o.id ? 'reader-choice-on' : '']">{{ o.label }}</button>
             </div>
           </div>
           <div class="flex flex-col gap-2">
             <h3 class="reader-label">{{ $t('reader.display.margins') }}</h3>
-            <div class="grid grid-cols-3 gap-1.5">
+            <div class="flex flex-wrap gap-1.5">
               <button v-for="o in MARGIN_OPTIONS" :key="o.id" type="button" @click="prefs.margins = o.id" :aria-pressed="String(prefs.margins === o.id)" :class="['reader-choice', prefs.margins === o.id ? 'reader-choice-on' : '']">{{ o.label }}</button>
             </div>
           </div>
           <div class="flex flex-col gap-2">
             <h3 class="reader-label">{{ $t('reader.display.alignment') }}</h3>
-            <div class="grid grid-cols-3 gap-1.5">
+            <div class="flex flex-wrap gap-1.5">
               <button v-for="o in ALIGN_OPTIONS" :key="o.id" type="button" @click="prefs.align = o.id" :aria-pressed="String(prefs.align === o.id)" :class="['reader-choice', prefs.align === o.id ? 'reader-choice-on' : '']">{{ o.label }}</button>
             </div>
           </div>
@@ -236,7 +236,7 @@
 
         <section class="flex flex-col gap-2">
           <h3 class="reader-label">{{ $t('reader.display.layout') }}</h3>
-          <div class="grid grid-cols-2 gap-1.5">
+          <div class="flex flex-wrap gap-1.5">
             <button type="button" @click="prefs.layout = 'paged'" :aria-pressed="String(prefs.layout === 'paged')" :class="['reader-choice flex items-center justify-center gap-1.5', prefs.layout === 'paged' ? 'reader-choice-on' : '']">
               <BookOpen class="w-4 h-4" /> {{ $t('reader.display.pages') }}
             </button>
@@ -244,7 +244,7 @@
               <ScrollText class="w-4 h-4" /> {{ $t('reader.display.scroll') }}
             </button>
           </div>
-          <div v-if="prefs.layout === 'paged'" class="grid grid-cols-2 gap-1.5">
+          <div v-if="prefs.layout === 'paged'" class="flex flex-wrap gap-1.5">
             <button type="button" @click="prefs.columns = 'auto'" :aria-pressed="String(prefs.columns === 'auto')" :class="['reader-choice flex items-center justify-center gap-1.5', prefs.columns === 'auto' ? 'reader-choice-on' : '']">
               <Columns2 class="w-4 h-4" /> {{ $t('reader.display.twoOnWide') }}
             </button>
@@ -256,7 +256,7 @@
 
         <section class="flex flex-col gap-2">
           <h3 class="reader-label">{{ $t('reader.display.cornerShows') }}</h3>
-          <div class="grid grid-cols-2 gap-1.5">
+          <div class="flex flex-wrap gap-1.5">
             <button v-for="o in PROGRESS_OPTIONS" :key="o.id" type="button" @click="prefs.progress = o.id" :aria-pressed="String(prefs.progress === o.id)" :class="['reader-choice', prefs.progress === o.id ? 'reader-choice-on' : '']">{{ o.label }}</button>
           </div>
         </section>
@@ -450,7 +450,8 @@ import { useDialogStore } from '../stores/dialog';
 import { useViewSession } from '../composables/useViewSession';
 import RatingBar from './RatingBar.vue';
 import ReaderPanel from './ReaderPanel.vue';
-import { t, d } from '../i18n';
+import { t } from '../i18n';
+import { formatDate } from '../utils/settingsFormat';
 import {
   EBOOK_DEFAULTS, FONT_SIZE_MIN, FONT_SIZE_MAX, THEME_OPTIONS, FONT_OPTIONS,
   LINE_HEIGHT_OPTIONS, MARGINS, MARGIN_OPTIONS, ALIGN_OPTIONS, PROGRESS_OPTIONS, HIGHLIGHT_COLORS,
@@ -855,12 +856,6 @@ async function goToCfi(cfi) {
   if (!rendition || !cfi) return;
   await rendition.display(cfi);
   closePanelOnPhone();
-}
-
-function formatDate(value) {
-  if (!value) return '';
-  const date = new Date(String(value).includes('T') ? value : `${String(value).replace(' ', 'T')}Z`);
-  return d(date, { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
 // ─── Bookmarks ───────────────────────────────────────────────────────────────
@@ -1269,8 +1264,9 @@ onUnmounted(() => {
 .reader-label {
   @apply text-xs font-medium text-muted-foreground uppercase tracking-wide;
 }
+/* Options share a row equally and wrap to a new row rather than clip a label. */
 .reader-choice {
-  @apply h-10 px-2 rounded-lg border border-border text-xs text-foreground hover:border-muted-foreground transition truncate;
+  @apply flex-1 h-10 px-2 rounded-lg border border-border text-xs text-foreground hover:border-muted-foreground transition whitespace-nowrap;
 }
 .reader-choice-on {
   @apply bg-foreground text-background border-foreground font-semibold;

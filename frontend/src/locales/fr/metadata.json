@@ -3,17 +3,12 @@
     "title": "Titre",
     "author": "Auteur",
     "authors": "Auteur(s)",
-    "director": "Réalisateur",
     "directors": "Réalisateur(s)",
     "artists": "Artiste(s)",
-    "artistsShort": "Artistes",
     "narrators": "Narrateur(s)",
-    "narratorsShort": "Narrateurs",
-    "cast": "Distribution",
     "castActors": "Distribution / Acteurs",
     "series": "Série",
     "releaseDate": "Date de sortie",
-    "date": "Date",
     "ageRating": "Classification",
     "status": "Statut",
     "publisher": "Éditeur",
@@ -23,8 +18,7 @@
     "cover": "Couverture",
     "isbn": "ISBN",
     "language": "Langue",
-    "seriesNumber": "Numéro dans la série",
-    "seriesNumberShort": "N°"
+    "seriesNumber": "Numéro dans la série"
   },
   "ageRatings": {
     "everyone": "Tout public",
@@ -33,32 +27,16 @@
     "explicit": "Explicite"
   },
   "edit": {
-    "title": "Modifier les métadonnées",
-    "appliesToAll": {
-      "one": "S'applique à tous les volumes ({count})",
-      "other": "S'applique aux {count} volumes"
-    },
-    "coverPreview": "Aperçu de la couverture",
-    "replaceCover": "Remplacer la couverture",
-    "coverSaving": "Enregistrement",
-    "setForSeries": "Pour la série",
-    "replace": "Remplacer",
     "unknownAuthor": "Auteur inconnu",
-    "commaSeparated": "Séparés par des virgules",
-    "commaSeparatedActors": "Acteurs, séparés par des virgules",
     "seriesName": "Nom de la série",
-    "releaseDateExample": "par ex. 2019 ou 2019-06-26",
+    "releaseDateExample": "p. ex. 2019 ou 2019-06-26",
     "sameAsSeries": "Comme la série",
     "unrated": "Non classé",
-    "statusExample": "par ex. En cours, Terminé",
     "descriptionPlaceholder": "Synopsis / description",
-    "saving": "Enregistrement…",
-    "searchToFill": "Chercher sur {provider} pour compléter les infos manquantes",
     "externalSources": "des sources externes",
-    "searchPlaceholder": "Rechercher un titre…",
+    "searchPlaceholder": "Rechercher un titre",
     "year": "Année",
-    "yearHint": "Filtrer par année de sortie (par ex. 2002)",
-    "searching": "Recherche…",
+    "yearHint": "Filtrer par année de sortie (p. ex. 2002)",
     "searchingProvider": "Recherche sur {provider}…",
     "noResults": "Aucun résultat. Essayez une autre recherche.",
     "searchedAs": "Recherché sous : {query}",
@@ -66,19 +44,9 @@
     "resultCast": "Avec : {names}",
     "resultArt": "Dessin : {names}",
     "resultNarrators": "Lu par {names}",
-    "useAll": "Tout utiliser",
-    "uploadFailed": "Impossible d'importer cette image.",
-    "searchFailed": "La recherche auprès des fournisseurs de métadonnées a échoué — consultez la console du navigateur pour plus de détails.",
-    "savedTitle": "Métadonnées enregistrées",
-    "savedSeries": {
-      "one": "{count} élément de la série mis à jour.",
-      "other": "Les {count} éléments de la série ont été mis à jour."
-    },
-    "savedOne": "« {title} » mis à jour.",
-    "saveFailed": "Impossible d'enregistrer les métadonnées — consultez la console du navigateur pour plus de détails.",
-    "seriesNumberExample": "ex. 2",
+    "seriesNumberExample": "p. ex. 2",
     "isbnExample": "10 ou 13 chiffres",
-    "languageExample": "ex. en, fr, pt-BR",
+    "languageExample": "p. ex. en, fr, pt-BR",
     "resultIsbn": "ISBN {isbn}",
     "loadingDetails": "Chargement des détails…",
     "notices": {
@@ -92,23 +60,13 @@
   "manager": {
     "title": "Nettoyage des titres et correspondance",
     "description": "Retirez les tags de release des noms de fichiers, et récupérez affiches, résumés, distribution et dates de sortie depuis TMDB.",
-    "stats": {
-      "total": "Total des médias",
-      "totalHint": "Tout le contenu indexé",
-      "dirty": "Titres à nettoyer",
-      "dirtyHint": "Ressemble encore à un nom de fichier",
-      "missingCover": "Illustration manquante",
-      "missingCoverHint": "Aucune affiche ni couverture",
-      "missingMeta": "Résumé / date manquants",
-      "missingMetaHint": "Résumé TMDB à récupérer"
-    },
     "filters": {
       "allLibraries": "Toutes les bibliothèques",
       "allMediaTypes": "Tous les types de médias",
-      "tvShows": "Séries TV",
       "needsCleanup": "À nettoyer",
-      "searchPlaceholder": "Filtrer par titre ou nom de fichier…",
-      "ignored": "Ignorés ({count})"
+      "searchPlaceholder": "Filtrer par titre ou nom de fichier",
+      "ignored": "Ignorés ({count})",
+      "label": "Afficher"
     },
     "batch": {
       "selectAll": "Tout sélectionner ({count})",
@@ -127,7 +85,10 @@
       "ignoreCount": "Ignorer les infos manquantes ({count})",
       "ignoreHint": "Ne plus signaler l'affiche et les détails manquants des titres choisis, pour les vidéos perso et tout ce qui n'a rien à trouver en ligne",
       "unignoreCount": "Signaler à nouveau ({count})",
-      "unignoreHint": "Compter à nouveau l'affiche et les détails manquants des titres choisis"
+      "unignoreHint": "Compter à nouveau l'affiche et les détails manquants des titres choisis",
+      "editCount": "Modifier les détails ({count})",
+      "editHint": "Changer les genres, la classification, la série ou d'autres détails de tous les titres sélectionnés en une fois",
+      "overwritePostersHint": "Laisser Trouver les métadonnées remplacer les affiches issues d'une analyse ou d'une correspondance précédente. Les affiches envoyées ou verrouillées sont toujours gardées."
     },
     "summary": {
       "matched": "{matched} sur {total} trouvés.",
@@ -149,7 +110,9 @@
     "dismiss": "Fermer",
     "list": {
       "analyzing": "Analyse des titres et des métadonnées…",
-      "empty": "Aucun média ne correspond aux filtres sélectionnés."
+      "empty": "Aucun média ne correspond aux filtres sélectionnés.",
+      "loadMore": "Charger plus",
+      "showing": "{shown} sur {total}"
     },
     "badges": {
       "frameTag": "IMAGE",
@@ -162,7 +125,14 @@
       "noSynopsis": "Sans résumé",
       "noDate": "Sans date",
       "ignored": "Ignoré",
-      "ignoredByLibrary": "Ignoré pour toute sa bibliothèque (Administration → Métadonnées → Vidéos perso)"
+      "ignoredByLibrary": "Ignoré pour toute sa bibliothèque (Administration → Métadonnées → Vidéos perso)",
+      "chosen": "Choisie",
+      "chosenHint": "Envoyée ou choisie à la main : les analyses et correspondances gardent cette affiche",
+      "locked": {
+        "one": "{count} verrouillé",
+        "other": "{count} verrouillés"
+      },
+      "lockedHint": "Verrouillés, donc gardés par les analyses et correspondances : {fields}"
     },
     "cleanLabel": "Nettoyé :",
     "actions": {
@@ -211,6 +181,12 @@
       "confirm": "Lancer la recherche",
       "itemFallback": "élément",
       "progress": "Recherche {current} sur {total} : {title}"
+    },
+    "sort": {
+      "label": "Ordre",
+      "title": "Titre",
+      "added": "Ajoutés récemment",
+      "edited": "Modifiés récemment"
     }
   }
 }

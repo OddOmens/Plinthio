@@ -2,9 +2,7 @@
   <div v-if="player.currentItem" class="fixed bottom-0 inset-x-0 z-50 transition-all safe-bottom">
     <div class="mx-auto max-w-4xl px-3 sm:px-6 pb-3">
       <div class="bg-card/95 backdrop-blur-xl border border-border shadow-2xl rounded-2xl p-3 flex flex-col gap-2 transition-colors">
-        <!-- Top Track Info & Controls Row -->
         <div class="flex items-center justify-between gap-3">
-          <!-- Cover and title (opens Now Playing) -->
           <div @click="showNowPlaying = true" class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer group" :title="$t('player.audio.openNowPlaying')">
             <div class="w-11 h-11 rounded-lg overflow-hidden bg-muted flex-shrink-0 border border-border group-hover:ring-2 ring-primary/40 transition">
               <img :src="coverUrl" :alt="$t('player.coverOf', { title: player.currentItem.title })" class="w-full h-full object-cover" />
@@ -19,7 +17,6 @@
             </div>
           </div>
 
-          <!-- Center Controls -->
           <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
             <button :aria-label="$t('player.audio.skipBack', { count: 15 })"
               @click="player.skip(-15)"
@@ -46,7 +43,6 @@
             </button>
           </div>
 
-          <!-- Mobile Close Button -->
           <button :aria-label="$t('player.audio.closePlayer')"
             @click="player.stop()"
             class="sm:hidden p-2 text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition active:scale-95 flex-shrink-0"
@@ -55,7 +51,6 @@
             <X class="w-4 h-4" />
           </button>
 
-          <!-- Right Controls: Speed, Sleep, Expand, Close -->
           <div class="hidden sm:flex items-center gap-1.5 flex-shrink-0">
             <button :aria-label="$t('player.audio.fullscreen')"
               @click="showNowPlaying = true"
@@ -99,10 +94,9 @@
           </div>
         </div>
 
-        <!-- Scrubber Bar & Timestamps -->
         <div class="flex items-center gap-2 px-1">
           <span class="text-[11px] text-muted-foreground tabular-nums font-mono w-10 text-right">
-            {{ formatTime(player.currentTime) }}
+            {{ formatClock(player.currentTime) }}
           </span>
           <div class="relative flex-1 flex items-center h-4 cursor-pointer">
             <input
@@ -116,13 +110,12 @@
             />
           </div>
           <span class="text-[11px] text-muted-foreground tabular-nums font-mono w-10">
-            {{ formatTime(player.duration) }}
+            {{ formatClock(player.duration) }}
           </span>
         </div>
       </div>
     </div>
 
-    <!-- Full-screen Now Playing -->
     <NowPlayingModal
       :isOpen="showNowPlaying"
       @close="showNowPlaying = false"
@@ -136,6 +129,7 @@ import { usePlayerStore, PLAYBACK_SPEEDS } from '../stores/player';
 import NowPlayingModal from './NowPlayingModal.vue';
 import { Play, Pause, RotateCcw, RotateCw, Moon, X, Maximize2 } from '@lucide/vue';
 import { coverUrl as buildCoverUrl } from '../utils/cover';
+import { formatClock } from '../utils/time';
 import { t, n } from '../i18n';
 
 const player = usePlayerStore();
@@ -148,17 +142,6 @@ const coverUrl = computed(() => {
 
 function onSeek(e) {
   player.seek(parseFloat(e.target.value));
-}
-
-function formatTime(seconds) {
-  if (!seconds || isNaN(seconds)) return '0:00';
-  const h = Math.floor(seconds / 3600);
-  const m = Math.floor((seconds % 3600) / 60);
-  const s = Math.floor(seconds % 60);
-  if (h > 0) {
-    return `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
-  }
-  return `${m}:${s.toString().padStart(2, '0')}`;
 }
 
 function cycleSpeed() {

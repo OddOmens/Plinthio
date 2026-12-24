@@ -1,0 +1,38 @@
+{
+  "sections": {
+    "browse": "Przeglądaj",
+    "libraries": "Biblioteki",
+    "lists": "Listy",
+    "collections": "Kolekcje",
+    "you": "Ty"
+  },
+  "sidebarLabel": "Nawigacja biblioteki",
+  "topbarLabel": "Rodzaje mediów",
+  "menu": "Menu",
+  "more": "Więcej",
+  "counting": "Liczenie",
+  "settings": {
+    "title": "Pasek boczny i górny",
+    "desc": "Wybierz, co i w jakiej kolejności pokazuje pasek boczny oraz które karty zostają na górnym pasku.",
+    "adminDesc": "Nawigacja, od której wszyscy zaczynają. Każdy może ustawić własną, chyba że to wyłączysz.",
+    "sectionsTitle": "Sekcje paska bocznego",
+    "sectionsDesc": "W tej kolejności na pasku bocznym i w menu na telefonie. Puste sekcje się nie pojawiają.",
+    "topbarTitle": "Karty górnego paska",
+    "topbarDesc": "Karty, które się nie mieszczą, trafiają do „Więcej”.",
+    "moveUp": "Przesuń w górę: {section}",
+    "moveDown": "Przesuń w dół: {section}",
+    "lockedTitle": "Ustawione przez administratora",
+    "locked": "Administrator wybrał nawigację dla wszystkich na tym serwerze.",
+    "userCanChange": "Każdy może to zmienić",
+    "userCanChangeDesc": "Gdy wyłączone, wszyscy mają ten układ. Ich własne wybory zostają zapisane na czas, gdy znów będzie włączone.",
+    "reset": "Użyj domyślnej",
+    "loadError": "Nie udało się wczytać ustawień nawigacji.",
+    "sectionDescs": {
+      "browse": "Rodzaje mediów, Listy i TV na żywo",
+      "libraries": "Każda biblioteka z liczbą tytułów",
+      "lists": "Twoje listy i inteligentne listy",
+      "collections": "Twoje własne foldery na półce",
+      "you": "Pobrane, Prośby, Statystyki i Podsumowanie"
+    }
+  }
+}

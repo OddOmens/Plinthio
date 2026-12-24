@@ -46,9 +46,16 @@
     "customFolders": "カスタムフォルダ",
     "customFoldersShort": "カスタム"
   },
+  "group": {
+    "label": "グループ化"
+  },
+  "search": {
+    "label": "この棚を検索",
+    "placeholder": "タイトル、著者、シリーズを検索",
+    "clear": "検索をクリア"
+  },
   "filters": {
     "progress": "進捗",
-    "status": "状態",
     "notStarted": "未開始",
     "inProgress": "進行中",
     "finished": "完了",
@@ -58,19 +65,43 @@
     "thisWeek": "今週",
     "thisMonth": "今月",
     "last3Months": "過去3か月",
-    "clear": "フィルタをクリア"
+    "clear": "フィルタをクリア",
+    "title": "フィルタ",
+    "any": "すべて",
+    "clearAll": "すべてクリア",
+    "done": "完了"
   },
   "sort": {
     "label": "並び順",
-    "title": "A–Z",
-    "added": "新着順",
+    "title": "タイトル",
+    "added": "追加日",
     "recent": "最近開いた順",
-    "release": "公開日"
+    "release": "公開日",
+    "ascending": "昇順",
+    "descending": "降順"
   },
   "collections": {
     "label": "映画コレクション",
     "grouped": "コレクション",
     "all": "すべての映画"
+  },
+  "view": {
+    "label": "表示オプション",
+    "cardStyle": "カードのスタイル",
+    "posterSize": "ポスターのサイズ",
+    "thisDevice": "ポスターのサイズはこのデバイスにのみ保存されます。",
+    "lockedHint": "カードのスタイルは管理者が全員分を設定しています。",
+    "styles": {
+      "poster": "ポスター",
+      "title": "タイトル",
+      "detailed": "詳細",
+      "list": "リスト"
+    },
+    "sizes": {
+      "compact": "コンパクト",
+      "default": "標準",
+      "large": "大"
+    }
   },
   "empty": {
     "title": "メディアが見つかりません",
@@ -122,7 +153,7 @@
     "removeDownload": "ダウンロードを削除",
     "cancelDownload": "ダウンロードを中止",
     "downloadOffline": "オフライン用にダウンロード",
-    "editMetadata": "メタデータを編集…",
+    "editMetadata": "詳細を編集…",
     "hide": "棚から非表示",
     "pages": {
       "other": "{count}ページ"
@@ -151,5 +182,11 @@
     },
     "confirm": "非表示にする",
     "failed": "非表示にできませんでした。もう一度お試しください。"
+  },
+  "scope": {
+    "library": "ライブラリ",
+    "collection": "コレクション",
+    "remove": "{name} だけの表示をやめる",
+    "collectionMissing": "このコレクションはもう存在しないか、表示できるものがありません。"
   }
 }

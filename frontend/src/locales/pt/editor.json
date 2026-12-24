@@ -1,0 +1,151 @@
+{
+  "title": "Editar detalhes",
+  "sections": "Seções",
+  "tabs": {
+    "details": "Detalhes",
+    "people": "Pessoas",
+    "description": "Descrição",
+    "tags": "Etiquetas",
+    "artwork": "Imagens",
+    "identify": "Identificar"
+  },
+  "changed": "Alterado",
+  "loading": "Carregando os detalhes atuais…",
+  "loadFailed": "Não foi possível carregar os detalhes atuais.",
+  "manyHint": "As alterações aqui valem para todos. Um campo que você não mudar mantém o valor próprio de cada um.",
+  "mixed": "Varia: deixe vazio para manter o de cada um",
+  "mixedShort": "Varia",
+  "renameHint": "Ao salvar, a série é renomeada em todos os itens.",
+  "statusPlaceholder": "ex.: Em andamento, Concluída",
+  "statuses": {
+    "ongoing": "Em andamento",
+    "completed": "Concluída",
+    "hiatus": "Em hiato",
+    "cancelled": "Cancelada",
+    "ended": "Encerrada",
+    "returning": "Vai continuar"
+  },
+  "ageRatingHint": "Usada pelo controle parental (Administração → Usuários).",
+  "people": {
+    "commaHint": "Separe os nomes com vírgulas.",
+    "chipHint": "Pressione Enter ou digite uma vírgula depois de cada nome."
+  },
+  "description": {
+    "count": {
+      "one": "{number} caractere",
+      "other": "{number} caracteres"
+    }
+  },
+  "tags": {
+    "hint": "Escolha um gênero que já está na sua biblioteca ou digite um novo.",
+    "addGenre": "Adicionar um gênero",
+    "addTheme": "Adicionar um tema",
+    "remove": "Remover {name}"
+  },
+  "artwork": {
+    "currentPoster": "Pôster atual",
+    "newPoster": "Pôster novo",
+    "newTag": "Novo",
+    "none": "Sem pôster",
+    "staged": "É salvo quando você tocar em Salvar.",
+    "previewFailed": "Esse link não carrega como imagem aqui. Pode funcionar ao salvar, ou tente outro.",
+    "keepCurrent": "Manter o atual",
+    "lockedTitle": "Escolhido à mão",
+    "unlockedTitle": "Não bloqueado",
+    "lockedHint": "Verificações e correspondências automáticas mantêm este pôster.",
+    "unlockedHint": "Uma verificação ou correspondência automática pode substituir este pôster.",
+    "removeLock": "Remover bloqueio",
+    "addLock": "Bloquear",
+    "uploadLabel": "Do seu dispositivo",
+    "upload": "Escolher uma imagem",
+    "uploadHint": "JPEG, PNG ou WebP, até 15 MB. Você também pode soltá-la sobre o pôster.",
+    "uploadHintMany": "Coloca o mesmo pôster em todos. JPEG, PNG ou WebP, até 15 MB.",
+    "linkLabel": "De um link",
+    "useLink": "Usar link",
+    "fromSearch": "De uma busca",
+    "useFrom": "Usar o pôster de {title} de {source}",
+    "searchFirst": "Busque em Identificar para escolher aqui o pôster de um provedor.",
+    "notImage": "Esse arquivo não é uma imagem.",
+    "tooBig": "Essa imagem tem mais de 15 MB.",
+    "badLink": "Digite um link que comece com http:// ou https://.",
+    "failed": "Não foi possível baixar o novo pôster, então o anterior foi mantido. As outras alterações foram salvas.",
+    "someFailed": {
+      "one": "Não foi possível baixar o pôster novo para {count} título, então ele manteve o antigo.",
+      "other": "Não foi possível baixar o pôster novo para {count} títulos, então eles mantiveram o antigo."
+    }
+  },
+  "identify": {
+    "intro": "Busque em {provider} e pegue os detalhes que quiser. Nada é salvo até você tocar em Salvar.",
+    "queryLabel": "Título a buscar",
+    "failed": "A busca não funcionou. Confira Administração → Metadados → Fontes e tente de novo.",
+    "useAll": "Usar tudo",
+    "useMatch": "Usar este resultado",
+    "compareTitle": "Escolha o que pegar de {source}",
+    "nothingNew": "Nada neste resultado é diferente do que já está aqui.",
+    "use": "Usar",
+    "field": "Campo",
+    "current": "Agora",
+    "poster": "Pôster",
+    "empty": "(vazio)",
+    "syncEpisodes": "Atualizar também o título, a sinopse e a data de exibição de cada episódio",
+    "useSelected": "Usar selecionados",
+    "applied": {
+      "one": "{count} campo preenchido. Confira e toque em Salvar.",
+      "other": "{count} campos preenchidos. Confira e toque em Salvar."
+    },
+    "appliedSkipped": {
+      "one": "{count} campo preenchido e {skipped} bloqueados deixados como estavam. Toque em Salvar para manter as alterações.",
+      "other": "{count} campos preenchidos e {skipped} bloqueados deixados como estavam. Toque em Salvar para manter as alterações."
+    }
+  },
+  "lock": {
+    "locked": "Bloqueado: verificações e correspondências automáticas não mexem nisso. Clique para desbloquear.",
+    "unlocked": "Não bloqueado: uma verificação ou correspondência automática pode mudar isso. Clique para bloquear.",
+    "some": "Bloqueado em alguns. Clique para desbloquear em todos.",
+    "pending": "Uma alteração salva fica bloqueada, para que verificações e correspondências a mantenham. Clique para salvar sem bloquear.",
+    "lock": "Bloquear {field}",
+    "unlock": "Desbloquear {field}",
+    "tagLocked": "Bloqueado",
+    "tagPending": "Bloqueia ao salvar",
+    "tagUnlocking": "Desbloqueia ao salvar",
+    "tagSome": "Alguns bloqueados"
+  },
+  "language": {
+    "notSet": "Não definido",
+    "other": "Outro…",
+    "list": "Lista"
+  },
+  "errors": {
+    "titleRequired": "O título não pode ficar vazio.",
+    "number": "Use um número, como 2 ou 2.5.",
+    "isbn": "Um ISBN tem 10 ou 13 dígitos.",
+    "language": "Use um código de idioma como en, fr ou pt-BR.",
+    "date": "Datas ordenam melhor como ano (2019) ou data completa (2019-06-26)."
+  },
+  "conflict": {
+    "message": "Isto foi alterado em outro lugar depois que você abriu, então nada foi salvo.",
+    "reload": "Recarregar",
+    "reloaded": "Recarregado com os detalhes mais recentes. Suas alterações aqui foram mantidas; confira e salve de novo."
+  },
+  "discard": {
+    "title": "Descartar as alterações?",
+    "message": {
+      "one": "Você tem {count} alteração não salva. Fechar sem salvar?",
+      "other": "Você tem {count} alterações não salvas. Fechar sem salvar?"
+    },
+    "confirm": "Descartar",
+    "keep": "Continuar editando"
+  },
+  "editingMany": "Editando {things}",
+  "editingTitles": {
+    "one": "Editando {count} título",
+    "other": "Editando {count} títulos"
+  },
+  "changes": {
+    "one": "{count} alteração",
+    "other": "{count} alterações"
+  },
+  "noChanges": "Sem alterações",
+  "saved": "Salvo",
+  "saveFailed": "Não foi possível salvar."
+}

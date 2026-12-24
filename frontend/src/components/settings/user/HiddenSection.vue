@@ -1,12 +1,11 @@
 <template>
-  <SectionHeader :title="$t('settings.hidden.title')" :description="$t('settings.hidden.description')">
-    <SaveStatus :status="save.status.value" :message="save.message.value" />
-  </SectionHeader>
+  <SectionHeader :title="$t('settings.hidden.title')" :description="$t('settings.hidden.description')" />
 
   <!-- Whole libraries, and kids content. Switched on = showing. The server leaves these
        out of everything for this account (services/visibility.js), so nothing here needs
        a reload. -->
-  <SettingsCard :title="$t('settings.hidden.libraries.title')" :description="$t('settings.hidden.libraries.desc')">
+  <SettingsCard id="hidden-libraries" :title="$t('settings.hidden.libraries.title')" :description="$t('settings.hidden.libraries.desc')">
+    <template #actions><SaveStatus :status="save.status.value" :message="save.message.value" /></template>
     <div class="divide-y divide-border" data-testid="hidden-libraries">
       <ToggleRow
         v-if="!isKidsAccount"
@@ -31,6 +30,7 @@
   <SettingsCard
     v-for="group in ruleGroups"
     :key="group.kind"
+    :id="`hidden-${group.kind}`"
     flush
     :title="$t(`settings.hidden.${group.kind}.title`)"
     :description="$t(`settings.hidden.${group.kind}.desc`)"
@@ -54,7 +54,7 @@
     </ul>
   </SettingsCard>
 
-  <SettingsCard flush :title="$t('settings.hidden.titles.title')" :description="$t('settings.hidden.titles.desc')">
+  <SettingsCard id="hidden-titles" flush :title="$t('settings.hidden.titles.title')" :description="$t('settings.hidden.titles.desc')">
     <p v-if="loading" class="py-10 text-center text-xs text-muted-foreground">{{ $t('common.loading') }}</p>
     <p v-else-if="failed" class="py-10 text-center text-xs text-muted-foreground">{{ $t('common.loadFailed') }}</p>
     <div v-else-if="hiddenItems.length === 0" class="py-12 px-6 text-center flex flex-col items-center gap-2">

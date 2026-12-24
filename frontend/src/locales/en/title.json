@@ -81,10 +81,7 @@
     "publisher": "Publisher",
     "released": "Released",
     "runtime": "Runtime",
-    "length": "Length",
     "pages": "Pages",
-    "cast": "Cast",
-    "status": "Status",
     "format": "Format",
     "fileSize": "File size",
     "library": "Library",
@@ -175,7 +172,9 @@
     "moreFor": "More for {label}",
     "actions": "{label} actions",
     "markNotStarted": "Mark as not started",
-    "markNotStartedShort": "Mark Not Started"
+    "markNotStartedShort": "Mark Not Started",
+    "edit": "Edit details",
+    "editFor": "Edit details of {label}"
   },
   "skip": {
     "skippedHint": "Skipped — tap to unskip",
@@ -215,8 +214,9 @@
     "watchTogetherTitle": "Watch this together with people in other places",
     "resetHistory": "Reset History",
     "resetHistoryTitle": "Reset your history for this",
-    "editMetadata": "Edit Metadata",
-    "metadataOne": "Search metadata providers and apply to this title",
+    "editDetails": "Edit details",
+    "editDetailsTitle": "Change the title, people, poster or match",
+    "editSeriesTitle": "Change the details every entry here shares, its poster or its match",
     "undoOffload": "Undo Offload",
     "undoOffloadTitle": "Show {target} as on the server again",
     "keepAsHistory": "Keep as History",
@@ -649,14 +649,6 @@
         "one": "Download {count} movie you haven't finished, for offline use",
         "other": "Download {count} movies you haven't finished, for offline use"
       }
-    },
-    "metadataAll": {
-      "manga": "Search metadata providers and apply to all volumes",
-      "book": "Search metadata providers and apply to all books",
-      "audiobook": "Search metadata providers and apply to all books",
-      "show": "Search metadata providers and apply to all episodes",
-      "anime": "Search metadata providers and apply to all episodes",
-      "movie": "Search metadata providers and apply to all movies"
     },
     "totalUnits": {
       "manga": "Total Volumes",

@@ -78,10 +78,7 @@
     "publisher": "출판사",
     "released": "공개일",
     "runtime": "상영 시간",
-    "length": "길이",
     "pages": "쪽수",
-    "cast": "출연",
-    "status": "상태",
     "format": "형식",
     "fileSize": "파일 크기",
     "library": "라이브러리",
@@ -167,7 +164,9 @@
     "moreFor": "{label} 더 보기",
     "actions": "{label} 작업",
     "markNotStarted": "시작 안 함으로 표시",
-    "markNotStartedShort": "시작 안 함으로 표시"
+    "markNotStartedShort": "시작 안 함으로 표시",
+    "edit": "세부 정보 편집",
+    "editFor": "{label} 세부 정보 편집"
   },
   "skip": {
     "skippedHint": "건너뜀 — 탭하면 취소돼요",
@@ -207,8 +206,9 @@
     "watchTogetherTitle": "다른 곳에 있는 사람들과 함께 보기",
     "resetHistory": "기록 초기화",
     "resetHistoryTitle": "이 작품의 내 기록 초기화",
-    "editMetadata": "메타데이터 편집",
-    "metadataOne": "메타데이터 제공자를 검색해 이 작품에 적용",
+    "editDetails": "세부 정보 편집",
+    "editDetailsTitle": "제목, 인물, 포스터 또는 일치 항목 변경",
+    "editSeriesTitle": "모든 항목이 공유하는 세부 정보, 포스터 또는 일치 항목 변경",
     "undoOffload": "보관 취소",
     "undoOffloadTitle": "{target}을(를) 다시 서버에 있는 것으로 표시",
     "keepAsHistory": "기록으로 보관",
@@ -605,14 +605,6 @@
       "movie": {
         "other": "다 보지 않은 {count}편을 오프라인용으로 다운로드"
       }
-    },
-    "metadataAll": {
-      "manga": "메타데이터 제공자를 검색해 모든 권에 적용",
-      "book": "메타데이터 제공자를 검색해 모든 책에 적용",
-      "audiobook": "메타데이터 제공자를 검색해 모든 오디오북에 적용",
-      "show": "메타데이터 제공자를 검색해 모든 에피소드에 적용",
-      "anime": "메타데이터 제공자를 검색해 모든 에피소드에 적용",
-      "movie": "메타데이터 제공자를 검색해 모든 영화에 적용"
     },
     "totalUnits": {
       "manga": "전체 권수",

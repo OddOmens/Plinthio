@@ -44,8 +44,10 @@ Error codes P600–P605 cover parties; see [Error codes](error-codes.md).
 ## Lists
 
 **Lists** are ordered collections anyone can make, grouped into **Movies**, **Shows**,
-**Anime**, **Read** and **Listen** tabs. They're in the top bar, after the media types (or
-at the end of the sidebar).
+**Anime**, **Read** and **Listen** tabs. They're in the top bar, after the media types, or
+under Browse in the side bar, where the **Lists** section also has each of your lists with
+how many titles it holds (see
+[Configuration → Side bar and top bar](configuration.md#side-bar-and-top-bar)).
 
 - Lists show as cards with their first few covers, and a list's titles as a poster grid,
   like the shelf.
@@ -167,11 +169,11 @@ hours watched (movies, shows, anime), hours listened (audiobooks), reading time 
   and the whole server's total. Cards move on by themselves; press and hold (or the pause
   button, or Space) to stop, tap the left side to go back, or use the arrow keys. With
   reduced motion turned on in your system, cards wait for you and nothing animates.
-- **Stats** (account menu → **Stats**, or `/stats`; also Settings → Stats) is a dashboard
-  of the same figures for any day, month, year, date range or all time. Quick picks (Today,
-  Last 7 days, Last 30 days, This month, This year, All time) and the arrows beside the date
-  step through periods; clicking a bar or a day in a chart opens that month or day. The
-  period stays in the address, so a reload or a shared link keeps it.
+- **Stats** (account menu → **Stats**, or `/stats`; also Settings → Stats, and You in the
+  side bar) is a dashboard of the same figures for any day, month, year, date range or all
+  time. Quick picks (Today, Last 7 days, Last 30 days, This month, This year, All time) and
+  the arrows beside the date step through periods; clicking a bar or a day in a chart opens
+  that month or day. The period stays in the address, so a reload or a shared link keeps it.
 - **Customize** (on the Stats bar) shows, hides and reorders the modules: overview, time by
   day or month, every day, by type, highlights (streaks, biggest day, first play), time of
   day, day of the week, the top lists, titles played again, everything played, the whole

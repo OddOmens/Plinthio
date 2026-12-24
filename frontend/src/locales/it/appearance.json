@@ -1,9 +1,25 @@
 {
   "section": {
     "title": "Aspetto",
-    "description": "Come ti appare Plinthio. Le modifiche si vedono nell'anteprima e si salvano subito, solo per il tuo account.",
-    "locked": "L'aspetto di Plinthio su questo server lo decide il tuo amministratore, quindi qui non si può cambiare. L'anteprima mostra quello che vedono tutti."
+    "description": "Come ti appare Plinthio. Le modifiche si vedono nell'anteprima e si salvano subito. Ogni impostazione indica se segue il tuo account o resta su questo dispositivo.",
+    "locked": "L'aspetto di Plinthio su questo server lo decide il tuo amministratore, quindi qui non puoi cambiare le impostazioni segnate con «Impostato dal tuo amministratore». Quelle che restano su questo dispositivo le scegli ancora tu."
   },
+  "scope": {
+    "device": "Questo dispositivo",
+    "account": "Il tuo account",
+    "deviceHint": "Resta solo su questo dispositivo, così telefono, computer e TV possono avere ciascuno il proprio aspetto.",
+    "accountHint": "Salvato nel tuo account, quindi ti segue su ogni dispositivo da cui accedi.",
+    "lockedHint": "L'amministratore l'ha impostato per tutti sul server."
+  },
+  "groups": {
+    "theme": "Tema",
+    "layout": "Layout",
+    "text": "Testo",
+    "playback": "Riproduzione",
+    "language": "Lingua",
+    "motion": "Movimento"
+  },
+  "jumpTo": "Vai a",
   "language": {
     "auto": "Automatica",
     "desc": "La lingua in cui Plinthio ti parla. Automatica segue il browser."
@@ -21,6 +37,10 @@
       "title": "Larghezza pagina",
       "desc": "Quanto si allargano le pagine su uno schermo grande. A tutta larghezza ci stanno più locandine per riga."
     },
+    "cardStyle": {
+      "title": "Stile delle schede",
+      "desc": "Quanto mostra ogni titolo sugli scaffali della tua libreria."
+    },
     "pauseScreen": {
       "title": "Schermata di pausa",
       "desc": "Cosa appare dopo un paio di secondi di pausa su un film o un episodio."
@@ -32,6 +52,10 @@
     "themeMode": {
       "title": "Chiaro o scuro",
       "desc": "«Come il dispositivo» segue l'impostazione chiaro o scuro del tuo dispositivo quando cambia."
+    },
+    "surface": {
+      "title": "Tema colore",
+      "desc": "La tinta della pagina, delle schede e dei menu. Ognuno ha una versione scura e una chiara, secondo «Chiaro o scuro» qui sopra."
     },
     "font": {
       "title": "Carattere",
@@ -64,6 +88,44 @@
     "fuchsia": "Fucsia",
     "pink": "Rosa",
     "rose": "Rosa antico"
+  },
+  "surfaces": {
+    "midnight": {
+      "dark": "Mezzanotte",
+      "light": "Neve",
+      "darkDesc": "Quasi nero, l'aspetto classico",
+      "lightDesc": "Bianco pulito e neutro"
+    },
+    "graphite": {
+      "dark": "Grafite",
+      "light": "Nebbia",
+      "darkDesc": "Grigio neutro più morbido",
+      "lightDesc": "Grigio freddo e morbido"
+    },
+    "black": {
+      "dark": "Nero",
+      "light": "Carta",
+      "darkDesc": "Nero puro per schermi OLED",
+      "lightDesc": "Bianco carta luminoso"
+    },
+    "ocean": {
+      "dark": "Oceano",
+      "light": "Cielo",
+      "darkDesc": "Nero bluastro profondo",
+      "lightDesc": "Azzurro pallido"
+    },
+    "dusk": {
+      "dark": "Crepuscolo",
+      "light": "Lavanda",
+      "darkDesc": "Nero violaceo",
+      "lightDesc": "Viola pallido"
+    },
+    "mocha": {
+      "dark": "Moka",
+      "light": "Sabbia",
+      "darkDesc": "Nero bruno caldo",
+      "lightDesc": "Crema caldo"
+    }
   },
   "layouts": {
     "topnav": {
@@ -113,10 +175,6 @@
     "large": "Grande",
     "xlarge": "Molto grande"
   },
-  "device": {
-    "title": "Questo dispositivo",
-    "desc": "Queste impostazioni restano su questo dispositivo, così telefono, computer e TV possono avere ciascuno l'aspetto più adatto."
-  },
   "themeModes": {
     "system": "Come il dispositivo",
     "light": "Chiaro",
@@ -165,6 +223,38 @@
         "label": "Attivi",
         "desc": "I video partono con i sottotitoli quando li hanno."
       }
+    }
+  },
+  "admin": {
+    "groups": {
+      "personalise": "Personalizzazione",
+      "defaults": "Predefiniti per tutti",
+      "defaultsDesc": "Ciò che tutti vedono finché non scelgono il proprio in Impostazioni → Aspetto.",
+      "branding": "Identità",
+      "css": "CSS personalizzato"
+    },
+    "peopleCanChange": "Ognuno può cambiarlo",
+    "peopleCanChangeOn": "Ognuno può scegliere il proprio in Impostazioni → Aspetto.",
+    "peopleCanChangeOff": "Tutti hanno il valore predefinito qui sopra.",
+    "personalisationOff": "Attiva «{setting}» qui sopra per permettere a ognuno di cambiarlo.",
+    "ownLook": "Il tuo aspetto personale è in Impostazioni → Aspetto"
+  },
+  "cardStyles": {
+    "poster": {
+      "label": "Locandina",
+      "desc": "Solo la copertina, così sullo schermo ci stanno più titoli."
+    },
+    "title": {
+      "label": "Titolo",
+      "desc": "La copertina con il titolo sotto."
+    },
+    "detailed": {
+      "label": "Dettagli",
+      "desc": "Copertina, titolo, autore, durata e avanzamento su una scheda."
+    },
+    "list": {
+      "label": "Elenco",
+      "desc": "Una riga per titolo, con una copertina piccola."
     }
   }
 }

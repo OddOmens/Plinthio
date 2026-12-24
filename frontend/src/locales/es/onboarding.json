@@ -10,7 +10,7 @@
   "accent": {
     "title": "Elige un color de acento",
     "text": "Lo usan los botones, los elementos destacados y las barras de progreso.",
-    "admin": "Como administrador, lo defines para todo el servidor. Cada persona puede elegir el suyo en Ajustes si lo permites (Administración → Reproducción).",
+    "admin": "Como administrador, lo defines para todo el servidor. Cada persona puede elegir el suyo en Ajustes si lo permites (Administración → Apariencia).",
     "personal": "Es solo para ti; cámbialo cuando quieras en Ajustes."
   },
   "interests": {

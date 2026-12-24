@@ -5,7 +5,7 @@
       "server": "Server",
       "library": "Bibliotheek",
       "people": "Mensen",
-      "settings": "Instellingen",
+      "settings": "Serverinstellingen",
       "system": "Systeem"
     },
     "items": {
@@ -23,7 +23,7 @@
       },
       "metadata": {
         "label": "Metadata",
-        "desc": "TMDB-sleutel en titels koppelen"
+        "desc": "Bronnen aan of uit, sleutels voor TMDB, Google Books en Comic Vine, thuisvideo's, titels bewerken"
       },
       "kids": {
         "label": "Kindermodus",
@@ -43,15 +43,15 @@
       },
       "appearance": {
         "label": "Uiterlijk",
-        "desc": "Standaarden, naam, eigen CSS"
+        "desc": "Uiterlijk van de server, wat anderen mogen wijzigen, naam, eigen CSS"
       },
       "features": {
         "label": "Functies",
-        "desc": "Plankweergaven, beoordelingen, watchparty's"
+        "desc": "Plankweergaven, beoordelingen, ontbrekende films, watchparty's, verzoeken en Seerr"
       },
       "playback": {
         "label": "Afspelen",
-        "desc": "Hardwareversnelling, openingsclip"
+        "desc": "Ondertiteling, hardwareversnelling, omgezette kopieën, openingsclip"
       },
       "liveTv": {
         "label": "Live tv",
@@ -82,13 +82,13 @@
     "description": "Hoe Plinthio er voor iedereen uitziet: de standaarden van de server, de naam en je eigen CSS. Wijzigingen worden meteen opgeslagen.",
     "personalize": {
       "label": "Mensen laten personaliseren",
-      "desc": "Iedereen kan in Instellingen → Uiterlijk een eigen kleur, navigatie, breedte en pauzescherm kiezen. Zet dit uit om voor iedereen het uiterlijk van de server te gebruiken."
+      "desc": "Iedereen kan in Instellingen → Uiterlijk een eigen kleur, navigatie, breedte, pauzescherm en kaartstijl kiezen. Zet dit uit om voor iedereen het uiterlijk van de server te gebruiken."
     },
-    "usersCanChange": "Gebruikers kunnen wijzigen",
     "cards": {
       "accent": "De accentkleur op knoppen, badges en het huidige tabblad.",
       "pageWidth": "Hoe breed pagina's worden op een groot scherm.",
-      "pauseScreen": "Wat er verschijnt na een paar seconden pauze; het verdwijnt als iemand de muis beweegt of het scherm aanraakt. Cast, crew en weetjes komen van TMDB als er een sleutel is ingesteld."
+      "pauseScreen": "Wat er verschijnt na een paar seconden pauze; het verdwijnt als iemand de muis beweegt of het scherm aanraakt. Cast, crew en weetjes komen van TMDB als er een sleutel is ingesteld.",
+      "cardStyle": "Hoeveel elke titel laat zien op de planken van de bibliotheek."
     },
     "branding": {
       "title": "Naam en inlogmelding",
@@ -809,9 +809,9 @@
         "notSet": "Niet ingesteld"
       },
       "keyLabel": "TMDB API-sleutel",
-      "placeholderReplace": "Plak een nieuwe sleutel om deze te vervangen",
-      "placeholderOptional": "Plak je eigen TMDB-sleutel (optioneel)",
-      "placeholderToken": "Plak je TMDB API Read Access Token",
+      "placeholderReplace": "Plak een nieuwe sleutel",
+      "placeholderOptional": "Eigen TMDB-sleutel (optioneel)",
+      "placeholderToken": "Plak je TMDB-leestoken",
       "saveKey": "Sleutel opslaan",
       "useBuiltIn": "Ingebouwde sleutel gebruiken",
       "getOne": "Vraag er gratis een aan op {link}.",
@@ -829,8 +829,8 @@
         "notSet": "Niet ingesteld"
       },
       "keyLabel": "Google Books API-sleutel",
-      "placeholder": "Plak een Google Books API-sleutel (optioneel)",
-      "placeholderReplace": "Plak een nieuwe sleutel om hem te vervangen",
+      "placeholder": "Google Books-sleutel (optioneel)",
+      "placeholderReplace": "Plak een nieuwe sleutel",
       "saveKey": "Sleutel opslaan",
       "getOne": "Maak er gratis een in {link}: zet de Books API aan, daarna Inloggegevens → Inloggegevens maken → API-sleutel.",
       "getOneLink": "Google Cloud Console"
@@ -845,7 +845,7 @@
       },
       "keyLabel": "Comic Vine API-sleutel",
       "placeholder": "Plak een Comic Vine API-sleutel",
-      "placeholderReplace": "Plak een nieuwe sleutel om hem te vervangen",
+      "placeholderReplace": "Plak een nieuwe sleutel",
       "saveKey": "Sleutel opslaan",
       "getOne": "Haal er gratis een op {link} als je bent ingelogd.",
       "getOneLink": "de API-pagina van Comic Vine"

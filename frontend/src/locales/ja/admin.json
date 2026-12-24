@@ -5,7 +5,7 @@
       "server": "サーバー",
       "library": "ライブラリ",
       "people": "ユーザー",
-      "settings": "設定",
+      "settings": "サーバー設定",
       "system": "システム"
     },
     "items": {
@@ -23,7 +23,7 @@
       },
       "metadata": {
         "label": "メタデータ",
-        "desc": "TMDBキーとタイトルの照合"
+        "desc": "ソースのオン/オフ、TMDB・Google Books・Comic Vine のキー、ホームビデオ、タイトルの編集"
       },
       "kids": {
         "label": "キッズモード",
@@ -43,15 +43,15 @@
       },
       "appearance": {
         "label": "外観",
-        "desc": "デフォルト、名前、カスタムCSS"
+        "desc": "サーバーの見た目、各自が変更できる項目、名前、カスタムCSS"
       },
       "features": {
         "label": "機能",
-        "desc": "棚の表示、評価、ウォッチパーティー"
+        "desc": "棚の表示、評価、未所持の映画、ウォッチパーティー、リクエストと Seerr"
       },
       "playback": {
         "label": "再生",
-        "desc": "ハードウェアアクセラレーション、オープニング"
+        "desc": "字幕、ハードウェアアクセラレーション、変換済みコピー、オープニング"
       },
       "liveTv": {
         "label": "ライブTV",
@@ -82,13 +82,13 @@
     "description": "全員に表示されるPlinthioの見た目です：サーバーのデフォルト、サーバー名、独自のCSS。変更はすぐに保存されます。",
     "personalize": {
       "label": "個人ごとのカスタマイズを許可",
-      "desc": "各自が「設定 → 外観」で色、ナビゲーション、幅、一時停止画面を選べます。オフにすると、全員にサーバーの見た目が使われます。"
+      "desc": "各自が「設定 → 外観」で色、ナビゲーション、幅、一時停止画面、カードのスタイルを選べます。オフにすると、全員にサーバーの見た目が使われます。"
     },
-    "usersCanChange": "ユーザーが変更可能",
     "cards": {
       "accent": "ボタン、バッジ、現在のタブに使われる強調色です。",
       "pageWidth": "大きな画面でのページの幅です。",
-      "pauseScreen": "一時停止して数秒後に表示される内容です。マウスを動かしたり画面に触れたりすると消えます。キーが設定されていれば、キャスト、スタッフ、作品情報はTMDBから取得します。"
+      "pauseScreen": "一時停止して数秒後に表示される内容です。マウスを動かしたり画面に触れたりすると消えます。キーが設定されていれば、キャスト、スタッフ、作品情報はTMDBから取得します。",
+      "cardStyle": "ライブラリの本棚で各タイトルにどこまで表示するかです。"
     },
     "branding": {
       "title": "名前とサインイン時のお知らせ",
@@ -793,8 +793,8 @@
       },
       "keyLabel": "TMDB APIキー",
       "placeholderReplace": "置き換える新しいキーを貼り付け",
-      "placeholderOptional": "自分のTMDBキーを貼り付け（任意）",
-      "placeholderToken": "TMDB APIの読み取りアクセストークンを貼り付け",
+      "placeholderOptional": "自分のTMDBキー（任意）",
+      "placeholderToken": "TMDB読み取りトークンを貼り付け",
       "saveKey": "キーを保存",
       "useBuiltIn": "組み込みのキーを使う",
       "getOne": "{link}で無料で取得できます。",
@@ -812,7 +812,7 @@
         "notSet": "未設定"
       },
       "keyLabel": "Google Books API キー",
-      "placeholder": "Google Books API キーを貼り付け（任意）",
+      "placeholder": "Google Books APIキー（任意）",
       "placeholderReplace": "置き換える新しいキーを貼り付け",
       "saveKey": "キーを保存",
       "getOne": "{link} で無料で作成できます。Books API を有効にしてから、「認証情報」→「認証情報を作成」→「API キー」を選びます。",

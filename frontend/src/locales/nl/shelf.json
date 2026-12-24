@@ -49,9 +49,16 @@
     "customFolders": "Eigen mappen",
     "customFoldersShort": "Eigen"
   },
+  "group": {
+    "label": "Groeperen op"
+  },
+  "search": {
+    "label": "Deze plank doorzoeken",
+    "placeholder": "Zoek titel, auteur, serie",
+    "clear": "Zoekopdracht wissen"
+  },
   "filters": {
     "progress": "Voortgang",
-    "status": "Status",
     "notStarted": "Niet begonnen",
     "inProgress": "Bezig",
     "finished": "Voltooid",
@@ -61,19 +68,43 @@
     "thisWeek": "Deze week",
     "thisMonth": "Deze maand",
     "last3Months": "Afgelopen 3 maanden",
-    "clear": "Filters wissen"
+    "clear": "Filters wissen",
+    "title": "Filters",
+    "any": "Alle",
+    "clearAll": "Alles wissen",
+    "done": "Klaar"
   },
   "sort": {
     "label": "Sorteervolgorde",
-    "title": "A–Z",
-    "added": "Nieuwste",
+    "title": "Titel",
+    "added": "Toegevoegd op",
     "recent": "Recent geopend",
-    "release": "Releasedatum"
+    "release": "Releasedatum",
+    "ascending": "Oplopend",
+    "descending": "Aflopend"
   },
   "collections": {
     "label": "Filmcollecties",
     "grouped": "Collecties",
     "all": "Alle films"
+  },
+  "view": {
+    "label": "Weergaveopties",
+    "cardStyle": "Kaartstijl",
+    "posterSize": "Postergrootte",
+    "thisDevice": "De postergrootte wordt alleen op dit apparaat bewaard.",
+    "lockedHint": "Je beheerder heeft de kaartstijl voor iedereen gekozen.",
+    "styles": {
+      "poster": "Poster",
+      "title": "Titel",
+      "detailed": "Uitgebreid",
+      "list": "Lijst"
+    },
+    "sizes": {
+      "compact": "Compact",
+      "default": "Standaard",
+      "large": "Groot"
+    }
   },
   "empty": {
     "title": "Geen media gevonden",
@@ -126,7 +157,7 @@
     "removeDownload": "Download verwijderen",
     "cancelDownload": "Download annuleren",
     "downloadOffline": "Downloaden voor offline",
-    "editMetadata": "Metadata bewerken...",
+    "editMetadata": "Details bewerken…",
     "hide": "Verbergen van plank",
     "pages": {
       "one": "{count} pagina",
@@ -156,5 +187,11 @@
     },
     "confirm": "Verbergen",
     "failed": "Dat kon niet worden verborgen. Probeer het opnieuw."
+  },
+  "scope": {
+    "library": "Bibliotheek",
+    "collection": "Collectie",
+    "remove": "Niet meer alleen {name} tonen",
+    "collectionMissing": "Deze collectie bestaat niet meer, of bevat niets wat je kunt zien."
   }
 }

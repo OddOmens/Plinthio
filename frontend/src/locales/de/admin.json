@@ -5,7 +5,7 @@
       "server": "Server",
       "library": "Bibliothek",
       "people": "Personen",
-      "settings": "Einstellungen",
+      "settings": "Servereinstellungen",
       "system": "System"
     },
     "items": {
@@ -23,7 +23,7 @@
       },
       "metadata": {
         "label": "Metadaten",
-        "desc": "TMDB-Schlüssel und Titelzuordnung"
+        "desc": "Quellen an oder aus, Schlüssel für TMDB, Google Books und Comic Vine, Heimvideos, Titel bearbeiten"
       },
       "kids": {
         "label": "Kindermodus",
@@ -43,15 +43,15 @@
       },
       "appearance": {
         "label": "Darstellung",
-        "desc": "Standards, Name, eigenes CSS"
+        "desc": "Aussehen des Servers, was andere ändern dürfen, Name, eigenes CSS"
       },
       "features": {
         "label": "Funktionen",
-        "desc": "Regalansichten, Bewertungen, Watch-Partys"
+        "desc": "Regalansichten, Bewertungen, fehlende Filme, Watch-Partys, Anfragen und Seerr"
       },
       "playback": {
         "label": "Wiedergabe",
-        "desc": "Hardwarebeschleunigung, Intro-Clip"
+        "desc": "Untertitel, Hardwarebeschleunigung, umgewandelte Kopien, Intro-Clip"
       },
       "liveTv": {
         "label": "Live-TV",
@@ -82,13 +82,13 @@
     "description": "Wie Plinthio für alle aussieht: die Standards des Servers, sein Name und dein eigenes CSS. Änderungen werden sofort gespeichert.",
     "personalize": {
       "label": "Personalisierung erlauben",
-      "desc": "Alle können unter Einstellungen → Darstellung eigene Farbe, Navigation, Breite und Pausenbildschirm wählen. Schalte es aus, damit alle das Aussehen des Servers bekommen."
+      "desc": "Alle können unter Einstellungen → Darstellung eigene Farbe, Navigation, Breite, Pausenbildschirm und Kartenstil wählen. Schalte es aus, damit alle das Aussehen des Servers bekommen."
     },
-    "usersCanChange": "Benutzer können ändern",
     "cards": {
       "accent": "Die Akzentfarbe auf Schaltflächen, Badges und dem aktuellen Tab.",
       "pageWidth": "Wie breit Seiten auf einem großen Bildschirm werden.",
-      "pauseScreen": "Was nach ein paar Sekunden Pause erscheint; es blendet sich aus, sobald jemand die Maus bewegt oder den Bildschirm berührt. Besetzung, Crew und Fakten kommen von TMDB, wenn ein Schlüssel hinterlegt ist."
+      "pauseScreen": "Was nach ein paar Sekunden Pause erscheint; es blendet sich aus, sobald jemand die Maus bewegt oder den Bildschirm berührt. Besetzung, Crew und Fakten kommen von TMDB, wenn ein Schlüssel hinterlegt ist.",
+      "cardStyle": "Wie viel jeder Titel in den Bibliotheksregalen zeigt."
     },
     "branding": {
       "title": "Name und Anmeldehinweis",
@@ -809,9 +809,9 @@
         "notSet": "Nicht gesetzt"
       },
       "keyLabel": "TMDB-API-Schlüssel",
-      "placeholderReplace": "Neuen Schlüssel einfügen, um ihn zu ersetzen",
-      "placeholderOptional": "Eigenen TMDB-Schlüssel einfügen (optional)",
-      "placeholderToken": "Dein TMDB-API-Lesezugriffstoken einfügen",
+      "placeholderReplace": "Neuen Schlüssel einfügen",
+      "placeholderOptional": "Eigener TMDB-Schlüssel (optional)",
+      "placeholderToken": "TMDB-Lesetoken einfügen",
       "saveKey": "Schlüssel speichern",
       "useBuiltIn": "Eingebauten Schlüssel nutzen",
       "getOne": "Hol dir kostenlos einen unter {link}.",
@@ -829,8 +829,8 @@
         "notSet": "Nicht gesetzt"
       },
       "keyLabel": "Google-Books-API-Schlüssel",
-      "placeholder": "Google-Books-API-Schlüssel einfügen (optional)",
-      "placeholderReplace": "Neuen Schlüssel einfügen, um ihn zu ersetzen",
+      "placeholder": "Google-Books-Schlüssel (optional)",
+      "placeholderReplace": "Neuen Schlüssel einfügen",
       "saveKey": "Schlüssel speichern",
       "getOne": "Erstelle einen kostenlos in der {link}: Books API aktivieren, dann Anmeldedaten → Anmeldedaten erstellen → API-Schlüssel.",
       "getOneLink": "Google Cloud Console"
@@ -844,8 +844,8 @@
         "notSet": "Nicht gesetzt"
       },
       "keyLabel": "Comic-Vine-API-Schlüssel",
-      "placeholder": "Comic-Vine-API-Schlüssel einfügen",
-      "placeholderReplace": "Neuen Schlüssel einfügen, um ihn zu ersetzen",
+      "placeholder": "Comic-Vine-Schlüssel einfügen",
+      "placeholderReplace": "Neuen Schlüssel einfügen",
       "saveKey": "Schlüssel speichern",
       "getOne": "Hol dir einen kostenlos auf {link}, sobald du angemeldet bist.",
       "getOneLink": "der API-Seite von Comic Vine"

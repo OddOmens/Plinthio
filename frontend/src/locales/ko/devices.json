@@ -1,0 +1,71 @@
+{
+  "title": "기기",
+  "description": "로그인한 곳과 TV, 전자책 리더, 앱을 연결하는 방법이에요.",
+  "signedIn": {
+    "title": "로그인됨",
+    "desc": "내 계정으로 로그인된 모든 브라우저, 휴대폰, TV, 앱이에요. 모르는 기기가 있으면 로그아웃하세요.",
+    "empty": "로그인된 기기가 없어요.",
+    "legacy": "이 기기는 여기에 기기가 표시되기 전에 로그인했어요. 로그인이 갱신되면 나타나요. 보통 다음에 Plinthio를 열 때예요.",
+    "signOutOthers": "다른 모든 기기에서 로그아웃",
+    "othersTitle": "다른 모든 기기에서 로그아웃할까요?",
+    "othersMessage": "내 계정으로 로그인된 다른 모든 기기는 다시 로그인해야 해요. 이 기기는 로그인 상태로 유지되고 API 키도 계속 작동해요.",
+    "othersDone": {
+      "other": "기기 {count}대에서 로그아웃했어요"
+    },
+    "othersNone": "로그인된 다른 기기가 없었어요",
+    "othersFailed": "다른 기기에서 로그아웃하지 못했어요",
+    "everywhere": "이 기기도 로그아웃하고 API 키를 취소하려면 보안의 ‘{action}’을 사용하세요.",
+    "everywhereLink": "보안 열기"
+  },
+  "row": {
+    "thisDevice": "이 기기",
+    "where": {
+      "home": "집에서",
+      "tailscale": "Tailscale로",
+      "outside": "집 밖에서"
+    },
+    "via": {
+      "password": "{when} 비밀번호로 로그인",
+      "two-factor": "{when} 2단계 인증으로 로그인",
+      "code": "{when} 코드로 로그인",
+      "setup": "{when} 설정 중 로그인",
+      "unknown": "{when} 로그인"
+    },
+    "active": "{when} 사용",
+    "activeNow": "사용 중",
+    "rename": "이름 변경",
+    "renameLabel": "{device} 이름 변경",
+    "nameLabel": "기기 이름",
+    "nameHint": "최대 40자예요. 비워 두면 기기가 스스로 알려 주는 이름을 써요.",
+    "signOut": "로그아웃",
+    "signOutLabel": "{device} 로그아웃"
+  },
+  "confirm": {
+    "title": "이 기기를 로그아웃할까요?",
+    "message": "{device}에서 다시 로그인해야 해요.",
+    "someoneMessage": "{user} 님이 {device}에서 Plinthio를 쓰려면 다시 로그인해야 해요.",
+    "currentTitle": "여기서 로그아웃할까요?",
+    "currentMessage": "지금 사용 중인 기기예요. 로그인 페이지로 돌아가요.",
+    "failed": "그 기기를 로그아웃하지 못했어요"
+  },
+  "link": {
+    "title": "기기 연결",
+    "desc": "TV나 다른 기기는 비밀번호를 묻는 대신 짧은 코드를 보여 줄 수 있어요. 코드를 입력하면 그 기기에 내 계정으로 로그인돼요.",
+    "button": "코드 입력"
+  },
+  "kobo": {
+    "title": "Kobo 전자책 리더",
+    "desc": "전용 링크로 책과 읽기 진행 상황을 Kobo와 동기화해요."
+  },
+  "apiKeys": {
+    "desc": "비밀번호 대신 키로 로그인하는 스크립트와 앱용이에요."
+  },
+  "security": {
+    "seeDevices": "내 기기 보기"
+  },
+  "admin": {
+    "title": "기기",
+    "desc": "{user} 님이 로그인한 곳이에요. 로그아웃한 기기는 다시 로그인해야 해요.",
+    "empty": "{user} 님은 지금 어디에도 로그인하지 않았어요."
+  }
+}

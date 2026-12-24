@@ -3,17 +3,12 @@
     "title": "Tytuł",
     "author": "Autor",
     "authors": "Autor(zy)",
-    "director": "Reżyser",
     "directors": "Reżyser(zy)",
     "artists": "Rysownik(cy)",
-    "artistsShort": "Rysownicy",
     "narrators": "Lektor(zy)",
-    "narratorsShort": "Lektorzy",
-    "cast": "Obsada",
     "castActors": "Obsada / aktorzy",
     "series": "Seria",
     "releaseDate": "Data wydania",
-    "date": "Data",
     "ageRating": "Kategoria wiekowa",
     "status": "Status",
     "publisher": "Wydawca",
@@ -23,8 +18,7 @@
     "cover": "Okładka",
     "isbn": "ISBN",
     "language": "Język",
-    "seriesNumber": "Numer w serii",
-    "seriesNumberShort": "Nr"
+    "seriesNumber": "Numer w serii"
   },
   "ageRatings": {
     "everyone": "Dla wszystkich",
@@ -33,34 +27,16 @@
     "explicit": "Treści dosadne"
   },
   "edit": {
-    "title": "Edytuj metadane",
-    "appliesToAll": {
-      "one": "Dotyczy {count} tomu",
-      "few": "Dotyczy wszystkich {count} tomów",
-      "many": "Dotyczy wszystkich {count} tomów",
-      "other": "Dotyczy wszystkich {count} tomu"
-    },
-    "coverPreview": "Podgląd okładki",
-    "replaceCover": "Zmień okładkę",
-    "coverSaving": "Zapisywanie",
-    "setForSeries": "Ustaw dla serii",
-    "replace": "Zmień",
     "unknownAuthor": "Nieznany autor",
-    "commaSeparated": "Oddzielone przecinkami",
-    "commaSeparatedActors": "Aktorzy oddzieleni przecinkami",
     "seriesName": "Nazwa serii",
     "releaseDateExample": "np. 2019 lub 2019-06-26",
     "sameAsSeries": "Jak w serii",
     "unrated": "Bez kategorii",
-    "statusExample": "np. Wychodzi, Zakończona",
     "descriptionPlaceholder": "Streszczenie / opis",
-    "saving": "Zapisywanie...",
-    "searchToFill": "Przeszukaj {provider}, aby uzupełnić brakujące informacje",
     "externalSources": "źródła zewnętrzne",
-    "searchPlaceholder": "Szukaj tytułu...",
+    "searchPlaceholder": "Szukaj tytułu",
     "year": "Rok",
     "yearHint": "Filtruj według roku wydania (np. 2002)",
-    "searching": "Wyszukiwanie...",
     "searchingProvider": "Przeszukiwanie {provider}...",
     "noResults": "Brak wyników. Spróbuj innego wyszukiwania.",
     "searchedAs": "Wyszukano jako: {query}",
@@ -68,18 +44,6 @@
     "resultCast": "Obsada: {names}",
     "resultArt": "Rys.: {names}",
     "resultNarrators": "Czyta: {names}",
-    "useAll": "Użyj wszystkiego",
-    "uploadFailed": "Nie udało się przesłać tego obrazu.",
-    "searchFailed": "Nie udało się przeszukać dostawców metadanych — szczegóły w konsoli przeglądarki.",
-    "savedTitle": "Zapisano metadane",
-    "savedSeries": {
-      "one": "Zaktualizowano {count} pozycję w serii.",
-      "few": "Zaktualizowano wszystkie {count} pozycje w serii.",
-      "many": "Zaktualizowano wszystkie {count} pozycji w serii.",
-      "other": "Zaktualizowano wszystkie {count} pozycji w serii."
-    },
-    "savedOne": "Zaktualizowano „{title}”.",
-    "saveFailed": "Nie udało się zapisać metadanych — szczegóły w konsoli przeglądarki.",
     "seriesNumberExample": "np. 2",
     "isbnExample": "10 lub 13 cyfr",
     "languageExample": "np. en, fr, pt-BR",
@@ -96,23 +60,13 @@
   "manager": {
     "title": "Porządkowanie tytułów i dopasowywanie",
     "description": "Usuń znaczniki wydań z nazw plików i dopasuj plakaty, opisy, obsadę i daty wydania z TMDB.",
-    "stats": {
-      "total": "Wszystkie pozycje",
-      "totalHint": "Cała zindeksowana zawartość",
-      "dirty": "Tytuły do uporządkowania",
-      "dirtyHint": "Wciąż wygląda jak nazwa pliku",
-      "missingCover": "Brak grafiki",
-      "missingCoverHint": "Brak pliku plakatu lub okładki",
-      "missingMeta": "Brak opisu / daty",
-      "missingMetaHint": "Wymaga dopasowania opisu z TMDB"
-    },
     "filters": {
       "allLibraries": "Wszystkie biblioteki",
       "allMediaTypes": "Wszystkie typy mediów",
-      "tvShows": "Seriale",
       "needsCleanup": "Do uporządkowania",
-      "searchPlaceholder": "Filtruj po tytule lub nazwie pliku...",
-      "ignored": "Pomijane ({count})"
+      "searchPlaceholder": "Filtruj po tytule lub nazwie pliku",
+      "ignored": "Pomijane ({count})",
+      "label": "Pokaż"
     },
     "batch": {
       "selectAll": "Zaznacz wszystko ({count})",
@@ -128,7 +82,10 @@
       "ignoreCount": "Pomijaj brakujące informacje ({count})",
       "ignoreHint": "Przestań zgłaszać brak plakatu i szczegółów w wybranych tytułach – dla domowych nagrań i wszystkiego, o czym w sieci nic nie ma",
       "unignoreCount": "Zgłaszaj znowu ({count})",
-      "unignoreHint": "Znowu licz brakujący plakat i szczegóły wybranych tytułów"
+      "unignoreHint": "Znowu licz brakujący plakat i szczegóły wybranych tytułów",
+      "editCount": "Edytuj szczegóły ({count})",
+      "editHint": "Zmień gatunki, kategorię wiekową, serię lub inne szczegóły wszystkich zaznaczonych tytułów naraz",
+      "overwritePostersHint": "Pozwól, by Znajdź metadane zastępowało plakaty ze skanowania lub wcześniejszego dopasowania. Przesłane i zablokowane plakaty zawsze zostają."
     },
     "summary": {
       "matched": "Dopasowano {matched} z {total}.",
@@ -156,7 +113,9 @@
     "dismiss": "Zamknij",
     "list": {
       "analyzing": "Analizowanie tytułów i metadanych...",
-      "empty": "Brak pozycji pasujących do wybranych filtrów."
+      "empty": "Brak pozycji pasujących do wybranych filtrów.",
+      "loadMore": "Wczytaj więcej",
+      "showing": "{shown} z {total}"
     },
     "badges": {
       "frameTag": "KLATKA",
@@ -169,7 +128,16 @@
       "noSynopsis": "Brak opisu",
       "noDate": "Brak daty",
       "ignored": "Pomijane",
-      "ignoredByLibrary": "Pomijane w całej bibliotece (Administracja → Metadane → Domowe nagrania)"
+      "ignoredByLibrary": "Pomijane w całej bibliotece (Administracja → Metadane → Domowe nagrania)",
+      "chosen": "Wybrany",
+      "chosenHint": "Przesłany lub wybrany ręcznie: skanowanie i dopasowania zachowują ten plakat",
+      "locked": {
+        "one": "Zablokowane: {count}",
+        "few": "Zablokowane: {count}",
+        "many": "Zablokowane: {count}",
+        "other": "Zablokowane: {count}"
+      },
+      "lockedHint": "Zablokowane, więc skanowanie i dopasowania je zachowują: {fields}"
     },
     "cleanLabel": "Po uporządkowaniu:",
     "actions": {
@@ -228,6 +196,12 @@
       "confirm": "Rozpocznij dopasowywanie",
       "itemFallback": "pozycja",
       "progress": "Dopasowywanie {current} z {total}: {title}"
+    },
+    "sort": {
+      "label": "Kolejność",
+      "title": "Tytuł",
+      "added": "Ostatnio dodane",
+      "edited": "Ostatnio edytowane"
     }
   }
 }

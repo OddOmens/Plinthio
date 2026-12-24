@@ -17,7 +17,6 @@
         </button>
       </div>
 
-      <!-- Add Bookmark Section -->
       <div class="p-4 border-b border-border bg-muted/20">
         <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-2">
           <span class="text-xs font-semibold text-muted-foreground uppercase tracking-wider">{{ $t('reader.bookmarksModal.newBookmark') }}</span>
@@ -59,7 +58,6 @@
         </form>
       </div>
 
-      <!-- Bookmarks List -->
       <div class="p-4 overflow-y-auto flex-1 flex flex-col gap-2.5">
         <div v-if="loading" class="text-center py-8 text-xs text-muted-foreground">
           {{ $t('reader.bookmarksModal.loading') }}
@@ -128,6 +126,7 @@
 <script setup>
 import { bookFileUrl } from '../utils/cover';
 import { formatDateTime } from '../utils/settingsFormat';
+import { formatClock } from '../utils/time';
 import { ref, watch } from 'vue';
 import api from '../api/client';
 import { usePlayerStore } from '../stores/player';
@@ -167,14 +166,7 @@ function parsePositionInput(val) {
 
 function formatPosition(sec) {
   if (['audiobook', 'podcast'].includes(props.item?.media_type)) {
-    const s = Math.floor(sec || 0);
-    const hrs = Math.floor(s / 3600);
-    const mins = Math.floor((s % 3600) / 60);
-    const secs = s % 60;
-    if (hrs > 0) {
-      return `${hrs}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-    }
-    return `${mins}:${secs.toString().padStart(2, '0')}`;
+    return formatClock(sec);
   }
   return t('reader.pageN', { page: Math.floor(sec || 1) });
 }

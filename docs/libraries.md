@@ -288,8 +288,44 @@ the shelves if the files are still there, or missing again if not) and **Remove 
 
 ## Metadata and artwork
 
-Editors and admins can fix titles from the title page (**Edit Metadata**) or in bulk
-(**Admin → Metadata**).
+Editors and admins fix a title's details from its page: **Edit details** edits the whole
+title or series, and each volume and episode has its own **Edit details** (in its row, or in
+its ⋯ sheet on a phone). **Admin → Metadata** lists the whole library for work in bulk.
+
+### Editing details
+
+The editor has tabs for the details (title, series and number, release date, status, age
+rating, language, publisher, ISBN), the people, the description, genres and themes, the
+poster, and **Identify**, which searches the providers below. A title with no description
+opens on **Identify**. Nothing is written until **Save**; the editor then stays open and says
+**Saved**. Closing it with unsaved changes asks first. On a phone it fills the screen.
+
+- **Only what you change is saved.** Editing a series, or several titles at once, changes
+  just the fields you touch, on each of them. A field whose value differs between them shows
+  *Mixed* and is left alone unless you type in it, so a series edit never copies one
+  episode's synopsis or air date onto the rest. Renaming a series moves every entry, and the
+  page follows the new name.
+- **Locks.** Every field you save is locked for that title: scans, Auto Match, title cleanup
+  and TMDB collections leave it as you set it, even when the file is replaced or retagged.
+  The lock beside each field shows this. Click it to lock a field without changing it, or
+  to save a change without locking it. A poster you upload, link or pick is locked the same
+  way (Admin → Metadata marks it *Chosen*); **Remove lock** on the Artwork tab lets scans and
+  matches replace it again.
+- **Identify.** **Use all** takes everything the result has, except locked fields. **Use this
+  match** lists each field beside its current value, ticked where yours is empty (or where
+  the title looks unmatched), so you choose what to take. For a show it can also update each
+  episode's title, synopsis and air date.
+- **Poster.** Upload an image (or drop it on the poster), paste a link, or pick one from the
+  search results. You see it before saving, and **Save** writes it.
+- **Changed somewhere else.** If another person, device or a scan changed the title after
+  you opened the editor, **Save** writes nothing and says so. **Reload** brings in their
+  changes and keeps yours, to check and save again.
+- **In bulk.** In **Admin → Metadata**, select titles and choose **Edit Details** to set
+  genres, an age rating, a series, a poster or other details on all of them at once.
+  **Identify** isn't offered there, since one match would be written over unrelated titles;
+  match them one by one, or with **Auto Match**.
+
+### Matching
 
 | Media | Providers, in the order a match prefers them | Key |
 | --- | --- | --- |
@@ -300,7 +336,7 @@ Editors and admins can fix titles from the title page (**Edit Metadata**) or in 
 | Books | Google Books, Open Library | None; Google's is optional |
 | Audiobooks | Audible (details from Audnexus) | None |
 
-A search in **Edit Metadata** asks every source that's switched on and shows their results
+A search in the editor's **Identify** tab asks every source that's switched on and shows their results
 together; **Auto Match** uses the first source with a result. Every source can be switched
 off in **Admin → Metadata → Sources**. Without a TMDB key, shows and anime are still
 matched (TVmaze has every episode's title, date, summary and still). Audiobooks are matched
@@ -308,8 +344,13 @@ like books: what the file's tags already say is kept, and narrators, series and 
 blurb, publisher, genres and cover are filled in. Audible's catalog is not an official API,
 so it could change without notice.
 
+**Admin → Metadata** opens on **Edit and match titles**: every title, a hundred at a time
+(**Load more** for the rest), with what each is missing, *Chosen* on a poster picked by
+hand, and how many of its fields are locked. **Sources** and **Home videos** are its other
+tabs.
+
 - **Auto Match** on a row matches that title and shows the result inline. You can click
-  down a list without a pop-up in the way.
+  down a list without a pop-up in the way. Locked fields and chosen posters are kept.
 - **Batch match** works through the selected titles in the browser, one at a time, with a
   running summary.
 - **Clean titles** tidies titles that still look like file names: dots, release tags,
@@ -324,14 +365,14 @@ so it could change without notice.
   match fills in what's missing (blurb, language, cover) and keeps what the book's file
   already says; results that share too little with the title are not applied. The publisher
   and ISBN are only taken from a match made by the book's own ISBN, since a title match
-  could be any edition. **Edit Metadata** has fields for the ISBN, the language and the
-  book's number in its series. Its search shows each Open Library result as one edition (in
+  could be any edition. The editor has fields for the ISBN, the language and the book's
+  number in its series. Its search shows each Open Library result as one edition (in
   the book's language, or yours) with that edition's ISBN, publisher and cover, and loads
   the description for the top results. Google Books works without a key, but its keyless
   allowance is shared with everyone and often runs out during the day; the search then says
-  so, and a free key of your own in **Admin → Metadata → Google Books key** fixes it.
+  so, and a free key of your own in **Admin → Metadata → Sources → Google Books key** fixes it.
   Open Library needs nothing.
-- **Cover upload:** any image, for one title or a whole series.
+- **Poster upload:** any image up to 15 MB, for one title, a whole series or a selection.
 - **Cast, crew, studios, tagline and TMDB facts** for movies and shows are fetched the first
   time a title page opens (with a key), and cached for 30 days.
 - **Series settings** (title page, editors): display name, reading direction and age rating

@@ -14,13 +14,17 @@
       "label": "安全",
       "desc": "密码、两步验证、设备"
     },
+    "devices": {
+      "label": "设备",
+      "desc": "登录的地方、关联电视"
+    },
     "appearance": {
       "label": "外观",
-      "desc": "颜色、导航、宽度、暂停画面"
+      "desc": "浅色或深色、颜色、导航、文字大小、语言"
     },
     "shelves": {
       "label": "书架",
-      "desc": "媒体类型、起始页、视图"
+      "desc": "媒体类型、起始页、首页的行、视图"
     },
     "hidden": {
       "label": "已隐藏",
@@ -28,11 +32,11 @@
     },
     "recap": {
       "label": "统计",
-      "desc": "你的回顾和播放记录"
+      "desc": "播放记录图表和你的年度回顾"
     },
     "activity": {
-      "label": "动态",
-      "desc": "你的统计和登录记录"
+      "label": "登录与历史",
+      "desc": "你最近的登录和打开过的内容"
     },
     "apps": {
       "label": "应用和 API 密钥",
@@ -45,7 +49,6 @@
   },
   "layout": {
     "backTo": "返回{title}",
-    "backToShelves": "返回书架",
     "sections": "{title}分区"
   },
   "saveStatus": {
@@ -250,7 +253,7 @@
     "unhideFailed": "无法取消隐藏该作品"
   },
   "activity": {
-    "title": "动态",
+    "title": "登录与历史",
     "description": "你读过、看过和听过的内容，以及你最近的登录记录。",
     "recent": "最近动态",
     "tiles": {

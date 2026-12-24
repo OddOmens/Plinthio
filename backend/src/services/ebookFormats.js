@@ -186,11 +186,6 @@ export function converterPath() {
   return cachedConverter;
 }
 
-// For tests: forget the cached lookup.
-export function resetConverterCache() {
-  cachedConverter = undefined;
-}
-
 export function convertedDir() {
   return path.join(config.cacheDir, 'converted');
 }

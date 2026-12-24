@@ -1,0 +1,38 @@
+{
+  "sections": {
+    "browse": "Parcourir",
+    "libraries": "Bibliothèques",
+    "lists": "Listes",
+    "collections": "Collections",
+    "you": "Vous"
+  },
+  "sidebarLabel": "Navigation de la bibliothèque",
+  "topbarLabel": "Types de médias",
+  "menu": "Menu",
+  "more": "Plus",
+  "counting": "Comptage en cours",
+  "settings": {
+    "title": "Barre latérale et barre du haut",
+    "desc": "Choisissez ce qu’affiche la barre latérale et dans quel ordre, et les onglets que garde la barre du haut.",
+    "adminDesc": "La navigation de départ pour tout le monde. Chacun peut configurer la sienne, sauf si vous le désactivez.",
+    "sectionsTitle": "Sections de la barre latérale",
+    "sectionsDesc": "Affichées dans cet ordre dans la barre latérale et le menu sur téléphone. Les sections vides sont masquées.",
+    "topbarTitle": "Onglets de la barre du haut",
+    "topbarDesc": "Les onglets qui ne tiennent pas passent dans Plus.",
+    "moveUp": "Monter {section}",
+    "moveDown": "Descendre {section}",
+    "lockedTitle": "Choisi par l’administrateur",
+    "locked": "Votre administrateur a choisi la navigation pour tout le monde sur ce serveur.",
+    "userCanChange": "Chacun peut la modifier",
+    "userCanChangeDesc": "Désactivé, tout le monde a cette disposition. Les choix de chacun sont gardés pour quand l’option sera réactivée.",
+    "reset": "Revenir à la valeur par défaut",
+    "loadError": "Impossible de charger les réglages de navigation.",
+    "sectionDescs": {
+      "browse": "Types de médias, Listes et TV en direct",
+      "libraries": "Chaque bibliothèque, avec son nombre de titres",
+      "lists": "Vos listes et listes intelligentes",
+      "collections": "Vos dossiers perso de l’étagère",
+      "you": "Téléchargements, Demandes, Statistiques et Récap"
+    }
+  }
+}

@@ -81,10 +81,7 @@
     "publisher": "Editorial",
     "released": "Estreno",
     "runtime": "Duración",
-    "length": "Duración",
     "pages": "Páginas",
-    "cast": "Reparto",
-    "status": "Estado",
     "format": "Formato",
     "fileSize": "Tamaño del archivo",
     "library": "Biblioteca",
@@ -178,7 +175,9 @@
     "moreFor": "Más para {label}",
     "actions": "Acciones de {label}",
     "markNotStarted": "Marcar como sin empezar",
-    "markNotStartedShort": "Sin empezar"
+    "markNotStartedShort": "Sin empezar",
+    "edit": "Editar detalles",
+    "editFor": "Editar detalles de {label}"
   },
   "skip": {
     "skippedHint": "Omitido: toca para dejar de omitir",
@@ -218,8 +217,9 @@
     "watchTogetherTitle": "Ver esto con personas que están en otros lugares",
     "resetHistory": "Restablecer historial",
     "resetHistoryTitle": "Restablecer tu historial de este título",
-    "editMetadata": "Editar metadatos",
-    "metadataOne": "Buscar en los proveedores de metadatos y aplicar a este título",
+    "editDetails": "Editar detalles",
+    "editDetailsTitle": "Cambia el título, las personas, el póster o la coincidencia",
+    "editSeriesTitle": "Cambia los detalles que comparten todas las entradas, su póster o su coincidencia",
     "undoOffload": "Deshacer archivado",
     "undoOffloadTitle": "Mostrar {target} como disponible de nuevo en el servidor",
     "keepAsHistory": "Guardar como historial",
@@ -658,14 +658,6 @@
         "one": "Descargar {count} película sin terminar para usar sin conexión",
         "other": "Descargar {count} películas sin terminar para usar sin conexión"
       }
-    },
-    "metadataAll": {
-      "manga": "Buscar en los proveedores de metadatos y aplicar a todos los tomos",
-      "book": "Buscar en los proveedores de metadatos y aplicar a todos los libros",
-      "audiobook": "Buscar en los proveedores de metadatos y aplicar a todos los libros",
-      "show": "Buscar en los proveedores de metadatos y aplicar a todos los episodios",
-      "anime": "Buscar en los proveedores de metadatos y aplicar a todos los episodios",
-      "movie": "Buscar en los proveedores de metadatos y aplicar a todas las películas"
     },
     "totalUnits": {
       "manga": "Total de tomos",

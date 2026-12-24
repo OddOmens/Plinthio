@@ -5,7 +5,7 @@
     </button>
   </SectionHeader>
 
-  <SettingsCard flush>
+  <SettingsCard id="users-list" flush>
     <ul class="divide-y divide-border">
       <li v-for="u in users" :key="u.id">
         <button type="button" @click="openEditUser(u)" class="w-full px-4 sm:px-5 py-3 flex items-center gap-3 text-left hover:bg-muted/40 transition" :aria-label="$t('admin.users.editAria', { name: u.username })">
@@ -127,6 +127,7 @@
         <p class="field-hint">{{ $t('admin.users.newPasswordHint') }}</p>
       </div>
     </form>
+    <UserDevices v-if="edit" :key="edit.original.id" :user="edit.original" :is-self="edit.isSelf" />
     <template #footer>
       <button v-if="edit && !edit.isSelf" type="button" @click="deleteUser" class="btn btn-danger">
         <Trash2 class="w-3.5 h-3.5" /> {{ $t('common.delete') }}
@@ -148,6 +149,7 @@ import SectionHeader from '../settings/SectionHeader.vue';
 import SettingsCard from '../settings/SettingsCard.vue';
 import SettingsDialog from '../settings/SettingsDialog.vue';
 import ToggleRow from '../settings/ToggleRow.vue';
+import UserDevices from './UserDevices.vue';
 import { t, te } from '../../i18n';
 
 defineProps({

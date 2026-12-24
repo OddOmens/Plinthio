@@ -336,6 +336,12 @@
       "meaning": "Plinthio nie mógł zaktualizować twojego konta Hardcover: token został odrzucony (wygasa po roku) albo Hardcover nie odpowiedział.",
       "fix": "Skopiuj nowy token API z hardcover.app → Settings → API i zapisz go w Ustawienia → Synchronizacja i historia → Hardcover."
     },
+    "P407": {
+      "title": "Zmieniono gdzie indziej",
+      "message": "Ktoś inny zmienił ten tytuł, odkąd go otworzyłeś. Nic nie zostało zapisane.",
+      "meaning": "Inna osoba, urządzenie lub aplikacja zapisała szczegóły tego tytułu po tym, jak edytor je wczytał, więc zapisanie nadpisałoby te zmiany.",
+      "fix": "Wczytaj tytuł ponownie, aby zobaczyć aktualne szczegóły, a potem wprowadź zmianę jeszcze raz."
+    },
     "P500": {
       "title": "Nie znaleziono listy",
       "message": "Nie znaleziono listy",

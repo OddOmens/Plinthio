@@ -1,9 +1,25 @@
 {
   "section": {
     "title": "Wygląd",
-    "description": "Jak Plinthio wygląda dla ciebie. Zmiany widać w podglądzie i zapisują się od razu, tylko na twoim koncie.",
-    "locked": "Wygląd Plinthio na tym serwerze ustala administrator, więc nie możesz go tu zmienić. Podgląd pokazuje to, co widzą wszyscy."
+    "description": "Jak Plinthio wygląda dla ciebie. Zmiany widać w podglądzie i zapisują się od razu. Przy każdym ustawieniu widać, czy należy do twojego konta, czy zostaje na tym urządzeniu.",
+    "locked": "Wygląd Plinthio na tym serwerze ustala administrator, więc ustawień oznaczonych „Ustawione przez administratora” nie zmienisz tutaj. Te, które zostają na tym urządzeniu, nadal wybierasz sam."
   },
+  "scope": {
+    "device": "To urządzenie",
+    "account": "Twoje konto",
+    "deviceHint": "Zostaje tylko na tym urządzeniu, więc telefon, komputer i telewizor mogą wyglądać każdy po swojemu.",
+    "accountHint": "Zapisane na twoim koncie, więc działa na każdym urządzeniu, na którym się zalogujesz.",
+    "lockedHint": "Administrator ustawił to dla wszystkich na serwerze."
+  },
+  "groups": {
+    "theme": "Motyw",
+    "layout": "Układ",
+    "text": "Tekst",
+    "playback": "Odtwarzanie",
+    "language": "Język",
+    "motion": "Ruch"
+  },
+  "jumpTo": "Przejdź do",
   "language": {
     "auto": "Automatycznie",
     "desc": "Język, w którym Plinthio do ciebie mówi. Automatycznie oznacza język przeglądarki."
@@ -21,6 +37,10 @@
       "title": "Szerokość strony",
       "desc": "Jak szerokie są strony na dużym ekranie. Pełna szerokość mieści więcej plakatów w rzędzie."
     },
+    "cardStyle": {
+      "title": "Styl kart",
+      "desc": "Ile pokazuje każdy tytuł na półkach Twojej biblioteki."
+    },
     "pauseScreen": {
       "title": "Ekran pauzy",
       "desc": "Co pojawia się po kilku sekundach pauzy w filmie lub odcinku."
@@ -32,6 +52,10 @@
     "themeMode": {
       "title": "Jasny lub ciemny",
       "desc": "„Jak urządzenie” podąża za jasnym lub ciemnym ustawieniem urządzenia, gdy się zmienia."
+    },
+    "surface": {
+      "title": "Motyw kolorystyczny",
+      "desc": "Odcień strony, kart i menu. Każdy ma wersję ciemną i jasną, zgodnie z ustawieniem „Jasny lub ciemny” powyżej."
     },
     "font": {
       "title": "Czcionka",
@@ -64,6 +88,44 @@
     "fuchsia": "Fuksja",
     "pink": "Różowy",
     "rose": "Malinowy"
+  },
+  "surfaces": {
+    "midnight": {
+      "dark": "Północ",
+      "light": "Śnieg",
+      "darkDesc": "Prawie czarny, klasyczny wygląd",
+      "lightDesc": "Czysta, neutralna biel"
+    },
+    "graphite": {
+      "dark": "Grafit",
+      "light": "Mgła",
+      "darkDesc": "Łagodniejsza, neutralna szarość",
+      "lightDesc": "Chłodna, miękka szarość"
+    },
+    "black": {
+      "dark": "Czerń",
+      "light": "Papier",
+      "darkDesc": "Prawdziwa czerń dla ekranów OLED",
+      "lightDesc": "Jasna biel papieru"
+    },
+    "ocean": {
+      "dark": "Ocean",
+      "light": "Niebo",
+      "darkDesc": "Głęboka niebieska czerń",
+      "lightDesc": "Blady błękit"
+    },
+    "dusk": {
+      "dark": "Zmierzch",
+      "light": "Lawenda",
+      "darkDesc": "Fioletowa czerń",
+      "lightDesc": "Blady fiolet"
+    },
+    "mocha": {
+      "dark": "Mokka",
+      "light": "Piasek",
+      "darkDesc": "Ciepła brązowa czerń",
+      "lightDesc": "Ciepły krem"
+    }
   },
   "layouts": {
     "topnav": {
@@ -113,10 +175,6 @@
     "large": "Duży",
     "xlarge": "Bardzo duży"
   },
-  "device": {
-    "title": "To urządzenie",
-    "desc": "Te ustawienia zostają na tym urządzeniu, więc telefon, komputer i telewizor mogą wyglądać każdy po swojemu."
-  },
   "themeModes": {
     "system": "Jak urządzenie",
     "light": "Jasny",
@@ -165,6 +223,38 @@
         "label": "Włączone",
         "desc": "Filmy zaczynają się z napisami, jeśli je mają."
       }
+    }
+  },
+  "admin": {
+    "groups": {
+      "personalise": "Personalizacja",
+      "defaults": "Domyślne dla wszystkich",
+      "defaultsDesc": "To, co wszyscy widzą, dopóki nie wybiorą własnego w Ustawienia → Wygląd.",
+      "branding": "Marka",
+      "css": "Własny CSS"
+    },
+    "peopleCanChange": "Każdy może to zmienić",
+    "peopleCanChangeOn": "Każdy może wybrać własne w Ustawienia → Wygląd.",
+    "peopleCanChangeOff": "Wszyscy mają ustawienie domyślne powyżej.",
+    "personalisationOff": "Włącz powyżej „{setting}”, aby inni mogli to zmienić.",
+    "ownLook": "Twój własny wygląd jest w Ustawienia → Wygląd"
+  },
+  "cardStyles": {
+    "poster": {
+      "label": "Plakat",
+      "desc": "Tylko okładka, żeby na ekranie zmieściło się najwięcej tytułów."
+    },
+    "title": {
+      "label": "Tytuł",
+      "desc": "Okładka z tytułem pod spodem."
+    },
+    "detailed": {
+      "label": "Szczegóły",
+      "desc": "Okładka, tytuł, twórca, długość i postęp na karcie."
+    },
+    "list": {
+      "label": "Lista",
+      "desc": "Jeden wiersz na tytuł, z małą okładką."
     }
   }
 }

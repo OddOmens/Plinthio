@@ -3,6 +3,7 @@
   "description": "可以在哪里使用 Plinthio，以及离家时的两步验证。",
   "checkAgain": "重新检查",
   "device": {
+    "title": "此设备",
     "connectingFrom": "此设备正从{where}连接",
     "where": {
       "home": "你的家庭网络",
@@ -39,6 +40,7 @@
     "text": "服务器已对互联网开放。强烈建议为管理员开启两步验证（设置 → 安全）。"
   },
   "settings": {
+    "title": "谁可以连接",
     "remoteAccess": {
       "title": "允许从家庭网络之外访问",
       "text": "关闭：只有家里的设备（以及下方的 Tailscale 设备）可以登录或使用任何功能，来自互联网的访问会看到“仅限家庭网络使用”。开启：任何获准在外使用的帐户都可以从任何地方登录。此项只决定允许谁进入：要从互联网访问服务器，还需要 Tailscale Funnel（无需域名）或一个网址（公网地址插件）。"
@@ -54,6 +56,7 @@
     }
   },
   "accounts": {
+    "title": "帐户和两步验证",
     "total": "帐户",
     "withTwoFactor": "已开启两步验证",
     "homeOnly": "仅限家庭网络",

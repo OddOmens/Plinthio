@@ -26,11 +26,12 @@
       </div>
     </div>
 
-    <!-- Its own accent, so it shows the colour being picked rather than the page's. -->
-    <div ref="frameEl" :data-accent="settings.accentTheme || 'zinc'" :class="{ dark: themeStore.isDark }" class="relative w-full overflow-hidden rounded-lg border border-border bg-background" :style="{ height: `${frameHeight}px` }">
+    <!-- Its own accent and surface, so it shows the colours being picked rather than the page's. -->
+    <div ref="frameEl" :data-accent="settings.accentTheme || 'zinc'" :data-surface="settings.surface || themeStore.surface" :class="{ dark: themeStore.isDark }" class="relative w-full overflow-hidden rounded-lg border border-border bg-background" :style="{ height: `${frameHeight}px` }">
       <div class="absolute top-0 left-0 origin-top-left" :style="{ width: `${virtualWidth}px`, height: `${virtualHeight}px`, transform: `scale(${scale})` }">
-        <!-- Shelf: the navigation layout, page width, branding and accent colour. Drawn on a
-             big monitor, where Contained visibly stops at 1440px and Full width doesn't. -->
+        <!-- Shelf: the navigation layout, page width, card style, branding and accent colour.
+             Drawn on a big monitor, where Contained visibly stops at 1440px and Full width
+             doesn't. -->
         <div v-if="view === 'shelf'" class="w-full h-full bg-background text-foreground flex" :class="settings.layoutMode === 'sidebar' ? 'flex-row' : 'flex-col'">
           <aside v-if="settings.layoutMode === 'sidebar'" class="w-[230px] shrink-0 border-r border-border bg-card/40 p-4 flex flex-col gap-1">
             <div class="flex items-center gap-2.5 mb-5 px-1">
@@ -73,14 +74,32 @@
               </div>
               <span class="px-3 h-9 rounded-lg bg-primary text-primary-foreground text-sm font-medium flex items-center gap-1.5 shadow-sm"><Play class="w-4 h-4" />{{ $t('preview.continueWatching') }}</span>
             </div>
-            <div class="grid gap-5" :style="{ gridTemplateColumns: `repeat(${shelfColumns}, minmax(0, 1fr))` }">
-              <div v-for="(card, i) in shelfCards" :key="i" class="flex flex-col gap-2 min-w-0">
+            <div v-if="cardStyle === 'list'" class="flex flex-col gap-2.5">
+              <div v-for="(card, i) in shelfCards.slice(0, LIST_ROWS)" :key="i" class="flex items-center gap-4 p-2.5 pr-5 rounded-xl border border-border bg-card min-w-0">
+                <div class="w-14 aspect-[2/3] shrink-0 rounded-md overflow-hidden bg-muted border border-border/60">
+                  <img :src="card.cover" alt="" class="w-full h-full object-cover" />
+                </div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-base font-semibold truncate">{{ card.title }}</p>
+                  <p class="text-sm text-muted-foreground font-mono">{{ card.year }}</p>
+                </div>
+                <div v-if="i === 1" class="w-40 h-1.5 rounded-full bg-muted overflow-hidden"><div class="h-full w-2/3 bg-primary"></div></div>
+              </div>
+            </div>
+            <div v-else class="grid" :class="cardStyle === 'poster' ? 'gap-3' : 'gap-5'" :style="{ gridTemplateColumns: `repeat(${shelfColumns}, minmax(0, 1fr))` }">
+              <div
+                v-for="(card, i) in shelfCards"
+                :key="i"
+                class="flex flex-col gap-2 min-w-0"
+                :class="cardStyle === 'detailed' ? 'p-2.5 rounded-xl border border-border bg-card' : ''"
+              >
                 <div class="aspect-[2/3] rounded-lg overflow-hidden bg-muted border border-border relative">
                   <img v-if="card.cover" :src="card.cover" alt="" class="w-full h-full object-cover" />
                   <div v-else class="w-full h-full bg-gradient-to-br from-muted to-secondary flex items-center justify-center"><Film class="w-8 h-8 text-muted-foreground/50" /></div>
                   <div v-if="i === 1" class="absolute bottom-0 inset-x-0 h-1.5 bg-black/40"><div class="h-full w-2/3 bg-primary"></div></div>
                 </div>
-                <p class="text-sm font-medium truncate">{{ card.title }}</p>
+                <p v-if="cardStyle !== 'poster'" class="text-sm font-medium truncate">{{ card.title }}</p>
+                <p v-if="cardStyle === 'detailed'" class="-mt-1.5 text-xs text-muted-foreground font-mono">{{ card.year }}</p>
               </div>
             </div>
           </main>
@@ -200,10 +219,12 @@ import { coverUrl } from '../utils/cover';
 import PauseScreen from './PauseScreen.vue';
 import { useThemeStore } from '../stores/theme';
 import { ACCENT_OPTIONS, optionLabel } from '../constants/appearance';
+import { releaseYear } from './shelf/cardInfo';
 import { t } from '../i18n';
 
 const props = defineProps({
-  // { accentTheme, layoutMode, pageWidth, serverName, loginMessage, ratings, showMissingFilms, partyModeEnabled, pauseScreen }
+  // { accentTheme, layoutMode, pageWidth, cardStyle, serverName, loginMessage, ratings, showMissingFilms, partyModeEnabled,
+  //   pauseScreen, surface?, posterSize? } (the last two are this device's own when left out)
   settings: { type: Object, required: true },
   view: { type: String, default: 'shelf' },
   // Which screens to offer (ids from `views`); all of them by default.
@@ -222,11 +243,14 @@ const virtualWidth = computed(() => (props.view === 'shelf' ? 1920 : 1280));
 const virtualHeight = computed(() => ({ shelf: 1200, pause: 720 }[props.view] || 800));
 const contained = computed(() => props.settings.pageWidth === 'contained');
 const widthStyle = computed(() => (contained.value ? { maxWidth: '1440px' } : {}));
-// Roughly what the real shelf fits: more posters per row when it uses the whole screen.
+// Roughly what the real shelf fits: more posters per row when it uses the whole screen, and a
+// step either way for the poster size (assets/main.css --poster-cols: two at full width).
 const shelfColumns = computed(() => {
   const sidebar = props.settings.layoutMode === 'sidebar';
-  if (contained.value) return sidebar ? 5 : 6;
-  return sidebar ? 8 : 9;
+  const base = contained.value ? (sidebar ? 5 : 6) : (sidebar ? 8 : 9);
+  const step = contained.value ? 1 : 2;
+  const size = props.settings.posterSize || themeStore.posterSize;
+  return base + (size === 'compact' ? step : size === 'large' ? -step : 0);
 });
 const frameEl = ref(null);
 const frameWidth = ref(640);
@@ -240,6 +264,9 @@ const ratingsOn = computed(() => {
   return r.showPersonal || r.showCommunity || r.showExternal;
 });
 const pauseMode = computed(() => props.settings.pauseScreen || 'simple');
+const cardStyle = computed(() => props.settings.cardStyle || 'detailed');
+// As many list rows as fill the virtual screen below the header.
+const LIST_ROWS = 11;
 
 const navTabs = computed(() => [
   { label: t('common.all'), icon: LayoutGrid },
@@ -256,6 +283,7 @@ const samples = ref([]);
 const heroItem = ref(null);
 const heroCredits = ref(null);
 const PLACEHOLDER_TITLES = ['The Long Voyage', 'Northern Lights', 'City of Glass', 'Paper Moon', 'Harbour', 'The Quiet Year', 'Second Wind'];
+const PLACEHOLDER_YEARS = ['2021', '2019', '2008', '1973', '2015', '2023', '2011'];
 // A stand-in poster: a two-tone gradient with the title on it, so an empty server's preview
 // still looks like a shelf rather than a row of grey boxes.
 function samplePoster(title, i) {
@@ -278,9 +306,10 @@ const sampleCredits = computed(() => ({
 const shelfCards = computed(() => Array.from({ length: shelfColumns.value * 3 }, (_, i) => {
   // A small library repeats rather than leaving gaps.
   const item = samples.value.length ? samples.value[i % samples.value.length] : null;
+  const n = i % PLACEHOLDER_TITLES.length;
   return item
-    ? { title: item.title, cover: coverUrl(item, { width: 300 }) }
-    : { title: PLACEHOLDER_TITLES[i % PLACEHOLDER_TITLES.length], cover: samplePoster(PLACEHOLDER_TITLES[i % PLACEHOLDER_TITLES.length], i) };
+    ? { title: item.title, cover: coverUrl(item, { width: 300 }), year: releaseYear(item) }
+    : { title: PLACEHOLDER_TITLES[n], cover: samplePoster(PLACEHOLDER_TITLES[n], i), year: PLACEHOLDER_YEARS[n] };
 }));
 
 const hero = computed(() => {

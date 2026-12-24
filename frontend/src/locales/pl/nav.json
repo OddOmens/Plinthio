@@ -1,8 +1,8 @@
 {
   "lists": "Listy",
   "liveTv": "TV na żywo",
-  "searchLibrary": "Szukaj w bibliotece...",
-  "searchEverything": "Szukaj tytułów, autorów, serii...",
+  "searchLibrary": "Szukaj w bibliotece",
+  "searchEverything": "Szukaj tytułów, autorów, serii",
   "clearSearch": "Wyczyść wyszukiwanie",
   "openMenu": "Otwórz menu",
   "closeMenu": "Zamknij menu",
@@ -11,7 +11,6 @@
     "menuTitle": "Menu konta ({name})",
     "menuLabel": "Menu konta użytkownika {name}",
     "someone": "użytkownik",
-    "avatar": "Awatar",
     "expires": "Konto wygasa: {date}",
     "expired": "Wygasło",
     "hoursLeft": "Zostało {count} godz.",
@@ -27,8 +26,8 @@
     "requests": "Prośby",
     "docs": "Dokumentacja",
     "reportProblem": "Zgłoś problem",
-    "lightMode": "Tryb jasny",
-    "darkMode": "Tryb ciemny",
+    "theme": "Motyw",
+    "system": "System",
     "logOut": "Wyloguj się"
   },
   "update": {

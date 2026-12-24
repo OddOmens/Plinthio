@@ -60,9 +60,16 @@
     "customFolders": "Własne foldery",
     "customFoldersShort": "Własne"
   },
+  "group": {
+    "label": "Grupuj według"
+  },
+  "search": {
+    "label": "Szukaj na tej półce",
+    "placeholder": "Szukaj tytułu, autora, serii",
+    "clear": "Wyczyść wyszukiwanie"
+  },
   "filters": {
     "progress": "Postęp",
-    "status": "Status",
     "notStarted": "Nierozpoczęte",
     "inProgress": "W toku",
     "finished": "Ukończone",
@@ -72,19 +79,43 @@
     "thisWeek": "W tym tygodniu",
     "thisMonth": "W tym miesiącu",
     "last3Months": "Ostatnie 3 miesiące",
-    "clear": "Wyczyść filtry"
+    "clear": "Wyczyść filtry",
+    "title": "Filtry",
+    "any": "Dowolny",
+    "clearAll": "Wyczyść wszystko",
+    "done": "Gotowe"
   },
   "sort": {
     "label": "Kolejność sortowania",
-    "title": "A–Z",
-    "added": "Najnowsze",
-    "recent": "Ostatnio otwierane",
-    "release": "Data wydania"
+    "title": "Tytuł",
+    "added": "Data dodania",
+    "recent": "Ostatnio otwarte",
+    "release": "Data wydania",
+    "ascending": "Rosnąco",
+    "descending": "Malejąco"
   },
   "collections": {
     "label": "Kolekcje filmów",
     "grouped": "Kolekcje",
     "all": "Wszystkie filmy"
+  },
+  "view": {
+    "label": "Opcje widoku",
+    "cardStyle": "Styl kart",
+    "posterSize": "Rozmiar plakatów",
+    "thisDevice": "Rozmiar plakatów jest zapisywany tylko na tym urządzeniu.",
+    "lockedHint": "Administrator wybrał styl kart dla wszystkich.",
+    "styles": {
+      "poster": "Plakat",
+      "title": "Tytuł",
+      "detailed": "Szczegóły",
+      "list": "Lista"
+    },
+    "sizes": {
+      "compact": "Kompaktowy",
+      "default": "Domyślny",
+      "large": "Duży"
+    }
   },
   "empty": {
     "title": "Nie znaleziono mediów",
@@ -139,7 +170,7 @@
     "removeDownload": "Usuń pobrany plik",
     "cancelDownload": "Anuluj pobieranie",
     "downloadOffline": "Pobierz do trybu offline",
-    "editMetadata": "Edytuj metadane...",
+    "editMetadata": "Edytuj szczegóły…",
     "hide": "Ukryj na półce",
     "pages": {
       "one": "{count} strona",
@@ -171,5 +202,11 @@
     },
     "confirm": "Ukryj",
     "failed": "Nie udało się tego ukryć. Spróbuj ponownie."
+  },
+  "scope": {
+    "library": "Biblioteka",
+    "collection": "Kolekcja",
+    "remove": "Przestań pokazywać tylko {name}",
+    "collectionMissing": "Ta kolekcja już nie istnieje albo nie ma w niej nic, co możesz zobaczyć."
   }
 }

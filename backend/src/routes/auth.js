@@ -27,6 +27,10 @@ import {
   startPairing, pairingForCode, approvePairing, denyPairing, pairingForDevice, endPairing,
   PAIRING_TTL_MS, POLL_INTERVAL_SECONDS
 } from '../services/deviceLogin.js';
+import {
+  createSession, revokeSession, revokeUserSessions, listSessions, renameSession, cleanSessionName, getSession, presentSession,
+  currentSessionId
+} from '../services/sessions.js';
 
 const router = express.Router();
 const VALID_ROLES = ['admin', 'editor', 'viewer'];
@@ -225,12 +229,13 @@ router.post('/setup', async (req, res) => {
       );
     }
 
-    const token = signSessionToken({ id: userId, username: adminName, role: 'admin', token_version: 0 });
+    const sid = await createSession(db, req, { userId, via: 'setup', where: (await requestLocation(req)).where });
+    const token = signSessionToken({ id: userId, username: adminName, role: 'admin', token_version: 0 }, sid);
 
     res.json({
       message: 'Server initialized successfully',
       token,
-      mediaToken: signMediaToken({ id: userId, token_version: 0 }),
+      mediaToken: signMediaToken({ id: userId, token_version: 0 }, sid),
       user: { id: userId, username: adminName, role: 'admin', avatar: null, expires_at: null, preferences: JSON.parse(adminPrefs) }
     });
   } catch (err) {
@@ -245,9 +250,11 @@ router.post('/setup', async (req, res) => {
 });
 
 // The session a successful sign-in gets, as the login, two-factor and sign-in code routes all
-// return it. `extra` is anything a route adds to the answer.
-async function issueSession(req, res, db, user, where, extra = {}) {
-  const token = signSessionToken(user);
+// return it. `via` is how they signed in, `name` what a code sign-in's device called itself,
+// and `extra` anything a route adds to the answer.
+async function issueSession(req, res, db, user, where, { via, name = null, extra = {} }) {
+  const sid = await createSession(db, req, { userId: user.id, via, name, where });
+  const token = signSessionToken(user, sid);
   const ip = req.ip;
   await db.run(
     'UPDATE users SET last_login_at = CURRENT_TIMESTAMP, last_login_ip = ?, last_login_network = ? WHERE id = ?',
@@ -263,7 +270,7 @@ async function issueSession(req, res, db, user, where, extra = {}) {
   res.json({
     ...extra,
     token,
-    mediaToken: signMediaToken(user),
+    mediaToken: signMediaToken(user, sid),
     user: {
       id: user.id,
       username: user.username,
@@ -413,7 +420,7 @@ router.post('/login', async (req, res) => {
       return fail(`Refused an outside sign-in for "${user.username}": two-factor is required away from home and isn't set up (the password was right; they were told only that sign-in failed)`, 'P112');
     }
 
-    await issueSession(req, res, db, user, loc.where);
+    await issueSession(req, res, db, user, loc.where, { via: 'password' });
   } catch (err) {
     console.error('[auth] login failed:', oneLineError(err));
     res.status(500).json({ error: 'Login failed. Check the server logs for details.' });
@@ -489,7 +496,7 @@ router.post('/login/2fa', async (req, res) => {
 
     codeLock.succeed(lockKey);
     endChallenge(challenge);
-    await issueSession(req, res, db, user, loc.where);
+    await issueSession(req, res, db, user, loc.where, { via: 'two-factor' });
   } catch (err) {
     console.error('[auth] two-factor sign-in failed:', oneLineError(err));
     res.status(500).json({ error: 'Sign-in failed. Check the server logs for details.' });
@@ -559,7 +566,7 @@ router.post('/device/poll', handle(async (req, res) => {
     return sendError(req, res, blocked.code, blocked.message ? { message: blocked.message } : {});
   }
   const loc = await requestLocation(req);
-  await issueSession(req, res, db, user, loc.where, { status: 'approved' });
+  await issueSession(req, res, db, user, loc.where, { via: 'code', name: pairing.deviceName, extra: { status: 'approved' } });
 }));
 
 // Wrong codes per account. A code only names a pairing, but each try is still a guess at
@@ -639,17 +646,23 @@ router.get('/me', authenticateToken, (req, res) => {
 });
 
 // Fresh token for a still-valid one; called on every load, which keeps token lifetimes short.
-router.post('/refresh', authenticateToken, requireSession, (req, res) => {
-  const token = signSessionToken(req.user);
-  res.json({ token, mediaToken: signMediaToken(req.user), user: req.user });
-});
+// The device keeps its session; a token from before devices were listed gets one here.
+router.post('/refresh', authenticateToken, requireSession, handle(async (req, res) => {
+  let sid = req.sessionId;
+  if (!sid) {
+    const db = await getDb();
+    sid = await createSession(db, req, { id: req.legacySessionId, userId: req.user.id, where: (await requestLocation(req)).where });
+  }
+  const token = signSessionToken(req.user, sid);
+  res.json({ token, mediaToken: signMediaToken(req.user, sid), user: req.user });
+}));
 
 // Fresh media token for a long-lived tab.
 router.post('/media-token', authenticateToken, (req, res) => {
   if (req.isApiKey) {
     return res.status(400).json({ error: 'API keys authenticate media requests directly' });
   }
-  res.json({ mediaToken: signMediaToken(req.user) });
+  res.json({ mediaToken: signMediaToken(req.user, req.sessionId) });
 });
 
 // Sign out everywhere: bumps token_version and deletes API keys too. Not allowed with a key,
@@ -661,10 +674,46 @@ router.post('/sign-out-everywhere', authenticateToken, requireSession, handle(as
     [req.user.id]
   );
   const keys = await db.run('DELETE FROM api_keys WHERE user_id = ?', [req.user.id]);
+  await revokeUserSessions(db, req.user.id);
   invalidateUserCache(req.user.id);
   dropPartyMember(req.user.id);
   logger.info('auth', `"${req.user.username}" signed out all sessions${keys.changes ? ` and revoked ${keys.changes} API key${keys.changes === 1 ? '' : 's'}` : ''}`, { ip: req.ip });
   res.json({ message: 'All sessions signed out. Please sign in again.', apiKeysRevoked: keys.changes || 0 });
+}));
+
+// ─── Your devices ────────────────────────────────────────────────────────────────────────
+// Every sign-in still live, so a person can see where they're signed in and sign one out.
+// Session only: an API key could otherwise sign its owner out of everything, one by one.
+
+router.get('/sessions', authenticateToken, requireSession, handle(async (req, res) => {
+  const db = await getDb();
+  res.json({ sessions: await listSessions(db, req.user.id, currentSessionId(req)), currentIsLegacy: !req.sessionId });
+}));
+
+router.post('/sessions/sign-out-others', authenticateToken, requireSession, handle(async (req, res) => {
+  const db = await getDb();
+  const count = await revokeUserSessions(db, req.user.id, { keepSid: currentSessionId(req) });
+  if (count) logger.info('auth', `"${req.user.username}" signed out ${count} other device${count === 1 ? '' : 's'}`, { ip: req.ip });
+  res.json({ count });
+}));
+
+router.patch('/sessions/:id', authenticateToken, requireSession, handle(async (req, res) => {
+  const { name, problem } = cleanSessionName(req.body?.name);
+  if (problem) return sendError(req, res, 'P001', { message: problem });
+  const db = await getDb();
+  const session = await renameSession(db, req.user.id, req.params.id, name, currentSessionId(req));
+  if (!session) return sendError(req, res, 'P002', { message: 'No such device' });
+  res.json({ session });
+}));
+
+// Signing out this device is allowed too; the app then signs out as it would on a 401.
+router.delete('/sessions/:id', authenticateToken, requireSession, handle(async (req, res) => {
+  const db = await getDb();
+  const row = await getSession(db, req.user.id, req.params.id);
+  if (!row || !(await revokeSession(db, req.user.id, row.id))) return sendError(req, res, 'P002', { message: 'No such device' });
+  const shown = presentSession(row);
+  logger.info('auth', `"${req.user.username}" signed out ${row.id === currentSessionId(req) ? 'this device' : `a device (${shown.name ? `"${shown.name}", ` : ''}${shown.description})`}`, { ip: req.ip });
+  res.json({ ok: true });
 }));
 
 // ─── Two-factor setup ────────────────────────────────────────────────────────────────────
@@ -746,11 +795,14 @@ router.post('/2fa/enable', authenticateToken, sessionOnly, handle(async (req, re
          totp_last_step = ?, totp_recovery = ?, token_version = token_version + 1 WHERE id = ?`,
     [sealSecret(secret), step, stored, req.user.id]
   );
+  await revokeUserSessions(db, req.user.id, { keepSid: req.sessionId });
+  // The old token this device had dies with the version bump, so its new one needs a session.
+  const sid = req.sessionId || await createSession(db, req, { userId: req.user.id, where: (await requestLocation(req)).where });
   invalidateUserCache(req.user.id);
   const user = { ...req.user, token_version: (req.user.token_version || 0) + 1 };
-  const token = signSessionToken(user);
+  const token = signSessionToken(user, sid);
   logger.info('auth', `"${req.user.username}" turned on two-factor sign-in`);
-  res.json({ ...(await twoFactorStatus(db, req.user.id)), recoveryCodes: codes, token, mediaToken: signMediaToken(user) });
+  res.json({ ...(await twoFactorStatus(db, req.user.id)), recoveryCodes: codes, token, mediaToken: signMediaToken(user, sid) });
 }));
 
 // Password plus a code, for turning 2FA off or new backup codes. Wrong answers are limited by

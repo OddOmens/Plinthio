@@ -1,9 +1,7 @@
 <template>
-  <div class="min-h-screen bg-background text-foreground transition-colors" :class="isSidebarLayout ? 'flex flex-col md:flex-row' : 'flex flex-col'">
-    <Sidebar v-if="isSidebarLayout" activeType="all" @filter-type="goToShelf" />
-    <div class="flex-1 flex flex-col min-w-0">
-    <!-- Top bar, same width as the content below -->
-    <header class="bg-card/60 backdrop-blur-md border-b border-border sticky top-0 z-30 safe-top transition-colors">
+  <AppShell>
+    <!-- Someone signed out gets no app navigation, so the docs bring their own top bar. -->
+    <header v-if="!authStore.user" class="bg-card/60 backdrop-blur-md border-b border-border sticky top-0 z-30 safe-top transition-colors">
       <div class="page-width mx-auto px-4 sm:px-6 lg:px-8 h-[60px] flex items-center justify-between gap-2">
         <div class="flex items-center gap-3 min-w-0">
           <router-link to="/" class="flex items-center gap-2 hover:opacity-80 transition min-w-0">
@@ -753,7 +751,7 @@
                     <span class="text-foreground break-all">{{ endpoint.path }}</span>
                   </div>
                   <DocText :keypath="`docs.api.endpoints.${endpoint.id}`" tag="p" class="text-muted-foreground">
-                    <template v-if="endpoint.id === 'items'" #params><template v-for="(param, i) in ['type', 'search', 'author', 'series', 'limit', 'offset']" :key="param">{{ i ? ', ' : '' }}<code class="text-foreground bg-muted px-1">{{ param }}</code></template></template>
+                    <template v-if="endpoint.id === 'items'" #params><template v-for="(param, i) in ['mediaType', 'search', 'searchIn', 'author', 'series', 'progress', 'genre', 'addedWithinDays', 'sort', 'order', 'limit', 'offset']" :key="param">{{ i ? ', ' : '' }}<code class="text-foreground bg-muted px-1">{{ param }}</code></template></template>
                     <template v-if="endpoint.id === 'hide'" #unhide><code class="text-foreground bg-muted px-1">unhide</code></template>
                     <template v-if="endpoint.id === 'audioStream'" #token><code class="text-foreground bg-muted px-1">?token=...</code></template>
                     <template v-if="endpoint.id === 'progress'" #body><code class="text-foreground bg-muted px-1">&#123; "currentTime": 120.5, "isFinished": false &#125;</code></template>
@@ -942,16 +940,14 @@ header input[type="text"] {
 
       </main>
     </div>
-  </div>
-  </div>
+  </AppShell>
 </template>
 
 <script setup>
 import AppLogo from '../components/AppLogo.vue';
 import { ref, computed, watch, onMounted, nextTick, h, Fragment } from 'vue';
-import { useRouter } from 'vue-router';
 import { useCustomizationStore } from '../stores/customization';
-import Sidebar from '../components/Sidebar.vue';
+import AppShell from '../components/AppShell.vue';
 import {
   BookOpen,
   Headphones,
@@ -1014,12 +1010,6 @@ const Mono = (_, { slots }) => h('code', { class: 'text-foreground bg-muted px-1
 
 const authStore = useAuthStore();
 const customizationStore = useCustomizationStore();
-const router = useRouter();
-// User's nav layout when allowed, else the server default.
-const isSidebarLayout = computed(() => customizationStore.effectiveLayoutMode(authStore.user) === 'sidebar');
-function goToShelf(type) {
-  router.push({ path: '/', query: type && type !== 'all' ? { type } : {} });
-}
 
 const activeSection = ref('overview');
 

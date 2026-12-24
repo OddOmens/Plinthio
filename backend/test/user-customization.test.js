@@ -46,7 +46,8 @@ describe('/api/customization user customization rules & server defaults', () => 
       accentColor: true,
       layoutMode: true,
       pageWidth: true,
-      pauseScreen: true
+      pauseScreen: true,
+      cardStyle: true
     });
   });
 
@@ -84,7 +85,8 @@ describe('/api/customization user customization rules & server defaults', () => 
       accentColor: false,
       layoutMode: true,
       pageWidth: true,
-      pauseScreen: true
+      pauseScreen: true,
+      cardStyle: true
     });
 
     const getRes = await fetch(`${server.baseUrl}/api/customization`);
@@ -126,5 +128,86 @@ describe('/api/customization user customization rules & server defaults', () => 
     const spanish = await sendJson(server.baseUrl, 'PATCH', '/customization', adminToken, { subtitles: { language: 'es' } });
     assert.deepEqual(spanish.body.subtitles, { on: true, language: 'es' });
     assert.deepEqual((await (await fetch(`${server.baseUrl}/api/customization`)).json()).subtitles, { on: true, language: 'es' });
+  });
+
+  test('a refused PATCH saves none of its fields', async () => {
+    const before = await (await fetch(`${server.baseUrl}/api/customization`)).json();
+    const cases = [
+      { serverName: 'Half saved', accentTheme: 'rose', pageWidth: 'invalid-width' },
+      { loginMessage: 'Half saved', layoutMode: 'sidebar', pauseScreen: 'nope' },
+      { customCss: 'body { color: red; }', defaultLanguage: 'xx' },
+      { serverName: 'Half saved', subtitles: { on: 'yes' } },
+      { accentTheme: 'rose', userCustomization: ['not', 'an', 'object'] },
+      { pageWidth: 'contained', cardStyle: 'mosaic' }
+    ];
+    for (const body of cases) {
+      const res = await sendJson(server.baseUrl, 'PATCH', '/customization', adminToken, body);
+      assert.equal(res.status, 400, JSON.stringify(body));
+    }
+    const after = await (await fetch(`${server.baseUrl}/api/customization`)).json();
+    assert.deepEqual(after, before);
+  });
+
+  test('an unknown accent or layout falls back to the default instead of failing', async () => {
+    const set = await sendJson(server.baseUrl, 'PATCH', '/customization', adminToken, { accentTheme: 'teal', layoutMode: 'sidebar' });
+    assert.equal(set.status, 200);
+    assert.equal(set.body.accentTheme, 'teal');
+    assert.equal(set.body.layoutMode, 'sidebar');
+
+    const unknown = await sendJson(server.baseUrl, 'PATCH', '/customization', adminToken, { accentTheme: 'not-a-colour', layoutMode: 'floating' });
+    assert.equal(unknown.status, 200);
+    assert.equal(unknown.body.accentTheme, 'zinc');
+    assert.equal(unknown.body.layoutMode, 'topnav');
+  });
+
+  test('PATCH answers with the same config GET gives, plus a message', async () => {
+    const patched = await sendJson(server.baseUrl, 'PATCH', '/customization', adminToken, { pauseScreen: 'bedtime' });
+    assert.equal(patched.status, 200);
+    const { message, ...config } = patched.body;
+    assert.equal(typeof message, 'string');
+    assert.equal(config.pauseScreen, 'bedtime');
+    const fetched = await (await fetch(`${server.baseUrl}/api/customization`)).json();
+    assert.deepEqual(config, fetched);
+    for (const key of ['serverName', 'customCss', 'accentTheme', 'loginMessage', 'layoutMode', 'pauseScreen', 'pageWidth', 'cardStyle',
+      'defaultLanguage', 'userCustomization', 'subtitles', 'ratings', 'showMissingFilms', 'partyModeEnabled', 'liveTvEnabled']) {
+      assert.ok(key in fetched, `GET /api/customization has ${key}`);
+    }
+  });
+
+  test('userCustomization changes only the switches it names', async () => {
+    await sendJson(server.baseUrl, 'PATCH', '/customization', adminToken, { userCustomization: { accentColor: true, pauseScreen: false } });
+    const res = await sendJson(server.baseUrl, 'PATCH', '/customization', adminToken, { userCustomization: { layoutMode: false } });
+    assert.deepEqual(res.body.userCustomization, {
+      enabled: true,
+      accentColor: true,
+      layoutMode: false,
+      pageWidth: true,
+      pauseScreen: false,
+      cardStyle: true
+    });
+  });
+
+  test('cardStyle: detailed by default, an admin can set another and lock it, an unknown one is refused', async () => {
+    const start = await (await fetch(`${server.baseUrl}/api/customization`)).json();
+    assert.equal(start.cardStyle, 'detailed');
+
+    assert.equal((await sendJson(server.baseUrl, 'PATCH', '/customization', viewerToken, { cardStyle: 'list' })).status, 403);
+    assert.equal((await sendJson(server.baseUrl, 'PATCH', '/customization', adminToken, { cardStyle: 'mosaic' })).status, 400);
+    assert.equal((await sendJson(server.baseUrl, 'PATCH', '/customization', adminToken, { cardStyle: 7 })).status, 400);
+
+    const set = await sendJson(server.baseUrl, 'PATCH', '/customization', adminToken, {
+      cardStyle: 'poster',
+      userCustomization: { cardStyle: false }
+    });
+    assert.equal(set.status, 200);
+    assert.equal(set.body.cardStyle, 'poster');
+    assert.equal(set.body.userCustomization.cardStyle, false);
+    assert.equal(set.body.userCustomization.pageWidth, true, 'other switches are untouched');
+
+    const after = await (await fetch(`${server.baseUrl}/api/customization`)).json();
+    assert.equal(after.cardStyle, 'poster');
+    assert.equal(after.userCustomization.cardStyle, false);
+
+    await sendJson(server.baseUrl, 'PATCH', '/customization', adminToken, { cardStyle: 'detailed', userCustomization: { cardStyle: true } });
   });
 });

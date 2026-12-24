@@ -1,8 +1,5 @@
 <template>
-  <div class="min-h-screen bg-background transition-colors" :class="isSidebarLayout ? 'flex flex-col md:flex-row' : 'flex flex-col'">
-    <Sidebar v-if="isSidebarLayout" active-type="podcast" @filter-type="goToShelf" @update:searchQuery="searchShelf" />
-    <Navbar v-else active-type="podcast" @filter-type="goToShelf" @update:searchQuery="searchShelf" />
-
+  <AppShell active-type="podcast">
     <main class="page-width mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 pb-24 flex-1 flex flex-col gap-6 min-w-0">
       <div class="min-w-0">
         <h1 class="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2"><Podcast class="w-6 h-6" /> {{ $t('features.podcasts.title') }}</h1>
@@ -78,30 +75,22 @@
         </div>
       </div>
     </main>
-  </div>
+  </AppShell>
 </template>
 
 <script setup>
-import { ref, reactive, computed, onMounted } from 'vue';
-import { useRouter } from 'vue-router';
+import { ref, reactive, onMounted } from 'vue';
 import { Podcast, RefreshCw, Trash2, Download, Play, Loader2 } from '@lucide/vue';
 import api from '../api/client';
 import { t } from '../i18n';
 import { useAuthStore } from '../stores/auth';
 import { useDialogStore } from '../stores/dialog';
-import { useCustomizationStore } from '../stores/customization';
 import { formatDate, formatDurationShort } from '../utils/settingsFormat';
-import Navbar from '../components/Navbar.vue';
-import Sidebar from '../components/Sidebar.vue';
+import AppShell from '../components/AppShell.vue';
 import { inputClass, primaryBtn, errorText } from '../components/features/ui';
 
-const router = useRouter();
 const authStore = useAuthStore();
 const dialog = useDialogStore();
-const customizationStore = useCustomizationStore();
-const isSidebarLayout = computed(() => customizationStore.effectiveLayoutMode(authStore.user) === 'sidebar');
-const goToShelf = (type) => router.push({ path: '/', query: { type } });
-const searchShelf = (query) => router.push(query ? { path: '/', query: { search: query } } : { path: '/' });
 
 const feeds = ref([]);
 const libraries = ref([]);

@@ -1,0 +1,25 @@
+{
+  "label": "Einstellung finden",
+  "clear": "Suche leeren",
+  "shortcut": "Mit / suchen",
+  "results": {
+    "one": "{count} Treffer",
+    "other": "{count} Treffer"
+  },
+  "empty": "Nichts passt zu „{query}“.",
+  "emptyHint": "Versuch ein anderes Wort, etwa Passwort, dunkel, Untertitel oder Backup.",
+  "elsewhere": {
+    "admin": "Verwaltung",
+    "settings": "Deine Einstellungen"
+  },
+  "cards": {
+    "surface": "Flächenfarben",
+    "cardStyle": "Kartenstil der Bibliothek",
+    "navigation": "Seitenleiste und obere Leiste",
+    "totals": "Deine Gesamtwerte",
+    "version": "Version und Updates",
+    "libraryFolders": "Bibliotheksordner",
+    "metadataEditor": "Titel bearbeiten und zuordnen",
+    "accounts": "Konten und Rollen"
+  }
+}

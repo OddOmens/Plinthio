@@ -1,0 +1,38 @@
+{
+  "sections": {
+    "browse": "Explorar",
+    "libraries": "Bibliotecas",
+    "lists": "Listas",
+    "collections": "Coleções",
+    "you": "Você"
+  },
+  "sidebarLabel": "Navegação da biblioteca",
+  "topbarLabel": "Tipos de mídia",
+  "menu": "Menu",
+  "more": "Mais",
+  "counting": "Contando",
+  "settings": {
+    "title": "Barra lateral e barra superior",
+    "desc": "Escolha o que a barra lateral mostra e em que ordem, e quais abas a barra superior mantém.",
+    "adminDesc": "A navegação com que todos começam. Cada pessoa pode montar a sua, a menos que você desative isso.",
+    "sectionsTitle": "Seções da barra lateral",
+    "sectionsDesc": "Mostradas nesta ordem na barra lateral e no menu do celular. Seções vazias não aparecem.",
+    "topbarTitle": "Abas da barra superior",
+    "topbarDesc": "As abas que não couberem vão para Mais.",
+    "moveUp": "Mover {section} para cima",
+    "moveDown": "Mover {section} para baixo",
+    "lockedTitle": "Definido pelo administrador",
+    "locked": "Seu administrador escolheu a navegação para todos neste servidor.",
+    "userCanChange": "Cada pessoa pode mudar isso",
+    "userCanChangeDesc": "Desativado, todos recebem este layout. As escolhas de cada um ficam guardadas para quando voltar a ser ativado.",
+    "reset": "Usar o padrão",
+    "loadError": "Não foi possível carregar as configurações de navegação.",
+    "sectionDescs": {
+      "browse": "Tipos de mídia, Listas e TV ao vivo",
+      "libraries": "Cada biblioteca, com quantos títulos tem",
+      "lists": "Suas listas e listas inteligentes",
+      "collections": "Suas pastas personalizadas da estante",
+      "you": "Downloads, Pedidos, Estatísticas e Retrospectiva"
+    }
+  }
+}

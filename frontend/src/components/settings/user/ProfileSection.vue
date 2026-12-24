@@ -1,7 +1,7 @@
 <template>
   <SectionHeader :title="$t('settings.profile.title')" :description="$t('settings.profile.description')" />
 
-  <SettingsCard>
+  <SettingsCard id="profile-avatar">
     <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
       <div class="relative flex-shrink-0">
         <img

@@ -5,7 +5,7 @@
       "server": "Serwer",
       "library": "Biblioteka",
       "people": "Osoby",
-      "settings": "Ustawienia",
+      "settings": "Ustawienia serwera",
       "system": "System"
     },
     "items": {
@@ -23,7 +23,7 @@
       },
       "metadata": {
         "label": "Metadane",
-        "desc": "Klucz TMDB i dopasowywanie tytułów"
+        "desc": "Włączanie źródeł, klucze TMDB, Google Books i Comic Vine, domowe nagrania, edycja tytułów"
       },
       "kids": {
         "label": "Tryb dziecięcy",
@@ -43,15 +43,15 @@
       },
       "appearance": {
         "label": "Wygląd",
-        "desc": "Domyślne ustawienia, nazwa, własny CSS"
+        "desc": "Wygląd serwera, co inni mogą zmienić, nazwa, własny CSS"
       },
       "features": {
         "label": "Funkcje",
-        "desc": "Widoki półki, oceny, wspólne seanse"
+        "desc": "Widoki półki, oceny, brakujące filmy, wspólne seanse, prośby i Seerr"
       },
       "playback": {
         "label": "Odtwarzanie",
-        "desc": "Akceleracja sprzętowa, czołówka"
+        "desc": "Napisy, akceleracja sprzętowa, przekonwertowane kopie, czołówka"
       },
       "liveTv": {
         "label": "TV na żywo",
@@ -82,13 +82,13 @@
     "description": "Jak Plinthio wygląda dla wszystkich: domyślne ustawienia serwera, jego nazwa i twój własny CSS. Zmiany zapisują się na bieżąco.",
     "personalize": {
       "label": "Pozwól na personalizację",
-      "desc": "Każdy może wybrać własny kolor, nawigację, szerokość i ekran pauzy w Ustawienia → Wygląd. Wyłącz, aby wszyscy mieli wygląd serwera."
+      "desc": "Każdy może wybrać własny kolor, nawigację, szerokość, ekran pauzy i styl kart w Ustawienia → Wygląd. Wyłącz, aby wszyscy mieli wygląd serwera."
     },
-    "usersCanChange": "Użytkownicy mogą zmienić",
     "cards": {
       "accent": "Kolor wyróżnienia na przyciskach, plakietkach i bieżącej karcie.",
       "pageWidth": "Jak szerokie są strony na dużym ekranie.",
-      "pauseScreen": "Co pojawia się po kilku sekundach pauzy; znika, gdy ktoś poruszy myszą lub dotknie ekranu. Obsada, ekipa i ciekawostki pochodzą z TMDB, gdy ustawiony jest klucz."
+      "pauseScreen": "Co pojawia się po kilku sekundach pauzy; znika, gdy ktoś poruszy myszą lub dotknie ekranu. Obsada, ekipa i ciekawostki pochodzą z TMDB, gdy ustawiony jest klucz.",
+      "cardStyle": "Ile pokazuje każdy tytuł na półkach biblioteki."
     },
     "branding": {
       "title": "Nazwa i komunikat logowania",
@@ -844,8 +844,8 @@
       },
       "keyLabel": "Klucz API TMDB",
       "placeholderReplace": "Wklej nowy klucz, aby go zastąpić",
-      "placeholderOptional": "Wklej własny klucz TMDB (opcjonalnie)",
-      "placeholderToken": "Wklej swój token dostępu do odczytu API TMDB",
+      "placeholderOptional": "Własny klucz TMDB (opcjonalnie)",
+      "placeholderToken": "Wklej token odczytu TMDB",
       "saveKey": "Zapisz klucz",
       "useBuiltIn": "Użyj wbudowanego klucza",
       "getOne": "Darmowy klucz uzyskasz na {link}.",
@@ -863,7 +863,7 @@
         "notSet": "Nie ustawiono"
       },
       "keyLabel": "Klucz API Google Books",
-      "placeholder": "Wklej klucz API Google Books (opcjonalnie)",
+      "placeholder": "Klucz Google Books (opcjonalnie)",
       "placeholderReplace": "Wklej nowy klucz, aby go zastąpić",
       "saveKey": "Zapisz klucz",
       "getOne": "Utwórz go za darmo w {link}: włącz Books API, a potem Dane logowania → Utwórz dane logowania → Klucz API.",

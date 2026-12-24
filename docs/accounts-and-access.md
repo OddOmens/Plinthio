@@ -141,6 +141,33 @@ extends it.
 - **Admin → Activity** shows each person's sign-in history and what they've been reading and
   watching.
 
+## Your devices
+
+Every sign-in counts as a device of its own: a browser, the phone app, a TV signed in with a
+code. **Settings → Devices** lists the ones still signed in to your account, with what each
+one is (for example "Safari on iPhone" or "Plinthio for Google TV"), whether it was last used
+at home, over Tailscale or from outside, its address, and when it was last used. The one
+you're using is marked.
+
+- **Give a device a name** so it's easy to recognise later ("Kitchen iPad"). A TV signed in
+  with a code starts with the name it gave itself.
+- **Sign out a device** you no longer use or don't recognise. It's signed out at once, on its
+  very next request, and has to sign in again. Signing out the device you're on works too.
+- **Sign out other devices** keeps only the one you're using. Unlike **Sign out of all
+  devices**, it leaves your API keys alone.
+- A device that hasn't been used for longer than a sign-in lasts (7 days by default) drops
+  off the list on its own.
+- Apps that were signed in before devices were listed keep working, and show up the next time
+  they open.
+
+To sign in a TV or another device with the code it shows, choose **Link a device** in the
+account menu (or open `/link` on your server) and type the code.
+
+Admins can see anyone's devices under **Admin → Users**, and sign one out for them, for
+example when a phone is lost or a TV has been given away. Signing someone else's device out
+is recorded in Admin → Logs. API keys aren't devices: they're listed and removed under
+**Settings → Apps & API keys**.
+
 ## Two-factor sign-in
 
 Optional, for anyone. With it on, signing in asks for a 6-digit code from an authenticator
