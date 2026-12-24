@@ -127,6 +127,7 @@
         <p class="field-hint">{{ $t('admin.users.newPasswordHint') }}</p>
       </div>
     </form>
+    <UserDevices v-if="edit" :key="edit.original.id" :user="edit.original" :is-self="edit.isSelf" />
     <template #footer>
       <button v-if="edit && !edit.isSelf" type="button" @click="deleteUser" class="btn btn-danger">
         <Trash2 class="w-3.5 h-3.5" /> {{ $t('common.delete') }}
@@ -148,6 +149,7 @@ import SectionHeader from '../settings/SectionHeader.vue';
 import SettingsCard from '../settings/SettingsCard.vue';
 import SettingsDialog from '../settings/SettingsDialog.vue';
 import ToggleRow from '../settings/ToggleRow.vue';
+import UserDevices from './UserDevices.vue';
 import { t, te } from '../../i18n';
 
 defineProps({

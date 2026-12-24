@@ -8,6 +8,7 @@
     },
     "profile": { "label": "Perfil", "desc": "Tu foto y tu rol" },
     "security": { "label": "Seguridad", "desc": "Contraseña, verificación en dos pasos, dispositivos" },
+    "devices": { "label": "Dispositivos", "desc": "Dónde has iniciado sesión, vincular una TV" },
     "appearance": { "label": "Apariencia", "desc": "Claro u oscuro, colores, navegación, tamaño del texto, idioma" },
     "shelves": { "label": "Estanterías", "desc": "Tipos de medios, página de inicio, filas, vistas" },
     "hidden": { "label": "Ocultos", "desc": "Bibliotecas, series, autores y títulos que has ocultado" },

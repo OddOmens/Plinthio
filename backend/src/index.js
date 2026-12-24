@@ -59,6 +59,7 @@ import navRoutes from './routes/nav.js';
 import networkRoutes from './routes/network.js';
 import { noteProxyHeaders, noteTailscale } from './services/network.js';
 import { warmThumbnailCache } from './services/thumbnails.js';
+import { pruneSessions } from './services/sessions.js';
 import { initBackupScheduler } from './services/backup.js';
 import { initAutoScan } from './services/autoScan.js';
 import { initPodcastRefresh } from './services/podcasts.js';
@@ -387,6 +388,8 @@ async function start() {
       sweepPageCache(cacheMaxAgeMs);
       sweepPdfPageCache(cacheMaxAgeMs);
       sweepTrickplayCache();
+      // Signed-in devices that can no longer be used (services/sessions.js).
+      pruneSessions().catch((err) => console.error('[auth] could not prune old sessions:', oneLineError(err)));
     };
     sweepCaches();
     setInterval(sweepCaches, 60 * 60 * 1000).unref();

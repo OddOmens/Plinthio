@@ -28,17 +28,24 @@
     <TwoFactorSetup />
   </SettingsCard>
 
-  <SettingsCard id="security-devices" :title="$t('settings.security.devices.title')" :description="$t('settings.security.devices.desc')">
-    <button @click="signOutEverywhere" :disabled="signingOutEverywhere" class="btn btn-danger">
-      <LogOut class="w-3.5 h-3.5" />
-      {{ signingOutEverywhere ? $t('settings.security.devices.signingOut') : $t('settings.security.devices.signOutAll') }}
-    </button>
+  <SettingsCard id="security-devices" :title="$t('settings.security.devices.confirmTitle')" :description="$t('settings.security.devices.desc')">
+    <div class="flex flex-wrap items-center gap-2">
+      <button @click="signOutEverywhere" :disabled="signingOutEverywhere" class="btn btn-danger">
+        <LogOut class="w-3.5 h-3.5" />
+        {{ signingOutEverywhere ? $t('settings.security.devices.signingOut') : $t('settings.security.devices.signOutAll') }}
+      </button>
+      <!-- One device at a time, keeping the API keys, is in Devices. -->
+      <router-link :to="{ path: '/settings', query: { tab: 'devices' } }" class="btn btn-secondary">
+        <MonitorSmartphone class="w-3.5 h-3.5" aria-hidden="true" />
+        {{ $t('devices.security.seeDevices') }}
+      </router-link>
+    </div>
   </SettingsCard>
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue';
-import { LogOut } from '@lucide/vue';
+import { LogOut, MonitorSmartphone } from '@lucide/vue';
 import api from '../../../api/client';
 import { useAuthStore } from '../../../stores/auth';
 import { useDialogStore } from '../../../stores/dialog';

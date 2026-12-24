@@ -1,0 +1,72 @@
+{
+  "title": "Geräte",
+  "description": "Überall, wo du angemeldet bist, und wie du einen Fernseher, E-Reader oder eine App verknüpfst.",
+  "signedIn": {
+    "title": "Angemeldet",
+    "desc": "Jeder Browser, jedes Handy, jeder Fernseher und jede App, die mit deinem Konto angemeldet sind. Wenn du eins nicht erkennst, melde es ab.",
+    "empty": "Es sind keine Geräte angemeldet.",
+    "legacy": "Dieses Gerät wurde angemeldet, bevor Geräte hier aufgelistet wurden. Es erscheint, sobald es seine Anmeldung erneuert, meist beim nächsten Öffnen von Plinthio.",
+    "signOutOthers": "Alle anderen Geräte abmelden",
+    "othersTitle": "Alle anderen Geräte abmelden?",
+    "othersMessage": "Alle anderen Geräte, die mit deinem Konto angemeldet sind, müssen sich neu anmelden. Dieses Gerät bleibt angemeldet und deine API-Schlüssel funktionieren weiter.",
+    "othersDone": {
+      "one": "{count} Gerät abgemeldet",
+      "other": "{count} Geräte abgemeldet"
+    },
+    "othersNone": "Es waren keine anderen Geräte angemeldet",
+    "othersFailed": "Die anderen Geräte konnten nicht abgemeldet werden",
+    "everywhere": "Um auch dieses Gerät abzumelden und deine API-Schlüssel zu widerrufen, nutze „{action}“ unter Sicherheit.",
+    "everywhereLink": "Sicherheit öffnen"
+  },
+  "row": {
+    "thisDevice": "Dieses Gerät",
+    "where": {
+      "home": "Zu Hause",
+      "tailscale": "Über Tailscale",
+      "outside": "Unterwegs"
+    },
+    "via": {
+      "password": "{when} mit Passwort angemeldet",
+      "two-factor": "{when} mit Zwei-Faktor angemeldet",
+      "code": "{when} mit einem Code angemeldet",
+      "setup": "{when} bei der Einrichtung angemeldet",
+      "unknown": "{when} angemeldet"
+    },
+    "active": "Aktiv {when}",
+    "activeNow": "Gerade aktiv",
+    "rename": "Umbenennen",
+    "renameLabel": "{device} umbenennen",
+    "nameLabel": "Gerätename",
+    "nameHint": "Bis zu 40 Zeichen. Leer lassen, um den Namen zu nutzen, den das Gerät selbst angibt.",
+    "signOut": "Abmelden",
+    "signOutLabel": "{device} abmelden"
+  },
+  "confirm": {
+    "title": "Dieses Gerät abmelden?",
+    "message": "{device} muss sich neu anmelden.",
+    "someoneMessage": "{device} muss sich neu anmelden, bevor {user} Plinthio darauf nutzen kann.",
+    "currentTitle": "Hier abmelden?",
+    "currentMessage": "Das ist das Gerät, das du gerade benutzt. Du kommst zurück zur Anmeldeseite.",
+    "failed": "Das Gerät konnte nicht abgemeldet werden"
+  },
+  "link": {
+    "title": "Gerät verknüpfen",
+    "desc": "Ein Fernseher oder anderes Gerät kann einen kurzen Code anzeigen, statt nach deinem Passwort zu fragen. Gib den Code ein, um es mit deinem Konto anzumelden.",
+    "button": "Code eingeben"
+  },
+  "kobo": {
+    "title": "Kobo-E-Reader",
+    "desc": "Synchronisiere Bücher und Lesefortschritt mit einem Kobo über seinen eigenen Link."
+  },
+  "apiKeys": {
+    "desc": "Für Skripte und Apps, die sich mit einem Schlüssel statt einem Passwort anmelden."
+  },
+  "security": {
+    "seeDevices": "Deine Geräte ansehen"
+  },
+  "admin": {
+    "title": "Geräte",
+    "desc": "Wo {user} angemeldet ist. Ein Gerät, das du abmeldest, muss sich neu anmelden.",
+    "empty": "{user} ist gerade nirgends angemeldet."
+  }
+}

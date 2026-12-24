@@ -8,6 +8,7 @@
     },
     "profile": { "label": "Profile", "desc": "Your picture and role" },
     "security": { "label": "Security", "desc": "Password, two-factor, devices" },
+    "devices": { "label": "Devices", "desc": "Where you're signed in, linking a TV" },
     "appearance": { "label": "Appearance", "desc": "Light or dark, colours, navigation, text size, language" },
     "shelves": { "label": "Shelves", "desc": "Media types, start page, home rows, views" },
     "hidden": { "label": "Hidden", "desc": "Libraries, series, authors and titles you've hidden" },

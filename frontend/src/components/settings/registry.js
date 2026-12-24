@@ -7,7 +7,7 @@
 // `keywords` English words that always match, whatever the language. `aliases` are older
 // anchors (#two-factor) that still lead to the card.
 import {
-  UserRound, Lock, Palette, LayoutGrid, EyeOff, BarChart3, Plug, Sparkles, RefreshCcw,
+  UserRound, Lock, MonitorSmartphone, Palette, LayoutGrid, EyeOff, BarChart3, Plug, Sparkles, RefreshCcw,
   LayoutDashboard, Folder, HeartPulse, Baby, Users, History, ToggleRight, MonitorPlay, RadioTower,
   Globe, DatabaseBackup, ScrollText
 } from '@lucide/vue';
@@ -31,7 +31,17 @@ const userSections = [
     cards: [
       card('security-password', 'common.password', ['password', 'change password', 'login']),
       card('security-two-factor', 'settings.security.twoFactor.title', ['2fa', 'two-factor', 'mfa', 'otp', 'totp', 'authenticator', 'backup codes'], { aliases: ['two-factor'] }),
-      card('security-devices', 'settings.security.devices.title', ['sign out', 'log out', 'logout', 'devices', 'sessions'])
+      card('security-devices', 'settings.security.devices.confirmTitle', ['sign out', 'log out', 'logout', 'devices', 'sessions'])
+    ]
+  },
+  {
+    id: 'devices',
+    group: 'account',
+    icon: MonitorSmartphone,
+    keywords: ['devices', 'sessions', 'signed in', 'sign out', 'phone', 'tv', 'iphone', 'browser', 'link'],
+    cards: [
+      card('devices-signed-in', 'devices.signedIn.title', ['devices', 'sessions', 'signed in', 'sign out', 'log out', 'phone', 'iphone', 'ipad', 'android', 'tv', 'browser', 'rename']),
+      card('devices-link', 'devices.link.title', ['link', 'tv', 'code', 'device code', 'pair', 'register', 'apple tv', 'google tv'])
     ]
   },
   {
@@ -301,7 +311,7 @@ export const userPage = {
   groups: ['account', 'yours', 'connect'],
   sections: userSections,
   // Older ?tab= names still used in links, docs and the apps.
-  aliases: { account: 'security', preferences: 'shelves', stats: 'activity', apikeys: 'apps' },
+  aliases: { account: 'security', preferences: 'shelves', stats: 'activity', apikeys: 'apps', sessions: 'devices' },
   groupLabel: (group) => t(`settings.nav.groups.${group}`),
   label: (id) => t(`settings.nav.${id}.label`),
   desc: (id) => t(`settings.nav.${id}.desc`),

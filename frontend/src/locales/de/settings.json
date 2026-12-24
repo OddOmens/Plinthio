@@ -8,6 +8,7 @@
     },
     "profile": { "label": "Profil", "desc": "Dein Bild und deine Rolle" },
     "security": { "label": "Sicherheit", "desc": "Passwort, Zwei-Faktor, Geräte" },
+    "devices": { "label": "Geräte", "desc": "Wo du angemeldet bist, Fernseher verknüpfen" },
     "appearance": { "label": "Darstellung", "desc": "Hell oder dunkel, Farben, Navigation, Textgröße, Sprache" },
     "shelves": { "label": "Regale", "desc": "Medientypen, Startseite, Reihen, Ansichten" },
     "hidden": { "label": "Ausgeblendet", "desc": "Ausgeblendete Bibliotheken, Reihen, Autoren und Titel" },

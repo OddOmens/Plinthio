@@ -197,7 +197,7 @@
                   </button>
                   <template v-if="showActionMenu">
                     <div class="fixed inset-0 z-40" @click="showActionMenu = false" />
-                    <div role="menu" class="absolute right-0 top-full mt-2 z-50 w-max min-w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-border bg-card shadow-2xl py-1.5 text-left">
+                    <div ref="actionMenuEl" role="menu" class="scroll-mt-20 scroll-mb-28 absolute right-0 top-full mt-2 z-50 w-max min-w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-border bg-card shadow-2xl py-1.5 text-left">
                       <button
                         v-for="action in phoneMenuActions"
                         :key="action.key"
@@ -1253,7 +1253,7 @@
 
 <script setup>
 import { placeholderCover } from '../utils/placeholder';
-import { ref, reactive, computed, onMounted, onUnmounted, watch, defineAsyncComponent } from 'vue';
+import { ref, reactive, computed, onMounted, onUnmounted, watch, nextTick, defineAsyncComponent } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import api from '../api/client';
 import { useDialogStore } from '../stores/dialog';
@@ -1505,6 +1505,15 @@ const undownloadedUnread = computed(() => (series.value?.volumes || []).filter(
 
 // Everything beside the main button: a row on wide screens, a labelled menu on phones.
 const showActionMenu = ref(false);
+const actionMenuEl = ref(null);
+// Opened low on a phone screen, the menu's last items would sit below the fold; its scroll
+// margins keep it clear of the header and the mini player.
+watch(showActionMenu, async (open) => {
+  if (!open) return;
+  await nextTick();
+  const still = document.documentElement.classList.contains('reduce-motion');
+  actionMenuEl.value?.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+});
 
 const heroActions = computed(() => {
   const s = series.value;

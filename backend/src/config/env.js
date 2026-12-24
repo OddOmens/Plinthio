@@ -63,6 +63,8 @@ export const config = {
   // Short because the app refreshes its token on every load (POST /api/auth/refresh), so a
   // leaked token dies in days while active users stay signed in.
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
+  // Media tokens ride in URLs (<img>, <video>), so they last a day and are renewed with the session.
+  mediaTokenExpiresIn: process.env.MEDIA_TOKEN_EXPIRES_IN || '24h',
   // Which other websites' pages may call the API from a browser. Unset: none (the web app is
   // same-origin and the apps aren't browsers). One origin, a comma-separated list, or `*`.
   corsOrigin: parseCorsOrigin(process.env.CORS_ORIGIN),

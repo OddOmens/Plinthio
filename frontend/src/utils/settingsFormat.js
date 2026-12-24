@@ -1,4 +1,4 @@
-import { t, d, n } from '../i18n';
+import { t, d, n, relative } from '../i18n';
 import { MEDIA_TYPE_ICONS } from '../constants/media';
 
 export { mediaTypeIcon } from '../constants/media';
@@ -36,6 +36,17 @@ export function formatDateTime(value) {
 export function formatFullDateTime(value) {
   const date = parseServerDate(value);
   return date ? d(date, { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+}
+
+// "5 minutes ago", "yesterday", "in 2 days": the largest whole unit, in the reader's
+// language. Under a minute reads "now".
+const RELATIVE_UNITS = [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]];
+export function formatRelative(value, now = Date.now()) {
+  const date = parseServerDate(value);
+  if (!date || Number.isNaN(date.getTime())) return '';
+  const seconds = (date.getTime() - now) / 1000;
+  const unit = RELATIVE_UNITS.find(([, size]) => Math.abs(seconds) >= size);
+  return unit ? relative(Math.trunc(seconds / unit[1]), unit[0]) : relative(0, 'second');
 }
 
 const ONE_DECIMAL = { minimumFractionDigits: 1, maximumFractionDigits: 1 };

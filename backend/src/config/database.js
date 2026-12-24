@@ -107,6 +107,27 @@ async function initSchema(db) {
   ]);
   await addColumns(db, 'login_history', ['network TEXT']);
 
+  // One row per signed-in device (services/sessions.js); its session and media tokens carry
+  // the id as `sid`. via: password | two-factor | code | setup, NULL for a sign-in from before
+  // devices were listed. Revoked rows are kept a day, then pruned with idle ones.
+  await db.exec(`
+    CREATE TABLE IF NOT EXISTS user_sessions (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL,
+      name TEXT,
+      user_agent TEXT,
+      client TEXT,
+      ip TEXT,
+      network TEXT,
+      via TEXT,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      last_seen_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      revoked_at DATETIME,
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+    CREATE INDEX IF NOT EXISTS idx_user_sessions_user ON user_sessions(user_id);
+  `);
+
   // One open→close viewing span per row. No item FK (see user_progress), but cascades off the
   // user. Title and media_type are snapshotted at open time.
   await db.exec(`

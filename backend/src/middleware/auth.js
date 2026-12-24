@@ -6,6 +6,7 @@ import { getDb } from '../config/database.js';
 import { sendError } from '../errors.js';
 import { outsideAccessProblem } from '../services/network.js';
 import { logger, oneLineError } from '../services/logger.js';
+import { sessionIsLive, touchSession, legacySessionId } from '../services/sessions.js';
 
 const userAuthCache = new Map();
 const AUTH_CACHE_TTL = 60 * 1000;
@@ -32,9 +33,13 @@ function basicAuthApiKey(req) {
 // Unlabelled session tokens (`userId`, no `typ`) are still accepted until refreshed.
 const SESSION_TOKEN_TYPE = 'session';
 
-export function signSessionToken(user) {
+// `sid` is the signed-in device's row in user_sessions (services/sessions.js).
+export function signSessionToken(user, sid = null) {
   return jwt.sign(
-    { userId: user.id, username: user.username, role: user.role, tokenVersion: user.token_version || 0, typ: SESSION_TOKEN_TYPE },
+    {
+      userId: user.id, username: user.username, role: user.role, tokenVersion: user.token_version || 0, typ: SESSION_TOKEN_TYPE,
+      ...(sid ? { sid } : {})
+    },
     config.jwtSecret,
     { expiresIn: config.jwtExpiresIn }
   );
@@ -44,13 +49,12 @@ export function signSessionToken(user) {
 // leak, so it only opens /api/media/* read-only, expires within a day, and shares the
 // session's token_version. Exception: the player's stop-transcode sendBeacon POST.
 const MEDIA_TOKEN_TYPE = 'media';
-const MEDIA_TOKEN_TTL = process.env.MEDIA_TOKEN_EXPIRES_IN || '24h';
 
-export function signMediaToken(user) {
+export function signMediaToken(user, sid = null) {
   return jwt.sign(
-    { userId: user.id, tokenVersion: user.token_version || 0, typ: MEDIA_TOKEN_TYPE },
+    { userId: user.id, tokenVersion: user.token_version || 0, typ: MEDIA_TOKEN_TYPE, ...(sid ? { sid } : {}) },
     config.jwtSecret,
-    { expiresIn: MEDIA_TOKEN_TTL }
+    { expiresIn: config.mediaTokenExpiresIn }
   );
 }
 
@@ -163,6 +167,10 @@ export async function authenticateToken(req, res, next) {
           : 'Session tokens are not accepted in URLs, send them in the Authorization header'
       });
     }
+    // Tokens from before devices were listed have no sid; any other non-string is not ours.
+    if (payload.sid !== undefined && (typeof payload.sid !== 'string' || !payload.sid)) {
+      return sendError(req, res, 'P102', { message: 'That token is not a sign-in token' });
+    }
     if (isMediaToken && !mediaTokenMayDoThis(req)) {
       return sendError(req, res, 'P102', { message: 'Media tokens can only read. Send the session token in the Authorization header to change something' });
     }
@@ -196,9 +204,21 @@ export async function authenticateToken(req, res, next) {
     if ((payload.tokenVersion || 0) !== (user.token_version || 0)) {
       return sendError(req, res, 'P101', { message: 'Session was signed out, please log in again' });
     }
+    // A device signed out on its own answers just as one signed out by token_version. An old
+    // session token (no sid) is held to the session it was given when first renewed, if any.
+    const legacySid = !payload.sid && isSessionToken ? legacySessionId(token) : null;
+    const live = payload.sid
+      ? await sessionIsLive(payload.sid, user.id)
+      : !legacySid || await sessionIsLive(legacySid, user.id, { legacy: true });
+    if (!live) {
+      return sendError(req, res, 'P101', { message: 'Session was signed out, please log in again' });
+    }
 
     if (await blockedByNetwork(req, res, user, { session: true })) return;
     req.user = user;
+    req.sessionId = payload.sid || null;
+    req.legacySessionId = legacySid;
+    if (payload.sid) touchSession(req, payload.sid);
     next();
   } catch (err) {
     // 401, not 403: the frontend only clears the token and goes to /login on 401.

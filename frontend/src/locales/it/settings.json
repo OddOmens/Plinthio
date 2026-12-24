@@ -14,6 +14,10 @@
       "label": "Sicurezza",
       "desc": "Password, verifica in due passaggi, dispositivi"
     },
+    "devices": {
+      "label": "Dispositivi",
+      "desc": "Dove hai effettuato l'accesso, collegare una TV"
+    },
     "appearance": {
       "label": "Aspetto",
       "desc": "Chiaro o scuro, colori, navigazione, dimensione del testo, lingua"

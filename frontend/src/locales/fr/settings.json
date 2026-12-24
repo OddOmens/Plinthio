@@ -8,6 +8,7 @@
     },
     "profile": { "label": "Profil", "desc": "Votre photo et votre rôle" },
     "security": { "label": "Sécurité", "desc": "Mot de passe, double authentification, appareils" },
+    "devices": { "label": "Appareils", "desc": "Où vous êtes connecté, associer une TV" },
     "appearance": { "label": "Apparence", "desc": "Clair ou sombre, couleurs, navigation, taille du texte, langue" },
     "shelves": { "label": "Étagères", "desc": "Types de médias, page d'accueil, rangées, vues" },
     "hidden": { "label": "Masqués", "desc": "Bibliothèques, séries, auteurs et titres que vous avez masqués" },

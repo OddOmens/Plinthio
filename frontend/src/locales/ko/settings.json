@@ -8,6 +8,7 @@
     },
     "profile": { "label": "프로필", "desc": "사진과 역할" },
     "security": { "label": "보안", "desc": "비밀번호, 2단계 인증, 기기" },
+    "devices": { "label": "기기", "desc": "로그인한 곳, TV 연결" },
     "appearance": { "label": "모양", "desc": "라이트/다크, 색상, 내비게이션, 글자 크기, 언어" },
     "shelves": { "label": "책장", "desc": "미디어 유형, 시작 페이지, 홈 줄, 보기" },
     "hidden": { "label": "숨김", "desc": "숨긴 라이브러리, 시리즈, 저자, 작품" },

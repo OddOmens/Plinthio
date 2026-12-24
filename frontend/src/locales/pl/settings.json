@@ -14,6 +14,10 @@
       "label": "Bezpieczeństwo",
       "desc": "Hasło, weryfikacja dwuetapowa, urządzenia"
     },
+    "devices": {
+      "label": "Urządzenia",
+      "desc": "Gdzie jesteś zalogowany, łączenie telewizora"
+    },
     "appearance": {
       "label": "Wygląd",
       "desc": "Jasny lub ciemny, kolory, nawigacja, rozmiar tekstu, język"

@@ -8,6 +8,7 @@
     },
     "profile": { "label": "Perfil", "desc": "Sua foto e sua função" },
     "security": { "label": "Segurança", "desc": "Senha, duas etapas, dispositivos" },
+    "devices": { "label": "Dispositivos", "desc": "Onde você está conectado, vincular uma TV" },
     "appearance": { "label": "Aparência", "desc": "Claro ou escuro, cores, navegação, tamanho do texto, idioma" },
     "shelves": { "label": "Estantes", "desc": "Tipos de mídia, página inicial, fileiras, visualizações" },
     "hidden": { "label": "Ocultos", "desc": "Bibliotecas, séries, autores e títulos que você ocultou" },

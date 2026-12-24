@@ -17,6 +17,7 @@ import { AGE_RATINGS, LIBRARY_ID_PATTERN, MAX_HIDDEN_LIBRARIES } from '../servic
 import { requestLocation } from '../services/network.js';
 import { logger, oneLineError } from '../services/logger.js';
 import { dropUser as dropPartyMember } from '../services/party.js';
+import { listSessions, getSession, revokeSession, revokeUserSessions, presentSession, currentSessionId } from '../services/sessions.js';
 import { normalizeNavigationPref, NavigationError } from '../services/navigation.js';
 import { LAYOUT_MODES, PAGE_WIDTHS, CARD_STYLES } from '../config/appearance.js';
 
@@ -297,6 +298,7 @@ router.patch('/password', requireSession, handle(async (req, res) => {
     'UPDATE users SET password_hash = ?, token_version = token_version + 1, updated_at = CURRENT_TIMESTAMP WHERE id = ?',
     [newHash, userId]
   );
+  await revokeUserSessions(db, userId);
   let revoked = 0;
   if (revokeApiKeys === true) {
     revoked = (await db.run('DELETE FROM api_keys WHERE user_id = ?', [userId])).changes || 0;
@@ -522,6 +524,7 @@ router.post('/:id/two-factor/reset', requireAdmin, requireSession, someoneElse, 
          totp_recovery = NULL, token_version = token_version + 1, updated_at = CURRENT_TIMESTAMP WHERE id = ?`,
     [target.id]
   );
+  await revokeUserSessions(db, target.id);
   invalidateUserCache(target.id);
   dropPartyMember(target.id);
   logger.warn('auth', `Two-factor for "${target.username}" was reset by admin ${req.user.username}`);
@@ -575,10 +578,32 @@ router.patch('/:id/password', requireAdmin, requireSession, someoneElse, handle(
     'UPDATE users SET password_hash = ?, token_version = token_version + 1, updated_at = CURRENT_TIMESTAMP WHERE id = ?',
     [newHash, req.params.id]
   );
+  await revokeUserSessions(db, req.params.id);
   invalidateUserCache(req.params.id);
   dropPartyMember(req.params.id);
 
   res.json({ message: 'Password reset successfully' });
+}));
+
+// Someone's signed-in devices, and signing one out (a lost phone, a TV they've given away).
+// Session admins only, like the other routes that sign people out.
+router.get('/:id/sessions', requireAdmin, requireSession, handle(async (req, res) => {
+  const db = await getDb();
+  const target = await db.get('SELECT id FROM users WHERE id = ?', [req.params.id]);
+  if (!target) return res.status(404).json({ error: 'User not found' });
+  const currentSid = target.id === req.user.id ? currentSessionId(req) : null;
+  res.json({ sessions: await listSessions(db, target.id, currentSid), currentIsLegacy: target.id === req.user.id && !req.sessionId });
+}));
+
+router.delete('/:id/sessions/:sid', requireAdmin, requireSession, handle(async (req, res) => {
+  const db = await getDb();
+  const target = await db.get('SELECT id, username FROM users WHERE id = ?', [req.params.id]);
+  if (!target) return res.status(404).json({ error: 'User not found' });
+  const row = await getSession(db, target.id, req.params.sid);
+  if (!row || !(await revokeSession(db, target.id, row.id))) return sendError(req, res, 'P002', { message: 'No such device' });
+  const shown = presentSession(row);
+  logger.info('auth', `Admin "${req.user.username}" signed out a device of "${target.username}" (${shown.name ? `"${shown.name}", ` : ''}${shown.description})`, { ip: req.ip });
+  res.json({ ok: true });
 }));
 
 // Never your own role, so the server can't end up with no admin.

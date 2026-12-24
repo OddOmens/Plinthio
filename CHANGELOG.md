@@ -17,6 +17,8 @@ the admin update banner. Add entries under **Unreleased** as you go.
 - **A side bar with more in it.** In the side bar layout, sections for your media types, libraries, lists and collections show how many titles each holds, and fold away. Settings → Appearance → Navigation lets you reorder or hide sections and choose which tabs the top bar shows; admins can set the starting layout for everyone and decide whether people may change it.
 - **Shelf toolbar.** Every shelf has its own search, a sort with an up/down direction, and a Filters panel for progress, genre, date added and film collections. Search, sort and filters stay in the address, so Back from a title returns to the shelf as you left it.
 - **Card styles.** The View button on the shelf switches between posters only, posters with titles, detailed cards (as before) and a list. Your choice follows your account; admins can set the default and lock it.
+- **Your devices.** Settings → Devices lists every browser, app and TV signed in to your account, where it is (at home, on Tailscale or away), when it signed in and when it was last used. Rename a device, sign one out, or sign out all the others. Admins see each person's devices in Admin → Users and can sign one out. Devices signed in before this update appear after they next renew their sign-in; nobody is signed out by the update. See [Your devices](docs/accounts-and-access.md#your-devices).
+- **Link a device** in the account menu opens the page where you enter the code a TV or other device shows when you sign it in.
 - Admin → Metadata lists titles 100 at a time with **Load more**, sorts by title, date added or last edit, and marks chosen posters and locked fields.
 
 ### Changed

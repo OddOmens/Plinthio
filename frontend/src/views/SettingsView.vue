@@ -24,6 +24,7 @@ import SettingsLayout from '../components/settings/SettingsLayout.vue';
 import CrossLink from '../components/settings/CrossLink.vue';
 import ProfileSection from '../components/settings/user/ProfileSection.vue';
 import SecuritySection from '../components/settings/user/SecuritySection.vue';
+import DevicesSection from '../components/settings/user/DevicesSection.vue';
 import AppearanceSection from '../components/settings/user/AppearanceSection.vue';
 import ShelvesSection from '../components/settings/user/ShelvesSection.vue';
 import HiddenSection from '../components/settings/user/HiddenSection.vue';
@@ -38,6 +39,7 @@ const authStore = useAuthStore();
 const SECTIONS = {
   profile: ProfileSection,
   security: SecuritySection,
+  devices: DevicesSection,
   appearance: AppearanceSection,
   shelves: ShelvesSection,
   hidden: HiddenSection,

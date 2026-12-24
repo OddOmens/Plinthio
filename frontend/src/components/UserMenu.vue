@@ -111,7 +111,7 @@ import { useAuthStore } from '../stores/auth';
 import { useThemeStore } from '../stores/theme';
 import { THEME_MODE_OPTIONS } from '../constants/appearance';
 import UserAvatar from './UserAvatar.vue';
-import { ChevronDown, HelpCircle, Settings, ShieldCheck, LogOut, Bug } from '@lucide/vue';
+import { ChevronDown, HelpCircle, Settings, ShieldCheck, LogOut, Bug, Tv } from '@lucide/vue';
 import { PERSONAL_PAGES } from '../composables/useNavItems';
 import { reportProblemUrl, serverVersion } from '../utils/reportProblem';
 import api from '../api/client';
@@ -183,6 +183,7 @@ const groups = computed(() => {
           badge: showPending ? pendingRequests.value : 0
         }),
         { id: 'docs', icon: HelpCircle, label: t('nav.menu.docs'), to: '/docs' },
+        { id: 'link', icon: Tv, label: t('devices.link.title'), to: '/link' },
         menuEntry(personalPage.stats),
         menuEntry(personalPage.recap),
         // Admins run the server, so bug reports come from them; the link pre-fills the GitHub

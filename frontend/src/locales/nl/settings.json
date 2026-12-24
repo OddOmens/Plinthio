@@ -14,6 +14,10 @@
       "label": "Beveiliging",
       "desc": "Wachtwoord, tweestapsverificatie, apparaten"
     },
+    "devices": {
+      "label": "Apparaten",
+      "desc": "Waar je bent ingelogd, een tv koppelen"
+    },
     "appearance": {
       "label": "Weergave",
       "desc": "Licht of donker, kleuren, navigatie, tekstgrootte, taal"
