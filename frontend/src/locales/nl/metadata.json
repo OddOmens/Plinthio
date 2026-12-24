@@ -61,7 +61,7 @@
     "title": "Titels opschonen en matchen",
     "description": "Haal release-tags uit bestandsnamen en match posters, samenvattingen, cast en releasedata van TMDB.",
     "filters": {
-      "allLibraries": "Alle bibliotheken",
+      "allLibraries": "Alle mediamappen",
       "allMediaTypes": "Alle mediatypen",
       "needsCleanup": "Moet opgeschoond",
       "searchPlaceholder": "Filteren op titel of bestandsnaam",
@@ -122,7 +122,7 @@
       "noSynopsis": "Geen samenvatting",
       "noDate": "Geen datum",
       "ignored": "Genegeerd",
-      "ignoredByLibrary": "Genegeerd voor de hele bibliotheek (Admin → Metadata → Thuisvideo's)",
+      "ignoredByLibrary": "Genegeerd voor de hele mediamap (Admin → Metadata → Thuisvideo's)",
       "chosen": "Gekozen",
       "chosenHint": "Geüpload of zelf gekozen: scans en koppelingen houden deze poster",
       "locked": {

@@ -93,8 +93,8 @@
     "P107": {
       "title": "Zła nazwa użytkownika lub hasło",
       "message": "Nieprawidłowa nazwa użytkownika lub hasło",
-      "meaning": "Dane logowania nie pasują do żadnego konta.",
-      "fix": "Sprawdź nazwę użytkownika i hasło. Administrator może zresetować hasło w Administracja → Użytkownicy."
+      "meaning": "Dane logowania nie pasują do żadnego konta. Poza domem każde odrzucone logowanie dostaje ten kod, żeby zgadywanie nigdy nie potwierdziło hasła: także konto tylko do użytku w domu, wygasłe albo bez weryfikacji dwuetapowej tam, gdzie jest wymagana.",
+      "fix": "Sprawdź nazwę użytkownika i hasło. Administrator widzi prawdziwy powód w Administracja → Aktywność, a właściciel konta w Ustawienia → Logowania i historia. Administrator może zresetować hasło w Administracja → Użytkownicy."
     },
     "P108": {
       "title": "Za dużo prób logowania",
@@ -145,27 +145,27 @@
       "fix": "W Ustawienia → Synchronizacja i historia → Kobo dodaj urządzenie ponownie i skopiuj jego nowy adres do ustawienia `api_endpoint` w Kobo."
     },
     "P200": {
-      "title": "Nie znaleziono folderu biblioteki",
-      "message": "Nie znaleziono folderu biblioteki",
-      "meaning": "Folder, na który wskazuje biblioteka, nie istnieje na serwerze (ani w kontenerze).",
-      "fix": "W Dockerze twoje multimedia są zamontowane w /media, więc ścieżki bibliotek wyglądają jak /media/Movies. Sprawdź, czy MEDIA_DIR w docker/.env wskazuje właściwy folder na hoście."
+      "title": "Nie znaleziono folderu multimediów",
+      "message": "Nie znaleziono folderu multimediów",
+      "meaning": "Ścieżka folderu multimediów nie istnieje na serwerze (ani w kontenerze).",
+      "fix": "W Dockerze twoje multimedia są zamontowane w /media, więc ścieżki folderów multimediów wyglądają jak /media/Movies. Sprawdź, czy MEDIA_DIR w docker/.env wskazuje właściwy folder na hoście."
     },
     "P201": {
-      "title": "Nie można odczytać folderu biblioteki (błąd I/O)",
-      "message": "Nie udało się odczytać folderu z multimediami (błąd I/O)",
+      "title": "Nie można odczytać folderu multimediów (błąd I/O)",
+      "message": "Nie udało się odczytać folderu multimediów (błąd I/O)",
       "meaning": "Odczyt folderu zakończył się błędem EIO. Prawie zawsze oznacza to, że dysk się odłączył albo został ponownie zamontowany i zostało po nim nieaktualne montowanie. Ponownie zamontowany dysk USB może pojawić się pod nową ścieżką, np. /media/you/Drive1.",
       "fix": "Sprawdź, czy dysk jest podłączony i zamontowany (`mount | grep media`). Ustaw MEDIA_DIR na jego aktualną ścieżkę montowania i utwórz kontener od nowa. Montowanie dysku po UUID w /etc/fstab sprawia, że ścieżka się nie zmienia."
     },
     "P202": {
-      "title": "Brak dostępu do folderu biblioteki",
+      "title": "Brak dostępu do folderu multimediów",
       "message": "Serwer nie ma uprawnień do odczytu tego folderu",
       "meaning": "Folder istnieje, ale proces Plinthio nie może go odczytać (EACCES).",
-      "fix": "Nadaj użytkownikowi kontenera prawo odczytu folderu z multimediami, np. przez `chmod -R o+rX` na folderze hosta albo dopasowanie PUID/PGID."
+      "fix": "Nadaj użytkownikowi kontenera prawo odczytu folderu multimediów, np. przez `chmod -R o+rX` na folderze hosta albo dopasowanie PUID/PGID."
     },
     "P203": {
       "title": "To nie jest folder",
       "message": "Ta ścieżka nie jest folderem",
-      "meaning": "Ścieżka biblioteki wskazuje plik zamiast katalogu.",
+      "meaning": "Ścieżka folderu multimediów wskazuje plik zamiast katalogu.",
       "fix": "Wybierz folder, w którym są twoje multimedia."
     },
     "P204": {
@@ -182,21 +182,21 @@
     },
     "P206": {
       "title": "Podcast jest już obserwowany",
-      "message": "Ta biblioteka już obserwuje ten podcast",
-      "meaning": "Adres kanału jest już w tej bibliotece podcastów.",
-      "fix": "Zamiast tego otwórz podcast w bibliotece. Aby zacząć od nowa, najpierw przestań go obserwować."
+      "message": "Ten folder multimediów już obserwuje ten podcast",
+      "meaning": "Adres kanału jest już w tym folderze podcastów.",
+      "fix": "Zamiast tego otwórz podcast, który już obserwujesz. Aby zacząć od nowa, najpierw przestań go obserwować."
     },
     "P300": {
       "title": "Nie znaleziono multimediów",
       "message": "Nie znaleziono multimediów",
       "meaning": "Nie ma elementu o tym id albo jest on ukryty przed tym kontem przez administratora lub kontrolę rodzicielską.",
-      "fix": "Odśwież bibliotekę. Ponowne skanowanie mogło zastąpić ten element."
+      "fix": "Odśwież stronę. Ponowne skanowanie mogło zastąpić ten element."
     },
     "P301": {
       "title": "Brak pliku multimediów",
       "message": "Brak pliku multimediów na dysku",
-      "meaning": "Element jest w bibliotece, ale jego pliku już nie ma. Plik przeniesiono, zmieniono mu nazwę lub go usunięto albo dysk nie jest zamontowany.",
-      "fix": "Sprawdź, czy dysk jest zamontowany, a potem ponownie przeskanuj bibliotekę."
+      "meaning": "Element jest na serwerze, ale jego pliku już nie ma. Plik przeniesiono, zmieniono mu nazwę lub go usunięto albo dysk nie jest zamontowany.",
+      "fix": "Sprawdź, czy dysk jest zamontowany, a potem ponownie przeskanuj folder multimediów."
     },
     "P302": {
       "title": "Nie można odczytać pliku multimediów",
@@ -310,7 +310,7 @@
       "title": "Limit żądań u dostawcy",
       "message": "Dostawca metadanych ogranicza żądania z tego serwera. Odczekaj chwilę i spróbuj ponownie.",
       "meaning": "Dostawca odrzuca żądania, bo wysłano ich za dużo.",
-      "fix": "Odczekaj minutę. Może to wywołać hurtowe dopasowywanie dużych bibliotek."
+      "fix": "Odczekaj minutę. Może to wywołać hurtowe dopasowywanie wielu tytułów."
     },
     "P403": {
       "title": "Dostawca jest nieosiągalny",
@@ -343,21 +343,21 @@
       "fix": "Wczytaj tytuł ponownie, aby zobaczyć aktualne szczegóły, a potem wprowadź zmianę jeszcze raz."
     },
     "P500": {
-      "title": "Nie znaleziono listy",
-      "message": "Nie znaleziono listy",
-      "meaning": "Lista lub folder nie istnieje albo należy do kogoś innego.",
-      "fix": "Odśwież stronę Listy."
+      "title": "Nie znaleziono biblioteki",
+      "message": "Ta biblioteka już nie istnieje",
+      "meaning": "Biblioteka nie istnieje albo należy do kogoś innego.",
+      "fix": "Odśwież stronę Biblioteki."
     },
     "P501": {
-      "title": "Ten rodzaj tytułu nie pasuje do listy",
-      "message": "Tytuł tego rodzaju nie może trafić na tę listę",
-      "meaning": "Każda lista ma jedną kategorię: Filmy, Seriale, Anime, Czytanie lub Słuchanie.",
-      "fix": "Dodaj go do listy z pasującej kategorii."
+      "title": "Zły rodzaj tytułu dla tej biblioteki",
+      "message": "Ten rodzaj tytułu nie pasuje do tej biblioteki",
+      "meaning": "Biblioteka utworzona w kategorii Filmy, Seriale, Anime, Czytanie lub Słuchanie przyjmuje tylko taki rodzaj tytułów.",
+      "fix": "Dodaj go do biblioteki z pasującej kategorii albo do biblioteki mieszanej."
     },
     "P502": {
-      "title": "Już na liście",
-      "message": "Ten tytuł jest już na tej liście",
-      "meaning": "Tytuł został już wcześniej dodany do tej listy.",
+      "title": "Już w tej bibliotece",
+      "message": "Ten tytuł jest już w tej bibliotece",
+      "meaning": "Tytuł został wcześniej dodany do tej biblioteki.",
       "fix": "Nic nie trzeba robić."
     },
     "P503": {
@@ -367,10 +367,10 @@
       "fix": "Jej status widać na stronie Prośby."
     },
     "P504": {
-      "title": "Już w bibliotece",
-      "message": "Ten tytuł został już dodany do biblioteki",
+      "title": "Już na serwerze",
+      "message": "Ten tytuł został już dodany na serwer",
       "meaning": "Prośba o ten tytuł została przyjęta i oznaczona jako dodana.",
-      "fix": "Wyszukaj go w bibliotece."
+      "fix": "Wyszukaj go."
     },
     "P505": {
       "title": "Nie można już wycofać prośby",
@@ -391,8 +391,8 @@
       "fix": "Sprawdź adres i klucz API w Administracja → Funkcje → Prośby. Adres musi być osiągalny dla samego serwera Plinthio: w Dockerze `localhost` to kontener Plinthio, a nie komputer, na którym działa."
     },
     "P508": {
-      "title": "Nieprawidłowe reguły inteligentnej listy",
-      "message": "Reguły inteligentnej listy są nieprawidłowe",
+      "title": "Nieprawidłowe reguły inteligentnej biblioteki",
+      "message": "Reguły inteligentnej biblioteki są nieprawidłowe",
       "meaning": "Reguła wskazuje pole lub porównanie, którego Plinthio nie zna, albo ma brakującą lub spoza zakresu wartość. Komunikat mówi, która reguła.",
       "fix": "Popraw regułę wskazaną w komunikacie. Jeśli wysłała ją aplikacja webowa, odśwież stronę na wypadek, gdyby w pamięci podręcznej była stara wersja."
     },
@@ -407,6 +407,66 @@
       "message": "Jeden z tych tytułów jest już powiązany z innym wydaniem",
       "meaning": "E-book może mieć jeden powiązany audiobook, a audiobook jeden e-book.",
       "fix": "Najpierw odłącz obecne powiązane wydanie na stronie tytułu, a potem powiąż nowe."
+    },
+    "P511": {
+      "title": "Nie rozpoznano pliku eksportu",
+      "message": "Ten plik nie jest eksportem, który Plinthio potrafi zaimportować z tej aplikacji",
+      "meaning": "Plik przesłany w Ustawienia → Synchronizacja i historia → Import z innej aplikacji nie jest żadnym z eksportów, które Plinthio czyta dla wybranej tam aplikacji, albo został zmieniony po pobraniu. Odpowiedź podaje nazwę pliku.",
+      "fix": "Prześlij bez zmian pliki pobrane z drugiej aplikacji. Karta podaje, jakie pliki daje każda aplikacja i jak je pobrać."
+    },
+    "P512": {
+      "title": "Import jest za duży",
+      "message": "Te pliki są za duże, by zaimportować je naraz",
+      "meaning": "Import przyjmuje do 6 plików, każdy do rozmiaru podanego na karcie dla tej aplikacji (16 MB dla większości eksportów, więcej dla plików bazy danych), łącznie do 200 000 wierszy. Import z serwera kończy się na tej samej liczbie wierszy.",
+      "fix": "Importuj w częściach: eksportuj z drugiej aplikacji po jednej bibliotece, kolekcji lub roku i importuj każdy plik osobno."
+    },
+    "P513": {
+      "title": "Podgląd importu wygasł",
+      "message": "Ten podgląd importu wygasł. Wybierz pliki jeszcze raz.",
+      "meaning": "Podgląd jest przechowywany przez jeden dzień i można go potwierdzić raz. Został już zaimportowany, anulowany, zastąpiony nowszym podglądem albo ma ponad dzień.",
+      "fix": "Wybierz pliki jeszcze raz, by dostać nowy podgląd, i potwierdź go."
+    },
+    "P514": {
+      "title": "Inny serwer jest nieosiągalny",
+      "message": "Nie udało się połączyć z tym serwerem",
+      "meaning": "Import z innego serwera wymaga, by Plinthio sam się z nim połączył. Adres nie odpowiedział albo odpowiadał zbyt wolno.",
+      "fix": "Sprawdź adres, w tym http lub https i port. Musi być osiągalny dla samego serwera Plinthio: w Dockerze `localhost` to kontener Plinthio, a nie komputer, na którym działa."
+    },
+    "P515": {
+      "title": "Inny serwer odrzucił logowanie",
+      "message": "Ten serwer nie przyjął klucza ani danych logowania",
+      "meaning": "Serwer odpowiedział, ale odrzucił wpisany klucz API, token albo nazwę użytkownika i hasło.",
+      "fix": "Utwórz nowy klucz API na drugim serwerze albo sprawdź nazwę użytkownika i hasło, i spróbuj ponownie. Są używane tylko do tego jednego importu i nie są zapisywane."
+    },
+    "P516": {
+      "title": "To nie ten serwer",
+      "message": "Pod tym adresem nie ma wybranego rodzaju serwera albo odpowiedź jest dla Plinthio niezrozumiała",
+      "meaning": "Coś odpowiedziało pod tym adresem, ale nie tak, jak aplikacja wybrana do importu: może to inna aplikacja, wersja, której Plinthio nie umie odczytać, strona przed serwerem albo odpowiedź zbyt duża, by ją odczytać.",
+      "fix": "Sprawdź, czy adres otwiera drugą aplikację w przeglądarce, i wybierz na karcie pasującą aplikację. Jeśli serwer stoi za odwrotnym proxy, użyj adresu, który prowadzi do samej aplikacji."
+    },
+    "P517": {
+      "title": "Adres niedozwolony dla importu",
+      "message": "Import z tego adresu jest na tym serwerze niedozwolony",
+      "meaning": "Adresy w sieci lokalnej i komputer, na którym działa Plinthio, są tylko dla administratorów, chyba że administrator dodał serwer w Administracja → Funkcje → Serwery, z których każdy może importować. Niektóre adresy nie są używane nigdy.",
+      "fix": "Poproś administratora o dodanie serwera do listy „Serwery, z których każdy może importować” albo o wykonanie importu za ciebie."
+    },
+    "P518": {
+      "title": "Archiwum za duże do rozpakowania",
+      "message": "To archiwum zawiera za dużo, by je zaimportować",
+      "meaning": "Plik ZIP lub skompresowany zawiera więcej plików albo rozpakowuje się do większej ilości danych, niż odczytuje import, lub jest chroniony hasłem.",
+      "fix": "Prześlij eksport w takiej postaci, w jakiej utworzyła go druga aplikacja. Jeśli naprawdę jest tak duży, wyeksportuj mniejszą część, np. jeden rok lub jedną listę, i zaimportuj każdą osobno."
+    },
+    "P519": {
+      "title": "Nie znaleziono konta",
+      "message": "Nie znaleziono konta ani publicznej listy o tej nazwie",
+      "meaning": "Druga usługa nie ma konta o tej nazwie użytkownika albo jego lista jest prywatna, więc Plinthio nie ma czego odczytać.",
+      "fix": "Sprawdź pisownię nazwy użytkownika. Jeśli lista jest prywatna, na czas importu ustaw ją w drugiej usłudze jako publiczną albo pobierz jej plik eksportu i prześlij go zamiast tego."
+    },
+    "P520": {
+      "title": "Inna usługa jest zajęta",
+      "message": "Druga usługa ogranicza liczbę żądań. Spróbuj ponownie za kilka minut.",
+      "meaning": "Druga aplikacja lub usługa odpowiedziała, że wysłano zbyt wiele żądań albo że jest chwilowo niedostępna.",
+      "fix": "Poczekaj kilka minut i uruchom import ponownie. Z przerwanej próby nic nie zostało zapisane."
     },
     "P600": {
       "title": "Wspólne seanse są wyłączone",
@@ -564,23 +624,20 @@
     "keyNameIsRequired": "Nazwa klucza jest wymagana",
     "apiKeyGeneratedSuccessfully": "Wygenerowano klucz API",
     "apiKeyRevoked": "Unieważniono klucz API",
-    "libraryNotFound": "Nie znaleziono biblioteki",
-    "libraryCreatedAndScanningStarted": "Utworzono bibliotekę i rozpoczęto skanowanie",
-    "libraryDeletedSuccessfully": "Usunięto bibliotekę",
+    "libraryNotFound": "Nie znaleziono folderu multimediów",
+    "libraryCreatedAndScanningStarted": "Dodano folder multimediów i rozpoczęto skanowanie",
+    "libraryDeletedSuccessfully": "Usunięto folder multimediów",
     "markedAllVolumesAsRead": "Oznaczono wszystkie tomy jako przeczytane",
     "markedAllVolumesAsUnread": "Oznaczono wszystkie tomy jako nieprzeczytane",
-    "itemHiddenFromShelf": "Ukryto element na półce",
-    "itemRestoredToShelf": "Przywrócono element na półkę",
+    "itemHiddenFromShelf": "Ukryto element",
+    "itemRestoredToShelf": "Element znów widoczny",
     "seriesSettingsSaved": "Zapisano ustawienia serii",
-    "folderNameIsRequired": "Nazwa folderu jest wymagana",
-    "folderCreated": "Utworzono folder",
-    "folderOrListNotFound": "Nie znaleziono folderu ani listy",
-    "folderDeleted": "Usunięto folder",
-    "itemAddedToFolder": "Dodano element do folderu",
+    "libraryNeedsAName": "Biblioteka musi mieć nazwę",
+    "libraryCreated": "Utworzono bibliotekę",
+    "libraryDeleted": "Usunięto bibliotekę",
+    "addedToLibrary": "Dodano do biblioteki",
+    "removedFromLibrary": "Usunięto z biblioteki",
     "readingOrderSaved": "Zapisano kolejność czytania",
-    "itemRemovedFromFolder": "Usunięto element z folderu",
-    "addedToList": "Dodano do listy",
-    "removedFromList": "Usunięto z listy",
     "noValidItemIds": "Brak prawidłowych id elementów",
     "progressSaved": "Zapisano postęp",
     "unknownHardwareAccelerationPreference": "Nieznane ustawienie akceleracji sprzętowej",
@@ -590,7 +647,7 @@
     "copiesKeptMustBeBetween1": "Liczba zachowanych kopii musi wynosić od 1 do 365",
     "scanIntervalMustBeBetween5": "Odstęp skanowania musi wynosić od 5 minut do 7 dni",
     "noBackupDestinationIsSet": "Nie ustawiono folderu na kopie zapasowe",
-    "shelfViewsUpdated": "Zaktualizowano widoki półki",
+    "shelfViewsUpdated": "Zaktualizowano sposoby przeglądania",
     "transcodingSettingsSaved": "Zapisano ustawienia transkodowania",
     "backupScheduleUpdated": "Zaktualizowano harmonogram kopii zapasowych",
     "automaticScanningUpdated": "Zaktualizowano automatyczne skanowanie",
@@ -636,7 +693,12 @@
     "youCanHaveUpTo": "Możesz mieć maksymalnie 500 ulubionych kanałów",
     "theNumberInTheSeriesMust": "Numer w serii musi być liczbą dodatnią",
     "thatIsbnIsNotValid": "Ten ISBN jest nieprawidłowy. Sprawdź cyfry (10 lub 13).",
-    "languageMustBeALanguageCode": "Język musi być kodem języka, np. „en” lub „pt-BR”."
+    "languageMustBeALanguageCode": "Język musi być kodem języka, np. „en” lub „pt-BR”.",
+    "enterTheAddressOfYourOtherServer": "Wpisz adres drugiego serwera, zaczynając od http:// lub https://",
+    "enterAnApiKeyOrAUsername": "Wpisz klucz API albo nazwę użytkownika i hasło",
+    "enterTheUsername": "Wpisz nazwę użytkownika",
+    "listUpTo50ServerNames": "Podaj do 50 nazw lub adresów serwerów, po jednym w wierszu",
+    "wrongUsernameOrPasswordAway": "Zła nazwa użytkownika lub hasło. Poza domem konto może też wymagać weryfikacji dwuetapowej albo działać tylko w sieci domowej; zapytaj administratora serwera."
   },
   "patterns": {
     "noMetadataSource": "Brak jeszcze źródła metadanych dla typu {type}",

@@ -14,12 +14,16 @@
   },
   "cards": {
     "surface": "Surface colours",
-    "cardStyle": "Library card style",
+    "cardStyle": "Card style",
     "navigation": "Sidebar and top bar",
     "totals": "Your totals",
     "version": "Version and updates",
-    "libraryFolders": "Library folders",
+    "libraryFolders": "Media folders",
     "metadataEditor": "Edit and match titles",
     "accounts": "Accounts and roles"
+  },
+  "words": {
+    "library": "library, libraries, my libraries",
+    "importApps": "import, move, migrate, highlights, notes, collections, watched, watchlist, history"
   }
 }

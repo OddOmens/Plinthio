@@ -1,12 +1,9 @@
 {
   "sections": {
     "browse": "Entdecken",
-    "libraries": "Bibliotheken",
-    "lists": "Listen",
-    "collections": "Sammlungen",
-    "you": "Persönlich"
+    "libraries": "Meine Bibliotheken"
   },
-  "sidebarLabel": "Bibliotheksnavigation",
+  "sidebarLabel": "Hauptnavigation",
   "topbarLabel": "Medienarten",
   "menu": "Menü",
   "more": "Mehr",
@@ -16,7 +13,7 @@
     "desc": "Wähle, was die Seitenleiste in welcher Reihenfolge zeigt und welche Tabs die obere Leiste behält.",
     "adminDesc": "Die Navigation, mit der alle beginnen. Alle können sich ihre eigene einrichten, außer du schaltest das aus.",
     "sectionsTitle": "Bereiche der Seitenleiste",
-    "sectionsDesc": "In dieser Reihenfolge in der Seitenleiste und im Handymenü. Leere Bereiche werden nicht gezeigt.",
+    "sectionsDesc": "In dieser Reihenfolge in der Seitenleiste und im Handymenü.",
     "topbarTitle": "Tabs der oberen Leiste",
     "topbarDesc": "Tabs, die nicht passen, landen unter „Mehr“.",
     "moveUp": "{section} nach oben",
@@ -28,11 +25,36 @@
     "reset": "Standard verwenden",
     "loadError": "Die Navigationseinstellungen konnten nicht geladen werden.",
     "sectionDescs": {
-      "browse": "Medienarten, Listen und Live-TV",
-      "libraries": "Jede Bibliothek mit der Zahl ihrer Titel",
-      "lists": "Deine Listen und intelligenten Listen",
-      "collections": "Deine eigenen Ordner im Regal",
-      "you": "Downloads, Anfragen, Statistik und Rückblick"
+      "browse": "Medienarten und Live-TV",
+      "libraries": "Deine selbst angelegten Bibliotheken mit der Zahl ihrer Titel"
     }
+  },
+  "libraries": {
+    "new": "Neue Bibliothek",
+    "all": "Alle Bibliotheken",
+    "empty": "Noch keine Bibliotheken",
+    "emptyHint": "Leg dir eigene an, etwa „Filme zum Durchschauen“ oder „Serien für den Date-Abend“.",
+    "actionsFor": "Optionen für {name}",
+    "rename": "Umbenennen",
+    "renameTitle": "Bibliothek umbenennen",
+    "showOnHome": "Auf der Startseite zeigen",
+    "removeFromHome": "Von der Startseite nehmen",
+    "delete": "Löschen",
+    "deleteTitle": "{name} löschen?",
+    "deleteMessage": "Nur die Bibliothek verschwindet. Die Titel darin bleiben auf dem Server, und keine Dateien werden gelöscht.",
+    "name": "Name",
+    "namePlaceholder": "Filme zum Durchschauen",
+    "smart": "Intelligente Bibliothek",
+    "smartDesc": "Füllt sich selbst mit den Titeln, die zu deinen Regeln passen.",
+    "smartNext": "Als Nächstes wählst du die Regeln.",
+    "next": "Weiter",
+    "errors": {
+      "create": "Die Bibliothek konnte nicht angelegt werden.",
+      "rename": "Die Bibliothek konnte nicht umbenannt werden.",
+      "home": "Konnte nicht ändern, ob sie auf der Startseite erscheint.",
+      "delete": "Die Bibliothek konnte nicht gelöscht werden."
+    },
+    "holds": "Nur diese Medienart",
+    "holdsAny": "Alle"
   }
 }

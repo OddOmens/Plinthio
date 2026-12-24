@@ -1,0 +1,25 @@
+{
+  "collections": [
+    {
+      "id": "col_cosmere",
+      "libraryId": "lib_books",
+      "name": "Cosmere",
+      "description": null,
+      "books": [
+        {
+          "id": "li_elantris",
+          "libraryId": "lib_books",
+          "path": "/audiobooks/Brandon Sanderson/Elantris",
+          "mediaType": "book",
+          "media": {
+            "metadata": { "title": "Elantris", "authors": [{ "id": "au_bs", "name": "Brandon Sanderson" }], "series": [], "isbn": null },
+            "audioFiles": [{ "index": 1, "metadata": { "path": "/audiobooks/Brandon Sanderson/Elantris/Elantris.m4b" } }],
+            "duration": 70000
+          }
+        }
+      ],
+      "lastUpdate": 1760000000000,
+      "createdAt": 1760000000000
+    }
+  ]
+}

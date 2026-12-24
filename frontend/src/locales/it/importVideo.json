@@ -1,0 +1,50 @@
+{
+  "emby": {
+    "name": "Emby",
+    "desc": "Film ed episodi visti con date, punti di ripresa, valutazioni e preferiti",
+    "intro": "Inserisci l'indirizzo del tuo server Emby e accedi:",
+    "steps": {
+      "1": "Usa l'indirizzo con cui apri Emby, ad esempio http://192.168.1.10:8096.",
+      "2": "Accedi con il tuo nome utente e la tua password di Emby. Viene letta solo la tua cronologia.",
+      "3": "Gli amministratori possono usare invece una chiave API (Settings → Advanced → API Keys) e indicare l'utente di cui importare la cronologia."
+    },
+    "hint": "Film e serie vengono abbinati tramite i loro ID TMDB, IMDb o TVDB, quindi entrambi i server dovrebbero aver scaricato i metadati.",
+    "keyLabel": "Chiave API",
+    "urlPlaceholder": "http://192.168.1.10:8096",
+    "warnings": {
+      "unnumbered": "{file}: alcuni episodi non hanno il numero di stagione o di episodio e sono stati saltati."
+    }
+  },
+  "jellyfin": {
+    "name": "Jellyfin",
+    "desc": "Film ed episodi visti con date, punti di ripresa, valutazioni e preferiti",
+    "intro": "Inserisci l'indirizzo del tuo server Jellyfin e accedi:",
+    "steps": {
+      "1": "Usa l'indirizzo con cui apri Jellyfin, ad esempio http://192.168.1.10:8096.",
+      "2": "Accedi con il tuo nome utente e la tua password di Jellyfin. Viene letta solo la tua cronologia.",
+      "3": "Gli amministratori possono usare invece una chiave API (Dashboard → API Keys) e indicare l'utente di cui importare la cronologia."
+    },
+    "hint": "Film e serie vengono abbinati tramite i loro ID TMDB, IMDb o TVDB, quindi entrambi i server dovrebbero aver scaricato i metadati.",
+    "keyLabel": "Chiave API",
+    "urlPlaceholder": "http://192.168.1.10:8096",
+    "warnings": {
+      "unnumbered": "{file}: alcuni episodi non hanno il numero di stagione o di episodio e sono stati saltati."
+    }
+  },
+  "plex": {
+    "name": "Plex",
+    "desc": "Film ed episodi visti con date, punti di ripresa e valutazioni",
+    "intro": "Inserisci l'indirizzo del tuo Plex Media Server e il tuo X-Plex-Token:",
+    "steps": {
+      "1": "Usa l'indirizzo del server stesso, ad esempio http://192.168.1.10:32400.",
+      "2": "Per trovare il token, apri un film qualsiasi in Plex Web, scegli ⋯ → Get Info → View XML e copia ciò che segue X-Plex-Token= nella barra degli indirizzi.",
+      "3": "Un token appartiene a un solo account: ogni persona di un Plex Home importa con il proprio."
+    },
+    "hint": "La cronologia salvata solo su plex.tv e la watchlist di Plex non sono sul tuo server e non si possono leggere.",
+    "keyLabel": "X-Plex-Token",
+    "urlPlaceholder": "http://192.168.1.10:32400",
+    "warnings": {
+      "unnumbered": "{file}: alcuni episodi non hanno il numero di stagione o di episodio e sono stati saltati."
+    }
+  }
+}

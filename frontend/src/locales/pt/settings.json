@@ -10,8 +10,8 @@
     "security": { "label": "Segurança", "desc": "Senha, duas etapas, dispositivos" },
     "devices": { "label": "Dispositivos", "desc": "Onde você está conectado, vincular uma TV" },
     "appearance": { "label": "Aparência", "desc": "Claro ou escuro, cores, navegação, tamanho do texto, idioma" },
-    "shelves": { "label": "Estantes", "desc": "Tipos de mídia, página inicial, fileiras, visualizações" },
-    "hidden": { "label": "Ocultos", "desc": "Bibliotecas, séries, autores e títulos que você ocultou" },
+    "shelves": { "label": "Início e exploração", "desc": "Tipos de mídia, página inicial, fileiras, formas de explorar" },
+    "hidden": { "label": "Ocultos", "desc": "Pastas de mídia, séries, autores e títulos que você ocultou" },
     "recap": { "label": "Estatísticas", "desc": "Gráficos do que você reproduziu e sua Retrospectiva do ano" },
     "activity": { "label": "Logins e histórico", "desc": "Seus logins recentes e o que você abriu" },
     "apps": { "label": "Apps e chaves de API", "desc": "Mihon, KOReader, OPDS, scripts" },
@@ -38,6 +38,14 @@
       "signInFailed": "{user} não conseguiu entrar",
       "viewed": "{user} viu {title}",
       "viewing": "{user} está vendo {title}"
+    },
+    "reasons": {
+      "wrongPassword": "Senha incorreta",
+      "unknownUser": "Usuário desconhecido",
+      "expired": "Conta expirada",
+      "homeOnly": "Só na rede de casa",
+      "needsTwoFactorAway": "Precisa de duas etapas fora de casa",
+      "wrongCode": "Código de duas etapas incorreto"
     }
   },
   "mediaTypes": {
@@ -105,20 +113,20 @@
     }
   },
   "shelves": {
-    "title": "Estantes",
-    "description": "O que aparece nas suas estantes e onde o Plinthio abre. Salva conforme você muda.",
+    "title": "Início e exploração",
+    "description": "O que você vê no Início e onde o Plinthio abre. Salva conforme você muda.",
     "mediaTypes": {
       "title": "Tipos de mídia",
-      "desc": "Que tipos de mídia aparecem nas suas estantes. Mantenha pelo menos um."
+      "desc": "Que tipos de mídia você vê no Início e em Explorar. Mantenha pelo menos um."
     },
     "startOn": {
       "title": "Começar em",
-      "desc": "A estante em que o Plinthio abre.",
+      "desc": "A página em que o Plinthio abre.",
       "all": "Todas as mídias"
     },
     "homeRows": {
       "title": "Fileiras do Início",
-      "desc": "As fileiras acima da sua estante no Início. Desative as que não quiser e coloque o resto na sua ordem.",
+      "desc": "As fileiras no topo do Início. Desative as que não quiser e coloque o resto na sua ordem.",
       "moveUp": "Mover {row} para cima",
       "moveDown": "Mover {row} para baixo",
       "rows": {
@@ -128,21 +136,21 @@
       }
     },
     "views": {
-      "title": "Visualizações da estante",
-      "desc": "As visualizações acima da sua estante. Cada uma mostra um card por série; Alfabética está sempre disponível.",
+      "title": "Formas de explorar",
+      "desc": "Os botões de agrupamento no Início. Cada uma mostra um card por série; Alfabética está sempre disponível.",
       "offByAdmin": "Desativada pelo seu administrador",
       "modes": {
         "alphabetical": { "label": "Alfabética", "desc": "Sempre ativa. Todas as séries e títulos de A a Z." },
         "creator": { "label": "Criador", "desc": "Agrupada por autor, diretor ou estúdio." },
         "diskFolders": { "label": "Pastas do disco", "desc": "As pastas no servidor." },
-        "customFolders": { "label": "Pastas personalizadas", "desc": "Suas próprias pastas no app, com uma pasta Sem organização para o resto." }
+        "customFolders": { "label": "Minhas bibliotecas", "desc": "Suas próprias bibliotecas, mais um grupo para os títulos que não estão em nenhuma." }
       }
     }
   },
   "hidden": {
     "series": {
       "title": "Séries ocultas",
-      "desc": "Séries que você ocultou, em todas as bibliotecas, a menos que indicado. Títulos novos continuam ocultos.",
+      "desc": "Séries que você ocultou, em todas as pastas de mídia, a menos que indicado. Títulos novos continuam ocultos.",
       "empty": "Nenhuma série oculta. Oculte uma pelo card ou pela página dela."
     },
     "authors": {
@@ -155,17 +163,17 @@
       "other": "{count} títulos"
     },
     "onlyIn": "Só em {library}",
-    "allLibraries": "Todas as bibliotecas",
+    "allLibraries": "Todas as pastas de mídia",
     "title": "Ocultos",
     "description": "O que você prefere não ver. Só a sua conta muda, e dá para trazer qualquer coisa de volta quando quiser.",
     "libraries": {
-      "title": "Bibliotecas",
-      "desc": "Desative uma biblioteca e nada dela aparece mais para você: nem nas suas estantes, nem na busca, nem nos seus apps de leitura e sincronização.",
-      "none": "Nenhuma biblioteca ainda."
+      "title": "Pastas de mídia",
+      "desc": "Desative uma pasta de mídia e nada dela aparece mais para você: nem no Início, nem na busca, nem nos seus apps de leitura e sincronização.",
+      "none": "Nenhuma pasta de mídia ainda."
     },
     "kids": {
       "label": "Conteúdo infantil",
-      "desc": "Bibliotecas infantis e qualquer título que seu administrador adicionou ao Modo infantil."
+      "desc": "Pastas de mídia infantis e qualquer título que seu administrador adicionou ao Modo infantil."
     },
     "titles": {
       "title": "Títulos ocultos",

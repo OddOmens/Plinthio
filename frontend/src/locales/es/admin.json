@@ -3,7 +3,7 @@
     "yourSettings": "Tus ajustes",
     "groups": {
       "server": "Servidor",
-      "library": "Biblioteca",
+      "library": "Contenido",
       "people": "Personas",
       "settings": "Ajustes del servidor",
       "system": "Sistema"
@@ -14,7 +14,7 @@
         "desc": "Versión, actualizaciones y contenido"
       },
       "libraries": {
-        "label": "Bibliotecas",
+        "label": "Carpetas multimedia",
         "desc": "Carpetas y escaneo automático"
       },
       "health": {
@@ -47,7 +47,7 @@
       },
       "features": {
         "label": "Funciones",
-        "desc": "Vistas de estantes, valoraciones, películas que faltan, watch parties, solicitudes y Seerr"
+        "desc": "Formas de explorar, valoraciones, películas que faltan, watch parties, solicitudes y Seerr"
       },
       "playback": {
         "label": "Reproducción",
@@ -88,7 +88,7 @@
       "accent": "El color de realce en botones, insignias y la pestaña actual.",
       "pageWidth": "Qué tan anchas son las páginas en una pantalla grande.",
       "pauseScreen": "Lo que aparece tras un par de segundos en pausa; se desvanece cuando alguien mueve el ratón o toca la pantalla. El reparto, el equipo y los datos vienen de TMDB si hay una clave configurada.",
-      "cardStyle": "Cuánto muestra cada título en las estanterías de la biblioteca."
+      "cardStyle": "Cuánto muestra la tarjeta de cada título."
     },
     "branding": {
       "title": "Nombre y aviso de inicio de sesión",
@@ -110,7 +110,7 @@
   },
   "backups": {
     "title": "Copias de seguridad",
-    "description": "Instantáneas de la base de datos: cuentas, el progreso de todos, marcadores, subrayados y notas, valoraciones, listas, bibliotecas y metadatos. No tus archivos multimedia. También se toma una instantánea antes de cada actualización, y siempre se conservan las cinco más recientes.",
+    "description": "Instantáneas de la base de datos: cuentas, el progreso de todos, marcadores, subrayados y notas, valoraciones, bibliotecas, carpetas multimedia y metadatos. No tus archivos multimedia. También se toma una instantánea antes de cada actualización, y siempre se conservan las cinco más recientes.",
     "automatic": "Copias automáticas",
     "schedule": {
       "label": "Hacer copias según una programación",
@@ -138,7 +138,7 @@
       "writableFree": "El servidor puede escribir ahí · {free} libres.",
       "sameDisk": "Está en el mismo disco que los datos del servidor, así que protege frente a errores pero no frente a un disco averiado. Es mejor una carpeta en otra unidad.",
       "otherDisk": "Está en un disco distinto al de los datos del servidor.",
-      "hint": "Una carpeta tal como la ve el servidor. En Docker: cualquier lugar bajo {media} que no sea de solo lectura, u otra unidad montada en {backups} (Documentos → Backups & Data Safety).",
+      "hint": "Una carpeta tal como la ve el servidor. En Docker: cualquier lugar bajo {media} que no sea de solo lectura, u otra unidad montada en {backups} (Documentos → Copias de seguridad).",
       "keepThere": "Conservar allí",
       "copyFiles": "Copiar también las fotos de perfil, las portadas y los certificados HTTPS",
       "copyServerKey": "Copiar también la clave de inicio de sesión",
@@ -174,8 +174,8 @@
     "title": "Funciones",
     "description": "Lo que está activado para todos en este servidor. Los cambios se guardan al hacerlos.",
     "shelfViews": {
-      "title": "Vistas de estantes",
-      "desc": "Alfabético y Creador siempre están. Desactivar una vista de carpetas la oculta para todos."
+      "title": "Formas de explorar",
+      "desc": "Alfabético y Creador siempre están. Desactivar una de las otras la oculta para todos."
     },
     "folderModes": {
       "diskFolder": {
@@ -183,8 +183,8 @@
         "desc": "Explora por las carpetas del servidor."
       },
       "customFolder": {
-        "label": "Carpetas personalizadas",
-        "desc": "Las carpetas que cada persona crea en la app, con una carpeta «Sin organizar» para todo lo demás."
+        "label": "Mis bibliotecas",
+        "desc": "Las bibliotecas propias de cada persona, y aparte lo que no está en ninguna."
       }
     },
     "ratings": {
@@ -207,7 +207,7 @@
       "title": "Películas y ver en compañía",
       "missingFilms": {
         "label": "Mostrar películas que faltan en colecciones",
-        "desc": "Una colección como Shrek o Star Wars también muestra las películas que no tienes, en gris y con un botón Solicitar. Nunca aparecen en el estante de Películas. Necesita una clave de TMDB."
+        "desc": "Una colección como Shrek o Star Wars también muestra las películas que no tienes, en gris y con un botón Solicitar. Nunca aparecen al explorar Películas. Necesita una clave de TMDB."
       },
       "watchParties": {
         "label": "Watch parties",
@@ -257,18 +257,24 @@
           "label": "Todos",
           "desc": "Cada solicitud se acepta en cuanto se hace. Las cuentas con Modo Niños o límite de edad siguen esperando."
         },
-        "hint": "Una película o serie aceptada pasa a Seerr si eso está activado más abajo. Una solicitud se marca sola como añadida cuando un escaneo de la biblioteca encuentra el título."
+        "hint": "Una película o serie aceptada pasa a Seerr si eso está activado más abajo. Una solicitud se marca sola como añadida cuando un escaneo encuentra el título."
       }
+    },
+    "importServers": {
+      "title": "Servidores desde los que todos pueden importar",
+      "desc": "Cualquiera puede importar desde servidores de internet. Los servidores de tu red local, y esta máquina, son solo para administradores, salvo que estén en esta lista.",
+      "label": "Nombres o direcciones de servidores",
+      "hint": "Uno por línea, como jellyfin.lan o 192.168.1.20. Así todos en este servidor pueden importar desde ellos con su propia clave o inicio de sesión."
     }
   },
   "kids": {
     "title": "Modo Niños",
     "description": "Las cuentas infantiles solo ven lo que esté activado aquí. Convierte una cuenta en infantil en Usuarios.",
     "libraries": {
-      "title": "Bibliotecas completas",
-      "desc": "Todo lo que haya en estas bibliotecas, ahora y en el futuro."
+      "title": "Carpetas multimedia completas",
+      "desc": "Todo lo que haya en estas carpetas, ahora y en el futuro."
     },
-    "noLibraries": "Todavía no hay bibliotecas.",
+    "noLibraries": "Todavía no hay carpetas multimedia.",
     "items": {
       "one": "{number} elemento",
       "other": "{number} elementos"
@@ -285,10 +291,10 @@
     "couldNotRemove": "No se pudo quitar del Modo Niños"
   },
   "libraries": {
-    "title": "Bibliotecas",
+    "title": "Carpetas multimedia",
     "description": "Las carpetas de las que Plinthio lee tu contenido. Nunca modifica tus archivos.",
-    "add": "Añadir biblioteca",
-    "empty": "Todavía no hay bibliotecas. Añade una para indicarle a Plinthio una carpeta de contenido.",
+    "add": "Añadir carpeta multimedia",
+    "empty": "Todavía no hay carpetas multimedia. Añade una para indicarle a Plinthio dónde está tu contenido.",
     "kids": "Niños",
     "items": {
       "one": "{number} elemento",
@@ -297,7 +303,7 @@
     "scanning": "Escaneando…",
     "scan": "Escanear",
     "deleteAria": "Eliminar {name}",
-    "deleteLibrary": "Eliminar biblioteca",
+    "deleteLibrary": "Eliminar carpeta multimedia",
     "types": {
       "movies": "Películas",
       "shows": "Series de TV",
@@ -309,7 +315,7 @@
     },
     "autoScan": {
       "title": "Escaneo automático",
-      "desc": "Detecta el contenido añadido a las carpetas de tus bibliotecas sin que nadie pulse Escanear.",
+      "desc": "Detecta el contenido añadido a tus carpetas multimedia sin que nadie pulse Escanear.",
       "scheduled": {
         "label": "Volver a escanear según una programación",
         "desc": "La opción fiable: funciona con recursos compartidos de red y montajes que no informan de cambios."
@@ -337,12 +343,12 @@
         "label": "Vigilar cambios en las carpetas",
         "desc": "Escanea unos 30 segundos después de que aparezca un archivo, si el sistema de archivos lo notifica. Funciona con o sin programación."
       },
-      "manual": "El escaneo automático está desactivado. El contenido nuevo no aparecerá hasta que un administrador pulse Escanear en una biblioteca.",
+      "manual": "El escaneo automático está desactivado. El contenido nuevo no aparecerá hasta que un administrador pulse Escanear en una carpeta multimedia.",
       "noSchedule": "Sin programación, los cambios en recursos compartidos de red o montajes que no envían eventos de archivos no se detectarán hasta que pulses Escanear.",
       "noTimes": "No hay horas fijadas, así que la programación nunca se ejecuta. Añade una hora o cambia a intervalos regulares."
     },
     "addDialog": {
-      "title": "Añadir una biblioteca",
+      "title": "Añadir una carpeta multimedia",
       "folder": "Carpeta",
       "browse": "Examinar",
       "folderHint": "Tal como la ve el servidor. En Docker, tu contenido está montado en {path}.",
@@ -351,7 +357,7 @@
       "whatsInIt": "Qué contiene",
       "adding": "Añadiendo…",
       "addAndScan": "Añadir y escanear",
-      "pickerTitle": "Elige la carpeta de la biblioteca",
+      "pickerTitle": "Elige la carpeta multimedia",
       "folderHintApp": "Cualquier carpeta de este equipo, por ejemplo {path}."
     },
     "scanResult": {
@@ -365,8 +371,8 @@
     },
     "scanFailed": "Falló el escaneo",
     "deleteMessage": "¿Eliminar «{name}»? Tus archivos no se tocan, y el progreso y los marcadores vuelven si añades la misma carpeta otra vez. Sus títulos, portadas y detalles se quitan hasta que se vuelva a escanear.",
-    "couldNotDelete": "No se pudo eliminar esa biblioteca",
-    "couldNotAdd": "No se pudo añadir esa biblioteca"
+    "couldNotDelete": "No se pudo eliminar esa carpeta multimedia",
+    "couldNotAdd": "No se pudo añadir esa carpeta multimedia"
   },
   "liveTv": {
     "title": "TV en vivo",
@@ -852,7 +858,7 @@
     },
     "homeVideos": {
       "title": "Vídeos caseros",
-      "description": "Bibliotecas sin nada que buscar en internet, como vídeos caseros o grabaciones. No se señalan sus pósteres ni detalles que faltan, ni aquí ni en Estado."
+      "description": "Carpetas multimedia sin nada que buscar en internet, como vídeos caseros o grabaciones. No se señalan sus pósteres ni detalles que faltan, ni aquí ni en Estado."
     }
   },
   "overview": {
@@ -928,7 +934,7 @@
     },
     "copies": {
       "title": "Copias convertidas",
-      "desc": "Algunos vídeos no se reproducen en todas partes: la mayoría de los dispositivos Apple no pueden decodificar AV1, VP9 ni VP8, y los formatos antiguos como MPEG-2, Xvid, WMV y H.264 de 10 bits no se reproducen casi en ningún sitio, así que el servidor los convierte cada vez que se reproducen. Una copia es esa conversión hecha una sola vez, en segundo plano, y se reproduce en su lugar. Las copias se guardan en la carpeta de datos de Plinthio, no en tu biblioteca, así que cada título sigue apareciendo una sola vez.",
+      "desc": "Algunos vídeos no se reproducen en todas partes: la mayoría de los dispositivos Apple no pueden decodificar AV1, VP9 ni VP8, y los formatos antiguos como MPEG-2, Xvid, WMV y H.264 de 10 bits no se reproducen casi en ningún sitio, así que el servidor los convierte cada vez que se reproducen. Una copia es esa conversión hecha una sola vez, en segundo plano, y se reproduce en su lugar. Las copias se guardan en la carpeta de datos de Plinthio, no en tus carpetas multimedia, así que cada título sigue apareciendo una sola vez.",
       "limit": "Límite de tamaño (GB)",
       "limitHint": "No se crean copias nuevas cuando suman este tamaño. Ahora ocupan {used}.",
       "quality": "Calidad",
@@ -941,14 +947,14 @@
       "allowUsers": "Permitir que cualquiera pida una copia",
       "allowUsersDesc": "Desde el reproductor de las apps. Si está desactivado, solo pueden los administradores.",
       "autoConvert": "Convertir los vídeos nuevos automáticamente",
-      "autoConvertDesc": "Tras cada escaneo de la biblioteca, los vídeos nuevos que necesitan una copia entran solos en la cola. Los que ya estaban en la biblioteca no se tocan: usa «Convertir una biblioteca» para esos.",
+      "autoConvertDesc": "Tras cada escaneo, los vídeos nuevos que necesitan una copia entran solos en la cola. Los que ya estaban en el servidor no se tocan: usa «Convertir una carpeta multimedia» para esos.",
       "replace": "Sustituir el original por su copia",
-      "replaceDesc": "Cuando una copia termina, ocupa el lugar del original en tu biblioteca y el archivo original se elimina. El título conserva su progreso y sus imágenes. La carpeta de medios debe permitir escritura.",
+      "replaceDesc": "Cuando una copia termina, ocupa el lugar del original en su carpeta y el archivo original se elimina. El título conserva su progreso y sus imágenes. La carpeta multimedia debe permitir escritura.",
       "replaceConfirmTitle": "¿Eliminar los originales una vez convertidos?",
       "replaceConfirmMessage": "Cada copia terminada, incluidas las ya hechas, sustituirá a su archivo original, y el original se eliminará para siempre. Una copia tiene una calidad algo inferior, y una copia H.264 suele ser más grande que un original AV1. Esto no se puede deshacer.",
       "replaceConfirm": "Eliminar originales",
-      "convertLabel": "Convertir una biblioteca",
-      "allLibraries": "Todas las bibliotecas de vídeo",
+      "convertLabel": "Convertir una carpeta multimedia",
+      "allLibraries": "Todas las carpetas de vídeo",
       "convert": "Buscar y convertir",
       "searching": "Comprobando {done} de {total}…",
       "convertHint": "Pone en cola todos los vídeos que hay que convertir: AV1, VP9, VP8, H.264 de 10 bits y formatos antiguos. Se convierten de uno en uno y esperan mientras alguien ve algo que el servidor tiene que convertir.",
@@ -969,7 +975,7 @@
         "missing": "No convertido: falta el archivo"
       },
       "replaceErrors": {
-        "readonly": "Lista, pero no se sustituyó el original: la carpeta de medios es de solo lectura",
+        "readonly": "Lista, pero no se sustituyó el original: la carpeta multimedia es de solo lectura",
         "link": "Lista, pero no se sustituyó el original: es un enlace a un archivo de otro lugar",
         "exists": "Lista, pero no se sustituyó el original: ya hay otro archivo con ese nombre",
         "other": "Lista, pero no se sustituyó el original: {error}"
@@ -1031,7 +1037,7 @@
       },
       "admin": {
         "label": "Admin",
-        "desc": "Todo, incluidas las bibliotecas, los usuarios y esta página."
+        "desc": "Todo, incluidas las carpetas multimedia, los usuarios y esta página."
       }
     },
     "durations": {
@@ -1113,6 +1119,8 @@
       "twoFactorTitle": "También inicia sesión con un código de una app de autenticación",
       "homeOnly": "Solo en casa",
       "homeOnlyTitle": "Solo puede usar Plinthio desde la red de casa",
+      "refusedAway": "Rechazada fuera de casa",
+      "refusedAwayTitle": "Fuera de casa se exige la verificación en dos pasos y esta cuenta no la tiene, así que por ahora solo puede iniciar sesión en casa",
       "kids": "Niños",
       "unratedHidden": "Los títulos sin clasificar también se ocultan",
       "unratedAllowed": "Los títulos sin clasificar están permitidos"
@@ -1125,18 +1133,18 @@
     "resetMessage": "Se cerrará la sesión de {name} en todas partes; después podrá iniciar sesión solo con su contraseña y volver a configurar la verificación en dos pasos en Ajustes → Seguridad.",
     "couldNotReset": "No se pudo restablecer la verificación en dos pasos",
     "deleteTitle": "Eliminar usuario",
-    "deleteMessage": "¿Eliminar a {name}? Su progreso, marcadores, subrayados, listas y valoraciones se eliminan con su cuenta.",
+    "deleteMessage": "¿Eliminar a {name}? Su progreso, marcadores, subrayados, bibliotecas y valoraciones se eliminan con su cuenta.",
     "deleteUser": "Eliminar usuario",
     "couldNotDelete": "No se pudo eliminar ese usuario"
   },
   "health": {
     "title": "Estado",
-    "description": "Lo que necesita atención en tus bibliotecas.",
+    "description": "Lo que necesita atención en tus carpetas multimedia.",
     "checked": "Comprobado el {time}.",
     "checking": "Comprobando…",
     "runCheck": "Comprobar",
     "tiles": {
-      "libraries": "Bibliotecas inaccesibles",
+      "libraries": "Carpetas inaccesibles",
       "missing": "Archivos que faltan",
       "duplicates": "Duplicados",
       "clashes": "Conflictos de tomos",
@@ -1144,7 +1152,7 @@
       "transcode": "Errores de codificación"
     },
     "allClear": "Todo parece estar bien.",
-    "libraries": "Bibliotecas",
+    "libraries": "Carpetas multimedia",
     "itemsTotal": {
       "one": "{number} elemento en total",
       "other": "{number} elementos en total"
@@ -1157,7 +1165,7 @@
     "neverScanned": "Nunca escaneada",
     "unreachable": "No se puede acceder a la carpeta — comprueba que la unidad esté montada y que el volumen de Docker esté asignado. Los elementos siguen en el catálogo hasta que vuelva.",
     "rescan": "Volver a escanear",
-    "noLibraries": "Todavía no hay bibliotecas.",
+    "noLibraries": "Todavía no hay carpetas multimedia.",
     "missing": {
       "title": "Archivos que faltan",
       "hint": "Han desaparecido del disco. ¿Los borraste a propósito para liberar espacio? Guárdalos como historial: se quedan en su página, en gris, con el progreso de todos. Si no, se mantienen ocultos por ahora (una unidad puede no estar disponible un momento) y vuelven solos si reaparecen los archivos; quítalos definitivamente cuando estés seguro.",
@@ -1168,12 +1176,12 @@
     "keepAsHistory": "Guardar como historial",
     "offloaded": {
       "title": "Archivados (guardados como historial)",
-      "hint": "Quitados para liberar espacio y guardados como historial: ocultos en estantes y búsquedas, mostrados en gris en su página con el progreso de todos. Si los archivos vuelven, se restauran solos.",
+      "hint": "Quitados para liberar espacio y guardados como historial: ocultos al explorar y en las búsquedas, mostrados en gris en su página con el progreso de todos. Si los archivos vuelven, se restauran solos.",
       "undo": "Deshacer"
     },
     "duplicates": {
       "title": "Posibles duplicados",
-      "hint": "Mismo título y exactamente el mismo tamaño de archivo — normalmente el mismo archivo en dos carpetas o bibliotecas.",
+      "hint": "Mismo título y exactamente el mismo tamaño de archivo — normalmente el mismo archivo en dos carpetas.",
       "copies": {
         "one": "{count} copia",
         "other": "{count} copias"

@@ -25,6 +25,7 @@ import { handle, serverError } from '../utils/http.js';
 import { sendError } from '../errors.js';
 import { AGE_RATINGS, ratingRank, isLimitedAccount, accessSql } from '../services/visibility.js';
 import { resetCredits } from '../services/credits.js';
+import { rememberAniListIds } from '../services/anilist.js';
 import { ITEM_ID_RE } from '../utils/ids.js';
 import { matchItemMetadata, seasonEpisodeFromVolume } from '../services/metadataMatch.js';
 import {
@@ -717,6 +718,7 @@ router.post('/apply/:itemId', requireEditor, handle(async (req, res) => {
   const updated = await db.get('SELECT * FROM items WHERE id = ?', [itemId]);
   // A TMDB pick: the title page's cast and crew follow the title that was chosen.
   if (source === 'tmdb' && externalId) await resetCredits(db, updated, externalId);
+  if (source === 'anilist' && externalId) await rememberAniListIds(db, updated, externalId, body.malId);
   const answer = { message: 'Metadata updated', item: await shapeItem(db, updated, req.user) };
   if (plan.coverError) answer.coverError = COVER_FAILED;
   res.json(answer);
@@ -914,7 +916,7 @@ router.post('/apply-series', requireEditor, handle(async (req, res) => {
       const rename = await wholeSeriesRename(db, req.user, items, body);
       for (const item of changed) await writeEdit(db, item, plans.get(item.id), edit.locks);
       if (rename) await renameWholeSeries(db, rename);
-      if (source === 'tmdb' && externalId) {
+      if ((source === 'tmdb' || source === 'anilist') && externalId) {
         // Read back as saved, so episodes are found under the name they have now. One reset
         // covers a whole show.
         const reset = new Set();
@@ -922,7 +924,8 @@ router.post('/apply-series', requireEditor, handle(async (req, res) => {
           const key = saved.media_type !== 'movie' && saved.series ? `${saved.media_type}\n${saved.library_id}\n${saved.series}` : saved.id;
           if (reset.has(key)) continue;
           reset.add(key);
-          await resetCredits(db, saved, externalId);
+          if (source === 'tmdb') await resetCredits(db, saved, externalId);
+          else await rememberAniListIds(db, saved, externalId, body.malId);
         }
       }
       await db.run('COMMIT');

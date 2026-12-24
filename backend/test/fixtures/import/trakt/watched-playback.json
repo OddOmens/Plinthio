@@ -1,0 +1,48 @@
+[
+  {
+    "progress": 42.5,
+    "paused_at": "2026-11-30T21:00:00.000Z",
+    "id": 70001,
+    "type": "movie",
+    "movie": {
+      "title": "Arrival",
+      "year": 2016,
+      "ids": {
+        "trakt": 210803,
+        "slug": "arrival-2016",
+        "imdb": "tt2543164",
+        "tmdb": 329865
+      }
+    }
+  },
+  {
+    "progress": 30,
+    "paused_at": "2026-12-01T21:00:00.000Z",
+    "id": 70002,
+    "type": "episode",
+    "episode": {
+      "season": 1,
+      "number": 3,
+      "title": "Remember the Cant",
+      "ids": {
+        "trakt": 1203,
+        "tvdb": 5001203,
+        "imdb": null,
+        "tmdb": 1001203
+      }
+    },
+    "show": {
+      "title": "The Expanse",
+      "year": 2015,
+      "ids": {
+        "trakt": 77199,
+        "slug": "the-expanse",
+        "tvdb": 280619,
+        "imdb": "tt3230854",
+        "tmdb": 63639,
+        "tvrage": null
+      },
+      "aired_episodes": 62
+    }
+  }
+]

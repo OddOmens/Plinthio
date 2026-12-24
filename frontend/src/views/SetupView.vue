@@ -70,17 +70,18 @@
 
         <div>
           <p class="text-sm font-medium mb-2">{{ $t('setup.appearance.accent') }}</p>
-          <div class="grid grid-cols-4 sm:grid-cols-8 gap-2.5">
+          <!-- Tiles as wide as the longest colour name needs (Polish and Dutch run long). -->
+          <div class="grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-2.5">
             <button
               v-for="acc in ACCENT_OPTIONS"
               :key="acc.id"
               type="button"
               @click="setAccent(acc.id)"
               :class="form.accentTheme === acc.id ? 'border-foreground ring-4 ring-foreground/10' : 'border-border hover:border-muted-foreground/50'"
-              class="flex flex-col items-center p-3 rounded-2xl border-2 transition gap-2"
+              class="min-w-0 flex flex-col items-center px-2 py-3 rounded-2xl border-2 transition gap-2"
             >
               <span :class="acc.swatch" class="w-7 h-7 rounded-full border border-black/10"></span>
-              <span class="text-xs font-medium capitalize">{{ acc.label }}</span>
+              <span class="text-xs font-medium capitalize whitespace-nowrap">{{ acc.label }}</span>
             </button>
           </div>
         </div>
@@ -215,7 +216,7 @@
             </div>
             <div>
               <label class="block text-xs font-medium mb-1">{{ $t('setup.libraries.path') }}</label>
-              <input v-model="lib.path" type="text" :placeholder="serverPaths.install === 'app' ? serverPaths.example : '/media/yourname/Database1/Books'" class="w-full h-10 bg-background border border-border rounded-lg px-3 text-sm font-mono focus:outline-none focus:ring-1 focus:ring-ring" />
+              <input v-model="lib.path" type="text" :placeholder="serverPaths.install === 'app' ? serverPaths.example : '/media/Books'" class="w-full h-10 bg-background border border-border rounded-lg px-3 text-sm font-mono focus:outline-none focus:ring-1 focus:ring-ring" />
             </div>
           </div>
         </div>
@@ -381,28 +382,29 @@
 
     <!-- Footer: always in reach -->
     <footer class="sticky bottom-0 z-10 border-t border-border bg-background/90 backdrop-blur-md safe-bottom">
-      <div class="max-w-3xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between gap-3">
+      <!-- Wraps on a phone rather than running off the screen: the last step's button is long. -->
+      <div class="max-w-3xl mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <template v-if="!finished">
           <!-- Language sits here, after the steps, until the account exists to save it to -->
-          <div class="flex items-center gap-4">
-            <button v-if="step > 1" type="button" @click="prevStep" class="h-11 px-5 rounded-xl border border-border text-sm font-medium hover:bg-muted/40 transition">
+          <div class="flex items-center gap-3 sm:gap-4">
+            <button v-if="step > 1" type="button" @click="prevStep" class="h-11 px-4 sm:px-5 rounded-xl border border-border text-sm font-medium whitespace-nowrap hover:bg-muted/40 transition">
               {{ $t('common.back') }}
             </button>
             <LanguagePicker />
           </div>
 
-          <button v-if="step < stepTitles.length" type="button" @click="nextStep" class="h-11 px-6 rounded-xl bg-primary hover:bg-primary/90 active:scale-[0.99] text-primary-foreground text-sm font-semibold shadow-md shadow-primary/20 transition flex items-center gap-2">
+          <button v-if="step < stepTitles.length" type="button" @click="nextStep" class="ml-auto h-11 px-5 sm:px-6 whitespace-nowrap rounded-xl bg-primary hover:bg-primary/90 active:scale-[0.99] text-primary-foreground text-sm font-semibold shadow-md shadow-primary/20 transition flex items-center gap-2">
             <span>{{ $t('common.continue') }}</span>
             <ArrowRight class="w-4 h-4" />
           </button>
-          <button v-else type="button" :disabled="loading" @click="completeSetup" class="h-11 px-6 rounded-xl bg-primary hover:bg-primary/90 active:scale-[0.99] text-primary-foreground text-sm font-semibold shadow-md shadow-primary/20 transition flex items-center gap-2 disabled:opacity-50">
+          <button v-else type="button" :disabled="loading" @click="completeSetup" class="ml-auto h-11 px-5 sm:px-6 whitespace-nowrap rounded-xl bg-primary hover:bg-primary/90 active:scale-[0.99] text-primary-foreground text-sm font-semibold shadow-md shadow-primary/20 transition flex items-center gap-2 disabled:opacity-50">
             <Loader2 v-if="loading" class="w-4 h-4 animate-spin" />
             <span>{{ $t('setup.nav.complete') }}</span>
           </button>
         </template>
         <template v-else>
           <div></div>
-          <button type="button" @click="router.push('/')" class="h-11 px-6 rounded-xl text-sm font-semibold transition flex items-center gap-2" :class="twoFactorDone ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'border border-border hover:bg-muted/40'">
+          <button type="button" @click="router.push('/')" class="ml-auto h-11 px-5 sm:px-6 whitespace-nowrap rounded-xl text-sm font-semibold transition flex items-center gap-2" :class="twoFactorDone ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'border border-border hover:bg-muted/40'">
             {{ twoFactorDone ? $t('setup.nav.goToPlinthio') : $t('setup.nav.notNow') }}
             <ArrowRight class="w-4 h-4" />
           </button>

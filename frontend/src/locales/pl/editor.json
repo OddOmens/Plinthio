@@ -39,7 +39,7 @@
     }
   },
   "tags": {
-    "hint": "Wybierz gatunek, który jest już w bibliotece, albo wpisz nowy.",
+    "hint": "Wybierz gatunek, który jest już na serwerze, albo wpisz nowy.",
     "addGenre": "Dodaj gatunek",
     "addTheme": "Dodaj motyw",
     "remove": "Usuń {name}"

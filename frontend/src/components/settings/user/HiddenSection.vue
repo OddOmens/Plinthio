@@ -1,7 +1,7 @@
 <template>
   <SectionHeader :title="$t('settings.hidden.title')" :description="$t('settings.hidden.description')" />
 
-  <!-- Whole libraries, and kids content. Switched on = showing. The server leaves these
+  <!-- Whole media folders, and kids content. Switched on = showing. The server leaves these
        out of everything for this account (services/visibility.js), so nothing here needs
        a reload. -->
   <SettingsCard id="hidden-libraries" :title="$t('settings.hidden.libraries.title')" :description="$t('settings.hidden.libraries.desc')">

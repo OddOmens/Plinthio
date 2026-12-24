@@ -71,6 +71,11 @@ const routes = [
     meta: { requiresAuth: true }
   },
   {
+    // The page is called Libraries; /lists stays the real path because the apps link to it.
+    path: '/libraries',
+    redirect: (to) => ({ path: '/lists', query: to.query })
+  },
+  {
     // Legacy Read Lists URL.
     path: '/read-lists',
     redirect: { path: '/lists', query: { category: 'read' } }

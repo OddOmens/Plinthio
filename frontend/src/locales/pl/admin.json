@@ -3,7 +3,7 @@
     "yourSettings": "Twoje ustawienia",
     "groups": {
       "server": "Serwer",
-      "library": "Biblioteka",
+      "library": "Multimedia",
       "people": "Osoby",
       "settings": "Ustawienia serwera",
       "system": "System"
@@ -14,7 +14,7 @@
         "desc": "Wersja, aktualizacje i zawartość"
       },
       "libraries": {
-        "label": "Biblioteki",
+        "label": "Foldery multimediów",
         "desc": "Foldery i automatyczne skanowanie"
       },
       "health": {
@@ -47,7 +47,7 @@
       },
       "features": {
         "label": "Funkcje",
-        "desc": "Widoki półki, oceny, brakujące filmy, wspólne seanse, prośby i Seerr"
+        "desc": "Sposoby przeglądania, oceny, brakujące filmy, wspólne seanse, prośby i Seerr"
       },
       "playback": {
         "label": "Odtwarzanie",
@@ -88,7 +88,7 @@
       "accent": "Kolor wyróżnienia na przyciskach, plakietkach i bieżącej karcie.",
       "pageWidth": "Jak szerokie są strony na dużym ekranie.",
       "pauseScreen": "Co pojawia się po kilku sekundach pauzy; znika, gdy ktoś poruszy myszą lub dotknie ekranu. Obsada, ekipa i ciekawostki pochodzą z TMDB, gdy ustawiony jest klucz.",
-      "cardStyle": "Ile pokazuje każdy tytuł na półkach biblioteki."
+      "cardStyle": "Ile pokazuje karta każdego tytułu."
     },
     "branding": {
       "title": "Nazwa i komunikat logowania",
@@ -110,7 +110,7 @@
   },
   "backups": {
     "title": "Kopie zapasowe",
-    "description": "Migawki bazy danych: konta, postępy wszystkich osób, zakładki, zakreślenia i notatki, oceny, listy, biblioteki i metadane. Bez twoich plików multimedialnych. Migawka powstaje też przed każdą aktualizacją, a pięć najnowszych z nich jest zawsze zachowywanych.",
+    "description": "Migawki bazy danych: konta, postępy wszystkich osób, zakładki, zakreślenia i notatki, oceny, biblioteki, foldery multimediów i metadane. Bez twoich plików multimedialnych. Migawka powstaje też przed każdą aktualizacją, a pięć najnowszych z nich jest zawsze zachowywanych.",
     "automatic": "Automatyczne kopie zapasowe",
     "schedule": {
       "label": "Twórz kopie według harmonogramu",
@@ -174,8 +174,8 @@
     "title": "Funkcje",
     "description": "Co jest włączone dla wszystkich na tym serwerze. Zmiany zapisują się na bieżąco.",
     "shelfViews": {
-      "title": "Widoki półki",
-      "desc": "Widoki alfabetyczny i według twórcy są zawsze dostępne. Wyłączenie widoku folderów ukrywa go dla wszystkich."
+      "title": "Sposoby przeglądania",
+      "desc": "Widoki alfabetyczny i według twórcy są zawsze dostępne. Wyłączenie jednego z pozostałych widoków ukrywa go dla wszystkich."
     },
     "folderModes": {
       "diskFolder": {
@@ -183,8 +183,8 @@
         "desc": "Przeglądanie według folderów na serwerze."
       },
       "customFolder": {
-        "label": "Własne foldery",
-        "desc": "Foldery tworzone przez użytkowników w aplikacji, z folderem „Nieuporządkowane” na resztę."
+        "label": "Moje biblioteki",
+        "desc": "Własne biblioteki każdej osoby oraz grupa na tytuły spoza nich."
       }
     },
     "ratings": {
@@ -207,7 +207,7 @@
       "title": "Filmy i wspólne seanse",
       "missingFilms": {
         "label": "Pokazuj brakujące filmy w kolekcjach",
-        "desc": "Kolekcja taka jak Shrek czy Gwiezdne wojny pokazuje też filmy, których nie masz — wyszarzone, z przyciskiem Poproś. Nigdy nie pojawiają się na półce Filmy. Wymaga klucza TMDB."
+        "desc": "Kolekcja taka jak Shrek czy Gwiezdne wojny pokazuje też filmy, których nie masz — wyszarzone, z przyciskiem Poproś. Nigdy nie pojawiają się podczas przeglądania filmów. Wymaga klucza TMDB."
       },
       "watchParties": {
         "label": "Wspólne seanse",
@@ -257,18 +257,24 @@
           "label": "Wszyscy",
           "desc": "Każda prośba jest przyjmowana od razu. Konta z Trybem dziecięcym lub limitem wieku nadal czekają."
         },
-        "hint": "Przyjęty film lub serial trafia dalej do Seerr, jeśli jest to włączone poniżej. Prośba sama zostaje oznaczona jako dodana, gdy skanowanie biblioteki znajdzie tytuł."
+        "hint": "Przyjęty film lub serial trafia dalej do Seerr, jeśli jest to włączone poniżej. Prośba sama zostaje oznaczona jako dodana, gdy skanowanie znajdzie tytuł."
       }
+    },
+    "importServers": {
+      "title": "Serwery, z których każdy może importować",
+      "desc": "Każdy może importować z serwerów w internecie. Serwery w twojej sieci lokalnej i ten komputer są tylko dla administratorów, chyba że są na tej liście.",
+      "label": "Nazwy lub adresy serwerów",
+      "hint": "Jeden w wierszu, np. jellyfin.lan lub 192.168.1.20. Wtedy każdy na tym serwerze może z nich importować własnym kluczem lub logowaniem."
     }
   },
   "kids": {
     "title": "Tryb dziecięcy",
     "description": "Konta dziecięce widzą tylko to, co jest tutaj włączone. Konto dziecięce ustawisz w sekcji Użytkownicy.",
     "libraries": {
-      "title": "Całe biblioteki",
-      "desc": "Wszystko w tych bibliotekach, teraz i w przyszłości."
+      "title": "Całe foldery multimediów",
+      "desc": "Wszystko w tych folderach, teraz i w przyszłości."
     },
-    "noLibraries": "Brak bibliotek.",
+    "noLibraries": "Brak folderów multimediów.",
     "items": {
       "one": "{number} pozycja",
       "few": "{number} pozycje",
@@ -287,10 +293,10 @@
     "couldNotRemove": "Nie udało się usunąć z trybu dziecięcego"
   },
   "libraries": {
-    "title": "Biblioteki",
+    "title": "Foldery multimediów",
     "description": "Foldery, z których Plinthio czyta twoje multimedia. Nigdy nie zmienia twoich plików.",
-    "add": "Dodaj bibliotekę",
-    "empty": "Brak bibliotek. Dodaj jedną, aby wskazać Plinthio folder z multimediami.",
+    "add": "Dodaj folder multimediów",
+    "empty": "Brak folderów multimediów. Dodaj jeden, aby wskazać Plinthio, gdzie są twoje multimedia.",
     "kids": "Dzieci",
     "items": {
       "one": "{number} pozycja",
@@ -301,7 +307,7 @@
     "scanning": "Skanowanie…",
     "scan": "Skanuj",
     "deleteAria": "Usuń {name}",
-    "deleteLibrary": "Usuń bibliotekę",
+    "deleteLibrary": "Usuń folder multimediów",
     "types": {
       "movies": "Filmy",
       "shows": "Seriale",
@@ -313,7 +319,7 @@
     },
     "autoScan": {
       "title": "Automatyczne skanowanie",
-      "desc": "Wykrywa multimedia dodane do folderów bibliotek bez naciskania Skanuj.",
+      "desc": "Wykrywa nowe pliki w folderach multimediów bez naciskania Skanuj.",
       "scheduled": {
         "label": "Skanuj ponownie według harmonogramu",
         "desc": "Niezawodna opcja: działa z udziałami sieciowymi i punktami montowania, które nie zgłaszają zmian."
@@ -341,12 +347,12 @@
         "label": "Obserwuj zmiany w folderach",
         "desc": "Skanuje około 30 sekund po pojawieniu się pliku, jeśli system plików to zgłasza. Działa z harmonogramem lub bez niego."
       },
-      "manual": "Automatyczne skanowanie jest wyłączone. Nowe multimedia pojawią się dopiero, gdy administrator naciśnie Skanuj przy bibliotece.",
+      "manual": "Automatyczne skanowanie jest wyłączone. Nowe multimedia pojawią się dopiero, gdy administrator naciśnie Skanuj przy folderze multimediów.",
       "noSchedule": "Bez harmonogramu zmiany na udziałach sieciowych lub punktach montowania, które nie wysyłają zdarzeń o plikach, zostaną zauważone dopiero po naciśnięciu Skanuj.",
       "noTimes": "Nie ustawiono żadnych godzin, więc harmonogram nigdy się nie uruchomi. Dodaj godzinę albo przełącz na regularne odstępy."
     },
     "addDialog": {
-      "title": "Dodaj bibliotekę",
+      "title": "Dodaj folder multimediów",
       "folder": "Folder",
       "browse": "Przeglądaj",
       "folderHint": "Tak, jak widzi go serwer. W Dockerze twoje multimedia są zamontowane w {path}.",
@@ -355,7 +361,7 @@
       "whatsInIt": "Zawartość",
       "adding": "Dodawanie…",
       "addAndScan": "Dodaj i skanuj",
-      "pickerTitle": "Wybierz folder biblioteki",
+      "pickerTitle": "Wybierz folder multimediów",
       "folderHintApp": "Dowolny folder na tym komputerze, na przykład {path}."
     },
     "scanResult": {
@@ -369,8 +375,8 @@
     },
     "scanFailed": "Skanowanie nie powiodło się",
     "deleteMessage": "Usunąć „{name}”? Twoje pliki pozostaną nietknięte, a postępy i zakładki wrócą, jeśli ponownie dodasz ten sam folder. Tytuły, okładki i szczegóły zostaną usunięte do czasu ponownego skanowania.",
-    "couldNotDelete": "Nie udało się usunąć tej biblioteki",
-    "couldNotAdd": "Nie udało się dodać tej biblioteki"
+    "couldNotDelete": "Nie udało się usunąć tego folderu multimediów",
+    "couldNotAdd": "Nie udało się dodać tego folderu multimediów"
   },
   "liveTv": {
     "title": "TV na żywo",
@@ -886,7 +892,7 @@
     },
     "homeVideos": {
       "title": "Domowe nagrania",
-      "description": "Biblioteki, o których w sieci nic nie ma, np. domowe nagrania lub zapisy z TV. Brak plakatów i szczegółów nie jest zgłaszany ani tutaj, ani w Kondycji."
+      "description": "Foldery multimediów, o których w sieci nic nie ma, np. domowe nagrania lub zapisy z TV. Brak plakatów i szczegółów nie jest zgłaszany ani tutaj, ani w Kondycji."
     }
   },
   "overview": {
@@ -968,7 +974,7 @@
     },
     "copies": {
       "title": "Przekonwertowane kopie",
-      "desc": "Niektóre wideo nie odtwarza się wszędzie: większość urządzeń Apple nie dekoduje AV1, VP9 ani VP8, a starsze formaty, takie jak MPEG-2, Xvid, WMV i 10-bitowe H.264, nie odtwarzają się prawie nigdzie, więc serwer konwertuje je przy każdym odtwarzaniu. Kopia to ta sama konwersja wykonana raz, w tle, i odtwarzana zamiast oryginału. Kopie są przechowywane w folderze danych Plinthio, a nie w bibliotece, więc każdy tytuł nadal pojawia się tylko raz.",
+      "desc": "Niektóre wideo nie odtwarza się wszędzie: większość urządzeń Apple nie dekoduje AV1, VP9 ani VP8, a starsze formaty, takie jak MPEG-2, Xvid, WMV i 10-bitowe H.264, nie odtwarzają się prawie nigdzie, więc serwer konwertuje je przy każdym odtwarzaniu. Kopia to ta sama konwersja wykonana raz, w tle, i odtwarzana zamiast oryginału. Kopie są przechowywane w folderze danych Plinthio, a nie w folderach multimediów, więc każdy tytuł nadal pojawia się tylko raz.",
       "limit": "Limit rozmiaru (GB)",
       "limitHint": "Nowe kopie nie powstają, gdy łącznie zajmą tyle miejsca. Obecnie zajęte: {used}.",
       "quality": "Jakość",
@@ -981,14 +987,14 @@
       "allowUsers": "Pozwól wszystkim prosić o kopię",
       "allowUsersDesc": "Z odtwarzacza w aplikacjach. Gdy wyłączone, mogą to robić tylko administratorzy.",
       "autoConvert": "Automatycznie konwertuj nowe wideo",
-      "autoConvertDesc": "Po każdym skanowaniu biblioteki nowe wideo, które wymagają kopii, same trafiają do kolejki. Wideo, które już są w bibliotece, pozostają bez zmian: dla nich użyj „Konwertuj bibliotekę”.",
+      "autoConvertDesc": "Po każdym skanowaniu nowe wideo, które wymagają kopii, same trafiają do kolejki. Wideo, które już są na serwerze, pozostają bez zmian: dla nich użyj „Konwertuj folder multimediów”.",
       "replace": "Zastąp oryginał jego kopią",
-      "replaceDesc": "Gotowa kopia zajmuje miejsce oryginału w bibliotece, a oryginalny plik jest usuwany. Tytuł zachowuje postęp i grafiki. Folder z multimediami musi umożliwiać zapis.",
+      "replaceDesc": "Gotowa kopia zajmuje miejsce oryginału w jego folderze, a oryginalny plik jest usuwany. Tytuł zachowuje postęp i grafiki. Folder multimediów musi umożliwiać zapis.",
       "replaceConfirmTitle": "Usuwać oryginały po konwersji?",
       "replaceConfirmMessage": "Każda gotowa kopia, także już utworzone, zastąpi swój plik oryginalny, a oryginał zostanie trwale usunięty. Kopia ma nieco niższą jakość, a kopia H.264 jest zwykle większa niż oryginał AV1. Tej operacji nie można cofnąć.",
       "replaceConfirm": "Usuń oryginały",
-      "convertLabel": "Konwertuj bibliotekę",
-      "allLibraries": "Wszystkie biblioteki wideo",
+      "convertLabel": "Konwertuj folder multimediów",
+      "allLibraries": "Wszystkie foldery wideo",
       "convert": "Znajdź i konwertuj",
       "searching": "Sprawdzanie {done} z {total}…",
       "convertHint": "Dodaje do kolejki każde wideo wymagające konwersji: AV1, VP9, VP8, 10-bitowe H.264 i starsze formaty. Są konwertowane pojedynczo i czekają, gdy ktoś ogląda coś, co serwer musi konwertować.",
@@ -1009,7 +1015,7 @@
         "missing": "Nie skonwertowano: brak pliku"
       },
       "replaceErrors": {
-        "readonly": "Gotowa, ale oryginał nie został zastąpiony: folder z multimediami jest tylko do odczytu",
+        "readonly": "Gotowa, ale oryginał nie został zastąpiony: folder multimediów jest tylko do odczytu",
         "link": "Gotowa, ale oryginał nie został zastąpiony: to dowiązanie do pliku w innym miejscu",
         "exists": "Gotowa, ale oryginał nie został zastąpiony: inny plik ma już tę nazwę",
         "other": "Gotowa, ale oryginał nie został zastąpiony: {error}"
@@ -1071,7 +1077,7 @@
       },
       "admin": {
         "label": "Administrator",
-        "desc": "Wszystko, łącznie z bibliotekami, użytkownikami i tą stroną."
+        "desc": "Wszystko, łącznie z folderami multimediów, użytkownikami i tą stroną."
       }
     },
     "durations": {
@@ -1165,6 +1171,8 @@
       "twoFactorTitle": "Loguje się też kodem z aplikacji uwierzytelniającej",
       "homeOnly": "Tylko w domu",
       "homeOnlyTitle": "Może używać Plinthio tylko w sieci domowej",
+      "refusedAway": "Odrzucane poza domem",
+      "refusedAwayTitle": "Poza domem wymagana jest weryfikacja dwuetapowa, a to konto jej nie ma, więc na razie zaloguje się tylko w domu",
       "kids": "Dzieci",
       "unratedHidden": "Tytuły bez kategorii też są ukryte",
       "unratedAllowed": "Tytuły bez kategorii są dozwolone"
@@ -1177,18 +1185,18 @@
     "resetMessage": "Konto {name} zostanie wylogowane wszędzie, potem będzie można zalogować się samym hasłem i ponownie skonfigurować weryfikację dwuetapową w Ustawienia → Bezpieczeństwo.",
     "couldNotReset": "Nie udało się zresetować weryfikacji dwuetapowej",
     "deleteTitle": "Usuń użytkownika",
-    "deleteMessage": "Usunąć konto {name}? Razem z nim znikną postępy, zakładki, zakreślenia, listy i oceny.",
+    "deleteMessage": "Usunąć konto {name}? Razem z nim znikną postępy, zakładki, zakreślenia, biblioteki i oceny.",
     "deleteUser": "Usuń użytkownika",
     "couldNotDelete": "Nie udało się usunąć tego użytkownika"
   },
   "health": {
     "title": "Kondycja",
-    "description": "Co wymaga uwagi w twoich bibliotekach.",
+    "description": "Co wymaga uwagi w twoich folderach multimediów.",
     "checked": "Sprawdzono {time}.",
     "checking": "Sprawdzanie…",
     "runCheck": "Sprawdź",
     "tiles": {
-      "libraries": "Niedostępne biblioteki",
+      "libraries": "Niedostępne foldery",
       "missing": "Brakujące pliki",
       "duplicates": "Duplikaty",
       "clashes": "Konflikty numeracji",
@@ -1196,7 +1204,7 @@
       "transcode": "Błędy kodowania"
     },
     "allClear": "Wszystko wygląda dobrze.",
-    "libraries": "Biblioteki",
+    "libraries": "Foldery multimediów",
     "itemsTotal": {
       "one": "łącznie {number} pozycja",
       "few": "łącznie {number} pozycje",
@@ -1213,7 +1221,7 @@
     "neverScanned": "Nigdy nie skanowano",
     "unreachable": "Folder jest niedostępny — sprawdź, czy dysk jest zamontowany, a wolumin Dockera zmapowany. Pozycje zostają w katalogu, dopóki nie wróci.",
     "rescan": "Skanuj ponownie",
-    "noLibraries": "Brak bibliotek.",
+    "noLibraries": "Brak folderów multimediów.",
     "missing": {
       "title": "Brakujące pliki",
       "hint": "Zniknęły z dysku. Usunięto je celowo, aby zwolnić miejsce? Zachowaj je w historii: zostaną na stronie tytułu, wyszarzone, z postępami wszystkich. W przeciwnym razie są na razie ukryte (dysk może być chwilowo niedostępny) i wrócą same, jeśli pliki się pojawią; usuń je na dobre, gdy będziesz mieć pewność.",
@@ -1224,12 +1232,12 @@
     "keepAsHistory": "Zachowaj w historii",
     "offloaded": {
       "title": "Zarchiwizowane (zachowane w historii)",
-      "hint": "Usunięte, aby zwolnić miejsce, i zachowane w historii: ukryte na półkach i w wyszukiwaniu, wyszarzone na stronie tytułu z postępami wszystkich. Jeśli pliki wrócą, zostaną przywrócone automatycznie.",
+      "hint": "Usunięte, aby zwolnić miejsce, i zachowane w historii: ukryte podczas przeglądania i w wyszukiwaniu, wyszarzone na stronie tytułu z postępami wszystkich. Jeśli pliki wrócą, zostaną przywrócone automatycznie.",
       "undo": "Cofnij"
     },
     "duplicates": {
       "title": "Prawdopodobne duplikaty",
-      "hint": "Ten sam tytuł i dokładnie ten sam rozmiar pliku — zwykle ten sam plik w dwóch folderach lub bibliotekach.",
+      "hint": "Ten sam tytuł i dokładnie ten sam rozmiar pliku — zwykle ten sam plik w dwóch folderach.",
       "copies": {
         "one": "{count} kopia",
         "few": "{count} kopie",

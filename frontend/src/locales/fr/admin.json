@@ -3,7 +3,7 @@
     "yourSettings": "Vos réglages",
     "groups": {
       "server": "Serveur",
-      "library": "Bibliothèque",
+      "library": "Médias",
       "people": "Personnes",
       "settings": "Réglages du serveur",
       "system": "Système"
@@ -14,7 +14,7 @@
         "desc": "Version, mises à jour et contenu"
       },
       "libraries": {
-        "label": "Bibliothèques",
+        "label": "Dossiers de médias",
         "desc": "Dossiers et analyse automatique"
       },
       "health": {
@@ -47,7 +47,7 @@
       },
       "features": {
         "label": "Fonctionnalités",
-        "desc": "Vues des étagères, notes, films manquants, soirées de visionnage, demandes et Seerr"
+        "desc": "Façons de parcourir, notes, films manquants, soirées de visionnage, demandes et Seerr"
       },
       "playback": {
         "label": "Lecture",
@@ -88,7 +88,7 @@
       "accent": "La couleur de mise en avant des boutons, des badges et de l'onglet actif.",
       "pageWidth": "La largeur des pages sur un grand écran.",
       "pauseScreen": "Ce qui s'affiche après quelques secondes de pause ; disparaît dès qu'on bouge la souris ou touche l'écran. La distribution, l'équipe et les infos viennent de TMDB si une clé est configurée.",
-      "cardStyle": "Ce que chaque titre affiche sur les étagères de la bibliothèque."
+      "cardStyle": "Ce qu'affiche la carte de chaque titre."
     },
     "branding": {
       "title": "Nom et message de connexion",
@@ -110,7 +110,7 @@
   },
   "backups": {
     "title": "Sauvegardes",
-    "description": "Des instantanés de la base de données : comptes, progression de chacun, signets, surlignages et notes, évaluations, listes, bibliothèques et métadonnées. Pas vos fichiers multimédias. Un instantané est aussi pris avant chaque mise à niveau, et les cinq plus récents sont toujours conservés.",
+    "description": "Des instantanés de la base de données : comptes, progression de chacun, signets, surlignages et notes, évaluations, bibliothèques, dossiers de médias et métadonnées. Pas vos fichiers multimédias. Un instantané est aussi pris avant chaque mise à niveau, et les cinq plus récents sont toujours conservés.",
     "automatic": "Sauvegardes automatiques",
     "schedule": {
       "label": "Sauvegarder selon un calendrier",
@@ -138,7 +138,7 @@
       "writableFree": "Le serveur peut y écrire · {free} libres.",
       "sameDisk": "Il est sur le même disque que les données du serveur : il protège des erreurs, mais pas d'une panne de disque. Mieux vaut un dossier sur un autre disque.",
       "otherDisk": "Il est sur un autre disque que les données du serveur.",
-      "hint": "Un dossier tel que le serveur le voit. Avec Docker : n'importe où sous {media} qui n'est pas en lecture seule, ou un autre disque monté sur {backups} (Documents → Backups & Data Safety).",
+      "hint": "Un dossier tel que le serveur le voit. Avec Docker : n'importe où sous {media} qui n'est pas en lecture seule, ou un autre disque monté sur {backups} (Documents → Sauvegardes et sécurité des données).",
       "keepThere": "Y conserver",
       "copyFiles": "Copier aussi les photos de profil, les couvertures et les certificats HTTPS",
       "copyServerKey": "Copier aussi la clé de connexion",
@@ -174,8 +174,8 @@
     "title": "Fonctionnalités",
     "description": "Ce qui est activé pour tout le monde sur ce serveur. Les modifications sont enregistrées au fur et à mesure.",
     "shelfViews": {
-      "title": "Vues des étagères",
-      "desc": "Alphabétique et Créateur sont toujours disponibles. Désactiver une vue par dossiers la masque pour tout le monde."
+      "title": "Façons de parcourir",
+      "desc": "Alphabétique et Créateur sont toujours disponibles. Désactiver une des autres vues la masque pour tout le monde."
     },
     "folderModes": {
       "diskFolder": {
@@ -183,8 +183,8 @@
         "desc": "Parcourir selon les dossiers du serveur."
       },
       "customFolder": {
-        "label": "Dossiers personnalisés",
-        "desc": "Les dossiers créés par chacun dans l'app, avec un fourre-tout « Non classé »."
+        "label": "Mes bibliothèques",
+        "desc": "Les bibliothèques de chacun, plus un groupe pour les titres qui ne sont dans aucune."
       }
     },
     "ratings": {
@@ -207,7 +207,7 @@
       "title": "Films et visionnage à plusieurs",
       "missingFilms": {
         "label": "Afficher les films manquants des collections",
-        "desc": "Une collection comme Shrek ou Star Wars liste aussi les films que vous n'avez pas, grisés avec un bouton Demander. Ils n'apparaissent jamais dans l'étagère Films. Nécessite une clé TMDB."
+        "desc": "Une collection comme Shrek ou Star Wars liste aussi les films que vous n'avez pas, grisés avec un bouton Demander. Ils n'apparaissent jamais quand on parcourt les films. Nécessite une clé TMDB."
       },
       "watchParties": {
         "label": "Soirées de visionnage",
@@ -257,18 +257,24 @@
           "label": "Tout le monde",
           "desc": "Chaque demande est acceptée dès qu'elle est faite. Les comptes en Mode Enfants ou avec une limite d'âge attendent toujours."
         },
-        "hint": "Un film ou une série acceptés partent vers Seerr si c'est activé ci-dessous. Une demande est marquée comme ajoutée d'elle-même dès qu'une analyse de la bibliothèque trouve le titre."
+        "hint": "Un film ou une série acceptés partent vers Seerr si c'est activé ci-dessous. Une demande est marquée comme ajoutée d'elle-même dès qu'une analyse trouve le titre."
       }
+    },
+    "importServers": {
+      "title": "Serveurs depuis lesquels tout le monde peut importer",
+      "desc": "Tout le monde peut importer depuis des serveurs sur Internet. Les serveurs de votre réseau local, et cette machine, sont réservés aux administrateurs, sauf s'ils figurent ici.",
+      "label": "Noms ou adresses de serveurs",
+      "hint": "Un par ligne, par exemple jellyfin.lan ou 192.168.1.20. Chacun sur ce serveur peut alors importer depuis ceux-ci avec sa propre clé ou ses propres identifiants."
     }
   },
   "kids": {
     "title": "Mode Enfants",
     "description": "Les comptes enfants ne voient que ce qui est activé ici. Transformez un compte en compte enfant dans Utilisateurs.",
     "libraries": {
-      "title": "Bibliothèques entières",
-      "desc": "Tout le contenu de ces bibliothèques, actuel et futur."
+      "title": "Dossiers de médias entiers",
+      "desc": "Tout le contenu de ces dossiers, actuel et futur."
     },
-    "noLibraries": "Aucune bibliothèque pour l'instant.",
+    "noLibraries": "Aucun dossier de médias pour l'instant.",
     "items": {
       "one": "{number} élément",
       "other": "{number} éléments"
@@ -285,10 +291,10 @@
     "couldNotRemove": "Impossible de le retirer du Mode Enfants"
   },
   "libraries": {
-    "title": "Bibliothèques",
+    "title": "Dossiers de médias",
     "description": "Les dossiers où Plinthio lit vos médias. Il ne modifie jamais vos fichiers.",
-    "add": "Ajouter une bibliothèque",
-    "empty": "Aucune bibliothèque pour l'instant. Ajoutez-en une pour indiquer à Plinthio un dossier de médias.",
+    "add": "Ajouter un dossier de médias",
+    "empty": "Aucun dossier de médias pour l'instant. Ajoutez-en un pour indiquer à Plinthio où se trouvent vos médias.",
     "kids": "Enfants",
     "items": {
       "one": "{number} élément",
@@ -297,7 +303,7 @@
     "scanning": "Analyse…",
     "scan": "Analyser",
     "deleteAria": "Supprimer {name}",
-    "deleteLibrary": "Supprimer la bibliothèque",
+    "deleteLibrary": "Supprimer le dossier de médias",
     "types": {
       "movies": "Films",
       "shows": "Séries TV",
@@ -309,7 +315,7 @@
     },
     "autoScan": {
       "title": "Analyse automatique",
-      "desc": "Détecte les médias ajoutés à vos dossiers de bibliothèque sans que personne n'ait à cliquer sur Analyser.",
+      "desc": "Détecte les nouveaux fichiers de vos dossiers de médias sans que personne n'ait à cliquer sur Analyser.",
       "scheduled": {
         "label": "Réanalyser selon un calendrier",
         "desc": "L'option fiable : fonctionne sur les partages réseau et les montages qui ne signalent aucun changement."
@@ -337,12 +343,12 @@
         "label": "Surveiller les dossiers",
         "desc": "Lance une analyse environ 30 secondes après l'apparition d'un fichier, si le système de fichiers le signale. Fonctionne avec ou sans calendrier."
       },
-      "manual": "L'analyse automatique est désactivée. Les nouveaux médias n'apparaîtront pas tant qu'un administrateur n'aura pas cliqué sur Analyser dans une bibliothèque.",
+      "manual": "L'analyse automatique est désactivée. Les nouveaux médias n'apparaîtront pas tant qu'un administrateur n'aura pas cliqué sur Analyser dans un dossier de médias.",
       "noSchedule": "Sans calendrier, les changements sur les partages réseau ou les montages qui n'envoient aucun événement ne seront pas détectés avant que vous cliquiez sur Analyser.",
       "noTimes": "Aucune heure définie : le calendrier ne s'exécute jamais. Ajoutez une heure ou passez à des intervalles réguliers."
     },
     "addDialog": {
-      "title": "Ajouter une bibliothèque",
+      "title": "Ajouter un dossier de médias",
       "folder": "Dossier",
       "browse": "Parcourir",
       "folderHint": "Tel que le serveur le voit. Avec Docker, vos médias sont montés sur {path}.",
@@ -351,7 +357,7 @@
       "whatsInIt": "Contenu",
       "adding": "Ajout…",
       "addAndScan": "Ajouter et analyser",
-      "pickerTitle": "Choisir le dossier de la bibliothèque",
+      "pickerTitle": "Choisir le dossier de médias",
       "folderHintApp": "N’importe quel dossier de cet ordinateur, par exemple {path}."
     },
     "scanResult": {
@@ -365,8 +371,8 @@
     },
     "scanFailed": "Échec de l'analyse",
     "deleteMessage": "Supprimer « {name} » ? Vos fichiers ne sont pas touchés, et la progression et les signets reviennent si vous ajoutez à nouveau le même dossier. Ses titres, couvertures et détails sont retirés jusqu'à la prochaine analyse.",
-    "couldNotDelete": "Impossible de supprimer cette bibliothèque",
-    "couldNotAdd": "Impossible d'ajouter cette bibliothèque"
+    "couldNotDelete": "Impossible de supprimer ce dossier de médias",
+    "couldNotAdd": "Impossible d'ajouter ce dossier de médias"
   },
   "liveTv": {
     "title": "TV en direct",
@@ -852,7 +858,7 @@
     },
     "homeVideos": {
       "title": "Vidéos perso",
-      "description": "Les bibliothèques sans rien à trouver en ligne, comme des vidéos perso ou des enregistrements. Leurs affiches et détails manquants ne sont signalés ni ici ni dans État."
+      "description": "Les dossiers de médias sans rien à trouver en ligne, comme des vidéos perso ou des enregistrements. Leurs affiches et détails manquants ne sont signalés ni ici ni dans État."
     }
   },
   "overview": {
@@ -928,7 +934,7 @@
     },
     "copies": {
       "title": "Copies converties",
-      "desc": "Certaines vidéos ne se lisent pas partout : la plupart des appareils Apple ne peuvent pas décoder l'AV1, le VP9 ou le VP8, et les formats plus anciens comme le MPEG-2, le Xvid, le WMV et le H.264 10 bits ne se lisent presque nulle part ; le serveur les convertit donc à chaque lecture. Une copie est cette conversion faite une seule fois, en arrière-plan, et lue à la place. Les copies sont conservées dans le dossier de données de Plinthio, pas dans votre bibliothèque : chaque titre n'apparaît donc toujours qu'une fois.",
+      "desc": "Certaines vidéos ne se lisent pas partout : la plupart des appareils Apple ne peuvent pas décoder l'AV1, le VP9 ou le VP8, et les formats plus anciens comme le MPEG-2, le Xvid, le WMV et le H.264 10 bits ne se lisent presque nulle part ; le serveur les convertit donc à chaque lecture. Une copie est cette conversion faite une seule fois, en arrière-plan, et lue à la place. Les copies sont conservées dans le dossier de données de Plinthio, pas dans vos dossiers de médias : chaque titre n'apparaît donc toujours qu'une fois.",
       "limit": "Limite de taille (Go)",
       "limitHint": "Aucune nouvelle copie n'est créée une fois ce total atteint. Actuellement utilisé : {used}.",
       "quality": "Qualité",
@@ -941,14 +947,14 @@
       "allowUsers": "Autoriser tout le monde à demander une copie",
       "allowUsersDesc": "Depuis le lecteur des apps. Désactivé, seuls les administrateurs le peuvent.",
       "autoConvert": "Convertir automatiquement les nouvelles vidéos",
-      "autoConvertDesc": "Après chaque analyse de bibliothèque, les nouvelles vidéos qui ont besoin d'une copie rejoignent la file d'elles-mêmes. Les vidéos déjà présentes ne sont pas touchées : utilisez « Convertir une bibliothèque » pour celles-ci.",
+      "autoConvertDesc": "Après chaque analyse, les nouvelles vidéos qui ont besoin d'une copie rejoignent la file d'elles-mêmes. Les vidéos déjà présentes ne sont pas touchées : utilisez « Convertir un dossier de médias » pour celles-ci.",
       "replace": "Remplacer l'original par sa copie",
-      "replaceDesc": "Une fois la copie terminée, elle prend la place de l'original dans votre bibliothèque et le fichier d'origine est supprimé. Le titre conserve sa progression et ses illustrations. Le dossier des médias doit être accessible en écriture.",
+      "replaceDesc": "Une fois la copie terminée, elle prend la place de l'original dans son dossier et le fichier d'origine est supprimé. Le titre conserve sa progression et ses illustrations. Le dossier des médias doit être accessible en écriture.",
       "replaceConfirmTitle": "Supprimer les originaux une fois convertis ?",
       "replaceConfirmMessage": "Chaque copie terminée, y compris celles déjà faites, remplacera son fichier d'origine, et l'original sera supprimé définitivement. Une copie est de qualité légèrement inférieure, et une copie H.264 est généralement plus volumineuse qu'un original AV1. Cette action est irréversible.",
       "replaceConfirm": "Supprimer les originaux",
-      "convertLabel": "Convertir une bibliothèque",
-      "allLibraries": "Toutes les bibliothèques vidéo",
+      "convertLabel": "Convertir un dossier de médias",
+      "allLibraries": "Tous les dossiers vidéo",
       "convert": "Rechercher et convertir",
       "searching": "Vérification de {done} sur {total}…",
       "convertHint": "Met en file d'attente toutes les vidéos à convertir : AV1, VP9, VP8, H.264 10 bits et formats plus anciens. Elles sont converties une par une et attendent tant que quelqu'un regarde quelque chose que le serveur doit convertir.",
@@ -1031,7 +1037,7 @@
       },
       "admin": {
         "label": "Admin",
-        "desc": "Tout, y compris les bibliothèques, les utilisateurs et cette page."
+        "desc": "Tout, y compris les dossiers de médias, les utilisateurs et cette page."
       }
     },
     "durations": {
@@ -1113,6 +1119,8 @@
       "twoFactorTitle": "Se connecte aussi avec un code d'une application d'authentification",
       "homeOnly": "Maison uniquement",
       "homeOnlyTitle": "Ne peut utiliser Plinthio que depuis le réseau de la maison",
+      "refusedAway": "Refusé hors de la maison",
+      "refusedAwayTitle": "La double authentification est exigée hors de la maison et ce compte ne l'a pas : pour l'instant, il ne peut se connecter qu'à la maison",
       "kids": "Enfant",
       "unratedHidden": "Les titres non classés sont aussi masqués",
       "unratedAllowed": "Les titres non classés sont autorisés"
@@ -1125,18 +1133,18 @@
     "resetMessage": "{name} sera déconnecté partout, pourra ensuite se connecter avec son seul mot de passe, et pourra reconfigurer la double authentification dans Paramètres → Sécurité.",
     "couldNotReset": "Impossible de réinitialiser la double authentification",
     "deleteTitle": "Supprimer l'utilisateur",
-    "deleteMessage": "Supprimer {name} ? Sa progression, ses signets, surlignages, listes et notes disparaissent avec lui.",
+    "deleteMessage": "Supprimer {name} ? Sa progression, ses signets, surlignages, bibliothèques et notes disparaissent avec lui.",
     "deleteUser": "Supprimer l'utilisateur",
     "couldNotDelete": "Impossible de supprimer cet utilisateur"
   },
   "health": {
     "title": "État",
-    "description": "Ce qui demande votre attention dans vos bibliothèques.",
+    "description": "Ce qui demande votre attention dans vos dossiers de médias.",
     "checked": "Vérifié le {time}.",
     "checking": "Vérification…",
     "runCheck": "Lancer la vérification",
     "tiles": {
-      "libraries": "Bibliothèques inaccessibles",
+      "libraries": "Dossiers inaccessibles",
       "missing": "Fichiers manquants",
       "duplicates": "Doublons",
       "clashes": "Conflits de volumes",
@@ -1144,7 +1152,7 @@
       "transcode": "Échecs d'encodage"
     },
     "allClear": "Tout semble en ordre.",
-    "libraries": "Bibliothèques",
+    "libraries": "Dossiers de médias",
     "itemsTotal": {
       "one": "{number} élément au total",
       "other": "{number} éléments au total"
@@ -1157,7 +1165,7 @@
     "neverScanned": "Jamais analysée",
     "unreachable": "Dossier inaccessible — vérifiez que le disque est monté et que le volume Docker est mappé. Les éléments restent dans le catalogue jusqu'à son retour.",
     "rescan": "Réanalyser",
-    "noLibraries": "Aucune bibliothèque pour l'instant.",
+    "noLibraries": "Aucun dossier de médias pour l'instant.",
     "missing": {
       "title": "Fichiers manquants",
       "hint": "Disparus du disque. Supprimés exprès pour libérer de la place ? Gardez-les dans l'historique : ils restent sur leur page, grisés, avec la progression de chacun. Sinon, ils sont masqués pour l'instant (un disque peut être brièvement indisponible) et reviennent d'eux-mêmes si les fichiers réapparaissent ; supprimez-les définitivement quand vous en êtes sûr.",
@@ -1168,12 +1176,12 @@
     "keepAsHistory": "Garder dans l'historique",
     "offloaded": {
       "title": "Archivés (gardés dans l'historique)",
-      "hint": "Supprimés pour libérer de la place et gardés dans l'historique : masqués des étagères et de la recherche, affichés grisés sur leur page avec la progression de chacun. Si les fichiers reviennent, ils sont restaurés automatiquement.",
+      "hint": "Supprimés pour libérer de la place et gardés dans l'historique : masqués des listes et de la recherche, affichés grisés sur leur page avec la progression de chacun. Si les fichiers reviennent, ils sont restaurés automatiquement.",
       "undo": "Annuler"
     },
     "duplicates": {
       "title": "Doublons probables",
-      "hint": "Même titre et exactement la même taille de fichier — généralement le même fichier dans deux dossiers ou bibliothèques.",
+      "hint": "Même titre et exactement la même taille de fichier — généralement le même fichier dans deux dossiers.",
       "copies": {
         "one": "{count} copie",
         "other": "{count} copies"

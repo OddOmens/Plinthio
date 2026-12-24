@@ -39,7 +39,7 @@
     },
     "cardStyle": {
       "title": "Style des cartes",
-      "desc": "Ce que chaque titre affiche sur les étagères de votre bibliothèque."
+      "desc": "Ce qu'affiche la carte de chaque titre."
     },
     "pauseScreen": {
       "title": "Écran de pause",
@@ -63,7 +63,7 @@
     },
     "posterSize": {
       "title": "Taille des affiches",
-      "desc": "La taille des affiches et des couvertures sur vos étagères. Compacte en montre plus par rangée."
+      "desc": "La taille des affiches et des couvertures. Compacte en montre plus par rangée."
     },
     "motion": {
       "title": "Mouvement",

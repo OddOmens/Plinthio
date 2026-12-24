@@ -1,6 +1,6 @@
 {
   "title": "Pedidos",
-  "intro": "Peça filmes, séries, animes, livros e audiolivros que a biblioteca ainda não tem.",
+  "intro": "Peça filmes, séries, animes, livros e audiolivros que o servidor ainda não tem.",
   "newRequest": "Novo pedido",
   "request": "Pedir",
   "mine": "Meus pedidos",
@@ -9,7 +9,7 @@
   "allStatuses": "Todos os status",
   "emptyReview": "Nenhum pedido para revisar",
   "emptyMine": "Você ainda não pediu nada",
-  "emptyMineHint": "Pesquise acima, ou use o botão Pedir em um título de uma das suas Listas.",
+  "emptyMineHint": "Pesquise acima, ou use o botão Pedir em um título de uma das suas bibliotecas.",
   "requestedBy": "Pedido por {name}",
   "deletedUser": "usuário excluído",
   "quotedNote": "“{note}”",
@@ -68,6 +68,6 @@
   },
   "auto": {
     "accepted": "Aceito automaticamente",
-    "added": "Marcado como adicionado ao chegar à biblioteca"
+    "added": "Marcado como adicionado ao chegar ao servidor"
   }
 }

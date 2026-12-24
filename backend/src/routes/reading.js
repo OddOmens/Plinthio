@@ -116,12 +116,14 @@ router.get('/export.csv', handle(async (req, res) => {
   const wanted = await db.all(`
     SELECT le.title, le.author, le.external_id, le.source, le.added_at FROM list_external_entries le
     JOIN collections c ON c.id = le.collection_id
-    WHERE c.user_id = ? AND c.category IN ('read', 'listen')
+    WHERE c.user_id = ? AND c.type != 'smart'
+    AND (c.category IN ('read', 'listen') OR (c.category IS NULL AND le.media_type IN ('book', 'audiobook', 'manga')))
   `, [req.user.id]);
   const wantedItems = await db.all(`
     SELECT i.id, i.title, i.author, i.isbn, ci.added_at FROM collection_items ci
     JOIN collections c ON c.id = ci.collection_id JOIN items i ON i.id = ci.item_id
-    WHERE c.user_id = ? AND c.category IN ('read', 'listen')
+    WHERE c.user_id = ? AND c.type != 'smart'
+    AND (c.category IN ('read', 'listen') OR (c.category IS NULL AND i.media_type IN ('book', 'audiobook', 'manga')))
     AND NOT EXISTS (SELECT 1 FROM item_visibility v WHERE v.item_id = i.id AND (v.user_id = ? OR v.user_id IS NULL))
     ${accessSql(req.user, 'i', { includeOffloaded: true })}
   `, [req.user.id, req.user.id]);

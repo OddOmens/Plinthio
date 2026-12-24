@@ -1,0 +1,32 @@
+[
+  {
+    "plays": 2,
+    "last_watched_at": "2025-06-10T21:15:00.000Z",
+    "last_updated_at": "2025-06-10T21:15:00.000Z",
+    "movie": {
+      "title": "Heat",
+      "year": 1995,
+      "ids": {
+        "trakt": 1050,
+        "slug": "heat-1995",
+        "imdb": "tt0113277",
+        "tmdb": 949
+      }
+    }
+  },
+  {
+    "plays": 1,
+    "last_watched_at": "2022-12-24T18:00:00.000Z",
+    "last_updated_at": "2022-12-24T18:00:00.000Z",
+    "movie": {
+      "title": "Amélie",
+      "year": 2001,
+      "ids": {
+        "trakt": 172,
+        "slug": "amelie-2001",
+        "imdb": "tt0211915",
+        "tmdb": 194
+      }
+    }
+  }
+]

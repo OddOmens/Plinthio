@@ -14,12 +14,16 @@
   },
   "cards": {
     "surface": "Flächenfarben",
-    "cardStyle": "Kartenstil der Bibliothek",
+    "cardStyle": "Kartenstil",
     "navigation": "Seitenleiste und obere Leiste",
     "totals": "Deine Gesamtwerte",
     "version": "Version und Updates",
-    "libraryFolders": "Bibliotheksordner",
+    "libraryFolders": "Medienordner",
     "metadataEditor": "Titel bearbeiten und zuordnen",
     "accounts": "Konten und Rollen"
+  },
+  "words": {
+    "library": "Bibliothek, Bibliotheken, meine Bibliotheken",
+    "importApps": "importieren, umziehen, wechseln, Markierungen, Notizen, Sammlungen, gesehen, Merkliste, Verlauf"
   }
 }

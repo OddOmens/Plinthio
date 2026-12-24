@@ -1,0 +1,67 @@
+{
+  "bookorbit": {
+    "name": "BookOrbit",
+    "desc": "Markierungen und Notizen, Lesestatus und Fortschritt, Bewertungen, frühere Lektüren und Sammlungen",
+    "intro": "Lade in BookOrbit beliebige dieser Dateien herunter und wähle sie hier alle auf einmal aus:",
+    "steps": {
+      "1": "Markierungen: Annotations → Export → JSON. Der Highlights-Tab eines Buchs exportiert nur dieses Buch. CSV und Markdown gehen auch, aber Markdown enthält keine Positionen, daher werden diese Markierungen nur anhand ihres Texts platziert.",
+      "2": "Status, Fortschritt und Bewertungen: Öffne eine Bibliothek in der Tabellenansicht und wähle Export Metadata. Wähle alle passenden Bücher, CSV oder JSON, die kanonischen Spalten und hake Include personal data an.",
+      "3": "Frühere Lektüren mit Datum: Reading history → Export → CSV oder JSON, für den gesamten Zeitraum.",
+      "4": "Sammlungen: Öffne eine Sammlung in der Tabellenansicht und nutze Export Metadata genauso. Jede dieser Dateien wird zu einer deiner Bibliotheken."
+    },
+    "hint": "Markierungen kommen zu EPUB-Büchern.",
+    "warnings": {
+      "highlightLimit": "{file} enthält genau 5.000 Markierungen, das Maximum eines BookOrbit-Exports, also fehlen vielleicht welche. Exportiere die Bücher mit den meisten Markierungen zusätzlich über ihren Highlights-Tab."
+    }
+  },
+  "koreader": {
+    "name": "KOReader",
+    "desc": "Gelesene Bücher, Lesezeit, Fortschritt, Bewertungen, Markierungen, Notizen und Lesezeichen",
+    "intro": "Kopiere diese Dateien von deinem E-Reader und wähle sie hier alle auf einmal aus:",
+    "steps": {
+      "1": "Lesestatistik: statistics.sqlite3 im Einstellungsordner von KOReader (koreader/settings, auf einem Kobo .adds/koreader/settings). Darin stehen deine gelesenen Bücher, die Lesezeit und wann du jedes zuletzt gelesen hast.",
+      "2": "Markierungen, Notizen, Lesezeichen, Status und Bewertungen: KOReader legt sie in einem .sdr-Ordner neben jedem Buch ab. Packe den Ordner mit deinen Büchern als ZIP und wähle die ZIP-Datei; gelesen werden nur die .sdr-Ordner. Eine einzelne metadata.epub.lua geht auch.",
+      "3": "Speichert KOReader die Buchmetadaten stattdessen in einem eigenen Ordner, packe koreader/docsettings oder koreader/hashdocsettings als ZIP."
+    },
+    "hint": "Bücher werden zuerst über den Datei-Fingerabdruck von KOReader zugeordnet, dann über Titel und Autor. Markierungen kommen zu EPUB-Büchern. Jede Datei darf bis zu 128 MB groß sein.",
+    "fileKinds": {
+      "statistics": "Lesestatistik",
+      "sidecars": "Buch-Einstellungen",
+      "device": "Statistik und Buch-Einstellungen"
+    }
+  },
+  "readwise": {
+    "name": "Readwise",
+    "desc": "Markierungen und Notizen aus Kindle, Apple Books, Kobo und mehr",
+    "intro": "Exportiere auf readwise.io deine Markierungen als CSV-Datei und wähle sie hier aus:",
+    "steps": {
+      "1": "Öffne readwise.io/export und wähle CSV.",
+      "2": "Wähle die heruntergeladene Datei hier aus. Markierungen, die du schon hast, kommen nicht doppelt dazu."
+    },
+    "hint": "Markierungen kommen zu EPUB-Büchern, die ihren Text enthalten. Die übrigen werden aufgelistet."
+  },
+  "kindle": {
+    "name": "Kindle",
+    "desc": "Markierungen, Notizen und Lesezeichen",
+    "intro": "Verbinde deinen Kindle per USB-Kabel mit einem Computer und wähle dann hier seine Clippings-Datei aus:",
+    "steps": {
+      "1": "Öffne das Kindle-Laufwerk und darauf den Ordner documents.",
+      "2": "Wähle My Clippings.txt. Dateien von mehreren Kindles können zusammen hinein."
+    },
+    "hint": "Markierungen kommen zu EPUB-Büchern, wenn ihr Text darin gefunden wird, Lesezeichen zu PDFs auf ihre Seite. Die Datei enthält keinen Lesefortschritt.",
+    "warnings": {
+      "clippingLimit": "{file} enthält Markierungen, die der Verlag nicht aus dem Buch kopieren lässt. Diese werden ausgelassen."
+    }
+  },
+  "kobo": {
+    "name": "Kobo",
+    "desc": "Markierungen und Notizen, Lesestatus und Fortschritt, Abschlussdaten, Bewertungen und Sammlungen",
+    "intro": "Verbinde deinen Kobo-eReader per USB-Kabel mit einem Computer und wähle dann hier seine Datenbank aus:",
+    "steps": {
+      "1": "Lass den Computer versteckte Dateien anzeigen: Der Ordner, den du brauchst, beginnt mit einem Punkt.",
+      "2": "Öffne das Laufwerk KOBOeReader und darauf den Ordner .kobo.",
+      "3": "Wähle KoboReader.sqlite. Plinthio liest die Datei nur; auf dem eReader ändert sich nichts."
+    },
+    "hint": "Markierungen kommen zu EPUB-Büchern, wenn ihr Text darin gefunden wird. Lesezeichen bleiben auf dem eReader."
+  }
+}

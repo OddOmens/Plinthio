@@ -1,0 +1,78 @@
+{
+  "audiobookshelf": {
+    "name": "Audiobookshelf",
+    "desc": "Listening progress, finished books, bookmarks, ebook progress, collections and playlists",
+    "serverIntro": "Enter the address you open Audiobookshelf at, then sign in. Only your own account's history is brought in.",
+    "serverSteps": {
+      "1": "API key (Audiobookshelf 2.26 and later): an admin opens Settings → API Keys, creates a key for your user and copies it.",
+      "2": "On older versions, an admin finds your API token on your user's page under Settings → Users.",
+      "3": "Or sign in with your Audiobookshelf username and password."
+    },
+    "filesIntro": "Server already gone? Choose one of its backups instead:",
+    "filesSteps": {
+      "1": "In Audiobookshelf, open Settings → Backups and download a backup (a .audiobookshelf file). Backups from version 2.3 on work.",
+      "2": "A backup larger than 128 MB: choose absdatabase.sqlite from the server's config folder instead.",
+      "3": "A backup holds every account. Only the one with your username here is brought in."
+    },
+    "hint": "Books are found by ISBN, by their file when both servers read the same folder, or by title and author.",
+    "urlPlaceholder": "http://192.168.1.10:13378",
+    "fileKinds": {
+      "backup": "Backup"
+    },
+    "warnings": {
+      "notFound": "Some progress on {file} is for titles that are no longer there, so it was left out.",
+      "whichAccount": "{file} holds several accounts and none has your username here, so nothing was taken from it. Import from the server instead, signed in as yourself."
+    }
+  },
+  "kavita": {
+    "name": "Kavita",
+    "desc": "Chapters read and in progress, ratings, want to read, reading lists and collections",
+    "intro": "Enter the address you open Kavita at, and a key from your own Kavita account:",
+    "steps": {
+      "1": "In Kavita, open User Settings → Manage Auth Keys and create a key. On versions before 0.8.9, copy the API key from User Settings → 3rd Party Clients instead.",
+      "2": "Use your own account's key: the import brings what that account read.",
+      "3": "Your reading lists and collections become libraries here. Name them in the preview, or leave a name empty to skip one."
+    },
+    "keyLabel": "Auth key",
+    "urlPlaceholder": "http://192.168.1.10:5000",
+    "hint": "Kavita keeps no finish dates, so a chapter read to its last page counts as finished on the day it was last read.",
+    "warnings": {
+      "tooMany": "{file} has more series than one import can ask about, so some in reading lists or collections were left out."
+    }
+  },
+  "komga": {
+    "name": "Komga",
+    "desc": "Books read and in progress, with pages and dates, read lists and collections",
+    "intro": "Enter the address you open Komga at, then an API key or your Komga sign-in:",
+    "steps": {
+      "1": "API key (Komga 1.20 or later): in Komga, open Account Settings → API Keys, generate a key and copy it. Komga shows it only once.",
+      "2": "Or choose Username and password, and enter the email and password you sign in to Komga with.",
+      "3": "Read lists and collections become libraries here. Name them in the preview, or leave a name empty to skip one."
+    },
+    "urlPlaceholder": "http://192.168.1.10:25600",
+    "hint": "Needs Komga 1.19 or later. Komga keeps no ratings or want-to-read list, so there are none to bring."
+  },
+  "calibre": {
+    "name": "Calibre / Calibre-Web",
+    "desc": "Read status, ratings, tags, shelves, Kobo progress and highlights",
+    "intro": "Choose your calibre library's metadata.db. For Calibre-Web or Calibre-Web Automated, choose its app.db as well, together with that library's metadata.db:",
+    "steps": {
+      "1": "metadata.db is in the top folder of your calibre library. In calibre, select a book and press O (Open containing folder): the library folder is two levels up. Close calibre first so the file is current.",
+      "2": "Calibre-Web and Calibre-Web Automated keep app.db in their config folder (with Docker, the folder mounted at /config).",
+      "3": "app.db holds the reading of every Calibre-Web account. When only one account has any, that account's comes over.",
+      "4": "Tags and shelves become libraries here. You name them in the preview."
+    },
+    "hint": "Plinthio reads a private copy of each file and deletes it afterwards. Highlights from calibre's e-book viewer are added to EPUB books when their text is found.",
+    "fileKinds": {
+      "library": "calibre library",
+      "calibreWeb": "Calibre-Web accounts"
+    },
+    "warnings": {
+      "needsLibrary": "{file} names books only by calibre's numbers. Choose it again together with the metadata.db of the library Calibre-Web uses.",
+      "manyLibraries": "{file} was left out: choose it with only the one metadata.db Calibre-Web uses, since two libraries number their books alike.",
+      "manyAccounts": "{file} has reading from more than one Calibre-Web account, so none of it came over, only what the library itself holds.",
+      "manyTags": "{file} has more than 30 tags, so tags were not turned into libraries.",
+      "otherReaders": "{file} has highlights from several calibre server users, so only those made in calibre's viewer, or while signed out, came over."
+    }
+  }
+}

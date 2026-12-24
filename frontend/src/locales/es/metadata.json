@@ -61,7 +61,7 @@
     "title": "Limpieza de títulos y coincidencias",
     "description": "Quita las etiquetas de release de los nombres de archivo y obtén pósteres, sinopsis, reparto y fechas de estreno de TMDB.",
     "filters": {
-      "allLibraries": "Todas las bibliotecas",
+      "allLibraries": "Todas las carpetas multimedia",
       "allMediaTypes": "Todos los tipos de medios",
       "needsCleanup": "Por limpiar",
       "searchPlaceholder": "Filtrar por título o archivo",
@@ -125,7 +125,7 @@
       "noSynopsis": "Sin sinopsis",
       "noDate": "Sin fecha",
       "ignored": "Ignorado",
-      "ignoredByLibrary": "Ignorado en toda su biblioteca (Administración → Metadatos → Vídeos caseros)",
+      "ignoredByLibrary": "Ignorado en toda su carpeta multimedia (Administración → Metadatos → Vídeos caseros)",
       "chosen": "Elegido",
       "chosenHint": "Subido o elegido a mano: los escaneos y coincidencias conservan este póster",
       "locked": {

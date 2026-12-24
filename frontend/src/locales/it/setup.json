@@ -8,7 +8,7 @@
     "appearance": "Aspetto",
     "admin": "Account amministratore",
     "media": "Tipi di contenuto",
-    "libraries": "Librerie",
+    "libraries": "Cartelle multimediali",
     "household": "Famiglia",
     "access": "Accesso",
     "review": "Riepilogo e fine"
@@ -32,13 +32,13 @@
   },
   "admin": {
     "title": "Il tuo account amministratore",
-    "text": "Questo account gestisce librerie, impostazioni e chi può usare il server.",
+    "text": "Questo account gestisce cartelle multimediali, impostazioni e chi può usare il server.",
     "passwordHint": "Almeno 8 caratteri. Più è lunga meglio è, soprattutto se aprirai Plinthio a internet.",
     "confirmPassword": "Conferma password"
   },
   "media": {
     "title": "Cosa terrai qui?",
-    "text": "Questi compaiono sul tuo scaffale. Più tardi ognuno potrà scegliere i propri.",
+    "text": "Questi compaiono nella Home. Più tardi ognuno potrà scegliere i propri.",
     "types": {
       "audiobook": {
         "title": "Audiolibri",
@@ -73,8 +73,8 @@
     "empty": "Ancora nessuna cartella.",
     "dockerHint": "In Docker, i tuoi contenuti sono in {path}.",
     "appHint": "Scegli qualsiasi cartella di questo computer, ad esempio {path}.",
-    "addNow": "+ Aggiungi ora una cartella della libreria",
-    "name": "Nome della libreria",
+    "addNow": "+ Aggiungi ora una cartella multimediale",
+    "name": "Nome",
     "namePlaceholder": "es. I miei audiolibri",
     "type": "Tipo",
     "path": "Percorso della cartella (sull'host o nel container)",
@@ -155,7 +155,7 @@
       "adminUsername": "Nome utente amministratore",
       "themeAccent": "Tema e colore",
       "media": "Contenuti",
-      "libraries": "Librerie",
+      "libraries": "Cartelle multimediali",
       "otherAccounts": "Altri account",
       "parties": "Watch party",
       "access": "Accesso"
@@ -173,7 +173,7 @@
     },
     "https": {
       "title": "Connessione sicura a casa",
-      "text": "L'app installata e i download offline richiedono HTTPS. Plinthio è anche su {url} con un proprio certificato, che ogni dispositivo installa una volta (Documentazione → Configurazione dell'app PWA per dispositivi mobili). Oppure usa Tailscale per un indirizzo affidabile senza installare nulla."
+      "text": "L'app installata e i download offline richiedono HTTPS. Plinthio è anche su {url} con un proprio certificato, che ogni dispositivo installa una volta (Documentazione → Configurare l'app PWA per dispositivi mobili). Oppure usa Tailscale per un indirizzo affidabile senza installare nulla."
     }
   },
   "finished": {

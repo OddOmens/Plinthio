@@ -1,6 +1,6 @@
 {
   "title": "Verzoeken",
-  "intro": "Vraag om films, series, anime, boeken en luisterboeken die nog niet in de bibliotheek staan.",
+  "intro": "Vraag om films, series, anime, boeken en luisterboeken die nog niet op de server staan.",
   "newRequest": "Nieuw verzoek",
   "request": "Aanvragen",
   "mine": "Mijn verzoeken",
@@ -9,7 +9,7 @@
   "allStatuses": "Alle statussen",
   "emptyReview": "Geen verzoeken om te beoordelen",
   "emptyMine": "Je hebt nog niets aangevraagd",
-  "emptyMineHint": "Zoek hierboven, of gebruik de knop Aanvragen bij een titel in een van je lijsten.",
+  "emptyMineHint": "Zoek hierboven, of gebruik de knop Aanvragen bij een titel in een van je bibliotheken.",
   "requestedBy": "Aangevraagd door {name}",
   "deletedUser": "verwijderde gebruiker",
   "quotedNote": "‘{note}’",
@@ -68,6 +68,6 @@
   },
   "auto": {
     "accepted": "Automatisch geaccepteerd",
-    "added": "Als toegevoegd gemarkeerd toen de titel in de bibliotheek kwam"
+    "added": "Als toegevoegd gemarkeerd toen de titel op de server kwam"
   }
 }

@@ -20,7 +20,7 @@
   "openItem": "{title} öffnen",
   "removeItemLabel": "Download von {title} entfernen",
   "remove": "Download entfernen",
-  "removeConfirm": "„{title}“ von diesem Gerät entfernen? Es bleibt in deiner Bibliothek.",
+  "removeConfirm": "„{title}“ von diesem Gerät entfernen? Auf dem Server bleibt es erhalten.",
   "empty": {
     "title": "Noch nichts heruntergeladen",
     "hint": "Nutze {action} im ⋮-Menü eines Titels oder den Download-Button bei einem Manga-Band.",

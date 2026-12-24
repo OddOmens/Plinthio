@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import sqlite3 from 'sqlite3';
 import { open } from 'sqlite';
 import { config } from './env.js';
@@ -105,7 +107,10 @@ async function initSchema(db) {
     'totp_secret TEXT', 'totp_pending TEXT', 'totp_enabled_at DATETIME', 'totp_last_step INTEGER',
     'totp_recovery TEXT', 'remote_access INTEGER DEFAULT 1', 'last_login_network TEXT', 'totp_pending_at TEXT'
   ]);
-  await addColumns(db, 'login_history', ['network TEXT']);
+  // reason: why a failed attempt failed (P107 wrong password, P103 expired, P110 home-only
+  // account, P112 no two-factor away from home, P111 wrong code, unknown_user). Away from home
+  // every one of these is answered as a wrong password, so this is where the truth is kept.
+  await addColumns(db, 'login_history', ['network TEXT', 'reason TEXT']);
 
   // One row per signed-in device (services/sessions.js); its session and media tokens carry
   // the id as `sid`. via: password | two-factor | code | setup, NULL for a sign-in from before
@@ -304,6 +309,10 @@ async function initSchema(db) {
   // audio_parts: an audiobook in parts, played from a joined copy (services/joinedAudio.js):
   // { file, parts, signature }. NULL for a single file.
   await addColumns(db, 'items', ['audio_parts TEXT']);
+
+  // AniList and MyAnimeList ids, kept when an AniList result is picked or matched, so an
+  // anime or manga list imported later finds the title exactly instead of by name.
+  await addColumns(db, 'items', ['anilist_id TEXT', 'mal_id TEXT']);
 
   // KOReader file and file-name hashes, filled lazily by routes/kosync.js, plus its raw last
   // position (an EPUB XPointer only KOReader understands).
@@ -955,6 +964,35 @@ async function initSchema(db) {
       FOREIGN KEY (token) REFERENCES kobo_devices(token) ON DELETE CASCADE
     );
   `);
+
+  // Imports from other apps (services/import). import_runs holds a preview until it's
+  // confirmed (or a day passes); import_records is what each import brought in, so running
+  // it again adds nothing and something deleted afterwards isn't brought back.
+  await db.exec(`
+    CREATE TABLE IF NOT EXISTS import_runs (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL,
+      source TEXT NOT NULL,
+      plan TEXT NOT NULL,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+    CREATE INDEX IF NOT EXISTS idx_import_runs_user ON import_runs(user_id);
+    CREATE TABLE IF NOT EXISTS import_records (
+      user_id TEXT NOT NULL,
+      source TEXT NOT NULL,
+      record_key TEXT NOT NULL,
+      item_id TEXT,
+      imported_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      PRIMARY KEY (user_id, source, record_key),
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+  `);
+  // Previews nobody confirmed hold the files' highlights and notes: gone after a day.
+  await db.run("DELETE FROM import_runs WHERE created_at < datetime('now', '-24 hours')");
+  // Uploads and database copies an import was reading when the server stopped. They can be
+  // another app's database, with its accounts' passwords and tokens.
+  fs.rmSync(path.join(config.cacheDir, 'import'), { recursive: true, force: true });
 
   const { backfillPlayHistory } = await import('../services/playHistory.js');
   await backfillPlayHistory(db);

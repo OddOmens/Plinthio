@@ -147,7 +147,7 @@
     "orange": "pomarańczowy"
   },
   "manga": {
-    "backToShelf": "Wróć do półki",
+    "backToShelf": "Wróć",
     "loadingPages": "Wczytywanie stron...",
     "couldNotLoad": "Nie udało się wczytać stron tego tomu.",
     "pageOf": "Strona {page} z {total}",

@@ -117,7 +117,7 @@ import { useAuthStore } from '../stores/auth';
 import { useNavStore } from '../stores/nav';
 import { useSaveStatus } from '../composables/useSaveStatus';
 import { SECTION_ICONS, TOPBAR_TAB_ITEMS, sectionLabel } from '../composables/useNavItems';
-import { DEFAULT_NAVIGATION, sectionOrder, navigationPatch } from '../utils/navConfig';
+import { DEFAULT_NAVIGATION, sectionOrder, navigationPatch, currentNavigation } from '../utils/navConfig';
 import SettingsCard from './settings/SettingsCard.vue';
 import ToggleRow from './settings/ToggleRow.vue';
 import SaveStatus from './settings/SaveStatus.vue';
@@ -139,8 +139,8 @@ const loadError = ref(false);
 const ready = computed(() => (isAdmin.value ? adminLoaded.value : navStore.loaded || navStore.error));
 const locked = computed(() => !isAdmin.value && !navStore.userCanChange);
 const hasOwnLayout = computed(() => {
-  const own = authStore.user?.preferences?.navigation;
-  return !!(own && (own.order || own.hidden || own.topbar));
+  const own = currentNavigation(authStore.user?.preferences?.navigation);
+  return !!(own.order || own.hidden || own.topbar);
 });
 
 const layout = computed(() => {
@@ -199,8 +199,8 @@ function setUserCanChange(value) {
 
 // Back to the admin's layout; folded sections are kept.
 function useDefault() {
-  const collapsed = authStore.user?.preferences?.navigation?.collapsed;
-  authStore.patchPreferences({ navigation: Array.isArray(collapsed) ? { collapsed } : null }, save.run);
+  const { collapsed } = currentNavigation(authStore.user?.preferences?.navigation);
+  authStore.patchPreferences({ navigation: Array.isArray(collapsed) ? navigationPatch(null, { collapsed }) : null }, save.run);
 }
 
 onMounted(async () => {

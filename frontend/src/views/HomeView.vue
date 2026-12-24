@@ -229,7 +229,7 @@
           </div>
         </div>
 
-        <!-- Custom folders, plus a catch-all for titles in none; or the one collection picked
+        <!-- Your libraries, plus a catch-all for titles in none; or the one library picked
              in the side bar. -->
         <div v-else-if="shelfMode === 'custom_folder'" class="flex flex-col gap-6">
           <div v-if="!collectionId" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-card border border-border rounded-xl p-3.5">
@@ -242,7 +242,7 @@
                 v-model="quickFolderInput"
                 @keyup.enter="createQuickFolder"
                 :placeholder="$t('shelf.customFolders.newPlaceholder')"
-                class="flex-1 sm:w-48 h-9 bg-background border border-border rounded-lg px-3 text-base sm:text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+                class="flex-1 min-w-0 sm:w-64 h-9 bg-background border border-border rounded-lg px-3 text-base sm:text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
               />
               <button
                 @click="createQuickFolder"
@@ -261,18 +261,20 @@
           >{{ $t('shelf.scope.collectionMissing') }}</p>
 
           <div
-            v-for="folder in shownFolders"
+            v-for="{ folder, entries } in folderViews"
             :key="folder.id"
             class="flex flex-col gap-3"
           >
             <div class="flex items-center justify-between border-b border-border pb-1.5">
-              <div class="flex items-center gap-2">
-                <FolderHeart v-if="!folder.isDefault" class="w-4 h-4 text-primary" />
-                <FolderX v-else class="w-4 h-4 text-muted-foreground" />
-                <h3 class="text-xs font-semibold text-foreground tracking-wide uppercase font-mono">
-                  {{ folder.name }}
+              <div class="flex items-center gap-2 min-w-0">
+                <FolderX v-if="folder.isDefault" class="w-4 h-4 text-muted-foreground flex-shrink-0" />
+                <component v-else :is="libraryIcon(folder)" class="w-4 h-4 text-primary flex-shrink-0" aria-hidden="true" />
+                <h3 class="text-xs font-semibold text-foreground tracking-wide uppercase font-mono min-w-0 [overflow-wrap:anywhere]">
+                  <template v-if="folder.isDefault">{{ $t('shelf.customFolders.notInAny') }}</template>
+                  <router-link v-else :to="libraryLink(folder)" class="hover:underline">{{ folder.name }}</router-link>
+                  <span v-if="folder.type === 'smart'" class="sr-only">, {{ $t('features.smart.badge') }}</span>
                 </h3>
-                <span class="text-xs text-muted-foreground">({{ folderEntries(folder).length }})</span>
+                <span class="text-xs text-muted-foreground">({{ n(entries.length) }})</span>
                 <span v-if="folder.isDefault" class="text-[11px] font-mono uppercase px-1.5 py-0.2 rounded bg-muted text-muted-foreground">
                   {{ $t('shelf.customFolders.catchAll') }}
                 </span>
@@ -290,14 +292,17 @@
             </div>
 
             <ShelfEntryGrid
-              v-if="folder.items.length > 0"
-              :entries="folderEntries(folder)"
-              :inCustomFolder="!folder.isDefault"
+              v-if="entries.length > 0"
+              :entries="entries"
+              :inCustomFolder="!folder.isDefault && folder.type !== 'smart'"
               :variant="cardStyle"
               :show-type="showTypeBadge"
               v-on="entryGridEvents"
               @remove-from-folder="removeItemsFromCustomFolder(folder.id, $event)"
             />
+            <p v-else-if="folder.type === 'smart'" class="py-6 text-center text-xs text-muted-foreground border border-dashed border-border/60 rounded-xl bg-card/30">
+              {{ $t('lists.empty.smart') }}
+            </p>
             <I18nT v-else keypath="shelf.customFolders.empty" tag="div" class="py-6 text-center text-xs text-muted-foreground border border-dashed border-border/60 rounded-xl bg-card/30">
               <template #dots><span class="font-bold">...</span></template>
             </I18nT>
@@ -313,12 +318,7 @@
       @close="closeMangaReader"
     />
 
-    <AddToFolderModal
-      :isOpen="showAddToFolderModal"
-      :item="selectedFolderItem"
-      @close="showAddToFolderModal = false"
-      @updated="foldersChanged"
-    />
+    <AddToLibraryDialog v-if="selectedFolderItem" :item="selectedFolderItem" @close="selectedFolderItem = null" />
 
     <BookmarksModal
       :isOpen="showBookmarksModal"
@@ -360,11 +360,13 @@ import { normalizeShelfModes, userShelfModes } from '../utils/shelfModes';
 import { useShelfCardStyle, cardGridClass, continueRowStyle, scrollerStyle } from '../composables/useShelfCardStyle';
 import { useShelfCache } from '../composables/useShelfCache';
 import { readShelfQuery, shelfQueryFor, mergeShelfQuery, sameQuery, defaultDir } from '../composables/useShelfQuery';
-import { t } from '../i18n';
+import { n, t } from '../i18n';
+import { libraryIcon } from '../composables/useNavItems';
+import { libraryLink } from '../components/libraries/libraryLinks';
 import I18nT from '../i18n/I18nT.vue';
 // Loaded on demand to keep the shelf's first download small.
 const MangaReader = defineAsyncComponent(() => import('../components/MangaReader.vue'));
-const AddToFolderModal = defineAsyncComponent(() => import('../components/AddToFolderModal.vue'));
+const AddToLibraryDialog = defineAsyncComponent(() => import('../components/libraries/AddToLibraryDialog.vue'));
 const BookmarksModal = defineAsyncComponent(() => import('../components/BookmarksModal.vue'));
 const MetadataSearchModal = defineAsyncComponent(() => import('../components/MetadataSearchModal.vue'));
 import {
@@ -563,7 +565,7 @@ const foldersLoaded = ref(false);
 const quickFolderInput = ref('');
 const allowedFilters = ref(['series', 'creator', 'disk_folder', 'custom_folder']);
 
-const showAddToFolderModal = ref(false);
+// The title whose Add to library picker is open.
 const selectedFolderItem = ref(null);
 
 const showBookmarksModal = ref(false);
@@ -706,21 +708,26 @@ const filteredItems = computed(() => {
   return items.value.filter(item => enabled.includes(item.media_type));
 });
 
+// Counted as the cards show them, so a series of four volumes counts once.
+function entriesCount(entries) {
+  const seriesCount = entries.filter((e) => e.kind === 'series').length;
+  const singles = entries.length - seriesCount;
+  const series = t('shelf.counts.series', { count: seriesCount });
+  const titles = t('shelf.counts.titles', { count: singles });
+  if (seriesCount && singles) return t('shelf.counts.seriesAndTitles', { series, titles });
+  if (seriesCount) return series;
+  return titles;
+}
+
 const displayItemCount = computed(() => {
   if (collectionId.value) {
-    return t('shelf.counts.items', { count: shownFolders.value[0]?.items.length || 0 });
+    return entriesCount(folderViews.value[0]?.entries || []);
   }
   if (shelfMode.value === 'custom_folder') {
-    return t('shelf.counts.folders', { count: customFolders.value.length });
+    return t('shelf.counts.folders', { count: customFolders.value.filter((folder) => !folder.isDefault).length });
   }
-  if (shelfMode.value === 'series') {
-    const seriesCount = shelfEntries.value.filter((e) => e.kind === 'series').length;
-    const singles = shelfEntries.value.length - seriesCount;
-    const series = t('shelf.counts.series', { count: seriesCount });
-    const titles = t('shelf.counts.titles', { count: singles });
-    if (seriesCount && singles) return t('shelf.counts.seriesAndTitles', { series, titles });
-    if (seriesCount) return series;
-    if (singles) return titles;
+  if (shelfMode.value === 'series' && shelfEntries.value.length) {
+    return entriesCount(shelfEntries.value);
   }
   return t('shelf.counts.items', { count: filteredItems.value.length });
 });
@@ -840,9 +847,10 @@ function creatorHeading(entry) {
 // A series goes under the folder all its titles share (see entryFolder).
 const entriesByFolder = computed(() => groupEntries(shelfEntries.value, entryFolder));
 
-function folderEntries(folder) {
-  return buildShelfEntries(folder.items, { ungroup: shelfOptions.value.ungroup });
-}
+const folderViews = computed(() => shownFolders.value.map((folder) => ({
+  folder,
+  entries: buildShelfEntries(folder.items, { ungroup: shelfOptions.value.ungroup })
+})));
 
 // Monotonic request id: a slower earlier request must never overwrite a newer result.
 let fetchSeq = 0;
@@ -989,10 +997,9 @@ async function loadCustomFolders() {
   }
 }
 
-// Folders are collections, which the side bar counts.
+// The side bar recounts, and the watch on its change counter below reloads this view.
 function foldersChanged() {
-  loadCustomFolders();
-  navStore.refresh();
+  navStore.changed();
 }
 
 async function loadFilterSettings() {
@@ -1011,7 +1018,7 @@ async function createQuickFolder() {
   if (!quickFolderInput.value.trim() || creatingFolder.value) return;
   creatingFolder.value = true;
   try {
-    await api.post('/collections', { name: quickFolderInput.value.trim() });
+    await api.post('/collections', { name: quickFolderInput.value.trim(), type: 'collection' });
     quickFolderInput.value = '';
     foldersChanged();
   } catch (err) {
@@ -1053,7 +1060,6 @@ async function removeItemsFromCustomFolder(folderId, items) {
 
 function openAddToFolderModal(item) {
   selectedFolderItem.value = item;
-  showAddToFolderModal.value = true;
 }
 
 // Cards open a detail page; playback starts from there.
@@ -1115,6 +1121,12 @@ watch(shelfType, loadGenres);
 
 // The side bar knows each library's name and type.
 watch(libraryId, (id) => { if (id) navStore.load(); }, { immediate: true });
+
+// A library changed anywhere: its Home row and the My libraries view follow.
+watch(() => navStore.changes, () => {
+  fetchHomeShelves();
+  if (shelfMode.value === 'custom_folder') loadCustomFolders();
+});
 
 // Grouping is client-side over the items already loaded.
 watch(shelfMode, (mode) => {

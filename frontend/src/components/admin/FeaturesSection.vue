@@ -104,6 +104,20 @@
     </div>
     <p class="field-hint mt-3">{{ $t('admin.features.requests.hint') }}</p>
   </SettingsCard>
+
+  <!-- Local servers anyone may import from (Settings → Import from another app). Admins can
+       import from any server already. -->
+  <SettingsCard id="features-import-servers" :title="$t('admin.features.importServers.title')" :description="$t('admin.features.importServers.desc')">
+    <form class="flex flex-col gap-2" @submit.prevent="saveImportServers">
+      <label for="import-servers" class="field-label">{{ $t('admin.features.importServers.label') }}</label>
+      <textarea id="import-servers" v-model="importServers" rows="3" spellcheck="false" autocomplete="off" class="field font-mono text-[12px]" placeholder="jellyfin.lan&#10;192.168.1.20"></textarea>
+      <p class="field-hint">{{ $t('admin.features.importServers.hint') }}</p>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="submit" class="btn btn-primary whitespace-nowrap" :disabled="importServersSave.status.value === 'saving'">{{ $t('common.save') }}</button>
+        <SaveStatus :status="importServersSave.status.value" :message="importServersSave.message.value" />
+      </div>
+    </form>
+  </SettingsCard>
 </template>
 
 <script setup>
@@ -186,6 +200,15 @@ async function removeSeerr() {
   seerrBusy.value = false;
 }
 
+// One host per line; the server keeps just the host of anything pasted as a whole address.
+const importServers = ref('');
+const importServersSave = useSaveStatus();
+async function saveImportServers() {
+  const hosts = importServers.value.split(/[\n,]+/).map((h) => h.trim()).filter(Boolean);
+  const result = await importServersSave.run(() => api.put('/settings/import-servers', { hosts }));
+  if (result.ok) importServers.value = result.data.data.hosts.join('\n');
+}
+
 const folderModes = computed(() => [
   { id: 'disk_folder', label: t('admin.features.folderModes.diskFolder.label'), desc: t('admin.features.folderModes.diskFolder.desc') },
   { id: 'custom_folder', label: t('admin.features.folderModes.customFolder.label'), desc: t('admin.features.folderModes.customFolder.desc') }
@@ -225,6 +248,11 @@ onMounted(async () => {
     autoAccept.value = (await api.get('/settings/requests')).data.autoAccept || 'off';
   } catch (err) {
     console.warn('Could not load how requests are accepted:', err);
+  }
+  try {
+    importServers.value = (await api.get('/settings/import-servers')).data.hosts.join('\n');
+  } catch (err) {
+    console.warn('Could not load the servers people may import from:', err);
   }
   try {
     seerr.value = (await api.get('/settings/seerr')).data;

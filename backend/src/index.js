@@ -24,6 +24,7 @@ import editionRoutes from './routes/editions.js';
 import queueRoutes from './routes/queue.js';
 import podcastRoutes from './routes/podcasts.js';
 import readingRoutes, { initHardcoverSync } from './routes/reading.js';
+import importRoutes from './routes/imports.js';
 import mediaRoutes from './routes/media.js';
 import videoRoutes from './routes/video.js';
 import progressRoutes from './routes/progress.js';
@@ -204,9 +205,11 @@ app.use('/api/kosync', mediaLimiter, kosyncRoutes);
 // Kobo e-readers, signed in by the device token in the path (routes/kobo.js).
 app.use('/kobo/:token', mediaLimiter, koboDevice);
 
+// AUTH_RATE_LIMIT exists for the browser tests, whose whole run signs in from one address.
+const authRateLimit = /^[1-9]\d*$/.test(process.env.AUTH_RATE_LIMIT || '') ? Number(process.env.AUTH_RATE_LIMIT) : 60;
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 60,
+  max: authRateLimit,
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'Too many authentication attempts. Please try again later.', code: 'P108' },
@@ -258,6 +261,7 @@ app.use('/api/progress', progressRoutes);
 app.use('/api/queue', queueRoutes);
 app.use('/api/podcasts', podcastRoutes);
 app.use('/api/reading', readingRoutes);
+app.use('/api/import', importRoutes);
 app.use('/api/kobo', koboManage);
 app.use('/api/users', userRoutes);
 app.use('/api/admin/logs', logRoutes);

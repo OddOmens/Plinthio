@@ -1,7 +1,7 @@
 {
   "live": "Prévia ao vivo",
   "views": {
-    "shelf": "Estante",
+    "shelf": "Início",
     "title": "Título",
     "login": "Login",
     "pause": "Pausa"
@@ -10,7 +10,7 @@
     "one": "{count}+ título",
     "other": "{count}+ títulos"
   },
-  "yourLibrary": "Sua biblioteca",
+  "yourLibrary": "Seus títulos",
   "continueWatching": "Continuar assistindo",
   "runtime": "{hours} h {minutes} min",
   "yourRating": "Sua avaliação",
@@ -23,7 +23,7 @@
     "description": "A guardiã de um farol em uma ilha remota encontra uma mensagem numa garrafa que a puxa de volta para a vida que ela deixou para trás."
   },
   "captions": {
-    "shelf": "A estante inicial em uma tela grande: layout {layout}, largura {width} e destaque {accent}.",
+    "shelf": "O Início em uma tela grande: layout {layout}, largura {width} e destaque {accent}.",
     "title": "A página de um filme com as configurações de avaliação, sessão conjunta e coleção acima.",
     "login": "A tela de login, com o nome e o aviso do seu servidor.",
     "pause": {

@@ -93,8 +93,8 @@
     "P107": {
       "title": "Falscher Benutzername oder falsches Passwort",
       "message": "Ungültiger Benutzername oder ungültiges Passwort",
-      "meaning": "Die Anmeldedaten passen zu keinem Konto.",
-      "fix": "Prüfe Benutzername und Passwort. Ein Admin kann ein Passwort unter Verwaltung → Benutzer zurücksetzen."
+      "meaning": "Die Anmeldedaten passen zu keinem Konto. Unterwegs bekommt jede abgelehnte Anmeldung diesen Code, damit ein Rateversuch nie ein Passwort bestätigt: auch ein Konto nur für zu Hause, ein abgelaufenes oder eines ohne Zwei-Faktor, wo sie verlangt wird.",
+      "fix": "Prüfe Benutzername und Passwort. Den wahren Grund sehen Admins unter Verwaltung → Aktivität und die Person selbst unter Einstellungen → Anmeldungen & Verlauf. Ein Admin kann ein Passwort unter Verwaltung → Benutzer zurücksetzen."
     },
     "P108": {
       "title": "Zu viele Anmeldeversuche",
@@ -145,19 +145,19 @@
       "fix": "Füge das Gerät unter Einstellungen → Sync & Verlauf → Kobo erneut hinzu und kopiere seine neue Adresse in die Einstellung `api_endpoint` des Kobo."
     },
     "P200": {
-      "title": "Bibliotheksordner nicht gefunden",
-      "message": "Bibliotheksordner nicht gefunden",
-      "meaning": "Der Ordner, auf den eine Bibliothek zeigt, existiert auf dem Server (oder im Container) nicht.",
-      "fix": "In Docker sind deine Medien unter /media eingebunden, Bibliothekspfade sehen also aus wie /media/Movies. Prüfe, ob MEDIA_DIR in docker/.env auf den richtigen Ordner des Hosts zeigt."
+      "title": "Medienordner nicht gefunden",
+      "message": "Medienordner nicht gefunden",
+      "meaning": "Der Pfad des Medienordners existiert auf dem Server (oder im Container) nicht.",
+      "fix": "In Docker sind deine Medien unter /media eingebunden, Pfade von Medienordnern sehen also aus wie /media/Movies. Prüfe, ob MEDIA_DIR in docker/.env auf den richtigen Ordner des Hosts zeigt."
     },
     "P201": {
-      "title": "Bibliotheksordner nicht lesbar (E/A-Fehler)",
+      "title": "Medienordner nicht lesbar (E/A-Fehler)",
       "message": "Der Medienordner konnte nicht gelesen werden (E/A-Fehler)",
       "meaning": "Das Lesen des Ordners schlug mit EIO fehl. Fast immer wurde das Laufwerk dahinter getrennt oder neu eingehängt, sodass ein veralteter Mount zurückbleibt. Ein neu eingehängtes USB-Laufwerk kann unter einem neuen Pfad wie /media/you/Drive1 auftauchen.",
       "fix": "Prüfe, ob das Laufwerk angeschlossen und eingehängt ist (`mount | grep media`). Lass MEDIA_DIR auf den aktuellen Mount-Pfad zeigen und erstelle den Container neu. Wenn du das Laufwerk per UUID in /etc/fstab einhängst, bleibt der Pfad stabil."
     },
     "P202": {
-      "title": "Zugriff auf Bibliotheksordner verweigert",
+      "title": "Zugriff auf Medienordner verweigert",
       "message": "Der Server hat keine Berechtigung, diesen Ordner zu lesen",
       "meaning": "Der Ordner existiert, aber der Plinthio-Prozess kann ihn nicht lesen (EACCES).",
       "fix": "Gib dem Container-Benutzer Lesezugriff auf den Medienordner, z. B. mit `chmod -R o+rX` auf dem Ordner des Hosts oder mit passenden PUID/PGID."
@@ -165,7 +165,7 @@
     "P203": {
       "title": "Kein Ordner",
       "message": "Dieser Pfad ist kein Ordner",
-      "meaning": "Der Bibliothekspfad zeigt auf eine Datei statt auf ein Verzeichnis.",
+      "meaning": "Der Pfad des Medienordners zeigt auf eine Datei statt auf ein Verzeichnis.",
       "fix": "Wähle den Ordner, der deine Medien enthält."
     },
     "P204": {
@@ -182,21 +182,21 @@
     },
     "P206": {
       "title": "Podcast wird schon abonniert",
-      "message": "Diese Bibliothek folgt diesem Podcast bereits",
-      "meaning": "Die Feed-Adresse ist bereits in dieser Podcast-Bibliothek.",
-      "fix": "Öffne stattdessen den Podcast in der Bibliothek. Um neu anzufangen, entfolge ihm zuerst."
+      "message": "Dieser Medienordner folgt diesem Podcast bereits",
+      "meaning": "Die Feed-Adresse ist bereits in diesem Podcast-Ordner.",
+      "fix": "Öffne stattdessen den Podcast, dem du schon folgst. Um neu anzufangen, entfolge ihm zuerst."
     },
     "P300": {
       "title": "Medium nicht gefunden",
       "message": "Medium nicht gefunden",
       "meaning": "Es gibt keinen Eintrag mit dieser ID, oder er ist für dieses Konto von einem Admin oder durch die Jugendschutzeinstellungen ausgeblendet.",
-      "fix": "Lade die Bibliothek neu. Ein erneuter Scan hat den Eintrag vielleicht ersetzt."
+      "fix": "Lade die Seite neu. Ein erneuter Scan hat den Eintrag vielleicht ersetzt."
     },
     "P301": {
       "title": "Mediendatei fehlt",
       "message": "Die Mediendatei fehlt auf dem Datenträger",
-      "meaning": "Der Eintrag ist in der Bibliothek, aber seine Datei ist weg. Sie wurde verschoben, umbenannt oder gelöscht, oder das Laufwerk ist nicht eingehängt.",
-      "fix": "Prüfe, ob das Laufwerk eingehängt ist, und scanne die Bibliothek dann neu."
+      "meaning": "Der Eintrag ist auf dem Server, aber seine Datei ist weg. Sie wurde verschoben, umbenannt oder gelöscht, oder das Laufwerk ist nicht eingehängt.",
+      "fix": "Prüfe, ob das Laufwerk eingehängt ist, und scanne den Medienordner dann neu."
     },
     "P302": {
       "title": "Mediendatei nicht lesbar",
@@ -310,7 +310,7 @@
       "title": "Anfragelimit des Anbieters",
       "message": "Der Metadaten-Anbieter begrenzt die Anfragen dieses Servers. Warte kurz und versuch es erneut.",
       "meaning": "Der Anbieter lehnt Anfragen ab, weil zu viele gesendet wurden.",
-      "fix": "Warte eine Minute. Das Zuordnen großer Bibliotheken in einem Rutsch kann das auslösen."
+      "fix": "Warte eine Minute. Das Zuordnen vieler Titel in einem Rutsch kann das auslösen."
     },
     "P403": {
       "title": "Anbieter nicht erreichbar",
@@ -343,21 +343,21 @@
       "fix": "Lade den Titel neu, um die aktuellen Details zu sehen, und nimm deine Änderung dann erneut vor."
     },
     "P500": {
-      "title": "Liste nicht gefunden",
-      "message": "Liste nicht gefunden",
-      "meaning": "Die Liste oder der Ordner existiert nicht oder gehört jemand anderem.",
-      "fix": "Lade die Seite Listen neu."
+      "title": "Bibliothek nicht gefunden",
+      "message": "Diese Bibliothek gibt es nicht mehr",
+      "meaning": "Die Bibliothek existiert nicht oder gehört jemand anderem.",
+      "fix": "Lade die Seite „Bibliotheken“ neu."
     },
     "P501": {
-      "title": "Falsche Art von Titel für diese Liste",
-      "message": "Diese Art von Titel passt nicht in diese Liste",
-      "meaning": "Jede Liste enthält eine Kategorie: Filme, Serien, Anime, Lesen oder Hören.",
-      "fix": "Füge ihn einer Liste der passenden Kategorie hinzu."
+      "title": "Falsche Art von Titel für diese Bibliothek",
+      "message": "Diese Art von Titel passt nicht in diese Bibliothek",
+      "meaning": "Eine Bibliothek unter Filme, Serien, Anime, Lesen oder Hören enthält nur diese Art von Titel.",
+      "fix": "Füge ihn einer Bibliothek der passenden Kategorie oder einer gemischten Bibliothek hinzu."
     },
     "P502": {
-      "title": "Schon in der Liste",
-      "message": "Dieser Titel ist schon in dieser Liste",
-      "meaning": "Der Titel wurde dieser Liste bereits hinzugefügt.",
+      "title": "Schon in dieser Bibliothek",
+      "message": "Dieser Titel ist schon in dieser Bibliothek",
+      "meaning": "Der Titel wurde schon früher zu dieser Bibliothek hinzugefügt.",
       "fix": "Nichts zu tun."
     },
     "P503": {
@@ -367,10 +367,10 @@
       "fix": "Den Status siehst du auf der Seite Anfragen."
     },
     "P504": {
-      "title": "Schon in der Bibliothek",
-      "message": "Dieser Titel wurde der Bibliothek schon hinzugefügt",
+      "title": "Schon auf dem Server",
+      "message": "Dieser Titel wurde schon zum Server hinzugefügt",
       "meaning": "Eine Anfrage für diesen Titel wurde angenommen und als hinzugefügt markiert.",
-      "fix": "Such ihn in der Bibliothek."
+      "fix": "Such danach."
     },
     "P505": {
       "title": "Anfrage kann nicht mehr zurückgezogen werden",
@@ -391,8 +391,8 @@
       "fix": "Prüfe Adresse und API-Schlüssel unter Verwaltung → Funktionen → Anfragen. Die Adresse muss der Plinthio-Server selbst erreichen können: In Docker ist `localhost` der Plinthio-Container, nicht der Rechner, auf dem er läuft."
     },
     "P508": {
-      "title": "Regeln der intelligenten Liste ungültig",
-      "message": "Die Regeln der intelligenten Liste sind ungültig",
+      "title": "Regeln der intelligenten Bibliothek ungültig",
+      "message": "Die Regeln der intelligenten Bibliothek sind ungültig",
       "meaning": "Eine Regel nennt ein Feld oder einen Vergleich, den Plinthio nicht kennt, oder hat einen fehlenden oder ungültigen Wert. Die Meldung sagt, welche Regel.",
       "fix": "Korrigiere die in der Meldung genannte Regel. Kam sie aus der Web-App, lade die Seite neu, falls eine alte Version zwischengespeichert ist."
     },
@@ -407,6 +407,66 @@
       "message": "Einer dieser Titel ist bereits mit einer anderen Ausgabe verknüpft",
       "meaning": "Ein E-Book kann ein zugehöriges Hörbuch haben und ein Hörbuch ein E-Book.",
       "fix": "Löse zuerst auf der Seite des Titels die bestehende Verknüpfung, dann verknüpfe die neue Ausgabe."
+    },
+    "P511": {
+      "title": "Exportdatei nicht erkannt",
+      "message": "Diese Datei ist kein Export, den Plinthio aus dieser App importieren kann",
+      "meaning": "Eine Datei, die unter Einstellungen → Sync & Verlauf → Aus einer anderen App importieren hochgeladen wurde, ist keiner der Exporte, die Plinthio für die dort gewählte App liest, oder sie wurde nach dem Herunterladen verändert. Die Antwort nennt die Datei.",
+      "fix": "Lade die Dateien, die die andere App herunterlädt, unverändert hoch. Die Karte zeigt für jede App, welche Dateien sie liefert und wie du sie herunterlädst."
+    },
+    "P512": {
+      "title": "Import zu groß",
+      "message": "Diese Dateien sind zu groß, um sie auf einmal zu importieren",
+      "meaning": "Ein Import nimmt bis zu 6 Dateien, jede bis zur Größe, die die Karte für diese App angibt (16 MB für die meisten Exporte, mehr für Datenbankdateien), mit zusammen bis zu 200.000 Zeilen. Ein Import von einem Server endet bei derselben Zeilenzahl.",
+      "fix": "Importiere in Teilen: Exportiere in der anderen App jeweils eine Bibliothek, eine Sammlung oder ein Jahr und importiere jede Datei einzeln."
+    },
+    "P513": {
+      "title": "Importvorschau abgelaufen",
+      "message": "Diese Importvorschau ist abgelaufen. Wähle die Dateien erneut.",
+      "meaning": "Eine Vorschau wird einen Tag lang aufbewahrt und kann einmal bestätigt werden. Sie wurde schon importiert, abgebrochen, durch eine neuere Vorschau ersetzt oder ist älter als einen Tag.",
+      "fix": "Wähle die Dateien erneut, um eine neue Vorschau zu bekommen, und bestätige sie dann."
+    },
+    "P514": {
+      "title": "Anderer Server nicht erreichbar",
+      "message": "Der Server war nicht erreichbar",
+      "meaning": "Für einen Import von einem anderen Server muss sich Plinthio selbst mit ihm verbinden. Die Adresse hat nicht oder zu langsam geantwortet.",
+      "fix": "Prüfe die Adresse, auch http oder https und den Port. Der Plinthio-Server selbst muss sie erreichen können: In Docker ist `localhost` der Plinthio-Container, nicht der Rechner, auf dem er läuft."
+    },
+    "P515": {
+      "title": "Anderer Server hat die Anmeldung abgelehnt",
+      "message": "Der Server hat den Schlüssel oder die Anmeldung nicht angenommen",
+      "meaning": "Der Server hat geantwortet, aber den eingegebenen API-Schlüssel, das Token oder Benutzername und Passwort abgelehnt.",
+      "fix": "Erstelle auf dem anderen Server einen neuen API-Schlüssel oder prüfe Benutzername und Passwort und versuche es erneut. Sie werden nur für diesen einen Import verwendet und nicht gespeichert."
+    },
+    "P516": {
+      "title": "Nicht der erwartete Server",
+      "message": "Unter dieser Adresse läuft nicht die gewählte Art von Server, oder Plinthio versteht die Antwort nicht",
+      "meaning": "Unter der Adresse hat etwas geantwortet, aber nicht so wie die für den Import gewählte App: vielleicht eine andere App, eine Version, die Plinthio nicht lesen kann, eine vorgeschaltete Seite oder eine Antwort, die zu groß zum Lesen ist.",
+      "fix": "Prüfe, ob die Adresse im Browser die andere App öffnet, und wähle auf der Karte die passende App. Steht der Server hinter einem Reverse Proxy, nimm die Adresse, die die App selbst erreicht."
+    },
+    "P517": {
+      "title": "Adresse für Importe nicht erlaubt",
+      "message": "Import von dieser Adresse ist auf diesem Server nicht erlaubt",
+      "meaning": "Adressen im lokalen Netzwerk und der Rechner, auf dem Plinthio läuft, sind Admins vorbehalten, außer ein Admin hat den Server unter Verwaltung → Funktionen → Server, aus denen alle importieren dürfen eingetragen. Manche Adressen werden nie verwendet.",
+      "fix": "Bitte einen Admin, den Server unter Server, aus denen alle importieren dürfen einzutragen oder den Import für dich auszuführen."
+    },
+    "P518": {
+      "title": "Archiv zu groß zum Entpacken",
+      "message": "Dieses Archiv enthält zu viel für einen Import",
+      "meaning": "Eine ZIP- oder komprimierte Datei enthält mehr Dateien oder entpackt sich zu mehr Daten, als ein Import liest, oder sie ist mit einem Passwort geschützt.",
+      "fix": "Lade den Export so hoch, wie die andere App ihn erstellt hat. Ist er wirklich so groß, exportiere einen kleineren Teil, etwa ein Jahr oder eine Liste, und importiere jeden einzeln."
+    },
+    "P519": {
+      "title": "Konto nicht gefunden",
+      "message": "Unter diesem Namen gibt es kein Konto und keine öffentliche Liste",
+      "meaning": "Der andere Dienst hat kein Konto mit diesem Benutzernamen, oder die Liste ist privat, sodass Plinthio nichts lesen kann.",
+      "fix": "Prüfe die Schreibweise des Benutzernamens. Ist die Liste privat, mach sie für den Import beim anderen Dienst öffentlich oder lade ihre Exportdatei herunter und lade stattdessen diese hoch."
+    },
+    "P520": {
+      "title": "Anderer Dienst ausgelastet",
+      "message": "Der andere Dienst begrenzt die Anfragen. Versuch es in ein paar Minuten erneut.",
+      "meaning": "Die andere App oder der Dienst hat geantwortet, dass zu viele Anfragen gestellt wurden oder dass er vorübergehend nicht verfügbar ist.",
+      "fix": "Warte ein paar Minuten und starte den Import erneut. Vom abgebrochenen Versuch wurde nichts gespeichert."
     },
     "P600": {
       "title": "Watch-Partys sind aus",
@@ -564,23 +624,20 @@
     "keyNameIsRequired": "Der Name des Schlüssels ist erforderlich",
     "apiKeyGeneratedSuccessfully": "API-Schlüssel erstellt",
     "apiKeyRevoked": "API-Schlüssel widerrufen",
-    "libraryNotFound": "Bibliothek nicht gefunden",
-    "libraryCreatedAndScanningStarted": "Bibliothek erstellt, Scan gestartet",
-    "libraryDeletedSuccessfully": "Bibliothek gelöscht",
+    "libraryNotFound": "Medienordner nicht gefunden",
+    "libraryCreatedAndScanningStarted": "Medienordner hinzugefügt, Scan gestartet",
+    "libraryDeletedSuccessfully": "Medienordner gelöscht",
     "markedAllVolumesAsRead": "Alle Bände als gelesen markiert",
     "markedAllVolumesAsUnread": "Alle Bände als ungelesen markiert",
-    "itemHiddenFromShelf": "Eintrag im Regal ausgeblendet",
-    "itemRestoredToShelf": "Eintrag wieder im Regal",
+    "itemHiddenFromShelf": "Titel ausgeblendet",
+    "itemRestoredToShelf": "Titel wieder eingeblendet",
     "seriesSettingsSaved": "Einstellungen der Reihe gespeichert",
-    "folderNameIsRequired": "Der Ordnername ist erforderlich",
-    "folderCreated": "Ordner erstellt",
-    "folderOrListNotFound": "Ordner oder Liste nicht gefunden",
-    "folderDeleted": "Ordner gelöscht",
-    "itemAddedToFolder": "Eintrag zum Ordner hinzugefügt",
+    "libraryNeedsAName": "Eine Bibliothek braucht einen Namen",
+    "libraryCreated": "Bibliothek angelegt",
+    "libraryDeleted": "Bibliothek gelöscht",
+    "addedToLibrary": "Zur Bibliothek hinzugefügt",
+    "removedFromLibrary": "Aus der Bibliothek entfernt",
     "readingOrderSaved": "Lesereihenfolge gespeichert",
-    "itemRemovedFromFolder": "Eintrag aus dem Ordner entfernt",
-    "addedToList": "Zur Liste hinzugefügt",
-    "removedFromList": "Aus der Liste entfernt",
     "noValidItemIds": "Keine gültigen Eintrags-IDs",
     "progressSaved": "Fortschritt gespeichert",
     "unknownHardwareAccelerationPreference": "Unbekannte Einstellung für die Hardwarebeschleunigung",
@@ -590,7 +647,7 @@
     "copiesKeptMustBeBetween1": "Die Anzahl aufbewahrter Kopien muss zwischen 1 und 365 liegen",
     "scanIntervalMustBeBetween5": "Das Scan-Intervall muss zwischen 5 Minuten und 7 Tagen liegen",
     "noBackupDestinationIsSet": "Es ist kein Backup-Ziel festgelegt",
-    "shelfViewsUpdated": "Regalansichten aktualisiert",
+    "shelfViewsUpdated": "Gruppierungen aktualisiert",
     "transcodingSettingsSaved": "Transkodierungseinstellungen gespeichert",
     "backupScheduleUpdated": "Backup-Zeitplan aktualisiert",
     "automaticScanningUpdated": "Automatisches Scannen aktualisiert",
@@ -636,7 +693,12 @@
     "youCanHaveUpTo": "Du kannst bis zu 500 Sender als Favoriten haben",
     "theNumberInTheSeriesMust": "Die Nummer in der Reihe muss eine positive Zahl sein",
     "thatIsbnIsNotValid": "Diese ISBN ist ungültig. Prüfe die Ziffern (10 oder 13).",
-    "languageMustBeALanguageCode": "Die Sprache muss ein Sprachcode wie „en“ oder „pt-BR“ sein."
+    "languageMustBeALanguageCode": "Die Sprache muss ein Sprachcode wie „en“ oder „pt-BR“ sein.",
+    "enterTheAddressOfYourOtherServer": "Gib die Adresse deines anderen Servers ein, beginnend mit http:// oder https://",
+    "enterAnApiKeyOrAUsername": "Gib einen API-Schlüssel oder Benutzername und Passwort ein",
+    "enterTheUsername": "Gib den Benutzernamen ein",
+    "listUpTo50ServerNames": "Gib bis zu 50 Servernamen oder -adressen ein, eine pro Zeile",
+    "wrongUsernameOrPasswordAway": "Falscher Benutzername oder falsches Passwort. Unterwegs kann ein Konto auch Zwei-Faktor brauchen oder auf das Heimnetz beschränkt sein; frag den Admin des Servers."
   },
   "patterns": {
     "noMetadataSource": "Noch keine Metadatenquelle für {type}",

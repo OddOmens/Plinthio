@@ -141,7 +141,7 @@
     "orange": "オレンジ"
   },
   "manga": {
-    "backToShelf": "本棚に戻る",
+    "backToShelf": "戻る",
     "loadingPages": "ページを読み込んでいます…",
     "couldNotLoad": "この巻のページを読み込めませんでした。",
     "pageOf": "{page} / {total}ページ",

@@ -39,7 +39,7 @@
     },
     "cardStyle": {
       "title": "Kaartstijl",
-      "desc": "Hoeveel elke titel laat zien op de planken van je bibliotheek."
+      "desc": "Hoeveel de kaart van elke titel laat zien."
     },
     "pauseScreen": {
       "title": "Pauzescherm",
@@ -63,7 +63,7 @@
     },
     "posterSize": {
       "title": "Postergrootte",
-      "desc": "Hoe groot posters en covers op je planken zijn. Compact toont er meer per rij."
+      "desc": "Hoe groot posters en covers zijn. Compact toont er meer per rij."
     },
     "motion": {
       "title": "Beweging",

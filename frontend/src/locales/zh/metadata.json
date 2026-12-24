@@ -61,7 +61,7 @@
     "title": "标题清理与匹配",
     "description": "清除文件名中的发布标签，并从 TMDB 匹配海报、简介、演员和发行日期。",
     "filters": {
-      "allLibraries": "所有媒体库",
+      "allLibraries": "所有媒体文件夹",
       "allMediaTypes": "所有媒体类型",
       "needsCleanup": "需要清理",
       "searchPlaceholder": "按标题或文件名筛选",
@@ -119,7 +119,7 @@
       "noSynopsis": "无简介",
       "noDate": "无日期",
       "ignored": "已忽略",
-      "ignoredByLibrary": "已对整个媒体库忽略（管理 → 元数据 → 家庭录像）",
+      "ignoredByLibrary": "已对整个媒体文件夹忽略（管理 → 元数据 → 家庭录像）",
       "chosen": "已选定",
       "chosenHint": "上传或手动选择：扫描和匹配会保留这张海报",
       "locked": {

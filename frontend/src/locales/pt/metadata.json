@@ -61,7 +61,7 @@
     "title": "Limpeza de títulos e correspondência",
     "description": "Remova tags de lançamento dos nomes de arquivo e busque pôsteres, sinopses, elenco e datas de lançamento no TMDB.",
     "filters": {
-      "allLibraries": "Todas as bibliotecas",
+      "allLibraries": "Todas as pastas de mídia",
       "allMediaTypes": "Todos os tipos de mídia",
       "needsCleanup": "Precisa de limpeza",
       "searchPlaceholder": "Filtrar por título ou arquivo",
@@ -122,7 +122,7 @@
       "noSynopsis": "Sem sinopse",
       "noDate": "Sem data",
       "ignored": "Ignorado",
-      "ignoredByLibrary": "Ignorado na biblioteca inteira (Administração → Metadados → Vídeos caseiros)",
+      "ignoredByLibrary": "Ignorado na pasta de mídia inteira (Administração → Metadados → Vídeos caseiros)",
       "chosen": "Escolhido",
       "chosenHint": "Enviado ou escolhido à mão: verificações e correspondências mantêm este pôster",
       "locked": {

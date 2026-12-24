@@ -329,6 +329,11 @@ export function useMetadataEditor(props) {
         payload.ratingVotes = picked.ratingVotes;
       }
       if (many.value) payload.syncEpisodes = picked.syncEpisodes !== false;
+    } else if (picked?.source === 'anilist' && picked.externalId && payloadWrites(payload)) {
+      // Kept with the title, so an anime or manga list imported later finds it exactly.
+      payload.source = 'anilist';
+      payload.externalId = picked.externalId;
+      if (picked.malId) payload.malId = picked.malId;
     }
     if (artwork.value?.kind === 'url') {
       payload.coverUrl = artwork.value.url;

@@ -61,7 +61,7 @@
     "title": "Titelbereinigung und Abgleich",
     "description": "Entferne Release-Tags aus Dateinamen und hole Poster, Inhaltsangaben, Besetzung und Erscheinungsdaten von TMDB.",
     "filters": {
-      "allLibraries": "Alle Bibliotheken",
+      "allLibraries": "Alle Medienordner",
       "allMediaTypes": "Alle Medientypen",
       "needsCleanup": "Zu bereinigen",
       "searchPlaceholder": "Nach Titel oder Dateiname filtern",
@@ -122,7 +122,7 @@
       "noSynopsis": "Keine Inhaltsangabe",
       "noDate": "Kein Datum",
       "ignored": "Ignoriert",
-      "ignoredByLibrary": "Für die ganze Bibliothek ignoriert (Verwaltung → Metadaten → Heimvideos)",
+      "ignoredByLibrary": "Für den ganzen Medienordner ignoriert (Verwaltung → Metadaten → Heimvideos)",
       "chosen": "Gewählt",
       "chosenHint": "Hochgeladen oder von Hand gewählt: Scans und Abgleiche behalten dieses Poster",
       "locked": {

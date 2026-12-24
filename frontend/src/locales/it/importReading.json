@@ -1,0 +1,67 @@
+{
+  "bookorbit": {
+    "name": "BookOrbit",
+    "desc": "Evidenziazioni e note, stato e avanzamento di lettura, valutazioni, letture passate e raccolte",
+    "intro": "In BookOrbit scarica uno o più di questi file, poi sceglili qui tutti insieme:",
+    "steps": {
+      "1": "Evidenziazioni: Annotations → Export → JSON. La scheda Highlights di un libro esporta solo quel libro. Vanno bene anche CSV e Markdown, ma Markdown non ha le posizioni, quindi le sue evidenziazioni vengono collocate solo in base al testo.",
+      "2": "Stato, avanzamento e valutazioni: apri una libreria nella vista tabella, poi Export Metadata. Scegli tutti i libri corrispondenti, CSV o JSON, le colonne canoniche e spunta Include personal data.",
+      "3": "Letture passate con le date: Reading history → Export → CSV o JSON, per tutto il periodo.",
+      "4": "Raccolte: apri una raccolta nella vista tabella e usa Export Metadata allo stesso modo. Ognuno di questi file diventa una delle tue librerie."
+    },
+    "hint": "Le evidenziazioni vanno sui libri EPUB.",
+    "warnings": {
+      "highlightLimit": "{file} contiene esattamente 5.000 evidenziazioni, il massimo che BookOrbit mette in un export, quindi alcune potrebbero mancare. Esporta anche i libri con più evidenziazioni dalla loro scheda Highlights."
+    }
+  },
+  "koreader": {
+    "name": "KOReader",
+    "desc": "Libri finiti, tempo di lettura, avanzamento, valutazioni, evidenziazioni, note e segnalibri",
+    "intro": "Copia questi file dal tuo e-reader, poi sceglili qui tutti insieme:",
+    "steps": {
+      "1": "Statistiche di lettura: statistics.sqlite3 nella cartella delle impostazioni di KOReader (koreader/settings, oppure .adds/koreader/settings su un Kobo). Contiene i libri finiti, il tempo di lettura e quando hai letto ciascuno l'ultima volta.",
+      "2": "Evidenziazioni, note, segnalibri, stato e valutazioni: KOReader li tiene in una cartella .sdr accanto a ogni libro. Comprimi in ZIP la cartella con i tuoi libri e scegli lo ZIP; vengono lette solo le cartelle .sdr. Va bene anche un singolo file metadata.epub.lua.",
+      "3": "Se KOReader tiene i metadati dei libri in una sua cartella, comprimi in ZIP koreader/docsettings o koreader/hashdocsettings."
+    },
+    "hint": "I libri vengono abbinati prima con l'impronta del file di KOReader, poi per titolo e autore. Le evidenziazioni vanno sui libri EPUB. Ogni file può arrivare a 128 MB.",
+    "fileKinds": {
+      "statistics": "Statistiche di lettura",
+      "sidecars": "Impostazioni dei libri",
+      "device": "Statistiche e impostazioni dei libri"
+    }
+  },
+  "readwise": {
+    "name": "Readwise",
+    "desc": "Evidenziazioni e note da Kindle, Apple Books, Kobo e altro",
+    "intro": "Su readwise.io esporta le tue evidenziazioni come file CSV, poi sceglilo qui:",
+    "steps": {
+      "1": "Apri readwise.io/export e scegli CSV.",
+      "2": "Scegli qui il file scaricato. Le evidenziazioni che hai già non vengono aggiunte di nuovo."
+    },
+    "hint": "Le evidenziazioni vanno sui libri EPUB che ne contengono il testo. Le altre vengono elencate."
+  },
+  "kindle": {
+    "name": "Kindle",
+    "desc": "Evidenziazioni, note e segnalibri",
+    "intro": "Collega il Kindle a un computer con un cavo USB, poi scegli qui il suo file delle clip:",
+    "steps": {
+      "1": "Apri l'unità del Kindle e, al suo interno, la cartella documents.",
+      "2": "Scegli My Clippings.txt. Puoi aggiungere insieme i file di più Kindle."
+    },
+    "hint": "Le evidenziazioni vanno sui libri EPUB quando il loro testo vi si trova, i segnalibri sui PDF alla loro pagina. Il file non contiene l'avanzamento della lettura.",
+    "warnings": {
+      "clippingLimit": "{file} ha evidenziazioni che l'editore non permette di copiare dal libro. Vengono tralasciate."
+    }
+  },
+  "kobo": {
+    "name": "Kobo",
+    "desc": "Evidenziazioni e note, stato e avanzamento della lettura, date di fine, valutazioni e raccolte",
+    "intro": "Collega l'eReader Kobo a un computer con un cavo USB, poi scegli qui il suo database:",
+    "steps": {
+      "1": "Fai mostrare al computer i file nascosti: la cartella che ti serve inizia con un punto.",
+      "2": "Apri l'unità KOBOeReader e, al suo interno, la cartella .kobo.",
+      "3": "Scegli KoboReader.sqlite. Plinthio lo legge soltanto; sull'eReader non cambia nulla."
+    },
+    "hint": "Le evidenziazioni vanno sui libri EPUB quando il loro testo vi si trova. I segnalibri restano sull'eReader."
+  }
+}

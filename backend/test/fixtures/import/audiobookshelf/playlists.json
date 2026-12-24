@@ -1,0 +1,17 @@
+{
+  "playlists": [
+    {
+      "id": "pl_commute",
+      "libraryId": "lib_books",
+      "userId": "usr_reader",
+      "name": "Commute",
+      "description": null,
+      "items": [
+        { "libraryItemId": "li_phm", "episodeId": null },
+        { "libraryItemId": "li_sea", "episodeId": "ep_12" }
+      ],
+      "lastUpdate": 1760000000000,
+      "createdAt": 1760000000000
+    }
+  ]
+}

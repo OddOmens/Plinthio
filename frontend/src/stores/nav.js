@@ -1,6 +1,7 @@
-// What the side bar shows (GET /api/nav): the person's libraries and lists with counts, and
-// the navigation layout the admin allows. Loaded once per sign-in; anything that changes a
-// list or a library calls refresh().
+// What the side bar shows (GET /api/nav): the person's own libraries (lists, smart lists and
+// folders) and the media type counts, the admin's media folders, and the navigation layout the
+// admin allows. Loaded once per sign-in. Anything that changes a library calls changed(), so
+// every page showing libraries can follow; a media folder change calls refresh().
 import { defineStore } from 'pinia';
 import { ref, computed, watch } from 'vue';
 import api from '../api/client';
@@ -21,6 +22,9 @@ export const useNavStore = defineStore('nav', () => {
   const userCanChange = ref(true);
   const loaded = ref(false);
   const error = ref(false);
+  // Goes up whenever a library is made, renamed, pinned, filled or deleted, for pages showing
+  // libraries (Home, the Libraries page) to reload.
+  const changes = ref(0);
   let loadedFor = null;
   let inFlight = null;
   let request = 0;
@@ -68,10 +72,16 @@ export const useNavStore = defineStore('nav', () => {
     return inFlight;
   }
 
-  /** Fresh counts, past the server's short cache: after a list or library changes. */
+  /** Fresh counts, past the server's short cache: after a library or media folder changes. */
   function refresh() {
     if (!authStore.user?.id) return Promise.resolve();
     return fetchNav({ fresh: true });
+  }
+
+  /** After any change to a library: the side bar recounts and pages showing libraries reload. */
+  function changed() {
+    changes.value++;
+    return refresh();
   }
 
   function reset() {
@@ -97,7 +107,7 @@ export const useNavStore = defineStore('nav', () => {
     if (id && wanted) load();
   });
 
-  // Hiding a library or kids content changes the counts.
+  // Hiding a media folder or kids content changes the counts.
   let prefsTimer = null;
   watch(
     () => JSON.stringify([authStore.user?.preferences?.hiddenLibraries || null, authStore.user?.preferences?.hideKids === true]),
@@ -110,7 +120,7 @@ export const useNavStore = defineStore('nav', () => {
   );
 
   return {
-    libraries, lists, mediaTypes, defaults, userCanChange, loaded, error, navigation,
-    load, refresh, reset
+    libraries, lists, mediaTypes, defaults, userCanChange, loaded, error, navigation, changes,
+    load, refresh, changed, reset
   };
 });

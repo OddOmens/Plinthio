@@ -207,7 +207,7 @@
     "titles": "작품 수",
     "people": "사용자 수",
     "lastPlayed": "마지막 재생",
-    "notInLibrary": "더 이상 라이브러리에 없음",
+    "notInLibrary": "더 이상 서버에 없음",
     "empty": "이 기간에 일치하는 항목이 없습니다.",
     "showing": "{total}개 중 {from}–{to}"
   },

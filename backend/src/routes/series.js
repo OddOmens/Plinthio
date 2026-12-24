@@ -57,7 +57,7 @@ router.put('/:libraryId/:seriesName/settings', requireEditor, async (req, res) =
 
     const library = await db.get('SELECT id FROM libraries WHERE id = ?', [libraryId]);
     if (!library) {
-      return res.status(404).json({ error: 'Library not found' });
+      return res.status(404).json({ error: 'Media folder not found' });
     }
 
     await db.run(

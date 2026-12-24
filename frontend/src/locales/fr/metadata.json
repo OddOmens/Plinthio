@@ -61,7 +61,7 @@
     "title": "Nettoyage des titres et correspondance",
     "description": "Retirez les tags de release des noms de fichiers, et récupérez affiches, résumés, distribution et dates de sortie depuis TMDB.",
     "filters": {
-      "allLibraries": "Toutes les bibliothèques",
+      "allLibraries": "Tous les dossiers de médias",
       "allMediaTypes": "Tous les types de médias",
       "needsCleanup": "À nettoyer",
       "searchPlaceholder": "Filtrer par titre ou nom de fichier",
@@ -125,7 +125,7 @@
       "noSynopsis": "Sans résumé",
       "noDate": "Sans date",
       "ignored": "Ignoré",
-      "ignoredByLibrary": "Ignoré pour toute sa bibliothèque (Administration → Métadonnées → Vidéos perso)",
+      "ignoredByLibrary": "Ignoré pour tout son dossier de médias (Administration → Métadonnées → Vidéos perso)",
       "chosen": "Choisie",
       "chosenHint": "Envoyée ou choisie à la main : les analyses et correspondances gardent cette affiche",
       "locked": {

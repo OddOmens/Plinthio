@@ -1,9 +1,9 @@
 {
   "nav": {
-    "backToShelf": "Wróć na półkę",
-    "shelf": "Półka",
+    "backToShelf": "Wróć na stronę główną",
+    "shelf": "Strona główna",
     "details": "Szczegóły",
-    "returnToShelf": "Wróć na półkę"
+    "returnToShelf": "Wróć na stronę główną"
   },
   "errors": {
     "loadHint": "Nie udało się wczytać tej serii albo została usunięta.",
@@ -90,7 +90,7 @@
     "pages": "Strony",
     "format": "Format",
     "fileSize": "Rozmiar pliku",
-    "library": "Biblioteka",
+    "library": "Folder multimediów",
     "lastOpened": "Ostatnio otwarte",
     "totalLength": "Łączna długość",
     "totalPages": "Łącznie stron",
@@ -248,7 +248,9 @@
     "convertedTitle": "Kopia, która odtwarza się na każdym urządzeniu, jest gotowa",
     "convertAll": "Konwertuj wszystko",
     "convertAllTitle": "Konwertuj każde wideo tutaj, które nie odtwarza się na każdym urządzeniu",
-    "convertAllStarted": "Sprawdzanie wideo tutaj ({count}). Te, które nie odtwarzają się na każdym urządzeniu, są konwertowane w tle, pojedynczo. Kolejkę pokazuje Administracja → Odtwarzanie."
+    "convertAllStarted": "Sprawdzanie wideo tutaj ({count}). Te, które nie odtwarzają się na każdym urządzeniu, są konwertowane w tle, pojedynczo. Kolejkę pokazuje Administracja → Odtwarzanie.",
+    "addToLibrary": "Do biblioteki",
+    "addToLibraryTitle": "Dodaj ten tytuł do jednej ze swoich bibliotek"
   },
   "offload": {
     "targetTitle": "„{title}”",
@@ -257,11 +259,11 @@
     "targetOther": "{name}, inne",
     "targetAll": "{name} (całość)",
     "confirmTitle": "Zachować w historii?",
-    "confirmMessage": "{target} — zniknie z półek i wyszukiwania i nie da się tego odtworzyć, ale zostanie tutaj, wyszarzone, z postępami wszystkich osób. Potem usuń pliki, aby zwolnić miejsce. Jeśli wrócą, wszystko przywróci się samo.",
+    "confirmMessage": "{target} — zniknie z przeglądania i wyszukiwania i nie da się tego odtworzyć, ale zostanie tutaj, wyszarzone, z postępami wszystkich osób. Potem usuń pliki, aby zwolnić miejsce. Jeśli wrócą, wszystko przywróci się samo.",
     "confirmButton": "Zachowaj w historii"
   },
   "kids": {
-    "viaLibrary": "Cała biblioteka jest w trybie dziecięcym (zmienisz to w Administracja → Tryb dziecięcy)",
+    "viaLibrary": "Cały folder multimediów jest w trybie dziecięcym (zmienisz to w Administracja → Tryb dziecięcy)",
     "viaSeries": "Cała seria jest w trybie dziecięcym — zmień to na stronie serii",
     "allowed": "Konta dziecięce to widzą — kliknij, aby usunąć z trybu dziecięcego",
     "allow": "Pozwól kontom w trybie dziecięcym to widzieć"
@@ -283,7 +285,7 @@
   },
   "availability": {
     "notOnServer": "Brak na tym serwerze",
-    "notInLibrary": "Brak w bibliotece",
+    "notInLibrary": "Brak na serwerze",
     "offloadedOn": "Usunięto z serwera {date}, aby zwolnić miejsce. Twoja historia zostaje; pozycja wróci razem z plikiem.",
     "offloaded": "Usunięto z serwera, aby zwolnić miejsce. Twoja historia zostaje; pozycja wróci razem z plikiem."
   },

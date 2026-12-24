@@ -528,7 +528,7 @@
                 <p v-if="part.releaseDate" class="text-xs text-muted-foreground">{{ part.releaseDate.slice(0, 4) }}</p>
                 <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
                   <MissingFilmAction :part="part" compact />
-                  <AddToListButton :payload="partListPayload(part)" category="movies" compact />
+                  <AddToLibraryButton :payload="partListPayload(part)" compact />
                 </div>
               </div>
             </template>
@@ -1000,7 +1000,7 @@
                 <p v-if="entry.year" class="text-xs text-muted-foreground">{{ entry.year }}</p>
                 <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
                   <MissingFilmAction :part="entry.part" compact />
-                  <AddToListButton :payload="partListPayload(entry.part)" category="movies" compact />
+                  <AddToLibraryButton :payload="partListPayload(entry.part)" compact />
                 </div>
               </div>
             </template>
@@ -1238,6 +1238,8 @@
       @select-manga-page="handleMangaJump"
     />
 
+    <AddToLibraryDialog v-if="libraryItem" :item="libraryItem" @close="libraryItem = null" />
+
     <MetadataSearchModal
       :is-open="editorOpen"
       :item="editorItem"
@@ -1271,11 +1273,12 @@ import { usePlayerStore } from '../stores/player';
 import { vocabFor, entryLabel, isTimeBased, isVideo, isListen, realCreator, seasonEpisode } from '../utils/mediaVocab';
 import { downloadKind } from '../stores/downloads';
 const BookmarksModal = defineAsyncComponent(() => import('../components/BookmarksModal.vue'));
+const AddToLibraryDialog = defineAsyncComponent(() => import('../components/libraries/AddToLibraryDialog.vue'));
 const MetadataSearchModal = defineAsyncComponent(() => import('../components/MetadataSearchModal.vue'));
 import RatingBar from '../components/RatingBar.vue';
 import MissingFilmAction from '../components/MissingFilmAction.vue';
 import AvailabilityBadge from '../components/AvailabilityBadge.vue';
-import AddToListButton from '../components/AddToListButton.vue';
+import AddToLibraryButton from '../components/libraries/AddToLibraryButton.vue';
 import ChapterEditor from '../components/features/ChapterEditor.vue';
 import EditionLinkModal from '../components/features/EditionLinkModal.vue';
 import { startParty } from '../utils/party';
@@ -1322,7 +1325,8 @@ import {
   Link2,
   Headphones,
   BookOpenText,
-  ListTree
+  ListTree,
+  LibraryBig
 } from '@lucide/vue';
 import { useHiding } from '../composables/useHiding';
 import { useTitleMetadataEdit } from '../composables/useTitleMetadataEdit';
@@ -1365,6 +1369,8 @@ const viewLayout = ref('grid'); // 'grid' or 'list'
 const activeReadingItem = ref(null);
 const showBookmarksModal = ref(false);
 const selectedBookmarksItem = ref(null);
+// The title being put into the person's own libraries.
+const libraryItem = ref(null);
 
 const { editorOpen, editorItem, editorIds, editPage, editEntry, closeEditor, onApplied: onMetadataApplied } = useTitleMetadataEdit({
   series,
@@ -1564,6 +1570,10 @@ const heroActions = computed(() => {
     actions.push({
       key: 'bookmarks', label: t('title.bookmarks.short'), title: t('title.bookmarks.title'),
       icon: Bookmark, iconClass: 'text-muted-foreground', run: () => openBookmarks(single.value)
+    });
+    actions.push({
+      key: 'library', label: t('title.actions.addToLibrary'), title: t('title.actions.addToLibraryTitle'),
+      icon: LibraryBig, iconClass: 'text-muted-foreground', run: () => { libraryItem.value = single.value; }
     });
   }
   if (!isSingle.value && downloads.supported && undownloadedUnread.value.length) {

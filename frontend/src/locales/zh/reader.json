@@ -141,7 +141,7 @@
     "orange": "橙色"
   },
   "manga": {
-    "backToShelf": "返回书架",
+    "backToShelf": "返回",
     "loadingPages": "正在加载页面...",
     "couldNotLoad": "无法加载本卷的页面。",
     "pageOf": "第{page}/{total}页",

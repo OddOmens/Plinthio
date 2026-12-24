@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Documentación",
-    "backToLibrary": "Volver a la biblioteca",
+    "backToLibrary": "Volver a Inicio",
     "serverStatus": "Estado del servidor",
     "version": "Versión {version}"
   },
@@ -54,17 +54,18 @@
       },
       "anime": {
         "title": "Anime",
-        "text": "Tiene su propio tipo de biblioteca, así que puedes filtrarlo, explorarlo y buscarle metadatos por separado de la imagen real."
+        "text": "Tiene su propio tipo de contenido, así que puedes filtrarlo, explorarlo y buscarle metadatos por separado de la imagen real."
       }
     },
     "libraries": {
-      "title": "Cómo funcionan las bibliotecas",
-      "what": "Una **biblioteca** es una carpeta del disco asociada a un tipo de contenido (audiolibros, manga y cómics, libros electrónicos, series, películas o anime). Añade bibliotecas desde **Administración → Bibliotecas**: indica a Plinthio una carpeta, elige el tipo y empezará a analizarla de inmediato. Volver a analizar siempre es seguro: compara con lo que ya está indexado, detecta por su contenido los archivos renombrados o movidos, añade lo nuevo y quita del catálogo los archivos que ya no existen en el disco (sin tocar los archivos en sí).",
-      "deleting": "Eliminar una biblioteca de Plinthio solo quita sus entradas del catálogo (títulos, portadas, metadatos): nunca toca los archivos de tu sistema. El progreso de lectura y los marcadores se conservan según la identidad de cada archivo, así que si vuelves a añadir la misma carpeta y la analizas, se recuperan automáticamente."
+      "title": "Cómo funcionan las carpetas multimedia",
+      "what": "Una **carpeta multimedia** es una carpeta del disco asociada a un tipo de contenido (audiolibros, manga y cómics, libros electrónicos, series, películas o anime). Añade carpetas multimedia desde **Administración → Carpetas multimedia**: indica a Plinthio una carpeta, elige el tipo y empezará a analizarla de inmediato. Volver a analizar siempre es seguro: compara con lo que ya está indexado, detecta por su contenido los archivos renombrados o movidos, añade lo nuevo y quita del catálogo los archivos que ya no existen en el disco (sin tocar los archivos en sí).",
+      "deleting": "Eliminar una carpeta multimedia de Plinthio solo quita sus entradas del catálogo (títulos, portadas, metadatos): nunca toca los archivos de tu sistema. El progreso de lectura y los marcadores se conservan según la identidad de cada archivo, así que si vuelves a añadir la misma carpeta y la analizas, se recuperan automáticamente.",
+      "personal": "Tus propias **bibliotecas** son otra cosa: colecciones como «Películas para maratonear» o «Series para la noche en pareja» que cada persona crea, renombra y elimina por su cuenta en **Bibliotecas**. Nadie más las ve y nunca cambian las carpetas multimedia."
     },
     "storage": {
       "title": "Almacenamiento en Docker",
-      "text": "Plinthio organiza los datos en configuración, base de datos de metadatos y carpetas de contenido montadas en solo lectura. Solo necesitas hacer copia de seguridad de las rutas dentro de {path} para conservar el estado de tu servidor (usuarios, progreso, marcadores, carpetas personalizadas, ajustes); tus archivos multimedia se quedan donde los montes y nunca se modifican.",
+      "text": "Plinthio organiza los datos en configuración, base de datos de metadatos y carpetas de contenido montadas en solo lectura. Solo necesitas hacer copia de seguridad de las rutas dentro de {path} para conservar el estado de tu servidor (usuarios, progreso, marcadores, bibliotecas, ajustes); tus archivos multimedia se quedan donde los montes y nunca se modifican.",
       "paths": {
         "database": "Base de datos SQLite en modo WAL",
         "backups": "Copias de la base de datos programadas, manuales y previas a cada actualización",
@@ -80,7 +81,7 @@
       "title": "Requisitos y primera configuración",
       "docker": "La forma recomendada de ejecutar Plinthio es Docker (o Docker Compose): consulta {file} en el repositorio.",
       "firstLaunch": "La primera vez, si aún no hay ninguna cuenta de administrador, al abrir el servidor se te lleva a una pantalla de **configuración** única para crear el primer administrador.",
-      "afterSetup": "Después, inicia sesión y añade tu primera biblioteca desde **Administración → Bibliotecas** para empezar a analizar.",
+      "afterSetup": "Después, inicia sesión y añade tu primera carpeta multimedia desde **Administración → Carpetas multimedia** para empezar a analizar.",
       "noDatabase": "No hace falta ninguna base de datos externa: todo se guarda en un único archivo SQLite con registro previo de escritura (WAL) activado para un acceso simultáneo seguro."
     }
   },
@@ -92,7 +93,7 @@
     "booksTitle": "Libros y libros electrónicos",
     "books": "Formatos: {epub}, {pdf}. Funciona sin configurar nada con **Google Books** y **Open Library** para buscar metadatos y portadas, sin clave de API.",
     "videoTitle": "{movieIcon} Películas, {tvIcon} series y {animeIcon} anime",
-    "video": "Formatos: {mp4}, {mkv}, {webm}. El streaming usa peticiones HTTP por rangos para poder avanzar y retroceder; lo que el navegador no puede reproducir de forma nativa se convierte sobre la marcha. Los metadatos y las imágenes vienen de **TMDB (The Movie Database)**, que necesita una clave de API personal y gratuita que un administrador configura una vez en **Administración → Metadatos**. Sin clave, estas tres bibliotecas se analizan y se reproducen igual de bien; simplemente no tendrán pósteres, sinopsis ni datos de reparto o temporadas automáticos.",
+    "video": "Formatos: {mp4}, {mkv}, {webm}. El streaming usa peticiones HTTP por rangos para poder avanzar y retroceder; lo que el navegador no puede reproducir de forma nativa se convierte sobre la marcha. Los metadatos y las imágenes vienen de **TMDB (The Movie Database)**, que necesita una clave de API personal y gratuita que un administrador configura una vez en **Administración → Metadatos**. Sin clave, las películas, las series y el anime se analizan y se reproducen igual de bien; simplemente no tendrán pósteres, sinopsis ni datos de reparto o temporadas automáticos.",
     "applying": {
       "title": "Aplicar y modificar metadatos",
       "text": "Los administradores y editores pueden buscar en proveedores externos y aplicar una coincidencia a cualquier elemento, o subir una portada propia, desde la página de detalle del elemento. Un nuevo análisis nunca sobrescribe los cambios manuales: solo rellena los campos que siguen vacíos."
@@ -110,15 +111,15 @@
     "intro": "Cada cuenta del servidor tiene exactamente un rol, que determina lo que puede ver y cambiar.",
     "admin": {
       "name": "Administrador",
-      "text": "Control total: gestionar bibliotecas y lanzar análisis, crear, editar y eliminar otros usuarios y restablecer sus contraseñas, ver los registros del sistema en directo y las estadísticas de todo el servidor, configurar los ajustes globales (tema, diseño de navegación, CSS personalizado, clave de TMDB, copias de seguridad de la base de datos), además de todo lo que pueden hacer un editor y un espectador."
+      "text": "Control total: gestionar carpetas multimedia y lanzar análisis, crear, editar y eliminar otros usuarios y restablecer sus contraseñas, ver los registros del sistema en directo y las estadísticas de todo el servidor, configurar los ajustes globales (tema, diseño de navegación, CSS personalizado, clave de TMDB, copias de seguridad de la base de datos), además de todo lo que pueden hacer un editor y un espectador."
     },
     "editor": {
       "name": "Editor",
-      "text": "Todo lo que puede hacer un espectador, y además editar los metadatos compartidos que ven todos los usuarios: título, autor, serie, portadas y aplicar coincidencias de metadatos externas. Los editores no pueden gestionar bibliotecas, usuarios ni ajustes del servidor."
+      "text": "Todo lo que puede hacer un espectador, y además editar los metadatos compartidos que ven todos los usuarios: título, autor, serie, portadas y aplicar coincidencias de metadatos externas. Los editores no pueden gestionar carpetas multimedia, usuarios ni ajustes del servidor."
     },
     "viewer": {
       "name": "Espectador",
-      "text": "Puede explorar, leer, escuchar y ver. El progreso de lectura, escucha y visionado, los marcadores, los elementos ocultos y las carpetas personalizadas son privados de cada cuenta: el progreso de un espectador nunca afecta ni aparece a nadie más."
+      "text": "Puede explorar, leer, escuchar y ver. El progreso de lectura, escucha y visionado, los marcadores, los elementos ocultos y las bibliotecas son privados de cada cuenta: el progreso de un espectador nunca afecta ni aparece a nadie más."
     },
     "manage": {
       "title": "Gestionar cuentas (solo administradores)",
@@ -413,7 +414,7 @@
   },
   "backups": {
     "title": "Copias de seguridad y seguridad de los datos",
-    "intro": "Todo lo que sabe Plinthio está en una sola base de datos SQLite: cuentas, el progreso de todos, marcadores, subrayados y notas, valoraciones, listas, ajustes del lector, bibliotecas y ajustes. Plinthio hace copias de seguridad por sí solo y puede copiarlas a un segundo lugar que elijas.",
+    "intro": "Todo lo que sabe Plinthio está en una sola base de datos SQLite: cuentas, el progreso de todos, marcadores, subrayados y notas, valoraciones, bibliotecas, ajustes del lector, carpetas multimedia y ajustes. Plinthio hace copias de seguridad por sí solo y puede copiarlas a un segundo lugar que elijas.",
     "automatic": {
       "title": "Copias automáticas (activadas por defecto)",
       "where": "En **Administración → Copias de seguridad**:",
@@ -437,7 +438,7 @@
     },
     "notIncluded": {
       "title": "Lo que no entra en ninguna copia",
-      "text": "Tus propios archivos multimedia. Al eliminar una biblioteca, sus datos de catálogo se borran al momento; una copia reciente es la forma de deshacerlo. Para restaurar, consulta los pasos en {doc}."
+      "text": "Tus propios archivos multimedia. Al eliminar una carpeta multimedia, sus datos de catálogo se borran al momento; una copia reciente es la forma de deshacerlo. Para restaurar, consulta los pasos en {doc}."
     }
   },
   "api": {
@@ -449,7 +450,7 @@
       "scope": "Todos los endpoints de la API tienen límite de peticiones, y cada petición se limita al usuario propietario de la clave: una clave de API hereda el rol de ese usuario y solo ve lo que él puede ver."
     },
     "groups": {
-      "catalog": "Biblioteca y catálogo",
+      "catalog": "Catálogo",
       "streaming": "Streaming y lectura",
       "progress": "Progreso y marcadores",
       "admin": "Administración"
@@ -458,19 +459,19 @@
       "items": "Lista los elementos. Parámetros de consulta: {params}.",
       "item": "Todos los detalles de un elemento, incluidos los metadatos, los enlaces a serie y autor, y el progreso del usuario que hace la petición.",
       "series": "Todas las entradas de una serie, en orden de lectura o visionado.",
-      "hide": "Oculta un elemento de tu propia biblioteca (no afecta a otros usuarios). {unhide} lo deshace.",
+      "hide": "Oculta un elemento solo para ti (no afecta a otros usuarios). {unhide} lo deshace.",
       "audioStream": "Endpoint de streaming de audio compatible con peticiones por rangos HTTP 206 Partial Content y con un token multimedia ({token}).",
       "videoStream": "Endpoint de streaming de vídeo con avance por rangos para MP4, MKV y WebM.",
       "playbackInfo": "Indica si un archivo necesita conversión sobre la marcha antes de que el cliente pida el stream.",
       "mangaPages": "Devuelve el número total de páginas y la lista de imágenes de los archivos CBZ/ZIP.",
       "bookFile": "Sirve el archivo EPUB/PDF original para el lector del navegador.",
       "progress": "Actualiza el progreso de reproducción o lectura. Cuerpo JSON: {body}.",
-      "continue": "La estantería «Continuar»: todos los elementos en curso del usuario actual, los más recientes primero.",
+      "continue": "La fila «Continuar»: todos los elementos en curso del usuario actual, los más recientes primero.",
       "bookmarks": "Crea un marcador por tiempo o por página, con una nota opcional.",
       "stats": "Totales de todo el servidor y un desglose completo por tipo de contenido (almacenamiento, cantidades, autores, series). Requiere el rol de administrador.",
       "updateUser": "Cambia el nombre de usuario o el rol de un usuario. Requiere el rol de administrador.",
       "resetPassword": "Restablece la contraseña de otro usuario. Requiere el rol de administrador; no hace falta la contraseña actual.",
-      "scan": "Lanza un nuevo análisis inmediato de una biblioteca. Requiere el rol de administrador.",
+      "scan": "Lanza un nuevo análisis inmediato de una carpeta multimedia. Requiere el rol de administrador.",
       "backup": "Descarga al momento un archivo de copia de seguridad de la base de datos. Requiere el rol de administrador."
     }
   },
@@ -497,10 +498,10 @@
     "groups": {
       "general": "General",
       "signIn": "Inicio de sesión y permisos",
-      "libraries": "Bibliotecas y análisis",
+      "libraries": "Carpetas multimedia y análisis",
       "playback": "Reproducción",
       "metadata": "Proveedores de metadatos",
-      "lists": "Listas y solicitudes",
+      "lists": "Bibliotecas y solicitudes",
       "watchParties": "Sesiones para ver juntos",
       "liveTv": "TV en vivo"
     }
@@ -513,8 +514,8 @@
       "text": "Abre un informe de error en GitHub con tu versión de Plinthio y tu navegador ya rellenados. No se envía nada hasta que lo publiques."
     },
     "missingItems": {
-      "title": "Un análisis de biblioteca terminó, pero faltan elementos",
-      "text": "Revisa **Administración → Registros** en busca de avisos durante ese análisis: las extensiones de archivo no compatibles y los archivos comprimidos ilegibles se omiten y se registran en lugar de hacer fallar todo el análisis. Comprueba que la extensión del archivo coincide con los formatos que espera la biblioteca (consulta **Contenido y metadatos compatibles**)."
+      "title": "Un análisis terminó, pero faltan elementos",
+      "text": "Revisa **Administración → Registros** en busca de avisos durante ese análisis: las extensiones de archivo no compatibles y los archivos comprimidos ilegibles se omiten y se registran en lugar de hacer fallar todo el análisis. Comprueba que la extensión del archivo coincide con los formatos que espera la carpeta multimedia (consulta **Contenido y metadatos compatibles**)."
     },
     "noPosters": {
       "title": "Las películas, series o anime no tienen pósteres ni descripciones",
@@ -534,8 +535,8 @@
       "thermal": "**Protección térmica:** la generación de miniaturas en segundo plano va separada de la reproducción de vídeo, y la conversión por software de reserva se limita a 2 hilos para evitar el sobrecalentamiento en Intel NUC y mini PC de bajo consumo."
     },
     "deletedLibrary": {
-      "title": "He eliminado una biblioteca por error",
-      "text": "Tus archivos multimedia siguen intactos: vuelve a añadir una biblioteca que apunte a la misma carpeta y analízala. El progreso de lectura y los marcadores se recuperan automáticamente según la identidad de cada archivo. Si además necesitas exactamente los cambios de metadatos que tenías, restaura una **copia de seguridad de la base de datos**."
+      "title": "He eliminado una carpeta multimedia por error",
+      "text": "Tus archivos multimedia siguen intactos: vuelve a añadir la misma carpeta como carpeta multimedia y analízala. El progreso de lectura y los marcadores se recuperan automáticamente según la identidad de cada archivo. Si además necesitas exactamente los cambios de metadatos que tenías, restaura una **copia de seguridad de la base de datos**."
     },
     "awayFromHome": {
       "title": "No puedo conectarme al servidor desde el móvil fuera de casa",

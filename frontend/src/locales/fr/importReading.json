@@ -1,0 +1,67 @@
+{
+  "bookorbit": {
+    "name": "BookOrbit",
+    "desc": "Surlignages et annotations, statut et progression de lecture, notes, lectures passées et collections",
+    "intro": "Dans BookOrbit, téléchargez les fichiers voulus parmi ceux-ci, puis choisissez-les tous ici en une fois :",
+    "steps": {
+      "1": "Surlignages : Annotations → Export → JSON. L'onglet Highlights d'un livre n'exporte que ce livre. CSV et Markdown fonctionnent aussi, mais Markdown n'a pas de positions : ses surlignages sont placés d'après leur texte seul.",
+      "2": "Statut, progression et notes : ouvrez une bibliothèque en vue tableau, puis Export Metadata. Choisissez tous les livres correspondants, CSV ou JSON, les colonnes canoniques, et cochez Include personal data.",
+      "3": "Lectures passées avec leurs dates : Reading history → Export → CSV ou JSON, depuis le début.",
+      "4": "Collections : ouvrez une collection en vue tableau et utilisez Export Metadata de la même façon. Chacun de ces fichiers devient une de vos bibliothèques."
+    },
+    "hint": "Les surlignages vont sur les livres EPUB.",
+    "warnings": {
+      "highlightLimit": "{file} contient exactement 5 000 surlignages, le maximum que BookOrbit met dans un export, il en manque donc peut-être. Exportez aussi les livres les plus surlignés depuis leur onglet Highlights."
+    }
+  },
+  "koreader": {
+    "name": "KOReader",
+    "desc": "Livres terminés, temps de lecture, progression, notes, surlignages, annotations et signets",
+    "intro": "Copiez ces fichiers depuis votre liseuse, puis choisissez-les ici tous en même temps :",
+    "steps": {
+      "1": "Statistiques de lecture : statistics.sqlite3, dans le dossier des réglages de KOReader (koreader/settings, ou .adds/koreader/settings sur une Kobo). Il contient vos livres terminés, votre temps de lecture et la date de votre dernière lecture de chacun.",
+      "2": "Surlignages, annotations, signets, statut et notes : KOReader les range dans un dossier .sdr à côté de chaque livre. Compressez en ZIP le dossier de vos livres et choisissez le ZIP ; seuls les dossiers .sdr sont lus. Un seul fichier metadata.epub.lua fonctionne aussi.",
+      "3": "Si KOReader range les métadonnées des livres dans son propre dossier, compressez plutôt koreader/docsettings ou koreader/hashdocsettings en ZIP."
+    },
+    "hint": "Les livres sont reconnus d'abord par l'empreinte de fichier de KOReader, puis par titre et auteur. Les surlignages sont ajoutés aux livres EPUB. Chaque fichier peut faire jusqu'à 128 Mo.",
+    "fileKinds": {
+      "statistics": "Statistiques de lecture",
+      "sidecars": "Réglages des livres",
+      "device": "Statistiques et réglages des livres"
+    }
+  },
+  "readwise": {
+    "name": "Readwise",
+    "desc": "Surlignages et annotations de Kindle, Apple Books, Kobo et d'autres",
+    "intro": "Sur readwise.io, exportez vos surlignages en fichier CSV, puis choisissez-le ici :",
+    "steps": {
+      "1": "Ouvrez readwise.io/export et choisissez CSV.",
+      "2": "Choisissez ici le fichier téléchargé. Les surlignages que vous avez déjà ne sont pas ajoutés une deuxième fois."
+    },
+    "hint": "Les surlignages sont ajoutés aux livres EPUB qui contiennent leur texte. Les autres sont listés."
+  },
+  "kindle": {
+    "name": "Kindle",
+    "desc": "Surlignages, notes et signets",
+    "intro": "Branchez votre Kindle à un ordinateur avec un câble USB, puis choisissez ici son fichier de coupures :",
+    "steps": {
+      "1": "Ouvrez le lecteur du Kindle, puis le dossier documents qu'il contient.",
+      "2": "Choisissez My Clippings.txt. Les fichiers de plusieurs Kindle peuvent être ajoutés ensemble."
+    },
+    "hint": "Les surlignages vont sur les livres EPUB quand leur texte y est trouvé, et les signets sur les PDF, à leur page. Le fichier ne contient pas la progression de lecture.",
+    "warnings": {
+      "clippingLimit": "{file} contient des surlignages que l'éditeur ne permet pas de copier hors du livre. Ils sont laissés de côté."
+    }
+  },
+  "kobo": {
+    "name": "Kobo",
+    "desc": "Surlignages et notes, statut et progression de lecture, dates de fin, notes et collections",
+    "intro": "Branchez votre liseuse Kobo à un ordinateur avec un câble USB, puis choisissez ici sa base de données :",
+    "steps": {
+      "1": "Faites afficher les fichiers cachés par l'ordinateur : le dossier qu'il vous faut commence par un point.",
+      "2": "Ouvrez le lecteur KOBOeReader, puis le dossier .kobo qu'il contient.",
+      "3": "Choisissez KoboReader.sqlite. Plinthio le lit seulement ; rien ne change sur la liseuse."
+    },
+    "hint": "Les surlignages vont sur les livres EPUB quand leur texte y est trouvé. Les signets restent sur la liseuse."
+  }
+}

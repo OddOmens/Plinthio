@@ -27,8 +27,8 @@
   },
   "counts": {
     "folders": {
-      "one": "{count} map",
-      "other": "{count} mappen"
+      "one": "{count} bibliotheek",
+      "other": "{count} bibliotheken"
     },
     "series": "{count} series",
     "titles": {
@@ -46,14 +46,14 @@
     "alphabeticalShort": "A–Z",
     "diskFolders": "Schijfmappen",
     "diskFoldersShort": "Schijf",
-    "customFolders": "Eigen mappen",
-    "customFoldersShort": "Eigen"
+    "customFolders": "Mijn bibliotheken",
+    "customFoldersShort": "Bibliotheken"
   },
   "group": {
     "label": "Groeperen op"
   },
   "search": {
-    "label": "Deze plank doorzoeken",
+    "label": "Deze titels doorzoeken",
     "placeholder": "Zoek titel, auteur, serie",
     "clear": "Zoekopdracht wissen"
   },
@@ -109,7 +109,7 @@
   "empty": {
     "title": "Geen media gevonden",
     "noMatches": "Niets gevonden — probeer een andere zoekopdracht of wis de filters",
-    "noLibrary": "Voeg een bibliotheek toe in Admin → Bibliotheken en scan je mappen om je plank te vullen",
+    "noLibrary": "Voeg een mediamap toe in Admin → Mediamappen om Home te vullen",
     "goToSettings": "Naar Instellingen"
   },
   "loadedMore": {
@@ -117,29 +117,29 @@
     "other": "{count} titels geladen · meer wordt geladen terwijl je scrolt"
   },
   "customFolders": {
-    "heading": "Eigen mappen in de app",
-    "newPlaceholder": "Naam nieuwe map...",
+    "heading": "Mijn bibliotheken",
+    "newPlaceholder": "Bibliotheeknaam",
     "catchAll": "Overig",
-    "delete": "Map verwijderen",
-    "empty": "Deze map is leeg. Klik op de drie puntjes ({dots}) bij een titel om die hier toe te voegen."
+    "delete": "Bibliotheek verwijderen",
+    "empty": "Deze bibliotheek is leeg. Gebruik de drie puntjes ({dots}) bij een titel om die hier toe te voegen.",
+    "notInAny": "In geen enkele bibliotheek"
   },
   "deleteFolder": {
-    "title": "Eigen map verwijderen",
-    "message": "Weet je zeker dat je de map ‘{name}’ wilt verwijderen? De items erin blijven op je plank staan.",
-    "confirm": "Map verwijderen"
+    "title": "Bibliotheek verwijderen?",
+    "message": "‘{name}’ wordt verwijderd. De titels erin blijven op de server.",
+    "confirm": "Bibliotheek verwijderen"
   },
   "errors": {
-    "createFolder": "Map aanmaken mislukt",
-    "deleteFolder": "Map verwijderen mislukt",
+    "createFolder": "Kon de bibliotheek niet maken.",
+    "deleteFolder": "Kon de bibliotheek niet verwijderen.",
     "removeItem": "Item weghalen mislukt",
-    "updateFolder": "Map bijwerken mislukt",
-    "load": "Kon je bibliotheek niet laden."
+    "load": "Kon Home niet laden."
   },
   "rootFolder": "Hoofdmap",
   "series": {
     "ariaLabel": "{name} — {units}",
-    "removeFromThisFolder": "{name} uit deze map halen",
-    "removeFromFolder": "Uit map halen",
+    "removeFromThisFolder": "{name} uit deze bibliotheek verwijderen",
+    "removeFromFolder": "Uit bibliotheek verwijderen",
     "caughtUp": "Helemaal bij",
     "skipped": "{count} overgeslagen",
     "doneCount": "{count}/{total} klaar"
@@ -151,14 +151,14 @@
     "optionsFor": "Opties voor {title}",
     "markInProgress": "Markeren als bezig",
     "markFinished": "Markeren als voltooid",
-    "addToFolder": "Aan map toevoegen...",
-    "removeFromFolder": "Uit map halen",
+    "addToFolder": "Aan bibliotheek toevoegen…",
+    "removeFromFolder": "Uit bibliotheek verwijderen",
     "bookmarks": "Bladwijzers & notities...",
     "removeDownload": "Download verwijderen",
     "cancelDownload": "Download annuleren",
     "downloadOffline": "Downloaden voor offline",
     "editMetadata": "Details bewerken…",
-    "hide": "Verbergen van plank",
+    "hide": "Verbergen",
     "pages": {
       "one": "{count} pagina",
       "other": "{count} pagina's"
@@ -167,31 +167,22 @@
     "durationHours": "{hours}u {minutes}m",
     "durationMinutes": "{minutes}m"
   },
-  "folderModal": {
-    "title": "Aan map of lijst toevoegen",
-    "loading": "Mappen laden...",
-    "loadFailed": "Kon je mappen niet laden.",
-    "empty": "Nog geen eigen mappen aangemaakt. Maak er hieronder een om je media te ordenen!",
-    "newFolder": "Nieuwe eigen map",
-    "placeholder": "bijv. Favorieten, Voor het slapengaan...",
-    "adding": "Toevoegen..."
-  },
   "hiding": {
     "series": {
       "confirmTitle": "{name} verbergen?",
-      "confirmMessage": "Alles uit {name} verdwijnt uit je planken, zoekresultaten en apps, in elke bibliotheek, ook titels die later worden toegevoegd. Alleen je eigen account verandert; zet het terug via Instellingen → Verborgen."
+      "confirmMessage": "Alles uit {name} verdwijnt uit Home, zoekresultaten en apps, in elke mediamap, ook titels die later worden toegevoegd. Alleen je eigen account verandert; zet het terug via Instellingen → Verborgen."
     },
     "author": {
       "confirmTitle": "Alles van {name} verbergen?",
-      "confirmMessage": "Elke titel van {name} verdwijnt uit je planken, zoekresultaten en apps, in elke bibliotheek, ook titels die later worden toegevoegd. Alleen je eigen account verandert; zet het terug via Instellingen → Verborgen."
+      "confirmMessage": "Elke titel van {name} verdwijnt uit Home, zoekresultaten en apps, in elke mediamap, ook titels die later worden toegevoegd. Alleen je eigen account verandert; zet het terug via Instellingen → Verborgen."
     },
     "confirm": "Verbergen",
     "failed": "Dat kon niet worden verborgen. Probeer het opnieuw."
   },
   "scope": {
-    "library": "Bibliotheek",
-    "collection": "Collectie",
+    "library": "Mediamap",
+    "collection": "Bibliotheek",
     "remove": "Niet meer alleen {name} tonen",
-    "collectionMissing": "Deze collectie bestaat niet meer, of bevat niets wat je kunt zien."
+    "collectionMissing": "Deze bibliotheek bestaat niet meer, of bevat niets wat jij kunt zien."
   }
 }

@@ -27,7 +27,7 @@
   },
   "counts": {
     "folders": {
-      "other": "{count}個のフォルダ"
+      "other": "{count}個のライブラリ"
     },
     "series": "{count}シリーズ",
     "titles": {
@@ -43,14 +43,14 @@
     "alphabeticalShort": "A–Z",
     "diskFolders": "ディスクのフォルダ",
     "diskFoldersShort": "ディスク",
-    "customFolders": "カスタムフォルダ",
-    "customFoldersShort": "カスタム"
+    "customFolders": "マイライブラリ",
+    "customFoldersShort": "ライブラリ"
   },
   "group": {
     "label": "グループ化"
   },
   "search": {
-    "label": "この棚を検索",
+    "label": "これらのタイトルを検索",
     "placeholder": "タイトル、著者、シリーズを検索",
     "clear": "検索をクリア"
   },
@@ -106,36 +106,36 @@
   "empty": {
     "title": "メディアが見つかりません",
     "noMatches": "一致するものがありません。別の検索を試すか、フィルタをクリアしてください",
-    "noLibrary": "管理 → ライブラリでライブラリを追加し、フォルダをスキャンして棚を作りましょう",
+    "noLibrary": "管理 → メディアフォルダでメディアフォルダを追加して、ホームを埋めましょう",
     "goToSettings": "設定を開く"
   },
   "loadedMore": {
     "other": "{count}タイトルを読み込み済み・スクロールすると続きを読み込みます"
   },
   "customFolders": {
-    "heading": "アプリ内のカスタムフォルダ",
-    "newPlaceholder": "新しいフォルダ名…",
+    "heading": "マイライブラリ",
+    "newPlaceholder": "ライブラリ名",
     "catchAll": "未分類",
-    "delete": "フォルダを削除",
-    "empty": "このフォルダは空です。タイトルの3点メニュー（{dots}）から追加できます。"
+    "delete": "ライブラリを削除",
+    "empty": "このライブラリは空です。タイトルの3点メニュー（{dots}）から追加できます。",
+    "notInAny": "どのライブラリにもないもの"
   },
   "deleteFolder": {
-    "title": "カスタムフォルダを削除",
-    "message": "フォルダ「{name}」を削除しますか？中のアイテムは棚から削除されません。",
-    "confirm": "フォルダを削除"
+    "title": "ライブラリを削除しますか？",
+    "message": "「{name}」を削除します。中のタイトルはサーバーに残ります。",
+    "confirm": "ライブラリを削除"
   },
   "errors": {
-    "createFolder": "フォルダを作成できませんでした",
-    "deleteFolder": "フォルダを削除できませんでした",
+    "createFolder": "ライブラリを作成できませんでした。",
+    "deleteFolder": "ライブラリを削除できませんでした。",
     "removeItem": "アイテムを削除できませんでした",
-    "updateFolder": "フォルダを更新できませんでした",
-    "load": "ライブラリを読み込めませんでした。"
+    "load": "ホームを読み込めませんでした。"
   },
   "rootFolder": "ルート",
   "series": {
     "ariaLabel": "{name} — {units}",
-    "removeFromThisFolder": "{name}をこのフォルダから削除",
-    "removeFromFolder": "フォルダから削除",
+    "removeFromThisFolder": "{name}をこのライブラリから削除",
+    "removeFromFolder": "ライブラリから削除",
     "caughtUp": "最新まで完了",
     "skipped": "{count}件スキップ",
     "doneCount": "{count}/{total}完了"
@@ -147,14 +147,14 @@
     "optionsFor": "{title}のオプション",
     "markInProgress": "進行中にする",
     "markFinished": "完了にする",
-    "addToFolder": "フォルダに追加…",
-    "removeFromFolder": "フォルダから削除",
+    "addToFolder": "ライブラリに追加…",
+    "removeFromFolder": "ライブラリから削除",
     "bookmarks": "ブックマークとメモ…",
     "removeDownload": "ダウンロードを削除",
     "cancelDownload": "ダウンロードを中止",
     "downloadOffline": "オフライン用にダウンロード",
     "editMetadata": "詳細を編集…",
-    "hide": "棚から非表示",
+    "hide": "非表示",
     "pages": {
       "other": "{count}ページ"
     },
@@ -162,31 +162,22 @@
     "durationHours": "{hours}時間{minutes}分",
     "durationMinutes": "{minutes}分"
   },
-  "folderModal": {
-    "title": "フォルダまたはリストに追加",
-    "loading": "フォルダを読み込み中…",
-    "loadFailed": "フォルダを読み込めませんでした。",
-    "empty": "カスタムフォルダはまだありません。下で作成してメディアを整理しましょう！",
-    "newFolder": "新しいカスタムフォルダ",
-    "placeholder": "例：お気に入り、寝る前に…",
-    "adding": "追加中…"
-  },
   "hiding": {
     "series": {
       "confirmTitle": "{name}を非表示にしますか？",
-      "confirmMessage": "{name}のすべての作品が、すべてのライブラリの本棚・検索・アプリから消えます。後から追加された作品も対象です。変わるのはあなたのアカウントだけで、設定 → 非表示からいつでも戻せます。"
+      "confirmMessage": "{name}のすべての作品が、すべてのメディアフォルダで、ホーム・検索・アプリから消えます。後から追加された作品も対象です。変わるのはあなたのアカウントだけで、設定 → 非表示からいつでも戻せます。"
     },
     "author": {
       "confirmTitle": "{name}の作品をすべて非表示にしますか？",
-      "confirmMessage": "{name}のすべての作品が、すべてのライブラリの本棚・検索・アプリから消えます。後から追加された作品も対象です。変わるのはあなたのアカウントだけで、設定 → 非表示からいつでも戻せます。"
+      "confirmMessage": "{name}のすべての作品が、すべてのメディアフォルダで、ホーム・検索・アプリから消えます。後から追加された作品も対象です。変わるのはあなたのアカウントだけで、設定 → 非表示からいつでも戻せます。"
     },
     "confirm": "非表示にする",
     "failed": "非表示にできませんでした。もう一度お試しください。"
   },
   "scope": {
-    "library": "ライブラリ",
-    "collection": "コレクション",
+    "library": "メディアフォルダ",
+    "collection": "ライブラリ",
     "remove": "{name} だけの表示をやめる",
-    "collectionMissing": "このコレクションはもう存在しないか、表示できるものがありません。"
+    "collectionMissing": "このライブラリはもうないか、表示できるものがありません。"
   }
 }

@@ -18,3 +18,9 @@ export const LIST_CATEGORIES = {
 export function categoryForMediaType(mediaType) {
   return Object.keys(LIST_CATEGORIES).find((c) => LIST_CATEGORIES[c].includes(mediaType)) || null;
 }
+
+// Whether a library with this category (its media scope) may hold this media type. A library
+// with no category takes anything.
+export function categoryFits(category, mediaType) {
+  return !category || !!LIST_CATEGORIES[category]?.includes(mediaType);
+}

@@ -1,0 +1,50 @@
+{
+  "emby": {
+    "name": "Emby",
+    "desc": "Watched films and episodes with dates, resume points, ratings and favourites",
+    "intro": "Enter the address of your Emby server and sign in:",
+    "steps": {
+      "1": "Use the address you open Emby at, for example http://192.168.1.10:8096.",
+      "2": "Sign in with your own Emby username and password. Only your own history is read.",
+      "3": "Admins can use an API key instead (Settings → Advanced → API Keys) and enter the username whose history to bring."
+    },
+    "hint": "Films and shows match by their TMDB, IMDb or TVDB ids, so both servers should have fetched metadata.",
+    "keyLabel": "API key",
+    "urlPlaceholder": "http://192.168.1.10:8096",
+    "warnings": {
+      "unnumbered": "{file}: some episodes have no season or episode number and were left out."
+    }
+  },
+  "jellyfin": {
+    "name": "Jellyfin",
+    "desc": "Watched films and episodes with dates, resume points, ratings and favourites",
+    "intro": "Enter the address of your Jellyfin server and sign in:",
+    "steps": {
+      "1": "Use the address you open Jellyfin at, for example http://192.168.1.10:8096.",
+      "2": "Sign in with your own Jellyfin username and password. Only your own history is read.",
+      "3": "Admins can use an API key instead (Dashboard → API Keys) and enter the username whose history to bring."
+    },
+    "hint": "Films and shows match by their TMDB, IMDb or TVDB ids, so both servers should have fetched metadata.",
+    "keyLabel": "API key",
+    "urlPlaceholder": "http://192.168.1.10:8096",
+    "warnings": {
+      "unnumbered": "{file}: some episodes have no season or episode number and were left out."
+    }
+  },
+  "plex": {
+    "name": "Plex",
+    "desc": "Watched films and episodes with dates, resume points and ratings",
+    "intro": "Enter the address of your Plex Media Server and your X-Plex-Token:",
+    "steps": {
+      "1": "Use the server's own address, for example http://192.168.1.10:32400.",
+      "2": "To find the token, open any film in Plex Web, choose ⋯ → Get Info → View XML, and copy what follows X-Plex-Token= in the address bar.",
+      "3": "A token belongs to one account: everyone in a Plex Home imports with their own."
+    },
+    "hint": "History kept only on plex.tv, and the Plex watchlist, aren't on your server and can't be read.",
+    "keyLabel": "X-Plex-Token",
+    "urlPlaceholder": "http://192.168.1.10:32400",
+    "warnings": {
+      "unnumbered": "{file}: some episodes have no season or episode number and were left out."
+    }
+  }
+}

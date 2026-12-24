@@ -40,6 +40,13 @@
     },
     "text": "The server is open to the internet. Turning on two-factor for admins (Settings → Security) is strongly recommended."
   },
+  "refusedAway": {
+    "title": {
+      "one": "{count} account will be refused away from home",
+      "other": "{count} accounts will be refused away from home"
+    },
+    "text": "Two-factor is required away from home and these accounts don't have it. From outside they're only told the username or password is wrong, so let them know: they can sign in at home and turn it on in Settings → Security."
+  },
   "settings": {
     "title": "Who can connect",
     "remoteAccess": {
@@ -71,7 +78,7 @@
     "failed": "failed"
   },
   "docsHint": "How to reach Plinthio from outside (Tailscale, or a web address for guests), step by step: {link}, or {file} on GitHub.",
-  "docsLink": "Docs → Remote Access & Tailscale",
+  "docsLink": "Documents → Remote access & Tailscale",
   "confirm": {
     "title": "Allow access from outside?",
     "message": "Anyone with an account (that's allowed away from home) will be able to sign in from the internet, once the server has a web address. Use strong passwords, and consider requiring two-factor away from home.",

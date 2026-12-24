@@ -1,12 +1,12 @@
 {
-  "lists": "Lijsten",
+  "lists": "Bibliotheken",
   "liveTv": "Live tv",
-  "searchLibrary": "Bibliotheek doorzoeken",
+  "searchLibrary": "Zoeken",
   "searchEverything": "Zoek titels, auteurs, series",
   "clearSearch": "Zoekopdracht wissen",
   "openMenu": "Menu openen",
   "closeMenu": "Menu sluiten",
-  "backToShelves": "Terug naar planken",
+  "backToShelves": "Terug naar Home",
   "account": {
     "menuTitle": "Accountmenu ({name})",
     "menuLabel": "Accountmenu van {name}",
@@ -39,6 +39,6 @@
     "dismissTitle": "Verbergen tot de volgende versie",
     "where": "Op de machine waarop Plinthio draait, in de map met je {file}:",
     "backup": "Er wordt automatisch een back-up van je database gemaakt in {folder} voordat de nieuwe versie start.",
-    "appHow": "Download de nieuwe Plinthio Server van de releasepagina en installeer hem over deze heen. Je bibliotheek en instellingen blijven bewaard."
+    "appHow": "Download de nieuwe Plinthio Server van de releasepagina en installeer hem over deze heen. Je accounts, voortgang en instellingen blijven bewaard."
   }
 }

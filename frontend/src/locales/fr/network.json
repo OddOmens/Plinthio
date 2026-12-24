@@ -40,6 +40,13 @@
     },
     "text": "Le serveur est ouvert à Internet. Il est vivement recommandé d'activer la double authentification pour les administrateurs (Paramètres → Sécurité)."
   },
+  "refusedAway": {
+    "title": {
+      "one": "{count} compte sera refusé hors de la maison",
+      "other": "{count} comptes seront refusés hors de la maison"
+    },
+    "text": "La double authentification est exigée hors de la maison et ces comptes ne l'ont pas. De l'extérieur, on leur dit seulement que le nom d'utilisateur ou le mot de passe est incorrect, alors prévenez-les : ils peuvent se connecter à la maison et l'activer dans Paramètres → Sécurité."
+  },
   "settings": {
     "title": "Qui peut se connecter",
     "remoteAccess": {

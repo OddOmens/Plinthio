@@ -1,7 +1,7 @@
 {
   "live": "实时预览",
   "views": {
-    "shelf": "书架",
+    "shelf": "首页",
     "title": "作品",
     "login": "登录",
     "pause": "暂停"
@@ -9,7 +9,7 @@
   "titles": {
     "other": "{count}+部作品"
   },
-  "yourLibrary": "你的媒体库",
+  "yourLibrary": "你的作品",
   "continueWatching": "继续观看",
   "runtime": "{hours}小时{minutes}分钟",
   "yourRating": "你的评分",
@@ -22,7 +22,7 @@
     "description": "偏远小岛上的灯塔看守人发现了一个漂流瓶，瓶中的信将她拉回了她曾经离开的生活。"
   },
   "captions": {
-    "shelf": "大屏幕上的主页书架：{layout}布局、{width}宽度和{accent}强调色。",
+    "shelf": "大屏幕上的首页：{layout}布局、{width}宽度和{accent}强调色。",
     "title": "电影页面，上方是评分、一起看和合集设置。",
     "login": "登录页面，显示你的服务器名称和公告。",
     "pause": {

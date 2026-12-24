@@ -8,7 +8,8 @@ import { evaluateRules, parseStoredRules } from '../services/smartCollections.js
 import { setSetting } from '../services/settings.js';
 import { logger, oneLineError } from '../services/logger.js';
 import {
-  NAV_DEFAULTS_KEY, NavigationError, effectiveNavigation, loadNavigationDefaults, normalizeNavigationDefaults
+  NAV_DEFAULTS_KEY, NavigationError, effectiveNavigation, loadNavigationDefaults, normalizeNavigationDefaults,
+  storedNavigationDefaults
 } from '../services/navigation.js';
 
 const router = express.Router();
@@ -18,9 +19,11 @@ const LIBRARY_MEDIA_TYPES = {
   audiobooks: 'audiobook', manga: 'manga', books: 'book', shows: 'show', movies: 'movie', anime: 'anime', podcasts: 'podcast'
 };
 
+// The media folders are still sent, though the side bar no longer lists them: the shelf names
+// the one it's narrowed to from them.
 // Every page asks for this, so counts are kept briefly per person. The key holds whatever
-// changes what they may see, so hiding a library or a rating limit shows at once; scans and
-// list edits show within the window, or straight away with ?fresh=1.
+// changes what they may see, so hiding a media folder or a rating limit shows at once; scans
+// and list edits show within the window, or straight away with ?fresh=1.
 const COUNTS_MS = 30 * 1000;
 const counts = new Map();
 
@@ -74,17 +77,17 @@ async function loadCounts(db, user) {
     libraries.push({ id: lib.id, name: lib.name, type: lib.type, mediaType: LIBRARY_MEDIA_TYPES[lib.type] || null, count });
   }
 
-  // Folders ('collection') leave out offloaded titles as the shelf does; lists keep them.
-  const lists = await db.all(`
-    SELECT c.id, c.name, COALESCE(c.type, 'collection') AS type, c.category, c.rules,
+  // Offloaded titles count: the library page a row opens lists them, whatever its type.
+  const listRows = await db.all(`
+    SELECT c.id, c.name, COALESCE(c.type, 'collection') AS type, c.category, c.rules, c.pinned_home,
       (SELECT COUNT(*) FROM collection_items ci JOIN items i ON i.id = ci.item_id
-        WHERE ci.collection_id = c.id AND ${NOT_HIDDEN}
-          AND (COALESCE(c.type, 'collection') <> 'collection' OR i.offloaded_at IS NULL)${accessSql(user, 'i', { includeOffloaded: true })}
+        WHERE ci.collection_id = c.id AND ${NOT_HIDDEN}${accessSql(user, 'i', { includeOffloaded: true })}
       ) + (SELECT COUNT(*) FROM list_external_entries le WHERE le.collection_id = c.id) AS count
     FROM collections c
     WHERE c.user_id = ?
     ORDER BY c.name COLLATE NOCASE ASC
   `, [user.id, user.id]);
+  const lists = listRows.map(({ pinned_home: pinned, ...list }) => ({ ...list, pinnedHome: !!pinned }));
 
   return { libraries, mediaTypes, lists };
 }
@@ -170,7 +173,7 @@ router.put('/defaults', requireAdmin, handle(async (req, res) => {
     throw err;
   }
   const db = await getDb();
-  await setSetting(db, NAV_DEFAULTS_KEY, JSON.stringify(defaults));
+  await setSetting(db, NAV_DEFAULTS_KEY, storedNavigationDefaults(defaults));
   logger.info('settings', `"${req.user.username}" changed the navigation defaults`);
   res.json({ defaults });
 }));

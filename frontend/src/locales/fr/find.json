@@ -18,8 +18,12 @@
     "navigation": "Barre latérale et barre du haut",
     "totals": "Vos totaux",
     "version": "Version et mises à jour",
-    "libraryFolders": "Dossiers des bibliothèques",
+    "libraryFolders": "Dossiers de médias",
     "metadataEditor": "Modifier et identifier les titres",
     "accounts": "Comptes et rôles"
+  },
+  "words": {
+    "library": "bibliothèque, bibliothèques, mes bibliothèques",
+    "importApps": "importer, migrer, changer, surlignages, notes, collections, vu, à regarder, historique"
   }
 }

@@ -207,7 +207,7 @@
     "titles": "作品数",
     "people": "用户数",
     "lastPlayed": "最后播放",
-    "notInLibrary": "已不在媒体库中",
+    "notInLibrary": "已不在服务器上",
     "empty": "这段时间没有匹配的内容。",
     "showing": "{from}–{to}，共 {total}"
   },

@@ -68,7 +68,7 @@ router.get('/me', handle(async (req, res) => {
 
   const db = await getDb();
   const logins = await db.all(
-    `SELECT 'login' as type, id, success, ip_address, created_at
+    `SELECT 'login' as type, id, success, reason, ip_address, created_at
        FROM login_history WHERE user_id = ? ORDER BY created_at DESC LIMIT ?`,
     [userId, limit]
   );
@@ -95,7 +95,7 @@ router.get('/admin', requireAdmin, handle(async (req, res) => {
 
   const loginParams = userId ? [userId, limit] : [limit];
   const logins = await db.all(
-    `SELECT 'login' as type, lh.id, lh.username, lh.success, lh.ip_address, lh.user_agent, lh.created_at
+    `SELECT 'login' as type, lh.id, lh.username, lh.success, lh.reason, lh.ip_address, lh.user_agent, lh.created_at
        FROM login_history lh
        ${userId ? 'WHERE lh.user_id = ?' : ''}
        ORDER BY lh.created_at DESC LIMIT ?`,

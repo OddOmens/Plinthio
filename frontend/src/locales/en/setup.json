@@ -6,12 +6,12 @@
   },
   "steps": {
     "appearance": "Appearance",
-    "admin": "Admin Account",
-    "media": "Media Types",
-    "libraries": "Libraries",
+    "admin": "Admin account",
+    "media": "Media types",
+    "libraries": "Media folders",
     "household": "Household",
     "access": "Access",
-    "review": "Review & Finish"
+    "review": "Review & finish"
   },
   "appearance": {
     "title": "Make it yours",
@@ -26,19 +26,19 @@
   },
   "admin": {
     "title": "Your admin account",
-    "text": "This account manages libraries, settings and who can use the server.",
+    "text": "This account manages media folders, settings and who can use the server.",
     "passwordHint": "At least 8 characters. Longer is better, especially if you'll open Plinthio to the internet.",
     "confirmPassword": "Confirm password"
   },
   "media": {
     "title": "What will you keep here?",
-    "text": "These show on your shelf. Everyone picks their own later, too.",
+    "text": "These show on Home. Everyone picks their own later, too.",
     "types": {
       "audiobook": { "title": "Audiobooks", "desc": "Chapters, bookmarks and resume." },
-      "manga": { "title": "Manga & Comics", "desc": "Page-by-page reader, single or double page." },
+      "manga": { "title": "Manga & comics", "desc": "Page-by-page reader, single or double page." },
       "book": { "title": "Books", "desc": "EPUB and PDF reader with progress." },
       "movie": { "title": "Movies", "desc": "Films with resume, collections and extras." },
-      "show": { "title": "TV Shows", "desc": "Seasons and episodes, up next." },
+      "show": { "title": "TV shows", "desc": "Seasons and episodes, up next." },
       "anime": { "title": "Anime", "desc": "Series sorted by season and episode." }
     }
   },
@@ -49,16 +49,16 @@
     "empty": "No folders yet.",
     "dockerHint": "In Docker, your media is under {path}.",
     "appHint": "Pick any folder on this computer, for example {path}.",
-    "addNow": "+ Add a library folder now",
-    "name": "Library name",
+    "addNow": "+ Add a media folder now",
+    "name": "Name",
     "namePlaceholder": "e.g. My Audiobooks",
     "type": "Type",
     "path": "Folder path (on the host or in the container)",
     "types": {
       "audiobooks": "Audiobooks",
-      "manga": "Manga / Comics",
+      "manga": "Manga / comics",
       "books": "Books & PDFs",
-      "shows": "TV Shows",
+      "shows": "TV shows",
       "movies": "Movies",
       "anime": "Anime"
     }
@@ -118,20 +118,20 @@
     "domain": {
       "title": "After setup: give it a web address",
       "text": "The Caddy add-on gives {url} with a real certificate. It needs a domain and ports 80 and 443 forwarded on your router. Step by step, including how to check your internet connection allows it: {docs}. Until then, nothing changes.",
-      "docs": "Docs → Remote Access & Tailscale"
+      "docs": "Documents → Remote access & Tailscale"
     },
     "require2fa": "Require two-factor away from home",
     "require2faText": "Optional, recommended. Signing in from outside the home network then needs a code from a phone app; at home a password is enough. Anyone without two-factor can still sign in at home and set it up there."
   },
   "review": {
-    "title": "Review & Launch Plinthio",
+    "title": "Review & launch Plinthio",
     "text": "Check everything looks right. You can change any of it later.",
     "rows": {
       "serverName": "Server name",
       "adminUsername": "Admin username",
       "themeAccent": "Theme & accent",
       "media": "Media",
-      "libraries": "Libraries",
+      "libraries": "Media folders",
       "otherAccounts": "Other accounts",
       "parties": "Watch parties",
       "access": "Access"
@@ -149,7 +149,7 @@
     },
     "https": {
       "title": "Secure connection at home",
-      "text": "The installed app and offline downloads need HTTPS. Plinthio is also at {url} with its own certificate, which each device installs once (Docs → PWA Mobile App Setup). Or use Tailscale for a trusted address with nothing to install."
+      "text": "The installed app and offline downloads need HTTPS. Plinthio is also at {url} with its own certificate, which each device installs once (Documents → PWA mobile app setup). Or use Tailscale for a trusted address with nothing to install."
     }
   },
   "finished": {
@@ -159,7 +159,7 @@
     "later": "You can also do this later in Settings → Security."
   },
   "nav": {
-    "complete": "Complete Setup & Launch",
+    "complete": "Complete setup & launch",
     "goToPlinthio": "Go to Plinthio",
     "notNow": "Not now"
   },

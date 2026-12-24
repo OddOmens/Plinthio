@@ -1,0 +1,92 @@
+{
+  "anilist": {
+    "name": "AniList",
+    "desc": "ユーザー名でアニメとマンガのリスト: エピソード、巻、スコア、完了日、カスタムリスト",
+    "intro": "AniList のユーザー名を入力してください。読み込めるのは公開リストだけです:",
+    "steps": {
+      "1": "ユーザー名はプロフィールのアドレスにあります: anilist.co/user/YourName",
+      "2": "リストが非公開の場合は、インポートの間だけ公開にするか、AniList のリスト設定で XML として書き出し、そのファイルを MyAnimeList からインポートしてください。",
+      "3": "カスタムリストはライブラリになり、確定する前に名前を付けられます。"
+    },
+    "hint": "AniList に送られるのはユーザー名だけです。",
+    "warnings": {
+      "chaptersOnly": "{file}: 一部のマンガは話数だけで記録されているため、巻を既読にできませんでした。"
+    }
+  },
+  "myanimelist": {
+    "name": "MyAnimeList",
+    "desc": "アニメとマンガのリスト: 視聴済みエピソード、既読巻、スコア、完了日、視聴予定",
+    "intro": "MyAnimeList で 2 つのリストを書き出し、ここで 2 つのファイルをまとめて選んでください:",
+    "steps": {
+      "1": "myanimelist.net にサインインした状態で myanimelist.net/panel.php?go=export を開きます。",
+      "2": "Anime List を選んで Export My List を押し、Manga List でも同じようにします。ダウンロードされるのは .xml.gz ファイルで、展開する必要はありません。",
+      "3": "Kitsu の場合は、Kitsu の設定でライブラリを MyAnimeList の XML ファイルとして書き出し、そのファイルをここで選びます。"
+    },
+    "hint": "このサーバーが AniList と照合済みの番組は ID で、それ以外はタイトルで見つけます。Season 2 のような後のシーズンは、その番組の該当シーズンに反映されます。",
+    "fileKinds": {
+      "animeList": "アニメリスト",
+      "mangaList": "マンガリスト"
+    },
+    "warnings": {
+      "chaptersOnly": "{file}: 一部のマンガは話数だけで記録されているため、巻を既読にできませんでした。"
+    }
+  },
+  "letterboxd": {
+    "name": "Letterboxd",
+    "desc": "視聴した映画と日付、評価、ウォッチリスト、リスト",
+    "intro": "letterboxd.com でデータをエクスポートし、ここで ZIP を選んでください:",
+    "steps": {
+      "1": "Settings を開き、Data タブで Export your data を選びます。",
+      "2": "ダウンロードされた ZIP を選びます。diary.csv など、中のファイルを単体で選んでもかまいません。"
+    },
+    "hint": "Letterboxd には映画の ID がないため、タイトルと公開年で照合します。リストはそれぞれライブラリになります。",
+    "fileKinds": {
+      "export": "Letterboxd のエクスポート",
+      "diary": "ダイアリー",
+      "ratings": "評価",
+      "watched": "視聴済みの映画",
+      "watchlist": "ウォッチリスト",
+      "list": "リスト"
+    }
+  },
+  "imdb": {
+    "name": "IMDb",
+    "desc": "評価、ウォッチリスト、リスト",
+    "intro": "imdb.com で必要なものをエクスポートし、ここで CSV ファイルをまとめて選んでください:",
+    "steps": {
+      "1": "評価: Your ratings を開き、Export を選びます。",
+      "2": "ウォッチリスト: Watchlist を開き、Export を選びます。",
+      "3": "リスト: リストを開き、Export を選びます。リストはそれぞれライブラリになります。",
+      "4": "IMDb がファイルを用意します。準備ができたら Your exports からダウンロードしてください。"
+    },
+    "hint": "評価した映画は日付なしで視聴済みになります。IMDb はいつ観たかを記録しないためです。評価したシリーズは評価だけが取り込まれます。",
+    "fileKinds": {
+      "ratings": "評価",
+      "watchlist": "ウォッチリスト",
+      "list": "リスト"
+    },
+    "warnings": {
+      "episodes": "{file} には個別のエピソードの評価があります。IMDb はどの番組のものかを示さないため、取り込みません。"
+    }
+  },
+  "trakt": {
+    "name": "Trakt",
+    "desc": "日付つきの全視聴、評価、再開位置、ウォッチリスト、リスト",
+    "intro": "trakt.tv でデータのエクスポートを依頼し、ここで ZIP を選んでください:",
+    "steps": {
+      "1": "Settings を開き、Data からエクスポートを開始します。",
+      "2": "準備ができると Trakt からリンクがメールで届きます。ZIP をダウンロードしてここで選びます。中の JSON ファイルを単体で選んでもかまいません。"
+    },
+    "hint": "映画と番組は TMDB、IMDb、TVDB の ID で照合します。リストはそれぞれライブラリになります。",
+    "fileKinds": {
+      "export": "Trakt のエクスポート",
+      "history": "視聴履歴",
+      "watched": "視聴済み",
+      "ratings": "評価",
+      "playback": "一時停止中",
+      "watchlist": "ウォッチリスト",
+      "list": "リスト",
+      "lists": "リスト名"
+    }
+  }
+}

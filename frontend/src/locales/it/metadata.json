@@ -61,7 +61,7 @@
     "title": "Pulizia dei titoli e abbinamento",
     "description": "Togli i tag di release dai nomi dei file e abbina locandine, trame, cast e date di uscita da TMDB.",
     "filters": {
-      "allLibraries": "Tutte le librerie",
+      "allLibraries": "Tutte le cartelle multimediali",
       "allMediaTypes": "Tutti i tipi",
       "needsCleanup": "Da pulire",
       "searchPlaceholder": "Filtra per titolo o nome del file",
@@ -122,7 +122,7 @@
       "noSynopsis": "Senza trama",
       "noDate": "Senza data",
       "ignored": "Ignorato",
-      "ignoredByLibrary": "Ignorato per tutta la sua libreria (Amministrazione → Metadati → Video di casa)",
+      "ignoredByLibrary": "Ignorato per tutta la sua cartella multimediale (Amministrazione → Metadati → Video di casa)",
       "chosen": "Scelto",
       "chosenHint": "Caricato o scelto a mano: scansioni e abbinamenti mantengono questo poster",
       "locked": {

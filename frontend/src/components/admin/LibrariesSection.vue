@@ -178,7 +178,7 @@ const emit = defineEmits(['changed']);
 const dialog = useDialogStore();
 const navStore = useNavStore();
 
-// The side bar lists the libraries with their counts.
+// The side bar's media type counts change with them.
 function changed() {
   emit('changed');
   navStore.refresh();

@@ -8,27 +8,27 @@ This page starts from what you see instead.
 
 ## First checks
 
-1. **Admin → Health.** It catches unreachable libraries, missing files and conversion
+1. **Admin → Health.** It catches unreachable media folders, missing files and conversion
    failures.
 2. **Admin → Logs**, filtered to errors.
 3. The container's own output: `docker logs plinthio --tail 200`.
 4. `curl http://<server>:8088/api/health` should return `{"status":"healthy",…}` with the
    version. Docker also reports the container as unhealthy if it stops answering.
 
-## Libraries and scanning
+## Media folders and scanning
 
 | Symptom | Cause and fix |
 | --- | --- |
-| A library shows nothing after adding it | Scanning takes a while on a big library, so watch Admin → Logs. Check the folder is visible inside the container. The path is under `/media`, not your host path. Check the library type matches the files: a Movies library ignores `.cbz` |
-| P200 "Library folder not found" | The folder doesn't exist inside the container. Check the volume mount in `docker-compose.yml` |
+| A media folder shows nothing after adding it | Scanning takes a while on a big folder, so watch Admin → Logs. Check the folder is visible inside the container. The path is under `/media`, not your host path. Check the media folder's type matches the files: a Movies folder ignores `.cbz` |
+| P200 "Media folder not found" | The folder doesn't exist inside the container. Check the volume mount in `docker-compose.yml` |
 | P201 on scan, "folder is empty but the catalog has N items" | The drive or share isn't mounted, so the mount point is an empty folder. Plinthio refuses to treat that as "everything was deleted". Mount it and scan again |
 | P202 "permission denied" | The container user (`PUID`/`PGID`, default 1000) can't read the folder. Fix ownership or permissions on the host, or set `PUID`/`PGID` |
-| New files don't appear | The watcher can miss events on network shares. The periodic scan (every 60 min by default) picks them up, or press Scan. Check automatic scanning is on (Admin → Libraries) |
-| A title vanished | Its file is missing: renamed, moved to another library, or its drive dropped. It's in Admin → Health → Missing files. Put the file back and it returns with progress intact |
+| New files don't appear | The watcher can miss events on network shares. The periodic scan (every 60 min by default) picks them up, or press Scan. Check automatic scanning is on (Admin → Media folders) |
+| A title vanished | Its file is missing: renamed, moved to another media folder, or its drive dropped. It's in Admin → Health → Missing files. Put the file back and it returns with progress intact |
 | Series split in two, or volumes in the wrong series | File names or `ComicInfo.xml` disagree. Admin → Health → Clashing volume numbers helps. Fix the names, or set the series with Edit details on the title page |
 | Episodes in the wrong order, or specials mixed in | Use `S01E02`-style names. Specials are season 0 (`S00E01`) |
-| Trailers on the Movies shelf | Put them in a `Trailers/` folder or name them `-trailer`. See [Libraries → Extras](libraries.md#extras) |
-| Movies not grouped into a collection | Collections need a TMDB key, and at least two films of the collection in the library. Grouping happens when a film's page is first opened or after a scan |
+| Trailers mixed in with your movies | Put them in a `Trailers/` folder or name them `-trailer`. See [Media folders → Extras](libraries.md#extras) |
+| Movies not grouped into a collection | Collections need a TMDB key, and at least two films of the collection on the server. Grouping happens when a film's page is first opened or after a scan |
 
 ## Covers and metadata
 
@@ -48,7 +48,7 @@ This page starts from what you see instead.
 | "Starting playback…" forever | Check Admin → Logs for ffmpeg errors. On a slow CPU, a transcode may not keep up. Pick a lower quality, or enable hardware transcoding |
 | P303 | ffmpeg is missing (bare-metal install). Install ffmpeg |
 | P304 "Conversion failed" | ffmpeg failed on this file. The log has its error. If it mentions VAAPI, QSV or NVENC, set Video Transcoding to software and test again |
-| AV1 (or VP9) video stutters or won't play on an iPhone, iPad, Apple TV or older Mac | The device can't decode it, so the server converts it as it plays. Press **Convert** on the title's page, or queue the library in Admin → Playback, to make a [converted copy](administration.md#converted-copies) so it is converted once instead |
+| AV1 (or VP9) video stutters or won't play on an iPhone, iPad, Apple TV or older Mac | The device can't decode it, so the server converts it as it plays. Press **Convert** on the title's page, or queue its media folder in Admin → Playback, to make a [converted copy](administration.md#converted-copies) so it is converted once instead |
 | A converted copy says "Failed" | The list shows a code and Admin → Logs has ffmpeg's error on the same line. P311: raise the size limit or delete copies. P301: the original is missing. P304: ffmpeg couldn't convert the file even on the CPU, so it may be damaged. Then press **Try the failed ones again** |
 | Conversions sit at "Waiting" or "Paused" | They run one at a time and wait while anyone is watching something the server converts live. They carry on by themselves |
 | "Ready, but the original wasn't replaced" | The media folder is read-only (`:ro` on the Docker volume, or the server's user can't write there), the file is a symlink, or a file with the new name already exists. The copy is still played from the data folder |
@@ -90,7 +90,7 @@ This page starts from what you see instead.
 | Admin → Network says "home" from a phone on mobile data | Plinthio can't see real addresses: Docker Desktop never can, and your own proxy needs `TRUST_PROXY`. See [Away from home](remote-access.md#troubleshooting) |
 | P103 | The account has expired. An admin can extend it |
 | A user can't see a title others can | Their content limit, unrated setting, Kids Mode, or they hid it themselves (Settings → Hidden) |
-| A kids account sees nothing | Nothing is kids-safe yet. Turn on Kids for a library, or add series from their pages |
+| A kids account sees nothing | Nothing is kids-safe yet. Turn on Kids for a media folder, or add series from their pages |
 | Signed out on every device | A password change or "Sign out of all devices", or `jwt.secret` was deleted or changed |
 
 ## Reading apps

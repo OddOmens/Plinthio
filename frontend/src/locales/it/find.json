@@ -18,8 +18,12 @@
     "navigation": "Barra laterale e barra in alto",
     "totals": "I tuoi totali",
     "version": "Versione e aggiornamenti",
-    "libraryFolders": "Cartelle delle librerie",
+    "libraryFolders": "Cartelle multimediali",
     "metadataEditor": "Modifica e abbina i titoli",
     "accounts": "Account e ruoli"
+  },
+  "words": {
+    "library": "libreria, librerie, le mie librerie",
+    "importApps": "importare, trasferire, migrare, evidenziazioni, note, raccolte, visto, da guardare, cronologia"
   }
 }

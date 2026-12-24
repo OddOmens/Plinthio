@@ -26,10 +26,12 @@
       <button
         type="submit"
         :disabled="!query.trim() || searching"
-        class="h-10 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-semibold disabled:opacity-50 transition flex items-center gap-2"
+        class="h-10 px-3 sm:px-4 rounded-xl bg-primary text-primary-foreground text-sm font-semibold disabled:opacity-50 transition flex items-center gap-2 flex-shrink-0"
       >
-        <Loader2 v-if="searching" class="w-4 h-4 animate-spin" />
-        <span>{{ $t('common.search') }}</span>
+        <!-- An arrow on phones leaves the search box room for its whole placeholder. -->
+        <Loader2 v-if="searching" class="w-4 h-4 animate-spin" aria-hidden="true" />
+        <ArrowRight v-else class="w-4 h-4 sm:hidden" aria-hidden="true" />
+        <span class="sr-only sm:not-sr-only">{{ $t('common.search') }}</span>
       </button>
     </form>
 
@@ -56,7 +58,7 @@
 
 <script setup>
 import { ref, watch, computed } from 'vue';
-import { Search, Loader2 } from '@lucide/vue';
+import { Search, Loader2, ArrowRight } from '@lucide/vue';
 import api from '../api/client';
 import { t, te } from '../i18n';
 import MetadataResultCard from './metadata/MetadataResultCard.vue';

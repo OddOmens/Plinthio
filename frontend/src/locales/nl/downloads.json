@@ -20,7 +20,7 @@
   "openItem": "{title} openen",
   "removeItemLabel": "Download van {title} verwijderen",
   "remove": "Download verwijderen",
-  "removeConfirm": "‘{title}’ van dit apparaat verwijderen? Het blijft in je bibliotheek.",
+  "removeConfirm": "‘{title}’ van dit apparaat verwijderen? Het blijft op de server.",
   "empty": {
     "title": "Nog niets gedownload",
     "hint": "Gebruik {action} in het ⋮-menu van een titel, of de downloadknop bij een mangadeel.",

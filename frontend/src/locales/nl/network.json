@@ -40,6 +40,13 @@
     },
     "text": "De server is bereikbaar vanaf internet. Tweestapsverificatie aanzetten voor admins (Instellingen → Beveiliging) wordt sterk aangeraden."
   },
+  "refusedAway": {
+    "title": {
+      "one": "{count} account wordt buitenshuis geweigerd",
+      "other": "{count} accounts worden buitenshuis geweigerd"
+    },
+    "text": "Buitenshuis is tweestapsverificatie verplicht en deze accounts hebben die niet. Van buitenaf horen ze alleen dat de gebruikersnaam of het wachtwoord verkeerd is, dus laat het ze weten: ze kunnen thuis inloggen en het aanzetten via Instellingen → Beveiliging."
+  },
   "settings": {
     "title": "Wie verbinding mag maken",
     "remoteAccess": {
@@ -71,7 +78,7 @@
     "failed": "mislukt"
   },
   "docsHint": "Zo bereik je Plinthio van buitenaf (Tailscale, of een webadres voor gasten), stap voor stap: {link}, of {file} op GitHub.",
-  "docsLink": "Documentatie → Toegang op afstand & Tailscale",
+  "docsLink": "Documentatie → Toegang op afstand en Tailscale",
   "confirm": {
     "title": "Toegang van buitenaf toestaan?",
     "message": "Iedereen met een account (dat buitenshuis mag) kan dan via internet inloggen, zodra de server een webadres heeft. Gebruik sterke wachtwoorden, en overweeg tweestapsverificatie verplicht te maken buitenshuis.",

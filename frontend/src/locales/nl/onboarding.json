@@ -15,8 +15,8 @@
   },
   "interests": {
     "title": "Waarvoor ben je hier?",
-    "text": "We tonen deze op je plank en verbergen de rest. Kies er zoveel als je wilt.",
-    "pickOne": "Kies er minstens één, zodat je plank niet leeg is.",
+    "text": "We tonen deze op Home en verbergen de rest. Kies er zoveel als je wilt.",
+    "pickOne": "Kies er minstens één, zodat Home niet leeg is.",
     "types": {
       "manga": {
         "label": "Manga",
@@ -44,14 +44,23 @@
       }
     }
   },
+  "import": {
+    "title": "Neem je geschiedenis mee",
+    "text": "Optioneel. Kom je van een andere app? Importeer wat je hebt gelezen, beluisterd en bekeken, met beoordelingen en voortgang. Dit kan ook later bij Instellingen → Sync en geschiedenis."
+  },
   "security": {
     "title": "Bescherm je account",
     "text": "Optioneel. Tweestapsverificatie vraagt bij het inloggen om een code van je telefoon, zodat een wachtwoord alleen niet genoeg is. Je kunt het nu aanzetten of later in Instellingen → Beveiliging."
   },
+  "awayTwoFactor": {
+    "title": "Tweestapsverificatie buitenshuis",
+    "text": "Deze server vraagt om tweestapsverificatie als je buitenshuis inlogt, via mobiele data of een ander netwerk. Je account heeft die nog niet, dus tot je het instelt laten de apps en het web je alleen thuis inloggen.",
+    "later": "Je kunt dit ook later doen via Instellingen → Beveiliging, maar alleen thuis."
+  },
   "done": {
     "title": "Je bent er klaar voor",
-    "everything": "Je plank toont alles. Duik erin.",
-    "tuned": "Je plank is afgestemd op {list}. Je kunt altijd meer toevoegen via Instellingen."
+    "everything": "Home toont alles. Duik erin.",
+    "tuned": "Home is afgestemd op {list}. Je kunt altijd meer toevoegen via Instellingen."
   },
   "nav": {
     "startBrowsing": "Begin met bladeren",

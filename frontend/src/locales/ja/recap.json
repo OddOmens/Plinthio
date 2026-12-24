@@ -207,7 +207,7 @@
     "titles": "作品数",
     "people": "ユーザー数",
     "lastPlayed": "最後に再生",
-    "notInLibrary": "ライブラリにありません",
+    "notInLibrary": "もうサーバーにありません",
     "empty": "この期間に一致するものはありません。",
     "showing": "{from}–{to} / {total}"
   },

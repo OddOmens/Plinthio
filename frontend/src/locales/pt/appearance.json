@@ -39,7 +39,7 @@
     },
     "cardStyle": {
       "title": "Estilo dos cartões",
-      "desc": "Quanto cada título mostra nas estantes da sua biblioteca."
+      "desc": "Quanto o card de cada título mostra."
     },
     "pauseScreen": {
       "title": "Tela de pausa",
@@ -63,7 +63,7 @@
     },
     "posterSize": {
       "title": "Tamanho dos pôsteres",
-      "desc": "O tamanho dos pôsteres e das capas nas suas estantes. Compacto mostra mais por fileira."
+      "desc": "O tamanho dos pôsteres e das capas. Compacto mostra mais por fileira."
     },
     "motion": {
       "title": "Movimento",

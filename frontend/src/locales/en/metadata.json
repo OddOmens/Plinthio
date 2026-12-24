@@ -61,7 +61,7 @@
     "title": "Title cleanup and matching",
     "description": "Clean release tags from file names, and match posters, overviews, cast and release dates from TMDB.",
     "filters": {
-      "allLibraries": "All Libraries",
+      "allLibraries": "All media folders",
       "allMediaTypes": "All Media Types",
       "needsCleanup": "Needs Cleanup",
       "searchPlaceholder": "Filter by title or file name",
@@ -122,7 +122,7 @@
       "noSynopsis": "No Synopsis",
       "noDate": "No Date",
       "ignored": "Ignored",
-      "ignoredByLibrary": "Ignored for its whole library (Admin → Metadata → Home videos)",
+      "ignoredByLibrary": "Ignored for its whole media folder (Admin → Metadata → Home videos)",
       "chosen": "Chosen",
       "chosenHint": "Uploaded or picked by hand: scans and matches keep this poster",
       "locked": {

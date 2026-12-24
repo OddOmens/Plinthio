@@ -39,7 +39,7 @@
     },
     "cardStyle": {
       "title": "Stile delle schede",
-      "desc": "Quanto mostra ogni titolo sugli scaffali della tua libreria."
+      "desc": "Quanto mostra la scheda di ogni titolo."
     },
     "pauseScreen": {
       "title": "Schermata di pausa",
@@ -63,7 +63,7 @@
     },
     "posterSize": {
       "title": "Dimensione delle locandine",
-      "desc": "Quanto sono grandi locandine e copertine sui tuoi scaffali. Compatta ne mostra di più per riga."
+      "desc": "Quanto sono grandi locandine e copertine. Compatta ne mostra di più per riga."
     },
     "motion": {
       "title": "Movimento",

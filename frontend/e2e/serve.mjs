@@ -102,6 +102,8 @@ const server = spawn(process.execPath, ['src/index.js'], {
     // The whole run comes from one address, faster than any person; the default 600 a minute
     // would start refusing the last tests.
     API_RATE_LIMIT: '5000',
+    // Both projects sign in dozens of times within 15 minutes; servers keep the default 60.
+    AUTH_RATE_LIMIT: '1000',
     NODE_ENV: 'production'
   }
 });

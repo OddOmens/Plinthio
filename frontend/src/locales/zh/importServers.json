@@ -1,0 +1,78 @@
+{
+  "audiobookshelf": {
+    "name": "Audiobookshelf",
+    "desc": "收听进度、已听完的书、书签、电子书进度、收藏集和播放列表",
+    "serverIntro": "输入你打开 Audiobookshelf 时使用的地址，然后登录。只会导入你自己账户的记录。",
+    "serverSteps": {
+      "1": "API 密钥（Audiobookshelf 2.26 及更高版本）：由管理员打开 Settings → API Keys，为你的用户创建一个密钥并复制。",
+      "2": "在较旧的版本中，管理员可以在 Settings → Users 中你的用户页面上找到你的 API 令牌。",
+      "3": "也可以用你的 Audiobookshelf 用户名和密码登录。"
+    },
+    "filesIntro": "服务器已经不在了？请改为选择它的备份：",
+    "filesSteps": {
+      "1": "在 Audiobookshelf 中打开 Settings → Backups，下载一个备份（.audiobookshelf 文件）。支持 2.3 及以后版本的备份。",
+      "2": "如果备份超过 128 MB，请改为选择服务器 config 文件夹中的 absdatabase.sqlite。",
+      "3": "一个备份包含所有账户，只会导入与你在这里的用户名相同的那个账户。"
+    },
+    "hint": "书籍按 ISBN 查找；两台服务器读取同一文件夹时按文件查找；否则按书名和作者查找。",
+    "urlPlaceholder": "http://192.168.1.10:13378",
+    "fileKinds": {
+      "backup": "备份"
+    },
+    "warnings": {
+      "notFound": "{file} 中有部分进度属于那里已不存在的作品，因此已略过。",
+      "whichAccount": "{file} 包含多个账户，但没有一个与你在这里的用户名相同，因此没有导入任何内容。请改为从服务器导入，并用你自己的账户登录。"
+    }
+  },
+  "kavita": {
+    "name": "Kavita",
+    "desc": "已读和在读的章节、评分、想读、阅读列表和收藏集",
+    "intro": "输入你打开 Kavita 用的地址，以及你自己 Kavita 账户的密钥：",
+    "steps": {
+      "1": "在 Kavita 中打开 User Settings → Manage Auth Keys 并创建一个密钥。0.8.9 之前的版本请改为复制 User Settings → 3rd Party Clients 中的 API 密钥。",
+      "2": "请使用你自己账户的密钥：导入的是这个账户读过的内容。",
+      "3": "你的阅读列表和收藏集会在这里成为媒体库。在预览中为它们命名，或将名称留空以跳过。"
+    },
+    "keyLabel": "认证密钥",
+    "urlPlaceholder": "http://192.168.1.10:5000",
+    "hint": "Kavita 不保存读完日期，因此读到最后一页的章节按最后一次阅读的日期算作读完。",
+    "warnings": {
+      "tooMany": "{file} 的系列超出了一次导入能查询的数量，因此阅读列表或收藏集中的部分内容未包含在内。"
+    }
+  },
+  "komga": {
+    "name": "Komga",
+    "desc": "已读和在读的书（含页数和日期）、阅读列表和收藏集",
+    "intro": "输入你打开 Komga 用的地址，然后输入 API 密钥或你的 Komga 登录信息：",
+    "steps": {
+      "1": "API 密钥（Komga 1.20 或更高版本）：在 Komga 中打开 Account Settings → API Keys，生成一个密钥并复制。Komga 只显示一次。",
+      "2": "或者选择“用户名和密码”，输入你登录 Komga 用的邮箱和密码。",
+      "3": "阅读列表和收藏集会在这里成为媒体库。在预览中为它们命名，或将名称留空以跳过。"
+    },
+    "urlPlaceholder": "http://192.168.1.10:25600",
+    "hint": "需要 Komga 1.19 或更高版本。Komga 没有评分和想读列表，因此没有这些内容可导入。"
+  },
+  "calibre": {
+    "name": "Calibre / Calibre-Web",
+    "desc": "阅读状态、评分、标签、书架、Kobo 进度和标注",
+    "intro": "选择你的 calibre 书库的 metadata.db。如果用的是 Calibre-Web 或 Calibre-Web Automated，还要选择它的 app.db，并和该书库的 metadata.db 一起选择：",
+    "steps": {
+      "1": "metadata.db 位于 calibre 书库的最上层文件夹。在 calibre 中选中一本书并按 O（打开所在文件夹），往上两级就是书库文件夹。请先关闭 calibre，让文件保持最新。",
+      "2": "Calibre-Web 和 Calibre-Web Automated 把 app.db 放在配置文件夹里（使用 Docker 时，就是挂载到 /config 的文件夹）。",
+      "3": "app.db 保存所有 Calibre-Web 账户的阅读记录。只有一个账户有记录时，会导入这个账户的记录。",
+      "4": "标签和书架会在这里变成媒体库。你可以在预览中为它们命名。"
+    },
+    "hint": "Plinthio 读取每个文件的私有副本，用完即删除。calibre 电子书查看器中的标注，如果在书中找到对应文字，会添加到 EPUB 图书上。",
+    "fileKinds": {
+      "library": "calibre 书库",
+      "calibreWeb": "Calibre-Web 账户"
+    },
+    "warnings": {
+      "needsLibrary": "{file} 只用 calibre 的编号指代图书。请把它和 Calibre-Web 使用的书库的 metadata.db 一起重新选择。",
+      "manyLibraries": "已跳过 {file}：两个书库的图书编号方式相同，请只和 Calibre-Web 使用的那一个 metadata.db 一起选择。",
+      "manyAccounts": "{file} 中有多个 Calibre-Web 账户的阅读记录，因此一个都没有导入，只导入了书库本身的内容。",
+      "manyTags": "{file} 的标签超过 30 个，因此没有把标签变成媒体库。",
+      "otherReaders": "{file} 中有多位 calibre 服务器用户的标注，因此只导入了在 calibre 查看器中或未登录时所做的标注。"
+    }
+  }
+}

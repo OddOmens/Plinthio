@@ -1,0 +1,50 @@
+{
+  "emby": {
+    "name": "Emby",
+    "desc": "Gesehene Filme und Folgen mit Datum, Fortsetzungspunkten, Bewertungen und Favoriten",
+    "intro": "Gib die Adresse deines Emby-Servers ein und melde dich an:",
+    "steps": {
+      "1": "Nimm die Adresse, unter der du Emby öffnest, zum Beispiel http://192.168.1.10:8096.",
+      "2": "Melde dich mit deinem eigenen Emby-Benutzernamen und Passwort an. Gelesen wird nur dein eigener Verlauf.",
+      "3": "Admins können stattdessen einen API-Schlüssel nutzen (Settings → Advanced → API Keys) und den Benutzernamen angeben, dessen Verlauf übernommen werden soll."
+    },
+    "hint": "Filme und Serien werden über ihre TMDB-, IMDb- oder TVDB-IDs zugeordnet, beide Server sollten also Metadaten geladen haben.",
+    "keyLabel": "API-Schlüssel",
+    "urlPlaceholder": "http://192.168.1.10:8096",
+    "warnings": {
+      "unnumbered": "{file}: Einige Folgen haben keine Staffel- oder Folgennummer und wurden ausgelassen."
+    }
+  },
+  "jellyfin": {
+    "name": "Jellyfin",
+    "desc": "Gesehene Filme und Folgen mit Datum, Fortsetzungspunkten, Bewertungen und Favoriten",
+    "intro": "Gib die Adresse deines Jellyfin-Servers ein und melde dich an:",
+    "steps": {
+      "1": "Nimm die Adresse, unter der du Jellyfin öffnest, zum Beispiel http://192.168.1.10:8096.",
+      "2": "Melde dich mit deinem eigenen Jellyfin-Benutzernamen und Passwort an. Gelesen wird nur dein eigener Verlauf.",
+      "3": "Admins können stattdessen einen API-Schlüssel nutzen (Dashboard → API Keys) und den Benutzernamen angeben, dessen Verlauf übernommen werden soll."
+    },
+    "hint": "Filme und Serien werden über ihre TMDB-, IMDb- oder TVDB-IDs zugeordnet, beide Server sollten also Metadaten geladen haben.",
+    "keyLabel": "API-Schlüssel",
+    "urlPlaceholder": "http://192.168.1.10:8096",
+    "warnings": {
+      "unnumbered": "{file}: Einige Folgen haben keine Staffel- oder Folgennummer und wurden ausgelassen."
+    }
+  },
+  "plex": {
+    "name": "Plex",
+    "desc": "Gesehene Filme und Folgen mit Datum, Fortsetzungspunkten und Bewertungen",
+    "intro": "Gib die Adresse deines Plex Media Servers und dein X-Plex-Token ein:",
+    "steps": {
+      "1": "Nimm die eigene Adresse des Servers, zum Beispiel http://192.168.1.10:32400.",
+      "2": "Um das Token zu finden, öffne einen beliebigen Film in Plex Web, wähle ⋯ → Get Info → View XML und kopiere, was in der Adressleiste nach X-Plex-Token= steht.",
+      "3": "Ein Token gehört zu einem Konto: Jede Person in einem Plex Home importiert mit ihrem eigenen."
+    },
+    "hint": "Verlauf, der nur auf plex.tv liegt, und die Plex-Watchlist sind nicht auf deinem Server und können nicht gelesen werden.",
+    "keyLabel": "X-Plex-Token",
+    "urlPlaceholder": "http://192.168.1.10:32400",
+    "warnings": {
+      "unnumbered": "{file}: Einige Folgen haben keine Staffel- oder Folgennummer und wurden ausgelassen."
+    }
+  }
+}

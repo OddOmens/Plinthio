@@ -9,6 +9,23 @@ the admin update banner. Add entries under **Unreleased** as you go.
 
 ## [Unreleased]
 
+### Added
+- **Import from other apps.** Settings → Sync & history → **Import from another app** brings your history over from other reading apps and e-readers, reading and comic servers, film and anime trackers, and media servers. Bring finished books, films and episodes with the date of every read or watch, reading progress and resume points, reading time, ratings on any scale (turned into half stars), want-to-read lists and watchlists, highlights with their notes, bookmarks, and collections, shelves and lists as libraries. Each app shows the steps for its export files, or reads its server directly with an address and a key or your sign-in, used for that one import and never kept; trackers can also be read by username. A preview shows what will be added, what's already here and what has no match before anything is saved. Titles match exactly by the ids, ISBNs, file fingerprints or file names the other app keeps, then by title in any script. Highlights are placed at the same passage in your EPUB, so they show in the reader straight away. Importing again adds nothing twice, nothing is removed, and your own ratings and progress that is further along are kept. Your welcome steps offer the import as well, and it can be skipped. See [Importing from other apps](docs/sync-apps.md#importing-from-other-apps).
+- **Servers people may import from** (Admin → Features): servers on your local network can only be imported from by admins, unless they are listed here.
+
+### Changed
+- **Libraries are yours.** Libraries are now the collections each person makes, like "Movies to binge" or "Date night shows": make one with **+** in the side bar or on the Libraries page, choose whether it holds one kind of title or any kind, and rename, delete or show it on Home from its menu. A title's page has **Add to library**. The folders an admin adds are now called **media folders** everywhere, and the side bar's "You" section is gone. See [Libraries](docs/together.md#libraries).
+- **Lists, smart lists and folders are one feature: libraries.** One Libraries page shows them all, with filters for each kind of media and a search. Every library opens in the same view, and one **Add to library** picker (on cards and title pages) replaces the separate list and folder buttons. A library can mix movies, shows and books, keep its own order and hold titles that aren't on the server yet. Existing lists and folders keep their titles and order.
+- **Shelves are now Home.** Settings → Shelves is **Home & browsing**, and its shelf views are **Ways to browse**. Searches and messages that meant the whole server no longer say "library" (the search box just says **Search**), and the setup steps use sentence case.
+
+### Fixed
+- The **My libraries** way to browse on Home left out titles that were only in a library made on the Libraries page, and counted one library too many. Each library's count now matches the cards it shows, so a series counts once.
+- A Kobo can sync a library for reading made on the Libraries page, or a smart library for any media, and the OPDS reading lists feed has every library for reading.
+- A library's count in the side bar includes offloaded titles for every kind of library, as the library's page shows them.
+- A library's menu in the side bar opens below the whole row, and from the keyboard it starts on its first item. Confirmation questions start on Cancel when the action can't be undone, and return to where you were.
+- Library cards with a cover that fails to load show the placeholder instead of a broken image.
+- With **Require two-factor away from home** on, an account without two-factor signing in from outside only heard "Invalid username or password", even with the right password. That answer now says an account may also need two-factor or be limited to the home network (it is still the same for every refused sign-in from outside, so it confirms nothing). The real reason is kept in the sign-in history and shown in Admin → Activity and in your own Settings → Sign-ins & history. Admin → Network lists the accounts two-factor turns away, Admin → Users marks them, and their first-run welcome offers to set two-factor up.
+
 ## [1.17.0] - 2026-12-24
 
 ### Added
@@ -53,7 +70,7 @@ the admin update banner. Add entries under **Unreleased** as you go.
 ## [1.15.0] - 2026-12-21
 
 ### Added
-- **Smart lists.** A list can fill itself from rules: unread fantasy under ten hours, manga added this month, audiobooks narrated by someone you like, books with no audiobook yet. Combine rules on type, progress, author, narrator, series, genre, publisher, language, format, library, your rating, length, pages, release year, when it was added or opened, and other lists; sort, shuffle, cap it, or keep one title per series. It updates by itself. **New smart list** is under the lists on any tab. See [Smart lists](docs/together.md#smart-lists).
+- **Smart lists.** A list can fill itself from rules: unread fantasy under ten hours, manga added this month, audiobooks narrated by someone you like, books with no audiobook yet. Combine rules on type, progress, author, narrator, series, genre, publisher, language, format, library, your rating, length, pages, release year, when it was added or opened, and other lists; sort, shuffle, cap it, or keep one title per series. It updates by itself. **New smart list** is under the lists on any tab. See [Smart libraries](docs/together.md#smart-libraries).
 - **Lists on Home.** **Show on Home** on any list or smart list puts it on your Home page as a row.
 - **Read and listen to the same book.** When the library has both the ebook and the audiobook of a title, Plinthio links them, and **Listen** / **Read the ebook** carries your place from one to the other. Editors can link or unlink editions by hand. See [Reading and listening to the same book](docs/reading-and-listening.md#reading-and-listening-to-the-same-book).
 - **Up Next.** Queue audiobooks and podcast episodes; when one ends the next starts. The queue is in Now Playing and follows your account.
@@ -76,7 +93,7 @@ the admin update banner. Add entries under **Unreleased** as you go.
 ## [1.14.0] - 2026-12-08
 
 ### Added
-- **Hide a whole series, or everything by an author.** If someone else on the server loves a series you don't want to see, open the ⋯ menu on its card (or the buttons on its page) and choose **Hide Series** or **Hide Author**. It works for every kind of media: book, audiobook and manga series and authors, TV shows and their creators, anime and their studios, movie collections and directors. Everything in it disappears from your shelves, search, Continue and reading apps, in every library, Books and Audiobooks alike, and titles added later stay hidden. Only your account changes; **Settings → Hidden** lists what you've hidden and brings it back. To see only some kinds of media, switch whole libraries off on the same page. Apps can sync all of this from `GET /api/hidden`. See [Hiding titles and libraries](docs/accounts-and-access.md#hiding-titles-and-libraries).
+- **Hide a whole series, or everything by an author.** If someone else on the server loves a series you don't want to see, open the ⋯ menu on its card (or the buttons on its page) and choose **Hide Series** or **Hide Author**. It works for every kind of media: book, audiobook and manga series and authors, TV shows and their creators, anime and their studios, movie collections and directors. Everything in it disappears from your shelves, search, Continue and reading apps, in every library, Books and Audiobooks alike, and titles added later stay hidden. Only your account changes; **Settings → Hidden** lists what you've hidden and brings it back. To see only some kinds of media, switch whole libraries off on the same page. Apps can sync all of this from `GET /api/hidden`. See [Hiding titles and libraries](docs/accounts-and-access.md#hiding-titles-and-media-folders).
 
 ## [1.13.0] - 2026-12-06
 

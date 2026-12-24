@@ -3,7 +3,7 @@
     "yourSettings": "Your settings",
     "groups": {
       "server": "Server",
-      "library": "Library",
+      "library": "Media",
       "people": "People",
       "settings": "Server settings",
       "system": "System"
@@ -14,7 +14,7 @@
         "desc": "Version, updates and what's in it"
       },
       "libraries": {
-        "label": "Libraries",
+        "label": "Media folders",
         "desc": "Folders and automatic scanning"
       },
       "health": {
@@ -47,7 +47,7 @@
       },
       "features": {
         "label": "Features",
-        "desc": "Shelf views, ratings, missing films, watch parties, requests and Seerr"
+        "desc": "Ways to browse, ratings, missing films, watch parties, requests and Seerr"
       },
       "playback": {
         "label": "Playback",
@@ -88,7 +88,7 @@
       "accent": "The highlight colour on buttons, badges and the current tab.",
       "pageWidth": "How wide pages get on a big screen.",
       "pauseScreen": "What appears after a couple of seconds paused; it fades when someone moves the mouse or touches the screen. Cast, crew and facts come from TMDB when a key is set.",
-      "cardStyle": "How much each title shows on the library shelves."
+      "cardStyle": "How much each title's card shows."
     },
     "branding": {
       "title": "Name and sign-in notice",
@@ -110,7 +110,7 @@
   },
   "backups": {
     "title": "Backups",
-    "description": "Snapshots of the database: accounts, everyone's progress, bookmarks, highlights and notes, ratings, lists, libraries and metadata. Not your media files. A snapshot is also taken before every upgrade, and the newest five of those are always kept.",
+    "description": "Snapshots of the database: accounts, everyone's progress, bookmarks, highlights and notes, ratings, libraries, media folders and metadata. Not your media files. A snapshot is also taken before every upgrade, and the newest five of those are always kept.",
     "automatic": "Automatic backups",
     "schedule": {
       "label": "Back up on a schedule",
@@ -138,7 +138,7 @@
       "writableFree": "The server can write there · {free} free.",
       "sameDisk": "It's on the same disk as the server's data, so it guards against mistakes but not a failed disk. A folder on another drive is better.",
       "otherDisk": "It's on a different disk from the server's data.",
-      "hint": "A folder as the server sees it. In Docker: anywhere under {media} that isn't read-only, or another drive mounted at {backups} (Docs → Backups & Data Safety).",
+      "hint": "A folder as the server sees it. In Docker: anywhere under {media} that isn't read-only, or another drive mounted at {backups} (Documents → Backups & data safety).",
       "keepThere": "Keep there",
       "copyFiles": "Also copy profile pictures, covers and HTTPS certificates",
       "copyServerKey": "Also copy the sign-in key",
@@ -174,8 +174,8 @@
     "title": "Features",
     "description": "What's switched on for everyone on this server. Changes save as you make them.",
     "shelfViews": {
-      "title": "Shelf views",
-      "desc": "Alphabetical and Creator are always there. Turning a folder view off hides it for everyone."
+      "title": "Ways to browse",
+      "desc": "Alphabetical and Creator are always there. Turning one of the others off hides it for everyone."
     },
     "folderModes": {
       "diskFolder": {
@@ -183,8 +183,8 @@
         "desc": "Browse by the folders on the server."
       },
       "customFolder": {
-        "label": "Custom folders",
-        "desc": "People's own in-app folders, with an Unorganized catch-all."
+        "label": "My libraries",
+        "desc": "Each person's own libraries, with a catch-all for titles in none of them."
       }
     },
     "ratings": {
@@ -207,7 +207,7 @@
       "title": "Movies and watching together",
       "missingFilms": {
         "label": "Show missing films in collections",
-        "desc": "A collection like Shrek or Star Wars also lists the films you don't have, greyed out with a Request button. They never appear on the Movies shelf. Needs a TMDB key."
+        "desc": "A collection like Shrek or Star Wars also lists the films you don't have, greyed out with a Request button. They never appear when browsing Movies. Needs a TMDB key."
       },
       "watchParties": {
         "label": "Watch parties",
@@ -257,18 +257,24 @@
           "label": "Everyone",
           "desc": "Every request is approved as it's made. Accounts with Kids Mode or an age rating limit still wait."
         },
-        "hint": "An approved movie or show goes on to Seerr when that is switched on below. A request is marked as added by itself once a library scan finds the title."
+        "hint": "An approved movie or show goes on to Seerr when that is switched on below. A request is marked as added by itself once a scan finds the title."
       }
+    },
+    "importServers": {
+      "title": "Servers people may import from",
+      "desc": "Anyone can import from servers on the internet. Servers on your local network, and this machine, are for admins, unless they're listed here.",
+      "label": "Server names or addresses",
+      "hint": "One per line, such as jellyfin.lan or 192.168.1.20. Everyone on this server can then import from them with their own key or sign-in."
     }
   },
   "kids": {
     "title": "Kids Mode",
     "description": "Kids accounts see only what's switched on here. Make an account a kids account in Users.",
     "libraries": {
-      "title": "Whole libraries",
-      "desc": "Everything in these libraries, now and later."
+      "title": "Whole media folders",
+      "desc": "Everything in these folders, now and later."
     },
-    "noLibraries": "No libraries yet.",
+    "noLibraries": "No media folders yet.",
     "items": {
       "one": "{number} item",
       "other": "{number} items"
@@ -285,10 +291,10 @@
     "couldNotRemove": "Could not remove it from Kids Mode"
   },
   "libraries": {
-    "title": "Libraries",
+    "title": "Media folders",
     "description": "The folders Plinthio reads your media from. It never changes your files.",
-    "add": "Add library",
-    "empty": "No libraries yet. Add one to point Plinthio at a folder of media.",
+    "add": "Add media folder",
+    "empty": "No media folders yet. Add one to point Plinthio at the folder your media is in.",
     "kids": "Kids",
     "items": {
       "one": "{number} item",
@@ -297,7 +303,7 @@
     "scanning": "Scanning…",
     "scan": "Scan",
     "deleteAria": "Delete {name}",
-    "deleteLibrary": "Delete library",
+    "deleteLibrary": "Delete media folder",
     "types": {
       "movies": "Movies",
       "shows": "TV shows",
@@ -309,7 +315,7 @@
     },
     "autoScan": {
       "title": "Automatic scanning",
-      "desc": "Picks up media added to your library folders without anyone pressing Scan.",
+      "desc": "Picks up media added to your media folders without anyone pressing Scan.",
       "scheduled": {
         "label": "Re-scan on a schedule",
         "desc": "The dependable one: works on network shares and mounts that report no changes."
@@ -337,12 +343,12 @@
         "label": "Watch folders for changes",
         "desc": "Scans about 30 seconds after a file appears, where the filesystem reports it. Works with or without the schedule."
       },
-      "manual": "Automatic scanning is off. New media won't show up until an admin presses Scan on a library.",
+      "manual": "Automatic scanning is off. New media won't show up until an admin presses Scan on a media folder.",
       "noSchedule": "Without a schedule, changes on network shares or mounts that send no file events won't be noticed until you press Scan.",
       "noTimes": "No times set, so the schedule never runs. Add a time, or switch to regular intervals."
     },
     "addDialog": {
-      "title": "Add a library",
+      "title": "Add a media folder",
       "folder": "Folder",
       "browse": "Browse",
       "folderHint": "As the server sees it. In Docker, your media is mounted at {path}.",
@@ -351,7 +357,7 @@
       "whatsInIt": "What's in it",
       "adding": "Adding…",
       "addAndScan": "Add and scan",
-      "pickerTitle": "Choose the library folder",
+      "pickerTitle": "Choose the media folder",
       "folderHintApp": "Any folder on this computer, for example {path}."
     },
     "scanResult": {
@@ -365,8 +371,8 @@
     },
     "scanFailed": "Scan failed",
     "deleteMessage": "Delete \"{name}\"? Your files aren't touched, and progress and bookmarks come back if you add the same folder again. Its titles, covers and details are removed until it's scanned again.",
-    "couldNotDelete": "Could not delete that library",
-    "couldNotAdd": "Could not add that library"
+    "couldNotDelete": "Could not delete that media folder",
+    "couldNotAdd": "Could not add that media folder"
   },
   "liveTv": {
     "title": "Live TV",
@@ -852,7 +858,7 @@
     },
     "homeVideos": {
       "title": "Home videos",
-      "description": "Libraries with nothing to find online, like home videos or recordings. Their missing posters and details aren't flagged here or in Health."
+      "description": "Media folders with nothing to find online, like home videos or recordings. Their missing posters and details aren't flagged here or in Health."
     }
   },
   "overview": {
@@ -928,7 +934,7 @@
     },
     "copies": {
       "title": "Converted copies",
-      "desc": "Some video doesn't play everywhere: most Apple devices can't decode AV1, VP9 or VP8, and older formats such as MPEG-2, Xvid, WMV and 10-bit H.264 play almost nowhere, so the server converts them every time they're played. A copy is that conversion done once, in the background, and played instead. Copies are kept in Plinthio's data folder, not in your library, so each title still appears once.",
+      "desc": "Some video doesn't play everywhere: most Apple devices can't decode AV1, VP9 or VP8, and older formats such as MPEG-2, Xvid, WMV and 10-bit H.264 play almost nowhere, so the server converts them every time they're played. A copy is that conversion done once, in the background, and played instead. Copies are kept in Plinthio's data folder, not in your media folders, so each title still appears once.",
       "limit": "Size limit (GB)",
       "limitHint": "No new copies are made once they add up to this much. Using {used} now.",
       "quality": "Quality",
@@ -941,14 +947,14 @@
       "allowUsers": "Let everyone ask for a copy",
       "allowUsersDesc": "From the player in the apps. When off, only admins can.",
       "autoConvert": "Convert new videos automatically",
-      "autoConvertDesc": "After each library scan, new videos that need a copy join the queue by themselves. Videos already in the library are left alone: use \"Convert a library\" for those.",
+      "autoConvertDesc": "After each scan, new videos that need a copy join the queue by themselves. Videos already on the server are left alone: use \"Convert a media folder\" for those.",
       "replace": "Replace the original with its copy",
-      "replaceDesc": "When a copy is finished it takes the original's place in your library, and the original file is deleted. The title keeps its progress and artwork. The media folder must be writable.",
+      "replaceDesc": "When a copy is finished it takes the original's place in its media folder, and the original file is deleted. The title keeps its progress and artwork. The media folder must be writable.",
       "replaceConfirmTitle": "Delete originals once converted?",
       "replaceConfirmMessage": "Every finished copy, including any already made, will replace its original file, and the original is deleted for good. A copy is slightly lower in quality, and an H.264 copy is usually larger than an AV1 original. This can't be undone.",
       "replaceConfirm": "Delete originals",
-      "convertLabel": "Convert a library",
-      "allLibraries": "All video libraries",
+      "convertLabel": "Convert a media folder",
+      "allLibraries": "All video folders",
       "convert": "Find and convert",
       "searching": "Checking {done} of {total}…",
       "convertHint": "Queues every video that needs converting: AV1, VP9, VP8, 10-bit H.264 and older formats. They're converted one at a time, and wait while someone is watching something the server has to convert.",
@@ -1031,7 +1037,7 @@
       },
       "admin": {
         "label": "Admin",
-        "desc": "Everything, including libraries, users and this page."
+        "desc": "Everything, including media folders, users and this page."
       }
     },
     "durations": {
@@ -1113,6 +1119,8 @@
       "twoFactorTitle": "Signs in with a code from an authenticator app too",
       "homeOnly": "Home only",
       "homeOnlyTitle": "Can only use Plinthio from the home network",
+      "refusedAway": "Refused away from home",
+      "refusedAwayTitle": "Two-factor is required away from home and this account has none, so for now it can only sign in at home",
       "kids": "Kids",
       "unratedHidden": "Unrated titles are hidden too",
       "unratedAllowed": "Unrated titles are allowed"
@@ -1125,18 +1133,18 @@
     "resetMessage": "{name} will be signed out everywhere, can then sign in with just their password, and can set two-factor up again in Settings → Security.",
     "couldNotReset": "Could not reset two-factor",
     "deleteTitle": "Delete user",
-    "deleteMessage": "Delete {name}? Their progress, bookmarks, highlights, lists and ratings go with them.",
+    "deleteMessage": "Delete {name}? Their progress, bookmarks, highlights, libraries and ratings go with them.",
     "deleteUser": "Delete user",
     "couldNotDelete": "Could not delete that user"
   },
   "health": {
     "title": "Health",
-    "description": "What needs attention across your libraries.",
+    "description": "What needs attention across your media folders.",
     "checked": "Checked {time}.",
     "checking": "Checking…",
     "runCheck": "Run check",
     "tiles": {
-      "libraries": "Unreachable libraries",
+      "libraries": "Unreachable folders",
       "missing": "Missing files",
       "duplicates": "Duplicates",
       "clashes": "Volume clashes",
@@ -1144,7 +1152,7 @@
       "transcode": "Encode failures"
     },
     "allClear": "Everything looks healthy.",
-    "libraries": "Libraries",
+    "libraries": "Media folders",
     "itemsTotal": {
       "one": "{number} item total",
       "other": "{number} items total"
@@ -1157,7 +1165,7 @@
     "neverScanned": "Never scanned",
     "unreachable": "Folder not reachable — check the drive is mounted and the Docker volume is mapped. Items stay in the catalog until it's back.",
     "rescan": "Rescan",
-    "noLibraries": "No libraries yet.",
+    "noLibraries": "No media folders yet.",
     "missing": {
       "title": "Missing files",
       "hint": "Gone from disk. Deleted them on purpose to free space? Keep them as history: they stay on their title page, greyed, with everyone's progress. Otherwise they're kept hidden for now (a drive can be briefly unavailable) and come back on their own if the files return; remove them for good once you're sure.",
@@ -1168,12 +1176,12 @@
     "keepAsHistory": "Keep as history",
     "offloaded": {
       "title": "Offloaded (kept as history)",
-      "hint": "Removed to free space and kept as history: hidden from shelves and search, shown greyed on their title page with everyone's progress. If the files come back, they're restored by themselves.",
+      "hint": "Removed to free space and kept as history: hidden from browsing and search, shown greyed on their title page with everyone's progress. If the files come back, they're restored by themselves.",
       "undo": "Undo"
     },
     "duplicates": {
       "title": "Likely duplicates",
-      "hint": "Same title and exact same file size — usually the same file in two folders or libraries.",
+      "hint": "Same title and exact same file size — usually the same file in two folders.",
       "copies": {
         "one": "{count} copy",
         "other": "{count} copies"
