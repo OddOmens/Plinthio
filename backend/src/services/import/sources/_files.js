@@ -4,6 +4,7 @@
 
 import fs from 'fs';
 import path from 'path';
+import { pathToFileURL } from 'url';
 import zlib from 'zlib';
 import sax from 'sax';
 import AdmZip from 'adm-zip';
@@ -198,7 +199,7 @@ export async function withSqlite(buffer, fn, { file = null, timeoutMs = QUERY_MS
     const target = path.join(dir, 'upload.sqlite');
     fs.writeFileSync(target, buffer, { mode: 0o600 });
     try {
-      db = await open({ filename: `file:${encodeURI(target)}?immutable=1`, driver: sqlite3.Database, mode: sqlite3.OPEN_READONLY | sqlite3.OPEN_URI });
+      db = await open({ filename: `${pathToFileURL(target).href}?immutable=1`, driver: sqlite3.Database, mode: sqlite3.OPEN_READONLY | sqlite3.OPEN_URI });
       await db.exec('PRAGMA query_only = ON; PRAGMA trusted_schema = OFF;');
     } catch {
       throw fileError('P511', file);
