@@ -10,13 +10,13 @@
   "accent": {
     "title": "Wähle eine Akzentfarbe",
     "text": "Buttons, Hervorhebungen und Fortschrittsbalken nutzen sie.",
-    "admin": "Als Admin legst du sie für den ganzen Server fest. Wenn du es erlaubst, kann jede Person in den Einstellungen ihre eigene wählen (Verwaltung → Wiedergabe).",
+    "admin": "Als Admin legst du sie für den ganzen Server fest. Wenn du es erlaubst, kann jede Person in den Einstellungen ihre eigene wählen (Verwaltung → Darstellung).",
     "personal": "Sie gilt nur für dich; ändere sie jederzeit in den Einstellungen."
   },
   "interests": {
     "title": "Wofür bist du hier?",
-    "text": "Wir zeigen diese in deinem Regal und blenden den Rest aus. Wähle so viele, wie du möchtest.",
-    "pickOne": "Wähle mindestens eins, damit dein Regal nicht leer ist.",
+    "text": "Wir zeigen diese auf deiner Startseite und blenden den Rest aus. Wähle so viele, wie du möchtest.",
+    "pickOne": "Wähle mindestens eins, damit deine Startseite nicht leer ist.",
     "types": {
       "manga": { "label": "Manga", "hint": "Comics & Graphic Novels" },
       "book": { "label": "Bücher", "hint": "EPUB & PDF lesen" },
@@ -26,17 +26,26 @@
       "anime": { "label": "Anime", "hint": "Mit Untertiteln & synchronisiert" }
     }
   },
+  "import": {
+    "title": "Bring deinen Verlauf mit",
+    "text": "Optional. Kommst du von einer anderen App? Importiere, was du gelesen, gehört und geschaut hast, mit Bewertungen und Fortschritt. Das geht auch später unter Einstellungen → Sync & Verlauf."
+  },
   "security": {
     "title": "Schütze dein Konto",
     "text": "Optional. Die Zwei-Faktor-Anmeldung fragt beim Anmelden nach einem Code von deinem Handy, sodass ein Passwort allein nicht reicht. Du kannst sie jetzt oder später unter Einstellungen → Sicherheit einschalten."
   },
+  "awayTwoFactor": {
+    "title": "Zwei-Faktor für unterwegs",
+    "text": "Dieser Server verlangt Zwei-Faktor, wenn du dich unterwegs anmeldest, über mobile Daten oder ein anderes Netz. Dein Konto hat sie noch nicht, daher melden dich die Apps und das Web bis dahin nur zu Hause an.",
+    "later": "Du kannst das auch später unter Einstellungen → Sicherheit erledigen, aber nur von zu Hause aus."
+  },
   "done": {
     "title": "Alles bereit",
-    "everything": "Dein Regal zeigt alles. Viel Spaß!",
-    "tuned": "Dein Regal zeigt jetzt {list}. Du kannst jederzeit in den Einstellungen mehr hinzufügen."
+    "everything": "Deine Startseite zeigt alles. Viel Spaß!",
+    "tuned": "Deine Startseite zeigt jetzt {list}. Du kannst jederzeit in den Einstellungen mehr hinzufügen."
   },
   "nav": {
     "startBrowsing": "Loslegen",
-    "notNow": "Nicht jetzt"
+    "notNow": "Später"
   }
 }

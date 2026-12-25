@@ -1,17 +1,16 @@
 {
-  "lists": "Listas",
+  "lists": "Bibliotecas",
   "liveTv": "TV ao vivo",
-  "searchLibrary": "Pesquisar na biblioteca...",
-  "searchEverything": "Pesquisar títulos, autores, séries...",
+  "searchLibrary": "Pesquisar",
+  "searchEverything": "Pesquisar títulos, autores, séries",
   "clearSearch": "Limpar pesquisa",
   "openMenu": "Abrir menu",
   "closeMenu": "Fechar menu",
-  "backToShelves": "Voltar às estantes",
+  "backToShelves": "Voltar ao Início",
   "account": {
     "menuTitle": "Menu da conta ({name})",
     "menuLabel": "Menu da conta de {name}",
     "someone": "usuário",
-    "avatar": "Avatar",
     "expires": "A conta expira em: {date}",
     "expired": "Expirada",
     "hoursLeft": "{count}h restantes",
@@ -27,8 +26,8 @@
     "requests": "Pedidos",
     "docs": "Documentação",
     "reportProblem": "Relatar um problema",
-    "lightMode": "Modo claro",
-    "darkMode": "Modo escuro",
+    "theme": "Tema",
+    "system": "Sistema",
     "logOut": "Sair"
   },
   "update": {
@@ -39,6 +38,7 @@
     "dismissLabel": "Dispensar o aviso de atualização {version}",
     "dismissTitle": "Dispensar até a próxima versão",
     "where": "Na máquina que roda o Plinthio, na pasta com o seu {file}:",
-    "backup": "Seu banco de dados é copiado para {folder} automaticamente antes de a nova versão iniciar."
+    "backup": "Seu banco de dados é copiado para {folder} automaticamente antes de a nova versão iniciar.",
+    "appHow": "Baixe o novo Plinthio Server na página da versão e instale-o por cima deste. Suas contas, seu progresso e suas configurações são mantidos."
   }
 }

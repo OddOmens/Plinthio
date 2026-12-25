@@ -1,6 +1,6 @@
 {
   "name": "plinthio-backend",
-  "version": "1.14.0",
+  "version": "1.18.0",
   "type": "module",
   "description": "Plinthio API and streaming server",
   "main": "src/index.js",
@@ -10,7 +10,7 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "nodemon src/index.js",
-    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "test": "node --test --test-concurrency=1 --import ./test/support/platform.js test/*.test.js",
     "docs:errors": "node scripts/gen-error-docs.js"
   },
   "dependencies": {
@@ -20,15 +20,15 @@
     "cors": "^2.8.5",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "express-rate-limit": "^8.7.5",
-    "helmet": "^8.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
     "jsonwebtoken": "^9.0.2",
     "mime-types": "^3.0.2",
     "morgan": "^1.10.0",
     "multer": "^2.5.0",
-    "music-metadata": "^13.0.5",
+    "music-metadata": "^13.6.1",
     "node-unrar-js": "^2.0.2",
-    "sax": "^1.6.1",
+    "sax": "^1.8.1",
     "sharp": "^0.35.6",
     "sqlite": "^5.1.1",
     "sqlite3": "^6.0.1"

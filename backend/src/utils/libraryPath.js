@@ -12,6 +12,13 @@ const EXTRA_ROOTS = (process.env.SYMLINK_ALLOWED_ROOTS || '')
   .map((p) => p.trim())
   .filter((p) => p && path.isAbsolute(p));
 
+// On Windows and macOS the native call returns the name as it is on disk (letter case, drive
+// letter, 8.3 short names expanded), so a root and a file inside it always share a prefix even
+// when a library was typed as "d:\media" or "/users/me/Movies". Linux keeps the JS version.
+const realpath = process.platform === 'win32' || process.platform === 'darwin'
+  ? fs.realpathSync.native
+  : fs.realpathSync;
+
 // Roots are cached for a few seconds. A miss forces one re-read (at most once a second)
 // before refusing, so a just-added library works straight away.
 const ROOTS_TTL_MS = 5000;
@@ -25,7 +32,7 @@ async function loadRoots() {
   for (const dir of [...libraries.map((l) => l.path), ...EXTRA_ROOTS]) {
     if (!dir) continue;
     try {
-      roots.add(fs.realpathSync(dir));
+      roots.add(realpath(dir));
     } catch (e) {
       // A library whose folder is gone (unmounted drive) has nothing under it to serve.
     }
@@ -60,7 +67,7 @@ export function warnOutsideLibrary(filePath, realPath, category = 'media') {
 export function realPathInRoots(filePath, roots, category = 'media') {
   let realPath;
   try {
-    realPath = fs.realpathSync(filePath);
+    realPath = realpath(filePath);
   } catch (e) {
     return null;
   }
@@ -80,7 +87,7 @@ export async function resolveLibraryFile(filePath) {
   if (!filePath) return { ok: false, reason: 'missing' };
   let realPath;
   try {
-    realPath = fs.realpathSync(filePath);
+    realPath = realpath(filePath);
   } catch (err) {
     if (err.code === 'ENOENT' || err.code === 'ENOTDIR') return { ok: false, reason: 'missing' };
     throw err;
@@ -101,6 +108,6 @@ export async function requireLibraryFile(req, res, filePath) {
   const result = await resolveLibraryFile(filePath);
   if (result.ok) return result.realPath;
   if (result.reason === 'missing') sendError(req, res, 'P301');
-  else sendError(req, res, 'P003', { message: 'Access denied: this file is not inside a library folder' });
+  else sendError(req, res, 'P003', { message: 'Access denied: this file is not inside a media folder' });
   return null;
 }

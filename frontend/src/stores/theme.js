@@ -6,7 +6,9 @@ import { defineStore } from 'pinia';
 // Text size scales the root font size, and with it everything sized in rem: text, spacing
 // and controls together, like the browser's own zoom. The build emits pixel text sizes in
 // rem (postcss.config.js) so they follow too.
-export const TEXT_SIZES = { small: 87.5, default: 100, large: 112.5, xlarge: 125 };
+// Steps of one pixel of body text each way (16px root: 15, 16, 17, 18), so each size is a
+// nudge rather than a jump; browser zoom is there for anyone who needs more.
+export const TEXT_SIZES = { small: 93.75, default: 100, large: 106.25, xlarge: 112.5 };
 // 'system' follows the device's light or dark setting as it changes.
 export const THEME_MODES = ['system', 'light', 'dark'];
 // How many posters sit in a row (assets/main.css: --poster-cols).
@@ -19,23 +21,55 @@ const FONT_FILES = {
   dyslexic: () => Promise.all([import('@fontsource/opendyslexic/400.css'), import('@fontsource/opendyslexic/700.css')])
 };
 
+// The tint of the page, cards and menus, the same six as the iOS app, each with a light and a
+// dark version (assets/main.css [data-surface]). Midnight is the default.
+export const SURFACES = ['midnight', 'graphite', 'black', 'ocean', 'dusk', 'mocha'];
+
 const KEYS = {
   mode: 'plinthio_theme',
+  surface: 'plinthio_surface',
   textSize: 'plinthio_text_size',
   posterSize: 'plinthio_poster_size',
   font: 'plinthio_font',
   reduceMotion: 'plinthio_reduce_motion'
 };
 
+// Storage can be switched off or full (private browsing); the look then just isn't remembered.
+function read(key) {
+  try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+
 function stored(key, allowed, fallback) {
-  const value = localStorage.getItem(key);
+  const value = read(key);
   return allowed.includes(value) ? value : fallback;
 }
 
 // Kept as its default by removing the entry, so a later change of default reaches the device.
 function store(key, value, fallback) {
-  if (value === fallback) localStorage.removeItem(key);
-  else localStorage.setItem(key, value);
+  try {
+    if (value === fallback) localStorage.removeItem(key);
+    else localStorage.setItem(key, value);
+  } catch (e) { /* storage unavailable */ }
+}
+
+// "H S% L%" (the format of the colour tokens) as #rrggbb.
+function hslToHex(triple) {
+  const [h, s, l] = triple.trim().split(/\s+/).map((part) => parseFloat(part));
+  if ([h, s, l].some(Number.isNaN)) return null;
+  const a = (s / 100) * Math.min(l / 100, 1 - l / 100);
+  const channel = (n) => {
+    const k = (n + h / 30) % 12;
+    const value = l / 100 - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+    return Math.round(value * 255).toString(16).padStart(2, '0');
+  };
+  return `#${channel(0)}${channel(8)}${channel(4)}`;
+}
+
+// The browser's own bar (and an installed app's title bar) takes the page's background.
+function syncThemeColor() {
+  const color = hslToHex(getComputedStyle(document.documentElement).getPropertyValue('--background'));
+  if (!color) return;
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.setAttribute('content', color));
 }
 
 const systemDark = () => window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? true;
@@ -50,16 +84,18 @@ export const useThemeStore = defineStore('theme', {
     return {
       mode,
       isDark: mode === 'system' ? systemDark() : mode === 'dark',
+      surface: stored(KEYS.surface, SURFACES, 'midnight'),
       textSize: stored(KEYS.textSize, Object.keys(TEXT_SIZES), 'default'),
       posterSize: stored(KEYS.posterSize, POSTER_SIZES, 'default'),
       font: stored(KEYS.font, FONTS, 'default'),
       // Off follows the device's own "reduce motion" setting; on reduces it here regardless.
-      reduceMotion: localStorage.getItem(KEYS.reduceMotion) === '1'
+      reduceMotion: read(KEYS.reduceMotion) === '1'
     };
   },
 
   actions: {
     initTheme() {
+      this.applySurface();
       this.applyTheme();
       this.applyTextSize();
       this.applyPosterSize();
@@ -77,14 +113,23 @@ export const useThemeStore = defineStore('theme', {
       this.applyTheme();
     },
 
-    // The menu's quick switch: the opposite of what is showing, whatever the device says.
-    toggleTheme() {
-      this.setMode(this.isDark ? 'light' : 'dark');
-    },
-
     applyTheme() {
       this.isDark = this.mode === 'system' ? systemDark() : this.mode === 'dark';
       document.documentElement.classList.toggle('dark', this.isDark);
+      syncThemeColor();
+    },
+
+    setSurface(surface) {
+      this.surface = SURFACES.includes(surface) ? surface : 'midnight';
+      store(KEYS.surface, this.surface, 'midnight');
+      this.applySurface();
+    },
+
+    applySurface() {
+      const root = document.documentElement;
+      if (this.surface === 'midnight') root.removeAttribute('data-surface');
+      else root.setAttribute('data-surface', this.surface);
+      syncThemeColor();
     },
 
     setTextSize(size) {

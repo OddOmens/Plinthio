@@ -3,9 +3,7 @@
        with the provider first), and where to get one. Strings live under `i18nKey`. -->
   <SettingsCard :title="$t(`${i18nKey}.title`)" :description="$t(`${i18nKey}.description`)">
     <template #actions>
-      <span :class="['text-[11px] font-mono uppercase tracking-wide px-2 py-0.5 rounded-full border', source ? 'text-emerald-600 dark:text-emerald-400 border-emerald-500/30 bg-emerald-500/10' : 'text-muted-foreground border-border bg-muted/40']">
-        {{ $t(`${i18nKey}.sources.${source || 'notSet'}`) }}
-      </span>
+      <StatusPill :on="!!source">{{ $t(`${i18nKey}.sources.${source || 'notSet'}`) }}</StatusPill>
     </template>
     <form @submit.prevent="put(keyInput.trim())" class="flex flex-col sm:flex-row gap-2">
       <label :for="inputId" class="sr-only">{{ $t(`${i18nKey}.keyLabel`) }}</label>
@@ -35,6 +33,7 @@ import api from '../../api/client';
 import { useSaveStatus } from '../../composables/useSaveStatus';
 import SettingsCard from '../settings/SettingsCard.vue';
 import SaveStatus from '../settings/SaveStatus.vue';
+import StatusPill from '../settings/StatusPill.vue';
 import I18nT from '../../i18n/I18nT.vue';
 
 const props = defineProps({

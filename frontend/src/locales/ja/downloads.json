@@ -17,7 +17,7 @@
   "openItem": "{title}を開く",
   "removeItemLabel": "{title}のダウンロードを削除",
   "remove": "ダウンロードを削除",
-  "removeConfirm": "「{title}」をこの端末から削除しますか？ライブラリには残ります。",
+  "removeConfirm": "「{title}」をこの端末から削除しますか？サーバーには残ります。",
   "empty": {
     "title": "まだダウンロードしたものはありません",
     "hint": "タイトルの⋮メニューにある{action}か、マンガの巻にあるダウンロードボタンを使ってください。",

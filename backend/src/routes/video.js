@@ -18,7 +18,7 @@ import {
 } from '../services/hls.js';
 import { getActiveHwaccel } from '../services/hwaccel.js';
 import { listSubtitleTracks, getSubtitleVtt } from '../services/subtitles.js';
-import { generateTrickplay, getTrickplayIndex, getSheetPath } from '../services/trickplay.js';
+import { getTrickplayIndex, getSheetPath } from '../services/trickplay.js';
 import { sendRangedFile, streamFile } from '../utils/fileStream.js';
 import { handle, serverError } from '../utils/http.js';
 import { sendError, codeForFsError } from '../errors.js';

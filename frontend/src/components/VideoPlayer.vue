@@ -488,7 +488,6 @@ let hls = null;
 const mediaToken = ref(getMediaToken() || '');
 const isTranscoding = computed(() => playbackMode.value !== 'direct');
 
-// Track menus
 const settingsOpen = ref(false);
 const qualities = ref([]);
 const audioTracks = ref([]);
@@ -506,10 +505,9 @@ let transcodeQualities = [];
 const PLAYBACK_RATES = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
 const playbackRate = ref(1);
 
-// Skip intro/credits
+// Intro and credits ranges, for the skip buttons.
 const markers = ref([]);
 
-// Scrub preview
 const scrubberEl = ref(null);
 const trickplay = ref(null);
 const previewVisible = ref(false);

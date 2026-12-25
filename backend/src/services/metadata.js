@@ -3,7 +3,6 @@ import { pdfInfo, extractPdfCover } from './pdf.js';
 import { runProbe } from './probe.js';
 import path from 'path';
 import * as mm from 'music-metadata';
-import { config } from '../config/env.js';
 import { getOrCreateThumbnail } from './thumbnails.js';
 import { listArchiveEntries, readArchiveEntry } from './archive.js';
 import { IMAGE_EXTENSIONS, findCoverInFolder } from '../utils/imageFile.js';
@@ -12,6 +11,8 @@ import { stripProviderIdTags } from './providerIds.js';
 import { readBookMetadata, libraryFileBeside } from './bookMetadata.js';
 import { getLibraryRoots } from '../utils/libraryPath.js';
 import { oneLine } from './logger.js';
+import { COMIC_EXTS } from '../utils/extensions.js';
+import { placeCover } from './coverFile.js';
 
 // Folder art (cover.jpg…) only if it's a plain file inside a library root, never a link out.
 // All extractors use this so the check can't be skipped.
@@ -20,8 +21,6 @@ async function folderCoverInLibrary(dir) {
   if (!found) return null;
   return libraryFileBeside(found, await getLibraryRoots());
 }
-
-const COMIC_EXTENSIONS = new Set(['.cbz', '.zip', '.cbr', '.rar', '.cb7', '.7z']);
 
 const MAX_COMICINFO_BYTES = 1024 * 1024;
 const MAX_COMICINFO_VALUE = 500;
@@ -54,7 +53,24 @@ export function comicInfoField(xml, tag) {
   return null;
 }
 
-export async function extractAudiobookMetadata(filePath, itemId) {
+// Every extractor takes `writeCover: false` to read a file without touching the item's cover
+// (one a person uploaded or locked); coverPath is then null. `keep` is asked again right before
+// art is stored, and once it says the cover stays nothing more is tried.
+function coverWriter(itemId, writeCover, keep) {
+  let open = writeCover;
+  return {
+    get open() { return open; },
+    async save(write) {
+      if (!open) return null;
+      const coverPath = await placeCover(itemId, write, keep);
+      if (!coverPath) open = false;
+      return coverPath;
+    }
+  };
+}
+
+export async function extractAudiobookMetadata(filePath, itemId, { writeCover = true, keep = null } = {}) {
+  const cover = coverWriter(itemId, writeCover, keep);
   const result = {
     title: path.basename(filePath, path.extname(filePath)),
     author: 'Unknown Author',
@@ -80,25 +96,17 @@ export async function extractAudiobookMetadata(filePath, itemId) {
       result.duration = metadata.format.duration;
     }
 
-    if (metadata.common.picture && metadata.common.picture.length > 0) {
+    if (cover.open && metadata.common.picture && metadata.common.picture.length > 0) {
       const pic = metadata.common.picture[0];
-      const coverFilename = `${itemId}.jpg`;
-      const coverFullPath = path.join(config.coversDir, coverFilename);
-      fs.writeFileSync(coverFullPath, pic.data);
-      result.coverPath = coverFilename;
+      result.coverPath = await cover.save((tempPath) => fs.writeFileSync(tempPath, pic.data));
     }
   } catch (err) {
     console.warn(`Could not parse audio metadata for ${oneLine(filePath)}: ${oneLine(err.message)}`);
   }
 
-  if (!result.coverPath) {
+  if (cover.open && !result.coverPath) {
     const folderCover = await folderCoverInLibrary(path.dirname(filePath));
-    if (folderCover) {
-      const coverFilename = `${itemId}.jpg`;
-      const coverFullPath = path.join(config.coversDir, coverFilename);
-      fs.copyFileSync(folderCover, coverFullPath);
-      result.coverPath = coverFilename;
-    }
+    if (folderCover) result.coverPath = await cover.save((tempPath) => fs.copyFileSync(folderCover, tempPath));
   }
 
   if (result.coverPath) {
@@ -108,20 +116,9 @@ export async function extractAudiobookMetadata(filePath, itemId) {
   return result;
 }
 
-// "Solo Leveling Vol 01" → "Solo Leveling"
-function stripVolumeFromName(name) {
-  return name
-    .replace(/\s*[-_]?\s*v(?:ol(?:ume)?)?\s*\d+(?:\.\d+)?/i, '')   // Vol 01, v01, Volume 3
-    .replace(/\s*[-_]?\s*ch(?:apter)?\s*\d+(?:\.\d+)?/i, '')        // Ch. 5, Chapter 10
-    .replace(/\s*[-_]?\s*#\s*\d+/i, '')                              // #12
-    .replace(/\s*[-_]?\s*\(\d{4}\)/, '')                             // (2021) year suffix
-    .replace(/\s*[-_]?\s*\[\d+\]/, '')                               // [42]
-    .replace(/\s+$/, '')
-    .trim();
-}
-
 /** Comic/manga archives. */
-export async function extractMangaMetadata(filePath, itemId) {
+export async function extractMangaMetadata(filePath, itemId, { writeCover = true, keep = null } = {}) {
+  const cover = coverWriter(itemId, writeCover, keep);
   const fileName = path.basename(filePath, path.extname(filePath));
   const parentDir = path.dirname(filePath);
   const parentDirName = path.basename(parentDir);
@@ -148,7 +145,7 @@ export async function extractMangaMetadata(filePath, itemId) {
     try {
       return fs.readdirSync(parentDir).filter(f => {
         const e = path.extname(f).toLowerCase();
-        return COMIC_EXTENSIONS.has(e) && f !== path.basename(filePath);
+        return COMIC_EXTS.has(e) && f !== path.basename(filePath);
       });
     } catch { return []; }
   })();
@@ -170,14 +167,9 @@ export async function extractMangaMetadata(filePath, itemId) {
     result.totalPages = imageEntries.length;
 
     // First image is the cover
-    if (imageEntries.length > 0) {
+    if (cover.open && imageEntries.length > 0) {
       const coverData = await readArchiveEntry(filePath, imageEntries[0].name);
-      if (coverData) {
-        const coverFilename = `${itemId}.jpg`;
-        const coverFullPath = path.join(config.coversDir, coverFilename);
-        fs.writeFileSync(coverFullPath, coverData);
-        result.coverPath = coverFilename;
-      }
+      if (coverData) result.coverPath = await cover.save((tempPath) => fs.writeFileSync(tempPath, coverData));
     }
 
     // ComicInfo.xml overrides filename-derived values.
@@ -205,14 +197,9 @@ export async function extractMangaMetadata(filePath, itemId) {
     console.warn(`Could not parse comic archive for ${oneLine(filePath)}: ${oneLine(err.message)}`);
   }
 
-  if (!result.coverPath) {
+  if (cover.open && !result.coverPath) {
     const folderCover = await folderCoverInLibrary(parentDir);
-    if (folderCover) {
-      const coverFilename = `${itemId}.jpg`;
-      const coverFullPath = path.join(config.coversDir, coverFilename);
-      fs.copyFileSync(folderCover, coverFullPath);
-      result.coverPath = coverFilename;
-    }
+    if (folderCover) result.coverPath = await cover.save((tempPath) => fs.copyFileSync(folderCover, tempPath));
   }
 
   if (result.coverPath) {
@@ -222,8 +209,8 @@ export async function extractMangaMetadata(filePath, itemId) {
   return result;
 }
 
-/** EPUB/PDF. `writeCover: false` leaves the existing (possibly user-chosen) cover alone. */
-export async function extractBookMetadata(filePath, itemId, { writeCover = true } = {}) {
+/** EPUB/PDF. */
+export async function extractBookMetadata(filePath, itemId, { writeCover = true, keep = null } = {}) {
   const ext = path.extname(filePath).toLowerCase();
   // PDFs need a page count, and page 1 is the fallback cover; both need poppler.
   const book = await readBookMetadata(filePath, { pdfInfo: ext === '.pdf' ? pdfInfo : null });
@@ -236,26 +223,21 @@ export async function extractBookMetadata(filePath, itemId, { writeCover = true 
   delete result.coverData;
   if (!writeCover) return result;
 
-  const coverFilename = `${itemId}.jpg`;
-  const coverFullPath = path.join(config.coversDir, coverFilename);
+  const cover = coverWriter(itemId, writeCover, keep);
   if (book.coverData) {
     try {
-      fs.writeFileSync(coverFullPath, book.coverData);
-      result.coverPath = coverFilename;
+      result.coverPath = await cover.save((tempPath) => fs.writeFileSync(tempPath, book.coverData));
     } catch (err) {
       console.warn(`Could not save EPUB cover for ${oneLine(filePath)}: ${oneLine(err.message)}`);
     }
   }
 
-  if (!result.coverPath) {
+  if (cover.open && !result.coverPath) {
     const folderCover = await folderCoverInLibrary(path.dirname(filePath));
-    if (folderCover) {
-      fs.copyFileSync(folderCover, coverFullPath);
-      result.coverPath = coverFilename;
-    }
+    if (folderCover) result.coverPath = await cover.save((tempPath) => fs.copyFileSync(folderCover, tempPath));
   }
-  if (!result.coverPath && ext === '.pdf') {
-    result.coverPath = await extractPdfCover(filePath, itemId);
+  if (cover.open && !result.coverPath && ext === '.pdf') {
+    result.coverPath = await extractPdfCover(filePath, itemId, { keep });
   }
 
   return result;
@@ -278,7 +260,7 @@ function showFolderInfo(filePath) {
   return { show: stripProviderIdTags(show) || show, season: match[3] ? 0 : parseInt(match[1] || match[2], 10) };
 }
 
-export async function extractVideoMetadata(filePath, itemId, mediaType = 'movie') {
+export async function extractVideoMetadata(filePath, itemId, mediaType = 'movie', { writeCover = true, keep = null } = {}) {
   const filename = path.basename(filePath, path.extname(filePath));
   const { show: parentFolder, season: folderSeason } = showFolderInfo(filePath);
 
@@ -315,13 +297,10 @@ export async function extractVideoMetadata(filePath, itemId, mediaType = 'movie'
     }
   }
 
-  const folderCover = await folderCoverInLibrary(path.dirname(filePath));
+  const folderCover = writeCover ? await folderCoverInLibrary(path.dirname(filePath)) : null;
   if (folderCover) {
-    const coverFilename = `${itemId}.jpg`;
-    const coverFullPath = path.join(config.coversDir, coverFilename);
     try {
-      fs.copyFileSync(folderCover, coverFullPath);
-      result.coverPath = coverFilename;
+      result.coverPath = await placeCover(itemId, (tempPath) => fs.copyFileSync(folderCover, tempPath), keep);
     } catch (e) {
       // Unreadable art: the item just has no cover.
     }
@@ -346,11 +325,4 @@ async function probeVideoDuration(filePath) {
   if (!result) return 0;
   const seconds = parseFloat(result.stdout.trim());
   return result.code === 0 && Number.isFinite(seconds) ? seconds : 0;
-}
-
-function cleanReleaseTags(str) {
-  return str
-    .replace(/[\._]/g, ' ')
-    .replace(/\b(1080p|720p|480p|2160p|4k|uhd|web-dl|webrip|bluray|x264|x265|hevc|aac|dts|repack|proper)\b.*$/i, '')
-    .trim();
 }

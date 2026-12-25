@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Sets the release version everywhere it lives, so the three package.json files, their
+// Sets the release version everywhere it lives, so the package.json files, their
 // lockfiles, the changelog and the git tag can never disagree.
 //
 //   npm run release:version -- 1.1.0
@@ -27,13 +27,19 @@ function updateJson(rel, mutate) {
 }
 
 console.log(`Setting version ${version}:`);
-for (const dir of ['.', 'backend', 'frontend']) {
+for (const dir of ['.', 'backend', 'frontend', 'server-app']) {
   updateJson(path.join(dir, 'package.json'), (pkg) => { pkg.version = version; });
   updateJson(path.join(dir, 'package-lock.json'), (lock) => {
     lock.version = version;
     if (lock.packages?.['']) lock.packages[''].version = version;
   });
 }
+
+// The Mac/Windows app takes its version from server-app/package.json (tauri.conf.json);
+// its Rust crate carries the same number.
+const cargoPath = path.join(root, 'server-app', 'src-tauri', 'Cargo.toml');
+fs.writeFileSync(cargoPath, fs.readFileSync(cargoPath, 'utf8').replace(/^version = "[^"]*"/m, `version = "${version}"`));
+console.log('  server-app/src-tauri/Cargo.toml');
 
 // "## [Unreleased]" becomes this release, and a fresh empty Unreleased section goes on top.
 const changelogPath = path.join(root, 'CHANGELOG.md');

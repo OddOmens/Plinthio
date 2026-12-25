@@ -3,6 +3,7 @@
   "description": "Where Plinthio can be used from, and two-factor away from home.",
   "checkAgain": "Check again",
   "device": {
+    "title": "This device",
     "connectingFrom": "This device is connecting from {where}",
     "where": {
       "home": "your home network",
@@ -39,7 +40,15 @@
     },
     "text": "The server is open to the internet. Turning on two-factor for admins (Settings → Security) is strongly recommended."
   },
+  "refusedAway": {
+    "title": {
+      "one": "{count} account will be refused away from home",
+      "other": "{count} accounts will be refused away from home"
+    },
+    "text": "Two-factor is required away from home and these accounts don't have it. From outside they're only told the username or password is wrong, so let them know: they can sign in at home and turn it on in Settings → Security."
+  },
   "settings": {
+    "title": "Who can connect",
     "remoteAccess": {
       "title": "Allow access from outside the home network",
       "text": "Off: only devices at home (and on Tailscale, below) can sign in or use anything; the internet gets \"available at home only\". On: anyone with an account allowed away from home can sign in from anywhere. This only decides who's let in: reaching the server from the internet also needs Tailscale Funnel (no domain needed) or a web address (the public-address add-on)."
@@ -55,6 +64,7 @@
     }
   },
   "accounts": {
+    "title": "Accounts and two-factor",
     "total": "Accounts",
     "withTwoFactor": "With two-factor",
     "homeOnly": "Home only",
@@ -68,7 +78,7 @@
     "failed": "failed"
   },
   "docsHint": "How to reach Plinthio from outside (Tailscale, or a web address for guests), step by step: {link}, or {file} on GitHub.",
-  "docsLink": "Docs → Remote Access & Tailscale",
+  "docsLink": "Documents → Remote access & Tailscale",
   "confirm": {
     "title": "Allow access from outside?",
     "message": "Anyone with an account (that's allowed away from home) will be able to sign in from the internet, once the server has a web address. Use strong passwords, and consider requiring two-factor away from home.",

@@ -1,18 +1,18 @@
 <template>
   <SectionHeader :title="$t('admin.overview.title')" :description="$t('admin.overview.description')" />
 
-  <!-- Version & updates -->
-  <div class="rounded-xl border p-4 flex flex-wrap items-center gap-3" :class="updateInfo?.updateAvailable ? 'border-primary/40 bg-primary/5' : 'border-border bg-card'">
+  <div id="overview-version" class="scroll-mt-24 rounded-xl border p-4 flex flex-wrap items-center gap-3" :class="updateInfo?.updateAvailable ? 'border-primary/40 bg-primary/5' : 'border-border bg-card'">
     <div class="w-10 h-10 rounded-xl bg-muted flex items-center justify-center flex-shrink-0">
       <AppLogo class="w-5 h-5" />
     </div>
-    <div class="min-w-0 flex-1">
+    <div class="min-w-0 flex-1 basis-48">
       <p class="text-sm font-semibold text-foreground">Plinthio {{ updateInfo?.current || '…' }}</p>
-      <p class="text-xs text-muted-foreground mt-0.5">
+      <p class="text-xs text-muted-foreground mt-0.5 break-words">
         <template v-if="updateInfo && !updateInfo.enabled">{{ $t('admin.overview.checksOff') }}</template>
         <template v-else-if="updateInfo?.updateAvailable">
           <span class="text-primary font-medium">{{ $t('admin.overview.available', { version: updateInfo.latest }) }}</span>
-          <I18nT keypath="admin.overview.updateWith">
+          <template v-if="updateInfo.install === 'app'">{{ $t('admin.overview.updateApp') }}</template>
+          <I18nT v-else keypath="admin.overview.updateWith">
             <template #command><code class="bg-muted px-1 rounded">docker compose pull &amp;&amp; docker compose up -d</code></template>
           </I18nT>
         </template>
@@ -29,14 +29,9 @@
     </div>
   </div>
 
-  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-    <div v-for="tile in tiles" :key="tile.label" class="bg-card border border-border rounded-xl p-4 flex flex-col gap-1">
-      <span class="text-xs text-muted-foreground flex items-center gap-1.5"><component :is="tile.icon" class="w-3.5 h-3.5" /> {{ tile.label }}</span>
-      <span class="text-xl font-bold font-mono text-foreground">{{ stats ? tile.value : '—' }}</span>
-    </div>
-  </div>
+  <StatTiles :tiles="tiles" />
 
-  <SettingsCard v-if="stats?.byType" :title="$t('admin.overview.byMediaType')" flush>
+  <SettingsCard v-if="stats?.byType" id="overview-storage" :title="$t('admin.overview.byMediaType')" flush>
     <ul class="divide-y divide-border">
       <li v-for="cat in stats.byType" :key="cat.media_type" class="px-4 sm:px-5 py-3 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5">
         <div class="w-8 h-8 rounded-lg bg-muted flex items-center justify-center row-span-2">
@@ -65,6 +60,7 @@ import { mediaTypeLabel, mediaTypeIcon, formatBytes, formatHours } from '../../u
 import AppLogo from '../AppLogo.vue';
 import SectionHeader from '../settings/SectionHeader.vue';
 import SettingsCard from '../settings/SettingsCard.vue';
+import StatTiles from '../settings/StatTiles.vue';
 import I18nT from '../../i18n/I18nT.vue';
 import { t, n } from '../../i18n';
 
@@ -72,12 +68,13 @@ const stats = ref(null);
 const updateInfo = ref(null);
 const checkingUpdates = ref(false);
 
+// A dash until the numbers arrive, rather than a row of zeros.
 const tiles = computed(() => [
   { label: t('admin.overview.tiles.files'), icon: Library, value: n(stats.value?.totalItems || 0) },
   { label: t('admin.overview.tiles.onDisk'), icon: HardDrive, value: formatBytes(stats.value?.totalBytes) },
   { label: t('admin.overview.tiles.audio'), icon: Clock, value: formatHours(stats.value?.totalAudioDuration) },
   { label: t('admin.overview.tiles.accounts'), icon: Users, value: n(stats.value?.totalUsers || 0) }
-]);
+].map((tile) => (stats.value ? tile : { ...tile, value: '—' })));
 
 async function checkUpdates(force) {
   checkingUpdates.value = true;

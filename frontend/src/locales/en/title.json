@@ -1,9 +1,9 @@
 {
   "nav": {
-    "backToShelf": "Back to shelf",
-    "shelf": "Shelf",
+    "backToShelf": "Back to Home",
+    "shelf": "Home",
     "details": "Details",
-    "returnToShelf": "Return to Shelf"
+    "returnToShelf": "Back to Home"
   },
   "errors": {
     "loadHint": "Could not load this series or it may have been removed.",
@@ -81,13 +81,10 @@
     "publisher": "Publisher",
     "released": "Released",
     "runtime": "Runtime",
-    "length": "Length",
     "pages": "Pages",
-    "cast": "Cast",
-    "status": "Status",
     "format": "Format",
     "fileSize": "File size",
-    "library": "Library",
+    "library": "Media folder",
     "lastOpened": "Last opened",
     "totalLength": "Total Length",
     "totalPages": "Total Pages",
@@ -175,7 +172,9 @@
     "moreFor": "More for {label}",
     "actions": "{label} actions",
     "markNotStarted": "Mark as not started",
-    "markNotStartedShort": "Mark Not Started"
+    "markNotStartedShort": "Mark Not Started",
+    "edit": "Edit details",
+    "editFor": "Edit details of {label}"
   },
   "skip": {
     "skippedHint": "Skipped — tap to unskip",
@@ -215,8 +214,9 @@
     "watchTogetherTitle": "Watch this together with people in other places",
     "resetHistory": "Reset History",
     "resetHistoryTitle": "Reset your history for this",
-    "editMetadata": "Edit Metadata",
-    "metadataOne": "Search metadata providers and apply to this title",
+    "editDetails": "Edit details",
+    "editDetailsTitle": "Change the title, people, poster or match",
+    "editSeriesTitle": "Change the details every entry here shares, its poster or its match",
     "undoOffload": "Undo Offload",
     "undoOffloadTitle": "Show {target} as on the server again",
     "keepAsHistory": "Keep as History",
@@ -232,7 +232,9 @@
     "convertedTitle": "A copy that plays on every device is ready",
     "convertAll": "Convert all",
     "convertAllTitle": "Convert every video here that doesn't play on every device",
-    "convertAllStarted": "Checking the videos here ({count}). Any that don't play on every device are converted in the background, one at a time. Admin → Playback shows the queue."
+    "convertAllStarted": "Checking the videos here ({count}). Any that don't play on every device are converted in the background, one at a time. Admin → Playback shows the queue.",
+    "addToLibrary": "Add to library",
+    "addToLibraryTitle": "Put this title in one of your libraries"
   },
   "offload": {
     "targetTitle": "\"{title}\"",
@@ -241,11 +243,11 @@
     "targetOther": "{name}, other",
     "targetAll": "all of {name}",
     "confirmTitle": "Keep as history?",
-    "confirmMessage": "{target} will be hidden from shelves and search and can't be played, but stays here, greyed, with everyone's progress. Then delete the files to free the space. If they come back, it's restored by itself.",
+    "confirmMessage": "{target} will be hidden from browsing and search and can't be played, but stays here, greyed, with everyone's progress. Then delete the files to free the space. If they come back, it's restored by itself.",
     "confirmButton": "Keep as history"
   },
   "kids": {
-    "viaLibrary": "Its whole library is in Kids Mode (change that in Admin → Kids Mode)",
+    "viaLibrary": "Its whole media folder is in Kids Mode (change that in Admin → Kids Mode)",
     "viaSeries": "Its series is in Kids Mode — change it on the series page",
     "allowed": "Kids accounts can see this — click to remove it from Kids Mode",
     "allow": "Let Kids Mode accounts see this"
@@ -267,7 +269,7 @@
   },
   "availability": {
     "notOnServer": "Not on this server",
-    "notInLibrary": "Not in library",
+    "notInLibrary": "Not on the server",
     "offloadedOn": "Removed from the server on {date} to free space. Your history is kept; it comes back if the file does.",
     "offloaded": "Removed from the server to free space. Your history is kept; it comes back if the file does."
   },
@@ -649,14 +651,6 @@
         "one": "Download {count} movie you haven't finished, for offline use",
         "other": "Download {count} movies you haven't finished, for offline use"
       }
-    },
-    "metadataAll": {
-      "manga": "Search metadata providers and apply to all volumes",
-      "book": "Search metadata providers and apply to all books",
-      "audiobook": "Search metadata providers and apply to all books",
-      "show": "Search metadata providers and apply to all episodes",
-      "anime": "Search metadata providers and apply to all episodes",
-      "movie": "Search metadata providers and apply to all movies"
     },
     "totalUnits": {
       "manga": "Total Volumes",

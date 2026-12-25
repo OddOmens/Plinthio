@@ -1,0 +1,67 @@
+{
+  "bookorbit": {
+    "name": "BookOrbit",
+    "desc": "Destaques e notas, status e progresso de leitura, avaliações, leituras anteriores e coleções",
+    "intro": "No BookOrbit, baixe qualquer um destes arquivos e escolha todos aqui de uma vez:",
+    "steps": {
+      "1": "Destaques: Annotations → Export → JSON. A aba Highlights de um livro exporta só esse livro. CSV e Markdown também funcionam, mas o Markdown não tem posições, então esses destaques são posicionados só pelo texto.",
+      "2": "Status, progresso e avaliações: abra uma biblioteca na visualização em tabela e use Export Metadata. Escolha todos os livros correspondentes, CSV ou JSON, as colunas canônicas e marque Include personal data.",
+      "3": "Leituras anteriores com as datas: Reading history → Export → CSV ou JSON, de todo o período.",
+      "4": "Coleções: abra uma coleção na visualização em tabela e use Export Metadata do mesmo jeito. Cada um desses arquivos vira uma das suas bibliotecas."
+    },
+    "hint": "Os destaques vão para livros EPUB.",
+    "warnings": {
+      "highlightLimit": "{file} tem exatamente 5.000 destaques, o máximo que o BookOrbit coloca em uma exportação, então alguns podem estar faltando. Exporte também os livros com mais destaques pela aba Highlights deles."
+    }
+  },
+  "koreader": {
+    "name": "KOReader",
+    "desc": "Livros terminados, tempo de leitura, progresso, avaliações, destaques, notas e marcadores",
+    "intro": "Copie estes arquivos do seu leitor digital e escolha todos aqui de uma vez:",
+    "steps": {
+      "1": "Estatísticas de leitura: statistics.sqlite3, na pasta de configurações do KOReader (koreader/settings, ou .adds/koreader/settings num Kobo). Tem os livros terminados, o tempo de leitura e quando você leu cada um pela última vez.",
+      "2": "Destaques, notas, marcadores, status e avaliações: o KOReader guarda tudo numa pasta .sdr ao lado de cada livro. Compacte em ZIP a pasta com seus livros e escolha o ZIP; só as pastas .sdr são lidas. Um único arquivo metadata.epub.lua também serve.",
+      "3": "Se o KOReader guarda os metadados dos livros numa pasta própria, compacte em ZIP koreader/docsettings ou koreader/hashdocsettings."
+    },
+    "hint": "Os livros são reconhecidos primeiro pela impressão digital de arquivo do KOReader e depois por título e autor. Os destaques vão para livros EPUB. Cada arquivo pode ter até 128 MB.",
+    "fileKinds": {
+      "statistics": "Estatísticas de leitura",
+      "sidecars": "Configurações dos livros",
+      "device": "Estatísticas e configurações dos livros"
+    }
+  },
+  "readwise": {
+    "name": "Readwise",
+    "desc": "Destaques e notas do Kindle, Apple Books, Kobo e outros",
+    "intro": "No readwise.io, exporte seus destaques como arquivo CSV e escolha-o aqui:",
+    "steps": {
+      "1": "Abra readwise.io/export e escolha CSV.",
+      "2": "Escolha aqui o arquivo baixado. Destaques que você já tem não são adicionados de novo."
+    },
+    "hint": "Os destaques vão para os livros EPUB que contêm o texto deles. Os outros aparecem numa lista."
+  },
+  "kindle": {
+    "name": "Kindle",
+    "desc": "Destaques, notas e marcadores",
+    "intro": "Conecte seu Kindle a um computador com um cabo USB e escolha aqui o arquivo de recortes dele:",
+    "steps": {
+      "1": "Abra a unidade do Kindle e, nela, a pasta documents.",
+      "2": "Escolha My Clippings.txt. Arquivos de mais de um Kindle podem entrar juntos."
+    },
+    "hint": "Os destaques vão para livros EPUB quando o texto deles é encontrado no livro, e os marcadores para PDFs, na página deles. O arquivo não tem o progresso de leitura.",
+    "warnings": {
+      "clippingLimit": "{file} tem destaques que a editora não permite copiar do livro. Eles ficam de fora."
+    }
+  },
+  "kobo": {
+    "name": "Kobo",
+    "desc": "Destaques e notas, status e progresso de leitura, datas de conclusão, avaliações e coleções",
+    "intro": "Conecte seu e-reader Kobo a um computador com um cabo USB e escolha aqui o banco de dados dele:",
+    "steps": {
+      "1": "Faça o computador mostrar arquivos ocultos: a pasta de que você precisa começa com um ponto.",
+      "2": "Abra a unidade KOBOeReader e, nela, a pasta .kobo.",
+      "3": "Escolha KoboReader.sqlite. O Plinthio só lê o arquivo; nada muda no e-reader."
+    },
+    "hint": "Os destaques vão para livros EPUB quando o texto deles é encontrado no livro. Os marcadores ficam no e-reader."
+  }
+}

@@ -68,14 +68,14 @@
   "home": {
     "recentlyPlayed": "最近播放",
     "mostPlayed": "你播放最多的",
-    "recentlyAdded": "媒体库新增",
+    "recentlyAdded": "最近添加",
     "topArtists": "你的艺人",
     "rediscover": "重温",
     "rediscoverDesc": "你曾经常听、后来有一阵没听的歌曲。"
   },
   "empty": {
     "title": "还没有音乐",
-    "admin": "在 管理 → 媒体库 中添加一个“音乐”类型的媒体库，并指向存放专辑的文件夹。标签从文件中读取；封面来自文件本身或旁边的 cover.jpg。",
+    "admin": "在“管理 → 媒体文件夹”中添加一个“音乐”类型的媒体文件夹，并指向存放专辑的文件夹。标签从文件中读取；封面来自文件本身或旁边的 cover.jpg。",
     "user": "这个服务器上还没有音乐，或者没有与你共享的音乐。"
   },
   "count": {

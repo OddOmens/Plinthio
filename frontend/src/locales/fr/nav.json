@@ -1,17 +1,16 @@
 {
-  "lists": "Listes",
+  "lists": "Bibliothèques",
   "liveTv": "TV en direct",
-  "searchLibrary": "Rechercher dans la bibliothèque...",
-  "searchEverything": "Rechercher titres, auteurs, séries...",
+  "searchLibrary": "Rechercher",
+  "searchEverything": "Rechercher titres, auteurs, séries",
   "clearSearch": "Effacer la recherche",
   "openMenu": "Ouvrir le menu",
   "closeMenu": "Fermer le menu",
-  "backToShelves": "Retour aux étagères",
+  "backToShelves": "Retour à l'accueil",
   "account": {
     "menuTitle": "Menu du compte ({name})",
     "menuLabel": "Menu du compte de {name}",
     "someone": "utilisateur",
-    "avatar": "Avatar",
     "expires": "Le compte expire le {date}",
     "expired": "Expiré",
     "hoursLeft": {
@@ -33,8 +32,8 @@
     "requests": "Demandes",
     "docs": "Documents",
     "reportProblem": "Signaler un problème",
-    "lightMode": "Mode clair",
-    "darkMode": "Mode sombre",
+    "theme": "Thème",
+    "system": "Système",
     "logOut": "Se déconnecter"
   },
   "update": {
@@ -45,6 +44,7 @@
     "dismissLabel": "Masquer l'avis de mise à jour {version}",
     "dismissTitle": "Masquer jusqu'à la prochaine version",
     "where": "Sur la machine qui exécute Plinthio, dans le dossier contenant votre {file} :",
-    "backup": "Votre base de données est sauvegardée automatiquement dans {folder} avant le démarrage de la nouvelle version."
+    "backup": "Votre base de données est sauvegardée automatiquement dans {folder} avant le démarrage de la nouvelle version.",
+    "appHow": "Téléchargez le nouveau Plinthio Server depuis la page de la version et installez-le par-dessus celui-ci. Vos comptes, votre progression et vos réglages sont conservés."
   }
 }

@@ -20,7 +20,7 @@
   "openItem": "Abrir {title}",
   "removeItemLabel": "Remover download de {title}",
   "remove": "Remover download",
-  "removeConfirm": "Remover \"{title}\" deste dispositivo? Ele continua na sua biblioteca.",
+  "removeConfirm": "Remover \"{title}\" deste dispositivo? Ele continua no servidor.",
   "empty": {
     "title": "Nada baixado ainda",
     "hint": "Use {action} no menu ⋮ de um título, ou o botão de download em um volume de mangá.",

@@ -5,7 +5,7 @@
     </button>
   </SectionHeader>
 
-  <SettingsCard flush>
+  <SettingsCard id="libraries-list" flush>
     <p v-if="!libraries.length" class="py-12 px-6 text-center text-xs text-muted-foreground">
       {{ $t('admin.libraries.empty') }}
     </p>
@@ -14,7 +14,7 @@
         <div class="w-10 h-10 rounded-lg bg-muted flex items-center justify-center flex-shrink-0">
           <component :is="libraryIcon(lib.type)" class="w-5 h-5 text-muted-foreground" />
         </div>
-        <div class="min-w-0 flex-1">
+        <div class="min-w-0 flex-1 basis-40">
           <p class="text-xs font-semibold text-foreground truncate flex items-center gap-2">
             {{ lib.name }}
             <span v-if="lib.kids_allowed" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-sky-500/15 text-sky-500"><Baby class="w-2.5 h-2.5" /> {{ $t('admin.libraries.kids') }}</span>
@@ -35,7 +35,7 @@
     </ul>
   </SettingsCard>
 
-  <SettingsCard :title="$t('admin.libraries.autoScan.title')" :description="$t('admin.libraries.autoScan.desc')">
+  <SettingsCard id="libraries-auto-scan" :title="$t('admin.libraries.autoScan.title')" :description="$t('admin.libraries.autoScan.desc')">
     <template #actions><SaveStatus :status="scanSave.status.value" :message="scanSave.message.value" /></template>
     <div class="divide-y divide-border">
       <ToggleRow v-model="autoScan.enabled" :label="$t('admin.libraries.autoScan.scheduled.label')" :description="$t('admin.libraries.autoScan.scheduled.desc')" />
@@ -92,13 +92,13 @@
       <div>
         <label for="lib-path" class="field-label">{{ $t('admin.libraries.addDialog.folder') }}</label>
         <div class="flex gap-2">
-          <input id="lib-path" v-model="newLib.path" required placeholder="/media/Books" class="field font-mono flex-1 min-w-0" />
+          <input id="lib-path" v-model="newLib.path" required :placeholder="pathExample" class="field font-mono flex-1 min-w-0" />
           <button type="button" @click="showPicker = true" class="btn btn-secondary flex-shrink-0">
             <FolderOpen class="w-3.5 h-3.5" /> {{ $t('admin.libraries.addDialog.browse') }}
           </button>
         </div>
-        <I18nT keypath="admin.libraries.addDialog.folderHint" tag="p" class="field-hint">
-          <template #path><code class="bg-muted px-1 rounded font-mono">/media</code></template>
+        <I18nT :keypath="serverInstall === 'app' ? 'admin.libraries.addDialog.folderHintApp' : 'admin.libraries.addDialog.folderHint'" tag="p" class="field-hint">
+          <template #path><code class="bg-muted px-1 rounded font-mono">{{ serverInstall === 'app' ? pathExample : '/media' }}</code></template>
         </I18nT>
         <div v-if="discoveredFolders.length" class="mt-2 flex flex-wrap gap-1.5">
           <button
@@ -160,6 +160,7 @@ import { ref, computed, watch, nextTick, onMounted } from 'vue';
 import { Plus, RefreshCw, Trash2, FolderOpen, Baby, Headphones, Podcast, FileImage, Book, Film, Tv, Sparkles, X, TriangleAlert, Music2 } from '@lucide/vue';
 import api from '../../api/client';
 import { useDialogStore } from '../../stores/dialog';
+import { useNavStore } from '../../stores/nav';
 import { useSaveStatus } from '../../composables/useSaveStatus';
 import FolderPicker from '../FolderPicker.vue';
 import SectionHeader from '../settings/SectionHeader.vue';
@@ -175,6 +176,13 @@ const props = defineProps({
 });
 const emit = defineEmits(['changed']);
 const dialog = useDialogStore();
+const navStore = useNavStore();
+
+// The side bar's media type counts change with them.
+function changed() {
+  emit('changed');
+  navStore.refresh();
+}
 
 // Labels are getters so they follow the current language.
 const libraryType = (id, formats, icon) => ({ id, formats, icon, get label() { return t(`admin.libraries.types.${id}`); } });
@@ -191,7 +199,6 @@ const LIBRARY_TYPES = [
 const libraryIcon = (type) => LIBRARY_TYPES.find((x) => x.id === type)?.icon || Book;
 const libraryTypeLabel = (type) => LIBRARY_TYPES.find((x) => x.id === type)?.label || type;
 
-// ─── Scanning ──────────────────────────────────────────────────────────────
 // Several libraries can be scanning at once; each button follows its own.
 const scanningIds = ref([]);
 async function triggerScan(lib) {
@@ -199,7 +206,7 @@ async function triggerScan(lib) {
   scanningIds.value = [...scanningIds.value, lib.id];
   try {
     const res = await api.post(`/libraries/${lib.id}/scan`);
-    emit('changed');
+    changed();
     const { added = 0, updated = 0, renamed = 0, removed = 0 } = res.data || {};
     const parts = [];
     if (added) parts.push(t('admin.libraries.scanResult.added', { count: added }));
@@ -230,13 +237,13 @@ async function deleteLibrary(lib) {
   if (!confirmed) return;
   try {
     await api.delete(`/libraries/${lib.id}`);
-    emit('changed');
+    changed();
   } catch (err) {
     dialog.alert(err.response?.data?.error || t('admin.libraries.couldNotDelete'));
   }
 }
 
-// ─── Automatic scanning (saves as it changes) ─────────────────────────────
+// Automatic scanning saves as it changes.
 const scanSave = useSaveStatus();
 const autoScan = ref({ enabled: true, mode: 'interval', intervalMinutes: 60, times: ['03:00'], watchEnabled: true });
 const scanningIsManual = computed(() => !autoScan.value.enabled && !autoScan.value.watchEnabled);
@@ -265,11 +272,13 @@ watch(autoScan, (value) => {
   scanSave.run(() => api.put('/settings/auto-scan', { ...value, times }));
 }, { deep: true });
 
-// ─── Adding a library ──────────────────────────────────────────────────────
 const showAdd = ref(false);
 const showPicker = ref(false);
 const adding = ref(false);
 const discoveredFolders = ref([]);
+// From the browse answer: 'app' for the Mac and Windows server app, where any folder works.
+const serverInstall = ref('docker');
+const pathExample = ref('/media/Books');
 const newLib = ref({ name: '', path: '', type: 'movies' });
 
 async function openAddLibrary() {
@@ -281,6 +290,12 @@ async function openAddLibrary() {
     // Folders already used by a library aren't offered again.
     const used = new Set(props.libraries.map((l) => l.path));
     discoveredFolders.value = (res.data.directories || []).filter((d) => !used.has(d.path));
+    if (res.data.install === 'app') {
+      const sep = res.data.separator || '/';
+      const root = String(res.data.mediaRoot || '');
+      serverInstall.value = 'app';
+      pathExample.value = `${root.endsWith(sep) ? root.slice(0, -sep.length) : root}${sep}Books`;
+    }
   } catch (err) {
     discoveredFolders.value = [];
   }
@@ -310,7 +325,7 @@ async function submitAddLibrary() {
   try {
     await api.post('/libraries', newLib.value);
     showAdd.value = false;
-    emit('changed');
+    changed();
   } catch (err) {
     dialog.alert(err.response?.data?.error || t('admin.libraries.couldNotAdd'));
   } finally {

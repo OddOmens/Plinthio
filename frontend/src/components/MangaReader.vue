@@ -115,7 +115,7 @@
 
       <!-- Paged mode (RTL / LTR) -->
       <template v-else-if="mode === 'rtl' || mode === 'ltr'">
-        <!-- Page image (Single or 2-Page Spread) — pinch-zoom / pan target -->
+        <!-- One page or a two-page spread; also the pinch-zoom and pan target -->
         <div class="h-full w-full flex items-center justify-center" :style="zoomStyle">
           <transition :name="pageTurnStyle === 'flip' ? 'no-anim' : 'page-fade'" mode="out-in">
             <div
@@ -250,7 +250,7 @@
       </div>
     </footer>
 
-    <!-- Next Volume Prompt (Floating above footer on the last page) -->
+    <!-- On the last page, offer the next volume above the footer -->
     <Transition name="sheet-fade">
       <div
         v-if="currentPageIndex === totalPages - 1 && totalPages > 0 && nextVolume"

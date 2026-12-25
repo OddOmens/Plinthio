@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { signIn, bookId } from './helpers.js';
 
-// Edit Metadata's book search, with the providers' answers stood in for: Google Books out of
-// quota, and an Open Library result whose description arrives a moment later.
+// The metadata editor's book search, with the providers' answers stood in for: Google Books
+// out of quota, and an Open Library result whose description arrives a moment later.
 test('book search: says Google is out of quota, loads the description, and skips a broken cover', async ({ page, request }) => {
   const token = await signIn(page, request);
   const id = await bookId(request, token);
@@ -28,27 +28,46 @@ test('book search: says Google is out of quota, loads the description, and skips
 
   await page.goto(`/title/${id}`);
   await page.getByRole('button', { name: 'More actions' }).click();
-  await page.getByRole('menuitem', { name: 'Edit Metadata' }).click();
-  await page.getByRole('button', { name: /to fill in missing info/ }).click();
-  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'Edit details' }).click();
+  const editor = page.getByRole('dialog');
+  await editor.getByRole('tab', { name: 'Identify' }).click();
+  await editor.getByRole('button', { name: 'Search', exact: true }).click();
 
-  await expect(page.getByText(/Google Books has used up its free daily searches/)).toBeVisible();
+  await expect(editor.getByText(/Google Books has used up its free daily searches/)).toBeVisible();
   expect(searchedLanguage).toBeTruthy();
-  await expect(page.getByText('A lone astronaut wakes up with no memory.')).toBeVisible();
-  await expect(page.getByText('Ballantine Books · ISBN 9780593135204 · English')).toBeVisible();
-  // The cover link failed, so the result shows the placeholder and offers no cover to pick.
+  await expect(editor.getByText('A lone astronaut wakes up with no memory.')).toBeVisible();
+  await expect(editor.getByText('Ballantine Books · ISBN 9780593135204 · English')).toBeVisible();
+  // The cover link failed, so the result shows the placeholder and offers no poster to pick.
   await expect(page.getByRole('img', { name: 'Project Hail Mary' })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Description', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Cover', exact: true })).toHaveCount(0);
 
-  await page.getByRole('button', { name: 'Use all' }).click();
-  await expect(page.getByPlaceholder(/description/i)).toHaveValue('A lone astronaut wakes up with no memory.');
-  await expect(page.getByPlaceholder('10 or 13 digits')).toHaveValue('9780593135204');
+  // Field by field: what the result would change, with no poster to offer.
+  await editor.getByRole('button', { name: 'Use this match' }).click();
+  await expect(editor.getByRole('checkbox', { name: 'Description' })).toBeVisible();
+  await expect(editor.getByRole('checkbox', { name: 'Poster' })).toHaveCount(0);
+
+  // Everything at once; nothing is saved until Save.
+  await editor.getByRole('button', { name: 'Use all' }).click();
+  await expect(editor.getByText(/^\d+ unsaved changes?$/)).toBeVisible();
+  await editor.getByRole('tab', { name: 'Description' }).click();
+  await expect(editor.getByPlaceholder(/description/i)).toHaveValue('A lone astronaut wakes up with no memory.');
+  await editor.getByRole('tab', { name: 'Details' }).click();
+  await expect(editor.getByPlaceholder('10 or 13 digits')).toHaveValue('9780593135204');
+
+  // Closing with changes asks first, and keeping them leaves the editor open.
+  await page.keyboard.press('Escape');
+  await expect(page.getByText('Discard your changes?')).toBeVisible();
+  await page.getByRole('button', { name: 'Keep editing' }).click();
+  await expect(editor.getByPlaceholder('10 or 13 digits')).toHaveValue('9780593135204');
+  await editor.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await page.getByRole('button', { name: 'Discard', exact: true }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
 });
 
 test('Admin → Metadata: each source has a switch, and it sticks', async ({ page, request }) => {
   const token = await signIn(page, request);
   await page.goto('/admin?tab=metadata');
+  // The editor comes first; sources and keys have their own tab.
+  await page.getByRole('tab', { name: 'Sources', exact: true }).click();
 
   const google = page.getByRole('switch', { name: 'Google Books' });
   for (const name of ['TMDB', 'TVmaze', 'AniList', 'MangaDex', 'Comic Vine', 'Open Library', 'Google Books', 'Audible']) {
@@ -63,6 +82,7 @@ test('Admin → Metadata: each source has a switch, and it sticks', async ({ pag
   await google.click();
   await expect(google).toHaveAttribute('aria-checked', 'false');
   await page.reload();
+  await page.getByRole('tab', { name: 'Sources', exact: true }).click();
   await expect(page.getByRole('switch', { name: 'Google Books' })).toHaveAttribute('aria-checked', 'false');
 
   // Back on, through the API, so the other tests see every source.

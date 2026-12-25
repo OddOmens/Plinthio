@@ -14,9 +14,13 @@ import { sendError } from '../errors.js';
 import { handle, serverError } from '../utils/http.js';
 import { normalizeUsername, USERNAME_RULE } from '../utils/username.js';
 import { AGE_RATINGS, LIBRARY_ID_PATTERN, MAX_HIDDEN_LIBRARIES } from '../services/visibility.js';
-import { requestLocation } from '../services/network.js';
+import { loadFolderAccess, saveFolderAccess, pickerTitles, AccessError } from '../services/folderAccess.js';
+import { requestLocation, getNetworkSettings, refusedAwayWithoutTwoFactor } from '../services/network.js';
 import { logger, oneLineError } from '../services/logger.js';
 import { dropUser as dropPartyMember } from '../services/party.js';
+import { listSessions, getSession, revokeSession, revokeUserSessions, presentSession, currentSessionId } from '../services/sessions.js';
+import { normalizeNavigationPref, NavigationError } from '../services/navigation.js';
+import { LAYOUT_MODES, PAGE_WIDTHS, CARD_STYLES } from '../config/appearance.js';
 
 const router = express.Router();
 const VALID_ROLES = ['admin', 'editor', 'viewer'];
@@ -36,6 +40,30 @@ function validStatsLayout(value) {
     && Object.keys(layout).every((k) => ['hidden', 'order'].includes(k))
     && (layout.hidden === undefined || idList(layout.hidden))
     && (layout.order === undefined || idList(layout.order)));
+}
+
+// Look settings a person can choose (null clears one, so the server's default applies). The
+// layout, page width and card style exist only in the web app, so they must be one it knows.
+// Accent and pause screen are also written by the TV and phone apps, which may offer an id
+// this server doesn't have yet; any id is kept and the web falls back to the default.
+const APPEARANCE_PREFS = {
+  layoutMode: LAYOUT_MODES,
+  pageWidth: PAGE_WIDTHS,
+  shelfCardStyle: CARD_STYLES,
+  accentTheme: null,
+  pauseScreen: null
+};
+const APPEARANCE_ID = /^[a-z][a-z0-9-]{0,39}$/;
+
+function appearanceProblem(patch) {
+  for (const [key, allowed] of Object.entries(APPEARANCE_PREFS)) {
+    if (!(key in patch) || patch[key] === null) continue;
+    const value = patch[key];
+    if (allowed ? !allowed.includes(value) : typeof value !== 'string' || !APPEARANCE_ID.test(value)) {
+      return allowed ? `${key} must be one of ${allowed.join(', ')}` : `${key} must be a theme id`;
+    }
+  }
+  return null;
 }
 
 function tooDeep(value, levels) {
@@ -205,6 +233,18 @@ router.patch('/preferences', handle(async (req, res) => {
   if ('statsLayout' in patch && !validStatsLayout(patch.statsLayout)) {
     return res.status(400).json({ error: 'statsLayout must map me / admin to lists of module ids' });
   }
+  const appearanceError = appearanceProblem(patch);
+  if (appearanceError) return res.status(400).json({ error: appearanceError });
+  // The side bar and top bar layout (services/navigation.js): old section ids are mapped onto
+  // the current ones and unknown ones dropped.
+  if ('navigation' in patch) {
+    try {
+      patch.navigation = normalizeNavigationPref(patch.navigation);
+    } catch (err) {
+      if (err instanceof NavigationError) return res.status(400).json({ error: err.message });
+      throw err;
+    }
+  }
   if (tooDeep(patch, MAX_PREFERENCE_DEPTH)) {
     return res.status(400).json({ error: 'Preferences are nested too deeply' });
   }
@@ -260,6 +300,7 @@ router.patch('/password', requireSession, handle(async (req, res) => {
     'UPDATE users SET password_hash = ?, token_version = token_version + 1, updated_at = CURRENT_TIMESTAMP WHERE id = ?',
     [newHash, userId]
   );
+  await revokeUserSessions(db, userId);
   let revoked = 0;
   if (revokeApiKeys === true) {
     revoked = (await db.run('DELETE FROM api_keys WHERE user_id = ?', [userId])).changes || 0;
@@ -307,10 +348,13 @@ export function parseExpiration(durationOrDate, fromDate = new Date()) {
 router.get('/', requireAdmin, handle(async (req, res) => {
   const db = await getDb();
   const users = await db.all(`SELECT id, username, role, avatar, preferences, expires_at, created_at, last_login_at,
-      last_login_network, max_age_rating, allow_unrated, kids_mode, remote_access, totp_enabled_at FROM users ORDER BY created_at ASC`);
+      last_login_network, max_age_rating, allow_unrated, kids_mode, folder_access, remote_access, totp_enabled_at FROM users ORDER BY created_at ASC`);
+  const network = await getNetworkSettings(db);
   const parsed = users.map(({ totp_enabled_at: totpOn, ...u }) => ({
     ...u,
     two_factor: !!totpOn,
+    // Refused away from home until they set up two-factor (Admin → Network has the setting).
+    refused_away_without_two_factor: refusedAwayWithoutTwoFactor(network, { ...u, totp_enabled_at: totpOn }),
     preferences: u.preferences ? JSON.parse(u.preferences) : {}
   }));
   res.json({ users: parsed });
@@ -357,9 +401,13 @@ router.patch('/:id', requireAdmin, handle(async (req, res) => {
   const { username, role, expires_at, duration, maxAgeRating, allowUnrated, kidsMode, remoteAccess } = req.body;
 
   const db = await getDb();
-  const target = await db.get('SELECT id, role, expires_at, kids_mode, max_age_rating FROM users WHERE id = ?', [req.params.id]);
+  const target = await db.get('SELECT id, role, expires_at, kids_mode, max_age_rating, folder_access FROM users WHERE id = ?', [req.params.id]);
   if (!target) {
     return res.status(404).json({ error: 'User not found' });
+  }
+  // And one an admin limits to some media folders or titles.
+  if (target.folder_access && role === 'editor') {
+    return res.status(400).json({ error: 'An account limited to some media folders or titles can\'t be an editor. Give it everything first' });
   }
   // Kids Mode accounts stay viewers (see canEditLibrary), checked on the resulting state.
   const willBeKids = kidsMode !== undefined ? !!kidsMode : !!target.kids_mode;
@@ -458,7 +506,7 @@ router.patch('/:id', requireAdmin, handle(async (req, res) => {
   }
 
   const updated = await db.get(`SELECT id, username, role, avatar, preferences, expires_at, created_at, last_login_at,
-      last_login_network, max_age_rating, allow_unrated, kids_mode, remote_access, totp_enabled_at FROM users WHERE id = ?`, [req.params.id]);
+      last_login_network, max_age_rating, allow_unrated, kids_mode, folder_access, remote_access, totp_enabled_at FROM users WHERE id = ?`, [req.params.id]);
   updated.two_factor = !!updated.totp_enabled_at;
   delete updated.totp_enabled_at;
   updated.preferences = updated.preferences ? JSON.parse(updated.preferences) : {};
@@ -485,6 +533,7 @@ router.post('/:id/two-factor/reset', requireAdmin, requireSession, someoneElse, 
          totp_recovery = NULL, token_version = token_version + 1, updated_at = CURRENT_TIMESTAMP WHERE id = ?`,
     [target.id]
   );
+  await revokeUserSessions(db, target.id);
   invalidateUserCache(target.id);
   dropPartyMember(target.id);
   logger.warn('auth', `Two-factor for "${target.username}" was reset by admin ${req.user.username}`);
@@ -508,7 +557,7 @@ router.post('/:id/extend', requireAdmin, handle(async (req, res) => {
   await db.run('UPDATE users SET expires_at = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?', [newExpiry, req.params.id]);
   invalidateUserCache(req.params.id);
 
-  const updated = await db.get('SELECT id, username, role, avatar, preferences, expires_at, created_at, last_login_at, max_age_rating, allow_unrated, kids_mode FROM users WHERE id = ?', [req.params.id]);
+  const updated = await db.get('SELECT id, username, role, avatar, preferences, expires_at, created_at, last_login_at, max_age_rating, allow_unrated, kids_mode, folder_access FROM users WHERE id = ?', [req.params.id]);
   if (updated) {
     updated.preferences = updated.preferences ? JSON.parse(updated.preferences) : {};
   }
@@ -538,10 +587,32 @@ router.patch('/:id/password', requireAdmin, requireSession, someoneElse, handle(
     'UPDATE users SET password_hash = ?, token_version = token_version + 1, updated_at = CURRENT_TIMESTAMP WHERE id = ?',
     [newHash, req.params.id]
   );
+  await revokeUserSessions(db, req.params.id);
   invalidateUserCache(req.params.id);
   dropPartyMember(req.params.id);
 
   res.json({ message: 'Password reset successfully' });
+}));
+
+// Someone's signed-in devices, and signing one out (a lost phone, a TV they've given away).
+// Session admins only, like the other routes that sign people out.
+router.get('/:id/sessions', requireAdmin, requireSession, handle(async (req, res) => {
+  const db = await getDb();
+  const target = await db.get('SELECT id FROM users WHERE id = ?', [req.params.id]);
+  if (!target) return res.status(404).json({ error: 'User not found' });
+  const currentSid = target.id === req.user.id ? currentSessionId(req) : null;
+  res.json({ sessions: await listSessions(db, target.id, currentSid), currentIsLegacy: target.id === req.user.id && !req.sessionId });
+}));
+
+router.delete('/:id/sessions/:sid', requireAdmin, requireSession, handle(async (req, res) => {
+  const db = await getDb();
+  const target = await db.get('SELECT id, username FROM users WHERE id = ?', [req.params.id]);
+  if (!target) return res.status(404).json({ error: 'User not found' });
+  const row = await getSession(db, target.id, req.params.sid);
+  if (!row || !(await revokeSession(db, target.id, row.id))) return sendError(req, res, 'P002', { message: 'No such device' });
+  const shown = presentSession(row);
+  logger.info('auth', `Admin "${req.user.username}" signed out a device of "${target.username}" (${shown.name ? `"${shown.name}", ` : ''}${shown.description})`, { ip: req.ip });
+  res.json({ ok: true });
 }));
 
 // Never your own role, so the server can't end up with no admin.
@@ -556,7 +627,7 @@ router.patch('/:id/role', requireAdmin, handle(async (req, res) => {
   }
 
   const db = await getDb();
-  const target = await db.get('SELECT id, kids_mode, max_age_rating FROM users WHERE id = ?', [req.params.id]);
+  const target = await db.get('SELECT id, kids_mode, max_age_rating, folder_access FROM users WHERE id = ?', [req.params.id]);
   if (!target) {
     return res.status(404).json({ error: 'User not found' });
   }
@@ -568,12 +639,65 @@ router.patch('/:id/role', requireAdmin, handle(async (req, res) => {
   if (target.max_age_rating && role === 'editor') {
     return res.status(400).json({ error: 'An account with a content limit can\'t be an editor. Remove the limit first' });
   }
+  // Nor one limited to some media folders or titles.
+  if (target.folder_access && role === 'editor') {
+    return res.status(400).json({ error: 'An account limited to some media folders or titles can\'t be an editor. Give it everything first' });
+  }
 
   await db.run('UPDATE users SET role = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?', [role, req.params.id]);
   invalidateUserCache(req.params.id);
   dropPartyMember(req.params.id);
 
   res.json({ message: 'Role updated successfully', role });
+}));
+
+// ─── What they can see ──────────────────────────────────────────────────────────────────
+// An admin's limits on an account, per media folder (services/folderAccess.js). The account's
+// own hides come on top and are its own business; it can't lift these.
+router.get('/access/titles/:libraryId', requireAdmin, handle(async (req, res) => {
+  const db = await getDb();
+  if (!LIBRARY_ID_PATTERN.test(req.params.libraryId) || !await db.get('SELECT 1 FROM libraries WHERE id = ?', [req.params.libraryId])) {
+    return res.status(404).json({ error: 'Media folder not found' });
+  }
+  res.json(await pickerTitles(db, req.params.libraryId, {
+    q: typeof req.query.q === 'string' ? req.query.q : '',
+    series: typeof req.query.series === 'string' ? req.query.series : null
+  }));
+}));
+
+router.get('/:id/access', requireAdmin, handle(async (req, res) => {
+  const db = await getDb();
+  const target = await db.get('SELECT id, role FROM users WHERE id = ?', [req.params.id]);
+  if (!target) return res.status(404).json({ error: 'User not found' });
+  const libraries = await db.all(`
+      SELECT l.id, l.name, l.type, COUNT(i.id) AS item_count
+        FROM libraries l
+        LEFT JOIN items i ON i.library_id = l.id AND i.missing_since IS NULL AND i.extra_type IS NULL
+       GROUP BY l.id ORDER BY l.name COLLATE NOCASE`);
+  res.json({ access: await loadFolderAccess(db, target.id), role: target.role, libraries });
+}));
+
+// { access: null } gives everything back; otherwise { access: { newFolders, folders: [...] } }.
+router.put('/:id/access', requireAdmin, handle(async (req, res) => {
+  const db = await getDb();
+  const target = await db.get('SELECT id, role FROM users WHERE id = ?', [req.params.id]);
+  if (!target) return res.status(404).json({ error: 'User not found' });
+  const access = req.body?.access ?? null;
+  if (access !== null) {
+    if (req.user.id === target.id) return res.status(400).json({ error: 'Cannot restrict your own account' });
+    if (target.role === 'admin') return res.status(400).json({ error: 'An admin sees everything. Make the account a viewer first' });
+    if (target.role === 'editor') return res.status(400).json({ error: 'An editor sees everything, since it edits the library. Make the account a viewer first' });
+  }
+  try {
+    await saveFolderAccess(db, target.id, access);
+  } catch (err) {
+    if (err instanceof AccessError) return res.status(400).json({ error: err.message });
+    throw err;
+  }
+  invalidateUserCache(target.id);
+  // Party streams check the account only on open, so narrowing ends them (the app rejoins).
+  dropPartyMember(target.id);
+  res.json({ access: await loadFolderAccess(db, target.id) });
 }));
 
 router.delete('/:id', requireAdmin, handle(async (req, res) => {

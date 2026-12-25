@@ -14,25 +14,29 @@
       "label": "Bezpieczeństwo",
       "desc": "Hasło, weryfikacja dwuetapowa, urządzenia"
     },
+    "devices": {
+      "label": "Urządzenia",
+      "desc": "Gdzie jesteś zalogowany, łączenie telewizora"
+    },
     "appearance": {
       "label": "Wygląd",
-      "desc": "Kolor, nawigacja, szerokość, ekran pauzy"
+      "desc": "Jasny lub ciemny, kolory, nawigacja, rozmiar tekstu, język"
     },
     "shelves": {
-      "label": "Półki",
-      "desc": "Typy mediów, strona startowa, widoki"
+      "label": "Strona główna i przeglądanie",
+      "desc": "Typy mediów, strona startowa, rzędy, sposoby przeglądania"
     },
     "hidden": {
       "label": "Ukryte",
-      "desc": "Ukryte biblioteki, serie, autorzy i tytuły"
+      "desc": "Ukryte foldery multimediów, serie, autorzy i tytuły"
     },
     "recap": {
       "label": "Statystyki",
-      "desc": "Twoje Podsumowanie i to, co odtwarzasz"
+      "desc": "Wykresy tego, co odtwarzasz, i twoje roczne Podsumowanie"
     },
     "activity": {
-      "label": "Aktywność",
-      "desc": "Twoje statystyki i logowania"
+      "label": "Logowania i historia",
+      "desc": "Twoje ostatnie logowania i to, co otwierasz"
     },
     "apps": {
       "label": "Aplikacje i klucze API",
@@ -45,7 +49,6 @@
   },
   "layout": {
     "backTo": "Wróć do: {title}",
-    "backToShelves": "Wróć do półek",
     "sections": "Sekcje: {title}"
   },
   "saveStatus": {
@@ -65,6 +68,14 @@
       "signInFailed": "{user}: nieudane logowanie",
       "viewed": "{user} — wyświetlono: {title}",
       "viewing": "{user} — teraz: {title}"
+    },
+    "reasons": {
+      "wrongPassword": "Złe hasło",
+      "unknownUser": "Nieznana nazwa użytkownika",
+      "expired": "Konto wygasło",
+      "homeOnly": "Tylko sieć domowa",
+      "needsTwoFactorAway": "Poza domem wymaga 2FA",
+      "wrongCode": "Zły kod weryfikacji"
     }
   },
   "mediaTypes": {
@@ -172,20 +183,20 @@
     }
   },
   "shelves": {
-    "title": "Półki",
-    "description": "Co jest na twoich półkach i gdzie otwiera się Plinthio. Zapisuje się na bieżąco.",
+    "title": "Strona główna i przeglądanie",
+    "description": "Co widzisz na stronie głównej i gdzie otwiera się Plinthio. Zapisuje się na bieżąco.",
     "mediaTypes": {
       "title": "Typy mediów",
-      "desc": "Jakie rodzaje mediów pojawiają się na twoich półkach. Zostaw co najmniej jeden."
+      "desc": "Jakie rodzaje mediów widzisz na stronie głównej i w sekcji Przeglądaj. Zostaw co najmniej jeden."
     },
     "startOn": {
       "title": "Strona startowa",
-      "desc": "Półka, na której otwiera się Plinthio.",
+      "desc": "Strona, na której otwiera się Plinthio.",
       "all": "Wszystkie media"
     },
     "homeRows": {
       "title": "Rzędy na stronie głównej",
-      "desc": "Rzędy nad twoją półką na stronie głównej. Wyłącz te, których nie chcesz, a resztę ułóż po swojemu.",
+      "desc": "Rzędy u góry strony głównej. Wyłącz te, których nie chcesz, a resztę ułóż po swojemu.",
       "moveUp": "Przenieś w górę: {row}",
       "moveDown": "Przenieś w dół: {row}",
       "rows": {
@@ -195,8 +206,8 @@
       }
     },
     "views": {
-      "title": "Widoki półki",
-      "desc": "Widoki nad twoją półką. Każdy pokazuje jedną kartę na serię; Alfabetycznie jest zawsze dostępne.",
+      "title": "Sposoby przeglądania",
+      "desc": "Przyciski grupowania na stronie głównej. Każda pokazuje jedną kartę na serię; Alfabetycznie jest zawsze dostępne.",
       "offByAdmin": "Wyłączone przez administratora",
       "modes": {
         "alphabetical": {
@@ -212,8 +223,8 @@
           "desc": "Foldery na serwerze."
         },
         "customFolders": {
-          "label": "Własne foldery",
-          "desc": "Twoje foldery w aplikacji, z folderem Nieuporządkowane na resztę."
+          "label": "Moje biblioteki",
+          "desc": "Twoje własne biblioteki oraz grupa na tytuły spoza nich."
         }
       }
     }
@@ -221,7 +232,7 @@
   "hidden": {
     "series": {
       "title": "Ukryte serie",
-      "desc": "Serie, które ukryłeś, we wszystkich bibliotekach, chyba że podano inaczej. Nowe tytuły w nich pozostają ukryte.",
+      "desc": "Serie, które ukryłeś, we wszystkich folderach multimediów, chyba że podano inaczej. Nowe tytuły w nich pozostają ukryte.",
       "empty": "Brak ukrytych serii. Ukryj serię z jej karty lub strony."
     },
     "authors": {
@@ -236,17 +247,17 @@
       "other": "{count} tytułu"
     },
     "onlyIn": "Tylko w {library}",
-    "allLibraries": "Wszystkie biblioteki",
+    "allLibraries": "Wszystkie foldery multimediów",
     "title": "Ukryte",
     "description": "To, czego wolisz nie widzieć. Zmienia się tylko twoje konto i wszystko możesz w każdej chwili przywrócić.",
     "libraries": {
-      "title": "Biblioteki",
-      "desc": "Wyłącz bibliotekę, a nic z niej nie pojawi się u ciebie: ani na półkach, ani w wyszukiwaniu, ani w aplikacjach do czytania i synchronizacji.",
-      "none": "Nie ma jeszcze bibliotek."
+      "title": "Foldery multimediów",
+      "desc": "Wyłącz folder multimediów, a nic z niego nie pojawi się u ciebie: ani na stronie głównej, ani w wyszukiwaniu, ani w aplikacjach do czytania i synchronizacji.",
+      "none": "Nie ma jeszcze folderów multimediów."
     },
     "kids": {
       "label": "Treści dla dzieci",
-      "desc": "Biblioteki dla dzieci oraz każdy tytuł dodany przez administratora do Trybu dziecięcego."
+      "desc": "Foldery multimediów dla dzieci oraz każdy tytuł dodany przez administratora do Trybu dziecięcego."
     },
     "titles": {
       "title": "Ukryte tytuły",
@@ -257,7 +268,7 @@
     "unhideFailed": "Nie udało się przywrócić tego tytułu"
   },
   "activity": {
-    "title": "Aktywność",
+    "title": "Logowania i historia",
     "description": "Co czytasz, oglądasz i czego słuchasz oraz twoje ostatnie logowania.",
     "recent": "Ostatnia aktywność",
     "tiles": {

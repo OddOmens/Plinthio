@@ -12,7 +12,7 @@
         </div>
         <div class="text-sm text-muted-foreground leading-relaxed">
           <p class="text-foreground font-medium">{{ $t('auth.twoFactor.off.title') }}</p>
-          <p>{{ $t('auth.twoFactor.off.text') }}</p>
+          <p>{{ requiredAway ? $t('auth.twoFactor.off.textRequiredAway') : $t('auth.twoFactor.off.text') }}</p>
         </div>
       </div>
       <!-- Turning it on asks for the password first, as turning it off does: someone at an
@@ -29,7 +29,7 @@
           <button type="button" @click="asking = false; error = ''" class="h-9 px-3 rounded-lg text-sm text-muted-foreground hover:text-foreground">{{ $t('common.cancel') }}</button>
         </div>
       </form>
-      <button v-else type="button" @click="asking = true; confirmPassword = ''; error = ''" class="self-start h-10 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-semibold flex items-center gap-2">
+      <button v-else type="button" @click="asking = true; confirmPassword = ''; error = ''" class="self-start h-10 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-semibold whitespace-nowrap flex items-center gap-2">
         <ShieldCheck class="w-4 h-4" />
         {{ $t('auth.twoFactor.turnOn') }}
       </button>
@@ -156,6 +156,9 @@ import { useAuthStore } from '../stores/auth';
 import { t } from '../i18n';
 
 const authStore = useAuthStore();
+// requiredAway: shown where the server already asks for two-factor away from home (onboarding's
+// away step), so the off text mustn't open with "Optional." right under that explanation.
+defineProps({ requiredAway: { type: Boolean, default: false } });
 const emit = defineEmits(['done']);
 const customizationStore = useCustomizationStore();
 

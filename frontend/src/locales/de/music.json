@@ -68,14 +68,14 @@
   "home": {
     "recentlyPlayed": "Kürzlich gespielt",
     "mostPlayed": "Deine meistgespielten",
-    "recentlyAdded": "Neu in der Bibliothek",
+    "recentlyAdded": "Neu hinzugefügt",
     "topArtists": "Deine Künstler",
     "rediscover": "Wiederentdecken",
     "rediscoverDesc": "Songs, die du oft gehört und dann eine Weile liegen gelassen hast."
   },
   "empty": {
     "title": "Noch keine Musik",
-    "admin": "Füge unter Verwaltung → Bibliotheken eine Bibliothek vom Typ Musik hinzu, die auf einen Ordner mit Alben zeigt. Tags werden aus den Dateien gelesen; Cover kommen aus den Dateien oder aus einer cover.jpg daneben.",
+    "admin": "Füge unter Verwaltung → Medienordner einen Medienordner vom Typ Musik hinzu, der auf einen Ordner mit Alben zeigt. Tags werden aus den Dateien gelesen; Cover kommen aus den Dateien oder aus einer cover.jpg daneben.",
     "user": "Auf diesem Server gibt es noch keine Musik, oder keine, die mit dir geteilt wurde."
   },
   "count": {

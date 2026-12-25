@@ -68,14 +68,14 @@
   "home": {
     "recentlyPlayed": "Played recently",
     "mostPlayed": "Your most played",
-    "recentlyAdded": "New in the library",
+    "recentlyAdded": "Recently added",
     "topArtists": "Your artists",
     "rediscover": "Rediscover",
     "rediscoverDesc": "Songs you played a lot, then left for a while."
   },
   "empty": {
     "title": "No music yet",
-    "admin": "Add a library of type Music in Admin → Libraries, pointing at a folder of albums. Tags are read from the files; covers come from the files or a cover.jpg beside them.",
+    "admin": "Add a media folder of the Music type in Admin → Media folders, pointing at a folder of albums. Tags are read from the files; covers come from the files or a cover.jpg beside them.",
     "user": "There's no music on this server yet, or none shared with you."
   },
   "count": {

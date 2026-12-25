@@ -6,15 +6,16 @@ Roles are enforced by the server on every request, not only hidden in the app.
 
 | | Viewer | Editor | Admin |
 | --- | :-: | :-: | :-: |
-| Read, watch, listen; progress, bookmarks, ratings, lists, custom folders | ✓ | ✓ | ✓ |
+| Read, watch, listen; progress, bookmarks, ratings, your own libraries | ✓ | ✓ | ✓ |
 | Request titles; join watch parties (and start one, when parties are on) | ✓ | ✓ | ✓ |
-| Hide titles, whole libraries and kids content from their own shelves | ✓ | ✓ | ✓ |
+| Hide titles, whole media folders and kids content from their own view | ✓ | ✓ | ✓ |
+| Be limited to some media folders or titles by an admin | ✓ | | |
 | API keys and reading apps for themselves | ✓ | ✓ | ✓ |
 | Edit metadata, upload covers, series settings (name, reading direction, age rating) | | ✓ | ✓ |
 | Add series and titles to Kids Mode (the **Kids** button on title pages) | | ✓ | ✓ |
 | Review the request queue | | ✓ | ✓ |
 | Set intro/credits markers (API) | | ✓ | ✓ |
-| The Admin panel: libraries, scans, health, users, logs, stats, activity, server settings, backups | | | ✓ |
+| The Admin panel: media folders, scans, health, users, logs, stats, activity, server settings, backups | | | ✓ |
 | Hide a title from everyone (API) | | | ✓ |
 
 The first account, made in the setup wizard, is an admin. Admins add everyone else in
@@ -31,12 +32,42 @@ sees **unrated** titles.
 
 - A title's rating is its own, if it has one, otherwise its series' rating (set in the
   series settings, or read from `ComicInfo.xml`'s `AgeRating`).
-- The limit applies everywhere: shelves, search, Continue, lists, direct links, file and
+- The limit applies everywhere: Home, search, Continue, libraries, direct links, file and
   page URLs, watch parties, OPDS, Mihon and KOReader.
 - **Admin → Health → Unrated** lists titles with no rating, which matters when accounts
   hide unrated titles.
 - An editor account can't have a limit (editors set age ratings, so it could lift its own).
   Make it a viewer first, or remove the limit before making it an editor.
+
+## What each account can see
+
+In **Admin → Users → Edit → What they can see**, an admin chooses what a viewer account can
+find, play and read. Each media folder gets one of:
+
+- **Everything** (the default),
+- **All but chosen titles**: everything except the series, shows and titles you pick,
+- **Only chosen titles**: just the series, shows and titles you pick, or
+- **Nothing**.
+
+Picking a series or show takes all of it, including episodes and volumes added later; **Pick
+titles** next to it chooses single ones instead. A film's trailers and extras go with the film.
+**Media folders added later** sets what happens with a folder that doesn't exist yet: show
+everything in it, or keep it hidden until you choose. **Give everything back** removes the limit.
+
+For example, with 100 films in Movies: give account A **Only chosen titles** with films 1–25 and account
+B **All but chosen titles** with films 1–25. B can then hide films 80–100 itself (see below) and bring them
+back whenever it likes, but it can never reach films 1–25.
+
+Rules:
+
+- Like a content limit, it applies everywhere: Home, search, Continue, libraries, direct links,
+  file and page URLs, watch parties, OPDS, Kobo, Mihon and KOReader. A media folder with nothing
+  the account can see isn't named to it at all.
+- Only viewer accounts can be limited. Admins and editors see everything (editors change series
+  names and ratings, so a limited one could widen its own access), and you can't limit your own
+  account. An account with a limit can't be made an editor until it's given everything back.
+- It works together with a content limit and Kids Mode: a title has to pass all of them.
+- Renaming or merging a series keeps it chosen.
 
 ## Kids Mode
 
@@ -44,7 +75,7 @@ A **Kids account** sees only what an admin or editor has made kids-safe. Everyth
 disappears, as if it weren't on the server.
 
 1. Make titles kids-safe, either:
-   - a whole library: switch it on in **Admin → Kids Mode**, or
+   - a whole media folder: switch it on in **Admin → Kids Mode**, or
    - a series or single title: **Kids** on its page (editors and admins). A series is added
      whole, including volumes or episodes added later.
 
@@ -56,42 +87,44 @@ Rules:
 
 - Admin and editor accounts can't be kids accounts (an editor could add titles to Kids Mode
   for itself), and you can't make your own account one.
-- A kids account sees only the libraries it can see something in, can't search for titles
-  outside the library (requests, lists), and gets no answer about series it can't see. The
-  same goes for libraries and series wholly above an account's content limit.
+- A kids account sees only the media folders it can see something in, can't search for
+  titles that aren't on the server (requests, libraries), and gets no answer about series it
+  can't see. The same goes for media folders and series wholly above an account's content
+  limit.
 - A content limit still applies on top, so a Teen-rated series added to Kids Mode is still
   hidden from a kids account limited to Everyone.
-- Like content limits, it applies everywhere: shelves, search, direct links, files, watch
+- Like content limits, it applies everywhere: Home, search, direct links, files, watch
   parties (a kids account can't join, or be moved to, something outside it) and the reading
   apps.
 
-## Hiding titles and libraries
+## Hiding titles and media folders
 
-- **Anyone** can hide a title from their own shelves: the ⋯ menu on its card → Hide.
+- **Anyone** can hide a title from their own view: the ⋯ menu on its card → Hide.
   **Settings → Hidden** brings it back.
 - **Anyone** can hide a whole series, or everything by one author: the ⋯ menu on a card →
   **Hide Series** or **Hide Author**, or the same buttons on a title or series page. For TV it's
   **Hide Show** / **Hide Creator**, for anime **Hide Anime** / **Hide Studio**, and for movies
   **Hide Collection** / **Hide Director**. It covers
-  every library (a series hidden in Books is hidden in Audiobooks too) and titles added later.
+  every media folder (a series hidden in Books is hidden in Audiobooks too) and titles added later.
   Names match whatever the capitalisation. An author is matched by the author field exactly,
   so a book credited to two people together isn't hidden by hiding one of them.
   **Settings → Hidden** lists them with how many titles each hides, and brings them back.
-- **Anyone** can hide whole libraries from themselves in **Settings → Hidden**: one switch
-  per library. Someone who only wants films switches off everything but Movies; someone
+- **Anyone** can hide whole media folders from themselves in **Settings → Hidden**: one
+  switch per media folder. Someone who only wants films switches off everything but Movies; someone
   else keeps Movies and Shows. It changes only their own account.
-- The same page has a **Kids content** switch, which hides kids-safe libraries and every
+- The same page has a **Kids content** switch, which hides kids-safe media folders and every
   series or title added to Kids Mode, wherever it lives. A kids account ignores it, since
   kids content is all it sees.
 - **An admin** can hide a title from everyone. There's no button for this yet; use the API:
   `POST /api/items/<id>/hide` with `{"global": true}`, and undo it with
   `POST /api/items/<id>/unhide` with `{"global": true}`.
 
-A hidden title, series or author, or anything in a hidden library, is also left out of search, Continue, lists
+A hidden title, series or author, or anything in a hidden media folder, is also left out of search, Continue, libraries
 and the reading apps, and refused when opened by direct link.
 
-Hiding is a personal choice, not a restriction: the person can switch a library back on
-whenever they like. To keep content from someone, use a content limit or Kids Mode.
+Hiding is a personal choice, not a restriction: the person can switch a media folder back on
+whenever they like. To keep content from someone, use [What each account can see](#what-each-account-can-see),
+a content limit or Kids Mode.
 
 ## Expiring accounts
 
@@ -129,10 +162,17 @@ extends it.
   Wrong two-factor codes there (turning two-factor on or off, new backup codes) are counted
   on their own and only a right code clears them, so a right password doesn't reset them.
   Signing in isn't affected.
-- From outside the home network, a sign-in that's refused because the account is home-only,
-  expired, or has no two-factor where that's required gets the same "Invalid username or
-  password" as a wrong password, so guessing can't confirm a password. The real reason is in
-  Admin → Logs. At home each keeps its own message.
+- From outside the home network, every refused sign-in gets the same answer, whether the
+  password was wrong or the account is home-only, expired, or has no two-factor where that's
+  required: "Wrong username or password. Away from home, an account may also need two-factor
+  or be limited to the home network; ask the server's admin." (still code P107, so the apps
+  treat it as before). Guessing can't confirm a password that way. At home each keeps its own
+  message.
+- The real reason is kept in the sign-in history: **Admin → Activity** shows it next to each
+  failed sign-in (Wrong password, Unknown username, Account expired, Home network only, Needs
+  two-factor away from home, Wrong two-factor code), as do Admin → Network's recent outside
+  sign-ins and Admin → Logs. Each person sees their own in **Settings → Sign-ins & history**.
+  The sign-in page never shows it.
 - A username that matches no account is recorded in the sign-in history and logs as its
   first two characters and its length only: it's often a password typed into the wrong box.
 - Image, audio and video URLs carry a separate **media token**. It's valid for 24 hours,
@@ -140,6 +180,33 @@ extends it.
   used to drive the account.
 - **Admin → Activity** shows each person's sign-in history and what they've been reading and
   watching.
+
+## Your devices
+
+Every sign-in counts as a device of its own: a browser, the phone app, a TV signed in with a
+code. **Settings → Devices** lists the ones still signed in to your account, with what each
+one is (for example "Safari on iPhone" or "Plinthio for Google TV"), whether it was last used
+at home, over Tailscale or from outside, its address, and when it was last used. The one
+you're using is marked.
+
+- **Give a device a name** so it's easy to recognise later ("Kitchen iPad"). A TV signed in
+  with a code starts with the name it gave itself.
+- **Sign out a device** you no longer use or don't recognise. It's signed out at once, on its
+  very next request, and has to sign in again. Signing out the device you're on works too.
+- **Sign out other devices** keeps only the one you're using. Unlike **Sign out of all
+  devices**, it leaves your API keys alone.
+- A device that hasn't been used for longer than a sign-in lasts (7 days by default) drops
+  off the list on its own.
+- Apps that were signed in before devices were listed keep working, and show up the next time
+  they open.
+
+To sign in a TV or another device with the code it shows, choose **Link a device** in the
+account menu (or open `/link` on your server) and type the code.
+
+Admins can see anyone's devices under **Admin → Users**, and sign one out for them, for
+example when a phone is lost or a TV has been given away. Signing someone else's device out
+is recorded in Admin → Logs. API keys aren't devices: they're listed and removed under
+**Settings → Apps & API keys**.
 
 ## Two-factor sign-in
 
@@ -182,9 +249,15 @@ Whether an account can be used outside the home network. See
   keys. Admins can't switch it off for themselves while away.
 - **Admin → Network → Require two-factor away from home**: accounts without two-factor can
   then only sign in at home, where they can set it up. A session started at home on such an
-  account stops working away from home too (P112). API keys aren't affected.
+  account stops working away from home too (P112). API keys aren't affected. From outside,
+  such an account is only told the username or password is wrong (see above), so while it's
+  on, Admin → Network lists the accounts it turns away and Admin → Users marks each one
+  **Refused away from home**. Tell those people to sign in at home and turn on two-factor in
+  Settings → Security. An account like that is also asked to, as a skippable step of its
+  first-run welcome.
 - Admin → Users shows who has two-factor, who's home-only, and where each person last signed
-  in from (home, Tailscale or outside). Admin → Network lists recent sign-ins from outside.
+  in from (home, Tailscale or outside). Admin → Network lists recent sign-ins from outside,
+  with the reason for any that failed.
 
 ## API keys
 

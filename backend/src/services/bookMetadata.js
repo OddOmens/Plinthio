@@ -1,5 +1,5 @@
 import fs from 'fs';
-import { readOtherEbookMeta } from './ebookFormats.js';
+import { readOtherEbookMeta, CONVERTIBLE_EXTS } from './ebookFormats.js';
 import path from 'path';
 import sax from 'sax';
 import AdmZip from 'adm-zip';
@@ -461,7 +461,7 @@ export function readEpubOpf(filePath) {
 export async function readBookMetadata(filePath, { pdfInfo = null } = {}) {
   const ext = path.extname(filePath).toLowerCase();
   let embedded = null;
-  if (['.mobi', '.azw', '.azw3', '.fb2'].includes(ext)) {
+  if (CONVERTIBLE_EXTS.has(ext)) {
     const other = readOtherEbookMeta(filePath);
     if (other) embedded = { ...other, authors: other.author ? [other.author] : [], seriesIndex: other.volume ?? null };
   }

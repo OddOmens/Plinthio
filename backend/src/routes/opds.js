@@ -175,10 +175,13 @@ router.get('/library/:libraryId/series/:seriesName', async (req, res) => {
 router.get('/readlists', async (req, res) => {
   try {
     const db = await getDb();
-    const lists = await db.all(
-      "SELECT * FROM collections WHERE user_id = ? AND COALESCE(type, 'collection') = 'readlist' AND COALESCE(category, 'read') = 'read' ORDER BY name ASC",
-      [req.user.id]
-    );
+    // New libraries for reading are stored as collections with the 'read' scope.
+    const lists = await db.all(`
+      SELECT * FROM collections WHERE user_id = ?
+      AND ((COALESCE(type, 'collection') = 'readlist' AND COALESCE(category, 'read') = 'read')
+        OR (COALESCE(type, 'collection') = 'collection' AND category = 'read'))
+      ORDER BY name ASC
+    `, [req.user.id]);
 
     sendFeed(res, feedWrapper({
       id: 'plinthio:readlists',

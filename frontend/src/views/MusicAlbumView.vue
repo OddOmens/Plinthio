@@ -1,8 +1,6 @@
 <template>
   <!-- One album: cover, artist, year, genres and length, then its songs by disc. -->
-  <div class="min-h-screen bg-background transition-colors" :class="isSidebarLayout ? 'flex flex-col md:flex-row' : 'flex flex-col'">
-    <Sidebar v-if="isSidebarLayout" active-type="music" @filter-type="goToShelf" @update:searchQuery="searchShelf" />
-    <Navbar v-else active-type="music" @filter-type="goToShelf" @update:searchQuery="searchShelf" />
+  <AppShell active-type="music">
 
     <main class="page-width mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 pb-40 flex-1 flex flex-col gap-6 min-w-0">
       <router-link to="/music" class="text-sm text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 self-start">
@@ -48,29 +46,22 @@
         </section>
       </template>
     </main>
-  </div>
+  </AppShell>
 </template>
 
 <script setup>
 import { ref, computed, watch } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import { useRoute } from 'vue-router';
 import { ArrowLeft, Loader2, Disc3, Play, Shuffle, ListStart, ListPlus, Radio } from '@lucide/vue';
 import api from '../api/client';
-import { useAuthStore } from '../stores/auth';
-import { useCustomizationStore } from '../stores/customization';
 import { useMusicStore } from '../stores/music';
 import { coverUrl } from '../utils/cover';
 import { songsAndLength } from '../utils/musicFormat';
-import Navbar from '../components/Navbar.vue';
-import Sidebar from '../components/Sidebar.vue';
+import AppShell from '../components/AppShell.vue';
 import SongList from '../components/music/SongList.vue';
 
 const route = useRoute();
-const router = useRouter();
-const authStore = useAuthStore();
-const customizationStore = useCustomizationStore();
 const music = useMusicStore();
-const isSidebarLayout = computed(() => customizationStore.effectiveLayoutMode(authStore.user) === 'sidebar');
 
 const loading = ref(true);
 const album = ref(null);
@@ -93,12 +84,6 @@ const discs = computed(() => {
   return out;
 });
 
-function goToShelf(type) {
-  router.push({ path: '/', query: { type } });
-}
-function searchShelf(q) {
-  router.push({ path: '/', query: { search: q } });
-}
 
 async function load() {
   loading.value = true;

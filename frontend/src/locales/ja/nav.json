@@ -1,17 +1,16 @@
 {
-  "lists": "リスト",
+  "lists": "ライブラリ",
   "liveTv": "ライブTV",
-  "searchLibrary": "ライブラリを検索...",
-  "searchEverything": "タイトル、著者、シリーズを検索...",
+  "searchLibrary": "検索",
+  "searchEverything": "タイトル、著者、シリーズを検索",
   "clearSearch": "検索をクリア",
   "openMenu": "メニューを開く",
   "closeMenu": "メニューを閉じる",
-  "backToShelves": "棚に戻る",
+  "backToShelves": "ホームに戻る",
   "account": {
     "menuTitle": "アカウントメニュー（{name}）",
     "menuLabel": "{name}のアカウントメニュー",
     "someone": "ユーザー",
-    "avatar": "アバター",
     "expires": "アカウントの有効期限：{date}",
     "expired": "期限切れ",
     "hoursLeft": "残り{count}時間",
@@ -27,8 +26,8 @@
     "requests": "リクエスト",
     "docs": "ドキュメント",
     "reportProblem": "問題を報告",
-    "lightMode": "ライトモード",
-    "darkMode": "ダークモード",
+    "theme": "テーマ",
+    "system": "システム",
     "logOut": "ログアウト"
   },
   "update": {
@@ -39,6 +38,7 @@
     "dismissLabel": "{version}のアップデート通知を閉じる",
     "dismissTitle": "次のバージョンまで表示しない",
     "where": "Plinthioを実行しているマシンの、{file}があるフォルダで：",
-    "backup": "新しいバージョンが起動する前に、データベースは自動的に{folder}にバックアップされます。"
+    "backup": "新しいバージョンが起動する前に、データベースは自動的に{folder}にバックアップされます。",
+    "appHow": "リリースページから新しい Plinthio Server をダウンロードし、このアプリに上書きインストールしてください。アカウント、進行状況、設定はそのまま残ります。"
   }
 }

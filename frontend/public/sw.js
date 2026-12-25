@@ -4,7 +4,7 @@
 //   offline  explicit downloads
 // API JSON, video and audio always go to the network so they're never stale.
 
-const VERSION = 'v5';
+const VERSION = 'v6';
 const SHELL_CACHE = `plinthio-shell-${VERSION}`;
 const IMAGE_CACHE = `plinthio-images-${VERSION}`;
 // Not versioned, so a worker update never throws away someone's downloads.
@@ -141,11 +141,19 @@ async function imageCacheFirst(request, url) {
   const hit = await cache.match(key);
   if (hit) return hit;
   const response = await fetch(request);
-  if (response.ok) {
+  if (response.ok && isKeepableImage(response)) {
     await cache.put(key, response.clone());
     trimCache(IMAGE_CACHE, MAX_IMAGE_ENTRIES);
   }
   return response;
+}
+
+// The no-art placeholder is SVG sent with no-cache: a scan or an editor may add the real
+// poster under the same URL, so it must not stick.
+function isKeepableImage(response) {
+  const type = response.headers.get('Content-Type') || '';
+  const cacheControl = response.headers.get('Cache-Control') || '';
+  return !type.startsWith('image/svg+xml') && !/no-cache|no-store/i.test(cacheControl);
 }
 
 self.addEventListener('fetch', (event) => {

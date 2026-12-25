@@ -21,7 +21,7 @@ backend/            Express API and media engine (ES modules, Node 24)
   test/             node:test suites; helpers/server.js boots a throwaway server per file
   scripts/          gen-error-docs.js → docs/error-codes.md
 frontend/           Vue 3 + Pinia + Tailwind, built with Vite
-  src/views/        One per page (Home = shelves, Title = series/title page, Admin, Settings, Party, Lists, Requests, Downloads, Docs, Login, Setup)
+  src/views/        One per page (Home = browsing by media type, Title = series/title page, Admin, Settings, Party, Lists, Requests, Downloads, Docs, Login, Setup)
   src/components/   Readers and players (MangaReader, EpubReader, AudioPlayer, VideoPlayer, PauseScreen), cards, admin panels
   src/stores/       auth, player (audio), downloads (offline), customization, dialog, theme
   src/utils/        mediaVocab (per-type words and routes), shelfEntries (series grouping), cover/mediaToken URLs, offline queue
@@ -35,7 +35,7 @@ docs/               This documentation
 
 | Service | Responsibility |
 | --- | --- |
-| `scanner.js` | Walks a library, identifies items (id = MD5 of path, with a move detector keyed on name + size), extracts metadata, marks missing and restored files, runs the artwork pass. One scan per library at a time |
+| `scanner.js` | Walks a media folder, identifies items (id = MD5 of path, with a move detector keyed on name + size), extracts metadata, marks missing and restored files, runs the artwork pass. One scan per media folder at a time |
 | `autoScan.js` | Periodic scans and the debounced file watcher |
 | `metadata.js` | Per-type extraction: audio tags, comic archives and `ComicInfo.xml`, EPUB OPF, PDF info, video file names |
 | `titleCleaner.js` | File name → title, year, season/episode |
@@ -72,7 +72,7 @@ items table is created.
 | `api_keys` | SHA-256 of each key (`key`), `key_md5` = SHA-256 of the key's MD5, for KOReader (it sends the MD5, which is hashed before the lookup), last 4 characters |
 | `libraries` | Folder, type, `kids_allowed` |
 | `items` | One row per file: title, series, volume (episodes encode season + episode/1000), format, pages or duration, metadata, cover, `extra_type`/`extra_of`, `missing_since`, TMDB id and cached `credits_json`, KOReader hashes |
-| `series_settings` | Per library + series: display name, reading direction, age rating |
+| `series_settings` | Per media folder + series: display name, reading direction, age rating |
 | `user_progress` | Per user + item: time or page, percent, finished, skipped, EPUB CFI, playback rate |
 | `music_artists`, `music_track_artists` | Artists (id `ar` + MD5 of the lower-cased name) and which songs they're on, as album or track artist |
 | `music_plays` | One row per play of a song: position, seconds listened, whether it counted (half the song or four minutes). A counted play also goes into `play_finishes`, and listening into `play_hours` |
@@ -81,7 +81,7 @@ items table is created.
 | `user_hidden_rules` | Series and authors one account has hidden (`library_id` empty = every library) |
 | `kids_titles` | Series or single titles in Kids Mode |
 | `bookmarks`, `user_ratings` | Bookmarks and notes, star ratings |
-| `collections`, `collection_items`, `list_external_entries` | Custom folders and Lists (library items and outside titles) |
+| `collections`, `collection_items`, `list_external_entries` | Each person's libraries: category, smart and mixed (titles on the server and outside titles) |
 | `media_requests` | Requests and their review state |
 | `intro_credit_markers` | Skip intro/credits ranges |
 | `tmdb_collections` | Cached TMDB collection parts |
@@ -97,7 +97,7 @@ with `AND` that excludes:
 - titles whose file is missing (`missing_since`) or that were offloaded (`offloaded_at`);
   title pages, a film's collection and lists pass `{ includeOffloaded: true }` to show
   offloaded ones greyed
-- for Kids accounts, anything not in a kids library or `kids_titles`
+- for Kids accounts, anything not in a kids media folder or `kids_titles`
 - anything above the account's content limit (the title's rating, else its series')
 
 It has no bind parameters, so it can be appended to any query without disturbing parameter
@@ -106,7 +106,7 @@ order. Per-user and global hides (`item_visibility`) are checked alongside it.
 pages, covers, credits, watch parties.
 
 **A new route that returns titles or files must use one of these.** The Kids Mode,
-parental-control and missing-files tests exercise shelves, direct links, files and parties
+parental-control and missing-files tests exercise Home, direct links, files and parties
 to catch a route that forgets.
 
 Roles are checked with `requireAdmin` or `requireEditor` after `authenticateToken`.
@@ -167,8 +167,8 @@ limit). Rows left `running` by a shutdown are queued again at startup, and files
 
 - **Per-type vocabulary** (Volume/Episode/Book, Read/Watch/Listen, which reader) lives in
   `utils/mediaVocab.js`. Use it rather than `if (mediaType === …)` chains in views.
-- **Shelf grouping** (series cards, never loose volumes) is `utils/shelfEntries.js`, shared
-  by every view mode.
+- **Series grouping on Home** (series cards, never loose volumes) is `utils/shelfEntries.js`,
+  shared by every way to browse.
 - **Offline:** `stores/downloads.js` stores files in the service worker's `plinthio-offline`
   cache under token-free keys, and keeps the manifest in localStorage. `utils/offlineQueue.js`
   replays progress saved offline.
@@ -201,7 +201,7 @@ node --test test/kids-mode.test.js   # one suite
 - Fixtures: `test/fixtures/tiny.mp4` and `three-pages.pdf`. Comic archives are built in the
   test with adm-zip.
 - Tests that need ffmpeg, poppler or 7-Zip skip without them. CI installs all three.
-- Library creation starts a background scan, so a test that scans must retry while the
+- Adding a media folder starts a background scan, so a test that scans must retry while the
   answer is `status: 'busy'` (see `missing-files.test.js`).
 - The frontend has no unit tests. UI changes are checked in headless Chromium (Playwright)
   at 1440×900, 820×1180 touch and 390×844 touch, looking for console errors and horizontal

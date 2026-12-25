@@ -3,6 +3,7 @@
   "description": "Waar Plinthio vandaan gebruikt kan worden, en tweestapsverificatie buiten de deur.",
   "checkAgain": "Opnieuw controleren",
   "device": {
+    "title": "Dit apparaat",
     "connectingFrom": "Dit apparaat maakt verbinding vanaf {where}",
     "where": {
       "home": "je thuisnetwerk",
@@ -39,7 +40,15 @@
     },
     "text": "De server is bereikbaar vanaf internet. Tweestapsverificatie aanzetten voor admins (Instellingen → Beveiliging) wordt sterk aangeraden."
   },
+  "refusedAway": {
+    "title": {
+      "one": "{count} account wordt buitenshuis geweigerd",
+      "other": "{count} accounts worden buitenshuis geweigerd"
+    },
+    "text": "Buitenshuis is tweestapsverificatie verplicht en deze accounts hebben die niet. Van buitenaf horen ze alleen dat de gebruikersnaam of het wachtwoord verkeerd is, dus laat het ze weten: ze kunnen thuis inloggen en het aanzetten via Instellingen → Beveiliging."
+  },
   "settings": {
+    "title": "Wie verbinding mag maken",
     "remoteAccess": {
       "title": "Toegang van buiten het thuisnetwerk toestaan",
       "text": "Uit: alleen apparaten thuis (en op Tailscale, hieronder) kunnen inloggen of iets gebruiken; internet krijgt ‘alleen thuis beschikbaar’. Aan: iedereen met een account dat buitenshuis mag, kan overal vandaan inloggen. Dit bepaalt alleen wie erin mag: om de server vanaf internet te bereiken heb je ook Tailscale Funnel (geen domein nodig) of een webadres (de add-on voor een openbaar adres) nodig."
@@ -55,6 +64,7 @@
     }
   },
   "accounts": {
+    "title": "Accounts en tweestapsverificatie",
     "total": "Accounts",
     "withTwoFactor": "Met tweestapsverificatie",
     "homeOnly": "Alleen thuis",
@@ -68,7 +78,7 @@
     "failed": "mislukt"
   },
   "docsHint": "Zo bereik je Plinthio van buitenaf (Tailscale, of een webadres voor gasten), stap voor stap: {link}, of {file} op GitHub.",
-  "docsLink": "Documentatie → Toegang op afstand & Tailscale",
+  "docsLink": "Documentatie → Toegang op afstand en Tailscale",
   "confirm": {
     "title": "Toegang van buitenaf toestaan?",
     "message": "Iedereen met een account (dat buitenshuis mag) kan dan via internet inloggen, zodra de server een webadres heeft. Gebruik sterke wachtwoorden, en overweeg tweestapsverificatie verplicht te maken buitenshuis.",

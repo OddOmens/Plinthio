@@ -1,0 +1,17 @@
+{
+  "name": "plinthio-server-app",
+  "version": "1.18.0",
+  "private": true,
+  "description": "Plinthio Server for macOS and Windows: runs a Plinthio server on this computer from the menu bar or system tray",
+  "scripts": {
+    "bundle": "node scripts/prepare-bundle.mjs",
+    "build": "tauri build",
+    "icons": "tauri icon icon-source.png",
+    "smoke": "node scripts/smoke-test.mjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.9.0"
+  },
+  "license": "AGPL-3.0-only",
+  "author": "Odd Omens LLC"
+}

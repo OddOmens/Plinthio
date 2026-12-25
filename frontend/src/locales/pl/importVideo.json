@@ -1,0 +1,50 @@
+{
+  "emby": {
+    "name": "Emby",
+    "desc": "Obejrzane filmy i odcinki z datami, miejscami wznowienia, ocenami i ulubionymi",
+    "intro": "Wpisz adres swojego serwera Emby i zaloguj się:",
+    "steps": {
+      "1": "Użyj adresu, pod którym otwierasz Emby, na przykład http://192.168.1.10:8096.",
+      "2": "Zaloguj się własną nazwą użytkownika i hasłem Emby. Odczytywana jest tylko Twoja historia.",
+      "3": "Administratorzy mogą zamiast tego użyć klucza API (Settings → Advanced → API Keys) i podać nazwę użytkownika, którego historię chcesz przenieść."
+    },
+    "hint": "Filmy i seriale są dopasowywane po identyfikatorach TMDB, IMDb lub TVDB, więc oba serwery powinny mieć pobrane metadane.",
+    "keyLabel": "Klucz API",
+    "urlPlaceholder": "http://192.168.1.10:8096",
+    "warnings": {
+      "unnumbered": "{file}: niektóre odcinki nie mają numeru sezonu lub odcinka i zostały pominięte."
+    }
+  },
+  "jellyfin": {
+    "name": "Jellyfin",
+    "desc": "Obejrzane filmy i odcinki z datami, miejscami wznowienia, ocenami i ulubionymi",
+    "intro": "Wpisz adres swojego serwera Jellyfin i zaloguj się:",
+    "steps": {
+      "1": "Użyj adresu, pod którym otwierasz Jellyfin, na przykład http://192.168.1.10:8096.",
+      "2": "Zaloguj się własną nazwą użytkownika i hasłem Jellyfin. Odczytywana jest tylko Twoja historia.",
+      "3": "Administratorzy mogą zamiast tego użyć klucza API (Dashboard → API Keys) i podać nazwę użytkownika, którego historię chcesz przenieść."
+    },
+    "hint": "Filmy i seriale są dopasowywane po identyfikatorach TMDB, IMDb lub TVDB, więc oba serwery powinny mieć pobrane metadane.",
+    "keyLabel": "Klucz API",
+    "urlPlaceholder": "http://192.168.1.10:8096",
+    "warnings": {
+      "unnumbered": "{file}: niektóre odcinki nie mają numeru sezonu lub odcinka i zostały pominięte."
+    }
+  },
+  "plex": {
+    "name": "Plex",
+    "desc": "Obejrzane filmy i odcinki z datami, miejscami wznowienia i ocenami",
+    "intro": "Wpisz adres swojego Plex Media Server i swój X-Plex-Token:",
+    "steps": {
+      "1": "Użyj adresu samego serwera, na przykład http://192.168.1.10:32400.",
+      "2": "Aby znaleźć token, otwórz dowolny film w Plex Web, wybierz ⋯ → Get Info → View XML i skopiuj to, co stoi po X-Plex-Token= w pasku adresu.",
+      "3": "Token należy do jednego konta: każda osoba w Plex Home importuje własnym."
+    },
+    "hint": "Historia zapisana tylko na plex.tv i watchlista Plex nie znajdują się na Twoim serwerze i nie da się ich odczytać.",
+    "keyLabel": "X-Plex-Token",
+    "urlPlaceholder": "http://192.168.1.10:32400",
+    "warnings": {
+      "unnumbered": "{file}: niektóre odcinki nie mają numeru sezonu lub odcinka i zostały pominięte."
+    }
+  }
+}

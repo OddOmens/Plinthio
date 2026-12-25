@@ -1,0 +1,45 @@
+{
+  "data": {
+    "MediaListCollection": {
+      "hasNextChunk": true,
+      "lists": [
+        {
+          "name": "Watching",
+          "isCustomList": false,
+          "entries": [
+            {
+              "status": "CURRENT",
+              "score": 90,
+              "progress": 3,
+              "progressVolumes": null,
+              "completedAt": { "year": null, "month": null, "day": null },
+              "media": {
+                "id": 154587, "idMal": 52991, "format": "TV", "episodes": 28, "volumes": null, "seasonYear": 2023,
+                "title": { "english": "Frieren: Beyond Journey's End", "romaji": "Sousou no Frieren", "native": "葬送のフリーレン" },
+                "synonyms": ["Frieren at the Funeral"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Comfort shows",
+          "isCustomList": true,
+          "entries": [
+            {
+              "status": "CURRENT",
+              "score": 90,
+              "progress": 3,
+              "progressVolumes": null,
+              "completedAt": { "year": null, "month": null, "day": null },
+              "media": {
+                "id": 154587, "idMal": 52991, "format": "TV", "episodes": 28, "volumes": null, "seasonYear": 2023,
+                "title": { "english": "Frieren: Beyond Journey's End", "romaji": "Sousou no Frieren", "native": "葬送のフリーレン" },
+                "synonyms": ["Frieren at the Funeral"]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

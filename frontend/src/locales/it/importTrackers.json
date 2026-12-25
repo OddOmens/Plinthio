@@ -1,0 +1,92 @@
+{
+  "anilist": {
+    "name": "AniList",
+    "desc": "Liste di anime e manga tramite nome utente: episodi, volumi, voti, date di fine e liste personalizzate",
+    "intro": "Inserisci il tuo nome utente AniList. Si può leggere solo una lista pubblica:",
+    "steps": {
+      "1": "Il tuo nome utente è nell'indirizzo del profilo: anilist.co/user/TuoNome.",
+      "2": "Se la lista è privata, rendila pubblica per l'importazione, oppure esportala in XML dalle impostazioni delle liste di AniList e importa quel file con MyAnimeList.",
+      "3": "Le liste personalizzate diventano librerie, a cui puoi dare un nome prima di confermare."
+    },
+    "hint": "Ad AniList viene inviato solo il tuo nome utente.",
+    "warnings": {
+      "chaptersOnly": "{file}: alcuni manga sono contati solo in capitoli, quindi i loro volumi non sono stati segnati come letti."
+    }
+  },
+  "myanimelist": {
+    "name": "MyAnimeList",
+    "desc": "Liste di anime e manga: episodi visti, volumi letti, voti, date di fine e titoli da vedere",
+    "intro": "Esporta entrambe le liste su MyAnimeList, poi scegli qui i due file insieme:",
+    "steps": {
+      "1": "Dopo l'accesso a myanimelist.net, apri myanimelist.net/panel.php?go=export.",
+      "2": "Scegli Anime List e premi Export My List, poi fai lo stesso con Manga List. Ogni download è un file .xml.gz; non serve estrarlo.",
+      "3": "Da Kitsu, esporta la tua libreria come file XML di MyAnimeList nelle impostazioni di Kitsu e scegli qui quel file."
+    },
+    "hint": "Una serie che questo server ha associato ad AniList viene trovata tramite il suo ID, le altre tramite il titolo. Una stagione successiva, come Season 2, va in quella stagione della serie.",
+    "fileKinds": {
+      "animeList": "Lista anime",
+      "mangaList": "Lista manga"
+    },
+    "warnings": {
+      "chaptersOnly": "{file}: alcuni manga sono contati solo in capitoli, quindi i loro volumi non sono stati segnati come letti."
+    }
+  },
+  "letterboxd": {
+    "name": "Letterboxd",
+    "desc": "Film visti con le date, voti, lista da guardare e liste",
+    "intro": "Su letterboxd.com esporta i tuoi dati, poi scegli qui lo ZIP:",
+    "steps": {
+      "1": "Apri Settings, poi la scheda Data, e scegli Export your data.",
+      "2": "Scegli lo ZIP scaricato. Vanno bene anche i suoi file singoli, come diary.csv."
+    },
+    "hint": "Letterboxd non ha ID dei film, quindi i film vengono abbinati per titolo e anno. Ogni lista diventa una delle tue librerie.",
+    "fileKinds": {
+      "export": "Esportazione Letterboxd",
+      "diary": "Diario",
+      "ratings": "Voti",
+      "watched": "Film visti",
+      "watchlist": "Da guardare",
+      "list": "Lista"
+    }
+  },
+  "imdb": {
+    "name": "IMDb",
+    "desc": "Voti, lista da guardare e liste",
+    "intro": "Su imdb.com esporta ciò che ti serve, poi scegli qui tutti i file CSV insieme:",
+    "steps": {
+      "1": "Voti: apri Your ratings e scegli Export.",
+      "2": "Da guardare: apri la tua Watchlist e scegli Export.",
+      "3": "Liste: apri una lista e scegli Export. Ogni lista diventa una delle tue librerie.",
+      "4": "IMDb prepara i file. Scaricali da Your exports quando sono pronti."
+    },
+    "hint": "Un film votato viene segnato come visto, senza data, perché IMDb non registra quando l'hai visto. Una serie votata porta solo il suo voto.",
+    "fileKinds": {
+      "ratings": "Voti",
+      "watchlist": "Da guardare",
+      "list": "Lista"
+    },
+    "warnings": {
+      "episodes": "{file} vota singoli episodi. IMDb non dice a quale serie appartengano, quindi vengono tralasciati."
+    }
+  },
+  "trakt": {
+    "name": "Trakt",
+    "desc": "Ogni visione con la data, voti, punti di ripresa, lista da guardare e liste",
+    "intro": "Su trakt.tv richiedi l'esportazione dei tuoi dati, poi scegli qui lo ZIP:",
+    "steps": {
+      "1": "Apri Settings, poi Data, e avvia un'esportazione.",
+      "2": "Trakt ti manda un link via email quando è pronta. Scarica lo ZIP e sceglilo qui. Vanno bene anche i suoi file JSON singoli."
+    },
+    "hint": "Film e serie vengono abbinati tramite i loro ID TMDB, IMDb e TVDB. Ognuna delle tue liste diventa una delle tue librerie.",
+    "fileKinds": {
+      "export": "Esportazione Trakt",
+      "history": "Cronologia visioni",
+      "watched": "Visti",
+      "ratings": "Voti",
+      "playback": "Titoli in pausa",
+      "watchlist": "Da guardare",
+      "list": "Lista",
+      "lists": "Nomi delle liste"
+    }
+  }
+}

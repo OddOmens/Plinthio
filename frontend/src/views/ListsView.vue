@@ -1,41 +1,60 @@
 <template>
-  <div class="min-h-screen bg-background transition-colors" :class="isSidebarLayout ? 'flex flex-col md:flex-row' : 'flex flex-col'">
-    <Sidebar v-if="isSidebarLayout" active-type="" @filter-type="goToShelf" @update:searchQuery="searchShelf" />
-    <Navbar v-else active-type="" @filter-type="goToShelf" @update:searchQuery="searchShelf" />
-
+  <AppShell>
     <main class="page-width mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 pb-24 flex-1 flex flex-col gap-6 min-w-0">
-      <!-- ─── All lists ───────────────────────────────────────────────────────── -->
+      <!-- ─── All libraries ───────────────────────────────────────────────────── -->
       <template v-if="!openListId">
         <div class="flex flex-wrap items-end justify-between gap-3">
-          <div class="min-w-0">
+          <div class="min-w-0 max-w-2xl">
             <h1 class="text-2xl font-bold tracking-tight text-foreground">{{ $t('lists.title') }}</h1>
             <p class="text-sm text-muted-foreground mt-1">
               {{ $t('lists.intro') }}
             </p>
           </div>
-          <router-link
-            to="/requests"
-            class="h-9 px-3 rounded-xl bg-secondary text-secondary-foreground hover:bg-secondary/80 text-sm font-medium flex items-center gap-2 transition flex-shrink-0"
-          >
-            <Inbox class="w-4 h-4" />
-            {{ $t('lists.requests') }}
-          </router-link>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              @click="creatingOpen = true"
+              class="h-9 px-3 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 text-sm font-semibold flex items-center gap-1.5 transition whitespace-nowrap"
+            >
+              <Plus class="w-4 h-4" />
+              {{ $t('lists.newList') }}
+            </button>
+            <router-link
+              to="/requests"
+              class="h-9 px-3 rounded-xl bg-secondary text-secondary-foreground hover:bg-secondary/80 text-sm font-medium flex items-center gap-2 transition whitespace-nowrap"
+            >
+              <Inbox class="w-4 h-4" />
+              {{ $t('lists.requests') }}
+            </router-link>
+          </div>
         </div>
 
-        <!-- Category tabs, like the shelf's -->
-        <div class="flex items-center gap-1 bg-muted/50 p-1 rounded-xl border border-border overflow-x-auto no-scrollbar self-start max-w-full" role="tablist">
-          <button
-            v-for="cat in LIST_CATEGORIES"
-            :key="cat.id"
-            role="tab"
-            :aria-selected="category === cat.id"
-            @click="setCategory(cat.id)"
-            class="h-8.5 px-3 rounded-lg text-sm font-medium transition flex items-center gap-1.5 flex-shrink-0 whitespace-nowrap"
-            :class="category === cat.id ? 'bg-background text-foreground shadow-sm font-semibold' : 'text-muted-foreground hover:text-foreground'"
-          >
-            <component :is="CATEGORY_ICONS[cat.id]" class="w-4 h-4" />
-            {{ cat.label }}
-          </button>
+        <!-- What the libraries hold, and their names -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex flex-wrap items-center gap-1 bg-muted/50 p-1 rounded-xl border border-border max-w-full" role="group" :aria-label="$t('lists.index.filter')">
+            <button
+              v-for="cat in FILTERS"
+              :key="cat.id"
+              type="button"
+              :aria-pressed="String(category === cat.id)"
+              @click="setCategory(cat.id)"
+              class="h-8.5 px-3 rounded-lg text-sm font-medium transition flex items-center gap-1.5 flex-shrink-0 whitespace-nowrap"
+              :class="category === cat.id ? 'bg-background text-foreground shadow-sm font-semibold' : 'text-muted-foreground hover:text-foreground'"
+            >
+              <component :is="FILTER_ICONS[cat.id]" class="w-4 h-4" aria-hidden="true" />
+              {{ cat.label }}
+            </button>
+          </div>
+          <label class="relative flex-1 min-w-[min(17rem,100%)] max-w-sm">
+            <span class="sr-only">{{ $t('lists.index.search') }}</span>
+            <Search class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" aria-hidden="true" />
+            <input
+              v-model="nameQuery"
+              type="search"
+              :placeholder="$t('lists.index.search')"
+              class="w-full h-9 pl-9 pr-3 rounded-xl bg-background border border-border text-sm text-foreground"
+            />
+          </label>
         </div>
 
         <p v-if="error" class="text-sm text-destructive">{{ error }}</p>
@@ -44,10 +63,25 @@
           <div v-for="n in 6" :key="n" class="aspect-[2/3] rounded-xl bg-muted/50 animate-pulse" />
         </div>
 
-        <div v-else class="poster-grid gap-x-3 gap-y-6 sm:gap-x-4">
-          <!-- Each list as a card: a collage of its first few titles -->
+        <div v-else-if="!lists.length && !error" class="py-16 px-4 text-center border border-dashed border-border rounded-2xl bg-card/50">
+          <FolderHeart class="w-7 h-7 mx-auto text-muted-foreground" />
+          <p class="text-sm font-medium text-foreground mt-3">{{ $t('lists.index.none') }}</p>
           <button
-            v-for="list in lists"
+            type="button"
+            @click="creatingOpen = true"
+            class="mt-4 h-9 px-3 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 text-sm font-semibold inline-flex items-center gap-1.5 transition whitespace-nowrap"
+          >
+            <Plus class="w-4 h-4" />
+            {{ $t('lists.newList') }}
+          </button>
+        </div>
+
+        <p v-else-if="!shownLists.length && !error" class="py-10 text-center text-sm text-muted-foreground">{{ $t('lists.index.noMatch') }}</p>
+
+        <div v-else-if="!error" class="poster-grid gap-x-3 gap-y-6 sm:gap-x-4">
+          <!-- Each library as a card: a collage of its first few titles -->
+          <button
+            v-for="list in shownLists"
             :key="list.id"
             type="button"
             @click="openList(list.id)"
@@ -57,67 +91,45 @@
               <template v-if="list.previews?.length">
                 <div v-for="n in 4" :key="n" class="bg-muted overflow-hidden">
                   <img
-                    v-if="list.previews[n - 1]"
+                    v-if="list.previews[n - 1] && previewCover(list.previews[n - 1])"
                     :src="previewCover(list.previews[n - 1])"
                     alt=""
                     loading="lazy"
                     referrerpolicy="no-referrer"
                     class="w-full h-full object-cover"
                     :class="previewClass(list.previews[n - 1])"
+                    @error="($event.target.style.visibility = 'hidden')"
                   />
                 </div>
               </template>
               <div v-else class="col-span-2 row-span-2 flex items-center justify-center text-muted-foreground">
-                <ListOrdered class="w-8 h-8" />
+                <component :is="libraryIcon(list)" class="w-8 h-8" aria-hidden="true" />
               </div>
             </div>
             <p class="mt-2 text-sm font-semibold text-foreground truncate group-hover:underline flex items-center gap-1">
-              <Wand2 v-if="list.type === 'smart'" class="w-3.5 h-3.5 text-primary flex-shrink-0" :aria-label="$t('features.smart.badge')" />
+              <Wand2 v-if="list.type === 'smart'" class="w-3.5 h-3.5 text-primary flex-shrink-0" aria-hidden="true" />
               <span class="truncate">{{ list.name }}</span>
+              <span v-if="list.type === 'smart'" class="sr-only">, {{ $t('features.smart.badge') }}</span>
             </p>
-            <p class="text-xs text-muted-foreground">{{ $t('lists.titleCount', { count: list.item_count }) }}</p>
+            <p class="text-xs text-muted-foreground truncate">
+              {{ $t('lists.titleCount', { count: list.item_count }) }}<template v-if="scopeLabel(list)"> · {{ scopeLabel(list) }}</template>
+            </p>
           </button>
 
-          <!-- New list -->
-          <div class="flex flex-col min-w-0">
-            <form
-              v-if="creatingOpen"
-              @submit.prevent="createList"
-              class="aspect-[2/3] rounded-xl border-2 border-dashed border-primary/40 bg-primary/5 p-3 flex flex-col justify-center gap-2"
-            >
-              <input
-                ref="newListInput"
-                v-model="newListName"
-                type="text"
-                :placeholder="$t(`lists.newListName.${currentCategory.id}`)"
-                class="h-9 px-3 rounded-lg bg-background border border-border text-sm text-foreground w-full"
-                @keydown.esc="creatingOpen = false"
-              />
-              <button type="submit" :disabled="!newListName.trim() || creating" class="h-9 rounded-lg bg-primary text-primary-foreground text-sm font-semibold disabled:opacity-50">
-                {{ $t('common.create') }}
-              </button>
-              <button type="button" @click="creatingOpen = false" class="h-8 text-xs text-muted-foreground hover:text-foreground">{{ $t('common.cancel') }}</button>
-            </form>
-            <button
-              v-else
-              type="button"
-              @click="startCreating"
-              class="aspect-[2/3] rounded-xl border-2 border-dashed border-border hover:border-muted-foreground/50 hover:bg-muted/30 transition flex flex-col items-center justify-center gap-2 text-muted-foreground"
-            >
-              <Plus class="w-6 h-6" />
-              <span class="text-sm font-medium">{{ $t('lists.newList') }}</span>
-            </button>
-            <button type="button" class="mt-2 self-start text-xs font-medium text-primary hover:underline flex items-center gap-1" @click="smartEditor = { list: null }">
-              <Wand2 class="w-3.5 h-3.5" /> {{ $t('features.smart.newButton') }}
-            </button>
-            <p v-if="!lists.length && !creatingOpen && !error" class="mt-2 text-xs text-muted-foreground">
-              {{ $t(`lists.noLists.${currentCategory.id}`) }}
-            </p>
-          </div>
+          <!-- The tile carries no words: a narrow column can't fit every language's label. -->
+          <button
+            type="button"
+            @click="creatingOpen = true"
+            :aria-label="$t('lists.newList')"
+            :title="$t('lists.newList')"
+            class="aspect-[2/3] rounded-xl border-2 border-dashed border-border hover:border-muted-foreground/50 hover:bg-muted/30 transition flex items-center justify-center text-muted-foreground"
+          >
+            <Plus class="w-7 h-7" />
+          </button>
         </div>
       </template>
 
-      <!-- ─── One list ────────────────────────────────────────────────────────── -->
+      <!-- ─── One library ─────────────────────────────────────────────────────── -->
       <template v-else>
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div class="min-w-0 flex items-start gap-3">
@@ -131,20 +143,38 @@
               <ArrowLeft class="w-4 h-4" />
             </button>
             <div class="min-w-0">
-              <h1 class="text-2xl font-bold tracking-tight text-foreground truncate">{{ openListInfo?.name || $t('lists.listFallback') }}</h1>
+              <form v-if="renaming" @submit.prevent="saveRename" class="flex flex-wrap items-center gap-2">
+                <input
+                  ref="renameInput"
+                  v-model="renameValue"
+                  type="text"
+                  maxlength="200"
+                  :aria-label="$t('lists.libraryName')"
+                  class="flex-1 min-w-[12rem] h-9 px-3 rounded-xl bg-background border border-border text-base font-semibold text-foreground"
+                  @keydown.esc="renaming = false"
+                />
+                <button type="submit" :disabled="!renameValue.trim() || savingName" class="h-9 px-3 rounded-xl bg-primary text-primary-foreground text-sm font-semibold whitespace-nowrap disabled:opacity-50">
+                  {{ $t('common.save') }}
+                </button>
+                <button type="button" @click="renaming = false" class="h-9 px-3 rounded-xl text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted whitespace-nowrap">
+                  {{ $t('common.cancel') }}
+                </button>
+              </form>
+              <h1 v-else class="text-2xl font-bold tracking-tight text-foreground truncate">{{ openListInfo?.name || $t('lists.listFallback') }}</h1>
               <p class="text-sm text-muted-foreground mt-0.5">
                 {{ $t('lists.titleCount', { count: entries.length }) }}<template v-if="notOwnedCount"> · {{ $t('lists.notInLibrary', { count: notOwnedCount }) }}</template>
               </p>
             </div>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <button
               v-if="openListInfo"
               type="button"
               @click="togglePinned"
-              class="h-9 px-3 rounded-xl text-sm font-medium flex items-center gap-1.5 transition"
+              class="h-9 px-3 rounded-xl text-sm font-medium flex items-center gap-1.5 transition whitespace-nowrap"
               :class="openListInfo.pinned_home ? 'bg-primary/15 text-primary' : 'bg-secondary text-secondary-foreground hover:bg-secondary/80'"
               :aria-pressed="String(!!openListInfo.pinned_home)"
+              :aria-label="$t('features.home.showOnHome')"
               :title="$t('features.home.showOnHomeHint')"
             >
               <Pin class="w-4 h-4" />
@@ -153,26 +183,37 @@
             <button
               v-if="isSmart"
               type="button"
-              @click="smartEditor = { list: openListInfo }"
-              class="h-9 px-3 rounded-xl text-sm font-medium flex items-center gap-1.5 transition bg-secondary text-secondary-foreground hover:bg-secondary/80"
+              @click="smartEditor = { list: openListInfo, category: openListInfo.category || 'all' }"
+              class="h-9 px-3 rounded-xl text-sm font-medium flex items-center gap-1.5 transition bg-secondary text-secondary-foreground hover:bg-secondary/80 whitespace-nowrap"
             >
               <Wand2 class="w-4 h-4" />
               {{ $t('features.smart.editRules') }}
             </button>
             <button
-              v-if="!isSmart"
+              v-if="canAddExternal"
               type="button"
               @click="showSearch = !showSearch"
-              class="h-9 px-3 rounded-xl text-sm font-medium flex items-center gap-1.5 transition"
+              class="h-9 px-3 rounded-xl text-sm font-medium flex items-center gap-1.5 transition whitespace-nowrap"
               :class="showSearch ? 'bg-primary text-primary-foreground' : 'bg-secondary text-secondary-foreground hover:bg-secondary/80'"
             >
               <Plus class="w-4 h-4" />
               {{ $t('lists.addTitles') }}
             </button>
             <button
+              v-if="openListInfo"
+              type="button"
+              @click="startRename"
+              class="h-9 px-3 rounded-xl text-sm font-medium flex items-center gap-1.5 transition bg-secondary text-secondary-foreground hover:bg-secondary/80 whitespace-nowrap"
+              :aria-label="$t('lists.rename')"
+            >
+              <Pencil class="w-4 h-4" />
+              <span class="hidden sm:inline">{{ $t('lists.rename') }}</span>
+            </button>
+            <button
               type="button"
               @click="deleteList"
-              class="h-9 px-3 rounded-xl text-sm font-medium text-muted-foreground hover:text-destructive hover:bg-muted flex items-center gap-1.5 transition"
+              class="h-9 px-3 rounded-xl text-sm font-medium text-muted-foreground hover:text-destructive hover:bg-muted flex items-center gap-1.5 transition whitespace-nowrap"
+              :aria-label="$t('lists.deleteList')"
             >
               <Trash2 class="w-4 h-4" />
               <span class="hidden sm:inline">{{ $t('lists.deleteList') }}</span>
@@ -182,8 +223,8 @@
 
         <p v-if="isSmart" class="text-xs text-muted-foreground -mt-3">{{ $t('features.smart.liveHint') }}</p>
 
-        <div v-if="showSearch && !isSmart" class="rounded-2xl border border-border bg-card p-4">
-          <ExternalTitleSearch :search-types="openCategory.searchTypes">
+        <div v-if="showSearch && canAddExternal" class="rounded-2xl border border-border bg-card p-4">
+          <ExternalTitleSearch :search-types="searchTypes">
             <template #action="{ result, mediaType }">
               <span v-if="inList(result)" class="h-8 px-3 rounded-lg text-xs font-medium text-muted-foreground flex items-center gap-1">
                 <Check class="w-3.5 h-3.5" /> {{ $t('lists.inList') }}
@@ -208,9 +249,15 @@
         <div v-else-if="openListInfo && entries.length === 0" class="py-16 text-center border border-dashed border-border rounded-2xl bg-card/50">
           <ListOrdered class="w-7 h-7 mx-auto text-muted-foreground" />
           <p class="text-sm font-medium text-foreground mt-3">{{ $t('lists.empty.title') }}</p>
-          <I18nT keypath="lists.empty.hint" tag="p" class="text-xs text-muted-foreground mt-1">
-            <template #addTitles><strong>{{ $t('lists.addTitles') }}</strong></template>
-          </I18nT>
+          <template v-if="canAddExternal">
+            <I18nT keypath="lists.empty.hint" tag="p" class="text-xs text-muted-foreground mt-1">
+              <template #addTitles><strong>{{ $t('lists.addTitles') }}</strong></template>
+            </I18nT>
+            <I18nT keypath="lists.empty.mixedHint" tag="p" class="text-xs text-muted-foreground mt-1">
+              <template #dots><strong>...</strong></template>
+            </I18nT>
+          </template>
+          <p v-else-if="isSmart" class="text-xs text-muted-foreground mt-1">{{ $t('lists.empty.smart') }}</p>
         </div>
 
         <div v-else class="poster-grid gap-x-3 gap-y-6 sm:gap-x-4">
@@ -222,13 +269,14 @@
               :class="entryState(entry) === 'not-owned' ? 'border-2 border-dashed border-muted-foreground/30' : 'border border-border group-hover:border-muted-foreground/40'"
             >
               <img
-                v-if="entryCover(entry)"
+                v-if="entryCover(entry) && !brokenCovers.has(entryKey(entry))"
                 :src="entryCover(entry)"
                 :alt="entryTitle(entry)"
                 loading="lazy"
                 referrerpolicy="no-referrer"
                 class="w-full h-full object-cover"
                 :class="entryState(entry) === 'offloaded' ? 'art-offloaded' : entryState(entry) === 'not-owned' ? 'art-not-owned' : ''"
+                @error="coverFailed(entry)"
               />
               <div v-else class="w-full h-full flex items-center justify-center text-muted-foreground"><ImageOff class="w-6 h-6" /></div>
 
@@ -271,14 +319,19 @@
         </div>
       </template>
     </main>
-    <SmartListEditor
-      v-if="smartEditor"
-      :list="smartEditor.list"
-      :category="category"
-      @close="smartEditor = null"
-      @saved="smartSaved"
-    />
-  </div>
+    <NewLibraryDialog v-if="creatingOpen" @close="creatingOpen = false" @created="created" @smart="startSmart" />
+    <Teleport to="body">
+      <div v-if="smartEditor" @keydown.escape.stop="smartEditor = null">
+        <SmartListEditor
+          :list="smartEditor.list"
+          :name="smartEditor.name"
+          :category="smartEditor.category"
+          @close="smartEditor = null"
+          @saved="smartSaved"
+        />
+      </div>
+    </Teleport>
+  </AppShell>
 </template>
 
 <script setup>
@@ -286,52 +339,61 @@ import { ref, computed, watch, onMounted, nextTick } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import {
   ListOrdered, ChevronLeft, ChevronRight, X, ArrowLeft, Plus, Check, Trash2, Send, Inbox, ImageOff,
-  Film, Tv, Sparkles, BookOpen, Headphones, Wand2, Pin
+  Wand2, Pin, Pencil, Search, LayoutGrid, FolderHeart
 } from '@lucide/vue';
 import SmartListEditor from '../components/features/SmartListEditor.vue';
+import NewLibraryDialog from '../components/libraries/NewLibraryDialog.vue';
 import api from '../api/client';
 import { coverUrl as buildCoverUrl } from '../utils/cover';
 import { externalTitlePayload, SOURCE_LABELS } from '../utils/externalTitle';
 import { LIST_CATEGORIES, REQUEST_STATUSES } from '../constants/media';
+import { LIST_CATEGORY_ICONS, libraryIcon } from '../composables/useNavItems';
 import { useDialogStore } from '../stores/dialog';
-import { useCustomizationStore } from '../stores/customization';
-import { useAuthStore } from '../stores/auth';
+import { useNavStore } from '../stores/nav';
 import ExternalTitleSearch from '../components/ExternalTitleSearch.vue';
 import AvailabilityBadge from '../components/AvailabilityBadge.vue';
-import Navbar from '../components/Navbar.vue';
-import Sidebar from '../components/Sidebar.vue';
+import AppShell from '../components/AppShell.vue';
 import { t } from '../i18n';
 import I18nT from '../i18n/I18nT.vue';
-
-const CATEGORY_ICONS = { movies: Film, shows: Tv, anime: Sparkles, read: BookOpen, listen: Headphones };
 
 const route = useRoute();
 const router = useRouter();
 const dialog = useDialogStore();
-const authStore = useAuthStore();
-const customizationStore = useCustomizationStore();
-const isSidebarLayout = computed(() => customizationStore.effectiveLayoutMode(authStore.user) === 'sidebar');
+// The side bar counts libraries and their titles, and says when one changed elsewhere.
+const navStore = useNavStore();
 
-// The header's category tabs and search belong to the shelf.
-function goToShelf(type) {
-  router.push({ path: '/', query: { type } });
-}
-function searchShelf(query) {
-  router.push(query ? { path: '/', query: { search: query } } : { path: '/' });
-}
-
-const validCategory = (c) => LIST_CATEGORIES.some((cat) => cat.id === c);
-const category = ref(validCategory(route.query.category) ? route.query.category : 'movies');
-const currentCategory = computed(() => LIST_CATEGORIES.find((c) => c.id === category.value));
+// Every library is on one page; these only narrow it to what a library holds (or is kept to).
+const ALL = 'all';
+const FILTERS = [{ id: ALL, mediaTypes: [], get label() { return t('lists.categories.all'); } }, ...LIST_CATEGORIES];
+const FILTER_ICONS = { ...LIST_CATEGORY_ICONS, [ALL]: LayoutGrid };
+// ?category= from older links (including the old "mixed" tab) still lands on a filter.
+const category = computed(() => (FILTERS.some((c) => c.id === route.query.category) ? route.query.category : ALL));
+const categoryQuery = () => (category.value === ALL ? {} : { category: category.value });
+// Titles from outside the server can be of any kind the library takes.
+const ALL_SEARCH_TYPES = [...new Map(LIST_CATEGORIES.flatMap((c) => c.searchTypes).map((type) => [type.id, type])).values()];
 
 const lists = ref([]);
 const loading = ref(true);
 const error = ref('');
+const nameQuery = ref('');
 
-// The open list lives in the URL (?list=…), so Back and shared links work.
+function holds(list, filter) {
+  if (filter.id === ALL) return true;
+  if (list.category) return list.category === filter.id;
+  return (list.media_types || []).some((type) => filter.mediaTypes.includes(type));
+}
+const shownLists = computed(() => {
+  const filter = FILTERS.find((c) => c.id === category.value);
+  const query = nameQuery.value.trim().toLocaleLowerCase();
+  return lists.value
+    .filter((list) => holds(list, filter) && (!query || list.name.toLocaleLowerCase().includes(query)))
+    .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+});
+const scopeLabel = (list) => LIST_CATEGORIES.find((c) => c.id === list.category)?.label || '';
+
+// The open library lives in the URL (?list=…), so Back and shared links work.
 const openListId = computed(() => (typeof route.query.list === 'string' ? route.query.list : null));
 const openListInfo = ref(null);
-const openCategory = computed(() => LIST_CATEGORIES.find((c) => c.id === (openListInfo.value?.category || category.value)) || currentCategory.value);
 const entries = ref([]);
 const loadingEntries = ref(false);
 const showSearch = ref(false);
@@ -339,43 +401,57 @@ const reordering = ref(false);
 const adding = ref(new Set());
 const requesting = ref(new Set());
 const removing = ref(new Set());
+// Outside covers can be gone or blocked; those cards fall back to the placeholder.
+const brokenCovers = ref(new Set());
+function coverFailed(entry) {
+  brokenCovers.value = new Set(brokenCovers.value).add(entryKey(entry));
+}
 // Bumped by every load of either page, so a slow answer for the one left behind is dropped.
 let requestId = 0;
 
 function setCategory(id) {
   if (id === category.value) return;
-  category.value = id;
-  router.replace({ query: { category: id } });
+  router.replace({ query: id === ALL ? {} : { category: id } });
 }
 
 function openList(id) {
-  router.push({ query: { category: category.value, list: id } });
+  router.push({ query: { ...categoryQuery(), list: id } });
 }
 function closeList() {
-  router.push({ query: { category: category.value } });
+  router.push({ query: categoryQuery() });
 }
 
-watch(category, () => { if (!openListId.value) loadLists(); });
 watch(openListId, (id) => {
   showSearch.value = false;
+  renaming.value = false;
   if (id) loadEntries(id);
   else loadLists();
 });
 
-async function loadLists() {
+// A library made, renamed, filled or deleted anywhere else (the side bar, a title's menu).
+// This page's own changes are already on screen, and reloading for them could undo a newer
+// reorder still being saved.
+let ownChange = -1;
+function announce() {
+  navStore.changed();
+  ownChange = navStore.changes;
+}
+watch(() => navStore.changes, (value) => {
+  if (value === ownChange) return;
+  if (openListId.value) refreshOpen();
+  else loadLists({ quiet: true });
+});
+
+async function loadLists({ quiet = false } = {}) {
   const id = ++requestId;
-  loading.value = true;
+  if (!quiet) loading.value = true;
   error.value = '';
   try {
-    const [plain, smart] = await Promise.all([
-      api.get('/collections', { params: { type: 'readlist', category: category.value } }),
-      api.get('/collections', { params: { type: 'smart', category: category.value } })
-    ]);
+    const res = await api.get('/collections');
     if (id !== requestId) return;
-    lists.value = [...(smart.data.collections || []), ...(plain.data.collections || [])];
+    lists.value = res.data.collections || [];
   } catch (err) {
     if (id !== requestId) return;
-    // Not the last category's lists under this one's tab.
     lists.value = [];
     error.value = t('lists.errors.loadLists');
   } finally {
@@ -393,39 +469,22 @@ function previewClass(preview) {
 
 // ─── Creating ───────────────────────────────────────────────────────────────
 const creatingOpen = ref(false);
-const newListName = ref('');
-const creating = ref(false);
-const newListInput = ref(null);
 
-async function startCreating() {
-  creatingOpen.value = true;
-  await nextTick();
-  newListInput.value?.focus();
+function created(library) {
+  announce();
+  if (library?.id) openList(library.id);
+}
+function startSmart(draft) {
+  creatingOpen.value = false;
+  smartEditor.value = { list: null, name: draft.name, category: draft.category };
 }
 
-async function createList() {
-  const name = newListName.value.trim();
-  if (!name || creating.value) return;
-  creating.value = true;
-  error.value = '';
-  try {
-    const res = await api.post('/collections', { name, type: 'readlist', category: category.value });
-    newListName.value = '';
-    creatingOpen.value = false;
-    openList(res.data.collection.id);
-  } catch (err) {
-    error.value = err.response?.data?.error || t('lists.errors.createList');
-  } finally {
-    creating.value = false;
-  }
-}
-
-// ─── One list ───────────────────────────────────────────────────────────────
+// ─── One library ────────────────────────────────────────────────────────────
 async function loadEntries(listId) {
   const id = ++requestId;
   loadingEntries.value = true;
   error.value = '';
-  // Not the last list's name over this one while it loads.
+  // Not the last library's name over this one while it loads.
   openListInfo.value = null;
   entries.value = [];
   try {
@@ -433,7 +492,6 @@ async function loadEntries(listId) {
     if (id !== requestId) return;
     openListInfo.value = res.data.collection;
     entries.value = res.data.entries || [];
-    if (res.data.collection?.category && validCategory(res.data.collection.category)) category.value = res.data.collection.category;
   } catch (err) {
     if (id !== requestId) return;
     error.value = err.response?.status === 404 ? t('lists.errors.gone') : t('lists.errors.loadList');
@@ -443,17 +501,35 @@ async function loadEntries(listId) {
 }
 
 async function refreshEntries() {
-  const res = await api.get(`/collections/${openListId.value}`);
+  const listId = openListId.value;
+  const res = await api.get(`/collections/${listId}`);
+  if (listId !== openListId.value) return;
   entries.value = res.data.entries || [];
 }
 
-// Smart lists: their rules pick the titles, so there's nothing to add, order or remove by hand.
+// After a change made elsewhere: the open library's name, Home pin and titles, kept in place.
+async function refreshOpen() {
+  const listId = openListId.value;
+  try {
+    const res = await api.get(`/collections/${listId}`);
+    if (listId !== openListId.value) return;
+    openListInfo.value = res.data.collection;
+    entries.value = res.data.entries || [];
+  } catch (err) {
+    if (listId === openListId.value && err.response?.status === 404) closeList();
+  }
+}
+
+// Smart libraries: their rules pick the titles, so there's nothing to add, order or remove by hand.
 const smartEditor = ref(null);
 const isSmart = computed(() => openListInfo.value?.type === 'smart');
+// Every library filled by hand can keep titles the server doesn't have, of the kinds it takes.
+const canAddExternal = computed(() => !!openListInfo.value && !isSmart.value);
+const searchTypes = computed(() => LIST_CATEGORIES.find((c) => c.id === openListInfo.value?.category)?.searchTypes || ALL_SEARCH_TYPES);
 function smartSaved(saved) {
-  if (openListId.value && saved?.id === openListId.value) loadEntries(openListId.value);
+  announce();
+  if (saved?.id === openListId.value) refreshOpen();
   else if (saved?.id) openList(saved.id);
-  else loadLists();
 }
 async function togglePinned() {
   const list = openListInfo.value;
@@ -461,8 +537,39 @@ async function togglePinned() {
   try {
     const res = await api.put(`/collections/${list.id}`, { pinnedHome: !list.pinned_home });
     openListInfo.value = { ...list, pinned_home: !!res.data.collection?.pinned_home };
+    announce();
   } catch (err) {
     error.value = err.response?.data?.error || err.message;
+  }
+}
+
+const renaming = ref(false);
+const renameValue = ref('');
+const savingName = ref(false);
+const renameInput = ref(null);
+
+async function startRename() {
+  renameValue.value = openListInfo.value?.name || '';
+  renaming.value = true;
+  await nextTick();
+  renameInput.value?.select();
+}
+
+async function saveRename() {
+  const list = openListInfo.value;
+  const name = renameValue.value.trim();
+  if (!list || !name || savingName.value) return;
+  savingName.value = true;
+  error.value = '';
+  try {
+    const res = await api.put(`/collections/${list.id}`, { name });
+    openListInfo.value = { ...list, name: res.data.collection?.name || name };
+    renaming.value = false;
+    announce();
+  } catch (err) {
+    error.value = err.response?.data?.error || t('lists.errors.rename');
+  } finally {
+    savingName.value = false;
   }
 }
 
@@ -479,6 +586,7 @@ async function deleteList() {
   try {
     await api.delete(`/collections/${openListId.value}`);
     closeList();
+    announce();
   } catch (err) {
     error.value = err.response?.data?.error || t('lists.errors.deleteList');
   }
@@ -521,6 +629,7 @@ async function addExternal(result, mediaType) {
   try {
     await api.post(`/collections/${openListId.value}/external`, externalTitlePayload(result, mediaType));
     await refreshEntries();
+    announce();
   } catch (err) {
     error.value = err.response?.data?.error || t('lists.errors.addTitle');
   } finally {
@@ -584,6 +693,8 @@ async function move(index, delta) {
     await api.put(`/collections/${openListId.value}/reorder`, {
       entries: reordered.map((e) => ({ kind: e.kind, id: e.id }))
     });
+    // Home shows a pinned library in this order too.
+    announce();
   } catch (err) {
     // Put the grid back to the order the server still has.
     if (entries.value === reordered) entries.value = before;
@@ -609,6 +720,7 @@ async function removeEntry(entry) {
         : `/collections/${openListId.value}/external/${entry.id}`
     );
     entries.value = entries.value.filter((e) => !(e.kind === entry.kind && e.id === entry.id));
+    announce();
   } catch (err) {
     error.value = t('lists.errors.remove');
   } finally {

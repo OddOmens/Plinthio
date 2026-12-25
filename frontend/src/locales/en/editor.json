@@ -1,0 +1,151 @@
+{
+  "title": "Edit details",
+  "sections": "Sections",
+  "tabs": {
+    "details": "Details",
+    "people": "People",
+    "description": "Description",
+    "tags": "Tags",
+    "artwork": "Artwork",
+    "identify": "Identify"
+  },
+  "changed": "Changed",
+  "loading": "Loading the current details…",
+  "loadFailed": "Couldn't load the current details.",
+  "manyHint": "Changes here apply to every one of them. A field you leave as it is keeps each one's own value.",
+  "mixed": "Mixed: leave empty to keep each one's own",
+  "mixedShort": "Mixed",
+  "renameHint": "Saving renames the series for every entry.",
+  "statusPlaceholder": "e.g. Ongoing, Completed",
+  "statuses": {
+    "ongoing": "Ongoing",
+    "completed": "Completed",
+    "hiatus": "On hiatus",
+    "cancelled": "Cancelled",
+    "ended": "Ended",
+    "returning": "Returning series"
+  },
+  "ageRatingHint": "Used by parental controls (Admin → Users).",
+  "people": {
+    "commaHint": "Separate names with commas.",
+    "chipHint": "Press Enter or type a comma after each name."
+  },
+  "description": {
+    "count": {
+      "one": "{number} character",
+      "other": "{number} characters"
+    }
+  },
+  "tags": {
+    "hint": "Pick a genre already on the server, or type a new one.",
+    "addGenre": "Add a genre",
+    "addTheme": "Add a theme",
+    "remove": "Remove {name}"
+  },
+  "artwork": {
+    "currentPoster": "Current poster",
+    "newPoster": "New poster",
+    "newTag": "New",
+    "none": "No poster",
+    "staged": "Saved when you press Save.",
+    "previewFailed": "That link didn't load as an image here. It may still work when saved, or try another one.",
+    "keepCurrent": "Keep the current one",
+    "lockedTitle": "Chosen by hand",
+    "unlockedTitle": "Not locked",
+    "lockedHint": "Scans and automatic matches keep this poster.",
+    "unlockedHint": "A scan or an automatic match may replace this poster.",
+    "removeLock": "Remove lock",
+    "addLock": "Lock",
+    "uploadLabel": "From your device",
+    "upload": "Choose an image",
+    "uploadHint": "JPEG, PNG or WebP, up to 15 MB. You can also drop it on the poster.",
+    "uploadHintMany": "Sets the same poster on every one of them. JPEG, PNG or WebP, up to 15 MB.",
+    "linkLabel": "From a link",
+    "useLink": "Use link",
+    "fromSearch": "From a search",
+    "useFrom": "Use the poster of {title} from {source}",
+    "searchFirst": "Search in Identify to pick a poster from a provider here.",
+    "notImage": "That file isn't an image.",
+    "tooBig": "That image is larger than 15 MB.",
+    "badLink": "Enter a link that starts with http:// or https://.",
+    "failed": "The new poster couldn't be downloaded, so the old one was kept. The other changes were saved.",
+    "someFailed": {
+      "one": "The new poster couldn't be downloaded for {count} title, so it kept its old one.",
+      "other": "The new poster couldn't be downloaded for {count} titles, so they kept their old ones."
+    }
+  },
+  "identify": {
+    "intro": "Search {provider} and take the details you want. Nothing is saved until you press Save.",
+    "queryLabel": "Title to search for",
+    "failed": "The search didn't work. Check Admin → Metadata → Sources, then try again.",
+    "useAll": "Use all",
+    "useMatch": "Use this match",
+    "compareTitle": "Choose what to take from {source}",
+    "nothingNew": "Nothing in this result differs from what's here now.",
+    "use": "Use",
+    "field": "Field",
+    "current": "Now",
+    "poster": "Poster",
+    "empty": "(empty)",
+    "syncEpisodes": "Also update each episode's title, synopsis and air date",
+    "useSelected": "Use selected",
+    "applied": {
+      "one": "Filled in {count} field. Check it, then press Save.",
+      "other": "Filled in {count} fields. Check them, then press Save."
+    },
+    "appliedSkipped": {
+      "one": "Filled in {count} field and left {skipped} locked ones as they are. Press Save to keep the changes.",
+      "other": "Filled in {count} fields and left {skipped} locked ones as they are. Press Save to keep the changes."
+    }
+  },
+  "lock": {
+    "locked": "Locked: scans and automatic matches leave this as it is. Click to unlock.",
+    "unlocked": "Not locked: a scan or an automatic match may change this. Click to lock.",
+    "some": "Locked on some of them. Click to unlock it on all.",
+    "pending": "Saving a change locks it, so scans and matches keep it. Click to save without locking.",
+    "lock": "Lock {field}",
+    "unlock": "Unlock {field}",
+    "tagLocked": "Locked",
+    "tagPending": "Locks on save",
+    "tagUnlocking": "Unlocks on save",
+    "tagSome": "Some locked"
+  },
+  "language": {
+    "notSet": "Not set",
+    "other": "Other…",
+    "list": "List"
+  },
+  "errors": {
+    "titleRequired": "A title can't be empty.",
+    "number": "Use a number, like 2 or 2.5.",
+    "isbn": "An ISBN has 10 or 13 digits.",
+    "language": "Use a language code such as en, fr or pt-BR.",
+    "date": "Dates sort best as a year (2019) or a full date (2019-06-26)."
+  },
+  "conflict": {
+    "message": "This was changed somewhere else after you opened it, so nothing was saved.",
+    "reload": "Reload",
+    "reloaded": "Reloaded with the latest details. Your changes here are kept; check them and save again."
+  },
+  "discard": {
+    "title": "Discard your changes?",
+    "message": {
+      "one": "You have {count} unsaved change. Close without saving it?",
+      "other": "You have {count} unsaved changes. Close without saving them?"
+    },
+    "confirm": "Discard",
+    "keep": "Keep editing"
+  },
+  "editingMany": "Editing {things}",
+  "editingTitles": {
+    "one": "Editing {count} title",
+    "other": "Editing {count} titles"
+  },
+  "changes": {
+    "one": "{count} unsaved change",
+    "other": "{count} unsaved changes"
+  },
+  "noChanges": "No unsaved changes",
+  "saved": "Saved",
+  "saveFailed": "Couldn't save."
+}

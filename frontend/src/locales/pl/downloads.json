@@ -22,7 +22,7 @@
   "openItem": "Otwórz {title}",
   "removeItemLabel": "Usuń pobrany plik {title}",
   "remove": "Usuń pobrany plik",
-  "removeConfirm": "Usunąć „{title}” z tego urządzenia? Pozostanie w twojej bibliotece.",
+  "removeConfirm": "Usunąć „{title}” z tego urządzenia? Pozostanie na serwerze.",
   "empty": {
     "title": "Nic jeszcze nie pobrano",
     "hint": "Użyj opcji {action} w menu ⋮ tytułu lub przycisku pobierania przy tomie mangi.",

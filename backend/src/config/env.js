@@ -63,10 +63,18 @@ export const config = {
   // Short because the app refreshes its token on every load (POST /api/auth/refresh), so a
   // leaked token dies in days while active users stay signed in.
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
+  // Media tokens ride in URLs (<img>, <video>), so they last a day and are renewed with the session.
+  mediaTokenExpiresIn: process.env.MEDIA_TOKEN_EXPIRES_IN || '24h',
   // Which other websites' pages may call the API from a browser. Unset: none (the web app is
   // same-origin and the apps aren't browsers). One origin, a comma-separated list, or `*`.
   corsOrigin: parseCorsOrigin(process.env.CORS_ORIGIN),
   trustProxy: parseTrustProxy(process.env.TRUST_PROXY),
   // Idle lifetime of an on-disk HLS cache entry before sweepHlsCache deletes it.
-  hlsCacheMaxAgeHours: parseInt(process.env.HLS_CACHE_MAX_AGE_HOURS || '24', 10)
+  hlsCacheMaxAgeHours: parseInt(process.env.HLS_CACHE_MAX_AGE_HOURS || '24', 10),
+  // Where the folder picker starts and short library paths ("Books") are looked for. Docker
+  // mounts media at /media; the Mac and Windows server app sets the user's home folder.
+  mediaRoot: path.resolve(process.env.MEDIA_ROOT || '/media'),
+  // How this server was installed: 'docker' (the image and source installs) or 'app' (the
+  // Plinthio Server app for macOS and Windows). Decides the update and folder instructions.
+  install: process.env.PLINTHIO_INSTALL === 'app' ? 'app' : 'docker'
 };

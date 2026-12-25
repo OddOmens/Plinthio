@@ -8,17 +8,17 @@
     },
     "profile": { "label": "Profil", "desc": "Dein Bild und deine Rolle" },
     "security": { "label": "Sicherheit", "desc": "Passwort, Zwei-Faktor, Geräte" },
-    "appearance": { "label": "Darstellung", "desc": "Farbe, Navigation, Breite, Pausenbildschirm" },
-    "shelves": { "label": "Regale", "desc": "Medientypen, Startseite, Ansichten" },
-    "hidden": { "label": "Ausgeblendet", "desc": "Ausgeblendete Bibliotheken, Reihen, Autoren und Titel" },
-    "recap": { "label": "Statistik", "desc": "Dein Rückblick und was du abgespielt hast" },
-    "activity": { "label": "Aktivität", "desc": "Deine Statistiken und Anmeldungen" },
+    "devices": { "label": "Geräte", "desc": "Wo du angemeldet bist, Fernseher verknüpfen" },
+    "appearance": { "label": "Darstellung", "desc": "Hell oder dunkel, Farben, Navigation, Textgröße, Sprache" },
+    "shelves": { "label": "Startseite & Entdecken", "desc": "Medientypen, Startansicht, Reihen, Gruppierungen" },
+    "hidden": { "label": "Ausgeblendet", "desc": "Ausgeblendete Medienordner, Reihen, Autoren und Titel" },
+    "recap": { "label": "Statistik", "desc": "Diagramme zu dem, was du abgespielt hast, und dein Jahresrückblick" },
+    "activity": { "label": "Anmeldungen & Verlauf", "desc": "Deine letzten Anmeldungen und was du geöffnet hast" },
     "apps": { "label": "Apps & API-Schlüssel", "desc": "Mihon, KOReader, OPDS, Skripte" },
     "sync": { "label": "Sync & Verlauf", "desc": "Kobo, Hardcover, Goodreads, Jahresziel" }
   },
   "layout": {
     "backTo": "Zurück zu {title}",
-    "backToShelves": "Zurück zu den Regalen",
     "sections": "Bereiche: {title}"
   },
   "saveStatus": {
@@ -38,6 +38,14 @@
       "signInFailed": "{user} konnte sich nicht anmelden",
       "viewed": "{user} hat {title} angesehen",
       "viewing": "{user} sieht gerade {title}"
+    },
+    "reasons": {
+      "wrongPassword": "Falsches Passwort",
+      "unknownUser": "Unbekannter Benutzername",
+      "expired": "Konto abgelaufen",
+      "homeOnly": "Nur im Heimnetz",
+      "needsTwoFactorAway": "Unterwegs ist Zwei-Faktor nötig",
+      "wrongCode": "Falscher Zwei-Faktor-Code"
     }
   },
   "mediaTypes": {
@@ -106,20 +114,20 @@
     }
   },
   "shelves": {
-    "title": "Regale",
-    "description": "Was in deinen Regalen steht und wo Plinthio startet. Wird sofort gespeichert.",
+    "title": "Startseite & Entdecken",
+    "description": "Was du auf der Startseite siehst und wo Plinthio startet. Wird sofort gespeichert.",
     "mediaTypes": {
       "title": "Medientypen",
-      "desc": "Welche Medienarten in deinen Regalen erscheinen. Mindestens einer muss bleiben."
+      "desc": "Welche Medienarten du auf der Startseite und unter Entdecken siehst. Mindestens eine muss bleiben."
     },
     "startOn": {
       "title": "Starten mit",
-      "desc": "Das Regal, mit dem Plinthio startet.",
+      "desc": "Die Seite, mit der Plinthio startet.",
       "all": "Alle Medien"
     },
     "homeRows": {
       "title": "Reihen auf der Startseite",
-      "desc": "Die Reihen über deinem Regal auf der Startseite. Schalte aus, was du nicht brauchst, und bring den Rest in deine Reihenfolge.",
+      "desc": "Die Reihen oben auf der Startseite. Schalte aus, was du nicht brauchst, und bring den Rest in deine Reihenfolge.",
       "moveUp": "{row} nach oben",
       "moveDown": "{row} nach unten",
       "rows": {
@@ -129,21 +137,21 @@
       }
     },
     "views": {
-      "title": "Regalansichten",
-      "desc": "Die Ansichten über deinem Regal. Jede zeigt eine Karte pro Reihe; Alphabetisch ist immer dabei.",
+      "title": "Gruppierungen",
+      "desc": "Die Schaltflächen zum Gruppieren auf der Startseite. Jede zeigt eine Karte pro Reihe; Alphabetisch ist immer dabei.",
       "offByAdmin": "Von deinem Admin deaktiviert",
       "modes": {
         "alphabetical": { "label": "Alphabetisch", "desc": "Immer an. Alle Reihen und Titel von A bis Z." },
         "creator": { "label": "Urheber", "desc": "Nach Autor, Regie oder Studio gruppiert." },
         "diskFolders": { "label": "Ordner auf dem Server", "desc": "Die Ordner auf dem Server." },
-        "customFolders": { "label": "Eigene Ordner", "desc": "Deine eigenen Ordner in der App, mit „Unsortiert“ für den Rest." }
+        "customFolders": { "label": "Meine Bibliotheken", "desc": "Deine eigenen Bibliotheken, dazu alles, was in keiner davon ist." }
       }
     }
   },
   "hidden": {
     "series": {
       "title": "Ausgeblendete Reihen",
-      "desc": "Reihen, die du ausgeblendet hast, in allen Bibliotheken, sofern nicht anders angegeben. Neue Titel darin bleiben ausgeblendet.",
+      "desc": "Reihen, die du ausgeblendet hast, in allen Medienordnern, sofern nicht anders angegeben. Neue Titel darin bleiben ausgeblendet.",
       "empty": "Keine ausgeblendeten Reihen. Blende eine über ihre Karte oder Seite aus."
     },
     "authors": {
@@ -156,17 +164,17 @@
       "other": "{count} Titel"
     },
     "onlyIn": "Nur in {library}",
-    "allLibraries": "Alle Bibliotheken",
+    "allLibraries": "Alle Medienordner",
     "title": "Ausgeblendet",
     "description": "Was du lieber nicht sehen möchtest. Das betrifft nur dein Konto, und du kannst alles jederzeit zurückholen.",
     "libraries": {
-      "title": "Bibliotheken",
-      "desc": "Schalte eine Bibliothek aus, und nichts daraus taucht mehr bei dir auf: nicht in deinen Regalen, nicht in der Suche und nicht in deinen Lese- und Sync-Apps.",
-      "none": "Noch keine Bibliotheken."
+      "title": "Medienordner",
+      "desc": "Schalte einen Medienordner aus, und nichts daraus taucht mehr bei dir auf: nicht auf der Startseite, nicht in der Suche und nicht in deinen Lese- und Sync-Apps.",
+      "none": "Noch keine Medienordner."
     },
     "kids": {
       "label": "Kinderinhalte",
-      "desc": "Kinderbibliotheken und alle Titel, die dein Admin zum Kindermodus hinzugefügt hat."
+      "desc": "Medienordner für Kinder und alle Titel, die dein Admin zum Kindermodus hinzugefügt hat."
     },
     "titles": {
       "title": "Ausgeblendete Titel",
@@ -177,7 +185,7 @@
     "unhideFailed": "Der Titel konnte nicht wieder eingeblendet werden"
   },
   "activity": {
-    "title": "Aktivität",
+    "title": "Anmeldungen & Verlauf",
     "description": "Was du gelesen, geschaut und gehört hast, und deine letzten Anmeldungen.",
     "recent": "Letzte Aktivität",
     "tiles": {

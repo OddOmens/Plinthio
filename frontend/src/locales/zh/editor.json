@@ -1,0 +1,144 @@
+{
+  "title": "编辑详情",
+  "sections": "分区",
+  "tabs": {
+    "details": "详情",
+    "people": "人物",
+    "description": "简介",
+    "tags": "标签",
+    "artwork": "图片",
+    "identify": "识别"
+  },
+  "changed": "已更改",
+  "loading": "正在加载当前详情…",
+  "loadFailed": "无法加载当前详情。",
+  "manyHint": "这里的更改会应用到全部条目。未更改的字段会保留各自原来的值。",
+  "mixed": "各不相同：留空即可保留各自的值",
+  "mixedShort": "各不相同",
+  "renameHint": "保存后，所有条目的系列名称都会更改。",
+  "statusPlaceholder": "例如：连载中、已完结",
+  "statuses": {
+    "ongoing": "连载中",
+    "completed": "已完结",
+    "hiatus": "暂停中",
+    "cancelled": "已取消",
+    "ended": "已完结播出",
+    "returning": "将会续订"
+  },
+  "ageRatingHint": "用于家长控制（管理 → 用户）。",
+  "people": {
+    "commaHint": "名字之间用逗号分隔。",
+    "chipHint": "每个名字后按回车或输入逗号。"
+  },
+  "description": {
+    "count": {
+      "other": "{number} 个字符"
+    }
+  },
+  "tags": {
+    "hint": "选择服务器上已有的类型，或输入新的类型。",
+    "addGenre": "添加类型",
+    "addTheme": "添加主题",
+    "remove": "移除 {name}"
+  },
+  "artwork": {
+    "currentPoster": "当前海报",
+    "newPoster": "新海报",
+    "newTag": "新",
+    "none": "没有海报",
+    "staged": "按下保存时才会保存。",
+    "previewFailed": "这个链接在这里无法显示为图片。保存时也许可以，或者换一个链接试试。",
+    "keepCurrent": "保留当前海报",
+    "lockedTitle": "手动选择",
+    "unlockedTitle": "未锁定",
+    "lockedHint": "扫描和自动匹配会保留这张海报。",
+    "unlockedHint": "扫描或自动匹配可能会替换这张海报。",
+    "removeLock": "解除锁定",
+    "addLock": "锁定",
+    "uploadLabel": "从此设备",
+    "upload": "选择图片",
+    "uploadHint": "JPEG、PNG 或 WebP，最大 15 MB。也可以直接拖放到海报上。",
+    "uploadHintMany": "为全部条目设置同一张海报。JPEG、PNG 或 WebP，最大 15 MB。",
+    "linkLabel": "从链接",
+    "useLink": "使用链接",
+    "fromSearch": "从搜索结果",
+    "useFrom": "使用 {source} 中 {title} 的海报",
+    "searchFirst": "在“识别”中搜索后，可以在这里选择提供方的海报。",
+    "notImage": "该文件不是图片。",
+    "tooBig": "该图片超过 15 MB。",
+    "badLink": "请输入以 http:// 或 https:// 开头的链接。",
+    "failed": "无法下载新海报，因此保留了原来的海报。其他更改已保存。",
+    "someFailed": {
+      "other": "有 {count} 个条目无法下载新海报，已保留原海报。"
+    }
+  },
+  "identify": {
+    "intro": "在 {provider} 中搜索并选取需要的详情。按下保存之前不会保存任何内容。",
+    "queryLabel": "要搜索的标题",
+    "failed": "搜索失败。请检查 管理 → 元数据 → 来源，然后重试。",
+    "useAll": "全部使用",
+    "useMatch": "使用此结果",
+    "compareTitle": "选择要从 {source} 采用的内容",
+    "nothingNew": "此结果与当前内容没有任何不同。",
+    "use": "采用",
+    "field": "字段",
+    "current": "当前",
+    "poster": "海报",
+    "empty": "（空）",
+    "syncEpisodes": "同时更新每一集的标题、简介和播出日期",
+    "useSelected": "采用所选",
+    "applied": {
+      "other": "已填写 {count} 个字段。请检查后按保存。"
+    },
+    "appliedSkipped": {
+      "other": "已填写 {count} 个字段，{skipped} 个已锁定的字段保持不变。按保存即可保留更改。"
+    }
+  },
+  "lock": {
+    "locked": "已锁定：扫描和自动匹配不会更改它。点击解除锁定。",
+    "unlocked": "未锁定：扫描或自动匹配可能会更改它。点击锁定。",
+    "some": "部分条目已锁定。点击在全部条目上解除锁定。",
+    "pending": "保存的更改会被锁定，扫描和匹配会保留它。点击可保存但不锁定。",
+    "lock": "锁定{field}",
+    "unlock": "解除锁定{field}",
+    "tagLocked": "已锁定",
+    "tagPending": "保存时锁定",
+    "tagUnlocking": "保存时解锁",
+    "tagSome": "部分锁定"
+  },
+  "language": {
+    "notSet": "未设置",
+    "other": "其他…",
+    "list": "列表"
+  },
+  "errors": {
+    "titleRequired": "标题不能为空。",
+    "number": "请输入数字，例如 2 或 2.5。",
+    "isbn": "ISBN 为 10 位或 13 位数字。",
+    "language": "请使用语言代码，例如 en、fr 或 pt-BR。",
+    "date": "日期写成年份（2019）或完整日期（2019-06-26）最便于排序。"
+  },
+  "conflict": {
+    "message": "打开后它已在别处被更改，因此没有保存任何内容。",
+    "reload": "重新加载",
+    "reloaded": "已重新加载最新详情。你在这里的更改仍然保留，请检查后再次保存。"
+  },
+  "discard": {
+    "title": "放弃更改？",
+    "message": {
+      "other": "你有 {count} 处未保存的更改。不保存就关闭吗？"
+    },
+    "confirm": "放弃",
+    "keep": "继续编辑"
+  },
+  "editingMany": "正在编辑{things}",
+  "editingTitles": {
+    "other": "正在编辑 {count} 个条目"
+  },
+  "changes": {
+    "other": "{count} 处未保存的更改"
+  },
+  "noChanges": "没有未保存的更改",
+  "saved": "已保存",
+  "saveFailed": "保存失败。"
+}

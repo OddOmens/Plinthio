@@ -35,7 +35,8 @@ async function clearOfflineMediaCache() {
   }
 }
 
-// Resolves once the caches are gone.
+// Resolves once the caches are gone. The look (stores/theme.js: light or dark, colour theme,
+// text size and so on) belongs to the device rather than an account, so it stays.
 export function clearAccountDeviceData() {
   for (const key of ['plinthio_downloads', 'plinthio_progress_queue', 'plinthio_reader', OWNER_KEY]) {
     try { localStorage.removeItem(key); } catch (e) { /* storage unavailable */ }

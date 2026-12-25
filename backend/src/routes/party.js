@@ -12,10 +12,12 @@ import {
 } from '../services/party.js';
 import { getSetting, setSetting } from '../services/settings.js';
 import { ITEM_ID_RE } from '../utils/ids.js';
+import { VIDEO_MEDIA_TYPES } from '../config/mediaTypes.js';
+import { sessionIsLive } from '../services/sessions.js';
 
 // Watch parties (see services/party.js). Off unless an admin turns them on.
 const PARTY_SETTING_KEY = 'party_mode_enabled';
-const PARTY_TYPES = new Set(['movie', 'show', 'anime']);
+const PARTY_TYPES = new Set(VIDEO_MEDIA_TYPES);
 const CLIENT_ID_RE = /^[A-Za-z0-9_-]{8,64}$/;
 const KEEPALIVE_MS = 20000;
 
@@ -51,7 +53,7 @@ router.param('code', (req, res, next, code) => {
 // request, so checks re-read the row.
 async function currentUser(db, userId) {
   const user = await db.get(`SELECT id, username, role, preferences, expires_at, token_version, max_age_rating,
-      allow_unrated, kids_mode, remote_access, (totp_enabled_at IS NOT NULL) AS two_factor FROM users WHERE id = ?`, [userId]);
+      allow_unrated, kids_mode, folder_access, access_version, remote_access, (totp_enabled_at IS NOT NULL) AS two_factor FROM users WHERE id = ?`, [userId]);
   if (!user) return null;
   try {
     user.preferences = user.preferences ? JSON.parse(user.preferences) : {};
@@ -66,6 +68,8 @@ async function currentUser(db, userId) {
 function connectionCheck(req) {
   const keyId = req.isApiKey ? req.apiKeyId : null;
   const tokenVersion = req.isApiKey ? null : (req.user.token_version || 0);
+  const sid = req.isApiKey ? null : req.sessionId;
+  const legacySid = req.isApiKey ? null : req.legacySessionId;
   const userId = req.user.id;
   return async (party) => {
     const db = await getDb();
@@ -75,6 +79,10 @@ function connectionCheck(req) {
     if (keyId) {
       if (!await db.get('SELECT 1 FROM api_keys WHERE id = ? AND user_id = ?', [keyId, userId])) return false;
     } else if ((user.token_version || 0) !== tokenVersion) {
+      return false;
+    } else if (sid && !await sessionIsLive(sid, userId)) {
+      return false;
+    } else if (legacySid && !await sessionIsLive(legacySid, userId, { legacy: true })) {
       return false;
     }
     if (await outsideAccessProblem(req, user, { session: !keyId })) return false;

@@ -1,0 +1,58 @@
+{
+  "_about": "What a Kavita 0.9 server answers, shaped after its OpenAPI spec (SeriesDto, VolumeDto with ChapterDto and MangaFileDto, ReadingListDto, ReadingListItemDto, AppUserCollectionDto). Made-up library, no one's real data. Times are written without a zone, as Kavita does for some UTC fields.",
+  "series": [
+    { "id": 1, "name": "Frieren", "localizedName": "Sousou no Frieren", "pages": 540, "pagesRead": 300, "userRating": 4.5, "hasUserRated": true, "format": 1, "libraryId": 1, "latestReadDate": "2026-03-05T21:00:00" },
+    { "id": 2, "name": "Pride and Prejudice", "pages": 61, "pagesRead": 20, "userRating": 0, "hasUserRated": false, "format": 3, "libraryId": 2, "latestReadDate": "2026-11-20T08:00:00" },
+    { "id": 3, "name": "Little Nemo", "pages": 50, "pagesRead": 0, "userRating": 0, "hasUserRated": false, "format": 1, "libraryId": 3, "latestReadDate": "0001-01-01T00:00:00" },
+    { "id": 4, "name": "Akira", "pages": 360, "pagesRead": 0, "userRating": 0, "hasUserRated": false, "format": 1, "libraryId": 1, "latestReadDate": "0001-01-01T00:00:00" },
+    { "id": 5, "name": "Saga", "pages": 60, "pagesRead": 30, "userRating": 0, "hasUserRated": false, "format": 1, "libraryId": 3, "latestReadDate": "2026-06-01T18:30:00" }
+  ],
+  "wantToRead": [3],
+  "volumes": {
+    "1": [
+      { "id": 11, "minNumber": 1, "maxNumber": 1, "number": 1, "name": "1", "pages": 180, "pagesRead": 180, "seriesId": 1, "chapters": [
+        { "id": 101, "range": "1", "minNumber": -100000, "maxNumber": -100000, "sortOrder": -100000, "pages": 180, "pagesRead": 180, "isSpecial": false, "titleName": "", "isbn": "", "volumeId": 11, "lastReadingProgressUtc": "2026-03-02T20:15:00", "writers": [{ "id": 1, "name": "Kanehito Yamada" }], "files": [{ "id": 1001, "chapterId": 101, "filePath": "/manga/Frieren/Frieren v01.cbz", "pages": 180, "format": 1, "extension": ".cbz", "koreaderHash": null }] }
+      ] },
+      { "id": 12, "minNumber": 2, "maxNumber": 2, "number": 2, "name": "2", "pages": 180, "pagesRead": 120, "seriesId": 1, "chapters": [
+        { "id": 102, "range": "2", "minNumber": -100000, "maxNumber": -100000, "sortOrder": -100000, "pages": 180, "pagesRead": 120, "isSpecial": false, "titleName": "", "isbn": "", "volumeId": 12, "lastReadingProgressUtc": "2026-03-05T21:00:00", "writers": [{ "id": 1, "name": "Kanehito Yamada" }], "files": [{ "id": 1002, "chapterId": 102, "filePath": "/manga/Frieren/Frieren v02.cbz", "pages": 180, "format": 1, "extension": ".cbz", "koreaderHash": null }] }
+      ] },
+      { "id": 13, "minNumber": 3, "maxNumber": 3, "number": 3, "name": "3", "pages": 180, "pagesRead": 0, "seriesId": 1, "chapters": [
+        { "id": 103, "range": "3", "minNumber": -100000, "maxNumber": -100000, "sortOrder": -100000, "pages": 180, "pagesRead": 0, "isSpecial": false, "titleName": "", "isbn": "", "volumeId": 13, "lastReadingProgressUtc": "0001-01-01T00:00:00", "writers": [], "files": [{ "id": 1003, "chapterId": 103, "filePath": "/manga/Frieren/Frieren v03.cbz", "pages": 180, "format": 1, "extension": ".cbz", "koreaderHash": null }] }
+      ] }
+    ],
+    "2": [
+      { "id": 21, "minNumber": -100000, "maxNumber": -100000, "number": -100000, "name": "-100000", "pages": 61, "pagesRead": 20, "seriesId": 2, "chapters": [
+        { "id": 201, "range": "-100000", "minNumber": -100000, "maxNumber": -100000, "sortOrder": -100000, "pages": 61, "pagesRead": 20, "isSpecial": false, "titleName": "Pride and Prejudice", "isbn": "9780141439518", "volumeId": 21, "lastReadingProgressUtc": "2026-11-20T08:00:00", "writers": [{ "id": 2, "name": "Jane Austen" }], "files": [{ "id": 2001, "chapterId": 201, "filePath": "/books/Jane Austen/Pride and Prejudice.epub", "pages": 61, "format": 3, "extension": ".epub", "koreaderHash": "0123456789abcdef0123456789abcdef" }] }
+      ] }
+    ],
+    "3": [
+      { "id": 31, "minNumber": 1, "maxNumber": 1, "number": 1, "name": "1", "pages": 50, "pagesRead": 0, "seriesId": 3, "chapters": [
+        { "id": 301, "range": "1", "minNumber": -100000, "maxNumber": -100000, "sortOrder": -100000, "pages": 50, "pagesRead": 0, "isSpecial": false, "titleName": "", "isbn": "", "volumeId": 31, "lastReadingProgressUtc": "0001-01-01T00:00:00", "writers": [{ "id": 3, "name": "Winsor McCay" }], "files": [{ "id": 3001, "chapterId": 301, "filePath": "/comics/Little Nemo/Little Nemo v01.cbz", "pages": 50, "format": 1, "extension": ".cbz", "koreaderHash": null }] }
+      ] }
+    ],
+    "4": [
+      { "id": 41, "minNumber": 1, "maxNumber": 1, "number": 1, "name": "1", "pages": 360, "pagesRead": 0, "seriesId": 4, "chapters": [
+        { "id": 401, "range": "1", "minNumber": -100000, "maxNumber": -100000, "sortOrder": -100000, "pages": 360, "pagesRead": 0, "isSpecial": false, "titleName": "", "isbn": "", "volumeId": 41, "lastReadingProgressUtc": "0001-01-01T00:00:00", "writers": [{ "id": 4, "name": "Katsuhiro Otomo" }], "files": [{ "id": 4001, "chapterId": 401, "filePath": "/manga/Akira/Akira v01.cbz", "pages": 360, "format": 1, "extension": ".cbz", "koreaderHash": null }] }
+      ] }
+    ],
+    "5": [
+      { "id": 51, "minNumber": -100000, "maxNumber": -100000, "number": -100000, "name": "-100000", "pages": 60, "pagesRead": 30, "seriesId": 5, "chapters": [
+        { "id": 501, "range": "1", "minNumber": 1, "maxNumber": 1, "sortOrder": 1, "pages": 30, "pagesRead": 30, "isSpecial": false, "titleName": "", "isbn": "", "volumeId": 51, "lastReadingProgressUtc": "0001-01-01T00:00:00", "writers": [], "files": [{ "id": 5001, "chapterId": 501, "filePath": "/comics/Saga/Saga 001.cbz", "pages": 30, "format": 1, "extension": ".cbz", "koreaderHash": null }] },
+        { "id": 502, "range": "2", "minNumber": 2, "maxNumber": 2, "sortOrder": 2, "pages": 30, "pagesRead": 0, "isSpecial": false, "titleName": "", "isbn": "", "volumeId": 51, "lastReadingProgressUtc": "0001-01-01T00:00:00", "writers": [], "files": [{ "id": 5002, "chapterId": 502, "filePath": "/comics/Saga/Saga 002.cbz", "pages": 30, "format": 1, "extension": ".cbz", "koreaderHash": null }] },
+        { "id": 503, "range": "Annual", "minNumber": 100000, "maxNumber": 100000, "sortOrder": 100000, "pages": 40, "pagesRead": 0, "isSpecial": true, "titleName": "Saga Annual", "isbn": "", "volumeId": 51, "lastReadingProgressUtc": "0001-01-01T00:00:00", "writers": [], "files": [{ "id": 5003, "chapterId": 503, "filePath": "/comics/Saga/Specials/Saga Annual.cbz", "pages": 40, "format": 1, "extension": ".cbz", "koreaderHash": null }] }
+      ] }
+    ]
+  },
+  "readingLists": [
+    { "id": 7, "title": "Summer reading", "summary": "", "promoted": false, "itemCount": 1, "ownerUserName": "reader" }
+  ],
+  "readingListItems": {
+    "7": [
+      { "id": 70, "order": 0, "chapterId": 502, "seriesId": 5, "seriesName": "Saga", "seriesFormat": 1, "pagesRead": 0, "volumeId": 51, "libraryId": 3, "readingListId": 7 }
+    ]
+  },
+  "collections": [
+    { "id": 9, "title": "Classics", "promoted": false, "itemCount": 1, "owner": "reader" }
+  ],
+  "collectionSeries": { "9": [4] }
+}

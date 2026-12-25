@@ -28,6 +28,7 @@ import { getSetting, setSetting } from '../services/settings.js';
 import { SeerrError, normalizeSeerrUrl, getSeerrConfig, seerrStatus, saveSeerrConfig, clearSeerrConfig, checkSeerr } from '../services/seerr.js';
 import { hostOf } from '../services/safeFetch.js';
 import { AUTO_ACCEPT_MODES, getAutoAccept, setAutoAccept } from '../services/requestAutomation.js';
+import { approvedHosts, saveApprovedHosts } from '../services/import/sources/_remote.js';
 
 const router = express.Router();
 
@@ -184,7 +185,7 @@ router.post('/compat/queue', authenticateToken, requireAdmin, handle(async (req,
   }
   const db = await getDb();
   if (libraryId && !await db.get('SELECT id FROM libraries WHERE id = ?', [libraryId])) {
-    return res.status(404).json({ error: 'Library not found' });
+    return res.status(404).json({ error: 'Media folder not found' });
   }
   try {
     res.status(202).json(await queueLibrary(db, libraryId, req.user.id, itemIds));
@@ -295,6 +296,19 @@ router.put('/requests', authenticateToken, requireAdmin, handle(async (req, res)
   await setAutoAccept(db, autoAccept);
   logger.info('settings', `${req.user.username} set automatic acceptance of requests to "${autoAccept}"`);
   res.json({ autoAccept });
+}));
+
+// Servers anyone may import from, by name or address. Admins can import from any server;
+// everyone else from public addresses and these (services/import/sources/_remote.js).
+router.get('/import-servers', authenticateToken, requireAdmin, handle(async (req, res) => {
+  res.json({ hosts: await approvedHosts(await getDb()) });
+}));
+
+router.put('/import-servers', authenticateToken, requireAdmin, handle(async (req, res) => {
+  const hosts = await saveApprovedHosts(await getDb(), req.body?.hosts);
+  if (!hosts) return sendError(req, res, 'P001', { message: 'List up to 50 server names or addresses, one per line' });
+  logger.info('settings', `${req.user.username} set the servers people may import from to: ${hosts.join(', ') || 'none'}`);
+  res.json({ hosts });
 }));
 
 // Set or clear the TMDB API key.

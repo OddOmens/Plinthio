@@ -1,6 +1,6 @@
 {
   "title": "请求",
-  "intro": "请求添加媒体库中还没有的电影、剧集、动画、书籍和有声书。",
+  "intro": "请求添加服务器上还没有的电影、剧集、动画、书籍和有声书。",
   "newRequest": "新建请求",
   "request": "请求",
   "mine": "我的请求",
@@ -9,7 +9,7 @@
   "allStatuses": "所有状态",
   "emptyReview": "没有需要审核的请求",
   "emptyMine": "你还没有请求任何内容",
-  "emptyMineHint": "在上方搜索，或在你的清单中点按作品上的“请求”按钮。",
+  "emptyMineHint": "在上方搜索，或在你的媒体库中点按作品上的“请求”按钮。",
   "requestedBy": "由 {name} 请求",
   "deletedUser": "已删除的用户",
   "quotedNote": "“{note}”",
@@ -68,6 +68,6 @@
   },
   "auto": {
     "accepted": "已自动接受",
-    "added": "影片进入媒体库后已标记为已添加"
+    "added": "加入服务器后已标记为已添加"
   }
 }

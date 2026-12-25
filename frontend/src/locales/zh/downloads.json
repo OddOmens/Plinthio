@@ -19,7 +19,7 @@
   "openItem": "打开“{title}”",
   "removeItemLabel": "移除“{title}”的下载",
   "remove": "移除下载",
-  "removeConfirm": "要从此设备移除“{title}”吗？它仍会保留在你的媒体库中。",
+  "removeConfirm": "要从此设备移除“{title}”吗？它仍会保留在服务器上。",
   "empty": {
     "title": "还没有下载任何内容",
     "hint": "在作品的 ⋮ 菜单中使用“{action}”，或点按漫画单卷上的下载按钮。",

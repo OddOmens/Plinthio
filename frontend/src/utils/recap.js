@@ -195,6 +195,10 @@ export function persona(hours = []) {
   return best;
 }
 
+// A report entry ({ itemId, updatedAt }) as coverUrl() takes it: updated_at versions the URL,
+// so changed art isn't hidden behind a cached cover.
+export const reportCover = (entry) => (entry?.itemId ? { id: entry.itemId, updated_at: entry.updatedAt } : null);
+
 export function hasPlay(report) {
   return !!report && ((report.totals?.seconds || 0) > 0 || (report.totals?.pages || 0) > 0 || (report.totals?.finishes || 0) > 0 || (report.totals?.plays || 0) > 0);
 }

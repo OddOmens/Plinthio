@@ -1,8 +1,9 @@
 {
-  "title": "Liste",
-  "intro": "Cose da guardare, leggere e ascoltare, nel tuo ordine. Possono contenere titoli che il server non ha ancora.",
+  "title": "Librerie",
+  "intro": "Le tue librerie, come “Film da maratona” o “Serie per la serata a due”. Riempine una tu, nell’ordine che vuoi e anche con titoli che il server non ha ancora, oppure crea una libreria intelligente che si riempie da sola in base a delle regole. Le vedi solo tu.",
   "requests": "Richieste",
   "categories": {
+    "all": "Tutte",
     "movies": "Film",
     "shows": "Serie TV",
     "anime": "Anime",
@@ -13,37 +14,31 @@
     "one": "{count} titolo",
     "other": "{count} titoli"
   },
-  "newList": "Nuova lista",
-  "newListName": {
-    "movies": "Nome della lista di film",
-    "shows": "Nome della lista di serie",
-    "anime": "Nome della lista di anime",
-    "read": "Nome della lista di lettura",
-    "listen": "Nome della lista di ascolto"
+  "newList": "Nuova libreria",
+  "index": {
+    "filter": "Filtra per tipo di contenuto",
+    "search": "Cerca librerie",
+    "none": "Ancora nessuna libreria. Creane una per quello che vuoi: una lista da guardare, un ordine di lettura, i tuoi preferiti.",
+    "noMatch": "Nessuna libreria corrisponde."
   },
-  "noLists": {
-    "movies": "Ancora nessuna lista di film.",
-    "shows": "Ancora nessuna lista di serie.",
-    "anime": "Ancora nessuna lista di anime.",
-    "read": "Ancora nessuna lista di lettura.",
-    "listen": "Ancora nessuna lista di ascolto."
-  },
-  "allLists": "Tutte le liste",
-  "listFallback": "Lista",
-  "notInLibrary": "{count} non in libreria",
+  "allLists": "Tutte le librerie",
+  "listFallback": "Libreria",
+  "notInLibrary": "{count} non presenti sul server",
   "addTitles": "Aggiungi titoli",
-  "deleteList": "Elimina lista",
-  "inList": "Nella lista",
+  "deleteList": "Elimina libreria",
+  "inList": "Aggiunto",
   "seriesTitle": "{series}: {title}",
   "empty": {
-    "title": "Ancora niente in questa lista",
-    "hint": "Usa {addTitles} per cercare qualsiasi cosa, che sia sul server o no."
+    "title": "Ancora niente in questa libreria",
+    "hint": "Usa {addTitles} per cercare qualsiasi cosa, che sia sul server o no.",
+    "mixedHint": "Usa i tre puntini ({dots}) di un titolo per aggiungerlo qui.",
+    "smart": "Al momento nessun titolo rispetta le sue regole."
   },
   "moveEarlier": "Sposta su",
   "moveLater": "Sposta giù",
-  "removeFromList": "Rimuovi dalla lista",
+  "removeFromList": "Rimuovi dalla libreria",
   "request": "Richiedi",
-  "requestHint": "Chiedi a un amministratore di aggiungerlo alla libreria",
+  "requestHint": "Chiedi a un amministratore di aggiungerlo al server",
   "requestStatus": {
     "pending": "In attesa",
     "accepted_pending": "Accettata",
@@ -51,32 +46,36 @@
     "rejected": "Rifiutata"
   },
   "deleteDialog": {
-    "title": "Eliminare la lista?",
-    "message": "“{name}” verrà eliminata. Nulla viene rimosso dalla tua libreria.",
-    "thisList": "Questa lista"
+    "title": "Eliminare la libreria?",
+    "message": "“{name}” verrà eliminata. I titoli al suo interno restano sul server.",
+    "thisList": "Questa libreria"
   },
   "addButton": {
     "inNamed": "In {list}",
-    "title": "Aggiungi a una delle tue liste",
-    "list": "Lista",
-    "dialogLabel": "Aggiungi {title} a una lista",
-    "heading": "Aggiungi a una lista",
-    "loading": "Caricamento delle tue liste…",
-    "newPlaceholder": "Nuova lista…",
-    "firstPlaceholder": "Dai un nome alla tua prima lista, es. Da vedere"
+    "title": "Aggiungi a una delle tue librerie",
+    "list": "Libreria"
+  },
+  "picker": {
+    "title": "Aggiungi a una libreria",
+    "loading": "Caricamento delle tue librerie…",
+    "loadFailed": "Impossibile caricare le tue librerie.",
+    "empty": "Nessuna delle tue librerie può ancora contenerlo. Creane una qui sotto.",
+    "newLibrary": "Nuova libreria",
+    "namePlaceholder": "es. Preferiti, Serata a due",
+    "updateFailed": "Impossibile aggiornare la libreria.",
+    "createFailed": "Impossibile creare la libreria."
   },
   "errors": {
-    "loadLists": "Impossibile caricare le liste.",
-    "loadYourLists": "Impossibile caricare le tue liste.",
-    "createList": "Impossibile creare la lista.",
-    "createThatList": "Impossibile creare quella lista.",
-    "gone": "Quella lista non esiste più.",
-    "loadList": "Impossibile caricare questa lista.",
-    "deleteList": "Impossibile eliminare quella lista.",
+    "loadLists": "Impossibile caricare le librerie.",
+    "gone": "Quella libreria non esiste più.",
+    "loadList": "Impossibile caricare questa libreria.",
+    "deleteList": "Impossibile eliminare quella libreria.",
     "addTitle": "Impossibile aggiungere quel titolo.",
-    "addToList": "Impossibile aggiungerlo a quella lista.",
     "request": "Impossibile inviare la richiesta.",
     "reorder": "Impossibile salvare il nuovo ordine.",
-    "remove": "Impossibile rimuovere la voce."
-  }
+    "remove": "Impossibile rimuovere la voce.",
+    "rename": "Impossibile rinominare quella libreria."
+  },
+  "libraryName": "Nome della libreria",
+  "rename": "Rinomina"
 }

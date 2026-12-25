@@ -4,6 +4,7 @@ import { getDb } from '../config/database.js';
 import { authenticateToken, requireEditor, canEditLibrary } from '../middleware/auth.js';
 import { handle, serverError } from '../utils/http.js';
 import { knownSql } from '../services/visibility.js';
+import { addLockSql } from '../services/metadataLocks.js';
 
 const router = express.Router();
 
@@ -56,7 +57,7 @@ router.put('/:libraryId/:seriesName/settings', requireEditor, async (req, res) =
 
     const library = await db.get('SELECT id FROM libraries WHERE id = ?', [libraryId]);
     if (!library) {
-      return res.status(404).json({ error: 'Library not found' });
+      return res.status(404).json({ error: 'Media folder not found' });
     }
 
     await db.run(
@@ -71,10 +72,11 @@ router.put('/:libraryId/:seriesName/settings', requireEditor, async (req, res) =
     );
 
     // A rename moves its items too, or the settings row would point at a name no item carries.
+    // The new name is locked, so a scan doesn't merge it back into the files' spelling.
     const renamed = titleOverride && titleOverride !== seriesName;
     if (renamed) {
       await db.run(
-        'UPDATE items SET series = ? WHERE library_id = ? AND series = ?',
+        `UPDATE items SET series = ?, ${addLockSql('series')} WHERE library_id = ? AND series = ?`,
         [titleOverride, libraryId, seriesName]
       );
       await db.run(

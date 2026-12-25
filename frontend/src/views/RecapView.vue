@@ -61,7 +61,7 @@
 
       <Transition :name="direction > 0 ? 'recap-next' : 'recap-prev'" mode="out-in">
         <section :key="current.id" class="relative z-10 h-full pointer-events-none" aria-live="polite">
-          <FloatingCovers v-if="current.covers?.length" :ids="current.covers" :opacity="current.id === 'intro' ? 0.22 : 0.14" />
+          <FloatingCovers v-if="current.covers?.length" :items="current.covers" :opacity="current.id === 'intro' ? 0.22 : 0.14" />
           <ConfettiBurst v-if="current.id === 'summary'" />
 
           <div class="relative h-full max-w-xl mx-auto px-6 pt-28 pb-14 flex flex-col justify-center">
@@ -195,7 +195,7 @@
               <div class="mt-8 grid grid-cols-3 gap-4">
                 <div v-for="(r, i) in me.replays.slice(0, 3)" :key="r.itemId" class="pop text-center" :style="{ animationDelay: `${300 + i * 180}ms` }">
                   <div class="relative">
-                    <img :src="coverUrl({ id: r.itemId }, { width: 240 })" alt="" class="w-full aspect-[2/3] rounded-xl object-cover bg-white/10 shadow-2xl" :style="{ transform: `rotate(${[-4, 2, 5][i]}deg)` }" />
+                    <img :src="coverUrl(reportCover(r), { width: 240 })" alt="" class="w-full aspect-[2/3] rounded-xl object-cover bg-white/10 shadow-2xl" :style="{ transform: `rotate(${[-4, 2, 5][i]}deg)` }" />
                     <span class="absolute -top-3 -right-3 min-w-[2.75rem] h-11 px-2 rounded-full bg-[#f7c75a] text-[#0b0b0f] font-black text-lg flex items-center justify-center shadow-lg">×{{ r.finishes }}</span>
                   </div>
                   <p class="mt-3 text-sm font-semibold line-clamp-2">{{ r.title }}</p>
@@ -231,7 +231,7 @@
               <p class="kicker rise">{{ me.period.kind === 'all' ? $t('recap.story.summary.kickerAll') : $t('recap.story.summary.kicker', { period: periodLabel(me.period) }) }}</p>
               <div class="mt-4 rounded-3xl border border-white/15 bg-white/[0.08] p-6 grid grid-cols-2 gap-x-6 gap-y-5 shadow-2xl pop" style="animation-delay: 150ms">
                 <div v-if="me.top.titles[0]" class="col-span-2 flex items-center gap-4">
-                  <img :src="coverUrl({ id: me.top.titles[0].itemId }, { width: 160 })" alt="" class="w-16 h-24 rounded-lg object-cover bg-white/10 shadow-lg -rotate-3" />
+                  <img :src="coverUrl(reportCover(me.top.titles[0]), { width: 160 })" alt="" class="w-16 h-24 rounded-lg object-cover bg-white/10 shadow-lg -rotate-3" />
                   <div class="min-w-0">
                     <p class="label">{{ $t('recap.story.summary.topTitle') }}</p>
                     <p class="text-xl font-bold line-clamp-2">{{ me.top.titles[0].title }}</p>
@@ -284,7 +284,7 @@ import { useCustomizationStore } from '../stores/customization';
 import { coverUrl } from '../utils/cover';
 import {
   fetchRecap, hoursText, hoursNumber, daysText, countText, periodLabel, monthName, dayName, persona,
-  hasPlay, CATEGORIES, categoryColor
+  hasPlay, reportCover, CATEGORIES, categoryColor
 } from '../utils/recap';
 import CountUp from '../components/recap/CountUp.vue';
 import FloatingCovers from '../components/recap/FloatingCovers.vue';
@@ -381,7 +381,7 @@ const busiestMonth = computed(() => {
 });
 const dayPart = computed(() => persona(me.value?.hours));
 
-const topCovers = (entries) => entries.map((e) => e.itemId).filter(Boolean);
+const topCovers = (entries) => entries.map(reportCover).filter(Boolean);
 
 // Each card: id, its colour blobs, and covers drifting behind it.
 const slides = computed(() => {
@@ -395,7 +395,7 @@ const slides = computed(() => {
   if (r.totals.readSeconds >= 60 || r.totals.pages > 0) list.push({ id: 'read', palette: ['#0ca678', '#2b8a3e', '#0b7285'] });
   if (r.top.genres.length >= 2) list.push({ id: 'genres', palette: ['#c2255c', '#f08c00', '#9c36b5'] });
   if (busiestMonth.value || dayPart.value) list.push({ id: 'rhythm', palette: ['#364fc7', '#1864ab', '#5f3dc4'] });
-  if (r.replays.length) list.push({ id: 'replays', palette: ['#f08c00', '#e03131', '#c2255c'], covers: r.replays.map((x) => x.itemId) });
+  if (r.replays.length) list.push({ id: 'replays', palette: ['#f08c00', '#e03131', '#c2255c'], covers: topCovers(r.replays) });
   if (server.value && server.value.activeUsers > 1) list.push({ id: 'server', palette: ['#0b7285', '#1c7ed6', '#0ca678'] });
   list.push({ id: 'summary', palette: ['#9c36b5', '#1c7ed6', '#e8590c'] });
   return list;
@@ -418,12 +418,13 @@ function go(step) {
 // The next card's covers load while this one shows, so they don't pop in mid-change.
 const preloaded = new Set();
 function preloadCovers(i) {
-  for (const id of slides.value[i]?.covers || []) {
-    if (preloaded.has(id)) continue;
-    preloaded.add(id);
+  for (const item of slides.value[i]?.covers || []) {
+    const src = coverUrl(item, { width: 200 });
+    if (preloaded.has(src)) continue;
+    preloaded.add(src);
     const img = new Image();
     img.decoding = 'async';
-    img.src = coverUrl({ id }, { width: 200 });
+    img.src = src;
   }
 }
 
@@ -519,7 +520,7 @@ const Podium = (props) => {
     h('div', { class: 'flex items-center gap-4 pop', style: 'animation-delay: 450ms' }, [
       h('div', { class: 'relative flex-shrink-0' }, [
         h('div', { class: 'absolute -inset-3 rounded-2xl bg-white/25 blur-xl' }),
-        h('img', { src: coverUrl({ id: first.itemId }, { width: 240 }), alt: '', class: `relative w-24 ${ratio} rounded-xl object-cover bg-white/10 shadow-2xl -rotate-3` }),
+        h('img', { src: coverUrl(reportCover(first), { width: 240 }), alt: '', class: `relative w-24 ${ratio} rounded-xl object-cover bg-white/10 shadow-2xl -rotate-3` }),
         h('span', { class: 'absolute -top-2 -left-2 w-8 h-8 rounded-full bg-[#f7c75a] text-[#0b0b0f] font-black flex items-center justify-center shadow-lg' }, '1')
       ]),
       h('div', { class: 'min-w-0' }, [
@@ -529,7 +530,7 @@ const Podium = (props) => {
     ]),
     rest.length ? h('ol', { class: 'mt-5 grid grid-cols-4 gap-3' }, rest.map((e, i) => h('li', { key: e.key, class: 'pop min-w-0', style: `animation-delay: ${650 + i * 120}ms` }, [
       h('div', { class: 'relative' }, [
-        h('img', { src: coverUrl({ id: e.itemId }, { width: 160 }), alt: '', class: `w-full ${ratio} rounded-lg object-cover bg-white/10 shadow-lg` }),
+        h('img', { src: coverUrl(reportCover(e), { width: 160 }), alt: '', class: `w-full ${ratio} rounded-lg object-cover bg-white/10 shadow-lg` }),
         h('span', { class: 'absolute -top-1.5 -left-1.5 w-6 h-6 rounded-full bg-white text-[#0b0b0f] text-xs font-black flex items-center justify-center' }, String(i + 2))
       ]),
       h('p', { class: 'mt-1.5 text-[11px] font-semibold truncate' }, e.title),

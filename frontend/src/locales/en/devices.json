@@ -1,0 +1,72 @@
+{
+  "title": "Devices",
+  "description": "Everywhere you're signed in, and the ways to link a TV, e-reader or app.",
+  "signedIn": {
+    "title": "Signed in",
+    "desc": "Every browser, phone, TV and app signed in as you. If you don't recognise one, sign it out.",
+    "empty": "No devices are signed in.",
+    "legacy": "This device signed in before devices were listed here. It will appear once it renews its sign-in, usually the next time Plinthio opens on it.",
+    "signOutOthers": "Sign out all other devices",
+    "othersTitle": "Sign out all other devices?",
+    "othersMessage": "Every other device signed in as you will need to sign in again. This one stays signed in, and your API keys keep working.",
+    "othersDone": {
+      "one": "Signed out {count} device",
+      "other": "Signed out {count} devices"
+    },
+    "othersNone": "No other devices were signed in",
+    "othersFailed": "Could not sign out the other devices",
+    "everywhere": "To sign out this device as well and revoke your API keys, use “{action}” in Security.",
+    "everywhereLink": "Open Security"
+  },
+  "row": {
+    "thisDevice": "This device",
+    "where": {
+      "home": "At home",
+      "tailscale": "On Tailscale",
+      "outside": "Away from home"
+    },
+    "via": {
+      "password": "Signed in {when} with a password",
+      "two-factor": "Signed in {when} with two-factor",
+      "code": "Signed in {when} with a code",
+      "setup": "Signed in {when} at setup",
+      "unknown": "Signed in {when}"
+    },
+    "active": "Active {when}",
+    "activeNow": "Active now",
+    "rename": "Rename",
+    "renameLabel": "Rename {device}",
+    "nameLabel": "Device name",
+    "nameHint": "Up to 40 characters. Leave it empty to use the name the device gives itself.",
+    "signOut": "Sign out",
+    "signOutLabel": "Sign out {device}"
+  },
+  "confirm": {
+    "title": "Sign out this device?",
+    "message": "{device} will need to sign in again.",
+    "someoneMessage": "{device} will need to sign in again before {user} can use Plinthio on it.",
+    "currentTitle": "Sign out here?",
+    "currentMessage": "This is the device you're using now. You'll go back to the sign-in page.",
+    "failed": "Could not sign out that device"
+  },
+  "link": {
+    "title": "Link a device",
+    "desc": "A TV or other device can show a short code instead of asking for your password. Enter the code to sign it in as you.",
+    "button": "Enter a code"
+  },
+  "kobo": {
+    "title": "Kobo e-readers",
+    "desc": "Sync books and reading progress with a Kobo through its own link."
+  },
+  "apiKeys": {
+    "desc": "For scripts and apps that sign in with a key instead of a password."
+  },
+  "security": {
+    "seeDevices": "See your devices"
+  },
+  "admin": {
+    "title": "Devices",
+    "desc": "Where {user} is signed in. A device you sign out has to sign in again.",
+    "empty": "{user} isn't signed in anywhere right now."
+  }
+}

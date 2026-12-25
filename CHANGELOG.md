@@ -10,7 +10,80 @@ the admin update banner. Add entries under **Unreleased** as you go.
 ## [Unreleased]
 
 ### Added
-- **Smart lists.** A list can fill itself from rules: unread fantasy under ten hours, manga added this month, audiobooks narrated by someone you like, books with no audiobook yet. Combine rules on type, progress, author, narrator, series, genre, publisher, language, format, library, your rating, length, pages, release year, when it was added or opened, and other lists; sort, shuffle, cap it, or keep one title per series. It updates by itself. **New smart list** is under the lists on any tab. See [Smart lists](docs/together.md#smart-lists).
+- **Choose what each account can see.** Admin → Users → Edit → **What they can see** sets, for each media folder, everything, everything except some series, shows or titles, only some, or nothing, and whether media folders added later show. A series or show counts whole, episodes added later included. It applies everywhere, like a content limit, and the person's own hiding still works on top: they can hide more and bring it back, but never reach what you left out. See [What each account can see](docs/accounts-and-access.md#what-each-account-can-see).
+- **A wiki.** The documentation is now also on the [GitHub wiki](https://github.com/OddOmens/Plinthio/wiki), with a sidebar, a "where to start" page and every release record. It's rebuilt from `docs/` whenever the docs change, so it's never out of date, and pull requests that touch the docs now check that every link in them still works.
+- **Music.** A new **Music** media folder type, and a **Music** tab with Home (played recently, your most played, new albums, your artists, songs to rediscover), Albums, Artists, Songs and Genres, album and artist pages, and search. Tags are read from the files (FLAC, MP3, AAC, Opus, Vorbis, WAV, AIFF, ALAC, WMA, WavPack, APE): albums are grouped by album artist across disc folders, compilations go under Various Artists, and featured artists list what they appear on. The player has a queue (play next, add, reorder), shuffle, repeat, Instant Mix from any song, album, artist or genre, and lock-screen controls; files play as they are, or are converted to AAC once when the device can't play them. See [Music](docs/libraries.md#music).
+- **Music in Stats and Recap.** A song counts as played once half of it, or four minutes, has been heard. Stats has a **Music** module (time, plays, songs, artists and albums, and the top songs, artists, albums and genres), and *Everything played* groups music by album or artist. Recap has two new cards: your soundtrack (time, plays, the song on repeat, top songs) and your top artists and album. The iPhone, iPad and Mac app plays Plinthio music and shows Recap too.
+- **Seek anywhere in a converted video.** A conversion is listed whole from the start, and jumping ahead starts converting from there instead of waiting for it to catch up. Parts already converted are reused.
+- **4K and HDR conversions.** With a hardware encoder, conversions add 1440p and 2160p for 4K sources. HDR10, HLG and Dolby Vision are tone mapped to SDR when converted, so they no longer look washed out.
+- **Surround sound for the apps.** Apps say which audio their device plays: Dolby Digital and Dolby Digital Plus are passed through untouched, and DTS or TrueHD becomes 5.1 AAC instead of stereo. Each audio track is judged on its own, so a DTS second track no longer plays as the first track's codec.
+- **Blu-ray and DVD subtitles.** Picture subtitles (PGS, VobSub, DVB) are listed with **in picture**, and the server draws the chosen one into the video.
+- **Playback speed for video**, 0.5× to 2×, in the player's settings menu.
+
+## [1.18.0] - 2026-12-24
+
+### Added
+- **Import from other apps.** Settings → Sync & history → **Import from another app** brings your history over from other reading apps and e-readers, reading and comic servers, film and anime trackers, and media servers. Bring finished books, films and episodes with the date of every read or watch, reading progress and resume points, reading time, ratings on any scale (turned into half stars), want-to-read lists and watchlists, highlights with their notes, bookmarks, and collections, shelves and lists as libraries. Each app shows the steps for its export files, or reads its server directly with an address and a key or your sign-in, used for that one import and never kept; trackers can also be read by username. A preview shows what will be added, what's already here and what has no match before anything is saved. Titles match exactly by the ids, ISBNs, file fingerprints or file names the other app keeps, then by title in any script. Highlights are placed at the same passage in your EPUB, so they show in the reader straight away. Importing again adds nothing twice, nothing is removed, and your own ratings and progress that is further along are kept. Your welcome steps offer the import as well, and it can be skipped. See [Importing from other apps](docs/sync-apps.md#importing-from-other-apps).
+- **Servers people may import from** (Admin → Features): servers on your local network can only be imported from by admins, unless they are listed here.
+
+### Changed
+- **Libraries are yours.** Libraries are now the collections each person makes, like "Movies to binge" or "Date night shows": make one with **+** in the side bar or on the Libraries page, choose whether it holds one kind of title or any kind, and rename, delete or show it on Home from its menu. A title's page has **Add to library**. The folders an admin adds are now called **media folders** everywhere, and the side bar's "You" section is gone. See [Libraries](docs/together.md#libraries).
+- **Lists, smart lists and folders are one feature: libraries.** One Libraries page shows them all, with filters for each kind of media and a search. Every library opens in the same view, and one **Add to library** picker (on cards and title pages) replaces the separate list and folder buttons. A library can mix movies, shows and books, keep its own order and hold titles that aren't on the server yet. Existing lists and folders keep their titles and order.
+- **Shelves are now Home.** Settings → Shelves is **Home & browsing**, and its shelf views are **Ways to browse**. Searches and messages that meant the whole server no longer say "library" (the search box just says **Search**), and the setup steps use sentence case.
+
+### Fixed
+- The **My libraries** way to browse on Home left out titles that were only in a library made on the Libraries page, and counted one library too many. Each library's count now matches the cards it shows, so a series counts once.
+- A Kobo can sync a library for reading made on the Libraries page, or a smart library for any media, and the OPDS reading lists feed has every library for reading.
+- A library's count in the side bar includes offloaded titles for every kind of library, as the library's page shows them.
+- A library's menu in the side bar opens below the whole row, and from the keyboard it starts on its first item. Confirmation questions start on Cancel when the action can't be undone, and return to where you were.
+- Library cards with a cover that fails to load show the placeholder instead of a broken image.
+- With **Require two-factor away from home** on, an account without two-factor signing in from outside only heard "Invalid username or password", even with the right password. That answer now says an account may also need two-factor or be limited to the home network (it is still the same for every refused sign-in from outside, so it confirms nothing). The real reason is kept in the sign-in history and shown in Admin → Activity and in your own Settings → Sign-ins & history. Admin → Network lists the accounts two-factor turns away, Admin → Users marks them, and their first-run welcome offers to set two-factor up.
+
+## [1.17.0] - 2026-12-24
+
+### Added
+- **A new editor for titles and series.** Editing details opens a larger editor with tabs for details, people, description, tags, artwork and identifying a title from a provider. It loads the current details before anything can be changed, saves only what you changed, and stays open showing "Saved". Choosing a match shows the current and incoming details side by side, so you pick which fields to take. Posters you upload, paste or pick are previewed and written when you save. Each episode or volume has its own **Edit details**, and Admin → Metadata can edit several selected titles at once. See [Editing details](docs/libraries.md#editing-details).
+- **Edits stay put.** Every field someone saves is locked, so scans, automatic matching, title cleanup, Calibre edits and film collections leave it alone, and an uploaded or chosen poster is never replaced automatically. Each field shows a lock you can open again. If someone else saved the same title after you opened it, Plinthio says so and lets you reload instead of overwriting their change.
+- **Colour themes.** The six themes from the iOS app: Midnight, Graphite, Black (for OLED screens), Ocean, Dusk and Mocha, each with a light version (Snow, Fog, Paper, Sky, Lavender, Sand). Pick one in Settings → Appearance; it's saved on each device.
+- **Find a setting.** Settings and Admin have a search that finds a setting by name or by what it does (try "subtitles", "2fa" or "tmdb"), takes you to it and highlights it. Admins also see matches from the other page.
+- **A side bar with more in it.** In the side bar layout, sections for your media types, libraries, lists and collections show how many titles each holds, and fold away. Settings → Appearance → Navigation lets you reorder or hide sections and choose which tabs the top bar shows; admins can set the starting layout for everyone and decide whether people may change it.
+- **Shelf toolbar.** Every shelf has its own search, a sort with an up/down direction, and a Filters panel for progress, genre, date added and film collections. Search, sort and filters stay in the address, so Back from a title returns to the shelf as you left it.
+- **Card styles.** The View button on the shelf switches between posters only, posters with titles, detailed cards (as before) and a list. Your choice follows your account; admins can set the default and lock it.
+- **Your devices.** Settings → Devices lists every browser, app and TV signed in to your account, where it is (at home, on Tailscale or away), when it signed in and when it was last used. Rename a device, sign one out, or sign out all the others. Admins see each person's devices in Admin → Users and can sign one out. Devices signed in before this update appear after they next renew their sign-in; nobody is signed out by the update. See [Your devices](docs/accounts-and-access.md#your-devices).
+- **Link a device** in the account menu opens the page where you enter the code a TV or other device shows when you sign it in.
+- Admin → Metadata lists titles 100 at a time with **Load more**, sorts by title, date added or last edit, and marks chosen posters and locked fields.
+
+### Changed
+- **The account menu** puts a System / Light / Dark switch first, then Settings and Admin together, and works from the keyboard.
+- **Settings → Appearance and Admin → Appearance** are grouped by topic (theme, layout, text, playback, language) and say which settings follow your account and which stay on this device.
+- Downloads, Requests and Stats now have the app's navigation.
+- Titles sort without regard to upper or lower case.
+
+### Fixed
+- Saving from Admin → Metadata could clear most of a title's details, because the editor opened before it had loaded them.
+- Saving a series copied one episode's description, date and people onto every episode, and cleared age ratings and languages.
+- A rescan of a changed or upgraded file could put back the old title and remove or replace a poster that had been uploaded.
+- An uploaded poster could be swapped for a provider's poster within the hour.
+- Uploading a poster closed the editor and dropped what you had typed.
+- Removing a film from its collection was undone the next time its page opened.
+- Searching from any page other than Home lost what you typed.
+- Covers on Stats and Recap, and in the editor, could keep showing an old poster after it was changed.
+- A failed poster download during a save was reported as a success.
+
+## [1.16.0] - 2026-12-21
+
+### Added
+- **Plinthio Server for macOS and Windows.** Run the Plinthio server on a Mac (Apple silicon) or a Windows PC with nothing else to install: no Docker and no command line. It's the same server, with Node.js, ffmpeg, poppler and 7-Zip inside the app, and it lives in the menu bar or system tray with a small window for its addresses, the port, starting at login, the data folder and the log. It restarts the server if it stops, and every device in the home uses it like any other Plinthio server. Installers are attached to each release from now on. See [Plinthio Server for macOS and Windows](docs/server-app.md).
+- **Hardware transcoding with Apple VideoToolbox and AMD AMF,** for the Mac and Windows app. On Windows, NVIDIA and Intel QuickSync are found as well.
+- **Folder picking that suits the computer.** Browse follows the server's own kind of paths (`C:\Media\Books` on Windows) and lists the drives above a drive's top folder. The update notice and folder hints explain the app's way when the server runs in it.
+
+### Fixed
+- **Replacing an original with its converted copy** (Admin → Playback) did nothing for a library inside a linked folder, or reached through a short Windows folder name. It works there now.
+
+## [1.15.0] - 2026-12-21
+
+### Added
+- **Smart lists.** A list can fill itself from rules: unread fantasy under ten hours, manga added this month, audiobooks narrated by someone you like, books with no audiobook yet. Combine rules on type, progress, author, narrator, series, genre, publisher, language, format, library, your rating, length, pages, release year, when it was added or opened, and other lists; sort, shuffle, cap it, or keep one title per series. It updates by itself. **New smart list** is under the lists on any tab. See [Smart libraries](docs/together.md#smart-libraries).
 - **Lists on Home.** **Show on Home** on any list or smart list puts it on your Home page as a row.
 - **Read and listen to the same book.** When the library has both the ebook and the audiobook of a title, Plinthio links them, and **Listen** / **Read the ebook** carries your place from one to the other. Editors can link or unlink editions by hand. See [Reading and listening to the same book](docs/reading-and-listening.md#reading-and-listening-to-the-same-book).
 - **Up Next.** Queue audiobooks and podcast episodes; when one ends the next starts. The queue is in Now Playing and follows your account.
@@ -22,19 +95,18 @@ the admin update banner. Add entries under **Unreleased** as you go.
 - **Hardcover sync, and Goodreads/StoryGraph import and export.** In **Settings → Sync & history**: send finished books and ratings to Hardcover, import a Goodreads or StoryGraph CSV (finished dates, ratings, and a Want to Read list), and download your history in the same format.
 - **A yearly reading goal**, in **Settings → Sync & history** and on Stats, with how far ahead or behind you are.
 - **Faster and slower listening:** audiobook speed now goes from 0.5× to 4×.
-- **Music.** A new **Music** library type, and a **Music** tab with Home (played recently, your most played, new albums, your artists, songs to rediscover), Albums, Artists, Songs and Genres, album and artist pages, and search. Tags are read from the files (FLAC, MP3, AAC, Opus, Vorbis, WAV, AIFF, ALAC, WMA, WavPack, APE): albums are grouped by album artist across disc folders, compilations go under Various Artists, and featured artists list what they appear on. The player has a queue (play next, add, reorder), shuffle, repeat, Instant Mix from any song, album, artist or genre, and lock-screen controls; files play as they are, or are converted to AAC once when the device can't play them. See [Music](docs/libraries.md#music).
-- **Music in Stats and Recap.** A song counts as played once half of it, or four minutes, has been heard. Stats has a **Music** module (time, plays, songs, artists and albums, and the top songs, artists, albums and genres), and *Everything played* groups music by album or artist. Recap has two new cards: your soundtrack (time, plays, the song on repeat, top songs) and your top artists and album. The iPhone, iPad and Mac app plays Plinthio music and shows Recap too.
-- **Seek anywhere in a converted video.** A conversion is listed whole from the start, and jumping ahead starts converting from there instead of waiting for it to catch up. Parts already converted are reused.
-- **4K and HDR conversions.** With a hardware encoder, conversions add 1440p and 2160p for 4K sources. HDR10, HLG and Dolby Vision are tone mapped to SDR when converted, so they no longer look washed out.
-- **Surround sound for the apps.** Apps say which audio their device plays: Dolby Digital and Dolby Digital Plus are passed through untouched, and DTS or TrueHD becomes 5.1 AAC instead of stereo. Each audio track is judged on its own, so a DTS second track no longer plays as the first track's codec.
-- **Blu-ray and DVD subtitles.** Picture subtitles (PGS, VobSub, DVB) are listed with **in picture**, and the server draws the chosen one into the video.
-- **Playback speed for video**, 0.5× to 2×, in the player's settings menu.
 - **Error codes** P115, P204–P206, P313, P314, P405, P406 and P508–P510 for the new features.
+
+### Fixed
+- **Text size.** Large and Extra large are gentler steps (17px and 18px text instead of 18px and 20px), and settings tiles, Stats, Admin → Health, Live TV and the library and activity lists no longer let words run out of their boxes at the bigger sizes.
+
+### Security
+- Updated libraries, including a new major version of the one that sets the server's security headers. The headers Plinthio sends are unchanged, and nothing needs doing when you upgrade.
 
 ## [1.14.0] - 2026-12-08
 
 ### Added
-- **Hide a whole series, or everything by an author.** If someone else on the server loves a series you don't want to see, open the ⋯ menu on its card (or the buttons on its page) and choose **Hide Series** or **Hide Author**. It works for every kind of media: book, audiobook and manga series and authors, TV shows and their creators, anime and their studios, movie collections and directors. Everything in it disappears from your shelves, search, Continue and reading apps, in every library, Books and Audiobooks alike, and titles added later stay hidden. Only your account changes; **Settings → Hidden** lists what you've hidden and brings it back. To see only some kinds of media, switch whole libraries off on the same page. Apps can sync all of this from `GET /api/hidden`. See [Hiding titles and libraries](docs/accounts-and-access.md#hiding-titles-and-libraries).
+- **Hide a whole series, or everything by an author.** If someone else on the server loves a series you don't want to see, open the ⋯ menu on its card (or the buttons on its page) and choose **Hide Series** or **Hide Author**. It works for every kind of media: book, audiobook and manga series and authors, TV shows and their creators, anime and their studios, movie collections and directors. Everything in it disappears from your shelves, search, Continue and reading apps, in every library, Books and Audiobooks alike, and titles added later stay hidden. Only your account changes; **Settings → Hidden** lists what you've hidden and brings it back. To see only some kinds of media, switch whole libraries off on the same page. Apps can sync all of this from `GET /api/hidden`. See [Hiding titles and libraries](docs/accounts-and-access.md#hiding-titles-and-media-folders).
 
 ## [1.13.0] - 2026-12-06
 

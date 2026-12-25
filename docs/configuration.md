@@ -39,12 +39,13 @@ the compose-level ones.
 | `CORS_ORIGIN` | none | Other websites whose pages may call the API from a browser: one origin (`https://app.example.com`), a comma-separated list, or `*` for any. Unset, no other site can (the web app is served by Plinthio itself and the phone, TV and reading apps aren't browsers, so none of them need it). Video streams stay readable cross-origin so Chromecast works. With `*`, signing in is still only accepted from Plinthio's own page; list an origin by name to let it sign in |
 | `CSP` | `on` | Content-Security-Policy. `report-only` logs violations without blocking, `off` disables it. Only change this to diagnose a blocked resource |
 | `API_RATE_LIMIT` | `600` | Most API requests one address can make in a minute. Past it, requests get 429 for the rest of that minute. Raise it only if many people share one address (a big household behind one router) and see "Too many requests" |
+| `AUTH_RATE_LIMIT` | `60` | Most sign-in, sign-up and account requests one address can make in 15 minutes. It exists for automated tests that sign in many times from one machine; leave it unset on a real server, since a higher number makes password guessing easier |
 | `TRANSCODE_LIMIT` | `4` | Most video conversions running at once across the server (remuxes have their own limit, below). Past it, new conversions wait. Each account can run 2; starting a third stops its oldest |
 | `REMUX_LIMIT` | `8`, or twice `TRANSCODE_LIMIT` if that's more | Most remuxes (direct streams) being written at once across the server. Past it, new ones wait. Each account can run 3; starting a fourth stops its oldest |
 | `HLS_CACHE_MAX_AGE_HOURS` | `24` | How long converted video segments stay on disk after their last use |
 | `HLS_CACHE_MAX_GB` | `40` | Size budget for converted video segments. Past it, the copies unused for longest (10 minutes at least) are deleted first; one that's playing is never removed |
 | `PLINTHIO_7Z_BIN` | the first of `7zz`, `7z`, `7za` on the `PATH` | The 7-Zip program used to open `.cb7`/`.7z` comics. The Docker image has one; set this only on a bare-metal install where it lives somewhere unusual |
-| `SYMLINK_ALLOWED_ROOTS` | none | Extra folders that symlinks inside a library may point to, separated by `:`. By default a symlink is only followed when it leads into a library folder; anything else is skipped and logged |
+| `SYMLINK_ALLOWED_ROOTS` | none | Extra folders that symlinks inside a media folder may point to, separated by `:`. By default a symlink is only followed when it leads into a media folder; anything else is skipped and logged |
 | `TMDB_API_KEY` | none | TMDB key used when none is set in the app. A key saved in the app wins. Release images also have a built-in key (`PLINTHIO_BUILTIN_TMDB_KEY`), used when neither is set |
 | `GOOGLE_BOOKS_API_KEY` | none | Google Books key for book metadata, used when none is set in the app. Optional: without one, Google Books uses its shared keyless allowance |
 | `COMICVINE_API_KEY` | none | Comic Vine key for comics metadata, used when none is set in the app. Comic Vine isn't asked without one |
@@ -61,37 +62,46 @@ button. Sections are listed in [Administration](administration.md).
 
 | Where | Setting | Default | What it controls |
 | --- | --- | --- | --- |
-| Libraries | **Automatic scanning** | on, every 60 min, watcher on | Rescan of every library at an interval (15 minutes to a day) or at set times each day, and the file watcher, which picks up new files about 30 s after they appear. The schedule and the watcher are independent switches |
+| Media folders | **Automatic scanning** | on, every 60 min, watcher on | Rescan of every media folder at an interval (15 minutes to a day) or at set times each day, and the file watcher, which picks up new files about 30 s after they appear. The schedule and the watcher are independent switches |
 | Metadata | **Sources** | all on | A switch for each of TMDB, TVmaze, AniList, MangaDex, Comic Vine, Open Library, Google Books and Audible, each marked with whether it needs a key. A source that's off is never contacted (searches, matching, covers, cast, ratings); with both book sources or the only source for a type off, searches answer P404 |
 | Metadata | **TMDB key** | built in (release images) | Your own key, checked against TMDB when saved, replaces the built-in one. MangaDex, Google Books and Open Library need no key |
 | Metadata | **Comic Vine key** | none | Needed for Comic Vine (Western comics). Free with a Comic Vine account; checked with Comic Vine when saved |
 | Metadata | **Google Books key** | none | Optional. Your own key, checked with Google when saved, gives book lookups an allowance of their own instead of the shared keyless one |
-| Kids Mode | **Whole libraries** | off | Makes everything in a library visible to Kids Mode accounts |
-| Appearance | **Let people personalize** | on, each allowed | Whether people can choose their own accent colour, navigation, page width and pause screen (Settings → Appearance). One switch for all, and **Users can change** on each. Anything not allowed follows the server's choice |
+| Kids Mode | **Whole media folders** | off | Makes everything in a media folder visible to Kids Mode accounts |
+| Appearance | **Let people personalize** | on, each allowed | Whether people can choose their own accent colour, navigation, page width, pause screen and card style (Settings → Appearance). One switch for all, and **People can change this** on each. Anything not allowed follows the server's choice |
+| Appearance | **Default language** | the browser's | The language for anyone who hasn't chosen one. People can always choose their own |
 | Appearance | **Accent colour** | `zinc` | Accent colour for anyone who hasn't picked their own |
-| Appearance | **Navigation** | top bar | Top navigation bar or sidebar |
+| Appearance | **Navigation** | top bar | Top navigation bar or side bar |
 | Appearance | **Page width** | full width | Full width, or contained (centred, up to 1440px) |
 | Appearance | **Pause screen** | Details | What movies and shows show after a couple of seconds paused: Simple, Details, Cinematic or Bedtime. See [Movies and shows](video.md#pause-screens) |
+| Appearance | **Card style** | Detailed | How much each title's card shows: Poster, Title, Detailed or List. See [Home](#home) |
+| Appearance | **Sidebar and top bar** | every section and tab, built-in order | The side bar's sections in order and which are shown, and which tabs the top bar keeps, with its own **People can change this**. See [Side bar and top bar](#side-bar-and-top-bar) |
 | Appearance | **Name and sign-in notice** | "Plinthio", no notice | Server name (shown everywhere and in the browser tab) and a message on the sign-in page |
 | Appearance | **Custom CSS** | empty | CSS applied for every user. Docs → Custom CSS Styling lists the variables |
-| Features | **Shelf views** | all on | Whether **Disk folders** and **Custom folders** are offered to everyone. Alphabetical and Creator are always there |
+| Features | **Ways to browse** | all on | Whether **Disk folders** and **My libraries** are offered to everyone. Alphabetical and Creator are always there |
 | Features | **Ratings** | all on | Personal stars, the server average, TMDB's world score. A switched-off rating isn't sent by the API either |
-| Features | **Show missing films in collections** | on | A collection also lists the films the server doesn't have, greyed out with a Request button. They never appear on the shelf |
+| Features | **Show missing films in collections** | on | A collection also lists the films the server doesn't have, greyed out with a Request button. They never appear when browsing Movies |
 | Features | **Requests: send to Seerr** | not set up | A Seerr server's address and API key. With it on, an approved request for a movie or show is sent there. See [Together → Requests](together.md#sending-accepted-requests-to-seerr) |
 | Features | **Watch parties** | off | Adds "Watch Together" to movies and episodes. Turning it off ends any party in progress |
 | Playback | **Subtitles** | off | Whether subtitles are on when a video starts, and in which language (each person's own, or one you pick). Each person can choose their own in Settings → Appearance. See [Subtitles by default](video.md#subtitles-by-default) |
 | Playback | **Hardware acceleration** | auto | Auto-detect, a specific method (VAAPI, QuickSync, NVENC), or the CPU only. **Test** runs a real encode |
-| Playback | **Converted copies** | 50 GB, Balanced quality, original size, admins only, originals kept | Background conversions of video some devices can't play (AV1, VP9, 10-bit H.264, older formats) to H.264: a size limit, the quality (Smaller files, Balanced, High quality), a largest size (original, 1080p, 720p), who may ask for one, converting a whole library, and optionally replacing the originals. See [Converted copies](administration.md#converted-copies) |
+| Playback | **Converted copies** | 50 GB, Balanced quality, original size, admins only, originals kept | Background conversions of video some devices can't play (AV1, VP9, 10-bit H.264, older formats) to H.264: a size limit, the quality (Smaller files, Balanced, High quality), a largest size (original, 1080p, 720p), who may ask for one, converting a whole media folder, and optionally replacing the originals. See [Converted copies](administration.md#converted-copies) |
 | Playback | **Opening sequence** | off, built-in clip | A short clip played before movies and/or episodes when someone presses Play. Replace it with your own 1–10 second MP4 (H.264, under 20 MB). See [Movies and shows](video.md#opening-sequence) |
 | Backups | **Automatic backups** | on, daily, keep 7 | Scheduled backups (every 6 h to weekly, keep 1–30), a second place to copy them to, **Back up now**, and download or delete existing backups |
 
-The Appearance section shows a **live preview** of the shelf, a title page, the sign-in screen
+The Appearance section shows a **live preview** of Home, a title page, the sign-in screen
 and the pause screen beside its settings; hovering a choice shows it before you pick.
+
+**Find a setting**, above the sections in Settings and in Admin, searches section names,
+setting names, their descriptions and common words, in your language and in English. Pick a
+result to jump to that setting, highlighted. Admins also find Admin's settings from Settings
+and the other way round. Press `/` to start typing.
 
 ### Per series and title (the title page, editors and admins)
 
-- **Edit Metadata:** search providers and apply to one title or a whole series. You can also
-  upload a cover.
+- **Edit details:** a title's or a whole series' details, people, poster and provider match,
+  or one volume's or episode's from its row. What you save is locked against scans and
+  matches. See [Editing details](libraries.md#editing-details).
 - **Series settings:** display name, reading direction (manga) and age rating.
 - **Kids:** adds the series or title to Kids Mode.
 - **Intro/credits markers** for episodes: see [Movies and shows](video.md#skip-intro-and-credits).
@@ -100,34 +110,109 @@ and the pause screen beside its settings; hovering a choice shows it before you 
 
 - **Profile:** your picture and role.
 - **Security:** change password, two-factor sign-in, and sign out of every device.
-- **Appearance:** when the admin allows it (Admin → Appearance), your own **accent colour**,
-  **navigation** (top bar or sidebar), **page width** (full width, or contained at up to
-  1440px) and **video pause screen**. **Language** is always yours to set, and so are
-  **Subtitles**: follow the server's setting, or have them always off or always on in a
-  language you choose.
-- **Appearance → This device:** kept on the device rather than your account, so a phone, a
-  computer and a TV can each have their own, and never locked by the admin.
-  - **Light or dark:** Light, Dark, or **Match device**, which follows the device's own
-    setting as it changes. The sun/moon button in the user menu still switches between light
-    and dark.
-  - **Text size:** Small, Default, Large or Extra large. Text and controls get bigger or
-    smaller together.
-  - **Font:** Default (the device's own), Serif, Atkinson Hyperlegible (letters drawn to be
-    hard to mix up) or OpenDyslexic. The last two ship with Plinthio and are only downloaded
-    by a device that chooses them. Books keep their own font, set in the reader.
-  - **Poster size:** Compact, Default or Large: how many posters sit in a row on your
-    shelves. On a phone, Large is the same as Default (two in a row).
-  - **Reduce motion:** things appear instead of sliding, fading or zooming. Plinthio already
-    does this when the device itself asks for reduced motion.
-- **Shelves:** which media types you see, the shelf you start on, which shelf views you use,
+- **Appearance** is grouped into Theme, Layout, Text, Playback, Language and Motion. Each
+  setting is marked **Your account** (it follows you to every device you sign in on) or
+  **This device** (a phone, a computer and a TV can each have their own). A setting the admin
+  has chosen for everyone shows **Set by admin** and can't be changed.
+  - **Theme:** **Light or dark** (Light, Dark, or **Match device**, which follows the
+    device's own setting as it changes) and the **colour theme** are this device's; the
+    **accent colour** is your account's. There are six colour themes, each with a dark and a
+    light version, named for the one showing: Midnight and Snow (the default), Graphite and
+    Fog, Black and Paper (true black, for OLED screens), Ocean and Sky, Dusk and Lavender,
+    Mocha and Sand.
+  - **Layout:** **navigation** (top bar or side bar), **page width** (full width, or
+    contained at up to 1440px) and **card style** follow your account; **poster size**
+    (Compact, Default or Large: how many posters sit in a row; on a phone Large is the same as
+    Default) is this device's. **Sidebar and top bar** is covered
+    [below](#side-bar-and-top-bar).
+  - **Text:** **text size** (Small, Default, Large or Extra large; text and controls get
+    bigger or smaller together) and **font**: Default (the device's own), Serif, Atkinson
+    Hyperlegible (letters drawn to be hard to mix up) or OpenDyslexic. The last two ship with
+    Plinthio and are only downloaded by a device that chooses them. Books keep their own
+    font, set in the reader. Both are this device's.
+  - **Playback:** the video **pause screen**, and **Subtitles**: follow the server's setting,
+    or have them always off or always on in a language you choose. Subtitles are always
+    yours to set.
+  - **Language** is always yours to set.
+  - **Motion:** **reduce motion** on this device: things appear instead of sliding, fading
+    or zooming. Plinthio already does this when the device itself asks for reduced motion.
+- **Home & browsing:** which media types you see, the page you start on, which ways to browse you use,
   and the **Home rows**: switch Continue watching, Continue reading and listening, and the
   Live TV favourites row on or off, and put them in your own order.
-- **Hidden titles:** titles you've hidden from your own shelves, with a way to bring them back.
+- **Hidden:** media folders, series, authors and titles you've hidden from your own view,
+  with a way to bring them back.
 - **Activity:** what you've read, watched and listened to, and your recent sign-ins.
 - **Apps & API keys:** the **reading apps** setup guide, and keys for apps and scripts.
 - **In the video player:** skip-back and skip-forward amounts (follow you across devices).
 - **In the readers:** reading direction, page layout, page turn style; EPUB font, size and
   layout.
+
+### The account menu
+
+Your picture at the top right (at the bottom of the side bar) opens the account menu:
+Downloads, Requests, Docs, Stats and Your Recap (and Podcasts, for editors, and Report a
+problem, for admins), then a **System / Light / Dark** switch for this device, then
+**Settings** and **Admin** together, and **Log out** last. It works from the keyboard: the
+arrow keys, Home and End move through it, Escape closes it.
+
+### Side bar and top bar
+
+With the side bar layout, the side bar has two sections:
+
+- **Browse:** All and each media type that has something in it, each with how many titles it
+  holds, then Live TV.
+- **My libraries:** the libraries you make yourself, like "Movies to binge" or "Date night
+  shows", each with how many titles it holds. The **+** beside the section's name makes a
+  new one: one you fill yourself holds one kind of title (Movies, Shows, Anime, Read or
+  Listen) or any kind (Mixed), and a smart library fills itself from rules you choose. Each library's **⋮** menu renames it, shows it on Home (or takes it
+  off), or deletes it. Deleting a library deletes only the library, never the titles in it.
+  A library opens on the Libraries page, and **All libraries** at the end of the section
+  opens that page itself.
+
+Click a section's name to fold it away; what you fold is saved to your account. On a phone
+the same sections are in the menu at the top left. The counts only include what you can see.
+
+**Settings → Appearance → Sidebar and top bar** puts the sections in your own order, hides
+the ones you don't use, and picks which tabs the top bar keeps: All, each media type,
+Libraries and Live TV. Tabs that don't fit go under **More**. **Use the default** goes back to
+the admin's layout.
+
+**Admin → Appearance → Sidebar and top bar** sets the layout everyone starts with. With
+**People can change this** off, everyone gets the admin's layout; their own choices are kept
+for when it's back on, and folding sections stays personal.
+
+### Home
+
+Above the titles on Home:
+
+- **Search** narrows what you're browsing by title, author or series.
+- **Sort** by title, date added, recently opened or release date. The button beside it flips
+  the direction; each sort starts the natural way round (A to Z, or newest first).
+- **Filters:** progress (not started, in progress, finished, skipped), genre, and when it was
+  added (this week, this month, the last 3 months). For movies, **Movie collections** shows
+  one card per collection or every film on its own. The button shows how many filters are
+  set, and **Clear all** removes them.
+- **Group by** Alphabetical, Creator, Disk folders or My libraries (the last two when the
+  admin offers them and you use them; see Settings → Home & browsing).
+- **View** (the button at the end) has the **card style** and the **poster size**.
+
+Card styles:
+
+| Style | Shows |
+| --- | --- |
+| **Poster** | Just the cover, so the most titles fit on screen |
+| **Title** | The cover with the title underneath |
+| **Detailed** | Cover, title, creator, length and progress on a card (the default) |
+| **List** | One row per title: a small cover, the title, creator, year, length and progress |
+
+The card style follows your account. Until you pick one you get the admin's default (Admin →
+Appearance → Card style); when the admin turns off **People can change this**, the View menu
+shows **Set by admin** and everyone gets the default. Continue rows never use the list style.
+
+Search, sort, filters and grouping are kept in the page's address, so Back from a title
+brings Home back as you left it, and a link opens it the same way. Home narrowed to
+one media folder or one of your libraries shows it as a chip in the toolbar; remove the chip
+to see everything again. Picking a media type does the same.
 
 ### Per user (Admin → Users → Edit, admins)
 

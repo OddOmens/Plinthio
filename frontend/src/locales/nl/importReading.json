@@ -1,0 +1,67 @@
+{
+  "bookorbit": {
+    "name": "BookOrbit",
+    "desc": "Markeringen en notities, leesstatus en voortgang, beoordelingen, eerdere leesbeurten en collecties",
+    "intro": "Download in BookOrbit een of meer van deze bestanden en kies ze hier allemaal tegelijk:",
+    "steps": {
+      "1": "Markeringen: Annotations → Export → JSON. Het tabblad Highlights van een boek exporteert alleen dat boek. CSV en Markdown werken ook, maar Markdown heeft geen posities, dus die markeringen worden alleen op hun tekst geplaatst.",
+      "2": "Status, voortgang en beoordelingen: open een bibliotheek in tabelweergave en kies Export Metadata. Kies alle overeenkomende boeken, CSV of JSON, de canonieke kolommen en vink Include personal data aan.",
+      "3": "Eerdere leesbeurten met hun datums: Reading history → Export → CSV of JSON, voor de hele periode.",
+      "4": "Collecties: open een collectie in tabelweergave en gebruik Export Metadata op dezelfde manier. Elk van die bestanden wordt een van je bibliotheken."
+    },
+    "hint": "Markeringen komen bij EPUB-boeken.",
+    "warnings": {
+      "highlightLimit": "{file} bevat precies 5.000 markeringen, het maximum dat BookOrbit in één export zet, dus er kunnen er ontbreken. Exporteer de boeken met de meeste markeringen ook via hun tabblad Highlights."
+    }
+  },
+  "koreader": {
+    "name": "KOReader",
+    "desc": "Uitgelezen boeken, leestijd, voortgang, beoordelingen, markeringen, notities en bladwijzers",
+    "intro": "Kopieer deze bestanden van je e-reader en kies ze hier allemaal tegelijk:",
+    "steps": {
+      "1": "Leesstatistieken: statistics.sqlite3 in de instellingenmap van KOReader (koreader/settings, of .adds/koreader/settings op een Kobo). Daarin staan je uitgelezen boeken, je leestijd en wanneer je elk boek het laatst las.",
+      "2": "Markeringen, notities, bladwijzers, status en beoordelingen: KOReader bewaart ze in een .sdr-map naast elk boek. Zip de map met je boeken en kies de ZIP; alleen de .sdr-mappen worden gelezen. Eén los metadata.epub.lua-bestand kan ook.",
+      "3": "Bewaart KOReader de boekgegevens in een eigen map, zip dan koreader/docsettings of koreader/hashdocsettings."
+    },
+    "hint": "Boeken worden eerst gekoppeld op de bestandsvingerafdruk van KOReader, daarna op titel en auteur. Markeringen komen bij EPUB-boeken. Elk bestand mag tot 128 MB zijn.",
+    "fileKinds": {
+      "statistics": "Leesstatistieken",
+      "sidecars": "Boekinstellingen",
+      "device": "Statistieken en boekinstellingen"
+    }
+  },
+  "readwise": {
+    "name": "Readwise",
+    "desc": "Markeringen en notities uit Kindle, Apple Books, Kobo en meer",
+    "intro": "Exporteer op readwise.io je markeringen als CSV-bestand en kies het hier:",
+    "steps": {
+      "1": "Open readwise.io/export en kies CSV.",
+      "2": "Kies hier het gedownloade bestand. Markeringen die je al hebt, worden niet nog eens toegevoegd."
+    },
+    "hint": "Markeringen komen bij EPUB-boeken waarin hun tekst staat. De rest wordt opgesomd."
+  },
+  "kindle": {
+    "name": "Kindle",
+    "desc": "Markeringen, notities en bladwijzers",
+    "intro": "Sluit je Kindle met een USB-kabel aan op een computer en kies hier het knipselbestand:",
+    "steps": {
+      "1": "Open de Kindle-schijf en daarop de map documents.",
+      "2": "Kies My Clippings.txt. Bestanden van meer dan één Kindle kunnen samen mee."
+    },
+    "hint": "Markeringen komen bij EPUB-boeken als hun tekst erin gevonden wordt, bladwijzers bij pdf's op hun pagina. Het bestand bevat geen leesvoortgang.",
+    "warnings": {
+      "clippingLimit": "{file} bevat markeringen die de uitgever niet uit het boek laat kopiëren. Die worden overgeslagen."
+    }
+  },
+  "kobo": {
+    "name": "Kobo",
+    "desc": "Markeringen en notities, leesstatus en voortgang, uitgelezen-datums, beoordelingen en collecties",
+    "intro": "Sluit je Kobo-e-reader met een USB-kabel aan op een computer en kies hier de database:",
+    "steps": {
+      "1": "Laat de computer verborgen bestanden tonen: de map die je nodig hebt begint met een punt.",
+      "2": "Open de schijf KOBOeReader en daarop de map .kobo.",
+      "3": "Kies KoboReader.sqlite. Plinthio leest het alleen; op de e-reader verandert niets."
+    },
+    "hint": "Markeringen komen bij EPUB-boeken als hun tekst erin gevonden wordt. Bladwijzers blijven op de e-reader."
+  }
+}

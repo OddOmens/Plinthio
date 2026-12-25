@@ -2,9 +2,7 @@
   <!-- Music: Home (rows of albums, songs and artists), Albums, Artists, Songs and Genres, with
        search across all of them. Album and artist pages are routes of their own
        (MusicAlbumView, MusicArtistView). -->
-  <div class="min-h-screen bg-background transition-colors" :class="isSidebarLayout ? 'flex flex-col md:flex-row' : 'flex flex-col'">
-    <Sidebar v-if="isSidebarLayout" active-type="music" @filter-type="goToShelf" @update:searchQuery="searchShelf" />
-    <Navbar v-else active-type="music" @filter-type="goToShelf" @update:searchQuery="searchShelf" />
+  <AppShell active-type="music" :search-query="query" @update:search-query="query = $event">
 
     <main class="page-width mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 pb-40 flex-1 flex flex-col gap-6 min-w-0">
       <div class="flex flex-wrap items-center gap-3 justify-between">
@@ -153,21 +151,19 @@
         <p v-if="!genres.length" class="text-sm text-muted-foreground">{{ $t('music.nothingHere') }}</p>
       </template>
     </main>
-  </div>
+  </AppShell>
 </template>
 
 <script setup>
-import { ref, reactive, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue';
+import { ref, reactive, watch, onMounted, onBeforeUnmount, nextTick } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { Search, Loader2, Shuffle, Play, Radio, X, Music2 } from '@lucide/vue';
 import api from '../api/client';
 import { n } from '../i18n';
 import { useAuthStore } from '../stores/auth';
-import { useCustomizationStore } from '../stores/customization';
 import { useMusicStore } from '../stores/music';
 import { coverUrl } from '../utils/cover';
-import Navbar from '../components/Navbar.vue';
-import Sidebar from '../components/Sidebar.vue';
+import AppShell from '../components/AppShell.vue';
 import AlbumCard from '../components/music/AlbumCard.vue';
 import SongList from '../components/music/SongList.vue';
 
@@ -181,9 +177,7 @@ const PAGE = 60;
 const route = useRoute();
 const router = useRouter();
 const authStore = useAuthStore();
-const customizationStore = useCustomizationStore();
 const music = useMusicStore();
-const isSidebarLayout = computed(() => customizationStore.effectiveLayoutMode(authStore.user) === 'sidebar');
 
 const active = ref(TABS.includes(route.query.tab) ? route.query.tab : 'home');
 const sort = ref(route.query.sort || 'title');
@@ -203,12 +197,6 @@ const more = ref(null);
 
 const albumCover = (a) => (a.coverId ? coverUrl({ id: a.coverId }, { width: 360 }) : '');
 
-function goToShelf(type) {
-  router.push({ path: '/', query: { type } });
-}
-function searchShelf(q) {
-  query.value = q;
-}
 
 function setTab(tab) {
   active.value = tab;

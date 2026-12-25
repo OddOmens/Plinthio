@@ -1,9 +1,9 @@
 {
   "nav": {
-    "backToShelf": "Torna allo scaffale",
-    "shelf": "Scaffale",
+    "backToShelf": "Torna alla Home",
+    "shelf": "Home",
     "details": "Dettagli",
-    "returnToShelf": "Torna allo scaffale"
+    "returnToShelf": "Torna alla Home"
   },
   "errors": {
     "loadHint": "Impossibile caricare questa serie, oppure potrebbe essere stata rimossa.",
@@ -81,13 +81,10 @@
     "publisher": "Editore",
     "released": "Uscita",
     "runtime": "Durata",
-    "length": "Durata",
     "pages": "Pagine",
-    "cast": "Cast",
-    "status": "Stato",
     "format": "Formato",
     "fileSize": "Dimensione file",
-    "library": "Libreria",
+    "library": "Cartella multimediale",
     "lastOpened": "Ultima apertura",
     "totalLength": "Durata totale",
     "totalPages": "Pagine totali",
@@ -175,7 +172,9 @@
     "moreFor": "Altro per {label}",
     "actions": "Azioni per {label}",
     "markNotStarted": "Segna come non iniziato",
-    "markNotStartedShort": "Non iniziato"
+    "markNotStartedShort": "Non iniziato",
+    "edit": "Modifica dettagli",
+    "editFor": "Modifica i dettagli di {label}"
   },
   "skip": {
     "skippedHint": "Saltato — tocca per ripristinare",
@@ -215,8 +214,9 @@
     "watchTogetherTitle": "Guardalo insieme a persone che si trovano altrove",
     "resetHistory": "Azzera cronologia",
     "resetHistoryTitle": "Azzera la tua cronologia per questo titolo",
-    "editMetadata": "Modifica metadati",
-    "metadataOne": "Cerca nei fornitori di metadati e applica a questo titolo",
+    "editDetails": "Modifica dettagli",
+    "editDetailsTitle": "Cambia titolo, persone, poster o abbinamento",
+    "editSeriesTitle": "Cambia i dettagli comuni a tutte le voci, il poster o l'abbinamento",
     "undoOffload": "Annulla archiviazione",
     "undoOffloadTitle": "Mostra di nuovo {target} come presente sul server",
     "keepAsHistory": "Tieni come cronologia",
@@ -232,7 +232,9 @@
     "convertedTitle": "È pronta una copia che si riproduce su ogni dispositivo",
     "convertAll": "Converti tutto",
     "convertAllTitle": "Converti tutti i video qui che non si riproducono su ogni dispositivo",
-    "convertAllStarted": "Controllo dei video qui ({count}). Quelli che non si riproducono su ogni dispositivo vengono convertiti in background, uno alla volta. Amministrazione → Riproduzione mostra la coda."
+    "convertAllStarted": "Controllo dei video qui ({count}). Quelli che non si riproducono su ogni dispositivo vengono convertiti in background, uno alla volta. Amministrazione → Riproduzione mostra la coda.",
+    "addToLibrary": "In libreria",
+    "addToLibraryTitle": "Aggiungi questo titolo a una delle tue librerie"
   },
   "offload": {
     "targetTitle": "«{title}»",
@@ -241,11 +243,11 @@
     "targetOther": "{name}, altro",
     "targetAll": "tutto {name}",
     "confirmTitle": "Tenere come cronologia?",
-    "confirmMessage": "{target} verrà nascosto dagli scaffali e dalla ricerca e non potrà essere riprodotto, ma resterà qui, in grigio, con i progressi di tutti. Poi elimina i file per liberare spazio. Se tornano, viene ripristinato da solo.",
+    "confirmMessage": "{target} verrà nascosto durante la navigazione e nella ricerca e non potrà essere riprodotto, ma resterà qui, in grigio, con i progressi di tutti. Poi elimina i file per liberare spazio. Se tornano, viene ripristinato da solo.",
     "confirmButton": "Tieni come cronologia"
   },
   "kids": {
-    "viaLibrary": "L'intera libreria è in Modalità bambini (puoi cambiarlo in Amministrazione → Modalità bambini)",
+    "viaLibrary": "L'intera cartella multimediale è in Modalità bambini (puoi cambiarlo in Amministrazione → Modalità bambini)",
     "viaSeries": "La sua serie è in Modalità bambini — cambialo nella pagina della serie",
     "allowed": "Gli account bambini possono vederlo — clicca per toglierlo dalla Modalità bambini",
     "allow": "Consenti agli account in Modalità bambini di vederlo"
@@ -267,7 +269,7 @@
   },
   "availability": {
     "notOnServer": "Non su questo server",
-    "notInLibrary": "Non in libreria",
+    "notInLibrary": "Non presente sul server",
     "offloadedOn": "Rimosso dal server il {date} per liberare spazio. La tua cronologia resta; tornerà quando tornerà il file.",
     "offloaded": "Rimosso dal server per liberare spazio. La tua cronologia resta; tornerà quando tornerà il file."
   },
@@ -655,14 +657,6 @@
         "one": "Scarica {count} film che non hai finito, per l'uso offline",
         "other": "Scarica {count} film che non hai finito, per l'uso offline"
       }
-    },
-    "metadataAll": {
-      "manga": "Cerca nei fornitori di metadati e applica a tutti i volumi",
-      "book": "Cerca nei fornitori di metadati e applica a tutti i libri",
-      "audiobook": "Cerca nei fornitori di metadati e applica a tutti i libri",
-      "show": "Cerca nei fornitori di metadati e applica a tutti gli episodi",
-      "anime": "Cerca nei fornitori di metadati e applica a tutti gli episodi",
-      "movie": "Cerca nei fornitori di metadati e applica a tutti i film"
     },
     "totalUnits": {
       "manga": "Volumi totali",

@@ -3,6 +3,7 @@
   "description": "Desde dónde se puede usar Plinthio, y la verificación en dos pasos fuera de casa.",
   "checkAgain": "Volver a comprobar",
   "device": {
+    "title": "Este dispositivo",
     "connectingFrom": "Este dispositivo se conecta desde {where}",
     "where": {
       "home": "tu red doméstica",
@@ -39,7 +40,15 @@
     },
     "text": "El servidor está abierto a internet. Se recomienda encarecidamente activar la verificación en dos pasos para los administradores (Ajustes → Seguridad)."
   },
+  "refusedAway": {
+    "title": {
+      "one": "{count} cuenta será rechazada fuera de casa",
+      "other": "{count} cuentas serán rechazadas fuera de casa"
+    },
+    "text": "Fuera de casa se exige la verificación en dos pasos y estas cuentas no la tienen. Desde fuera solo se les dice que el usuario o la contraseña son incorrectos, así que avísales: pueden iniciar sesión en casa y activarla en Ajustes → Seguridad."
+  },
   "settings": {
+    "title": "Quién puede conectarse",
     "remoteAccess": {
       "title": "Permitir el acceso desde fuera de la red doméstica",
       "text": "Desactivado: solo los dispositivos de casa (y los de Tailscale, abajo) pueden iniciar sesión o usar algo; desde internet se ve «Disponible solo en casa». Activado: cualquiera con una cuenta autorizada fuera de casa puede iniciar sesión desde cualquier lugar. Esto solo decide a quién se deja entrar: para llegar al servidor desde internet también hace falta Tailscale Funnel (sin dominio) o una dirección web (el complemento de dirección pública)."
@@ -55,6 +64,7 @@
     }
   },
   "accounts": {
+    "title": "Cuentas y verificación en dos pasos",
     "total": "Cuentas",
     "withTwoFactor": "Con verificación en dos pasos",
     "homeOnly": "Solo en casa",

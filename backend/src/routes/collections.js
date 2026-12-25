@@ -4,9 +4,9 @@ import { getDb } from '../config/database.js';
 import { authenticateToken } from '../middleware/auth.js';
 import { handle, serverError } from '../utils/http.js';
 import { sendError } from '../errors.js';
-import { shapeItems, shapeItem } from '../services/itemView.js';
+import { shapeItems } from '../services/itemView.js';
 import { accessSql, knownSql } from '../services/visibility.js';
-import { LIST_CATEGORIES, categoryForMediaType } from '../config/mediaTypes.js';
+import { ALL_MEDIA_TYPES, LIST_CATEGORIES, categoryForMediaType, categoryFits } from '../config/mediaTypes.js';
 import { matchLibraryTitles, latestRequestStatuses } from '../services/listMatching.js';
 import { validateRules, evaluateRules, parseStoredRules, RulesError } from '../services/smartCollections.js';
 
@@ -38,6 +38,7 @@ router.get('/', handle(async (req, res) => {
     `, params);
 
   // Smart lists hold no rows: their size and artwork come from running their rules.
+  // media_types says what each library holds right now, for filtering libraries by kind.
   for (const c of collections) {
     if (c.type !== 'smart') continue;
     c.rules = parseStoredRules(c.rules);
@@ -45,29 +46,33 @@ router.get('/', handle(async (req, res) => {
     c.item_count = rows.length;
     c.sample_item_id = rows[0]?.id || null;
     c.previews = rows.slice(0, 4).map((r) => ({ item: { id: r.id, updated_at: r.updated_at, cover_path: r.cover_path, offloaded: false } }));
+    c.media_types = [...new Set(rows.map((r) => r.media_type))];
   }
   for (const c of collections) c.pinned_home = !!c.pinned_home;
 
   // Card artwork: library items give an id (+ updated_at to version the URL), external a URL.
-  if (type === 'readlist' && collections.length) {
-    const ids = collections.map((c) => c.id);
+  const manual = collections.filter((c) => c.type !== 'smart');
+  if (manual.length) {
+    const ids = manual.map((c) => c.id);
     const marks = ids.map(() => '?').join(', ');
     const [items, externals] = await Promise.all([
       db.all(`
-          SELECT ci.collection_id, ci.position, ci.added_at, i.id, i.updated_at, i.cover_path, i.offloaded_at
+          SELECT ci.collection_id, ci.position, ci.added_at, i.id, i.updated_at, i.cover_path, i.offloaded_at, i.media_type
           FROM collection_items ci JOIN items i ON i.id = ci.item_id
           WHERE ci.collection_id IN (${marks})
           AND NOT EXISTS (
             SELECT 1 FROM item_visibility v WHERE v.item_id = i.id AND (v.user_id = ? OR v.user_id IS NULL)
           )${accessSql(req.user, 'i', { includeOffloaded: true })}
         `, [...ids, userId]),
-      db.all(`SELECT collection_id, position, added_at, cover_url FROM list_external_entries WHERE collection_id IN (${marks})`, ids)
+      db.all(`SELECT collection_id, position, added_at, cover_url, media_type FROM list_external_entries WHERE collection_id IN (${marks})`, ids)
     ]);
     const byList = new Map(ids.map((id) => [id, []]));
-    for (const it of items) byList.get(it.collection_id).push({ position: it.position, added_at: it.added_at, item: { id: it.id, updated_at: it.updated_at, cover_path: it.cover_path, offloaded: !!it.offloaded_at } });
-    for (const ext of externals) byList.get(ext.collection_id).push({ position: ext.position, added_at: ext.added_at, coverUrl: ext.cover_url || null, external: true });
-    for (const c of collections) {
-      c.previews = byList.get(c.id)
+    for (const it of items) byList.get(it.collection_id).push({ position: it.position, added_at: it.added_at, mediaType: it.media_type, item: { id: it.id, updated_at: it.updated_at, cover_path: it.cover_path, offloaded: !!it.offloaded_at } });
+    for (const ext of externals) byList.get(ext.collection_id).push({ position: ext.position, added_at: ext.added_at, mediaType: ext.media_type, coverUrl: ext.cover_url || null, external: true });
+    for (const c of manual) {
+      const entries = byList.get(c.id);
+      c.media_types = [...new Set(entries.map((e) => e.mediaType))];
+      c.previews = entries
         .sort((a, b) => (a.position ?? Infinity) - (b.position ?? Infinity) || String(a.added_at).localeCompare(String(b.added_at)))
         .slice(0, 4)
         .map(({ item, coverUrl, external }) => (item ? { item } : { coverUrl, external }));
@@ -84,9 +89,14 @@ router.get('/all-grouped', handle(async (req, res) => {
 
   const db = await getDb();
 
-  // Read lists are excluded: they're browsed on their own, not part of the folder split.
+  // Every library, as the side bar lists them. Only the ones filled by hand keep their titles out
+  // of the catch-all group: a smart one's titles are picked by rules and may change any time.
   const collections = await db.all(
-    "SELECT * FROM collections WHERE user_id = ? AND COALESCE(type, 'collection') = 'collection' ORDER BY name ASC",
+    "SELECT * FROM collections WHERE user_id = ? AND COALESCE(type, 'collection') <> 'smart' ORDER BY name COLLATE NOCASE ASC",
+    [userId]
+  );
+  const smartLibraries = await db.all(
+    "SELECT * FROM collections WHERE user_id = ? AND type = 'smart' ORDER BY name COLLATE NOCASE ASC",
     [userId]
   );
 
@@ -110,7 +120,7 @@ router.get('/all-grouped', handle(async (req, res) => {
       itemsQuery += ' AND i.media_type = ?';
       params.push(mediaType);
     }
-    itemsQuery += ' ORDER BY ci.added_at DESC';
+    itemsQuery += ' ORDER BY ci.position ASC, ci.added_at ASC';
 
     const rows = await db.all(itemsQuery, params);
     await shapeItems(db, rows, req.user);
@@ -125,11 +135,30 @@ router.get('/all-grouped', handle(async (req, res) => {
         id: col.id,
         name: col.name,
         description: col.description,
+        type: col.type || 'collection',
+        category: col.category,
         isDefault: false,
         items: itemsByCollection.get(col.id) || []
       });
     }
   }
+
+  for (const col of smartLibraries) {
+    const rules = parseStoredRules(col.rules);
+    let items = rules ? await evaluateRules(db, rules, req.user) : [];
+    if (mediaType && mediaType !== 'all') items = items.filter((item) => item.media_type === mediaType);
+    await shapeItems(db, items, req.user);
+    groupedCollections.push({
+      id: col.id,
+      name: col.name,
+      description: col.description,
+      type: 'smart',
+      category: col.category,
+      isDefault: false,
+      items
+    });
+  }
+  groupedCollections.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
 
   // Visible items in none of this user's collections.
   let unorgQuery = `
@@ -140,7 +169,7 @@ router.get('/all-grouped', handle(async (req, res) => {
       AND i.id NOT IN (
         SELECT ci.item_id FROM collection_items ci
         JOIN collections c ON ci.collection_id = c.id
-        WHERE c.user_id = ?
+        WHERE c.user_id = ? AND COALESCE(c.type, 'collection') <> 'smart'
       )
       AND NOT EXISTS (
         SELECT 1 FROM item_visibility v
@@ -173,7 +202,7 @@ router.post('/', async (req, res) => {
   const { name, description, type } = req.body;
 
   if (!name || !name.trim()) {
-    return res.status(400).json({ error: 'Folder name is required' });
+    return res.status(400).json({ error: 'A library needs a name' });
   }
   if (type && !['collection', 'readlist', 'smart'].includes(type)) {
     return res.status(400).json({ error: 'Type must be collection, readlist or smart' });
@@ -181,14 +210,21 @@ router.post('/', async (req, res) => {
   if (String(name).trim().length > 200) {
     return sendError(req, res, 'P001', { message: 'The name is too long (200 characters at most)' });
   }
-  // Older clients send no category; theirs were reading orders. A smart list's category only
-  // says which Lists tab shows it: its rules pick the titles.
-  const category = type === 'readlist' || type === 'smart' ? (req.body.category || 'read') : null;
+  // The category is a library's media scope; 'all' (or none, on a 'collection') means any media.
+  // Older clients send no category for a list or smart list; theirs were reading orders.
+  // A smart list's category only groups it: its rules pick the titles.
+  const wanted = req.body.category;
+  const anyMedia = wanted === 'all' || ((type || 'collection') === 'collection' && (wanted === undefined || wanted === null || wanted === ''));
+  let kind = type || 'collection';
+  // A readlist can't keep an empty category (startup fills it in as 'read'), so a list for any
+  // media is stored as a 'collection', which has every ability a readlist has.
+  if (kind === 'readlist' && wanted === 'all') kind = 'collection';
+  const category = anyMedia ? null : (wanted || 'read');
   if (category && !LIST_CATEGORIES[category]) {
-    return res.status(400).json({ error: `Category must be one of: ${Object.keys(LIST_CATEGORIES).join(', ')}` });
+    return res.status(400).json({ error: `Category must be one of: all, ${Object.keys(LIST_CATEGORIES).join(', ')}` });
   }
   let rules = null;
-  if (type === 'smart') {
+  if (kind === 'smart') {
     try {
       rules = validateRules(req.body.rules || {});
     } catch (err) {
@@ -202,13 +238,13 @@ router.post('/', async (req, res) => {
     const id = crypto.randomUUID();
     await db.run(
       `INSERT INTO collections (id, user_id, name, description, type, category, rules, pinned_home) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      [id, userId, String(name).trim(), String(description || '').trim(), type || 'collection', category, rules ? JSON.stringify(rules) : null, req.body.pinnedHome === true ? 1 : 0]
+      [id, userId, String(name).trim(), String(description || '').trim(), kind, category, rules ? JSON.stringify(rules) : null, req.body.pinnedHome === true ? 1 : 0]
     );
 
     const collection = await db.get('SELECT * FROM collections WHERE id = ?', [id]);
     collection.rules = rules;
     collection.pinned_home = !!collection.pinned_home;
-    res.status(201).json({ message: 'Folder created', collection });
+    res.status(201).json({ message: 'Library created', collection });
   } catch (err) {
     serverError(req, res, err);
   }
@@ -266,11 +302,33 @@ router.get('/home', handle(async (req, res) => {
   res.json({ shelves });
 }));
 
+// Which libraries a title from an external search is already in (by source and id), among
+// the ones filled by hand that take its media type. entry_id is what DELETE /:id/external takes.
+router.get('/for-external', handle(async (req, res) => {
+  const { source, externalId, mediaType } = req.query;
+  if (!source || !externalId || !mediaType) {
+    return res.status(400).json({ error: 'source, externalId and mediaType are required' });
+  }
+  const db = await getDb();
+  const rows = await db.all(`
+      SELECT c.id, c.name, COALESCE(c.type, 'collection') as type, c.category,
+        le.id as entry_id,
+        CASE WHEN le.id IS NOT NULL THEN 1 ELSE 0 END as in_collection
+      FROM collections c
+      LEFT JOIN list_external_entries le ON le.collection_id = c.id AND le.source = ? AND le.external_id = ?
+      WHERE c.user_id = ?
+      AND COALESCE(c.type, 'collection') <> 'smart'
+      AND (c.category IS NULL OR c.category = ?)
+      ORDER BY c.name COLLATE NOCASE ASC
+    `, [String(source), String(externalId), req.user.id, categoryForMediaType(String(mediaType))]);
+  res.json({ folders: rows });
+}));
+
 // Rename, describe, change a smart list's rules, or pin a list to Home.
 router.put('/:id', handle(async (req, res) => {
   const db = await getDb();
   const collection = await db.get('SELECT * FROM collections WHERE id = ? AND user_id = ?', [req.params.id, req.user.id]);
-  if (!collection) return sendError(req, res, 'P500', { message: 'Folder or list not found' });
+  if (!collection) return sendError(req, res, 'P500');
 
   const sets = [];
   const params = [];
@@ -286,7 +344,7 @@ router.put('/:id', handle(async (req, res) => {
     params.push(String(req.body.description || '').trim().slice(0, 2000));
   }
   if (req.body.rules !== undefined) {
-    if (collection.type !== 'smart') return sendError(req, res, 'P508', { message: 'Only a smart list has rules' });
+    if (collection.type !== 'smart') return sendError(req, res, 'P508', { message: 'Only a smart library has rules' });
     try {
       sets.push('rules = ?');
       params.push(JSON.stringify(validateRules(req.body.rules)));
@@ -326,7 +384,7 @@ router.get('/:id', handle(async (req, res) => {
   const db = await getDb();
   const collection = await db.get('SELECT * FROM collections WHERE id = ? AND user_id = ?', [id, userId]);
   if (!collection) {
-    return sendError(req, res, 'P500', { message: 'Folder or list not found' });
+    return sendError(req, res, 'P500');
   }
   collection.pinned_home = !!collection.pinned_home;
 
@@ -396,9 +454,9 @@ router.delete('/:id', handle(async (req, res) => {
   const db = await getDb();
   const result = await db.run('DELETE FROM collections WHERE id = ? AND user_id = ?', [id, userId]);
   if (result.changes === 0) {
-    return sendError(req, res, 'P500', { message: 'Folder or list not found' });
+    return sendError(req, res, 'P500');
   }
-  res.json({ message: 'Folder deleted' });
+  res.json({ message: 'Library deleted' });
 }));
 
 router.post('/:id/items', handle(async (req, res) => {
@@ -413,10 +471,10 @@ router.post('/:id/items', handle(async (req, res) => {
   const db = await getDb();
   const collection = await db.get('SELECT id, type, category FROM collections WHERE id = ? AND user_id = ?', [id, userId]);
   if (!collection) {
-    return sendError(req, res, 'P500', { message: 'Folder or list not found' });
+    return sendError(req, res, 'P500');
   }
   if (collection.type === 'smart') {
-    return sendError(req, res, 'P508', { message: 'A smart list picks its own titles: change its rules instead' });
+    return sendError(req, res, 'P508', { message: 'A smart library picks its own titles: change its rules instead' });
   }
 
   // Reject unknown or hidden ids, or they'd sit unseen in collection_items forever.
@@ -432,8 +490,8 @@ router.post('/:id/items', handle(async (req, res) => {
     return res.status(404).json({ error: 'Item not found' });
   }
 
-  if (collection.category && !LIST_CATEGORIES[collection.category]?.includes(item.media_type)) {
-    return sendError(req, res, 'P501', { message: `This list only holds ${collection.category}` });
+  if (!categoryFits(collection.category, item.media_type)) {
+    return sendError(req, res, 'P501', { message: `This library only holds ${collection.category}` });
   }
 
   // New items go at the end of the reading order.
@@ -442,7 +500,7 @@ router.post('/:id/items', handle(async (req, res) => {
       VALUES (?, ?, ?)
     `, [id, itemId, await nextPosition(db, id)]);
 
-  res.json({ message: 'Item added to folder' });
+  res.json({ message: 'Added to library' });
 }));
 
 // Takes the full ordered list and renumbers, so the client sends what it shows.
@@ -461,7 +519,7 @@ router.put('/:id/reorder', handle(async (req, res) => {
   const db = await getDb();
   const collection = await db.get('SELECT id FROM collections WHERE id = ? AND user_id = ?', [id, userId]);
   if (!collection) {
-    return sendError(req, res, 'P500', { message: 'Folder or list not found' });
+    return sendError(req, res, 'P500');
   }
 
   await db.run('BEGIN TRANSACTION');
@@ -490,11 +548,11 @@ router.delete('/:id/items/:itemId', handle(async (req, res) => {
   const db = await getDb();
   const collection = await db.get('SELECT id FROM collections WHERE id = ? AND user_id = ?', [id, userId]);
   if (!collection) {
-    return sendError(req, res, 'P500', { message: 'Folder or list not found' });
+    return sendError(req, res, 'P500');
   }
 
   await db.run('DELETE FROM collection_items WHERE collection_id = ? AND item_id = ?', [id, itemId]);
-  res.json({ message: 'Item removed from folder' });
+  res.json({ message: 'Removed from library' });
 }));
 
 const EXTERNAL_TEXT_LIMITS = { title: 300, subtitle: 300, author: 300, releaseDate: 40, overview: 4000, coverUrl: 1000 };
@@ -520,14 +578,18 @@ router.post('/:id/external', handle(async (req, res) => {
 
   const db = await getDb();
   const collection = await db.get(
-    "SELECT id, category FROM collections WHERE id = ? AND user_id = ? AND type = 'readlist'",
+    "SELECT id, category FROM collections WHERE id = ? AND user_id = ? AND COALESCE(type, 'collection') <> 'smart'",
     [id, userId]
   );
   if (!collection) {
     return sendError(req, res, 'P500');
   }
-  if (collection.category && !LIST_CATEGORIES[collection.category]?.includes(mediaType)) {
-    return sendError(req, res, 'P501', { message: `This list only holds ${collection.category}` });
+  // With no category to check against, the type still has to be one the app can show.
+  if (!collection.category && !ALL_MEDIA_TYPES.includes(mediaType)) {
+    return res.status(400).json({ error: `mediaType must be one of: ${ALL_MEDIA_TYPES.join(', ')}` });
+  }
+  if (!categoryFits(collection.category, mediaType)) {
+    return sendError(req, res, 'P501', { message: `This library only holds ${collection.category}` });
   }
 
   const entryId = crypto.randomUUID();
@@ -549,7 +611,7 @@ router.post('/:id/external', handle(async (req, res) => {
   if (result.changes === 0) {
     return sendError(req, res, 'P502');
   }
-  res.status(201).json({ message: 'Added to list', id: entryId });
+  res.status(201).json({ message: 'Added to library', id: entryId });
 }));
 
 router.delete('/:id/external/:entryId', handle(async (req, res) => {
@@ -563,7 +625,7 @@ router.delete('/:id/external/:entryId', handle(async (req, res) => {
   }
 
   await db.run('DELETE FROM list_external_entries WHERE collection_id = ? AND id = ?', [id, entryId]);
-  res.json({ message: 'Removed from list' });
+  res.json({ message: 'Removed from library' });
 }));
 
 // Library items and external titles share one position space per list.
@@ -578,7 +640,7 @@ async function nextPosition(db, collectionId) {
   return row.position;
 }
 
-// Which folders an item is already in.
+// Which libraries a title is already in, among the ones filled by hand that take it.
 router.get('/for-item/:itemId', handle(async (req, res) => {
   const userId = req.user.id;
   const { itemId } = req.params;
@@ -587,7 +649,8 @@ router.get('/for-item/:itemId', handle(async (req, res) => {
   // Hidden titles answer "not found", so this can't confirm they exist.
   const item = await db.get(`SELECT i.media_type FROM items i WHERE i.id = ?${knownSql(req.user, 'i')}`, [itemId]);
   if (!item) return sendError(req, res, 'P300');
-  // Only lists this kind of item fits (no "Read" lists for a movie); folders take anything.
+  // Only libraries this kind of title fits (no "Read" library for a movie); one with no
+  // category takes anything.
   const category = categoryForMediaType(item.media_type);
   const rows = await db.all(`
       SELECT c.id, c.name, COALESCE(c.type, 'collection') as type, c.category,

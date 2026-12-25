@@ -10,13 +10,13 @@
   "accent": {
     "title": "Escolha uma cor de destaque",
     "text": "Botões, destaques e barras de progresso usam esta cor.",
-    "admin": "Como administrador, você define isto para o servidor inteiro. As pessoas podem escolher a delas em Configurações, se você permitir (Administração → Reprodução).",
+    "admin": "Como administrador, você define isto para o servidor inteiro. As pessoas podem escolher a delas em Configurações, se você permitir (Administração → Aparência).",
     "personal": "É só para você; mude quando quiser em Configurações."
   },
   "interests": {
     "title": "O que você veio fazer aqui?",
-    "text": "Vamos mostrar estes na sua estante e esconder o resto. Escolha quantos quiser.",
-    "pickOne": "Escolha pelo menos um para a sua estante não ficar vazia.",
+    "text": "Vamos mostrar estes no Início e esconder o resto. Escolha quantos quiser.",
+    "pickOne": "Escolha pelo menos um para o Início não ficar vazio.",
     "types": {
       "manga": { "label": "Mangá", "hint": "Quadrinhos e graphic novels" },
       "book": { "label": "Livros", "hint": "Leitura de EPUB e PDF" },
@@ -26,14 +26,23 @@
       "anime": { "label": "Anime", "hint": "Séries legendadas e dubladas" }
     }
   },
+  "import": {
+    "title": "Traga seu histórico",
+    "text": "Opcional. Vindo de outro app? Importe o que você leu, ouviu e assistiu, com avaliações e progresso. Você também pode fazer isso depois em Configurações → Sincronização e histórico."
+  },
   "security": {
     "title": "Proteja sua conta",
     "text": "Opcional. A verificação em duas etapas pede um código do seu celular quando você entra, então só a senha não basta. Você pode ativar agora ou depois em Configurações → Segurança."
   },
+  "awayTwoFactor": {
+    "title": "Verificação em duas etapas fora de casa",
+    "text": "Este servidor pede verificação em duas etapas quando você entra fora de casa, por dados móveis ou outra rede. Sua conta ainda não a tem, então até você configurar, os apps e a web só vão deixar você entrar em casa.",
+    "later": "Você também pode fazer isso depois em Configurações → Segurança, mas só de casa."
+  },
   "done": {
     "title": "Tudo pronto",
-    "everything": "Sua estante está mostrando tudo. Pode começar.",
-    "tuned": "Sua estante está ajustada para {list}. Você pode adicionar mais quando quiser em Configurações."
+    "everything": "O Início está mostrando tudo. Pode começar.",
+    "tuned": "O Início está ajustado para {list}. Você pode adicionar mais quando quiser em Configurações."
   },
   "nav": {
     "startBrowsing": "Começar a explorar",

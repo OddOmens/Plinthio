@@ -1,4 +1,4 @@
-# Together: watch parties, lists, requests and ratings
+# Together: watch parties, libraries, requests and ratings
 
 ## Watch parties
 
@@ -41,37 +41,59 @@ In a party:
 
 Error codes P600–P605 cover parties; see [Error codes](error-codes.md).
 
-## Lists
+## Libraries
 
-**Lists** are ordered collections anyone can make, grouped into **Movies**, **Shows**,
-**Anime**, **Read** and **Listen** tabs. They're in the top bar, after the media types (or
-at the end of the sidebar).
+**Libraries** are your own collections, such as "Movies to binge" or "Date night shows".
+Each person makes, renames and deletes their own, and nobody else sees them. They have
+nothing to do with the media folders an admin adds in **Admin → Media folders**. The
+Libraries page is in the top bar, after the media types, and in the side bar, which also
+lists each of your libraries with how many titles it holds (see
+[Configuration → Side bar and top bar](configuration.md#side-bar-and-top-bar)).
 
-- Lists show as cards with their first few covers, and a list's titles as a poster grid,
-  like the shelf.
-- Add titles from the library, or titles found by searching TMDB, MangaDex, Google Books and
-  Open Library, all in one list. That makes a list a **watchlist** for things the server
-  doesn't have: they're grey with a dashed outline and **Not in library**, and turn into
-  normal posters (linking to their page) once the library has them.
-- A film missing from a collection has an **Add to list** button next to **Request**.
+- Every library you have is on the one Libraries page, whatever kind it is and whichever app
+  made it. The filters at the top (**All**, **Movies**, **Shows**, **Anime**, **Read**,
+  **Listen**) show the libraries that hold that kind of title, or are kept to it, and the
+  search box finds one by name. A smart library has a wand next to its name.
+- **New library** (on the Libraries page, or the **+** in the side bar) asks for a name and,
+  if you like, **Only this kind of media**, so it only takes movies, say. Leave that on
+  **Any** for a library that takes anything. Tick **Smart library** to fill it from rules
+  instead: the rules editor opens next with the name already in it.
+- Open a library to **Rename**, **Delete** or **Show on Home** it. Deleting a library never
+  removes titles from the server.
+- Libraries show as cards with their first few covers, and a library's titles as a poster
+  grid.
+- Add titles from the server, or titles found by searching TMDB, MangaDex, Google Books and
+  Open Library, all in one library. That makes a library a **watchlist** for things the
+  server doesn't have: they're grey with a dashed outline and **Not on the server**, and
+  turn into normal posters (linking to their page) once the server has them.
+- **Add to library…** in a title's menu, or **Add to library** on its page, lists
+  every library the title can go in, ticked where it already is. Tap one to add or remove
+  the title, or make a new library right there.
+- A film missing from a collection has a **Library** button next to **Request**, which works
+  the same way.
 - Move titles earlier or later with the arrows on each poster.
-- A searched title you don't have can be **requested** straight from the list.
-- The old `/read-lists` address redirects to the Read tab.
-- **Show on Home** on a list's page puts it on your Home page as a row.
+- A searched title you don't have can be **requested** straight from the library.
+- **Group by → My libraries** groups what you're browsing by the same libraries the side
+  bar lists, with anything in none of the ones you fill yourself under "Not in a library".
+- The page's address is `/lists` (`/libraries` and the old `/read-lists` lead there too). A
+  library opens at `/lists?list=<id>`.
+- The side bar, Home and the Libraries page follow a change made anywhere else straight away.
 
-### Smart lists
+### Smart libraries
 
-**New smart list** (under the lists on any tab) makes a list that fills itself from rules:
-type, progress, author, narrator, series, genre, publisher, language, format, library, your
-rating, length, pages, release year, when it was added or last opened, whether it has a
-linked edition, and whether it's in another list. Match all of the rules or any of them,
-sort (including shuffle), cap the number of titles, and keep one title per series (the next
-one to read). The editor shows what matches as you type. A smart list updates by itself as
-the library and your reading change, can be on Home, and can choose what a Kobo receives.
+A smart library fills itself from rules: type, progress, author, narrator, series, genre,
+publisher, language, format, media folder, your rating, length, pages, release year, when it
+was added or last opened, whether it has a linked edition, and whether it's in another of
+your libraries. Match all of the rules or any of them, sort (including shuffle), cap the
+number of titles, and keep one title per series (the next one to read). The editor shows
+what matches as you type, and a smart library made for one kind of media starts with that
+kind as its first rule. A smart library updates by itself as titles arrive and your progress
+changes, can be on Home, and can choose what a Kobo receives. Open it and use **Edit rules**
+to change them.
 
 ## Requests
 
-Anyone can ask for a title the server doesn't have, from search results, a list, or a
+Anyone can ask for a title the server doesn't have, from search results, a library, or a
 collection's missing films.
 
 - There's **one open request per title** across all users. Asking for something already
@@ -167,11 +189,11 @@ hours watched (movies, shows, anime), hours listened (audiobooks), reading time 
   and the whole server's total. Cards move on by themselves; press and hold (or the pause
   button, or Space) to stop, tap the left side to go back, or use the arrow keys. With
   reduced motion turned on in your system, cards wait for you and nothing animates.
-- **Stats** (account menu → **Stats**, or `/stats`; also Settings → Stats) is a dashboard
-  of the same figures for any day, month, year, date range or all time. Quick picks (Today,
-  Last 7 days, Last 30 days, This month, This year, All time) and the arrows beside the date
-  step through periods; clicking a bar or a day in a chart opens that month or day. The
-  period stays in the address, so a reload or a shared link keeps it.
+- **Stats** (account menu → **Stats**, or `/stats`; also Settings → Stats, and You in the
+  side bar) is a dashboard of the same figures for any day, month, year, date range or all
+  time. Quick picks (Today, Last 7 days, Last 30 days, This month, This year, All time) and
+  the arrows beside the date step through periods; clicking a bar or a day in a chart opens
+  that month or day. The period stays in the address, so a reload or a shared link keeps it.
 - **Customize** (on the Stats bar) shows, hides and reorders the modules: overview, time by
   day or month, every day, by type, highlights (streaks, biggest day, first play), time of
   day, day of the week, the top lists, titles played again, everything played, the whole

@@ -8,71 +8,109 @@
         </span>
       </router-link>
 
-      <!-- Media type tabs -->
-      <nav class="hidden lg:flex items-center gap-0.5 lg:gap-1 bg-muted/50 p-1 rounded-xl border border-border flex-shrink min-w-0 overflow-x-auto no-scrollbar">
-        <!-- Narrower desktops can't fit every name (longer still in some languages): there each
-             tab but the current one shows its icon, with the name as its tooltip. -->
-        <button
-          v-for="tab in visibleMediaTabs"
-          :key="tab.value"
-          @click="choose(tab.value)"
-          :title="tab.label"
-          :aria-label="tab.label"
-          :class="[
-            'h-8 lg:h-8.5 px-2.5 lg:px-3 rounded-lg text-xs lg:text-sm font-medium transition-all flex items-center gap-1.5 lg:gap-2 flex-shrink-0 whitespace-nowrap',
-            activeType === tab.value
-              ? 'bg-background text-foreground shadow-sm font-semibold'
-              : 'text-muted-foreground hover:text-foreground'
-          ]"
-        >
-          <component :is="tab.icon" class="w-3.5 h-3.5 lg:w-4 lg:h-4" />
-          <span :class="activeType === tab.value ? '' : 'hidden min-[1440px]:inline'">{{ tab.label }}</span>
-        </button>
-        <!-- Lists: a place of its own, not a media type, so it sits after a divider -->
-        <span class="w-px h-5 bg-border mx-1 flex-shrink-0" aria-hidden="true" />
-        <router-link
-          to="/lists"
-          :title="$t('nav.lists')"
-          :aria-label="$t('nav.lists')"
-          :class="[
-            'h-8 lg:h-8.5 px-2.5 lg:px-3 rounded-lg text-xs lg:text-sm font-medium transition-all flex items-center gap-1.5 lg:gap-2 flex-shrink-0 whitespace-nowrap',
-            onLists
-              ? 'bg-background text-foreground shadow-sm font-semibold'
-              : 'text-muted-foreground hover:text-foreground'
-          ]"
-        >
-          <ListOrdered class="w-3.5 h-3.5 lg:w-4 lg:h-4" />
-          <span :class="onLists ? '' : 'hidden min-[1440px]:inline'">{{ $t('nav.lists') }}</span>
-        </router-link>
-        <router-link
-          v-if="showLiveTv"
-          to="/live"
-          :title="$t('nav.liveTv')"
-          :aria-label="$t('nav.liveTv')"
-          :class="[
-            'h-8 lg:h-8.5 px-2.5 lg:px-3 rounded-lg text-xs lg:text-sm font-medium transition-all flex items-center gap-1.5 lg:gap-2 flex-shrink-0 whitespace-nowrap',
-            onLive
-              ? 'bg-background text-foreground shadow-sm font-semibold'
-              : 'text-muted-foreground hover:text-foreground'
-          ]"
-        >
-          <RadioTower class="w-3.5 h-3.5 lg:w-4 lg:h-4" />
-          <span :class="onLive ? '' : 'hidden min-[1440px]:inline'">{{ $t('nav.liveTv') }}</span>
-        </router-link>
+      <!-- Narrower desktops can't fit every name (longer still in some languages): there each
+           tab but the current one shows its icon, with the name as its tooltip. Tabs that
+           still don't fit go under More. -->
+      <nav
+        ref="tabsEl"
+        :aria-label="$t('navigation.topbarLabel')"
+        class="hidden lg:flex items-center gap-0.5 lg:gap-1 bg-muted/50 p-1 rounded-xl border border-border flex-shrink min-w-0 overflow-hidden"
+      >
+        <template v-for="(entry, index) in desktopEntries" :key="entry.id">
+          <!-- Libraries and Live TV are places of their own, not media types, so they sit after a divider. -->
+          <span v-if="index === dividerAt && index < fitCount" class="w-px h-5 bg-border mx-1 flex-shrink-0" aria-hidden="true" />
+          <button
+            v-if="entry.kind === 'media'"
+            v-show="index < fitCount"
+            type="button"
+            data-tab
+            @click="$emit('filter-type', entry.value)"
+            :title="entry.label"
+            :aria-label="entry.label"
+            :aria-pressed="String(activeType === entry.value)"
+            :class="[tabClass, activeType === entry.value ? activeTab : idleTab]"
+          >
+            <component :is="entry.icon" class="w-3.5 h-3.5 lg:w-4 lg:h-4" />
+            <span :class="activeType === entry.value ? '' : 'hidden min-[1440px]:inline'">{{ entry.label }}</span>
+          </button>
+          <router-link
+            v-else
+            v-show="index < fitCount"
+            data-tab
+            :to="entry.to"
+            :title="entry.label"
+            :aria-label="entry.label"
+            :aria-current="isPlaceActive(entry) ? 'page' : undefined"
+            :class="[tabClass, isPlaceActive(entry) ? activeTab : idleTab]"
+          >
+            <component :is="entry.icon" class="w-3.5 h-3.5 lg:w-4 lg:h-4" />
+            <span :class="isPlaceActive(entry) ? '' : 'hidden min-[1440px]:inline'">{{ entry.label }}</span>
+          </router-link>
+        </template>
+
+        <div v-if="overflow.length" class="relative flex-shrink-0" v-click-outside="closeMore">
+          <button
+            ref="moreBtn"
+            type="button"
+            :aria-label="$t('navigation.more')"
+            :title="$t('navigation.more')"
+            :aria-expanded="String(moreOpen)"
+            :aria-controls="moreOpen ? moreMenuId : undefined"
+            @click="moreOpen = !moreOpen"
+            @keydown.escape="closeMore"
+            :class="[tabClass, overflowActive ? activeTab : idleTab]"
+          >
+            <MoreHorizontal class="w-3.5 h-3.5 lg:w-4 lg:h-4" />
+          </button>
+          <div
+            v-if="moreOpen"
+            :id="moreMenuId"
+            class="fixed z-50 mt-2 w-52 rounded-xl border border-border bg-card shadow-lg shadow-black/5 py-1.5"
+            :style="moreMenuStyle"
+            @keydown.escape="closeMoreAndFocus"
+          >
+            <template v-for="entry in overflow" :key="entry.id">
+              <button
+                v-if="entry.kind === 'media'"
+                type="button"
+                @click="$emit('filter-type', entry.value); closeMore()"
+                :aria-pressed="String(activeType === entry.value)"
+                :class="[menuItem, activeType === entry.value ? 'text-foreground font-semibold bg-muted/60' : 'text-foreground']"
+              >
+                <component :is="entry.icon" class="w-4 h-4 text-muted-foreground" />
+                {{ entry.label }}
+              </button>
+              <router-link
+                v-else
+                :to="entry.to"
+                @click="closeMore"
+                :aria-current="isPlaceActive(entry) ? 'page' : undefined"
+                :class="[menuItem, isPlaceActive(entry) ? 'text-foreground font-semibold bg-muted/60' : 'text-foreground']"
+              >
+                <component :is="entry.icon" class="w-4 h-4 text-muted-foreground" />
+                {{ entry.label }}
+              </router-link>
+            </template>
+          </div>
+        </div>
       </nav>
 
       <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
-        <div class="relative hidden sm:block w-48 md:w-64 lg:w-52 xl:w-64">
+        <div class="relative hidden sm:block w-52 md:w-64 lg:w-56 xl:w-64">
           <Search class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
           <input
             type="text"
             :value="searchQuery"
             @input="$emit('update:searchQuery', $event.target.value)"
+            @keydown.enter="$emit('submit-search', $event.target.value)"
             :placeholder="$t('nav.searchLibrary')"
-            class="w-full h-9 bg-muted/50 border border-border rounded-xl pl-8.5 pr-8 text-xs lg:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 focus:bg-background transition"
+            :aria-label="$t('nav.searchLibrary')"
+            :class="searchQuery ? 'pr-8' : 'pr-3'"
+            class="w-full h-9 bg-muted/50 border border-border rounded-xl pl-8.5 text-xs lg:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 focus:bg-background transition"
           />
           <button :aria-label="$t('nav.clearSearch')"
             v-if="searchQuery"
+            type="button"
             @click="$emit('update:searchQuery', '')"
             class="absolute right-1.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition"
           >
@@ -80,196 +118,113 @@
           </button>
         </div>
 
-        <!-- User menu (avatar only) -->
         <UserMenu placement="bottom-end" :show-label="false" />
       </div>
     </div>
 
-    <!-- Mobile search bar -->
-    <div class="sm:hidden px-4 pt-0.5 pb-2">
-      <div class="relative w-full flex items-center">
-        <Search class="w-4 h-4 absolute left-3.5 text-muted-foreground pointer-events-none" />
-        <input
-          type="text"
-          :value="searchQuery"
-          @input="$emit('update:searchQuery', $event.target.value)"
-          :placeholder="$t('nav.searchEverything')"
-          class="w-full h-9.5 bg-muted/60 dark:bg-muted/30 border border-border/80 rounded-xl pl-10 pr-9 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 focus:bg-background transition shadow-xs"
-        />
-        <button :aria-label="$t('nav.clearSearch')"
-          v-if="searchQuery"
-          @click="$emit('update:searchQuery', '')"
-          type="button"
-          class="absolute right-2.5 w-6 h-6 rounded-full bg-muted-foreground/20 hover:bg-muted-foreground/30 flex items-center justify-center text-muted-foreground hover:text-foreground transition"
-          :title="$t('nav.clearSearch')"
-        >
-          <X class="w-3.5 h-3.5" />
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile category pills. The edges fade where more pills are hidden, so it's clear the
-         row scrolls; the chosen one is scrolled into view. -->
-    <div
-      ref="pillsEl"
-      @scroll.passive="updatePillEdges"
-      class="lg:hidden px-4 pb-2.5 sm:pb-2 flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar"
-      :style="pillsMask"
-    >
-      <button
-        v-for="tab in visibleMediaTabs"
-        :key="tab.value"
-        :data-active="activeType === tab.value || undefined"
-        :aria-pressed="String(activeType === tab.value)"
-        @click="choose(tab.value)"
-        :class="[
-          'h-8.5 sm:h-9 px-3 sm:px-3.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5 sm:gap-2 flex-shrink-0 active:scale-95',
-          activeType === tab.value
-            ? 'bg-foreground text-background font-semibold shadow-sm'
-            : 'bg-muted/70 text-muted-foreground hover:text-foreground hover:bg-muted border border-border/50'
-        ]"
-      >
-        <component :is="tab.icon" class="w-3.5 h-3.5" />
-        <span>{{ tab.label }}</span>
-      </button>
-      <span class="w-px h-5 bg-border mx-0.5 flex-shrink-0" aria-hidden="true" />
-      <router-link
-        to="/lists"
-        :class="[
-          'h-8.5 sm:h-9 px-3 sm:px-3.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5 sm:gap-2 flex-shrink-0 active:scale-95',
-          onLists
-            ? 'bg-foreground text-background font-semibold shadow-sm'
-            : 'bg-muted/70 text-muted-foreground hover:text-foreground hover:bg-muted border border-border/50'
-        ]"
-      >
-        <ListOrdered class="w-3.5 h-3.5" />
-        <span>{{ $t('nav.lists') }}</span>
-      </router-link>
-      <router-link
-        v-if="showLiveTv"
-        to="/live"
-        :data-active="onLive || undefined"
-        :class="[
-          'h-8.5 sm:h-9 px-3 sm:px-3.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5 sm:gap-2 flex-shrink-0 active:scale-95',
-          onLive
-            ? 'bg-foreground text-background font-semibold shadow-sm'
-            : 'bg-muted/70 text-muted-foreground hover:text-foreground hover:bg-muted border border-border/50'
-        ]"
-      >
-        <RadioTower class="w-3.5 h-3.5" />
-        <span>{{ $t('nav.liveTv') }}</span>
-      </router-link>
-    </div>
+    <NavPhoneBar
+      :active-type="activeType"
+      :search-query="searchQuery"
+      :tabs="mediaEntries"
+      :places="placeEntries"
+      search-class="sm:hidden"
+      pills-class="lg:hidden"
+      @filter-type="$emit('filter-type', $event)"
+      @update:search-query="$emit('update:searchQuery', $event)"
+      @submit-search="$emit('submit-search', $event)"
+    />
   </header>
 </template>
 
 <script setup>
+import { computed, ref, watch, nextTick, useId, onMounted, onBeforeUnmount } from 'vue';
+import { Search, X, MoreHorizontal } from '@lucide/vue';
 import AppLogo from './AppLogo.vue';
-import { computed, ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
-import { useAuthStore } from '../stores/auth';
-import { ALL_MEDIA_TYPES } from '../constants/media';
-import { useCustomizationStore } from '../stores/customization';
 import UserMenu from './UserMenu.vue';
-import { useLiveNav } from './live/useLiveNav';
-import { t } from '../i18n';
-import {
-  
-  Headphones,
-  Podcast,
-  FileImage,
-  Book,
-  Search,
-  Layers,
-  X,
-  Tv,
-  Film,
-  Sparkles,
-  ListOrdered,
-  RadioTower,
-  Music2
-} from '@lucide/vue';
+import NavPhoneBar from './nav/NavPhoneBar.vue';
+import { useCustomizationStore } from '../stores/customization';
+import { useNavStore } from '../stores/nav';
+import { useNavItems } from '../composables/useNavItems';
+import { vClickOutside } from '../utils/clickOutside';
 
 const props = defineProps({
   activeType: { type: String, default: 'all' },
   searchQuery: { type: String, default: '' }
 });
 
-const emit = defineEmits(['filter-type', 'update:searchQuery', 'open-preferences']);
+defineEmits(['filter-type', 'update:searchQuery', 'submit-search']);
 
-const authStore = useAuthStore();
 const customizationStore = useCustomizationStore();
-const route = useRoute();
-const onLists = computed(() => route.path.startsWith('/lists'));
-const { showLiveTv, onLive } = useLiveNav();
+const navStore = useNavStore();
+const { mediaTabs, placeTabs, isPlaceActive } = useNavItems();
+navStore.load();
 
-// Labels are getters so they follow the current language.
-const tab = (value, icon) => ({
-  value,
-  icon,
-  get label() { return value === 'all' ? t('common.all') : t(`common.mediaTypes.${value}`); }
-});
-const allTabs = [
-  tab('all', Layers),
-  tab('audiobook', Headphones),
-  tab('podcast', Podcast),
-  tab('manga', FileImage),
-  tab('book', Book),
-  tab('show', Tv),
-  tab('movie', Film),
-  tab('anime', Sparkles),
-  tab('music', Music2)
-];
+// Tabs the person (or their admin) took off the top bar.
+const hiddenTabs = computed(() => new Set(navStore.navigation.topbar.hidden));
+const mediaEntries = computed(() => mediaTabs.value.filter((tab) => !hiddenTabs.value.has(tab.value)));
+const placeEntries = computed(() => placeTabs.value.filter((tab) => !hiddenTabs.value.has(tab.id)));
+const desktopEntries = computed(() => [...mediaEntries.value, ...placeEntries.value]);
+const dividerAt = computed(() => (mediaEntries.value.length && placeEntries.value.length ? mediaEntries.value.length : -1));
 
-const visibleMediaTabs = computed(() => {
-  const enabled = authStore.user?.preferences?.enabledMediaTypes || ALL_MEDIA_TYPES;
-  return allTabs.filter(tab => tab.value === 'all' || enabled.includes(tab.value));
-});
+const tabClass = 'h-8 lg:h-8.5 px-2.5 lg:px-3 rounded-lg text-xs lg:text-sm font-medium transition-all flex items-center gap-1.5 lg:gap-2 flex-shrink-0 whitespace-nowrap';
+const activeTab = 'bg-background text-foreground shadow-sm font-semibold';
+const idleTab = 'text-muted-foreground hover:text-foreground';
+const menuItem = 'w-full h-10 px-3.5 text-sm font-medium hover:bg-muted/70 transition flex items-center gap-3 text-left';
 
-// Music has its own pages (albums, artists, a queue) rather than a shelf filter.
-const navRouter = useRouter();
-function choose(value) {
-  if (value === 'music') navRouter.push('/music');
-  else emit('filter-type', value);
-}
+// How many tabs fit; the rest go under More. Measured with every tab showing, then cut back.
+const tabsEl = ref(null);
+const moreBtn = ref(null);
+const fitCount = ref(Infinity);
+const MORE_WIDTH = 44;
 
-const pillsEl = ref(null);
-const pillsAtStart = ref(true);
-const pillsAtEnd = ref(true);
-
-function updatePillEdges() {
-  const el = pillsEl.value;
-  if (!el) return;
-  pillsAtStart.value = el.scrollLeft <= 2;
-  pillsAtEnd.value = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2;
-}
-
-const pillsMask = computed(() => {
-  if (pillsAtStart.value && pillsAtEnd.value) return {};
-  const left = pillsAtStart.value ? 'black 0' : 'transparent 0, black 28px';
-  const right = pillsAtEnd.value ? 'black 100%' : 'black calc(100% - 36px), transparent 100%';
-  const mask = `linear-gradient(to right, ${left}, ${right})`;
-  return { maskImage: mask, WebkitMaskImage: mask };
-});
-
-function revealActivePill(smooth) {
-  const el = pillsEl.value;
-  const pill = el?.querySelector('[data-active]');
-  if (!el || !pill) return updatePillEdges();
-  const pillLeft = pill.offsetLeft;
-  const pillRight = pillLeft + pill.offsetWidth;
-  if (pillLeft < el.scrollLeft + 16 || pillRight > el.scrollLeft + el.clientWidth - 16) {
-    el.scrollTo({ left: pillLeft - (el.clientWidth - pill.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'auto' });
+async function measure() {
+  fitCount.value = Infinity;
+  await nextTick();
+  const el = tabsEl.value;
+  if (!el || el.offsetParent === null) return;
+  if (el.scrollWidth <= el.clientWidth + 1) return;
+  const room = el.clientWidth - MORE_WIDTH - 8;
+  const tabs = [...el.querySelectorAll('[data-tab]')];
+  let used = 0;
+  let fit = 0;
+  for (const tab of tabs) {
+    used += tab.offsetWidth + 4;
+    if (used > room) break;
+    fit++;
   }
-  updatePillEdges();
+  fitCount.value = Math.max(1, fit);
 }
 
-watch(() => props.activeType, () => nextTick(() => revealActivePill(true)));
-// Live TV's pill appears once the server has said there are channels — after mount.
-watch(showLiveTv, () => nextTick(() => revealActivePill(false)));
-onMounted(() => {
-  nextTick(() => revealActivePill(false));
-  window.addEventListener('resize', updatePillEdges, { passive: true });
+const overflow = computed(() => (Number.isFinite(fitCount.value) ? desktopEntries.value.slice(fitCount.value) : []));
+const overflowActive = computed(() => overflow.value.some((e) => (e.kind === 'media' ? props.activeType === e.value : isPlaceActive(e))));
+
+const moreOpen = ref(false);
+const moreMenuStyle = ref({});
+const moreMenuId = useId();
+function closeMore() { moreOpen.value = false; }
+// Escape from inside the list removes the item that had focus; hand it back to More.
+function closeMoreAndFocus() {
+  moreOpen.value = false;
+  nextTick(() => moreBtn.value?.focus());
+}
+watch(moreOpen, (open) => {
+  if (!open) return;
+  const rect = moreBtn.value?.getBoundingClientRect();
+  if (rect) moreMenuStyle.value = { top: `${rect.bottom}px`, left: `${Math.max(8, rect.right - 208)}px` };
 });
-onBeforeUnmount(() => window.removeEventListener('resize', updatePillEdges));
+
+watch(() => [desktopEntries.value.map((e) => e.id).join(), props.activeType, customizationStore.serverName], () => measure());
+let resizeFrame = 0;
+function onResize() {
+  cancelAnimationFrame(resizeFrame);
+  resizeFrame = requestAnimationFrame(() => { closeMore(); measure(); });
+}
+onMounted(() => {
+  measure();
+  window.addEventListener('resize', onResize, { passive: true });
+});
+onBeforeUnmount(() => {
+  cancelAnimationFrame(resizeFrame);
+  window.removeEventListener('resize', onResize);
+});
 </script>

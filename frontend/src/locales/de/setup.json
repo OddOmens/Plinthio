@@ -8,7 +8,7 @@
     "appearance": "Aussehen",
     "admin": "Admin-Konto",
     "media": "Medientypen",
-    "libraries": "Bibliotheken",
+    "libraries": "Medienordner",
     "household": "Haushalt",
     "access": "Zugriff",
     "review": "Überprüfen"
@@ -26,13 +26,13 @@
   },
   "admin": {
     "title": "Dein Admin-Konto",
-    "text": "Dieses Konto verwaltet Bibliotheken, Einstellungen und wer den Server nutzen darf.",
+    "text": "Dieses Konto verwaltet Medienordner, Einstellungen und wer den Server nutzen darf.",
     "passwordHint": "Mindestens 8 Zeichen. Länger ist besser, besonders wenn du Plinthio fürs Internet öffnest.",
     "confirmPassword": "Passwort bestätigen"
   },
   "media": {
     "title": "Was möchtest du hier aufbewahren?",
-    "text": "Diese erscheinen in deinem Regal. Alle anderen wählen später ihre eigenen.",
+    "text": "Diese erscheinen auf deiner Startseite. Alle anderen wählen später ihre eigenen.",
     "types": {
       "audiobook": { "title": "Hörbücher", "desc": "Kapitel, Lesezeichen und Weiterhören." },
       "manga": { "title": "Manga & Comics", "desc": "Seite für Seite, als Einzel- oder Doppelseite." },
@@ -48,8 +48,9 @@
     "addFolder": "Ordner hinzufügen",
     "empty": "Noch keine Ordner.",
     "dockerHint": "In Docker liegen deine Medien unter {path}.",
-    "addNow": "+ Jetzt einen Bibliotheksordner hinzufügen",
-    "name": "Name der Bibliothek",
+    "appHint": "Wähle einen beliebigen Ordner auf diesem Computer, zum Beispiel {path}.",
+    "addNow": "+ Jetzt einen Medienordner hinzufügen",
+    "name": "Name",
     "namePlaceholder": "z. B. Meine Hörbücher",
     "type": "Typ",
     "path": "Ordnerpfad (auf dem Host oder im Container)",
@@ -131,7 +132,7 @@
       "adminUsername": "Admin-Benutzername",
       "themeAccent": "Design & Akzent",
       "media": "Medien",
-      "libraries": "Bibliotheken",
+      "libraries": "Medienordner",
       "otherAccounts": "Weitere Konten",
       "parties": "Watch-Partys",
       "access": "Zugriff"
@@ -149,7 +150,7 @@
     },
     "https": {
       "title": "Sichere Verbindung zu Hause",
-      "text": "Die installierte App und Offline-Downloads brauchen HTTPS. Plinthio ist auch unter {url} mit einem eigenen Zertifikat erreichbar, das jedes Gerät einmal installiert (Dokumente → PWA-App einrichten). Oder nutze Tailscale für eine vertrauenswürdige Adresse, ohne etwas zu installieren."
+      "text": "Die installierte App und Offline-Downloads brauchen HTTPS. Plinthio ist auch unter {url} mit einem eigenen Zertifikat erreichbar, das jedes Gerät einmal installiert (Dokumente → PWA-App fürs Handy einrichten). Oder nutze Tailscale für eine vertrauenswürdige Adresse, ohne etwas zu installieren."
     }
   },
   "finished": {

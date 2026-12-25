@@ -68,14 +68,14 @@
   "home": {
     "recentlyPlayed": "Ostatnio odtwarzane",
     "mostPlayed": "Twoje najczęściej odtwarzane",
-    "recentlyAdded": "Nowe w bibliotece",
+    "recentlyAdded": "Ostatnio dodane",
     "topArtists": "Twoi wykonawcy",
     "rediscover": "Odkryj na nowo",
     "rediscoverDesc": "Utwory, których dużo słuchałeś, a potem na jakiś czas odłożyłeś."
   },
   "empty": {
     "title": "Nie ma jeszcze muzyki",
-    "admin": "Dodaj bibliotekę typu Muzyka w Administracja → Biblioteki, wskazując folder z albumami. Tagi są odczytywane z plików; okładki pochodzą z plików lub z pliku cover.jpg obok nich.",
+    "admin": "Dodaj folder multimediów typu Muzyka w Administracja → Foldery multimediów, wskazując folder z albumami. Tagi są odczytywane z plików; okładki pochodzą z plików lub z pliku cover.jpg obok nich.",
     "user": "Na tym serwerze nie ma jeszcze muzyki albo żadna nie została Ci udostępniona."
   },
   "count": {

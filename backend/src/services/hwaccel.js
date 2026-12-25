@@ -29,11 +29,28 @@ const HWACCELS = {
     upload: 'format=nv12,hwupload',
     keyframeArgs: [],
     filter: (height) => `scale=-2:${height},format=nv12,hwupload`
+  },
+  // AMD graphics on Windows (the server app's ffmpeg has it; Linux AMD uses VAAPI).
+  amf: {
+    encoder: 'h264_amf',
+    deviceArgs: [],
+    filter: (height) => `scale=-2:${height}`
+  },
+  // Apple's encoder, on a Mac running the server app.
+  videotoolbox: {
+    encoder: 'h264_videotoolbox',
+    deviceArgs: [],
+    filter: (height) => `scale=-2:${height},format=nv12`
   }
 };
 
 // Order matters: the first method that passes a real test encode wins.
-const DETECTION_ORDER = ['nvenc', 'qsv', 'vaapi'];
+// Each is a real test encode, so ones the hardware or ffmpeg build lacks just fail and are skipped.
+const DETECTION_ORDER = process.platform === 'darwin'
+  ? ['videotoolbox']
+  : process.platform === 'win32'
+    ? ['nvenc', 'qsv', 'amf']
+    : ['nvenc', 'qsv', 'vaapi'];
 
 let detectionPromise = null;
 
@@ -113,6 +130,7 @@ export function hwaccelConfig(name) {
   return HWACCELS[name] || null;
 }
 
+// The methods this system can have: Admin → Playback offers these.
 export function listHwaccels() {
-  return Object.keys(HWACCELS);
+  return [...DETECTION_ORDER];
 }

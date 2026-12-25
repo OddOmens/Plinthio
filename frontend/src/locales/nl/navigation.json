@@ -1,0 +1,60 @@
+{
+  "sections": {
+    "browse": "Bladeren",
+    "libraries": "Mijn bibliotheken"
+  },
+  "sidebarLabel": "Hoofdnavigatie",
+  "topbarLabel": "Mediatypen",
+  "menu": "Menu",
+  "more": "Meer",
+  "counting": "Bezig met tellen",
+  "settings": {
+    "title": "Zijbalk en bovenbalk",
+    "desc": "Kies wat de zijbalk toont en in welke volgorde, en welke tabbladen de bovenbalk houdt.",
+    "adminDesc": "De navigatie waarmee iedereen begint. Iedereen kan een eigen indeling maken, tenzij je dat uitzet.",
+    "sectionsTitle": "Onderdelen van de zijbalk",
+    "sectionsDesc": "In deze volgorde in de zijbalk en het telefoonmenu.",
+    "topbarTitle": "Tabbladen in de bovenbalk",
+    "topbarDesc": "Tabbladen die niet passen, komen onder Meer.",
+    "moveUp": "{section} omhoog",
+    "moveDown": "{section} omlaag",
+    "lockedTitle": "Ingesteld door de beheerder",
+    "locked": "Je beheerder heeft de navigatie voor iedereen op deze server gekozen.",
+    "userCanChange": "Iedereen mag dit aanpassen",
+    "userCanChangeDesc": "Staat dit uit, dan krijgt iedereen deze indeling. Eigen keuzes blijven bewaard voor als het weer aan staat.",
+    "reset": "Standaard gebruiken",
+    "loadError": "De navigatie-instellingen konden niet worden geladen.",
+    "sectionDescs": {
+      "browse": "Mediatypen en live tv",
+      "libraries": "Bibliotheken die je zelf maakt, met hoeveel titels elk bevat"
+    }
+  },
+  "libraries": {
+    "new": "Nieuwe bibliotheek",
+    "all": "Alle bibliotheken",
+    "empty": "Nog geen bibliotheken",
+    "emptyHint": "Maak je eigen, zoals ‘Films om te bingen’ of ‘Series voor date night’.",
+    "actionsFor": "Opties voor {name}",
+    "rename": "Naam wijzigen",
+    "renameTitle": "Naam van bibliotheek wijzigen",
+    "showOnHome": "Tonen op Home",
+    "removeFromHome": "Van Home halen",
+    "delete": "Verwijderen",
+    "deleteTitle": "{name} verwijderen?",
+    "deleteMessage": "Alleen de bibliotheek verdwijnt. De titels erin blijven op de server en er worden geen bestanden verwijderd.",
+    "name": "Naam",
+    "namePlaceholder": "Films om te bingen",
+    "smart": "Slimme bibliotheek",
+    "smartDesc": "Vult zichzelf met de titels die aan jouw regels voldoen.",
+    "smartNext": "Daarna kies je de regels.",
+    "next": "Volgende",
+    "errors": {
+      "create": "Kon de bibliotheek niet maken.",
+      "rename": "Kon de naam van de bibliotheek niet wijzigen.",
+      "home": "Kon niet wijzigen of hij op Home staat.",
+      "delete": "Kon de bibliotheek niet verwijderen."
+    },
+    "holds": "Alleen deze soort media",
+    "holdsAny": "Alles"
+  }
+}

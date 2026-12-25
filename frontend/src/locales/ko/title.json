@@ -1,9 +1,9 @@
 {
   "nav": {
-    "backToShelf": "책장로 돌아가기",
-    "shelf": "책장",
+    "backToShelf": "홈으로 돌아가기",
+    "shelf": "홈",
     "details": "상세 정보",
-    "returnToShelf": "책장로 돌아가기"
+    "returnToShelf": "홈으로 돌아가기"
   },
   "errors": {
     "loadHint": "이 시리즈를 불러올 수 없어요. 삭제되었을 수도 있어요.",
@@ -78,13 +78,10 @@
     "publisher": "출판사",
     "released": "공개일",
     "runtime": "상영 시간",
-    "length": "길이",
     "pages": "쪽수",
-    "cast": "출연",
-    "status": "상태",
     "format": "형식",
     "fileSize": "파일 크기",
-    "library": "라이브러리",
+    "library": "미디어 폴더",
     "lastOpened": "마지막으로 연 날",
     "totalLength": "전체 길이",
     "totalPages": "전체 쪽수",
@@ -167,7 +164,9 @@
     "moreFor": "{label} 더 보기",
     "actions": "{label} 작업",
     "markNotStarted": "시작 안 함으로 표시",
-    "markNotStartedShort": "시작 안 함으로 표시"
+    "markNotStartedShort": "시작 안 함으로 표시",
+    "edit": "세부 정보 편집",
+    "editFor": "{label} 세부 정보 편집"
   },
   "skip": {
     "skippedHint": "건너뜀 — 탭하면 취소돼요",
@@ -207,8 +206,9 @@
     "watchTogetherTitle": "다른 곳에 있는 사람들과 함께 보기",
     "resetHistory": "기록 초기화",
     "resetHistoryTitle": "이 작품의 내 기록 초기화",
-    "editMetadata": "메타데이터 편집",
-    "metadataOne": "메타데이터 제공자를 검색해 이 작품에 적용",
+    "editDetails": "세부 정보 편집",
+    "editDetailsTitle": "제목, 인물, 포스터 또는 일치 항목 변경",
+    "editSeriesTitle": "모든 항목이 공유하는 세부 정보, 포스터 또는 일치 항목 변경",
     "undoOffload": "보관 취소",
     "undoOffloadTitle": "{target}을(를) 다시 서버에 있는 것으로 표시",
     "keepAsHistory": "기록으로 보관",
@@ -224,7 +224,9 @@
     "convertedTitle": "모든 기기에서 재생되는 사본이 준비되었습니다",
     "convertAll": "모두 변환",
     "convertAllTitle": "여기 있는 동영상 중 모든 기기에서 재생되지 않는 것을 전부 변환합니다",
-    "convertAllStarted": "여기 있는 동영상({count}개)을 확인하고 있어요. 모든 기기에서 재생되지 않는 것은 백그라운드에서 하나씩 변환됩니다. 대기열은 관리 → 재생에서 볼 수 있어요."
+    "convertAllStarted": "여기 있는 동영상({count}개)을 확인하고 있어요. 모든 기기에서 재생되지 않는 것은 백그라운드에서 하나씩 변환됩니다. 대기열은 관리 → 재생에서 볼 수 있어요.",
+    "addToLibrary": "라이브러리에 추가",
+    "addToLibraryTitle": "이 작품을 내 라이브러리 중 하나에 담아요"
   },
   "offload": {
     "targetTitle": "'{title}'",
@@ -233,11 +235,11 @@
     "targetOther": "{name} 기타",
     "targetAll": "{name} 전체",
     "confirmTitle": "기록으로 보관할까요?",
-    "confirmMessage": "{target}은(는) 책장와 검색에서 숨겨지고 재생할 수 없게 되지만, 모든 사람의 진행 상황과 함께 회색으로 여기 남아요. 그런 다음 파일을 삭제해 공간을 확보하세요. 파일이 돌아오면 자동으로 복원돼요.",
+    "confirmMessage": "{target}은(는) 둘러보기와 검색에서 숨겨지고 재생할 수 없게 되지만, 모든 사람의 진행 상황과 함께 회색으로 여기 남아요. 그런 다음 파일을 삭제해 공간을 확보하세요. 파일이 돌아오면 자동으로 복원돼요.",
     "confirmButton": "기록으로 보관"
   },
   "kids": {
-    "viaLibrary": "라이브러리 전체가 키즈 모드예요 (관리 → 키즈 모드에서 바꿀 수 있어요)",
+    "viaLibrary": "미디어 폴더 전체가 키즈 모드예요 (관리 → 키즈 모드에서 바꿀 수 있어요)",
     "viaSeries": "시리즈가 키즈 모드예요 — 시리즈 페이지에서 바꾸세요",
     "allowed": "키즈 계정에서 볼 수 있어요 — 클릭하면 키즈 모드에서 빠져요",
     "allow": "키즈 모드 계정에서 볼 수 있게 하기"
@@ -259,7 +261,7 @@
   },
   "availability": {
     "notOnServer": "이 서버에 없음",
-    "notInLibrary": "라이브러리에 없음",
+    "notInLibrary": "서버에 없음",
     "offloadedOn": "{date}에 공간 확보를 위해 서버에서 삭제됐어요. 기록은 남아 있고, 파일이 돌아오면 다시 나타나요.",
     "offloaded": "공간 확보를 위해 서버에서 삭제됐어요. 기록은 남아 있고, 파일이 돌아오면 다시 나타나요."
   },
@@ -605,14 +607,6 @@
       "movie": {
         "other": "다 보지 않은 {count}편을 오프라인용으로 다운로드"
       }
-    },
-    "metadataAll": {
-      "manga": "메타데이터 제공자를 검색해 모든 권에 적용",
-      "book": "메타데이터 제공자를 검색해 모든 책에 적용",
-      "audiobook": "메타데이터 제공자를 검색해 모든 오디오북에 적용",
-      "show": "메타데이터 제공자를 검색해 모든 에피소드에 적용",
-      "anime": "메타데이터 제공자를 검색해 모든 에피소드에 적용",
-      "movie": "메타데이터 제공자를 검색해 모든 영화에 적용"
     },
     "totalUnits": {
       "manga": "전체 권수",

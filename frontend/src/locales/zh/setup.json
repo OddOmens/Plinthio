@@ -8,7 +8,7 @@
     "appearance": "外观",
     "admin": "管理员帐户",
     "media": "媒体类型",
-    "libraries": "媒体库",
+    "libraries": "媒体文件夹",
     "household": "家庭成员",
     "access": "访问",
     "review": "检查并完成"
@@ -32,13 +32,13 @@
   },
   "admin": {
     "title": "你的管理员帐户",
-    "text": "此帐户负责管理媒体库、设置以及谁可以使用服务器。",
+    "text": "此帐户负责管理媒体文件夹、设置以及谁可以使用服务器。",
     "passwordHint": "至少8个字符。越长越好，尤其是当你要将 Plinthio 开放到互联网时。",
     "confirmPassword": "确认密码"
   },
   "media": {
     "title": "你会在这里存放什么？",
-    "text": "这些会显示在你的书架上。之后每个人也可以自行选择。",
+    "text": "这些会显示在首页上。之后每个人也可以自行选择。",
     "types": {
       "audiobook": {
         "title": "有声书",
@@ -72,8 +72,9 @@
     "addFolder": "添加文件夹",
     "empty": "还没有文件夹。",
     "dockerHint": "在 Docker 中，你的媒体位于 {path}。",
-    "addNow": "+立即添加媒体库文件夹",
-    "name": "媒体库名称",
+    "appHint": "选择此电脑上的任意文件夹，例如 {path}。",
+    "addNow": "+ 立即添加媒体文件夹",
+    "name": "名称",
     "namePlaceholder": "例如：我的有声书",
     "type": "类型",
     "path": "文件夹路径（宿主机或容器内）",
@@ -155,7 +156,7 @@
       "adminUsername": "管理员用户名",
       "themeAccent": "主题和强调色",
       "media": "媒体",
-      "libraries": "媒体库",
+      "libraries": "媒体文件夹",
       "otherAccounts": "其他帐户",
       "parties": "一起看",
       "access": "访问"

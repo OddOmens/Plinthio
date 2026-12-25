@@ -1,8 +1,9 @@
 {
-  "title": "Listas",
-  "intro": "Lo que quieres ver, leer y escuchar, en tu orden. Pueden incluir títulos que el servidor aún no tiene.",
+  "title": "Bibliotecas",
+  "intro": "Tus propias bibliotecas, como «Pelis para maratón» o «Series para la cita». Llena una tú mismo, en tu orden y con títulos que el servidor aún no tiene, o crea una biblioteca inteligente que se llena sola según reglas. Solo tú las ves.",
   "requests": "Solicitudes",
   "categories": {
+    "all": "Todas",
     "movies": "Películas",
     "shows": "Series",
     "anime": "Anime",
@@ -13,37 +14,31 @@
     "one": "{count} título",
     "other": "{count} títulos"
   },
-  "newList": "Nueva lista",
-  "newListName": {
-    "movies": "Nombre de la lista de películas",
-    "shows": "Nombre de la lista de series",
-    "anime": "Nombre de la lista de anime",
-    "read": "Nombre de la lista de lectura",
-    "listen": "Nombre de la lista para escuchar"
+  "newList": "Nueva biblioteca",
+  "index": {
+    "filter": "Filtrar por tipo de contenido",
+    "search": "Buscar bibliotecas",
+    "none": "Aún no hay bibliotecas. Crea una para lo que quieras: una lista de pendientes, un orden de lectura, tus favoritos.",
+    "noMatch": "Ninguna biblioteca coincide."
   },
-  "noLists": {
-    "movies": "Aún no hay listas de películas.",
-    "shows": "Aún no hay listas de series.",
-    "anime": "Aún no hay listas de anime.",
-    "read": "Aún no hay listas de lectura.",
-    "listen": "Aún no hay listas para escuchar."
-  },
-  "allLists": "Todas las listas",
-  "listFallback": "Lista",
-  "notInLibrary": "{count} fuera de la biblioteca",
+  "allLists": "Todas las bibliotecas",
+  "listFallback": "Biblioteca",
+  "notInLibrary": "{count} fuera del servidor",
   "addTitles": "Añadir títulos",
-  "deleteList": "Eliminar lista",
-  "inList": "En la lista",
+  "deleteList": "Eliminar biblioteca",
+  "inList": "Añadido",
   "seriesTitle": "{series}: {title}",
   "empty": {
-    "title": "Esta lista aún está vacía",
-    "hint": "Usa {addTitles} para buscar lo que sea, esté en el servidor o no."
+    "title": "Esta biblioteca aún está vacía",
+    "hint": "Usa {addTitles} para buscar lo que sea, esté en el servidor o no.",
+    "mixedHint": "Usa los tres puntos ({dots}) de cualquier título para añadirlo aquí.",
+    "smart": "Ahora mismo ningún título cumple sus reglas."
   },
   "moveEarlier": "Mover antes",
   "moveLater": "Mover después",
-  "removeFromList": "Quitar de la lista",
+  "removeFromList": "Quitar de la biblioteca",
   "request": "Solicitar",
-  "requestHint": "Pide a un admin que lo añada a la biblioteca",
+  "requestHint": "Pide a un admin que lo añada al servidor",
   "requestStatus": {
     "pending": "Pendiente",
     "accepted_pending": "Aceptada",
@@ -51,32 +46,36 @@
     "rejected": "Rechazada"
   },
   "deleteDialog": {
-    "title": "¿Eliminar lista?",
-    "message": "Se eliminará «{name}». No se quita nada de tu biblioteca.",
-    "thisList": "Esta lista"
+    "title": "¿Eliminar biblioteca?",
+    "message": "Se eliminará «{name}». Sus títulos siguen en el servidor.",
+    "thisList": "Esta biblioteca"
   },
   "addButton": {
     "inNamed": "En {list}",
-    "title": "Añadir a una de tus listas",
-    "list": "Lista",
-    "dialogLabel": "Añadir {title} a una lista",
-    "heading": "Añadir a una lista",
-    "loading": "Cargando tus listas…",
-    "newPlaceholder": "Nueva lista…",
-    "firstPlaceholder": "Ponle nombre a tu primera lista, p. ej. Pendientes"
+    "title": "Añadir a una de tus bibliotecas",
+    "list": "Biblioteca"
+  },
+  "picker": {
+    "title": "Añadir a una biblioteca",
+    "loading": "Cargando tus bibliotecas…",
+    "loadFailed": "No se pudieron cargar tus bibliotecas.",
+    "empty": "Ninguna de tus bibliotecas puede incluirlo todavía. Crea una abajo.",
+    "newLibrary": "Nueva biblioteca",
+    "namePlaceholder": "p. ej. Favoritos, Noche de cita",
+    "updateFailed": "No se pudo actualizar la biblioteca.",
+    "createFailed": "No se pudo crear la biblioteca."
   },
   "errors": {
-    "loadLists": "No se pudieron cargar las listas.",
-    "loadYourLists": "No se pudieron cargar tus listas.",
-    "createList": "No se pudo crear la lista.",
-    "createThatList": "No se pudo crear esa lista.",
-    "gone": "Esa lista ya no existe.",
-    "loadList": "No se pudo cargar esta lista.",
-    "deleteList": "No se pudo eliminar esa lista.",
+    "loadLists": "No se pudieron cargar las bibliotecas.",
+    "gone": "Esa biblioteca ya no existe.",
+    "loadList": "No se pudo cargar esta biblioteca.",
+    "deleteList": "No se pudo eliminar esa biblioteca.",
     "addTitle": "No se pudo añadir ese título.",
-    "addToList": "No se pudo añadir a esa lista.",
     "request": "No se pudo enviar esa solicitud.",
     "reorder": "No se pudo guardar el nuevo orden.",
-    "remove": "No se pudo quitar esa entrada."
-  }
+    "remove": "No se pudo quitar esa entrada.",
+    "rename": "No se pudo cambiar el nombre de esa biblioteca."
+  },
+  "libraryName": "Nombre de la biblioteca",
+  "rename": "Cambiar nombre"
 }

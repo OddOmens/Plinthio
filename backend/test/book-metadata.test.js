@@ -305,7 +305,7 @@ describe('matching a book online', () => {
     const seen = mockProviders({
       docs: [{ key: '/works/OL1W', title: 'Before They Are Hanged', author_name: ['Joe Abercrombie'], isbn: ['9780316387354', '9788420674292'], publisher: ['Alianza Editorial', 'Orbit'], first_publish_year: 2007, subject: ['Fantasy fiction'] }]
     });
-    const { matchItemMetadata } = await import('../src/routes/metadata.js');
+    const { matchItemMetadata } = await import('../src/services/metadataMatch.js');
     const db = await getDb();
     const result = await matchItemMetadata(db, await db.get('SELECT * FROM items WHERE id = ?', [bookId]));
 
@@ -330,7 +330,7 @@ describe('matching a book online', () => {
 
   test('a result that shares little with the book is not applied', async () => {
     mockProviders({ docs: [{ key: '/works/OL2W', title: 'Cooking for Two', author_name: ['A Chef'] }] });
-    const { matchItemMetadata } = await import('../src/routes/metadata.js');
+    const { matchItemMetadata } = await import('../src/services/metadataMatch.js');
     const db = await getDb();
     await db.run("UPDATE items SET isbn = NULL WHERE id = ?", [bookId]);
     await assert.rejects(
@@ -353,7 +353,7 @@ describe('matching a book online', () => {
         editions: { docs: [{ key: '/books/OL4M', isbn: ['9781616561895'], publisher: ['Large Print Press'], language: ['eng'], cover_i: 7 }] }
       }]
     });
-    const { matchItemMetadata } = await import('../src/routes/metadata.js');
+    const { matchItemMetadata } = await import('../src/services/metadataMatch.js');
     const result = await matchItemMetadata(db, await db.get('SELECT * FROM items WHERE id = ?', [id]));
     assert.equal(result.item.isbn, null);
     assert.equal(result.item.publisher, null);

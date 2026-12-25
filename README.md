@@ -9,8 +9,12 @@
 [![Node.js](https://img.shields.io/badge/Node.js-v24-green?logo=node.js)](https://nodejs.org)
 [![Release](https://img.shields.io/github/v/release/OddOmens/Plinthio)](https://github.com/OddOmens/Plinthio/releases/latest)
 [![Vue 3](https://img.shields.io/badge/Vue.js-3.5-4FC08D?logo=vuedotjs&logoColor=white)](https://vuejs.org)
+[![Download on the App Store](https://img.shields.io/badge/App_Store-iPhone_·_iPad_·_Mac_·_Apple_TV-0D96F6?logo=apple&logoColor=white)](https://apps.apple.com/us/app/plinthio-media-viewer/id6821776680)
 
-**Plinthio brings everything together in a single Docker container with an installable, mobile-first Progressive Web App (PWA).**
+**Plinthio brings everything together in a single Docker container with an installable, mobile-first Progressive Web App (PWA)**, plus free native apps for
+[iPhone, iPad, Mac and Apple TV](https://apps.apple.com/us/app/plinthio-media-viewer/id6821776680).
+
+<p align="center"><img src="docs/screenshots/home.webp" alt="Plinthio's Home page: Continue Watching with Metropolis, The Beverly Hillbillies and Sintel, and a Continue row of audiobooks, books and a comic" width="100%" /></p>
 
 ## 💭 Why I wanted this
 
@@ -27,10 +31,50 @@ in case others want to explore it too.
 
 ---
 
+## 📸 Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/movie.webp" alt="A movie's title page with backdrop, poster, TMDB rating, progress and details" /><br /><sub><b>Title pages</b> with artwork, cast and crew, ratings and where you left off</sub></td>
+    <td width="50%"><img src="docs/screenshots/movies.webp" alt="Browsing Movies: a grid of film posters" /><br /><sub><b>Movies and shows</b>, browsed the same way as every kind of media</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/books.webp" alt="Browsing Books: a grid of book covers with reading progress" /><br /><sub><b>Books</b> with progress, finished badges, and browsing by creator, folder or your own libraries</sub></td>
+    <td width="50%"><img src="docs/screenshots/book-reader.webp" alt="The EPUB reader showing two columns of Pride and Prejudice" /><br /><sub><b>EPUB reader</b>: paged or scrolling, fonts, themes, search, bookmarks and notes</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/screenshots/comic-reader.webp" alt="The comic reader showing a Little Nemo in Slumberland Sunday page" /><br /><sub><b>Comic and manga reader</b>: right-to-left, left-to-right or webtoon scrolling, single or double pages</sub></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/screenshots/phone-home.webp" alt="Plinthio's Home page on a phone" width="30%" />&nbsp;
+  <img src="docs/screenshots/phone-player.webp" alt="The audiobook player on a phone, with chapters, speed and sleep timer" width="30%" />&nbsp;
+  <img src="docs/screenshots/phone-comic.webp" alt="The comic reader on a phone" width="30%" />
+</p>
+<p align="center"><sub>The installable web app on a phone: Home, the audiobook player and the comic reader.</sub></p>
+
+<sub>The demo server uses public-domain and openly licensed works: films and shows with artwork from TMDB,
+<i>Little Nemo in Slumberland</i> by Winsor McCay (1905–1906, via Wikimedia Commons), and book covers drawn for the demo.</sub>
+
+---
+
+## 📱 Apps
+
+| | |
+| --- | --- |
+| **iPhone, iPad, Mac and Apple TV** | [**Plinthio: Media Viewer**](https://apps.apple.com/us/app/plinthio-media-viewer/id6821776680) on the App Store, free. A native player for movies, shows, comics, manga, books and audiobooks: sign in to your Plinthio server, download for offline, and use family controls. A TV signs in with a code, no password typing. Needs iOS, iPadOS, macOS (Apple silicon) or tvOS 27 or later; it also runs on Apple Vision Pro. |
+| **Any phone, tablet or computer** | The installable web app (PWA) your server serves at `http://<your-server>:8088`: open it in a browser and use **Add to Home Screen** or **Install**. |
+| **E-readers and reading apps** | Kobo, KOReader, Mihon and any OPDS reader, see [Apps and sync](#-apps-and-sync) below. |
+
+<p><a href="https://apps.apple.com/us/app/plinthio-media-viewer/id6821776680"><img src="https://img.shields.io/badge/Download_on_the-App_Store-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Download on the App Store" height="40" /></a></p>
+
+---
+
 ## ✨ Features
 
 **Documentation:** [docs/](docs/README.md) covers setup, every feature, configuration,
-troubleshooting and the API in depth.
+troubleshooting and the API in depth. It's also on the [wiki](https://github.com/OddOmens/Plinthio/wiki), easier to browse.
 
 ### 📖 Manga, comics and PDFs
 * Right-to-left, left-to-right and webtoon scrolling, set per series; single or double-page spreads; fade or page-flip turns; pinch zoom.
@@ -46,7 +90,7 @@ troubleshooting and the API in depth.
 ### 🎧 Audiobooks
 * `.m4b` `.mp3` `.m4a` `.flac` `.aac` `.ogg`, chapters, per-book speed (0.5–4×), sleep timer (including end of chapter, with fade-out), lock-screen controls.
 * **Up Next** queue, and **chapter fixing**: type chapters in, or take Audible's.
-* **Podcasts:** follow a show by its feed, and new episodes download into a podcasts library.
+* **Podcasts:** follow a show by its feed, and new episodes download into a podcasts media folder.
 
 ### 🎵 Music
 * Albums, artists, songs and genres from your files' tags (FLAC, MP3, AAC, Opus, ALAC, WAV and more), multi-disc albums and compilations, featured artists.
@@ -54,29 +98,33 @@ troubleshooting and the API in depth.
 * Plays count the scrobbling way, and feed **Stats** and **Recap**: top songs, artists, albums and the song you had on repeat.
 
 ### 🎬 Movies, shows and anime
-* **Direct play** whenever the browser can (including HEVC on Chrome, Edge and Safari), **direct stream** (video copied, audio converted) for MKV and surround audio, and **transcoding** only when needed — on Intel QuickSync/VAAPI or NVIDIA NVENC when available, up to 4K, with HDR tone mapped to SDR. HLS where you can seek anywhere at once, adaptive quality, audio track switching, Dolby audio passed through to the apps, embedded, sidecar and burned-in Blu-ray/DVD subtitles.
-* Title pages with cast & crew, seasons with episode stills, movie collections (with the films you don't have, requestable), and extras (trailers, featurettes) kept off the shelf.
+* **Direct play** whenever the browser can (including HEVC on Chrome, Edge and Safari), **direct stream** (video copied, audio converted) for MKV and surround audio, and **transcoding** only when needed — on Intel QuickSync/VAAPI, NVIDIA NVENC, AMD AMF or Apple VideoToolbox when available, up to 4K, with HDR tone mapped to SDR. HLS where you can seek anywhere at once, adaptive quality, audio track switching, Dolby audio passed through to the apps, embedded, sidecar and burned-in Blu-ray/DVD subtitles.
+* Title pages with cast & crew, seasons with episode stills, movie collections (with the films you don't have, requestable), and extras (trailers, featurettes) kept out of browsing.
 * **Skip buttons** with per-person amounts (5 s to 5 min), **pause screens** (Details, Cinematic with TMDB facts, Bedtime clock), scrub previews, skip intro/credits, up-next, Chromecast and AirPlay.
 * **Watch parties:** watch together from different places, in sync, with chat.
 * **Live TV** (off by default): live channels with a programme guide, from public lists or your own M3U playlists, with easy filters by category, language, country and stream host. You choose which channels to add and are responsible for having the right to watch them.
 
-### 🗂️ Library
-* One shelf model for every type: **Alphabetical**, **Creator**, **Disk Folders** and **Custom Folders**, always one card per series; every title opens a detail page first.
+### 🗂️ Browsing and organizing
+* The same ways to browse for every type: **Alphabetical**, **Creator**, **Disk folders** and **My libraries**, always one card per series; every title opens a detail page first.
 * Automatic scanning (schedule + file watcher), moved-file detection, and **missing files kept** (hidden, progress intact) until an admin removes them.
-* Metadata from MangaDex, Google Books, Open Library and TMDB, single or in bulk; cover uploads; **Library Health** checks.
-* **Smart lists** that fill themselves from rules (unread fantasy under 10 hours, recently added manga…), and any list can be a row on Home.
-* **Lists** mixing library titles and anything found on TMDB/MangaDex/Google Books/Open Library; **requests** with a review queue; **ratings** (yours, the server's, TMDB's).
+* Metadata from MangaDex, Google Books, Open Library and TMDB, single or in bulk; cover uploads; health checks for missing files, duplicates and more.
+* **Smart libraries** that fill themselves from rules (unread fantasy under 10 hours, recently added manga…), and any library can be a row on Home.
+* Your own **libraries** ("Movies to binge", "Date night shows") mixing titles from the server and anything found on TMDB/MangaDex/Google Books/Open Library; **requests** with a review queue; **ratings** (yours, the server's, TMDB's).
 
 ### 👪 Accounts
 * Admin / editor / viewer roles, enforced server-side. Content limits (Everyone/Teen/Mature, unrated on or off), **Kids Mode** (only what's been made kids-safe), expiring guest accounts, activity and sign-in history.
+* **Hide a series or an author** just for yourself, without changing what anyone else sees.
+* **Recap and Stats:** hours watched and listened, reading time and pages, every title finished, on a dashboard you can arrange, plus a full play history.
 
 ### 📱 Apps and sync
+* Native **[iPhone, iPad, Mac and Apple TV app](https://apps.apple.com/us/app/plinthio-media-viewer/id6821776680)**, free on the App Store; TVs sign in with a code instead of a password.
 * Installable **PWA** with **offline downloads** for books, comics, PDFs and audiobooks.
 * **Mihon** (Komga extension + tracker), **KOReader** progress sync, and **OPDS** readers — all signing in with a per-app API key.
 * **Kobo sync** with no cable or Kobo account, **Hardcover** sync, Goodreads and StoryGraph **CSV import and export**, and a yearly **reading goal**.
 
 ### 🛠️ Running it
 * One container, SQLite, no other services. x86-64 and ARM images, semantic versioning, an update banner, and an automatic database backup before every upgrade.
+* Or no container at all: the **Plinthio Server** app runs it on a Mac or Windows PC from the menu bar or system tray.
 * Error codes (P###) on every error, documented in [docs/error-codes.md](docs/error-codes.md).
 * Everything the app does is a REST API you can script against with an API key: [docs/api.md](docs/api.md).
 * Customise the server name, accent colour, layout, sign-in notice and CSS from the UI: [docs/configuration.md](docs/configuration.md).
@@ -94,7 +142,7 @@ A factual summary; details in [docs/accounts-and-access.md](docs/accounts-and-ac
 * **Media URLs** carry a separate 24-hour media-only token, never the session token.
 * **API keys:** shown once; stored as SHA-256 (KOReader's protocol sends an MD5 of the key; only a hash of that is kept). Apps sign in with a key, never your password. Making one needs your password, and a key can't change the password, two-factor or other keys.
 * **Roles, content limits and Kids Mode** are enforced on every request, including direct file and page URLs, watch parties and the sync APIs.
-* **Path checks:** file-serving routes verify the resolved path is inside its library.
+* **Path checks:** file-serving routes verify the resolved path is inside its media folder.
 * **Rate limits:** 10 failed sign-ins / 15 min per address, 10 wrong two-factor codes / 15 min per account, 600 API requests / min, 1200 media requests / min, 6 backups / 15 min.
 * **Headers:** Helmet, with a Content-Security-Policy on by default (`CSP=report-only` or `off` to diagnose).
 * **Other websites:** no cross-origin access to the API unless `CORS_ORIGIN` names a site.
@@ -108,7 +156,16 @@ Plinthio is built for trusted-network self-hosting (your home, and people you in
 
 ---
 
-## 🚀 Install (Docker)
+## 🚀 Install
+
+### On a Mac or Windows PC
+
+Download **Plinthio Server** from the [latest release](https://github.com/OddOmens/Plinthio/releases/latest)
+(`…-macOS.dmg` for Apple silicon Macs, `…-Windows-setup.exe` for Windows 10/11), install it and open
+it. It runs the server from the menu bar or system tray and opens the setup wizard in your browser,
+with no Docker or command line needed. Details: [docs/server-app.md](docs/server-app.md).
+
+### With Docker (Linux, NAS, or any computer with Docker)
 
 You only need Docker, no need to clone the repo. The image is
 `ghcr.io/oddomens/plinthio`, published for x86-64 and ARM (Raspberry Pi 4/5, Apple Silicon,

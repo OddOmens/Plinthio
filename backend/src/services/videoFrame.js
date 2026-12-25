@@ -43,8 +43,11 @@ function runFfmpeg(args) {
   });
 }
 
-/** Writes a still into the covers directory; returns its filename or null. */
-export async function extractVideoFrameCover(filePath, itemId, durationSeconds = 0) {
+/**
+ * Writes a still into the covers directory; returns its filename or null. `keep` is asked once
+ * the still is grabbed: when it says the item's art must stay, nothing is written.
+ */
+export async function extractVideoFrameCover(filePath, itemId, durationSeconds = 0, { keep = null } = {}) {
   if (!fs.existsSync(filePath)) return null;
 
   let seekTo = Math.max(
@@ -78,6 +81,10 @@ export async function extractVideoFrameCover(filePath, itemId, durationSeconds =
   }
 
   try {
+    if (keep && await keep()) {
+      fs.unlinkSync(tempPath);
+      return null;
+    }
     fs.renameSync(tempPath, finalPath);
   } catch (err) {
     try { fs.unlinkSync(tempPath); } catch (e) { /* nothing to clean up */ }

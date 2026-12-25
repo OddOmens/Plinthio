@@ -68,14 +68,14 @@
   "home": {
     "recentlyPlayed": "Riprodotti di recente",
     "mostPlayed": "I tuoi più riprodotti",
-    "recentlyAdded": "Novità in libreria",
+    "recentlyAdded": "Aggiunti di recente",
     "topArtists": "I tuoi artisti",
     "rediscover": "Da riscoprire",
     "rediscoverDesc": "Brani che hai ascoltato tanto e poi lasciato da parte per un po'."
   },
   "empty": {
     "title": "Ancora nessuna musica",
-    "admin": "Aggiungi una libreria di tipo Musica in Amministrazione → Librerie, puntandola a una cartella di album. I tag vengono letti dai file; le copertine arrivano dai file o da un cover.jpg accanto a essi.",
+    "admin": "Aggiungi una cartella multimediale di tipo Musica in Amministrazione → Cartelle multimediali, puntandola a una cartella di album. I tag vengono letti dai file; le copertine arrivano dai file o da un cover.jpg accanto a essi.",
     "user": "Su questo server non c'è ancora musica, oppure nessuna è condivisa con te."
   },
   "count": {

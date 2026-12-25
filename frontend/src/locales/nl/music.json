@@ -68,14 +68,14 @@
   "home": {
     "recentlyPlayed": "Onlangs afgespeeld",
     "mostPlayed": "Jouw meest afgespeelde",
-    "recentlyAdded": "Nieuw in de bibliotheek",
+    "recentlyAdded": "Onlangs toegevoegd",
     "topArtists": "Jouw artiesten",
     "rediscover": "Herontdekken",
     "rediscoverDesc": "Nummers die je vaak draaide en daarna een tijdje liet liggen."
   },
   "empty": {
     "title": "Nog geen muziek",
-    "admin": "Voeg in Admin → Bibliotheken een bibliotheek van het type Muziek toe die naar een map met albums wijst. Tags worden uit de bestanden gelezen; hoezen komen uit de bestanden of uit een cover.jpg ernaast.",
+    "admin": "Voeg in Admin → Mediamappen een mediamap van het type Muziek toe die naar een map met albums wijst. Tags worden uit de bestanden gelezen; hoezen komen uit de bestanden of uit een cover.jpg ernaast.",
     "user": "Er staat nog geen muziek op deze server, of er is geen muziek met je gedeeld."
   },
   "count": {

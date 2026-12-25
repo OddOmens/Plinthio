@@ -1,0 +1,269 @@
+name: Server app
+
+# Builds Plinthio Server for macOS (Apple silicon) and Windows (x64), installs each one on a
+# real Mac and Windows machine, and runs server-app/scripts/smoke-test.mjs against it: setup,
+# a library scan, ffprobe, an ffmpeg HLS transcode, PDF and .cb7 pages, and the server stopping
+# when the app is killed. The backend tests run on both systems as well.
+#
+# On a version tag the installers are attached to that GitHub Release (made by release.yml).
+# With the Apple secrets set (see RELEASING.md) the Mac app is signed with the Developer ID
+# and notarized; without them it is signed ad hoc and macOS asks before the first open.
+
+on:
+  push:
+    tags: ['v*.*.*']
+    branches: [main]
+    paths:
+      - 'server-app/**'
+      - 'backend/**'
+      - 'frontend/**'
+      - '.github/workflows/server-app.yml'
+  pull_request:
+    paths:
+      - 'server-app/**'
+      - 'backend/**'
+      - 'frontend/**'
+      - '.github/workflows/server-app.yml'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: server-app-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  backend-tests:
+    name: Backend tests (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, name: macOS }
+          - { os: windows-latest, name: Windows }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Install tools the tests use
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            brew install --quiet ffmpeg poppler sevenzip
+          else
+            choco install -y --no-progress ffmpeg 7zip poppler
+          fi
+      - run: npm ci
+        working-directory: backend
+      - run: npm test
+        working-directory: backend
+
+  build:
+    name: Build and test (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, name: macOS, bundles: 'app,dmg' }
+          - { os: windows-latest, name: Windows, bundles: nsis }
+    env:
+      # Whether the Mac app can be signed with the Developer ID and notarized (secrets in
+      # RELEASING.md). The secrets themselves are only handed to the steps that use them.
+      HAS_APPLE_CERT: ${{ secrets.APPLE_CERTIFICATE != '' && 'yes' || '' }}
+      HAS_NOTARY_KEY: ${{ secrets.APPLE_API_KEY_P8 != '' && 'yes' || '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            backend/package-lock.json
+            server-app/package-lock.json
+      - name: Rust
+        run: rustup toolchain install stable --profile minimal && rustup default stable
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            server-app/src-tauri/target
+            server-app/.download-cache
+          key: server-app-${{ runner.os }}-${{ hashFiles('server-app/src-tauri/Cargo.lock', 'server-app/scripts/prepare-bundle.mjs') }}
+          restore-keys: server-app-${{ runner.os }}-
+
+      - name: Build the web app
+        working-directory: frontend
+        run: npm ci && npm run build
+
+      - name: Bundle Node, the server and the media tools
+        timeout-minutes: 25
+        env:
+          TMDB_BUILTIN_KEY: ${{ secrets.TMDB_BUILTIN_KEY }}
+        run: node server-app/scripts/prepare-bundle.mjs
+
+      - name: Import the Developer ID certificate (macOS, when set up)
+        if: runner.os == 'macOS' && env.HAS_APPLE_CERT == 'yes'
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+        run: |
+          KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
+          KEYCHAIN_PASSWORD="$(openssl rand -hex 16)"
+          echo "$APPLE_CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 3600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security import "$RUNNER_TEMP/cert.p12" -P "$APPLE_CERTIFICATE_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN"
+          security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+          rm "$RUNNER_TEMP/cert.p12"
+          # The identity ("Developer ID Application: Name (TEAMID)") is read from the
+          # certificate, so it needs no secret of its own. It isn't secret: it's in every
+          # signed app. An App Store ("Apple Distribution") certificate can't sign downloads.
+          IDENTITY=$(security find-identity -v -p codesigning "$KEYCHAIN" | sed -n 's/.*"\(Developer ID Application: .*\)"/\1/p' | head -1)
+          if [ -z "$IDENTITY" ]; then
+            echo "::error::APPLE_CERTIFICATE is not a Developer ID Application certificate. Found:"
+            security find-identity -v -p codesigning "$KEYCHAIN"
+            exit 1
+          fi
+          echo "Signing as: $IDENTITY"
+          echo "SIGNING_IDENTITY=$IDENTITY" >> "$GITHUB_ENV"
+
+      - name: Sign the bundled programs (macOS, when set up)
+        if: runner.os == 'macOS' && env.HAS_APPLE_CERT == 'yes'
+        # Notarization needs every program and library inside the app signed with the
+        # Developer ID and the hardened runtime. Node also needs JIT and to load the native
+        # modules (sqlite3, sharp), which are signed with the same identity.
+        run: |
+          find server-app/bundle -type f \( -perm -u+x -o -name '*.node' -o -name '*.dylib' \) -print0 |
+            while IFS= read -r -d '' f; do
+              if file "$f" | grep -q 'Mach-O'; then
+                if [ "$(basename "$f")" = node ] && [ "$(basename "$(dirname "$f")")" = node ]; then
+                  codesign --force --timestamp --options runtime --entitlements server-app/src-tauri/node.entitlements --sign "$SIGNING_IDENTITY" "$f"
+                else
+                  codesign --force --timestamp --options runtime --sign "$SIGNING_IDENTITY" "$f"
+                fi
+              fi
+            done
+
+      - name: Build the app
+        working-directory: server-app
+        env:
+          NOTARY_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          NOTARY_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          NOTARY_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+        shell: bash
+        # Tauri signs and notarizes when its APPLE_* variables are set, even to empty strings,
+        # so they're only set when the secrets exist. Notarization uses an App Store Connect
+        # API key, not an Apple ID: it can only do developer tasks and can be revoked alone.
+        run: |
+          if [ -n "$SIGNING_IDENTITY" ]; then export APPLE_SIGNING_IDENTITY="$SIGNING_IDENTITY"; fi
+          if [ -n "$SIGNING_IDENTITY" ] && [ -n "$NOTARY_ISSUER" ] && [ -n "$NOTARY_KEY_ID" ] && [ -n "$NOTARY_KEY_P8" ]; then
+            KEY_FILE="$RUNNER_TEMP/AuthKey_$NOTARY_KEY_ID.p8"
+            printf '%s\n' "$NOTARY_KEY_P8" > "$KEY_FILE"
+            export APPLE_API_ISSUER="$NOTARY_ISSUER" APPLE_API_KEY="$NOTARY_KEY_ID" APPLE_API_KEY_PATH="$KEY_FILE"
+          fi
+          npm ci && npx tauri build --bundles ${{ matrix.bundles }}
+          rm -f "$RUNNER_TEMP"/AuthKey_*.p8
+
+      - name: Install it and run the smoke test (macOS)
+        if: runner.os == 'macOS'
+        timeout-minutes: 20
+        run: |
+          DMG=$(ls server-app/src-tauri/target/release/bundle/dmg/*.dmg | head -1)
+          MOUNT=$(hdiutil attach -nobrowse -readonly "$DMG" | awk -F'\t' '/\/Volumes\//{print $NF}')
+          cp -R "$MOUNT/Plinthio Server.app" /Applications/
+          hdiutil detach "$MOUNT"
+          codesign --verify --deep --strict --verbose=2 "/Applications/Plinthio Server.app"
+          if [ "$HAS_APPLE_CERT" = yes ] && [ "$HAS_NOTARY_KEY" = yes ]; then
+            # What macOS checks when someone opens a downloaded copy: Developer ID, notarized.
+            spctl --assess --type execute --verbose=4 "/Applications/Plinthio Server.app"
+            xcrun stapler validate "/Applications/Plinthio Server.app"
+          fi
+          EXE=$(ls "/Applications/Plinthio Server.app/Contents/MacOS/" | head -1)
+          node server-app/scripts/smoke-test.mjs --app "/Applications/Plinthio Server.app/Contents/MacOS/$EXE" --tools server-app/bundle/tools
+
+      - name: Install it and run the smoke test (Windows)
+        if: runner.os == 'Windows'
+        timeout-minutes: 20
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem server-app/src-tauri/target/release/bundle/nsis/*-setup.exe | Select-Object -First 1
+          Start-Process -FilePath $installer.FullName -ArgumentList '/S' -Wait
+          $dir = Join-Path $env:LOCALAPPDATA 'Plinthio Server'
+          Get-ChildItem $dir | Format-Table Name, Length
+          $exe = Get-ChildItem $dir -Filter *.exe | Where-Object { $_.Name -notmatch 'uninstall' } | Select-Object -First 1
+          node server-app/scripts/smoke-test.mjs --app $exe.FullName --tools server-app/bundle/tools
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Server log
+        if: always()
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "macOS" ]; then LOG="$HOME/Library/Application Support/Plinthio Server/logs/server.log"; else LOG="$LOCALAPPDATA/Plinthio Server/logs/server.log"; fi
+          tail -n 200 "$LOG" 2>/dev/null || echo "no log at $LOG"
+
+      - name: Keep the installer
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: plinthio-server-${{ runner.os == 'macOS' && 'macos' || 'windows' }}
+          path: |
+            server-app/src-tauri/target/release/bundle/dmg/*.dmg
+            server-app/src-tauri/target/release/bundle/nsis/*-setup.exe
+          if-no-files-found: error
+          retention-days: 14
+
+  attach:
+    name: Attach to the release
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [build, backend-tests]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: plinthio-server-*
+          merge-multiple: true
+          path: installers
+      - name: Upload to the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          # release.yml creates the release; wait for it (up to 30 minutes).
+          for i in $(seq 60); do
+            gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1 && break
+            sleep 30
+          done
+          VERSION="${TAG#v}"
+          mkdir out
+          find installers -type f -name '*.dmg' -exec cp {} "out/Plinthio-Server-$VERSION-macOS.dmg" \;
+          find installers -type f -name '*-setup.exe' -exec cp {} "out/Plinthio-Server-$VERSION-Windows-setup.exe" \;
+          [ -f "out/Plinthio-Server-$VERSION-macOS.dmg" ] && [ -f "out/Plinthio-Server-$VERSION-Windows-setup.exe" ]
+          # The same files under names without the version, so a download page can link to
+          # https://github.com/OddOmens/Plinthio/releases/latest/download/Plinthio-Server-macOS.dmg
+          # (and -Windows-setup.exe) and always get the newest release.
+          cp "out/Plinthio-Server-$VERSION-macOS.dmg" out/Plinthio-Server-macOS.dmg
+          cp "out/Plinthio-Server-$VERSION-Windows-setup.exe" out/Plinthio-Server-Windows-setup.exe
+          (cd out && sha256sum Plinthio-Server-* > Plinthio-Server-SHA256SUMS.txt && cat Plinthio-Server-SHA256SUMS.txt)
+          gh release upload "$TAG" --repo "$REPO" --clobber out/*

@@ -5,7 +5,7 @@ import { ADMIN, bookId } from './helpers.js';
 // away for that account only, and switching it back on brings it straight back.
 const VIEWER = { username: 'hider', password: 'hider-password-1' };
 
-test('a library switched off in Settings → Hidden disappears for that account only', async ({ page, request }) => {
+test('a media folder switched off in Settings → Hidden disappears for that account only', async ({ page, request }) => {
   const admin = (await (await request.post('/api/auth/login', { data: ADMIN })).json()).token;
   const adminHeaders = { Authorization: `Bearer ${admin}` };
   await bookId(request, admin); // makes sure the Books library exists and has a book in it

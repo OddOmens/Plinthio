@@ -1,0 +1,71 @@
+{
+  "title": "设备",
+  "description": "你在哪些地方登录了，以及如何关联电视、电子阅读器或应用。",
+  "signedIn": {
+    "title": "已登录",
+    "desc": "用你的账号登录的每个浏览器、手机、电视和应用。如果有不认识的，请让它退出登录。",
+    "empty": "没有已登录的设备。",
+    "legacy": "这台设备在此处开始列出设备之前就已登录。它续期登录后就会出现在这里，通常是下次打开 Plinthio 时。",
+    "signOutOthers": "退出所有其他设备",
+    "othersTitle": "退出所有其他设备？",
+    "othersMessage": "用你的账号登录的所有其他设备都需要重新登录。这台设备会保持登录，你的 API 密钥也继续有效。",
+    "othersDone": {
+      "other": "已退出 {count} 台设备"
+    },
+    "othersNone": "没有其他已登录的设备",
+    "othersFailed": "无法退出其他设备",
+    "everywhere": "要同时退出这台设备并吊销你的 API 密钥，请使用“安全”中的“{action}”。",
+    "everywhereLink": "打开安全设置"
+  },
+  "row": {
+    "thisDevice": "这台设备",
+    "where": {
+      "home": "在家",
+      "tailscale": "通过 Tailscale",
+      "outside": "不在家中"
+    },
+    "via": {
+      "password": "{when}用密码登录",
+      "two-factor": "{when}用两步验证登录",
+      "code": "{when}用代码登录",
+      "setup": "{when}在设置时登录",
+      "unknown": "{when}登录"
+    },
+    "active": "上次使用：{when}",
+    "activeNow": "正在使用",
+    "rename": "重命名",
+    "renameLabel": "重命名{device}",
+    "nameLabel": "设备名称",
+    "nameHint": "最多 40 个字符。留空则使用设备自己提供的名称。",
+    "signOut": "退出登录",
+    "signOutLabel": "让{device}退出登录"
+  },
+  "confirm": {
+    "title": "让这台设备退出登录？",
+    "message": "{device}需要重新登录。",
+    "someoneMessage": "{device}需要重新登录，{user}才能在上面使用 Plinthio。",
+    "currentTitle": "在此退出登录？",
+    "currentMessage": "这是你正在使用的设备。你将回到登录页面。",
+    "failed": "无法让该设备退出登录"
+  },
+  "link": {
+    "title": "关联设备",
+    "desc": "电视或其他设备可以显示一个短代码，而不是要求输入密码。输入该代码即可用你的账号登录它。",
+    "button": "输入代码"
+  },
+  "kobo": {
+    "title": "Kobo 电子阅读器",
+    "desc": "通过专属链接，与 Kobo 同步图书和阅读进度。"
+  },
+  "apiKeys": {
+    "desc": "供用密钥而不是密码登录的脚本和应用使用。"
+  },
+  "security": {
+    "seeDevices": "查看你的设备"
+  },
+  "admin": {
+    "title": "设备",
+    "desc": "{user} 登录的地方。退出登录的设备需要重新登录。",
+    "empty": "{user} 目前没有在任何地方登录。"
+  }
+}

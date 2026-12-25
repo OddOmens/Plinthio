@@ -1,0 +1,78 @@
+{
+  "audiobookshelf": {
+    "name": "Audiobookshelf",
+    "desc": "Postęp słuchania, ukończone książki, zakładki, postęp e-booków, kolekcje i playlisty",
+    "serverIntro": "Wpisz adres, pod którym otwierasz Audiobookshelf, i zaloguj się. Przenoszona jest tylko historia Twojego konta.",
+    "serverSteps": {
+      "1": "Klucz API (Audiobookshelf 2.26 i nowszy): administrator otwiera Settings → API Keys, tworzy klucz dla Twojego użytkownika i go kopiuje.",
+      "2": "W starszych wersjach administrator znajdzie Twój token API na stronie Twojego użytkownika w Settings → Users.",
+      "3": "Możesz też zalogować się nazwą użytkownika i hasłem z Audiobookshelf."
+    },
+    "filesIntro": "Serwera już nie ma? Wybierz jedną z jego kopii zapasowych:",
+    "filesSteps": {
+      "1": "W Audiobookshelf otwórz Settings → Backups i pobierz kopię zapasową (plik .audiobookshelf). Działają kopie od wersji 2.3.",
+      "2": "Jeśli kopia ma ponad 128 MB, wybierz zamiast niej plik absdatabase.sqlite z folderu config serwera.",
+      "3": "Kopia zapasowa zawiera wszystkie konta. Przenoszone jest tylko konto z Twoją nazwą użytkownika tutaj."
+    },
+    "hint": "Książki są odnajdywane po ISBN, po pliku, gdy oba serwery czytają ten sam folder, albo po tytule i autorze.",
+    "urlPlaceholder": "http://192.168.1.10:13378",
+    "fileKinds": {
+      "backup": "Kopia zapasowa"
+    },
+    "warnings": {
+      "notFound": "Część postępu w {file} dotyczy tytułów, których już tam nie ma, więc została pominięta.",
+      "whichAccount": "{file} zawiera kilka kont i żadne nie ma Twojej nazwy użytkownika tutaj, więc nic z niego nie przeniesiono. Zaimportuj zamiast tego z serwera, logując się na własne konto."
+    }
+  },
+  "kavita": {
+    "name": "Kavita",
+    "desc": "Przeczytane i rozpoczęte rozdziały, oceny, do przeczytania, listy lektur i kolekcje",
+    "intro": "Wpisz adres, pod którym otwierasz Kavitę, i klucz z własnego konta Kavita:",
+    "steps": {
+      "1": "W Kavicie otwórz User Settings → Manage Auth Keys i utwórz klucz. W wersjach starszych niż 0.8.9 skopiuj zamiast tego klucz API z User Settings → 3rd Party Clients.",
+      "2": "Użyj klucza własnego konta: import przenosi to, co przeczytało to konto.",
+      "3": "Twoje listy lektur i kolekcje stają się tu bibliotekami. Nazwij je w podglądzie albo zostaw nazwę pustą, by którąś pominąć."
+    },
+    "keyLabel": "Klucz uwierzytelniania",
+    "urlPlaceholder": "http://192.168.1.10:5000",
+    "hint": "Kavita nie zapisuje dat ukończenia, więc rozdział przeczytany do ostatniej strony liczy się jako ukończony w dniu, w którym był ostatnio czytany.",
+    "warnings": {
+      "tooMany": "{file} ma więcej serii, niż jeden import może sprawdzić, więc część z list lektur lub kolekcji pominięto."
+    }
+  },
+  "komga": {
+    "name": "Komga",
+    "desc": "Przeczytane i rozpoczęte książki ze stronami i datami, listy lektur i kolekcje",
+    "intro": "Wpisz adres, pod którym otwierasz Komgę, a potem klucz API lub dane logowania do Komgi:",
+    "steps": {
+      "1": "Klucz API (Komga 1.20 lub nowsza): w Komdze otwórz Account Settings → API Keys, wygeneruj klucz i go skopiuj. Komga pokazuje go tylko raz.",
+      "2": "Albo wybierz Nazwa użytkownika i hasło i wpisz e-mail oraz hasło, którymi logujesz się do Komgi.",
+      "3": "Listy lektur i kolekcje stają się tu bibliotekami. Nazwij je w podglądzie albo zostaw nazwę pustą, by którąś pominąć."
+    },
+    "urlPlaceholder": "http://192.168.1.10:25600",
+    "hint": "Wymaga Komgi 1.19 lub nowszej. Komga nie zapisuje ocen ani listy do przeczytania, więc nie ma czego z nich przenieść."
+  },
+  "calibre": {
+    "name": "Calibre / Calibre-Web",
+    "desc": "Stan czytania, oceny, tagi, półki, postęp z Kobo i zakreślenia",
+    "intro": "Wybierz plik metadata.db swojej biblioteki calibre. Dla Calibre-Web lub Calibre-Web Automated wybierz też jego app.db, razem z metadata.db tej biblioteki:",
+    "steps": {
+      "1": "metadata.db leży w głównym folderze biblioteki calibre. W calibre zaznacz książkę i naciśnij O (Otwórz folder zawierający): folder biblioteki jest dwa poziomy wyżej. Najpierw zamknij calibre, aby plik był aktualny.",
+      "2": "Calibre-Web i Calibre-Web Automated trzymają app.db w swoim folderze konfiguracji (w Dockerze to folder zamontowany jako /config).",
+      "3": "app.db zawiera dane czytania wszystkich kont Calibre-Web. Gdy tylko jedno konto ma jakieś dane, przenoszone są dane tego konta.",
+      "4": "Tagi i półki stają się tu bibliotekami. Nazwiesz je w podglądzie."
+    },
+    "hint": "Plinthio czyta prywatną kopię każdego pliku i potem ją usuwa. Zakreślenia z przeglądarki e-booków calibre trafiają do książek EPUB, gdy ich tekst zostanie w nich znaleziony.",
+    "fileKinds": {
+      "library": "biblioteka calibre",
+      "calibreWeb": "konta Calibre-Web"
+    },
+    "warnings": {
+      "needsLibrary": "{file} oznacza książki tylko numerami z calibre. Wybierz go ponownie razem z metadata.db biblioteki, której używa Calibre-Web.",
+      "manyLibraries": "Pominięto {file}: wybierz go tylko z tym jednym metadata.db, którego używa Calibre-Web, bo dwie biblioteki numerują książki tak samo.",
+      "manyAccounts": "{file} zawiera dane czytania więcej niż jednego konta Calibre-Web, więc nic z nich nie przeniesiono, tylko to, co zawiera sama biblioteka.",
+      "manyTags": "{file} ma ponad 30 tagów, więc z tagów nie utworzono bibliotek.",
+      "otherReaders": "{file} zawiera zakreślenia kilku użytkowników serwera calibre, więc przeniesiono tylko te z przeglądarki calibre lub zrobione bez logowania."
+    }
+  }
+}

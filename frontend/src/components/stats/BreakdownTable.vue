@@ -66,7 +66,7 @@
               <div class="flex items-center gap-3 min-w-0 max-w-[18rem]">
                 <img
                   v-if="showCovers && row.coverId"
-                  :src="coverUrl({ id: row.coverId }, { width: 64 })"
+                  :src="coverUrl({ id: row.coverId, updated_at: row.coverUpdatedAt }, { width: 64 })"
                   alt=""
                   loading="lazy"
                   class="w-7 h-10 rounded object-cover bg-muted flex-shrink-0"

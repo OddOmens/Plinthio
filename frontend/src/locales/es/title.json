@@ -1,9 +1,9 @@
 {
   "nav": {
-    "backToShelf": "Volver al estante",
-    "shelf": "Estante",
+    "backToShelf": "Volver a Inicio",
+    "shelf": "Inicio",
     "details": "Detalles",
-    "returnToShelf": "Volver al estante"
+    "returnToShelf": "Volver a Inicio"
   },
   "errors": {
     "loadHint": "No se pudo cargar esta serie o puede que se haya eliminado.",
@@ -81,13 +81,10 @@
     "publisher": "Editorial",
     "released": "Estreno",
     "runtime": "Duración",
-    "length": "Duración",
     "pages": "Páginas",
-    "cast": "Reparto",
-    "status": "Estado",
     "format": "Formato",
     "fileSize": "Tamaño del archivo",
-    "library": "Biblioteca",
+    "library": "Carpeta multimedia",
     "lastOpened": "Última apertura",
     "totalLength": "Duración total",
     "totalPages": "Total de páginas",
@@ -178,7 +175,9 @@
     "moreFor": "Más para {label}",
     "actions": "Acciones de {label}",
     "markNotStarted": "Marcar como sin empezar",
-    "markNotStartedShort": "Sin empezar"
+    "markNotStartedShort": "Sin empezar",
+    "edit": "Editar detalles",
+    "editFor": "Editar detalles de {label}"
   },
   "skip": {
     "skippedHint": "Omitido: toca para dejar de omitir",
@@ -218,8 +217,9 @@
     "watchTogetherTitle": "Ver esto con personas que están en otros lugares",
     "resetHistory": "Restablecer historial",
     "resetHistoryTitle": "Restablecer tu historial de este título",
-    "editMetadata": "Editar metadatos",
-    "metadataOne": "Buscar en los proveedores de metadatos y aplicar a este título",
+    "editDetails": "Editar detalles",
+    "editDetailsTitle": "Cambia el título, las personas, el póster o la coincidencia",
+    "editSeriesTitle": "Cambia los detalles que comparten todas las entradas, su póster o su coincidencia",
     "undoOffload": "Deshacer archivado",
     "undoOffloadTitle": "Mostrar {target} como disponible de nuevo en el servidor",
     "keepAsHistory": "Guardar como historial",
@@ -235,7 +235,9 @@
     "convertedTitle": "Ya hay una copia que se reproduce en todos los dispositivos",
     "convertAll": "Convertir todo",
     "convertAllTitle": "Convertir todos los vídeos de aquí que no se reproducen en todos los dispositivos",
-    "convertAllStarted": "Comprobando los vídeos de aquí ({count}). Los que no se reproduzcan en todos los dispositivos se convierten en segundo plano, de uno en uno. Administración → Reproducción muestra la cola."
+    "convertAllStarted": "Comprobando los vídeos de aquí ({count}). Los que no se reproduzcan en todos los dispositivos se convierten en segundo plano, de uno en uno. Administración → Reproducción muestra la cola.",
+    "addToLibrary": "A una biblioteca",
+    "addToLibraryTitle": "Añadir este título a una de tus bibliotecas"
   },
   "offload": {
     "targetTitle": "«{title}»",
@@ -244,11 +246,11 @@
     "targetOther": "{name}, otros",
     "targetAll": "todo {name}",
     "confirmTitle": "¿Guardar como historial?",
-    "confirmMessage": "{target} se ocultará de los estantes y de la búsqueda y no se podrá reproducir, pero seguirá aquí, en gris, con el progreso de todos. Después borra los archivos para liberar espacio. Si vuelven, se restaura solo.",
+    "confirmMessage": "{target} se ocultará al explorar y en la búsqueda y no se podrá reproducir, pero seguirá aquí, en gris, con el progreso de todos. Después borra los archivos para liberar espacio. Si vuelven, se restaura solo.",
     "confirmButton": "Guardar como historial"
   },
   "kids": {
-    "viaLibrary": "Toda su biblioteca está en modo infantil (cámbialo en Administración → Modo infantil)",
+    "viaLibrary": "Toda su carpeta multimedia está en modo infantil (cámbialo en Administración → Modo infantil)",
     "viaSeries": "Su serie está en modo infantil; cámbialo en la página de la serie",
     "allowed": "Las cuentas infantiles pueden verlo; haz clic para quitarlo del modo infantil",
     "allow": "Permitir que las cuentas en modo infantil lo vean"
@@ -270,7 +272,7 @@
   },
   "availability": {
     "notOnServer": "No está en este servidor",
-    "notInLibrary": "No está en la biblioteca",
+    "notInLibrary": "No está en el servidor",
     "offloadedOn": "Se quitó del servidor el {date} para liberar espacio. Tu historial se conserva; vuelve si vuelve el archivo.",
     "offloaded": "Se quitó del servidor para liberar espacio. Tu historial se conserva; vuelve si vuelve el archivo."
   },
@@ -658,14 +660,6 @@
         "one": "Descargar {count} película sin terminar para usar sin conexión",
         "other": "Descargar {count} películas sin terminar para usar sin conexión"
       }
-    },
-    "metadataAll": {
-      "manga": "Buscar en los proveedores de metadatos y aplicar a todos los tomos",
-      "book": "Buscar en los proveedores de metadatos y aplicar a todos los libros",
-      "audiobook": "Buscar en los proveedores de metadatos y aplicar a todos los libros",
-      "show": "Buscar en los proveedores de metadatos y aplicar a todos los episodios",
-      "anime": "Buscar en los proveedores de metadatos y aplicar a todos los episodios",
-      "movie": "Buscar en los proveedores de metadatos y aplicar a todas las películas"
     },
     "totalUnits": {
       "manga": "Total de tomos",

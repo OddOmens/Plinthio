@@ -27,8 +27,8 @@
   },
   "counts": {
     "folders": {
-      "one": "{count} carpeta",
-      "other": "{count} carpetas"
+      "one": "{count} biblioteca",
+      "other": "{count} bibliotecas"
     },
     "series": {
       "one": "{count} serie",
@@ -49,12 +49,19 @@
     "alphabeticalShort": "A–Z",
     "diskFolders": "Carpetas del disco",
     "diskFoldersShort": "Disco",
-    "customFolders": "Carpetas propias",
-    "customFoldersShort": "Propias"
+    "customFolders": "Mis bibliotecas",
+    "customFoldersShort": "Bibliotecas"
+  },
+  "group": {
+    "label": "Agrupar por"
+  },
+  "search": {
+    "label": "Buscar en estos títulos",
+    "placeholder": "Buscar título, autor, serie",
+    "clear": "Borrar búsqueda"
   },
   "filters": {
     "progress": "Progreso",
-    "status": "Estado",
     "notStarted": "Sin empezar",
     "inProgress": "En curso",
     "finished": "Terminado",
@@ -64,24 +71,48 @@
     "thisWeek": "Esta semana",
     "thisMonth": "Este mes",
     "last3Months": "Últimos 3 meses",
-    "clear": "Quitar filtros"
+    "clear": "Quitar filtros",
+    "title": "Filtros",
+    "any": "Cualquiera",
+    "clearAll": "Quitar todo",
+    "done": "Listo"
   },
   "sort": {
     "label": "Orden",
-    "title": "A–Z",
-    "added": "Más nuevos",
-    "recent": "Abiertos recientemente",
-    "release": "Fecha de estreno"
+    "title": "Título",
+    "added": "Fecha de adición",
+    "recent": "Recientes",
+    "release": "Fecha de estreno",
+    "ascending": "Ascendente",
+    "descending": "Descendente"
   },
   "collections": {
     "label": "Colecciones de películas",
     "grouped": "Colecciones",
     "all": "Todas las películas"
   },
+  "view": {
+    "label": "Opciones de vista",
+    "cardStyle": "Estilo de tarjeta",
+    "posterSize": "Tamaño de pósteres",
+    "thisDevice": "El tamaño de los pósteres solo se guarda en este dispositivo.",
+    "lockedHint": "Tu administrador ha elegido el estilo de tarjeta para todos.",
+    "styles": {
+      "poster": "Póster",
+      "title": "Título",
+      "detailed": "Detallada",
+      "list": "Lista"
+    },
+    "sizes": {
+      "compact": "Compacto",
+      "default": "Normal",
+      "large": "Grande"
+    }
+  },
   "empty": {
     "title": "No se encontró contenido",
     "noMatches": "No hay coincidencias: prueba otra búsqueda o quita los filtros",
-    "noLibrary": "Añade una biblioteca en Administración → Bibliotecas y escanea tus carpetas para llenar tu estantería",
+    "noLibrary": "Añade una carpeta multimedia en Administración → Carpetas multimedia para llenar Inicio",
     "goToSettings": "Ir a Ajustes"
   },
   "loadedMore": {
@@ -89,29 +120,29 @@
     "other": "{count} títulos cargados · se cargan más al desplazarte"
   },
   "customFolders": {
-    "heading": "Carpetas propias de la app",
-    "newPlaceholder": "Nombre de la carpeta nueva…",
+    "heading": "Mis bibliotecas",
+    "newPlaceholder": "Nombre de la biblioteca",
     "catchAll": "Sin clasificar",
-    "delete": "Eliminar carpeta",
-    "empty": "Esta carpeta está vacía. Haz clic en los tres puntos ({dots}) de cualquier título para añadirlo aquí."
+    "delete": "Eliminar biblioteca",
+    "empty": "Esta biblioteca está vacía. Usa los tres puntos ({dots}) de cualquier título para añadirlo aquí.",
+    "notInAny": "En ninguna biblioteca"
   },
   "deleteFolder": {
-    "title": "Eliminar carpeta propia",
-    "message": "¿Seguro que quieres eliminar la carpeta «{name}»? Su contenido no se eliminará de tu estantería.",
-    "confirm": "Eliminar carpeta"
+    "title": "¿Eliminar biblioteca?",
+    "message": "Se eliminará «{name}». Sus títulos siguen en el servidor.",
+    "confirm": "Eliminar biblioteca"
   },
   "errors": {
-    "createFolder": "No se pudo crear la carpeta",
-    "deleteFolder": "No se pudo eliminar la carpeta",
+    "createFolder": "No se pudo crear la biblioteca.",
+    "deleteFolder": "No se pudo eliminar la biblioteca.",
     "removeItem": "No se pudo quitar el elemento",
-    "updateFolder": "No se pudo actualizar la carpeta",
-    "load": "No se pudo cargar tu biblioteca."
+    "load": "No se pudo cargar Inicio."
   },
   "rootFolder": "Raíz",
   "series": {
     "ariaLabel": "{name} — {units}",
-    "removeFromThisFolder": "Quitar {name} de esta carpeta",
-    "removeFromFolder": "Quitar de la carpeta",
+    "removeFromThisFolder": "Quitar {name} de esta biblioteca",
+    "removeFromFolder": "Quitar de la biblioteca",
     "caughtUp": "Al día",
     "skipped": {
       "one": "{count} omitido",
@@ -129,14 +160,14 @@
     "optionsFor": "Opciones de {title}",
     "markInProgress": "Marcar en curso",
     "markFinished": "Marcar como terminado",
-    "addToFolder": "Añadir a carpeta…",
-    "removeFromFolder": "Quitar de la carpeta",
+    "addToFolder": "Añadir a una biblioteca…",
+    "removeFromFolder": "Quitar de la biblioteca",
     "bookmarks": "Marcadores y notas…",
     "removeDownload": "Quitar descarga",
     "cancelDownload": "Cancelar descarga",
     "downloadOffline": "Descargar sin conexión",
-    "editMetadata": "Editar metadatos…",
-    "hide": "Ocultar de la estantería",
+    "editMetadata": "Editar detalles…",
+    "hide": "Ocultar",
     "pages": {
       "one": "{count} página",
       "other": "{count} páginas"
@@ -145,25 +176,22 @@
     "durationHours": "{hours} h {minutes} min",
     "durationMinutes": "{minutes} min"
   },
-  "folderModal": {
-    "title": "Añadir a carpeta o lista",
-    "loading": "Cargando carpetas…",
-    "loadFailed": "No se pudieron cargar tus carpetas.",
-    "empty": "Aún no has creado carpetas propias. ¡Crea una abajo para organizar tu contenido!",
-    "newFolder": "Nueva carpeta propia",
-    "placeholder": "p. ej. Favoritos, Para dormir…",
-    "adding": "Añadiendo…"
-  },
   "hiding": {
     "series": {
       "confirmTitle": "¿Ocultar {name}?",
-      "confirmMessage": "Todo lo de {name} desaparece de tus estanterías, la búsqueda y tus apps, en todas las bibliotecas, incluidos los títulos que se añadan después. Solo cambia tu cuenta; recupéralo en Ajustes → Ocultos."
+      "confirmMessage": "Todo lo de {name} desaparece de Inicio, la búsqueda y tus apps, en todas las carpetas multimedia, incluidos los títulos que se añadan después. Solo cambia tu cuenta; recupéralo en Ajustes → Ocultos."
     },
     "author": {
       "confirmTitle": "¿Ocultar todo de {name}?",
-      "confirmMessage": "Cada título de {name} desaparece de tus estanterías, la búsqueda y tus apps, en todas las bibliotecas, incluidos los que se añadan después. Solo cambia tu cuenta; recupéralo en Ajustes → Ocultos."
+      "confirmMessage": "Cada título de {name} desaparece de Inicio, la búsqueda y tus apps, en todas las carpetas multimedia, incluidos los que se añadan después. Solo cambia tu cuenta; recupéralo en Ajustes → Ocultos."
     },
     "confirm": "Ocultar",
     "failed": "No se pudo ocultar. Inténtalo de nuevo."
+  },
+  "scope": {
+    "library": "Carpeta multimedia",
+    "collection": "Biblioteca",
+    "remove": "Dejar de mostrar solo {name}",
+    "collectionMissing": "Esta biblioteca ya no existe o no tiene nada que puedas ver."
   }
 }

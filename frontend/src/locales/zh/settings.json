@@ -14,25 +14,29 @@
       "label": "安全",
       "desc": "密码、两步验证、设备"
     },
+    "devices": {
+      "label": "设备",
+      "desc": "登录的地方、关联电视"
+    },
     "appearance": {
       "label": "外观",
-      "desc": "颜色、导航、宽度、暂停画面"
+      "desc": "浅色或深色、颜色、导航、文字大小、语言"
     },
     "shelves": {
-      "label": "书架",
-      "desc": "媒体类型、起始页、视图"
+      "label": "首页与浏览",
+      "desc": "媒体类型、起始页、首页的行、浏览方式"
     },
     "hidden": {
       "label": "已隐藏",
-      "desc": "你隐藏的资料库、系列、作者和作品"
+      "desc": "你隐藏的媒体文件夹、系列、作者和作品"
     },
     "recap": {
       "label": "统计",
-      "desc": "你的回顾和播放记录"
+      "desc": "播放记录图表和你的年度回顾"
     },
     "activity": {
-      "label": "动态",
-      "desc": "你的统计和登录记录"
+      "label": "登录与历史",
+      "desc": "你最近的登录和打开过的内容"
     },
     "apps": {
       "label": "应用和 API 密钥",
@@ -45,7 +49,6 @@
   },
   "layout": {
     "backTo": "返回{title}",
-    "backToShelves": "返回书架",
     "sections": "{title}分区"
   },
   "saveStatus": {
@@ -65,6 +68,14 @@
       "signInFailed": "{user} 登录失败",
       "viewed": "{user} 看过“{title}”",
       "viewing": "{user} 正在看“{title}”"
+    },
+    "reasons": {
+      "wrongPassword": "密码错误",
+      "unknownUser": "未知用户名",
+      "expired": "帐户已过期",
+      "homeOnly": "仅限家庭网络",
+      "needsTwoFactorAway": "离家时需要两步验证",
+      "wrongCode": "两步验证码错误"
     }
   },
   "mediaTypes": {
@@ -172,20 +183,20 @@
     }
   },
   "shelves": {
-    "title": "书架",
-    "description": "书架上显示什么，以及 Plinthio 打开时显示哪里。更改会自动保存。",
+    "title": "首页与浏览",
+    "description": "首页上显示什么，以及 Plinthio 打开时显示哪里。更改会自动保存。",
     "mediaTypes": {
       "title": "媒体类型",
-      "desc": "哪些类型的媒体会出现在你的书架上。至少保留一项。"
+      "desc": "哪些类型的媒体会出现在首页和“浏览”中。至少保留一项。"
     },
     "startOn": {
       "title": "起始页",
-      "desc": "Plinthio 打开时显示的书架。",
+      "desc": "Plinthio 打开时显示的页面。",
       "all": "所有媒体"
     },
     "homeRows": {
       "title": "首页的行",
-      "desc": "首页上书架上方的各行。关闭不需要的行，并按你的顺序排列其余的行。",
+      "desc": "首页顶部的各行。关闭不需要的行，并按你的顺序排列其余的行。",
       "moveUp": "上移{row}",
       "moveDown": "下移{row}",
       "rows": {
@@ -195,8 +206,8 @@
       }
     },
     "views": {
-      "title": "书架视图",
-      "desc": "书架上方的视图。每个系列显示为一张卡片；“按字母”视图始终存在。",
+      "title": "浏览方式",
+      "desc": "首页上的分组按钮。每个系列显示为一张卡片；“按字母”始终存在。",
       "offByAdmin": "已被管理员关闭",
       "modes": {
         "alphabetical": {
@@ -212,8 +223,8 @@
           "desc": "服务器上的文件夹。"
         },
         "customFolders": {
-          "label": "自定义文件夹",
-          "desc": "你在应用内创建的文件夹，另有一个“未整理”文件夹收纳其余内容。"
+          "label": "我的媒体库",
+          "desc": "你自己创建的媒体库，另有一组收纳不在任何媒体库中的作品。"
         }
       }
     }
@@ -221,7 +232,7 @@
   "hidden": {
     "series": {
       "title": "已隐藏的系列",
-      "desc": "你隐藏的系列，除非另有说明，适用于所有资料库。其中的新作品也会保持隐藏。",
+      "desc": "你隐藏的系列，除非另有说明，适用于所有媒体文件夹。其中的新作品也会保持隐藏。",
       "empty": "没有隐藏的系列。可在卡片或页面上隐藏。"
     },
     "authors": {
@@ -233,17 +244,17 @@
       "other": "{count}部作品"
     },
     "onlyIn": "仅在{library}",
-    "allLibraries": "所有资料库",
+    "allLibraries": "所有媒体文件夹",
     "title": "已隐藏",
     "description": "你不想看到的内容。只影响你的账户，随时可以恢复。",
     "libraries": {
-      "title": "媒体库",
-      "desc": "关闭某个媒体库后，其中的内容不会再出现在你的书架、搜索结果或阅读与同步应用中。",
-      "none": "还没有媒体库。"
+      "title": "媒体文件夹",
+      "desc": "关闭某个媒体文件夹后，其中的内容不会再出现在你的首页、搜索结果或阅读与同步应用中。",
+      "none": "还没有媒体文件夹。"
     },
     "kids": {
       "label": "儿童内容",
-      "desc": "儿童媒体库，以及管理员加入儿童模式的所有作品。"
+      "desc": "儿童媒体文件夹，以及管理员加入儿童模式的所有作品。"
     },
     "titles": {
       "title": "已隐藏的作品",
@@ -254,7 +265,7 @@
     "unhideFailed": "无法取消隐藏该作品"
   },
   "activity": {
-    "title": "动态",
+    "title": "登录与历史",
     "description": "你读过、看过和听过的内容，以及你最近的登录记录。",
     "recent": "最近动态",
     "tiles": {

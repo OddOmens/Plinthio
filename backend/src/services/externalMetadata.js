@@ -897,8 +897,14 @@ export async function fetchTmdbSeason(tmdbId, seasonNumber, apiKey = null) {
   }
 }
 
-export async function fetchTmdbEpisode(tmdbId, seasonNumber, episodeNumber, apiKey = null) {
-  const seasonData = await fetchTmdbSeason(tmdbId, seasonNumber, apiKey);
+// `seasonCache` (a Map) saves fetching a season again for each of its episodes.
+export async function fetchTmdbEpisode(tmdbId, seasonNumber, episodeNumber, apiKey = null, seasonCache = null) {
+  const cacheKey = `${tmdbId}_s${seasonNumber}`;
+  let seasonData = seasonCache?.get(cacheKey);
+  if (!seasonData) {
+    seasonData = await fetchTmdbSeason(tmdbId, seasonNumber, apiKey);
+    if (seasonData && seasonCache) seasonCache.set(cacheKey, seasonData);
+  }
   if (!seasonData || !Array.isArray(seasonData.episodes)) return null;
 
   const ep = seasonData.episodes.find((e) => Number(e.episode_number) === Number(episodeNumber));

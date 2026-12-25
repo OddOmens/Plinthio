@@ -81,15 +81,6 @@
     "tableCaptionDays": "每天小时数"
   },
   "top": {
-    "title": "最爱",
-    "shows": "剧集",
-    "movies": "电影",
-    "audiobooks": "有声书",
-    "books": "图书",
-    "manga": "漫画",
-    "authors": "作者",
-    "genres": "类型",
-    "titles": "播放最多",
     "finishedTimes": "完成 {count} 次"
   },
   "estimated": "其中一部分（{percent}）是根据开始记录播放历史之前的数据估算的，仅供参考。",
@@ -101,7 +92,6 @@
     "openRecap": "打开你的回顾",
     "share": "与他人比较",
     "shareDesc": "把你的总数（只有小时和页数，绝不包含作品名称）展示给这台服务器上同样开启此项的人，并查看他们的总数。",
-    "compareTitle": "与他人比较",
     "compareDesc": "只列出开启了“与他人比较”的人。",
     "server": "整个服务器",
     "serverDesc": "这台服务器上所有人的合计，包括你。不显示名字。"
@@ -182,7 +172,6 @@
       "kicker": "{server} 上的所有人",
       "headline": "一共：{time}",
       "people": "{count} 人播放过内容",
-      "share": "其中 {percent} 是你",
       "compare": "在参与比较的人中",
       "you": "是你"
     },
@@ -220,7 +209,7 @@
     "titles": "作品数",
     "people": "用户数",
     "lastPlayed": "最后播放",
-    "notInLibrary": "已不在媒体库中",
+    "notInLibrary": "已不在服务器上",
     "empty": "这段时间没有匹配的内容。",
     "showing": "{from}–{to}，共 {total}"
   },

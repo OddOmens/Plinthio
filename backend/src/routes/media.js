@@ -7,7 +7,7 @@ import { config } from '../config/env.js';
 import { authenticateToken } from '../middleware/auth.js';
 import { getMangaPagesList, extractMangaPage } from '../services/archive.js';
 import { pickPageWidth, resizedMangaPage } from '../services/pageImages.js';
-import { getThumbnailPath, getOrCreateThumbnail, THUMB_WIDTHS } from '../services/thumbnails.js';
+import { getThumbnailPath, getOrCreateThumbnail, THUMB_WIDTHS, coverPathCache } from '../services/thumbnails.js';
 import { isItemHiddenForUser } from '../services/visibility.js';
 import { escapeXml } from '../utils/xml.js';
 import { sendRangedFile, streamFile, SEND_OPTS } from '../utils/fileStream.js';
@@ -18,6 +18,7 @@ import { ITEM_ID_RE } from '../utils/ids.js';
 import { requireLibraryFile } from '../utils/libraryPath.js';
 import { joinedFileFor } from '../services/joinedAudio.js';
 import { ensureEpub, CONVERTIBLE_FORMATS } from '../services/ebookFormats.js';
+import { VIDEO_MEDIA_TYPES } from '../config/mediaTypes.js';
 
 // Reading a book/comic/audiobook file: a disconnected drive or unreadable file is P302/P301,
 // anything else the generic P000.
@@ -28,16 +29,8 @@ function mediaFileError(req, res, err) {
 
 const router = express.Router();
 
-// In-memory cover path cache.
-const coverPathCache = new Map();
-
-// Call when an item's cover_path changes so a stale path isn't served.
-export function invalidateCoverCache(itemId) {
-  coverPathCache.delete(itemId);
-}
-
 // Episode thumbnail, grabbed on first request and cached; 404 falls back to the cover.
-const STILL_TYPES = new Set(['show', 'anime', 'movie']);
+const STILL_TYPES = new Set(VIDEO_MEDIA_TYPES);
 // Opening sequence clip (uploaded or built-in). URLs carry ?v=<version>, so cache hard.
 router.get('/intro', authenticateToken, (req, res) => {
   const file = activeIntroFile();

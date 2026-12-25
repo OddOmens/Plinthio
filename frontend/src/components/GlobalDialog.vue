@@ -8,9 +8,13 @@
         @keydown.escape="dialog.showCancel ? dialog.onCancel() : dialog.onConfirm()"
       >
         <div
+          ref="panelEl"
           class="relative w-full max-w-md bg-card border border-border rounded-2xl shadow-2xl overflow-hidden p-6 my-auto animate-in fade-in zoom-in-95 duration-200"
           role="dialog"
           aria-modal="true"
+          :aria-labelledby="`${uid}-title`"
+          :aria-describedby="dialog.message ? `${uid}-message` : undefined"
+          @keydown.tab="keepFocusInside"
         >
           <div class="flex items-start gap-3.5">
             <div
@@ -29,10 +33,10 @@
             </div>
 
             <div class="flex-1 min-w-0 pt-0.5">
-              <h3 class="text-base font-bold text-foreground leading-snug">
+              <h3 :id="`${uid}-title`" class="text-base font-bold text-foreground leading-snug">
                 {{ dialog.title }}
               </h3>
-              <p v-if="dialog.message" class="text-xs text-muted-foreground mt-1.5 leading-relaxed whitespace-pre-line">
+              <p v-if="dialog.message" :id="`${uid}-message`" class="text-xs text-muted-foreground mt-1.5 leading-relaxed whitespace-pre-line">
                 {{ dialog.message }}
               </p>
             </div>
@@ -49,6 +53,7 @@
           <div class="mt-6 flex items-center justify-end gap-2.5">
             <button
               v-if="dialog.showCancel"
+              ref="cancelEl"
               @click="dialog.onCancel"
               class="h-9 px-4 rounded-xl border border-border bg-background hover:bg-muted text-foreground text-xs font-medium transition active:scale-95"
             >
@@ -56,6 +61,7 @@
             </button>
 
             <button
+              ref="confirmEl"
               @click="dialog.onConfirm"
               :class="[
                 'h-9 px-4 rounded-xl text-xs font-semibold transition active:scale-95 shadow-sm',
@@ -74,6 +80,7 @@
 </template>
 
 <script setup>
+import { ref, watch, nextTick, useId } from 'vue';
 import { useDialogStore } from '../stores/dialog';
 import {
   AlertTriangle,
@@ -84,6 +91,39 @@ import {
 } from '@lucide/vue';
 
 const dialog = useDialogStore();
+const uid = useId();
+const panelEl = ref(null);
+const cancelEl = ref(null);
+const confirmEl = ref(null);
+
+// Keyboard and screen reader users land in the dialog, on Cancel when the action can't be
+// undone, and go back where they were when it closes.
+let returnTo = null;
+watch(() => dialog.isOpen, async (open) => {
+  if (open) {
+    if (!panelEl.value?.contains(document.activeElement)) returnTo = document.activeElement;
+    await nextTick();
+    ((dialog.isDanger && cancelEl.value) || confirmEl.value)?.focus();
+  } else {
+    const target = returnTo;
+    returnTo = null;
+    if (target?.isConnected) target.focus();
+  }
+});
+
+function keepFocusInside(event) {
+  const items = [...(panelEl.value?.querySelectorAll('button:not([disabled])') || [])];
+  if (!items.length) return;
+  const first = items[0];
+  const last = items[items.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
 </script>
 
 <style scoped>

@@ -1,9 +1,8 @@
 <template>
-  <SectionHeader :title="$t('admin.kids.title')" :description="$t('admin.kids.description')">
-    <SaveStatus :status="save.status.value" :message="save.message.value" />
-  </SectionHeader>
+  <SectionHeader :title="$t('admin.kids.title')" :description="$t('admin.kids.description')" />
 
-  <SettingsCard :title="$t('admin.kids.libraries.title')" :description="$t('admin.kids.libraries.desc')">
+  <SettingsCard id="kids-libraries" :title="$t('admin.kids.libraries.title')" :description="$t('admin.kids.libraries.desc')">
+    <template #actions><SaveStatus :status="save.status.value" :message="save.message.value" /></template>
     <p v-if="!libraries.length" class="text-xs text-muted-foreground">{{ $t('admin.kids.noLibraries') }}</p>
     <div v-else class="divide-y divide-border">
       <ToggleRow
@@ -17,7 +16,7 @@
     </div>
   </SettingsCard>
 
-  <SettingsCard :title="$t('admin.kids.titles.title')" flush>
+  <SettingsCard id="kids-titles" :title="$t('admin.kids.titles.title')" flush>
     <template #description>
       <I18nT keypath="admin.kids.titles.desc">
         <template #button><strong class="text-foreground">{{ $t('admin.kids.titles.button') }}</strong></template>

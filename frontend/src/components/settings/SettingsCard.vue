@@ -1,7 +1,8 @@
 <template>
   <!-- A group of related settings: a title and a line about it, then the controls.
-       `flush` drops the body padding for lists that run edge to edge. -->
-  <section class="bg-card border border-border rounded-xl">
+       `flush` drops the body padding for lists that run edge to edge. `id` is what "Find a
+       setting" and #links land on (settings/registry.js). -->
+  <section :id="id || undefined" class="bg-card border border-border rounded-xl scroll-mt-24">
     <header v-if="title || $slots.actions" class="px-4 sm:px-5 pt-4 flex flex-wrap items-start justify-between gap-x-3 gap-y-2" :class="flush ? 'pb-3 border-b border-border' : 'pb-1'">
       <div class="min-w-0 flex-1 basis-56">
         <h3 class="text-sm font-semibold text-foreground flex items-center gap-2">
@@ -27,6 +28,7 @@
 
 <script setup>
 defineProps({
+  id: { type: String, default: '' },
   title: { type: String, default: '' },
   description: { type: String, default: '' },
   icon: { type: [Object, Function], default: null },

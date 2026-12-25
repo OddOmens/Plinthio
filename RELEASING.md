@@ -70,6 +70,21 @@ after each); Dependabot proposes the bumps. When adding an action, pin it the sa
   as Jellyfin's, and is only allowed under TMDB's non-commercial terms while Plinthio is free.
   To replace it, update the secret and cut a release; servers with their own key are
   unaffected. Without the secret, images have no built-in key and admins must paste one.
+  The Mac and Windows server app gets the same key from the same secret.
+- **Plinthio Server app (macOS and Windows):** `.github/workflows/server-app.yml` builds it on
+  every tag, installs it on a Mac and a Windows runner, runs the smoke test, and attaches
+  `Plinthio-Server-<version>-macOS.dmg` and `-Windows-setup.exe` to the release (it waits for
+  release.yml to create it), under versioned names and as `Plinthio-Server-macOS.dmg` /
+  `Plinthio-Server-Windows-setup.exe` for `/releases/latest/download/…` links, with
+  `Plinthio-Server-SHA256SUMS.txt`. To sign and notarize the Mac app, add these secrets:
+  `APPLE_CERTIFICATE` (the Developer ID Application certificate as a base64 `.p12`),
+  `APPLE_CERTIFICATE_PASSWORD`, and for notarization an App Store Connect API key (App Store
+  Connect → Users and Access → Integrations → Team Keys, role Developer): `APPLE_API_ISSUER`
+  (the issuer ID), `APPLE_API_KEY_ID` (the key ID) and `APPLE_API_KEY_P8` (the contents of the
+  downloaded `AuthKey_….p8`). No Apple ID or password is used, and the signing identity and
+  team come from the certificate. Without them the Mac app is signed ad hoc and people have to
+  choose **Open Anyway** once. The Windows installer is unsigned for now, so SmartScreen asks
+  once too.
 
 ## If a release is bad
 

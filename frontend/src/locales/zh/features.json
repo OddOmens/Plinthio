@@ -2,17 +2,16 @@
   "home": {
     "showOnHome": "在首页显示",
     "onHome": "已在首页",
-    "showOnHomeHint": "在首页上以一行显示此清单",
+    "showOnHomeHint": "在首页上以一行显示此媒体库",
     "seeAll": "查看全部"
   },
   "smart": {
-    "badge": "智能清单",
-    "newButton": "新建智能清单",
-    "newTitle": "新建智能清单",
-    "editTitle": "编辑智能清单",
+    "badge": "智能媒体库",
+    "newTitle": "新建智能媒体库",
+    "editTitle": "编辑智能媒体库",
     "editRules": "编辑规则",
-    "intro": "智能清单会根据规则自动填充，并随着你的媒体库和阅读情况变化而更新。",
-    "liveHint": "此清单会根据规则自动更新。",
+    "intro": "智能媒体库会根据规则自动填充，并在有新作品加入或你的进度变化时更新。",
+    "liveHint": "此媒体库会根据规则自动更新。",
     "name": "名称",
     "namePlaceholder": "未读科幻、短篇有声书…",
     "matchSentence": "包含符合以下{choice}规则的作品",
@@ -25,7 +24,7 @@
     "limit": "最多作品数",
     "noLimit": "不限",
     "perSeries": "每个系列一部作品",
-    "previewHint": "正在检查媒体库…",
+    "previewHint": "正在检查作品…",
     "matches": {
       "other": "{count}部作品符合"
     },
@@ -40,7 +39,7 @@
       "publisher": "出版社",
       "language": "语言",
       "format": "格式",
-      "library": "媒体库",
+      "library": "媒体文件夹",
       "rating": "我的评分",
       "durationHours": "时长",
       "pages": "页数",
@@ -48,7 +47,7 @@
       "addedWithinDays": "添加时间",
       "readWithinDays": "打开时间",
       "companion": "关联版本",
-      "inList": "所在清单"
+      "inList": "我的媒体库"
     },
     "ops": {
       "is": "是",
@@ -143,20 +142,20 @@
   },
   "podcasts": {
     "title": "播客",
-    "intro": "通过订阅源地址关注节目。新单集会自动下载到你的播客媒体库。",
+    "intro": "通过订阅源地址关注节目。新单集会自动下载到你的播客文件夹。",
     "manage": "管理播客",
     "url": "订阅源地址",
     "urlPlaceholder": "https://example.com/feed.xml",
-    "library": "媒体库",
+    "library": "媒体文件夹",
     "follow": "关注",
     "initial": "立即下载最新单集：",
-    "noLibrary": "请先在“管理 → 媒体库”中添加一个播客类型的媒体库。",
+    "noLibrary": "请先在“管理 → 媒体文件夹”中添加一个播客类型的媒体文件夹。",
     "empty": "还没有关注任何播客。",
     "counts": "已下载 {downloaded}/{total}",
     "refresh": "检查新单集",
     "unfollow": "取消关注",
     "unfollowTitle": "取消关注此播客？",
-    "unfollowMessage": "Plinthio 将不再检查“{title}”的新单集。已下载的单集会保留在媒体库中。",
+    "unfollowMessage": "Plinthio 将不再检查“{title}”的新单集。已下载的单集会保留在服务器上。",
     "autoDownload": "自动下载新单集",
     "downloadAll": "全部下载",
     "downloadAllMessage": "下载所有仍在等待的单集？也可以包含关注节目时跳过的较早单集。",
@@ -233,14 +232,103 @@
   },
   "history": {
     "title": "导入和导出",
-    "description": "从 Goodreads 或 StoryGraph 导入你的书架和评分（使用它们的 CSV 导出文件），或以相同格式下载你的数据。",
+    "description": "从 Goodreads 或 StoryGraph 导入你的阅读记录和评分（使用它们的 CSV 导出文件），或以相同格式下载你的数据。",
     "export": "下载 CSV",
     "chooseFile": "导入 CSV…",
     "import": "导入",
-    "previewSummary": "共 {rows} 行，其中 {matched} 部在你的媒体库中：{finished} 部将标记为已完成，{rated} 条评分，{wantToRead} 部加入“Want to Read”清单。",
+    "previewSummary": "共 {rows} 行，其中 {matched} 部在服务器上：{finished} 部将标记为已完成，{rated} 条评分，{wantToRead} 部加入“Want to Read”清单。",
     "doneSummary": "已导入。{rows} 行中匹配了 {matched} 部：{finished} 部已标记为已完成，{rated} 部已评分，{wantToRead} 部已加入“Want to Read”。",
     "unmatched": {
-      "other": "{count} 部作品不在你的媒体库中"
+      "other": "{count} 部作品不在服务器上"
     }
+  },
+  "importApps": {
+    "title": "从其他应用导入",
+    "description": "把你在其他应用、服务器或追踪网站上读过、听过和看过的记录搬过来：已完成的作品及日期、进度、评分、标注和列表。保存前可以先看到会有哪些变化。不会删除任何内容，你的评分和更靠后的进度保持不变。",
+    "source": "从哪个应用导入",
+    "group": "应用类型",
+    "groups": {
+      "reading": "阅读",
+      "servers": "阅读服务器",
+      "trackers": "追踪网站",
+      "video": "视频服务器"
+    },
+    "inputLabel": "导入来源",
+    "inputs": {
+      "files": "导出文件",
+      "server": "服务器",
+      "username": "用户名"
+    },
+    "howTo": "如何取出你的记录",
+    "chooseFiles": "选择文件",
+    "filesLimit": "最多 {count} 个文件，每个不超过 {size}。",
+    "working": "正在读取并匹配你的作品。资料库较大时可能需要一分钟。",
+    "serverUrl": "服务器地址",
+    "signInWith": "登录方式",
+    "auth": {
+      "apiKey": "API 密钥",
+      "password": "用户名和密码"
+    },
+    "apiKey": "API 密钥",
+    "account": "用户名",
+    "preview": "预览",
+    "keyHint": "密钥或密码只用于这次导入，不会保存。",
+    "fileKinds": {
+      "highlights": "标注",
+      "books": "图书信息",
+      "history": "阅读记录",
+      "server": "服务器",
+      "account": "账户"
+    },
+    "fileLine": "{file} · {kind}",
+    "kinds": {
+      "finished": "标为读完",
+      "reads": "过往阅读",
+      "progress": "阅读进度",
+      "readingTime": "阅读时长",
+      "watched": "标为已看",
+      "plays": "过往观看",
+      "resume": "续播位置",
+      "ratings": "评分",
+      "toRead": "想读",
+      "watchlist": "待看清单",
+      "libraries": "媒体库条目",
+      "highlights": "标注",
+      "bookmarks": "书签"
+    },
+    "count": {
+      "add": "将添加：{count}",
+      "already": "已存在：{count}",
+      "kept": "保留你的：{count}",
+      "missing": "无匹配：{count}",
+      "added": "已添加：{count}"
+    },
+    "keptHint": "保留你的：这台服务器上已有你的评分，或进度更靠后、更新，所以保持不变。",
+    "libraryName": "媒体库名称",
+    "libraryFrom": "{file} · 作品：{count}",
+    "libraryDefault": "书单 {n}",
+    "unmatched": {
+      "other": "{count} 部作品未能匹配"
+    },
+    "titleBy": "{title}（{author}）",
+    "titleYear": "{title}（{year}）",
+    "withReason": "{text}（{reason}）",
+    "unplaced": {
+      "other": "{count} 条标注无法定位"
+    },
+    "unplacedLine": "{title}：“{text}”（{reason}）",
+    "reasons": {
+      "ambiguous": "有多处匹配",
+      "notEpub": "这里没有它的 EPUB",
+      "notFound": "在这台服务器的副本中找不到这段文字",
+      "noText": "没有文字的页面笔记",
+      "unreadable": "无法读取这本书的文件",
+      "limit": "超出一本书可容纳的数量（5,000 条）",
+      "noEpisode": "这里没有这些剧集"
+    },
+    "import": "导入",
+    "nothing": "没有新的可导入内容：这些文件里的内容都已存在，或在这台服务器上没有匹配。",
+    "done": "已导入。没有删除任何内容。",
+    "fileError": "{file}：{message}"
   }
 }

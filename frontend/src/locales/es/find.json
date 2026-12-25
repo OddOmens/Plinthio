@@ -1,0 +1,29 @@
+{
+  "label": "Buscar un ajuste",
+  "clear": "Borrar búsqueda",
+  "shortcut": "Pulsa / para buscar",
+  "results": {
+    "one": "{count} resultado",
+    "other": "{count} resultados"
+  },
+  "empty": "Nada coincide con «{query}».",
+  "emptyHint": "Prueba con otra palabra, como contraseña, oscuro, subtítulos o copia.",
+  "elsewhere": {
+    "admin": "Administración",
+    "settings": "Tus ajustes"
+  },
+  "cards": {
+    "surface": "Colores de superficie",
+    "cardStyle": "Estilo de las tarjetas",
+    "navigation": "Barra lateral y barra superior",
+    "totals": "Tus totales",
+    "version": "Versión y actualizaciones",
+    "libraryFolders": "Carpetas multimedia",
+    "metadataEditor": "Editar y emparejar títulos",
+    "accounts": "Cuentas y roles"
+  },
+  "words": {
+    "library": "biblioteca, bibliotecas, mis bibliotecas",
+    "importApps": "importar, mudarse, migrar, subrayados, notas, colecciones, visto, lista para ver, historial"
+  }
+}

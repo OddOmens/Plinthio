@@ -1,0 +1,28 @@
+{
+  "label": "설정 찾기",
+  "clear": "검색 지우기",
+  "shortcut": "/ 키를 눌러 검색",
+  "results": {
+    "other": "{count}개 찾음"
+  },
+  "empty": "‘{query}’와 일치하는 설정이 없어요.",
+  "emptyHint": "비밀번호, 다크, 자막, 백업처럼 다른 단어로 찾아 보세요.",
+  "elsewhere": {
+    "admin": "관리",
+    "settings": "내 설정"
+  },
+  "cards": {
+    "surface": "배경 색상",
+    "cardStyle": "카드 스타일",
+    "navigation": "사이드바와 상단 바",
+    "totals": "합계",
+    "version": "버전 및 업데이트",
+    "libraryFolders": "미디어 폴더",
+    "metadataEditor": "제목 편집 및 매칭",
+    "accounts": "계정 및 역할"
+  },
+  "words": {
+    "library": "라이브러리, 내 라이브러리",
+    "importApps": "가져오기, 이전, 옮기기, 하이라이트, 메모, 컬렉션, 시청함, 볼 목록, 기록"
+  }
+}

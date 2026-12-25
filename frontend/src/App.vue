@@ -33,12 +33,11 @@ onMounted(() => {
   authStore.keepMediaTokenFresh();
 });
 
-// User's accent and page width when the admin allows it, else the server defaults.
+// User's accent and page width when the admin allows it, else the server defaults. The only
+// place html[data-accent] is set; an accent being tried out (setup, onboarding) wins meanwhile.
 watchEffect(() => {
-  const accent = customizationStore.effectiveAccentTheme(authStore.user);
-  if (accent) {
-    document.documentElement.setAttribute('data-accent', accent);
-  }
+  const accent = customizationStore.accentPreview || customizationStore.effectiveAccentTheme(authStore.user);
+  document.documentElement.setAttribute('data-accent', accent);
   const width = customizationStore.effectivePageWidth(authStore.user);
   document.documentElement.classList.toggle('page-contained', width === 'contained');
 });

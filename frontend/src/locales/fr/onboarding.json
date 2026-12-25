@@ -10,13 +10,13 @@
   "accent": {
     "title": "Choisissez une couleur d'accent",
     "text": "Elle sert aux boutons, aux éléments mis en avant et aux barres de progression.",
-    "admin": "En tant qu'administrateur, vous la définissez pour tout le serveur. Chacun peut choisir la sienne dans les Paramètres si vous l'autorisez (Administration → Lecture).",
+    "admin": "En tant qu'administrateur, vous la définissez pour tout le serveur. Chacun peut choisir la sienne dans les Paramètres si vous l'autorisez (Administration → Apparence).",
     "personal": "Elle ne concerne que vous ; modifiez-la quand vous voulez dans les Paramètres."
   },
   "interests": {
     "title": "Qu'est-ce qui vous amène ?",
-    "text": "Nous les afficherons sur votre étagère et masquerons le reste. Choisissez-en autant que vous voulez.",
-    "pickOne": "Choisissez-en au moins un pour que votre étagère ne soit pas vide.",
+    "text": "Nous les afficherons sur l'accueil et masquerons le reste. Choisissez-en autant que vous voulez.",
+    "pickOne": "Choisissez-en au moins un pour que l'accueil ne soit pas vide.",
     "types": {
       "manga": { "label": "Mangas", "hint": "BD et romans graphiques" },
       "book": { "label": "Livres", "hint": "Lecture EPUB et PDF" },
@@ -26,14 +26,23 @@
       "anime": { "label": "Anime", "hint": "Séries en VOSTFR et VF" }
     }
   },
+  "import": {
+    "title": "Apportez votre historique",
+    "text": "Facultatif. Vous venez d'une autre application ? Importez ce que vous avez lu, écouté et regardé, avec vos notes et votre progression. Vous pourrez aussi le faire plus tard dans Paramètres → Synchro et historique."
+  },
   "security": {
     "title": "Protégez votre compte",
     "text": "Facultatif. La double authentification demande un code depuis votre téléphone à la connexion : un mot de passe seul ne suffit plus. Vous pouvez l'activer maintenant ou plus tard dans Paramètres → Sécurité."
   },
+  "awayTwoFactor": {
+    "title": "Double authentification hors de la maison",
+    "text": "Ce serveur demande la double authentification quand vous vous connectez hors de la maison, en données mobiles ou sur un autre réseau. Votre compte ne l'a pas encore : tant qu'elle n'est pas configurée, les applis et le web ne vous connecteront qu'à la maison.",
+    "later": "Vous pouvez aussi le faire plus tard dans Paramètres → Sécurité, mais seulement depuis la maison."
+  },
   "done": {
     "title": "Tout est prêt",
-    "everything": "Votre étagère affiche tout. À vous de jouer.",
-    "tuned": "Votre étagère est consacrée à : {list}. Vous pourrez en ajouter à tout moment dans les Paramètres."
+    "everything": "L'accueil affiche tout. À vous de jouer.",
+    "tuned": "L'accueil est consacré à : {list}. Vous pourrez en ajouter à tout moment dans les Paramètres."
   },
   "nav": {
     "startBrowsing": "Commencer",

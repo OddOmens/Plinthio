@@ -88,15 +88,6 @@
     "tableCaptionDays": "Ore per giorno"
   },
   "top": {
-    "title": "I preferiti",
-    "shows": "Serie",
-    "movies": "Film",
-    "audiobooks": "Audiolibri",
-    "books": "Libri",
-    "manga": "Manga e fumetti",
-    "authors": "Autori",
-    "genres": "Generi",
-    "titles": "I più riprodotti",
     "finishedTimes": "completato {count}×"
   },
   "estimated": "Una parte ({percent}) è stimata dal periodo prima che venisse salvata la cronologia, quindi è approssimativa.",
@@ -108,7 +99,6 @@
     "openRecap": "Apri il tuo Riepilogo",
     "share": "Confronta con gli altri",
     "shareDesc": "Mostra i tuoi totali (ore e pagine, mai i titoli) agli altri su questo server che l'hanno attivato, e vedi i loro.",
-    "compareTitle": "A confronto con gli altri",
     "compareDesc": "Sono elencate solo le persone che hanno attivato “Confronta con gli altri”.",
     "server": "Tutto il server",
     "serverDesc": "Tutti su questo server insieme, te compreso. Senza nomi."
@@ -193,7 +183,6 @@
       "kicker": "Tutti su {server}",
       "headline": "Insieme: {time}",
       "people": "{count} persone hanno riprodotto qualcosa",
-      "share": "Tu eri il {percent}",
       "compare": "Tra chi si confronta",
       "you": "eri tu"
     },
@@ -231,7 +220,7 @@
     "titles": "Titoli",
     "people": "Persone",
     "lastPlayed": "Ultima riproduzione",
-    "notInLibrary": "Non più nella libreria",
+    "notInLibrary": "Non più sul server",
     "empty": "Nessun risultato in questo periodo.",
     "showing": "{from}–{to} di {total}"
   },

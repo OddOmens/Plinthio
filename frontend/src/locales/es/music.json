@@ -68,14 +68,14 @@
   "home": {
     "recentlyPlayed": "Reproducido recientemente",
     "mostPlayed": "Lo que más reproduces",
-    "recentlyAdded": "Nuevo en la biblioteca",
+    "recentlyAdded": "Añadido recientemente",
     "topArtists": "Tus artistas",
     "rediscover": "Redescubre",
     "rediscoverDesc": "Canciones que escuchaste mucho y luego dejaste por un tiempo."
   },
   "empty": {
     "title": "Aún no hay música",
-    "admin": "Añade una biblioteca de tipo Música en Administración → Bibliotecas, apuntando a una carpeta de álbumes. Las etiquetas se leen de los archivos; las portadas salen de los archivos o de un cover.jpg junto a ellos.",
+    "admin": "Añade una carpeta multimedia de tipo Música en Administración → Carpetas multimedia, apuntando a una carpeta de álbumes. Las etiquetas se leen de los archivos; las portadas salen de los archivos o de un cover.jpg junto a ellos.",
     "user": "Aún no hay música en este servidor, o no se ha compartido ninguna contigo."
   },
   "count": {

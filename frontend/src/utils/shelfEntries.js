@@ -15,11 +15,12 @@ export function compareNames(a, b) {
   return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
 }
 
-// `alphabetical`: sort entries by name. Otherwise they keep the order of `items` (a series
-// sits where its first-listed title would), which is how the server's sort is honoured.
+// `alphabetical`: sort entries by name, Z to A when `descending`. Otherwise they keep the
+// order of `items` (a series sits where its first-listed title would), which is how the
+// server's sort is honoured.
 // `ungroup(item)`: true for titles that should stand alone even though they're in a series
 // (the shelf's "All movies" setting shows each Star Wars film rather than the collection).
-export function buildShelfEntries(items, { alphabetical = true, ungroup = null } = {}) {
+export function buildShelfEntries(items, { alphabetical = true, descending = false, ungroup = null } = {}) {
   const entries = [];
   const bySeries = new Map();
   for (const item of items) {
@@ -45,7 +46,7 @@ export function buildShelfEntries(items, { alphabetical = true, ungroup = null }
     }
   }
   for (const entry of bySeries.values()) entry.volumes.sort(compareVolumes);
-  if (alphabetical) entries.sort((a, b) => compareNames(a.name, b.name));
+  if (alphabetical) entries.sort(descending ? (a, b) => compareNames(b.name, a.name) : (a, b) => compareNames(a.name, b.name));
   return entries;
 }
 

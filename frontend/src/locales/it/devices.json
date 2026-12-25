@@ -1,0 +1,72 @@
+{
+  "title": "Dispositivi",
+  "description": "Dove hai effettuato l'accesso e come collegare una TV, un e-reader o un'app.",
+  "signedIn": {
+    "title": "Accessi attivi",
+    "desc": "Ogni browser, telefono, TV e app che ha effettuato l'accesso con il tuo account. Se non ne riconosci uno, disconnettilo.",
+    "empty": "Nessun dispositivo ha effettuato l'accesso.",
+    "legacy": "Questo dispositivo ha effettuato l'accesso prima che i dispositivi venissero elencati qui. Comparirà quando rinnoverà l'accesso, di solito la prossima volta che apre Plinthio.",
+    "signOutOthers": "Disconnetti tutti gli altri dispositivi",
+    "othersTitle": "Disconnettere tutti gli altri dispositivi?",
+    "othersMessage": "Tutti gli altri dispositivi collegati al tuo account dovranno accedere di nuovo. Questo resta collegato e le tue chiavi API continuano a funzionare.",
+    "othersDone": {
+      "one": "{count} dispositivo disconnesso",
+      "other": "{count} dispositivi disconnessi"
+    },
+    "othersNone": "Non c'erano altri dispositivi collegati",
+    "othersFailed": "Impossibile disconnettere gli altri dispositivi",
+    "everywhere": "Per disconnettere anche questo dispositivo e revocare le tue chiavi API, usa “{action}” in Sicurezza.",
+    "everywhereLink": "Apri Sicurezza"
+  },
+  "row": {
+    "thisDevice": "Questo dispositivo",
+    "where": {
+      "home": "A casa",
+      "tailscale": "Tramite Tailscale",
+      "outside": "Fuori casa"
+    },
+    "via": {
+      "password": "Accesso {when} con password",
+      "two-factor": "Accesso {when} con verifica in due passaggi",
+      "code": "Accesso {when} con un codice",
+      "setup": "Accesso {when} durante la configurazione",
+      "unknown": "Accesso {when}"
+    },
+    "active": "Attivo {when}",
+    "activeNow": "Attivo ora",
+    "rename": "Rinomina",
+    "renameLabel": "Rinomina {device}",
+    "nameLabel": "Nome del dispositivo",
+    "nameHint": "Fino a 40 caratteri. Lascia vuoto per usare il nome che il dispositivo si dà da solo.",
+    "signOut": "Disconnetti",
+    "signOutLabel": "Disconnetti {device}"
+  },
+  "confirm": {
+    "title": "Disconnettere questo dispositivo?",
+    "message": "{device} dovrà accedere di nuovo.",
+    "someoneMessage": "{device} dovrà accedere di nuovo prima che {user} possa usarci Plinthio.",
+    "currentTitle": "Disconnettersi qui?",
+    "currentMessage": "È il dispositivo che stai usando. Tornerai alla pagina di accesso.",
+    "failed": "Impossibile disconnettere quel dispositivo"
+  },
+  "link": {
+    "title": "Collega un dispositivo",
+    "desc": "Una TV o un altro dispositivo può mostrare un codice breve invece di chiedere la password. Inserisci il codice per farlo accedere con il tuo account.",
+    "button": "Inserisci un codice"
+  },
+  "kobo": {
+    "title": "E-reader Kobo",
+    "desc": "Sincronizza libri e progressi di lettura con un Kobo tramite il suo link personale."
+  },
+  "apiKeys": {
+    "desc": "Per script e app che accedono con una chiave invece che con una password."
+  },
+  "security": {
+    "seeDevices": "Vedi i tuoi dispositivi"
+  },
+  "admin": {
+    "title": "Dispositivi",
+    "desc": "Dove {user} ha effettuato l'accesso. Un dispositivo che disconnetti dovrà accedere di nuovo.",
+    "empty": "{user} al momento non ha effettuato l'accesso da nessuna parte."
+  }
+}

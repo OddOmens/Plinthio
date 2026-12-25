@@ -3,9 +3,9 @@
     "yourSettings": "Deine Einstellungen",
     "groups": {
       "server": "Server",
-      "library": "Bibliothek",
+      "library": "Medien",
       "people": "Personen",
-      "settings": "Einstellungen",
+      "settings": "Servereinstellungen",
       "system": "System"
     },
     "items": {
@@ -14,7 +14,7 @@
         "desc": "Version, Updates und Inhalt"
       },
       "libraries": {
-        "label": "Bibliotheken",
+        "label": "Medienordner",
         "desc": "Ordner und automatisches Scannen"
       },
       "health": {
@@ -23,7 +23,7 @@
       },
       "metadata": {
         "label": "Metadaten",
-        "desc": "TMDB-Schlüssel und Titelzuordnung"
+        "desc": "Quellen an oder aus, Schlüssel für TMDB, Google Books und Comic Vine, Heimvideos, Titel bearbeiten"
       },
       "kids": {
         "label": "Kindermodus",
@@ -43,15 +43,15 @@
       },
       "appearance": {
         "label": "Darstellung",
-        "desc": "Standards, Name, eigenes CSS"
+        "desc": "Aussehen des Servers, was andere ändern dürfen, Name, eigenes CSS"
       },
       "features": {
         "label": "Funktionen",
-        "desc": "Regalansichten, Bewertungen, Watch-Partys"
+        "desc": "Gruppierungen, Bewertungen, fehlende Filme, Watch-Partys, Anfragen und Seerr"
       },
       "playback": {
         "label": "Wiedergabe",
-        "desc": "Hardwarebeschleunigung, Intro-Clip"
+        "desc": "Untertitel, Hardwarebeschleunigung, umgewandelte Kopien, Intro-Clip"
       },
       "liveTv": {
         "label": "Live-TV",
@@ -82,13 +82,13 @@
     "description": "Wie Plinthio für alle aussieht: die Standards des Servers, sein Name und dein eigenes CSS. Änderungen werden sofort gespeichert.",
     "personalize": {
       "label": "Personalisierung erlauben",
-      "desc": "Alle können unter Einstellungen → Darstellung eigene Farbe, Navigation, Breite und Pausenbildschirm wählen. Schalte es aus, damit alle das Aussehen des Servers bekommen."
+      "desc": "Alle können unter Einstellungen → Darstellung eigene Farbe, Navigation, Breite, Pausenbildschirm und Kartenstil wählen. Schalte es aus, damit alle das Aussehen des Servers bekommen."
     },
-    "usersCanChange": "Benutzer können ändern",
     "cards": {
       "accent": "Die Akzentfarbe auf Schaltflächen, Badges und dem aktuellen Tab.",
       "pageWidth": "Wie breit Seiten auf einem großen Bildschirm werden.",
-      "pauseScreen": "Was nach ein paar Sekunden Pause erscheint; es blendet sich aus, sobald jemand die Maus bewegt oder den Bildschirm berührt. Besetzung, Crew und Fakten kommen von TMDB, wenn ein Schlüssel hinterlegt ist."
+      "pauseScreen": "Was nach ein paar Sekunden Pause erscheint; es blendet sich aus, sobald jemand die Maus bewegt oder den Bildschirm berührt. Besetzung, Crew und Fakten kommen von TMDB, wenn ein Schlüssel hinterlegt ist.",
+      "cardStyle": "Wie viel die Karte jedes Titels zeigt."
     },
     "branding": {
       "title": "Name und Anmeldehinweis",
@@ -110,7 +110,7 @@
   },
   "backups": {
     "title": "Backups",
-    "description": "Schnappschüsse der Datenbank: Konten, der Fortschritt aller, Lesezeichen, Markierungen und Notizen, Bewertungen, Listen, Bibliotheken und Metadaten. Nicht deine Mediendateien. Vor jedem Upgrade wird ebenfalls ein Schnappschuss erstellt, und die neuesten fünf davon bleiben immer erhalten.",
+    "description": "Schnappschüsse der Datenbank: Konten, der Fortschritt aller, Lesezeichen, Markierungen und Notizen, Bewertungen, Bibliotheken, Medienordner und Metadaten. Nicht deine Mediendateien. Vor jedem Upgrade wird ebenfalls ein Schnappschuss erstellt, und die neuesten fünf davon bleiben immer erhalten.",
     "automatic": "Automatische Backups",
     "schedule": {
       "label": "Nach Zeitplan sichern",
@@ -138,7 +138,7 @@
       "writableFree": "Der Server kann dort schreiben · {free} frei.",
       "sameDisk": "Er liegt auf derselben Festplatte wie die Serverdaten – das schützt vor Versehen, aber nicht vor einem Plattenausfall. Ein Ordner auf einem anderen Laufwerk ist besser.",
       "otherDisk": "Er liegt auf einer anderen Festplatte als die Serverdaten.",
-      "hint": "Ein Ordner, wie der Server ihn sieht. In Docker: irgendwo unter {media}, das nicht schreibgeschützt ist, oder ein anderes Laufwerk, eingebunden unter {backups} (Doku → Backups & Data Safety).",
+      "hint": "Ein Ordner, wie der Server ihn sieht. In Docker: irgendwo unter {media}, das nicht schreibgeschützt ist, oder ein anderes Laufwerk, eingebunden unter {backups} (Dokumente → Backups & Datensicherheit).",
       "keepThere": "Dort behalten",
       "copyFiles": "Auch Profilbilder, Cover und HTTPS-Zertifikate kopieren",
       "copyServerKey": "Auch den Anmeldeschlüssel kopieren",
@@ -174,8 +174,8 @@
     "title": "Funktionen",
     "description": "Was für alle auf diesem Server eingeschaltet ist. Änderungen werden sofort gespeichert.",
     "shelfViews": {
-      "title": "Regalansichten",
-      "desc": "Alphabetisch und Urheber gibt es immer. Wenn du eine Ordneransicht ausschaltest, ist sie für alle ausgeblendet."
+      "title": "Gruppierungen",
+      "desc": "Alphabetisch und Urheber gibt es immer. Wenn du eine der anderen Ansichten ausschaltest, ist sie für alle ausgeblendet."
     },
     "folderModes": {
       "diskFolder": {
@@ -183,8 +183,8 @@
         "desc": "Nach den Ordnern auf dem Server stöbern."
       },
       "customFolder": {
-        "label": "Eigene Ordner",
-        "desc": "Ordner, die jede Person in der App anlegt, mit einem Sammelordner „Unsortiert“."
+        "label": "Meine Bibliotheken",
+        "desc": "Die eigenen Bibliotheken jeder Person, dazu alles, was in keiner davon ist."
       }
     },
     "ratings": {
@@ -207,7 +207,7 @@
       "title": "Filme und gemeinsam schauen",
       "missingFilms": {
         "label": "Fehlende Filme in Sammlungen zeigen",
-        "desc": "Eine Sammlung wie Shrek oder Star Wars listet auch die Filme, die du nicht hast – ausgegraut mit einem Anfragen-Button. Im Filme-Regal erscheinen sie nie. Braucht einen TMDB-Schlüssel."
+        "desc": "Eine Sammlung wie Shrek oder Star Wars listet auch die Filme, die du nicht hast – ausgegraut mit einem Anfragen-Button. In der Filmübersicht erscheinen sie nie. Braucht einen TMDB-Schlüssel."
       },
       "watchParties": {
         "label": "Watch-Partys",
@@ -257,18 +257,24 @@
           "label": "Alle",
           "desc": "Jede Anfrage wird gleich beim Stellen angenommen. Konten mit Kindermodus oder Altersgrenze warten weiterhin."
         },
-        "hint": "Ein angenommener Film oder eine Serie geht an Seerr weiter, wenn das unten eingeschaltet ist. Eine Anfrage wird von selbst als hinzugefügt markiert, sobald ein Bibliotheksscan den Titel findet."
+        "hint": "Ein angenommener Film oder eine Serie geht an Seerr weiter, wenn das unten eingeschaltet ist. Eine Anfrage wird von selbst als hinzugefügt markiert, sobald ein Scan den Titel findet."
       }
+    },
+    "importServers": {
+      "title": "Server, aus denen alle importieren dürfen",
+      "desc": "Aus Servern im Internet kann jeder importieren. Server in deinem lokalen Netzwerk und dieser Rechner sind Admins vorbehalten, außer sie stehen hier.",
+      "label": "Servernamen oder -adressen",
+      "hint": "Einer pro Zeile, etwa jellyfin.lan oder 192.168.1.20. Dann kann jeder auf diesem Server mit eigenem Schlüssel oder eigener Anmeldung daraus importieren."
     }
   },
   "kids": {
     "title": "Kindermodus",
     "description": "Kinderkonten sehen nur, was hier eingeschaltet ist. Unter Benutzer machst du ein Konto zum Kinderkonto.",
     "libraries": {
-      "title": "Ganze Bibliotheken",
-      "desc": "Alles in diesen Bibliotheken, jetzt und künftig."
+      "title": "Ganze Medienordner",
+      "desc": "Alles in diesen Ordnern, jetzt und künftig."
     },
-    "noLibraries": "Noch keine Bibliotheken.",
+    "noLibraries": "Noch keine Medienordner.",
     "items": {
       "one": "{number} Eintrag",
       "other": "{number} Einträge"
@@ -285,10 +291,10 @@
     "couldNotRemove": "Konnte nicht aus dem Kindermodus entfernt werden"
   },
   "libraries": {
-    "title": "Bibliotheken",
+    "title": "Medienordner",
     "description": "Die Ordner, aus denen Plinthio deine Medien liest. Deine Dateien werden nie verändert.",
-    "add": "Bibliothek hinzufügen",
-    "empty": "Noch keine Bibliotheken. Füge eine hinzu, um Plinthio auf einen Medienordner zu verweisen.",
+    "add": "Medienordner hinzufügen",
+    "empty": "Noch keine Medienordner. Füge einen hinzu, damit Plinthio weiß, wo deine Medien liegen.",
     "kids": "Kinder",
     "items": {
       "one": "{number} Eintrag",
@@ -297,7 +303,7 @@
     "scanning": "Wird gescannt…",
     "scan": "Scannen",
     "deleteAria": "{name} löschen",
-    "deleteLibrary": "Bibliothek löschen",
+    "deleteLibrary": "Medienordner löschen",
     "types": {
       "movies": "Filme",
       "shows": "Serien",
@@ -310,7 +316,7 @@
     },
     "autoScan": {
       "title": "Automatisches Scannen",
-      "desc": "Findet neue Medien in deinen Bibliotheksordnern, ohne dass jemand auf Scannen drücken muss.",
+      "desc": "Findet neue Medien in deinen Medienordnern, ohne dass jemand auf Scannen drücken muss.",
       "scheduled": {
         "label": "Nach Zeitplan neu scannen",
         "desc": "Die zuverlässige Variante: funktioniert auch bei Netzwerkfreigaben und Mounts, die keine Änderungen melden."
@@ -338,12 +344,12 @@
         "label": "Ordner auf Änderungen überwachen",
         "desc": "Scannt etwa 30 Sekunden, nachdem eine Datei auftaucht – sofern das Dateisystem das meldet. Funktioniert mit oder ohne Zeitplan."
       },
-      "manual": "Automatisches Scannen ist aus. Neue Medien tauchen erst auf, wenn ein Admin bei einer Bibliothek auf Scannen drückt.",
+      "manual": "Automatisches Scannen ist aus. Neue Medien tauchen erst auf, wenn ein Admin bei einem Medienordner auf Scannen drückt.",
       "noSchedule": "Ohne Zeitplan werden Änderungen auf Netzwerkfreigaben oder Mounts, die keine Dateiereignisse senden, erst bemerkt, wenn du auf Scannen drückst.",
       "noTimes": "Keine Uhrzeiten festgelegt, daher läuft der Zeitplan nie. Füge eine Uhrzeit hinzu oder wechsle zu regelmäßigen Abständen."
     },
     "addDialog": {
-      "title": "Bibliothek hinzufügen",
+      "title": "Medienordner hinzufügen",
       "folder": "Ordner",
       "browse": "Durchsuchen",
       "folderHint": "So, wie der Server ihn sieht. In Docker sind deine Medien unter {path} eingebunden.",
@@ -352,7 +358,8 @@
       "whatsInIt": "Inhalt",
       "adding": "Wird hinzugefügt…",
       "addAndScan": "Hinzufügen und scannen",
-      "pickerTitle": "Bibliotheksordner wählen"
+      "pickerTitle": "Medienordner wählen",
+      "folderHintApp": "Jeder Ordner auf diesem Computer, zum Beispiel {path}."
     },
     "scanResult": {
       "title": "{name} gescannt",
@@ -365,8 +372,8 @@
     },
     "scanFailed": "Scan fehlgeschlagen",
     "deleteMessage": "„{name}“ löschen? Deine Dateien bleiben unberührt, und Fortschritt und Lesezeichen kommen zurück, wenn du denselben Ordner wieder hinzufügst. Titel, Cover und Details verschwinden, bis erneut gescannt wird.",
-    "couldNotDelete": "Die Bibliothek konnte nicht gelöscht werden",
-    "couldNotAdd": "Die Bibliothek konnte nicht hinzugefügt werden"
+    "couldNotDelete": "Der Medienordner konnte nicht gelöscht werden",
+    "couldNotAdd": "Der Medienordner konnte nicht hinzugefügt werden"
   },
   "liveTv": {
     "title": "Live-TV",
@@ -809,9 +816,9 @@
         "notSet": "Nicht gesetzt"
       },
       "keyLabel": "TMDB-API-Schlüssel",
-      "placeholderReplace": "Neuen Schlüssel einfügen, um ihn zu ersetzen",
-      "placeholderOptional": "Eigenen TMDB-Schlüssel einfügen (optional)",
-      "placeholderToken": "Dein TMDB-API-Lesezugriffstoken einfügen",
+      "placeholderReplace": "Neuen Schlüssel einfügen",
+      "placeholderOptional": "Eigener TMDB-Schlüssel (optional)",
+      "placeholderToken": "TMDB-Lesetoken einfügen",
       "saveKey": "Schlüssel speichern",
       "useBuiltIn": "Eingebauten Schlüssel nutzen",
       "getOne": "Hol dir kostenlos einen unter {link}.",
@@ -829,8 +836,8 @@
         "notSet": "Nicht gesetzt"
       },
       "keyLabel": "Google-Books-API-Schlüssel",
-      "placeholder": "Google-Books-API-Schlüssel einfügen (optional)",
-      "placeholderReplace": "Neuen Schlüssel einfügen, um ihn zu ersetzen",
+      "placeholder": "Google-Books-Schlüssel (optional)",
+      "placeholderReplace": "Neuen Schlüssel einfügen",
       "saveKey": "Schlüssel speichern",
       "getOne": "Erstelle einen kostenlos in der {link}: Books API aktivieren, dann Anmeldedaten → Anmeldedaten erstellen → API-Schlüssel.",
       "getOneLink": "Google Cloud Console"
@@ -844,15 +851,15 @@
         "notSet": "Nicht gesetzt"
       },
       "keyLabel": "Comic-Vine-API-Schlüssel",
-      "placeholder": "Comic-Vine-API-Schlüssel einfügen",
-      "placeholderReplace": "Neuen Schlüssel einfügen, um ihn zu ersetzen",
+      "placeholder": "Comic-Vine-Schlüssel einfügen",
+      "placeholderReplace": "Neuen Schlüssel einfügen",
       "saveKey": "Schlüssel speichern",
       "getOne": "Hol dir einen kostenlos auf {link}, sobald du angemeldet bist.",
       "getOneLink": "der API-Seite von Comic Vine"
     },
     "homeVideos": {
       "title": "Heimvideos",
-      "description": "Bibliotheken, zu denen es online nichts gibt, etwa Heimvideos oder Aufnahmen. Fehlende Poster und Details werden hier und unter Zustand nicht gemeldet."
+      "description": "Medienordner, zu denen es online nichts gibt, etwa Heimvideos oder Aufnahmen. Fehlende Poster und Details werden hier und unter Zustand nicht gemeldet."
     }
   },
   "overview": {
@@ -885,7 +892,8 @@
     "creators": {
       "one": "{number} Urheber",
       "other": "{number} Urheber"
-    }
+    },
+    "updateApp": "Installiere die neue Plinthio-Server-App von der Seite mit den Versionshinweisen."
   },
   "playback": {
     "title": "Wiedergabe",
@@ -927,7 +935,7 @@
     },
     "copies": {
       "title": "Umgewandelte Kopien",
-      "desc": "Manche Videos laufen nicht überall: Die meisten Apple-Geräte können AV1, VP9 und VP8 nicht dekodieren, und ältere Formate wie MPEG-2, Xvid, WMV und 10-Bit-H.264 laufen fast nirgends, deshalb wandelt der Server sie bei jeder Wiedergabe um. Eine Kopie ist diese Umwandlung, einmal im Hintergrund erledigt, und wird stattdessen abgespielt. Kopien liegen im Datenordner von Plinthio, nicht in deiner Bibliothek, sodass jeder Titel weiterhin nur einmal erscheint.",
+      "desc": "Manche Videos laufen nicht überall: Die meisten Apple-Geräte können AV1, VP9 und VP8 nicht dekodieren, und ältere Formate wie MPEG-2, Xvid, WMV und 10-Bit-H.264 laufen fast nirgends, deshalb wandelt der Server sie bei jeder Wiedergabe um. Eine Kopie ist diese Umwandlung, einmal im Hintergrund erledigt, und wird stattdessen abgespielt. Kopien liegen im Datenordner von Plinthio, nicht in deinen Medienordnern, sodass jeder Titel weiterhin nur einmal erscheint.",
       "limit": "Größenlimit (GB)",
       "limitHint": "Sobald die Kopien zusammen so groß sind, werden keine neuen mehr erstellt. Derzeit belegt: {used}.",
       "quality": "Qualität",
@@ -940,14 +948,14 @@
       "allowUsers": "Alle dürfen eine Kopie anfordern",
       "allowUsersDesc": "Über den Player in den Apps. Ausgeschaltet können das nur Admins.",
       "autoConvert": "Neue Videos automatisch umwandeln",
-      "autoConvertDesc": "Nach jedem Bibliotheksscan kommen neue Videos, die eine Kopie brauchen, von selbst in die Warteschlange. Bereits vorhandene Videos bleiben unberührt: Nutze dafür „Bibliothek umwandeln“.",
+      "autoConvertDesc": "Nach jedem Scan kommen neue Videos, die eine Kopie brauchen, von selbst in die Warteschlange. Bereits vorhandene Videos bleiben unberührt: Nutze dafür „Medienordner umwandeln“.",
       "replace": "Original durch die Kopie ersetzen",
-      "replaceDesc": "Sobald eine Kopie fertig ist, nimmt sie den Platz des Originals in deiner Bibliothek ein, und die Originaldatei wird gelöscht. Der Titel behält Fortschritt und Artwork. Der Medienordner muss beschreibbar sein.",
+      "replaceDesc": "Sobald eine Kopie fertig ist, nimmt sie den Platz des Originals in seinem Medienordner ein, und die Originaldatei wird gelöscht. Der Titel behält Fortschritt und Artwork. Der Medienordner muss beschreibbar sein.",
       "replaceConfirmTitle": "Originale nach der Umwandlung löschen?",
       "replaceConfirmMessage": "Jede fertige Kopie, auch bereits erstellte, ersetzt ihre Originaldatei, und das Original wird endgültig gelöscht. Eine Kopie ist von etwas geringerer Qualität, und eine H.264-Kopie ist meist größer als ein AV1-Original. Das lässt sich nicht rückgängig machen.",
       "replaceConfirm": "Originale löschen",
-      "convertLabel": "Bibliothek umwandeln",
-      "allLibraries": "Alle Videobibliotheken",
+      "convertLabel": "Medienordner umwandeln",
+      "allLibraries": "Alle Videoordner",
       "convert": "Suchen und umwandeln",
       "searching": "Prüfe {done} von {total}…",
       "convertHint": "Reiht jedes Video ein, das umgewandelt werden muss: AV1, VP9, VP8, 10-Bit-H.264 und ältere Formate. Sie werden nacheinander umgewandelt und warten, solange jemand etwas ansieht, das der Server umwandeln muss.",
@@ -1030,7 +1038,7 @@
       },
       "admin": {
         "label": "Admin",
-        "desc": "Alles, auch Bibliotheken, Benutzer und diese Seite."
+        "desc": "Alles, auch Medienordner, Benutzer und diese Seite."
       }
     },
     "durations": {
@@ -1112,9 +1120,13 @@
       "twoFactorTitle": "Meldet sich zusätzlich mit einem Code aus einer Authenticator-App an",
       "homeOnly": "Nur zu Hause",
       "homeOnlyTitle": "Kann Plinthio nur im Heimnetz nutzen",
+      "refusedAway": "Unterwegs abgelehnt",
+      "refusedAwayTitle": "Unterwegs ist Zwei-Faktor verlangt und dieses Konto hat keine, daher klappt die Anmeldung vorerst nur zu Hause",
       "kids": "Kinder",
       "unratedHidden": "Titel ohne Freigabe sind ebenfalls ausgeblendet",
-      "unratedAllowed": "Titel ohne Freigabe sind erlaubt"
+      "unratedAllowed": "Titel ohne Freigabe sind erlaubt",
+      "limited": "Eingeschränkt",
+      "limitedTitle": "Sieht nur die Medienordner oder Titel, die du ausgewählt hast"
     },
     "couldNotAdd": "Der Benutzer konnte nicht hinzugefügt werden",
     "couldNotChangeAccess": "Der Zugang konnte nicht geändert werden",
@@ -1124,18 +1136,60 @@
     "resetMessage": "{name} wird überall abgemeldet, kann sich dann nur mit dem Passwort anmelden und Zwei-Faktor unter Einstellungen → Sicherheit neu einrichten.",
     "couldNotReset": "Zwei-Faktor konnte nicht zurückgesetzt werden",
     "deleteTitle": "Benutzer löschen",
-    "deleteMessage": "{name} löschen? Fortschritt, Lesezeichen, Markierungen, Listen und Bewertungen werden mitgelöscht.",
+    "deleteMessage": "{name} löschen? Fortschritt, Lesezeichen, Markierungen, Bibliotheken und Bewertungen werden mitgelöscht.",
     "deleteUser": "Benutzer löschen",
-    "couldNotDelete": "Der Benutzer konnte nicht gelöscht werden"
+    "couldNotDelete": "Der Benutzer konnte nicht gelöscht werden",
+    "folderAccess": {
+      "label": "Was sichtbar ist",
+      "everything": "Alles auf dem Server.",
+      "limited": "Nur, was du ausgewählt hast.",
+      "change": "Ändern",
+      "staffNote": "Admins und Bearbeiter sehen alles. Mach das Konto zu einem Betrachter, um auszuwählen, was es sieht.",
+      "dialogTitle": "Was {name} sehen kann",
+      "intro": "Wähle, was dieses Konto finden, abspielen und lesen kann. Ausblenden kann die Person selbst noch mehr, aber was du hier weglässt, kann sie nicht zurückholen.",
+      "noFolders": "Es gibt noch keine Medienordner.",
+      "titleCount": {
+        "one": "{count} Titel",
+        "other": "{count} Titel"
+      },
+      "modeAria": "Was in {folder} sichtbar ist",
+      "modes": {
+        "all": "Alles",
+        "except": "Alles außer ausgewählten Titeln",
+        "only": "Nur ausgewählte Titel",
+        "none": "Nichts"
+      },
+      "noneChosenOnly": "Noch nichts ausgewählt, also ist in diesem Ordner nichts sichtbar.",
+      "noneChosenExcept": "Noch nichts ausgewählt, also ist alles in diesem Ordner sichtbar.",
+      "chosenOnly": "Zeigt nur diese:",
+      "chosenExcept": "Zeigt alles außer diesen:",
+      "gone": "Nicht mehr vorhanden",
+      "remove": "{name} entfernen",
+      "chooseTitles": "Titel auswählen",
+      "back": "Zurück",
+      "search": "Diesen Medienordner durchsuchen",
+      "done": "Fertig",
+      "seriesGroup": "Reihen und Serien",
+      "pickSingle": "Titel wählen",
+      "titlesGroup": "Titel",
+      "nothingFound": "Keine Treffer.",
+      "more": "Die ersten 200 werden gezeigt. Suche, um die übrigen zu finden.",
+      "newFolders": "Später hinzugefügte Medienordner",
+      "newFoldersAll": "Alles darin zeigen",
+      "newFoldersNone": "Ausgeblendet lassen",
+      "everythingBack": "Alles wieder freigeben",
+      "couldNotLoad": "Konnte nicht laden, was dieses Konto sehen kann.",
+      "couldNotSave": "Konnte nicht speichern, was dieses Konto sehen kann."
+    }
   },
   "health": {
     "title": "Zustand",
-    "description": "Was in deinen Bibliotheken Aufmerksamkeit braucht.",
+    "description": "Was in deinen Medienordnern Aufmerksamkeit braucht.",
     "checked": "Geprüft am {time}.",
     "checking": "Wird geprüft…",
     "runCheck": "Prüfung starten",
     "tiles": {
-      "libraries": "Nicht erreichbare Bibliotheken",
+      "libraries": "Nicht erreichbare Ordner",
       "missing": "Fehlende Dateien",
       "duplicates": "Duplikate",
       "clashes": "Bandkonflikte",
@@ -1143,7 +1197,7 @@
       "transcode": "Kodierfehler"
     },
     "allClear": "Alles sieht gut aus.",
-    "libraries": "Bibliotheken",
+    "libraries": "Medienordner",
     "itemsTotal": {
       "one": "{number} Eintrag insgesamt",
       "other": "{number} Einträge insgesamt"
@@ -1156,7 +1210,7 @@
     "neverScanned": "Nie gescannt",
     "unreachable": "Ordner nicht erreichbar – prüfe, ob das Laufwerk eingebunden und das Docker-Volume zugeordnet ist. Die Einträge bleiben im Katalog, bis er wieder da ist.",
     "rescan": "Neu scannen",
-    "noLibraries": "Noch keine Bibliotheken.",
+    "noLibraries": "Noch keine Medienordner.",
     "missing": {
       "title": "Fehlende Dateien",
       "hint": "Von der Festplatte verschwunden. Absichtlich gelöscht, um Platz zu schaffen? Behalte sie als Verlauf: Sie bleiben ausgegraut auf ihrer Titelseite, mit dem Fortschritt aller. Ansonsten bleiben sie vorerst ausgeblendet (ein Laufwerk kann kurz nicht verfügbar sein) und kommen von selbst zurück, wenn die Dateien wieder auftauchen; entferne sie endgültig, sobald du dir sicher bist.",
@@ -1167,12 +1221,12 @@
     "keepAsHistory": "Als Verlauf behalten",
     "offloaded": {
       "title": "Archiviert (als Verlauf behalten)",
-      "hint": "Entfernt, um Platz zu schaffen, und als Verlauf behalten: in Regalen und Suche ausgeblendet, ausgegraut auf ihrer Titelseite mit dem Fortschritt aller. Kommen die Dateien zurück, werden sie von selbst wiederhergestellt.",
+      "hint": "Entfernt, um Platz zu schaffen, und als Verlauf behalten: beim Entdecken und in der Suche ausgeblendet, ausgegraut auf ihrer Titelseite mit dem Fortschritt aller. Kommen die Dateien zurück, werden sie von selbst wiederhergestellt.",
       "undo": "Rückgängig"
     },
     "duplicates": {
       "title": "Wahrscheinliche Duplikate",
-      "hint": "Gleicher Titel und exakt gleiche Dateigröße – meist dieselbe Datei in zwei Ordnern oder Bibliotheken.",
+      "hint": "Gleicher Titel und exakt gleiche Dateigröße – meist dieselbe Datei in zwei Ordnern.",
       "copies": {
         "one": "{count} Kopie",
         "other": "{count} Kopien"
@@ -1263,6 +1317,7 @@
     "newFolderPlaceholder": "z. B. Plinthio Backups",
     "useNew": "Neuen Ordner verwenden",
     "useThis": "Diesen Ordner verwenden",
-    "couldNotOpen": "Der Ordner konnte nicht geöffnet werden"
+    "couldNotOpen": "Der Ordner konnte nicht geöffnet werden",
+    "thisComputer": "Dieser Computer"
   }
 }

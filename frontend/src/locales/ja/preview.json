@@ -1,7 +1,7 @@
 {
   "live": "ライブプレビュー",
   "views": {
-    "shelf": "棚",
+    "shelf": "ホーム",
     "title": "作品",
     "login": "サインイン",
     "pause": "一時停止"
@@ -9,7 +9,7 @@
   "titles": {
     "other": "{count} 作品以上"
   },
-  "yourLibrary": "ライブラリ",
+  "yourLibrary": "あなたのタイトル",
   "continueWatching": "続きを観る",
   "runtime": "{hours}時間{minutes}分",
   "yourRating": "あなたの評価",
@@ -22,7 +22,7 @@
     "description": "離島の灯台守の女性が瓶に入った手紙を見つけ、置き去りにしてきた人生へと引き戻されていく。"
   },
   "captions": {
-    "shelf": "大画面でのホームの棚：ナビゲーションは{layout}、幅は{width}、アクセントカラーは{accent}です。",
+    "shelf": "大画面でのホーム：ナビゲーションは{layout}、幅は{width}、アクセントカラーは{accent}です。",
     "title": "上の評価、ウォッチパーティー、コレクションの設定を反映した映画ページです。",
     "login": "サーバー名とお知らせが表示されるサインイン画面です。",
     "pause": {

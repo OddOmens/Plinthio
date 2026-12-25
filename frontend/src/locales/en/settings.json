@@ -8,17 +8,17 @@
     },
     "profile": { "label": "Profile", "desc": "Your picture and role" },
     "security": { "label": "Security", "desc": "Password, two-factor, devices" },
-    "appearance": { "label": "Appearance", "desc": "Colour, navigation, width, pause screen" },
-    "shelves": { "label": "Shelves", "desc": "Media types, start page, views" },
-    "hidden": { "label": "Hidden", "desc": "Libraries, series, authors and titles you've hidden" },
-    "recap": { "label": "Stats", "desc": "Your Recap and what you've played" },
-    "activity": { "label": "Activity", "desc": "Your stats and sign-ins" },
+    "devices": { "label": "Devices", "desc": "Where you're signed in, linking a TV" },
+    "appearance": { "label": "Appearance", "desc": "Light or dark, colours, navigation, text size, language" },
+    "shelves": { "label": "Home & browsing", "desc": "Media types, start page, home rows, ways to browse" },
+    "hidden": { "label": "Hidden", "desc": "Media folders, series, authors and titles you've hidden" },
+    "recap": { "label": "Stats", "desc": "Charts of what you've played, and your yearly Recap" },
+    "activity": { "label": "Sign-ins & history", "desc": "Your recent sign-ins and what you opened" },
     "apps": { "label": "Apps & API keys", "desc": "Mihon, KOReader, OPDS, scripts" },
     "sync": { "label": "Sync & history", "desc": "Kobo, Hardcover, Goodreads, yearly goal" }
   },
   "layout": {
     "backTo": "Back to {title}",
-    "backToShelves": "Back to shelves",
     "sections": "{title} sections"
   },
   "saveStatus": {
@@ -38,6 +38,14 @@
       "signInFailed": "{user} failed to sign in",
       "viewed": "{user} viewed {title}",
       "viewing": "{user} is viewing {title}"
+    },
+    "reasons": {
+      "wrongPassword": "Wrong password",
+      "unknownUser": "Unknown username",
+      "expired": "Account expired",
+      "homeOnly": "Home network only",
+      "needsTwoFactorAway": "Needs two-factor away from home",
+      "wrongCode": "Wrong two-factor code"
     }
   },
   "mediaTypes": {
@@ -106,20 +114,20 @@
     }
   },
   "shelves": {
-    "title": "Shelves",
-    "description": "What's on your shelves and where Plinthio opens. Saves as you go.",
+    "title": "Home & browsing",
+    "description": "What you see on Home and where Plinthio opens. Saves as you go.",
     "mediaTypes": {
       "title": "Media types",
-      "desc": "Which kinds of media appear on your shelves. Keep at least one."
+      "desc": "Which kinds of media you see on Home and in Browse. Keep at least one."
     },
     "startOn": {
       "title": "Start on",
-      "desc": "The shelf Plinthio opens to.",
+      "desc": "The page Plinthio opens to.",
       "all": "All media"
     },
     "homeRows": {
       "title": "Home rows",
-      "desc": "The rows above your shelf on Home. Switch off the ones you don't want and put the rest in your order.",
+      "desc": "The rows at the top of Home. Switch off the ones you don't want and put the rest in your order.",
       "moveUp": "Move {row} up",
       "moveDown": "Move {row} down",
       "rows": {
@@ -129,21 +137,21 @@
       }
     },
     "views": {
-      "title": "Shelf views",
-      "desc": "The views above your shelf. Each shows one card per series; Alphabetical is always there.",
+      "title": "Ways to browse",
+      "desc": "The grouping buttons on Home. Each shows one card per series; Alphabetical is always there.",
       "offByAdmin": "Turned off by your admin",
       "modes": {
         "alphabetical": { "label": "Alphabetical", "desc": "Always on. Every series and title A–Z." },
         "creator": { "label": "Creator", "desc": "Grouped by author, director or studio." },
         "diskFolders": { "label": "Disk folders", "desc": "The folders on the server." },
-        "customFolders": { "label": "Custom folders", "desc": "Your own in-app folders, with an Unorganized catch-all." }
+        "customFolders": { "label": "My libraries", "desc": "Your own libraries, with a catch-all for titles in none of them." }
       }
     }
   },
   "hidden": {
     "series": {
       "title": "Hidden series",
-      "desc": "Series you've hidden, in every library unless it says otherwise. New titles in them stay hidden.",
+      "desc": "Series you've hidden, in every media folder unless it says otherwise. New titles in them stay hidden.",
       "empty": "No hidden series. Hide one from its card or page."
     },
     "authors": {
@@ -156,17 +164,17 @@
       "other": "{count} titles"
     },
     "onlyIn": "Only in {library}",
-    "allLibraries": "All libraries",
+    "allLibraries": "All media folders",
     "title": "Hidden",
     "description": "What you'd rather not see. Only your account changes, and anything can come back any time.",
     "libraries": {
-      "title": "Libraries",
-      "desc": "Switch a library off and nothing from it shows up for you: not on your shelves, in search, or in your reading and sync apps.",
-      "none": "No libraries yet."
+      "title": "Media folders",
+      "desc": "Switch a media folder off and nothing from it shows up for you: not on Home, in search, or in your reading and sync apps.",
+      "none": "No media folders yet."
     },
     "kids": {
       "label": "Kids content",
-      "desc": "Kids libraries, and any title your admin added to Kids Mode."
+      "desc": "Kids media folders, and any title your admin added to Kids Mode."
     },
     "titles": {
       "title": "Hidden titles",
@@ -177,7 +185,7 @@
     "unhideFailed": "Could not unhide that title"
   },
   "activity": {
-    "title": "Activity",
+    "title": "Sign-ins & history",
     "description": "What you've read, watched and listened to, and your recent sign-ins.",
     "recent": "Recent activity",
     "tiles": {

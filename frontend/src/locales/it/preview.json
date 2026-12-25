@@ -1,7 +1,7 @@
 {
   "live": "Anteprima dal vivo",
   "views": {
-    "shelf": "Scaffale",
+    "shelf": "Home",
     "title": "Titolo",
     "login": "Accesso",
     "pause": "Pausa"
@@ -10,7 +10,7 @@
     "one": "{count}+ titoli",
     "other": "{count}+ titoli"
   },
-  "yourLibrary": "La tua libreria",
+  "yourLibrary": "I tuoi titoli",
   "continueWatching": "Continua a guardare",
   "runtime": "{hours} h {minutes} min",
   "yourRating": "Il tuo voto",
@@ -23,7 +23,7 @@
     "description": "La guardiana di un faro su un'isola remota trova un messaggio in bottiglia che la riporta alla vita che si era lasciata alle spalle."
   },
   "captions": {
-    "shelf": "Lo scaffale principale su uno schermo grande: layout {layout}, larghezza {width} e colore {accent}.",
+    "shelf": "La Home su uno schermo grande: layout {layout}, larghezza {width} e colore {accent}.",
     "title": "La pagina di un film con le impostazioni di voto, watch party e saga qui sopra.",
     "login": "La schermata di accesso, con il nome del server e il tuo avviso.",
     "pause": {

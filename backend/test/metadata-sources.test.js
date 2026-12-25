@@ -13,7 +13,7 @@ process.env.JWT_SECRET = 'test-secret';
 
 const { getDb } = await import('../src/config/database.js');
 const { searchMetadata, searchExternalMetadata, fetchResultDetails } = await import('../src/services/externalMetadata.js');
-const { matchItemMetadata } = await import('../src/routes/metadata.js');
+const { matchItemMetadata } = await import('../src/services/metadataMatch.js');
 
 const json = (body, status = 200) => ({ ok: status < 400, status, json: async () => body });
 let coverJpeg;

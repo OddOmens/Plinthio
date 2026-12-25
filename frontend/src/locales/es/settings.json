@@ -8,17 +8,17 @@
     },
     "profile": { "label": "Perfil", "desc": "Tu foto y tu rol" },
     "security": { "label": "Seguridad", "desc": "Contraseña, verificación en dos pasos, dispositivos" },
-    "appearance": { "label": "Apariencia", "desc": "Color, navegación, ancho, pantalla de pausa" },
-    "shelves": { "label": "Estanterías", "desc": "Tipos de medios, página de inicio, vistas" },
-    "hidden": { "label": "Ocultos", "desc": "Bibliotecas, series, autores y títulos que has ocultado" },
-    "recap": { "label": "Estadísticas", "desc": "Tu Resumen y lo que has reproducido" },
-    "activity": { "label": "Actividad", "desc": "Tus estadísticas e inicios de sesión" },
+    "devices": { "label": "Dispositivos", "desc": "Dónde has iniciado sesión, vincular una TV" },
+    "appearance": { "label": "Apariencia", "desc": "Claro u oscuro, colores, navegación, tamaño del texto, idioma" },
+    "shelves": { "label": "Inicio y exploración", "desc": "Tipos de medios, página inicial, filas, formas de explorar" },
+    "hidden": { "label": "Ocultos", "desc": "Carpetas multimedia, series, autores y títulos que has ocultado" },
+    "recap": { "label": "Estadísticas", "desc": "Gráficos de lo que has reproducido y tu Resumen del año" },
+    "activity": { "label": "Accesos e historial", "desc": "Tus inicios de sesión recientes y lo que has abierto" },
     "apps": { "label": "Apps y claves de API", "desc": "Mihon, KOReader, OPDS, scripts" },
     "sync": { "label": "Sincronización e historial", "desc": "Kobo, Hardcover, Goodreads, objetivo anual" }
   },
   "layout": {
     "backTo": "Volver a {title}",
-    "backToShelves": "Volver a las estanterías",
     "sections": "Secciones de {title}"
   },
   "saveStatus": {
@@ -38,6 +38,14 @@
       "signInFailed": "{user} no pudo iniciar sesión",
       "viewed": "{user} vio {title}",
       "viewing": "{user} está viendo {title}"
+    },
+    "reasons": {
+      "wrongPassword": "Contraseña incorrecta",
+      "unknownUser": "Usuario desconocido",
+      "expired": "Cuenta caducada",
+      "homeOnly": "Solo red de casa",
+      "needsTwoFactorAway": "Necesita dos pasos fuera de casa",
+      "wrongCode": "Código de dos pasos incorrecto"
     }
   },
   "mediaTypes": {
@@ -106,20 +114,20 @@
     }
   },
   "shelves": {
-    "title": "Estanterías",
-    "description": "Qué hay en tus estanterías y dónde se abre Plinthio. Se guarda sobre la marcha.",
+    "title": "Inicio y exploración",
+    "description": "Qué ves en Inicio y dónde se abre Plinthio. Se guarda sobre la marcha.",
     "mediaTypes": {
       "title": "Tipos de medios",
-      "desc": "Qué tipos de medios aparecen en tus estanterías. Deja al menos uno."
+      "desc": "Qué tipos de medios ves en Inicio y en Explorar. Deja al menos uno."
     },
     "startOn": {
       "title": "Empezar en",
-      "desc": "La estantería con la que se abre Plinthio.",
+      "desc": "La página con la que se abre Plinthio.",
       "all": "Todos los medios"
     },
     "homeRows": {
       "title": "Filas de Inicio",
-      "desc": "Las filas que hay sobre tu estantería en Inicio. Desactiva las que no quieras y pon el resto en tu orden.",
+      "desc": "Las filas de la parte superior de Inicio. Desactiva las que no quieras y pon el resto en tu orden.",
       "moveUp": "Subir {row}",
       "moveDown": "Bajar {row}",
       "rows": {
@@ -129,21 +137,21 @@
       }
     },
     "views": {
-      "title": "Vistas de estantería",
-      "desc": "Las vistas sobre tu estantería. Cada una muestra una tarjeta por serie; la alfabética siempre está.",
+      "title": "Formas de explorar",
+      "desc": "Los botones para agrupar en Inicio. Cada una muestra una tarjeta por serie; la alfabética siempre está.",
       "offByAdmin": "Desactivado por tu admin",
       "modes": {
         "alphabetical": { "label": "Alfabética", "desc": "Siempre activa. Todas las series y títulos de la A a la Z." },
         "creator": { "label": "Creador", "desc": "Agrupados por autor, director o estudio." },
         "diskFolders": { "label": "Carpetas del disco", "desc": "Las carpetas del servidor." },
-        "customFolders": { "label": "Carpetas personalizadas", "desc": "Tus propias carpetas en la app, con «Sin organizar» para el resto." }
+        "customFolders": { "label": "Mis bibliotecas", "desc": "Tus propias bibliotecas, y aparte lo que no está en ninguna." }
       }
     }
   },
   "hidden": {
     "series": {
       "title": "Series ocultas",
-      "desc": "Series que has ocultado, en todas las bibliotecas salvo que se indique otra cosa. Los títulos nuevos siguen ocultos.",
+      "desc": "Series que has ocultado, en todas las carpetas multimedia salvo que se indique otra cosa. Los títulos nuevos siguen ocultos.",
       "empty": "No hay series ocultas. Oculta una desde su tarjeta o su página."
     },
     "authors": {
@@ -156,17 +164,17 @@
       "other": "{count} títulos"
     },
     "onlyIn": "Solo en {library}",
-    "allLibraries": "Todas las bibliotecas",
+    "allLibraries": "Todas las carpetas multimedia",
     "title": "Ocultos",
     "description": "Lo que prefieres no ver. Solo cambia tu cuenta y puedes recuperar cualquier cosa cuando quieras.",
     "libraries": {
-      "title": "Bibliotecas",
-      "desc": "Desactiva una biblioteca y nada de ella volverá a aparecerte: ni en tus estanterías, ni en la búsqueda, ni en tus apps de lectura y sincronización.",
-      "none": "Aún no hay bibliotecas."
+      "title": "Carpetas multimedia",
+      "desc": "Desactiva una carpeta multimedia y nada de ella volverá a aparecerte: ni en Inicio, ni en la búsqueda, ni en tus apps de lectura y sincronización.",
+      "none": "Aún no hay carpetas multimedia."
     },
     "kids": {
       "label": "Contenido infantil",
-      "desc": "Las bibliotecas infantiles y cualquier título que tu administrador haya añadido al Modo Niños."
+      "desc": "Las carpetas multimedia infantiles y cualquier título que tu administrador haya añadido al Modo Niños."
     },
     "titles": {
       "title": "Títulos ocultos",
@@ -177,7 +185,7 @@
     "unhideFailed": "No se pudo volver a mostrar ese título"
   },
   "activity": {
-    "title": "Actividad",
+    "title": "Accesos e historial",
     "description": "Lo que has leído, visto y escuchado, y tus inicios de sesión recientes.",
     "recent": "Actividad reciente",
     "tiles": {

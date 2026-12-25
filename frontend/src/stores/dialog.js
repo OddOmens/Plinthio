@@ -3,6 +3,13 @@ import { ref } from 'vue';
 import { t } from '../i18n';
 
 // Default wording is looked up per open so it follows the current language.
+
+// Some callers say `variant` ('error' | 'success') where the dialog reads `type`.
+function typeOf(opts) {
+  const value = opts.type || opts.variant;
+  return value === 'error' ? 'danger' : value;
+}
+
 export const useDialogStore = defineStore('dialog', () => {
   const isOpen = ref(false);
   const title = ref('');
@@ -30,7 +37,7 @@ export const useDialogStore = defineStore('dialog', () => {
     settlePrevious();
     title.value = opts.title || t('dialog.notification');
     message.value = opts.message || '';
-    type.value = opts.type || 'info';
+    type.value = typeOf(opts) || 'info';
     confirmText.value = opts.confirmText || t('common.ok');
     cancelText.value = t('common.cancel');
     showCancel.value = false;
@@ -49,7 +56,7 @@ export const useDialogStore = defineStore('dialog', () => {
     settlePrevious();
     title.value = opts.title || t('dialog.areYouSure');
     message.value = opts.message || '';
-    type.value = opts.type || (opts.danger ? 'danger' : 'warning');
+    type.value = typeOf(opts) || (opts.danger ? 'danger' : 'warning');
     confirmText.value = opts.confirmText || t('common.confirm');
     cancelText.value = opts.cancelText || t('common.cancel');
     showCancel.value = true;

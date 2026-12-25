@@ -10,7 +10,9 @@
 // Finishing a title (not-finished → finished) adds a play_finishes row, so a rewatch counts
 // again. This module never imports config/database.js (that module imports this one).
 
-export const WATCH_TYPES = ['movie', 'show', 'anime'];
+import { VIDEO_MEDIA_TYPES } from '../config/mediaTypes.js';
+
+export const WATCH_TYPES = VIDEO_MEDIA_TYPES;
 // Music counts as listening; its plays come from routes/music.js, not user_progress.
 export const LISTEN_TYPES = ['audiobook', 'podcast', 'music'];
 export const READ_TYPES = ['book', 'manga'];

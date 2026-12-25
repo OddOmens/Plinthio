@@ -223,6 +223,8 @@ describe('matchItemMetadata granularity: episodes and manga volumes', () => {
         tmdb_id TEXT,
         credits_json TEXT,
         credits_checked_at DATETIME,
+        locked_fields TEXT,
+        metadata_updated_at TEXT,
         updated_at DATETIME
       );
     `);
@@ -235,7 +237,7 @@ describe('matchItemMetadata granularity: episodes and manga volumes', () => {
   });
 
   test('TV Show episode syncs episode title, overview, air_date without overwriting with series name', async () => {
-    const { matchItemMetadata } = await import('../src/routes/metadata.js');
+    const { matchItemMetadata } = await import('../src/services/metadataMatch.js');
     const epId = '1'.repeat(32);
     const item = {
       id: epId,
@@ -297,7 +299,7 @@ describe('matchItemMetadata granularity: episodes and manga volumes', () => {
   });
 
   test('Manga sync preserves volume title and volume number', async () => {
-    const { matchItemMetadata } = await import('../src/routes/metadata.js');
+    const { matchItemMetadata } = await import('../src/services/metadataMatch.js');
     const mangaId = '2'.repeat(32);
     const item = {
       id: mangaId,
@@ -349,7 +351,7 @@ describe('matchItemMetadata granularity: episodes and manga volumes', () => {
   });
 
   test('Movie replaces provisional frame cover with poster even when overwriteCover is false', async () => {
-    const { matchItemMetadata } = await import('../src/routes/metadata.js');
+    const { matchItemMetadata } = await import('../src/services/metadataMatch.js');
     const sharp = (await import('sharp')).default;
     const testJpg = await sharp({
       create: { width: 10, height: 10, channels: 3, background: { r: 0, g: 255, b: 0 } }

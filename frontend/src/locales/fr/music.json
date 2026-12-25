@@ -68,14 +68,14 @@
   "home": {
     "recentlyPlayed": "Écoutés récemment",
     "mostPlayed": "Vos plus écoutés",
-    "recentlyAdded": "Nouveautés de la bibliothèque",
+    "recentlyAdded": "Ajouts récents",
     "topArtists": "Vos artistes",
     "rediscover": "À redécouvrir",
     "rediscoverDesc": "Des morceaux que vous avez beaucoup écoutés, puis laissés de côté."
   },
   "empty": {
     "title": "Pas encore de musique",
-    "admin": "Ajoutez une bibliothèque de type Musique dans Administration → Bibliothèques, en la faisant pointer vers un dossier d'albums. Les tags sont lus dans les fichiers ; les pochettes viennent des fichiers ou d'un cover.jpg placé à côté.",
+    "admin": "Ajoutez un dossier de médias de type Musique dans Administration → Dossiers de médias, en le faisant pointer vers un dossier d'albums. Les tags sont lus dans les fichiers ; les pochettes viennent des fichiers ou d'un cover.jpg placé à côté.",
     "user": "Il n'y a pas encore de musique sur ce serveur, ou aucune n'est partagée avec vous."
   },
   "count": {

@@ -1,0 +1,60 @@
+{
+  "sections": {
+    "browse": "ブラウズ",
+    "libraries": "マイライブラリ"
+  },
+  "sidebarLabel": "メインナビゲーション",
+  "topbarLabel": "メディアの種類",
+  "menu": "メニュー",
+  "more": "その他",
+  "counting": "集計中",
+  "settings": {
+    "title": "サイドバーと上部バー",
+    "desc": "サイドバーに表示する項目と順番、上部バーに残すタブを選びます。",
+    "adminDesc": "全員が最初に使うナビゲーションです。オフにしない限り、各自が自分用に変更できます。",
+    "sectionsTitle": "サイドバーのセクション",
+    "sectionsDesc": "サイドバーとスマホのメニューにこの順で表示されます。",
+    "topbarTitle": "上部バーのタブ",
+    "topbarDesc": "収まらないタブは「その他」に入ります。",
+    "moveUp": "{section}を上へ",
+    "moveDown": "{section}を下へ",
+    "lockedTitle": "管理者が設定",
+    "locked": "このサーバーのナビゲーションは管理者が全員分を設定しています。",
+    "userCanChange": "各自が変更できる",
+    "userCanChangeDesc": "オフにすると全員がこのレイアウトになります。各自の設定は、再びオンにしたときのために保存されます。",
+    "reset": "既定に戻す",
+    "loadError": "ナビゲーションの設定を読み込めませんでした。",
+    "sectionDescs": {
+      "browse": "メディアの種類とライブTV",
+      "libraries": "自分で作ったライブラリと、それぞれのタイトル数"
+    }
+  },
+  "libraries": {
+    "new": "新しいライブラリ",
+    "all": "すべてのライブラリ",
+    "empty": "ライブラリはまだありません",
+    "emptyHint": "「一気見したい映画」や「デートの夜に観るドラマ」など、自分だけのライブラリを作りましょう。",
+    "actionsFor": "{name} のオプション",
+    "rename": "名前を変更",
+    "renameTitle": "ライブラリの名前を変更",
+    "showOnHome": "ホームに表示",
+    "removeFromHome": "ホームから外す",
+    "delete": "削除",
+    "deleteTitle": "{name} を削除しますか？",
+    "deleteMessage": "削除されるのはライブラリだけです。中のタイトルはサーバーに残り、ファイルは削除されません。",
+    "name": "名前",
+    "namePlaceholder": "一気見したい映画",
+    "smart": "スマートライブラリ",
+    "smartDesc": "設定したルールに合うタイトルで自動的にいっぱいになります。",
+    "smartNext": "次にルールを選びます。",
+    "next": "次へ",
+    "errors": {
+      "create": "ライブラリを作成できませんでした。",
+      "rename": "ライブラリの名前を変更できませんでした。",
+      "home": "ホームへの表示を切り替えられませんでした。",
+      "delete": "ライブラリを削除できませんでした。"
+    },
+    "holds": "このメディアの種類だけ",
+    "holdsAny": "指定なし"
+  }
+}

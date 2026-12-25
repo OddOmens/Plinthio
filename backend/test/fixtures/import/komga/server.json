@@ -1,0 +1,36 @@
+{
+  "_about": "What a Komga 1.30 server answers, shaped after its OpenAPI spec (UserDto, BookDto with MediaDto, BookMetadataDto and ReadProgressDto, ReadListDto, CollectionDto). Made-up library, no one's real data.",
+  "user": { "id": "0U1", "email": "reader@example.org", "roles": ["USER", "PAGE_STREAMING", "FILE_DOWNLOAD"], "sharedAllLibraries": true, "sharedLibrariesIds": [], "labelsAllow": [], "labelsExclude": [] },
+  "books": [
+    { "id": "B1", "seriesId": "S-FRIEREN", "seriesTitle": "Frieren", "libraryId": "L1", "name": "Frieren v01", "url": "/data/manga/Frieren/Frieren v01.cbz", "number": 1, "oneshot": false, "deleted": false, "fileHash": "",
+      "media": { "status": "READY", "mediaType": "application/zip", "pagesCount": 180, "mediaProfile": "DIVINA", "epubDivinaCompatible": false, "epubIsKepub": false, "comment": "" },
+      "metadata": { "title": "Vol. 1", "number": "1", "numberSort": 1, "isbn": "", "authors": [{ "name": "Kanehito Yamada", "role": "writer" }, { "name": "Tsukasa Abe", "role": "penciller" }] },
+      "readProgress": { "page": 180, "completed": true, "readDate": "2026-02-01T10:00:00Z", "created": "2026-01-30T09:00:00Z", "lastModified": "2026-02-01T10:00:00Z", "deviceId": "", "deviceName": "" } },
+    { "id": "B2", "seriesId": "S-FRIEREN", "seriesTitle": "Frieren", "libraryId": "L1", "name": "Frieren v02", "url": "/data/manga/Frieren/Frieren v02.cbz", "number": 2, "oneshot": false, "deleted": false, "fileHash": "",
+      "media": { "status": "READY", "mediaType": "application/zip", "pagesCount": 180, "mediaProfile": "DIVINA", "epubDivinaCompatible": false, "epubIsKepub": false, "comment": "" },
+      "metadata": { "title": "Vol. 2", "number": "2", "numberSort": 2, "isbn": "", "authors": [{ "name": "Kanehito Yamada", "role": "writer" }] },
+      "readProgress": { "page": 45, "completed": false, "readDate": "2026-02-03T21:30:00Z", "created": "2026-02-03T21:00:00Z", "lastModified": "2026-02-03T21:30:00Z", "deviceId": "", "deviceName": "" } },
+    { "id": "B3", "seriesId": "S-FRIEREN", "seriesTitle": "Frieren", "libraryId": "L1", "name": "Frieren v03", "url": "/data/manga/Frieren/Frieren v03.cbz", "number": 3, "oneshot": false, "deleted": false, "fileHash": "",
+      "media": { "status": "READY", "mediaType": "application/zip", "pagesCount": 180, "mediaProfile": "DIVINA", "epubDivinaCompatible": false, "epubIsKepub": false, "comment": "" },
+      "metadata": { "title": "Vol. 3", "number": "3", "numberSort": 3, "isbn": "", "authors": [{ "name": "Kanehito Yamada", "role": "writer" }] },
+      "readProgress": null },
+    { "id": "B4", "seriesId": "S-PRIDE", "seriesTitle": "Pride and Prejudice", "libraryId": "L2", "name": "Pride and Prejudice", "url": "/data/books/Jane Austen/Pride and Prejudice.epub", "number": 1, "oneshot": true, "deleted": false, "fileHash": "",
+      "media": { "status": "READY", "mediaType": "application/epub+zip", "pagesCount": 400, "mediaProfile": "EPUB", "epubDivinaCompatible": false, "epubIsKepub": false, "comment": "" },
+      "metadata": { "title": "Pride and Prejudice", "number": "1", "numberSort": 1, "isbn": "9780141439518", "authors": [{ "name": "Jane Austen", "role": "writer" }] },
+      "readProgress": { "page": 100, "completed": false, "readDate": "2026-11-22T07:45:00Z", "created": "2026-11-01T07:00:00Z", "lastModified": "2026-11-22T07:45:00Z", "deviceId": "", "deviceName": "" } },
+    { "id": "B5", "seriesId": "S-AKIRA", "seriesTitle": "Akira", "libraryId": "L1", "name": "Akira v01", "url": "/data/manga/Akira/Akira v01.cbz", "number": 1, "oneshot": false, "deleted": false, "fileHash": "",
+      "media": { "status": "READY", "mediaType": "application/zip", "pagesCount": 360, "mediaProfile": "DIVINA", "epubDivinaCompatible": false, "epubIsKepub": false, "comment": "" },
+      "metadata": { "title": "Akira, Vol. 1", "number": "1", "numberSort": 1, "isbn": "", "authors": [{ "name": "Katsuhiro Otomo", "role": "writer" }] },
+      "readProgress": null },
+    { "id": "B6", "seriesId": "S-AKIRA", "seriesTitle": "Akira", "libraryId": "L1", "name": "Akira v02", "url": "/data/manga/Akira/Akira v02.cbz", "number": 2, "oneshot": false, "deleted": false, "fileHash": "",
+      "media": { "status": "READY", "mediaType": "application/zip", "pagesCount": 360, "mediaProfile": "DIVINA", "epubDivinaCompatible": false, "epubIsKepub": false, "comment": "" },
+      "metadata": { "title": "Akira, Vol. 2", "number": "2", "numberSort": 2, "isbn": "", "authors": [{ "name": "Katsuhiro Otomo", "role": "writer" }] },
+      "readProgress": null }
+  ],
+  "readLists": [
+    { "id": "R1", "name": "Next up", "summary": "", "ordered": true, "filtered": false, "bookIds": ["B2", "B3"], "createdDate": "2026-02-04T08:00:00Z", "lastModifiedDate": "2026-02-04T08:00:00Z" }
+  ],
+  "collections": [
+    { "id": "C1", "name": "Classics", "ordered": false, "filtered": false, "seriesIds": ["S-AKIRA"], "createdDate": "2026-01-10T08:00:00Z", "lastModifiedDate": "2026-01-10T08:00:00Z" }
+  ]
+}

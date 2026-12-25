@@ -20,8 +20,9 @@
             <template #title><span class="italic">{{ entry.item_title || $t('settings.activityList.deletedItem') }}</span></template>
           </I18nT>
         </p>
-        <p class="text-[12px] text-muted-foreground">
+        <p class="text-[12px] text-muted-foreground [overflow-wrap:anywhere]">
           {{ formatDateTime(entry.timestamp) }}
+          <span v-if="entry.type === 'login' && !entry.success && signInReasonLabel(entry.reason)"> · {{ signInReasonLabel(entry.reason) }}</span>
           <span v-if="showUser && entry.type === 'login' && entry.ip_address"> · {{ entry.ip_address }}</span>
           <span v-if="entry.type === 'view' && entry.duration_seconds"> · {{ formatDurationShort(entry.duration_seconds) }}</span>
         </p>
@@ -32,7 +33,7 @@
 
 <script setup>
 import { LogIn } from '@lucide/vue';
-import { mediaTypeIcon, formatDateTime, formatDurationShort } from '../../utils/settingsFormat';
+import { mediaTypeIcon, formatDateTime, formatDurationShort, signInReasonLabel } from '../../utils/settingsFormat';
 
 defineProps({
   entries: { type: Array, default: () => [] },

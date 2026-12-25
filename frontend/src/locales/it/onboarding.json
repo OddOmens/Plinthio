@@ -10,13 +10,13 @@
   "accent": {
     "title": "Scegli un colore",
     "text": "Lo usano pulsanti, evidenziazioni e barre di avanzamento.",
-    "admin": "Come amministratore, lo imposti per tutto il server. Ognuno può scegliere il proprio nelle Impostazioni, se lo consenti (Amministrazione → Riproduzione).",
+    "admin": "Come amministratore, lo imposti per tutto il server. Ognuno può scegliere il proprio nelle Impostazioni, se lo consenti (Amministrazione → Aspetto).",
     "personal": "Vale solo per te; puoi cambiarlo quando vuoi nelle Impostazioni."
   },
   "interests": {
     "title": "Cosa ti interessa?",
-    "text": "Mostreremo questi sul tuo scaffale e nasconderemo il resto. Scegline quanti vuoi.",
-    "pickOne": "Scegline almeno uno, così lo scaffale non resta vuoto.",
+    "text": "Mostreremo questi nella Home e nasconderemo il resto. Scegline quanti vuoi.",
+    "pickOne": "Scegline almeno uno, così la Home non resta vuota.",
     "types": {
       "manga": {
         "label": "Manga",
@@ -44,14 +44,23 @@
       }
     }
   },
+  "import": {
+    "title": "Porta la tua cronologia",
+    "text": "Facoltativo. Arrivi da un'altra app? Importa ciò che hai letto, ascoltato e guardato, con valutazioni e avanzamento. Puoi farlo anche più tardi in Impostazioni → Sync e cronologia."
+  },
   "security": {
     "title": "Proteggi il tuo account",
     "text": "Facoltativo. La verifica in due passaggi chiede un codice dal telefono quando accedi, così la sola password non basta. Puoi attivarla ora o più tardi in Impostazioni → Sicurezza."
   },
+  "awayTwoFactor": {
+    "title": "Verifica in due passaggi fuori casa",
+    "text": "Questo server chiede la verifica in due passaggi quando accedi fuori casa, con i dati mobili o un'altra rete. Il tuo account non ce l'ha ancora, quindi finché non la configuri le app e il web ti faranno accedere solo da casa.",
+    "later": "Puoi farlo anche più tardi in Impostazioni → Sicurezza, ma solo da casa."
+  },
   "done": {
     "title": "È tutto pronto",
-    "everything": "Il tuo scaffale mostra tutto. Buon divertimento.",
-    "tuned": "Il tuo scaffale è impostato su {list}. Puoi aggiungerne altri quando vuoi dalle Impostazioni."
+    "everything": "La Home mostra tutto. Buon divertimento.",
+    "tuned": "La Home è impostata su {list}. Puoi aggiungerne altri quando vuoi dalle Impostazioni."
   },
   "nav": {
     "startBrowsing": "Inizia a esplorare",

@@ -26,7 +26,6 @@
         <span>{{ error }}</span>
       </div>
 
-      <!-- STEP 1: Appearance & Branding -->
       <section v-if="!finished && step === 1" class="flex flex-col gap-7">
         <StepHeading :title="$t('setup.appearance.title')" :text="$t('setup.appearance.text')" />
 
@@ -49,10 +48,16 @@
               :key="opt.id"
               type="button"
               @click="setTheme(opt.id)"
+              :aria-pressed="form.theme === opt.id"
               :class="form.theme === opt.id ? 'border-primary ring-4 ring-primary/15 bg-muted/40' : 'border-border hover:bg-muted/20'"
               class="flex items-center gap-3 p-4 rounded-2xl border-2 text-left transition"
             >
-              <div :class="opt.swatch" class="w-10 h-10 rounded-xl border flex items-center justify-center">
+              <!-- Drawn from the theme's own colours, so it matches this device's colour theme. -->
+              <div
+                :data-surface="themeStore.surface"
+                :class="{ dark: opt.id === 'dark' }"
+                class="w-10 h-10 rounded-xl border border-border bg-background text-muted-foreground flex items-center justify-center"
+              >
                 <component :is="opt.icon" class="w-5 h-5" />
               </div>
               <div>
@@ -65,23 +70,23 @@
 
         <div>
           <p class="text-sm font-medium mb-2">{{ $t('setup.appearance.accent') }}</p>
-          <div class="grid grid-cols-4 sm:grid-cols-8 gap-2.5">
+          <!-- Tiles as wide as the longest colour name needs (Polish and Dutch run long). -->
+          <div class="grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-2.5">
             <button
               v-for="acc in ACCENT_OPTIONS"
               :key="acc.id"
               type="button"
               @click="setAccent(acc.id)"
               :class="form.accentTheme === acc.id ? 'border-foreground ring-4 ring-foreground/10' : 'border-border hover:border-muted-foreground/50'"
-              class="flex flex-col items-center p-3 rounded-2xl border-2 transition gap-2"
+              class="min-w-0 flex flex-col items-center px-2 py-3 rounded-2xl border-2 transition gap-2"
             >
               <span :class="acc.swatch" class="w-7 h-7 rounded-full border border-black/10"></span>
-              <span class="text-xs font-medium capitalize">{{ acc.label }}</span>
+              <span class="text-xs font-medium capitalize whitespace-nowrap">{{ acc.label }}</span>
             </button>
           </div>
         </div>
       </section>
 
-      <!-- STEP 2: Administrator Account -->
       <section v-if="!finished && step === 2" class="flex flex-col gap-6 max-w-lg">
         <StepHeading :title="$t('setup.admin.title')" :text="$t('setup.admin.text')" />
 
@@ -136,7 +141,6 @@
         </div>
       </section>
 
-      <!-- STEP 3: Media Type Selection -->
       <section v-if="!finished && step === 3" class="flex flex-col gap-6">
         <StepHeading :title="$t('setup.media.title')" :text="$t('setup.media.text')" />
 
@@ -165,7 +169,6 @@
         </div>
       </section>
 
-      <!-- STEP 4: Initial Libraries (Optional) -->
       <section v-if="!finished && step === 4" class="flex flex-col gap-6">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <StepHeading :title="$t('setup.libraries.title')" :text="$t('setup.libraries.text')" />
@@ -182,8 +185,8 @@
         <div v-if="form.libraries.length === 0" class="border-2 border-dashed border-border rounded-2xl p-8 text-center text-muted-foreground">
           <Folder class="w-9 h-9 mx-auto mb-2 opacity-40" />
           <p class="text-sm font-medium">{{ $t('setup.libraries.empty') }}</p>
-          <I18nT keypath="setup.libraries.dockerHint" tag="p" class="text-xs mt-1">
-            <template #path><code class="font-mono">/media</code></template>
+          <I18nT :keypath="serverPaths.install === 'app' ? 'setup.libraries.appHint' : 'setup.libraries.dockerHint'" tag="p" class="text-xs mt-1">
+            <template #path><code class="font-mono">{{ serverPaths.install === 'app' ? serverPaths.example : '/media' }}</code></template>
           </I18nT>
           <button type="button" @click="addLibraryRow" class="mt-3 text-sm text-primary hover:underline font-medium">
             {{ $t('setup.libraries.addNow') }}
@@ -213,13 +216,12 @@
             </div>
             <div>
               <label class="block text-xs font-medium mb-1">{{ $t('setup.libraries.path') }}</label>
-              <input v-model="lib.path" type="text" placeholder="/media/yourname/Database1/Books" class="w-full h-10 bg-background border border-border rounded-lg px-3 text-sm font-mono focus:outline-none focus:ring-1 focus:ring-ring" />
+              <input v-model="lib.path" type="text" :placeholder="serverPaths.install === 'app' ? serverPaths.example : '/media/Books'" class="w-full h-10 bg-background border border-border rounded-lg px-3 text-sm font-mono focus:outline-none focus:ring-1 focus:ring-ring" />
             </div>
           </div>
         </div>
       </section>
 
-      <!-- STEP 5: Household members -->
       <section v-if="!finished && step === 5" class="flex flex-col gap-6">
         <StepHeading :title="$t('setup.household.title')" :text="$t('setup.household.text')" />
 
@@ -269,7 +271,6 @@
         </label>
       </section>
 
-      <!-- STEP 6: Access — home only, Tailscale, or the internet -->
       <section v-if="!finished && step === 6" class="flex flex-col gap-6">
         <StepHeading :title="$t('setup.access.title')" :text="$t('setup.access.text')" />
 
@@ -343,7 +344,6 @@
         </label>
       </section>
 
-      <!-- STEP 7: Review & Ready -->
       <section v-if="!finished && step === 7" class="flex flex-col gap-6">
         <StepHeading :title="$t('setup.review.title')" :text="$t('setup.review.text')" />
 
@@ -382,28 +382,29 @@
 
     <!-- Footer: always in reach -->
     <footer class="sticky bottom-0 z-10 border-t border-border bg-background/90 backdrop-blur-md safe-bottom">
-      <div class="max-w-3xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between gap-3">
+      <!-- Wraps on a phone rather than running off the screen: the last step's button is long. -->
+      <div class="max-w-3xl mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <template v-if="!finished">
           <!-- Language sits here, after the steps, until the account exists to save it to -->
-          <div class="flex items-center gap-4">
-            <button v-if="step > 1" type="button" @click="prevStep" class="h-11 px-5 rounded-xl border border-border text-sm font-medium hover:bg-muted/40 transition">
+          <div class="flex items-center gap-3 sm:gap-4">
+            <button v-if="step > 1" type="button" @click="prevStep" class="h-11 px-4 sm:px-5 rounded-xl border border-border text-sm font-medium whitespace-nowrap hover:bg-muted/40 transition">
               {{ $t('common.back') }}
             </button>
             <LanguagePicker />
           </div>
 
-          <button v-if="step < stepTitles.length" type="button" @click="nextStep" class="h-11 px-6 rounded-xl bg-primary hover:bg-primary/90 active:scale-[0.99] text-primary-foreground text-sm font-semibold shadow-md shadow-primary/20 transition flex items-center gap-2">
+          <button v-if="step < stepTitles.length" type="button" @click="nextStep" class="ml-auto h-11 px-5 sm:px-6 whitespace-nowrap rounded-xl bg-primary hover:bg-primary/90 active:scale-[0.99] text-primary-foreground text-sm font-semibold shadow-md shadow-primary/20 transition flex items-center gap-2">
             <span>{{ $t('common.continue') }}</span>
             <ArrowRight class="w-4 h-4" />
           </button>
-          <button v-else type="button" :disabled="loading" @click="completeSetup" class="h-11 px-6 rounded-xl bg-primary hover:bg-primary/90 active:scale-[0.99] text-primary-foreground text-sm font-semibold shadow-md shadow-primary/20 transition flex items-center gap-2 disabled:opacity-50">
+          <button v-else type="button" :disabled="loading" @click="completeSetup" class="ml-auto h-11 px-5 sm:px-6 whitespace-nowrap rounded-xl bg-primary hover:bg-primary/90 active:scale-[0.99] text-primary-foreground text-sm font-semibold shadow-md shadow-primary/20 transition flex items-center gap-2 disabled:opacity-50">
             <Loader2 v-if="loading" class="w-4 h-4 animate-spin" />
             <span>{{ $t('setup.nav.complete') }}</span>
           </button>
         </template>
         <template v-else>
           <div></div>
-          <button type="button" @click="router.push('/')" class="h-11 px-6 rounded-xl text-sm font-semibold transition flex items-center gap-2" :class="twoFactorDone ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'border border-border hover:bg-muted/40'">
+          <button type="button" @click="router.push('/')" class="ml-auto h-11 px-5 sm:px-6 whitespace-nowrap rounded-xl text-sm font-semibold transition flex items-center gap-2" :class="twoFactorDone ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'border border-border hover:bg-muted/40'">
             {{ twoFactorDone ? $t('setup.nav.goToPlinthio') : $t('setup.nav.notNow') }}
             <ArrowRight class="w-4 h-4" />
           </button>
@@ -419,7 +420,7 @@ import AppLogo from '../components/AppLogo.vue';
 import LanguagePicker from '../components/LanguagePicker.vue';
 import TwoFactorSetup from '../components/TwoFactorSetup.vue';
 import TailscaleGuide from '../components/TailscaleGuide.vue';
-import { ref, reactive, computed, h } from 'vue';
+import { ref, reactive, computed, h, onBeforeUnmount } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '../stores/auth';
 import { ALL_MEDIA_TYPES } from '../constants/media';
@@ -436,6 +437,17 @@ const router = useRouter();
 const authStore = useAuthStore();
 const themeStore = useThemeStore();
 const customizationStore = useCustomizationStore();
+
+// How the server was installed and where its media folder is: the Mac and Windows server app
+// takes any folder on the computer, Docker sees media under /media.
+const serverPaths = reactive({ install: 'docker', example: '' });
+api.get('/auth/setup/browse').then((res) => {
+  if (res.data?.install !== 'app') return;
+  const sep = res.data.separator || '/';
+  const root = String(res.data.mediaRoot || '');
+  serverPaths.install = 'app';
+  serverPaths.example = `${root.endsWith(sep) ? root.slice(0, -sep.length) : root}${sep}Books`;
+}).catch(() => { /* the Docker wording stays */ });
 
 const step = ref(1);
 const loading = ref(false);
@@ -470,8 +482,8 @@ const stepTitles = computed(() => STEP_KEYS.map((key) => t(`setup.steps.${key}`)
 
 // Labels are looked up as they're drawn, so switching language mid-wizard redraws them.
 const themeOptions = computed(() => [
-  { id: 'dark', icon: Moon, swatch: 'bg-zinc-900 text-zinc-100 border-zinc-700' },
-  { id: 'light', icon: Sun, swatch: 'bg-zinc-100 text-zinc-900 border-zinc-300' }
+  { id: 'dark', icon: Moon },
+  { id: 'light', icon: Sun }
 ].map((opt) => ({ ...opt, label: t(`setup.themes.${opt.id}.label`), hint: t(`setup.themes.${opt.id}.hint`) })));
 
 const allMedia = computed(() => [
@@ -495,7 +507,7 @@ const accessOptions = computed(() => [
 
 const form = reactive({
   serverName: 'Plinthio',
-  theme: 'dark',
+  theme: themeStore.isDark ? 'dark' : 'light',
   accentTheme: 'zinc',
   username: 'admin',
   password: '',
@@ -555,15 +567,18 @@ async function saveLanguage() {
   }
 }
 
+// Light and dark are this device's (stores/theme.js), so they apply as they're picked.
 function setTheme(theme) {
   form.theme = theme;
-  if ((theme === 'dark') !== themeStore.isDark) themeStore.toggleTheme();
+  if ((theme === 'dark') !== themeStore.isDark) themeStore.setMode(theme);
 }
 
+// Shown across the wizard straight away; saved as the server's accent at the end.
 function setAccent(accent) {
   form.accentTheme = accent;
-  document.documentElement.setAttribute('data-accent', accent);
+  customizationStore.accentPreview = accent;
 }
+onBeforeUnmount(() => { customizationStore.accentPreview = null; });
 
 function addLibraryRow() {
   form.libraries.push({ name: '', path: '', type: 'audiobooks' });

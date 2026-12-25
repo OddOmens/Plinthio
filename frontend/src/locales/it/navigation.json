@@ -1,0 +1,60 @@
+{
+  "sections": {
+    "browse": "Sfoglia",
+    "libraries": "Le mie librerie"
+  },
+  "sidebarLabel": "Navigazione principale",
+  "topbarLabel": "Tipi di contenuto",
+  "menu": "Menu",
+  "more": "Altro",
+  "counting": "Conteggio in corso",
+  "settings": {
+    "title": "Barra laterale e barra in alto",
+    "desc": "Scegli cosa mostra la barra laterale e in che ordine, e quali schede tiene la barra in alto.",
+    "adminDesc": "La navigazione con cui partono tutti. Ognuno può impostare la propria, a meno che tu non lo disattivi.",
+    "sectionsTitle": "Sezioni della barra laterale",
+    "sectionsDesc": "Mostrate in quest'ordine nella barra laterale e nel menu del telefono.",
+    "topbarTitle": "Schede della barra in alto",
+    "topbarDesc": "Le schede che non entrano finiscono in Altro.",
+    "moveUp": "Sposta su {section}",
+    "moveDown": "Sposta giù {section}",
+    "lockedTitle": "Scelto dall’amministratore",
+    "locked": "Il tuo amministratore ha scelto la navigazione per tutti su questo server.",
+    "userCanChange": "Ognuno può modificarla",
+    "userCanChangeDesc": "Se disattivato, tutti vedono questa disposizione. Le scelte di ognuno restano salvate per quando verrà riattivato.",
+    "reset": "Usa quella predefinita",
+    "loadError": "Impossibile caricare le impostazioni di navigazione.",
+    "sectionDescs": {
+      "browse": "Tipi di contenuto e TV in diretta",
+      "libraries": "Le librerie che crei tu, con quanti titoli contiene ciascuna"
+    }
+  },
+  "libraries": {
+    "new": "Nuova libreria",
+    "all": "Tutte le librerie",
+    "empty": "Nessuna libreria per ora",
+    "emptyHint": "Creane di tue, come «Film da maratona» o «Serie per la serata di coppia».",
+    "actionsFor": "Opzioni per {name}",
+    "rename": "Rinomina",
+    "renameTitle": "Rinomina libreria",
+    "showOnHome": "Mostra nella Home",
+    "removeFromHome": "Togli dalla Home",
+    "delete": "Elimina",
+    "deleteTitle": "Eliminare {name}?",
+    "deleteMessage": "Sparisce solo la libreria. I titoli restano sul server e nessun file viene eliminato.",
+    "name": "Nome",
+    "namePlaceholder": "Film da maratona",
+    "smart": "Libreria intelligente",
+    "smartDesc": "Si riempie da sola con i titoli che rispettano le regole che scegli.",
+    "smartNext": "Poi sceglierai le regole.",
+    "next": "Avanti",
+    "errors": {
+      "create": "Impossibile creare la libreria.",
+      "rename": "Impossibile rinominare la libreria.",
+      "home": "Impossibile cambiare se compare nella Home.",
+      "delete": "Impossibile eliminare la libreria."
+    },
+    "holds": "Solo questo tipo di contenuto",
+    "holdsAny": "Qualsiasi"
+  }
+}

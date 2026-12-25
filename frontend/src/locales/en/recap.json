@@ -88,15 +88,6 @@
     "tableCaptionDays": "Hours by day"
   },
   "top": {
-    "title": "Top picks",
-    "shows": "Shows",
-    "movies": "Movies",
-    "audiobooks": "Audiobooks",
-    "books": "Books",
-    "manga": "Manga & comics",
-    "authors": "Authors",
-    "genres": "Genres",
-    "titles": "Most played",
     "finishedTimes": "finished {count}×"
   },
   "estimated": "Part of this ({percent}) is estimated from before play history was kept, so it's approximate.",
@@ -108,7 +99,6 @@
     "openRecap": "Open your Recap",
     "share": "Compare with others",
     "shareDesc": "Show your totals (hours and pages, never titles) to others on this server who also turned this on, and see theirs.",
-    "compareTitle": "Compared with others",
     "compareDesc": "Only people who turned on “Compare with others” are listed.",
     "server": "The whole server",
     "serverDesc": "Everyone on this server together, you included. No names."
@@ -193,7 +183,6 @@
       "kicker": "Everyone on {server}",
       "headline": "Together: {time}",
       "people": "{count} people played something",
-      "share": "You were {percent} of it",
       "compare": "Among those who compare",
       "you": "was you"
     },
@@ -231,7 +220,7 @@
     "titles": "Titles",
     "people": "People",
     "lastPlayed": "Last played",
-    "notInLibrary": "No longer in the library",
+    "notInLibrary": "No longer on the server",
     "empty": "Nothing matches in this period.",
     "showing": "{from}–{to} of {total}"
   },

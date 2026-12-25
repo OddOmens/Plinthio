@@ -1,0 +1,50 @@
+{
+  "emby": {
+    "name": "Emby",
+    "desc": "已看过的电影和剧集，包括日期、续播位置、评分和收藏",
+    "intro": "输入你的 Emby 服务器地址，然后登录：",
+    "steps": {
+      "1": "使用你打开 Emby 时的地址，例如 http://192.168.1.10:8096。",
+      "2": "用你自己的 Emby 用户名和密码登录。只会读取你自己的记录。",
+      "3": "管理员也可以改用 API 密钥（Settings → Advanced → API Keys），并填写要导入其记录的用户名。"
+    },
+    "hint": "电影和剧集按 TMDB、IMDb 或 TVDB ID 匹配，因此两台服务器都应已获取元数据。",
+    "keyLabel": "API 密钥",
+    "urlPlaceholder": "http://192.168.1.10:8096",
+    "warnings": {
+      "unnumbered": "{file}：部分剧集没有季号或集号，已跳过。"
+    }
+  },
+  "jellyfin": {
+    "name": "Jellyfin",
+    "desc": "已看过的电影和剧集，包括日期、续播位置、评分和收藏",
+    "intro": "输入你的 Jellyfin 服务器地址，然后登录：",
+    "steps": {
+      "1": "使用你打开 Jellyfin 时的地址，例如 http://192.168.1.10:8096。",
+      "2": "用你自己的 Jellyfin 用户名和密码登录。只会读取你自己的记录。",
+      "3": "管理员也可以改用 API 密钥（Dashboard → API Keys），并填写要导入其记录的用户名。"
+    },
+    "hint": "电影和剧集按 TMDB、IMDb 或 TVDB ID 匹配，因此两台服务器都应已获取元数据。",
+    "keyLabel": "API 密钥",
+    "urlPlaceholder": "http://192.168.1.10:8096",
+    "warnings": {
+      "unnumbered": "{file}：部分剧集没有季号或集号，已跳过。"
+    }
+  },
+  "plex": {
+    "name": "Plex",
+    "desc": "已看过的电影和剧集，包括日期、续播位置和评分",
+    "intro": "输入你的 Plex Media Server 地址和 X-Plex-Token：",
+    "steps": {
+      "1": "使用服务器本身的地址，例如 http://192.168.1.10:32400。",
+      "2": "要找到令牌，请在 Plex Web 中打开任意一部电影，选择 ⋯ → Get Info → View XML，然后复制地址栏中 X-Plex-Token= 后面的内容。",
+      "3": "每个令牌属于一个账户：Plex Home 中的每个人都用自己的令牌导入。"
+    },
+    "hint": "只保存在 plex.tv 上的观看记录和 Plex 片单不在你的服务器上，无法读取。",
+    "keyLabel": "X-Plex-Token",
+    "urlPlaceholder": "http://192.168.1.10:32400",
+    "warnings": {
+      "unnumbered": "{file}：部分剧集没有季号或集号，已跳过。"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "label": "Find a setting",
+  "clear": "Clear search",
+  "shortcut": "Press / to search",
+  "results": {
+    "one": "{count} match",
+    "other": "{count} matches"
+  },
+  "empty": "Nothing matches “{query}”.",
+  "emptyHint": "Try another word, like password, dark, subtitles or backup.",
+  "elsewhere": {
+    "admin": "Admin",
+    "settings": "Your settings"
+  },
+  "cards": {
+    "surface": "Surface colours",
+    "cardStyle": "Card style",
+    "navigation": "Sidebar and top bar",
+    "totals": "Your totals",
+    "version": "Version and updates",
+    "libraryFolders": "Media folders",
+    "metadataEditor": "Edit and match titles",
+    "accounts": "Accounts and roles"
+  },
+  "words": {
+    "library": "library, libraries, my libraries",
+    "importApps": "import, move, migrate, highlights, notes, collections, watched, watchlist, history"
+  }
+}

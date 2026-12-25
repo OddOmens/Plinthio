@@ -3,15 +3,20 @@
 The Admin panel is for admins only. Editors do their work from title pages and the requests
 queue; see [Accounts and access](accounts-and-access.md#roles).
 
-Its sections are grouped in a sidebar (on a phone, a list you tap into):
+It opens inside the app's own navigation, like every other page. Its sections are grouped in
+a list down the side (on a phone, a list you tap into):
 
 | Group | Sections |
 | --- | --- |
 | Server | Overview |
-| Library | Libraries, Health, Metadata, Kids Mode |
-| People | Users, Activity |
+| Media | Media folders, Health, Metadata, Kids Mode |
+| People | Users, Activity, Stats |
 | Settings | Appearance, Features, Playback, Live TV, Network, Backups |
 | System | Logs |
+
+**Find a setting**, above the list, searches every section and setting here and in your own
+Settings, in your language and in English, and jumps to the one you pick. Press `/` to start
+typing. Each setting also has its own link: `/admin?tab=appearance#admin-appearance-css`.
 
 Most settings save as you change them, with "Saved" shown beside them. Backups and custom CSS
 have a Save button. Older links (`/admin?tab=settings`, `?tab=stats`) still open the right place.
@@ -21,23 +26,27 @@ have a Save button. Older links (`/admin?tab=settings`, `?tab=stats`) still open
 The version you're running and whether a newer one is out (**Check now**), then totals: files,
 disk footprint, audio hours and accounts, and a breakdown by media type.
 
-## Libraries
+## Media folders
 
-- **Add library:** browse the folders the container can see (under `/media` in Docker), pick
+The folders Plinthio reads your media from. These are the admin's; they're not the
+**Libraries** people make for themselves, like "Movies to binge" (see
+[Together](together.md)).
+
+- **Add media folder:** browse the folders the container can see (under `/media` in Docker), pick
   one and say what's in it. The first scan starts straight away.
 - **Scan:** a full scan. Titles appear as they're found.
-- **Delete:** removes the library and its titles from Plinthio. Files on disk are untouched.
+- **Delete:** removes the media folder and its titles from Plinthio. Files on disk are untouched.
 - **Automatic scanning:** re-scan on a schedule (15 minutes to a day) and watch folders for
   new files.
 
-See [Libraries](libraries.md) for types, folder layouts and what a scan does.
+See [Media folders](libraries.md) for types, folder layouts and what a scan does.
 
 ## Health
 
-Checks for what needs attention: unreachable libraries, missing files (keep them as history
+Checks for what needs attention: unreachable media folders, missing files (keep them as history
 or remove them for good), titles offloaded to free space, likely duplicates, clashing volume numbers, titles with no cover, description,
 author or age rating (unless their missing metadata is ignored, see Metadata), and recent video conversion failures. See
-[Libraries → Library Health](libraries.md#library-health).
+[Media folders → Health checks](libraries.md#health-checks).
 
 ## Metadata
 
@@ -54,7 +63,7 @@ filters, for fixing metadata in bulk:
   edit are left alone.
 - **Ignore missing info:** stop flagging the selected titles' missing poster and details,
   for home videos and anything else with nothing to find online. **Ignored** lists them, to
-  flag them again. **Home videos** above the table does the same for whole libraries,
+  flag them again. **Home videos** above the table does the same for whole media folders,
   including titles added later.
 - **Search** providers manually, and apply a result to a title or a whole series.
 
@@ -62,7 +71,7 @@ TMDB matches need a TMDB key, built in or your own (P400 without one).
 
 ## Kids Mode
 
-Which whole libraries Kids Mode accounts can see (a switch each), and the series and titles
+Which whole media folders Kids Mode accounts can see (a switch each), and the series and titles
 made kids-safe one by one, with a remove button. See
 [Accounts and access → Kids Mode](accounts-and-access.md#kids-mode).
 
@@ -77,7 +86,7 @@ Tap a row to edit it.
   date, or a new end), whether the account can be used away from home, Kids account, content
   limit (plus whether unrated titles are allowed), reset two-factor (for a lost phone), and a
   new password.
-- **Delete** (in Edit): removes the account, its progress, ratings, lists and keys.
+- **Delete** (in Edit): removes the account, its progress, ratings, libraries and keys.
 
 ## Activity
 
@@ -86,15 +95,35 @@ one person.
 
 ## Appearance
 
-The server's look, beside a **live preview** of the shelf, a title page, the sign-in screen
-and the pause screen: accent colour, navigation, page width and pause screen (each with
-**Users can change**, and **Let people personalize** for all of them), the server name and
-sign-in notice, and custom CSS.
+The server's look, beside a **live preview** of Home, a title page, the sign-in screen
+and the pause screen. It's in four groups:
+
+- **Personalisation:** **Let people personalize** is one switch for whether people may pick
+  any of their own look in Settings → Appearance.
+- **Defaults for everyone:** what people see until they choose their own. The default
+  language (people can always choose theirs), then accent colour, navigation, page width,
+  pause screen and card style, each with **People can change this**. Turned off, everyone
+  gets your choice and theirs shows **Set by admin**. Last, **Sidebar and top bar**: the
+  side bar's sections in order and which are shown, and the top bar's tabs, again with
+  **People can change this**. See
+  [Configuration → Side bar and top bar](configuration.md#side-bar-and-top-bar).
+- **Branding:** the server name and the sign-in notice.
+- **Custom CSS:** try it on the page, then save it for everyone.
+
+Colour themes (Midnight, Graphite, Black, Ocean, Dusk, Mocha), light or dark, text size,
+font and poster size are each device's own choice, so they aren't here.
 
 ## Features
 
-Shelf views (Disk folders, Custom folders), which ratings show, missing films in movie
+Ways to browse (Disk folders, My libraries), which ratings show, missing films in movie
 collections, and watch parties.
+
+**Servers people may import from:** importing from another server (Settings → Sync & history →
+Import from another app) makes Plinthio itself connect to that server. Anyone can import from a
+server on the internet; servers on your local network, and the machine Plinthio runs on, are
+for admins, so the import can't be used to look around your network. List a server here, by
+name or address, one per line, and everyone can import from it with their own key or
+sign-in. Keys and passwords are used for the one import and never kept.
 
 ## Playback
 
@@ -150,18 +179,18 @@ Every audio track is carried over (AAC and MP3 as they are, anything else as AAC
   are kept, so delete one and convert it again to change it.
 - **Let everyone ask for a copy:** off, only admins see **Convert** on a title's page and
   can start a conversion from the apps.
-- **Convert new videos automatically** (off by default): after each library scan, the new
+- **Convert new videos automatically** (off by default): after each scan, the new
   or changed files that need a copy join the queue by themselves, within the size limit.
-  Videos that were already in the library are left alone; use **Convert a library** for
+  Videos that were already on the server are left alone; use **Convert a media folder** for
   those. Handy when films and episodes arrive on their own, from a download tool say.
-- **Convert a library:** looks through one library, or all of them, and queues every video
+- **Convert a media folder:** looks through one media folder, or all of them, and queues every video
   that needs a copy. To convert one title instead, open its page: a film that needs a copy
   has a **Convert** button, which then shows the conversion's progress and **Converted**
   when the copy is ready; a series has **Convert all** (admins), which queues the episodes
   that need one.
 - **Replace the original with its copy** (off by default): when a copy is finished it is
-  moved into the library in the original's place (`Film.mkv` becomes `Film.mp4`) and the
-  original is deleted. The title keeps its id, so progress, ratings, artwork and lists stay
+  moved into the media folder in the original's place (`Film.mkv` becomes `Film.mp4`) and the
+  original is deleted. The title keeps its id, so progress, ratings, artwork and libraries stay
   with it. This is the one setting that changes your media files: it can't be undone, H.264
   files are usually larger than the AV1 they replace, and the media folder must be writable
   (no `:ro` on the Docker volume). A file that can't be replaced, because the folder is
@@ -177,8 +206,8 @@ they stop. If the graphics chip fails on a file, that file is converted on the C
 instead. **Cancel** stops a waiting or running
 conversion; **Remove** deletes a finished copy, which only costs the time to make it again.
 
-**Where copies go:** `compat/` in the data folder (`./config/compat`), never a library
-folder, so a title still appears once on every shelf. A copy of a file that has since been
+**Where copies go:** `compat/` in the data folder (`./config/compat`), never a media
+folder, so a title still appears only once when you browse. A copy of a file that has since been
 changed or replaced is thrown away.
 
 **When a conversion fails** the list shows why, with a code to look up in
@@ -196,7 +225,7 @@ changed or replaced is thrown away.
 **In the log** (Admin → Logs, category `media`): each conversion starting (what it is
 converting from and to, and on which encoder) and finishing (with the size of the copy and
 of the original), every pause and failure, a fallback from the graphics chip to the CPU,
-each original that was replaced (both file names), how many videos a library search queued,
+each original that was replaced (both file names), how many videos a media folder search queued,
 and who switched replacing originals on or off.
 
 ## Live TV
@@ -238,7 +267,7 @@ Backups are consistent snapshots, safe to take while the server is running. They
 downloaded and deleted from the list in Admin → Backups.
 
 A backup holds everything in the database: accounts, progress, bookmarks, highlights and
-their notes, ratings, lists, each person's reader and display settings, server settings,
+their notes, ratings, libraries, each person's reader and display settings, server settings,
 the catalog. It doesn't hold covers, avatars or caches. Covers found in folders or fetched
 from providers come back with a rescan. Uploaded covers and avatars don't, so include
 `/config` in your own backups for those.

@@ -4,7 +4,7 @@ import { config } from '../config/env.js';
 import { authenticateToken, requireAdmin } from '../middleware/auth.js';
 import { handle } from '../utils/http.js';
 import { logger } from '../services/logger.js';
-import { getNetworkSettings, saveNetworkSettings, requestLocation, proxyWarning, tailscaleStatus } from '../services/network.js';
+import { getNetworkSettings, saveNetworkSettings, requestLocation, proxyWarning, tailscaleStatus, refusedAwayWithoutTwoFactor } from '../services/network.js';
 
 // Admin → Network: who can reach the server from where, and a way to check it's working.
 const router = express.Router();
@@ -14,10 +14,10 @@ async function report(req, db) {
   const settings = await getNetworkSettings(db);
   const loc = await requestLocation(req);
   const recentOutside = await db.all(`
-    SELECT username, success, ip_address, created_at FROM login_history
+    SELECT username, success, reason, ip_address, created_at FROM login_history
     WHERE network = 'outside' ORDER BY created_at DESC LIMIT 20
   `);
-  const accounts = await db.all('SELECT remote_access, totp_enabled_at, role FROM users');
+  const accounts = await db.all('SELECT id, username, remote_access, totp_enabled_at, role, expires_at FROM users ORDER BY username COLLATE NOCASE');
   return {
     settings: {
       remoteAccess: settings.remoteAccess,
@@ -36,7 +36,11 @@ async function report(req, db) {
       total: accounts.length,
       homeOnly: accounts.filter((a) => a.remote_access === 0).length,
       withTwoFactor: accounts.filter((a) => a.totp_enabled_at).length,
-      adminsWithoutTwoFactor: accounts.filter((a) => a.role === 'admin' && !a.totp_enabled_at).length
+      adminsWithoutTwoFactor: accounts.filter((a) => a.role === 'admin' && !a.totp_enabled_at).length,
+      // Empty unless two-factor is required away from home: who that refuses there.
+      refusedAwayWithoutTwoFactor: accounts
+        .filter((a) => refusedAwayWithoutTwoFactor(settings, a))
+        .map(({ id, username, role }) => ({ id, username, role }))
     },
     recentOutsideSignIns: recentOutside,
     // Whether Tailscale and Funnel are seen reaching Plinthio (services/network.js).

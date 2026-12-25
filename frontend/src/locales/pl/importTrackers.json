@@ -1,0 +1,92 @@
+{
+  "anilist": {
+    "name": "AniList",
+    "desc": "Listy anime i mangi według nazwy użytkownika: odcinki, tomy, oceny, daty ukończenia i własne listy",
+    "intro": "Wpisz swoją nazwę użytkownika AniList. Odczytać można tylko listę publiczną:",
+    "steps": {
+      "1": "Nazwa użytkownika jest w adresie twojego profilu: anilist.co/user/TwojaNazwa.",
+      "2": "Jeśli lista jest prywatna, udostępnij ją publicznie na czas importu albo wyeksportuj ją jako XML w ustawieniach list AniList i zaimportuj ten plik przez MyAnimeList.",
+      "3": "Twoje własne listy stają się bibliotekami, którym możesz nadać nazwy przed potwierdzeniem."
+    },
+    "hint": "Do AniList wysyłana jest tylko twoja nazwa użytkownika.",
+    "warnings": {
+      "chaptersOnly": "{file}: niektóre mangi są liczone tylko w rozdziałach, więc ich tomów nie dało się oznaczyć jako przeczytanych."
+    }
+  },
+  "myanimelist": {
+    "name": "MyAnimeList",
+    "desc": "Listy anime i mangi: obejrzane odcinki, przeczytane tomy, oceny, daty ukończenia i plany",
+    "intro": "Wyeksportuj obie listy w MyAnimeList, a potem wybierz tu oba pliki naraz:",
+    "steps": {
+      "1": "Po zalogowaniu na myanimelist.net otwórz myanimelist.net/panel.php?go=export.",
+      "2": "Wybierz Anime List i kliknij Export My List, a potem zrób to samo z Manga List. Każdy plik ma rozszerzenie .xml.gz; nie trzeba go rozpakowywać.",
+      "3": "Z Kitsu: wyeksportuj bibliotekę jako plik XML MyAnimeList w ustawieniach Kitsu i wybierz tutaj ten plik."
+    },
+    "hint": "Serial, który ten serwer dopasował do AniList, jest znajdowany po identyfikatorze, każdy inny po tytule. Późniejszy sezon, np. Season 2, trafia do tego sezonu serialu.",
+    "fileKinds": {
+      "animeList": "Lista anime",
+      "mangaList": "Lista mangi"
+    },
+    "warnings": {
+      "chaptersOnly": "{file}: niektóre mangi są liczone tylko w rozdziałach, więc ich tomów nie dało się oznaczyć jako przeczytanych."
+    }
+  },
+  "letterboxd": {
+    "name": "Letterboxd",
+    "desc": "Obejrzane filmy z datami, oceny, lista do obejrzenia i listy",
+    "intro": "Na letterboxd.com wyeksportuj swoje dane, a potem wybierz tutaj plik ZIP:",
+    "steps": {
+      "1": "Otwórz Settings, potem kartę Data, i wybierz Export your data.",
+      "2": "Wybierz pobrany plik ZIP. Pojedyncze pliki z niego, np. diary.csv, też zadziałają."
+    },
+    "hint": "Letterboxd nie ma identyfikatorów filmów, więc filmy są dopasowywane po tytule i roku. Każda lista staje się jedną z Twoich bibliotek.",
+    "fileKinds": {
+      "export": "Eksport Letterboxd",
+      "diary": "Dziennik",
+      "ratings": "Oceny",
+      "watched": "Obejrzane filmy",
+      "watchlist": "Do obejrzenia",
+      "list": "Lista"
+    }
+  },
+  "imdb": {
+    "name": "IMDb",
+    "desc": "Oceny, lista do obejrzenia i listy",
+    "intro": "Na imdb.com wyeksportuj, co chcesz, a potem wybierz tutaj wszystkie pliki CSV naraz:",
+    "steps": {
+      "1": "Oceny: otwórz Your ratings i wybierz Export.",
+      "2": "Do obejrzenia: otwórz swoją Watchlist i wybierz Export.",
+      "3": "Listy: otwórz listę i wybierz Export. Każda lista staje się jedną z Twoich bibliotek.",
+      "4": "IMDb przygotowuje pliki. Pobierz je z Your exports, gdy będą gotowe."
+    },
+    "hint": "Oceniony film zostaje oznaczony jako obejrzany, bez daty, bo IMDb nie zapisuje, kiedy go oglądałeś. Oceniony serial przenosi tylko swoją ocenę.",
+    "fileKinds": {
+      "ratings": "Oceny",
+      "watchlist": "Do obejrzenia",
+      "list": "Lista"
+    },
+    "warnings": {
+      "episodes": "{file} zawiera oceny pojedynczych odcinków. IMDb nie podaje, do którego serialu należą, więc zostają pominięte."
+    }
+  },
+  "trakt": {
+    "name": "Trakt",
+    "desc": "Każde obejrzenie z datą, oceny, miejsca wznowienia, lista do obejrzenia i listy",
+    "intro": "Na trakt.tv poproś o eksport danych, a potem wybierz tutaj plik ZIP:",
+    "steps": {
+      "1": "Otwórz Settings, potem Data, i rozpocznij eksport.",
+      "2": "Gdy eksport będzie gotowy, Trakt wyśle Ci link e-mailem. Pobierz plik ZIP i wybierz go tutaj. Pojedyncze pliki JSON z niego też zadziałają."
+    },
+    "hint": "Filmy i seriale są dopasowywane po identyfikatorach TMDB, IMDb i TVDB. Każda Twoja lista staje się jedną z Twoich bibliotek.",
+    "fileKinds": {
+      "export": "Eksport Trakt",
+      "history": "Historia oglądania",
+      "watched": "Obejrzane",
+      "ratings": "Oceny",
+      "playback": "Wstrzymane tytuły",
+      "watchlist": "Do obejrzenia",
+      "list": "Lista",
+      "lists": "Nazwy list"
+    }
+  }
+}

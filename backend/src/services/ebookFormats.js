@@ -170,21 +170,20 @@ export function converterPath() {
     return cachedConverter;
   }
   cachedConverter = null;
-  for (const dir of String(process.env.PATH || '').split(path.delimiter)) {
+  const names = process.platform === 'win32' ? ['ebook-convert.exe', 'ebook-convert'] : ['ebook-convert'];
+  outer: for (const dir of String(process.env.PATH || '').split(path.delimiter)) {
     if (!dir) continue;
-    const candidate = path.join(dir, 'ebook-convert');
-    try {
-      fs.accessSync(candidate, fs.constants.X_OK);
-      cachedConverter = candidate;
-      break;
-    } catch (e) { /* not here */ }
+    for (const name of names) {
+      const candidate = path.join(dir, name);
+      try {
+        if (!fs.statSync(candidate).isFile()) continue;
+        fs.accessSync(candidate, fs.constants.X_OK);
+        cachedConverter = candidate;
+        break outer;
+      } catch (e) { /* not here */ }
+    }
   }
   return cachedConverter;
-}
-
-// For tests: forget the cached lookup.
-export function resetConverterCache() {
-  cachedConverter = undefined;
 }
 
 export function convertedDir() {

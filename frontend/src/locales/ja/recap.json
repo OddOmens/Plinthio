@@ -81,15 +81,6 @@
     "tableCaptionDays": "日別の時間"
   },
   "top": {
-    "title": "トップ",
-    "shows": "番組",
-    "movies": "映画",
-    "audiobooks": "オーディオブック",
-    "books": "本",
-    "manga": "マンガ・コミック",
-    "authors": "著者",
-    "genres": "ジャンル",
-    "titles": "よく再生した作品",
     "finishedTimes": "{count} 回完了"
   },
   "estimated": "このうち {percent} は再生履歴の記録が始まる前の分を推定したもので、おおよその値です。",
@@ -101,7 +92,6 @@
     "openRecap": "振り返りを開く",
     "share": "他の人と比べる",
     "shareDesc": "合計（時間とページ数のみ、作品名は含みません）を、この設定をオンにしたこのサーバーの他の人に公開し、その人たちの合計も見られます。",
-    "compareTitle": "他の人との比較",
     "compareDesc": "「他の人と比べる」をオンにした人だけが表示されます。",
     "server": "サーバー全体",
     "serverDesc": "あなたを含む、このサーバーの全員の合計です。名前は表示されません。"
@@ -182,7 +172,6 @@
       "kicker": "{server} の全員",
       "headline": "みんなで：{time}",
       "people": "{count} 人が何かを再生しました",
-      "share": "そのうち {percent} があなたです",
       "compare": "比較をオンにした人の中で",
       "you": "があなた"
     },
@@ -220,7 +209,7 @@
     "titles": "作品数",
     "people": "ユーザー数",
     "lastPlayed": "最後に再生",
-    "notInLibrary": "ライブラリにありません",
+    "notInLibrary": "もうサーバーにありません",
     "empty": "この期間に一致するものはありません。",
     "showing": "{from}–{to} / {total}"
   },

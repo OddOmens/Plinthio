@@ -1,0 +1,25 @@
+[
+  {
+    "id": "ses_1",
+    "userId": "usr_reader",
+    "libraryId": "lib_books",
+    "libraryItemId": "li_hobbit",
+    "bookId": "bk_hobbit",
+    "episodeId": null,
+    "mediaType": "book",
+    "mediaMetadata": { "title": "The Hobbit", "authors": [{ "id": "au_jrrt", "name": "J. R. R. Tolkien" }], "isbn": null },
+    "chapters": [],
+    "displayTitle": "The Hobbit",
+    "displayAuthor": "J. R. R. Tolkien",
+    "duration": 40000,
+    "playMethod": 0,
+    "mediaPlayer": "html5",
+    "date": "2025-12-05",
+    "dayOfWeek": "Friday",
+    "timeListening": 1800,
+    "startTime": 18200,
+    "currentTime": 20000,
+    "startedAt": 1764934200000,
+    "updatedAt": 1764936000000
+  }
+]

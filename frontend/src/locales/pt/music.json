@@ -68,14 +68,14 @@
   "home": {
     "recentlyPlayed": "Reproduzidas recentemente",
     "mostPlayed": "Suas mais reproduzidas",
-    "recentlyAdded": "Novidades na biblioteca",
+    "recentlyAdded": "Adicionados recentemente",
     "topArtists": "Seus artistas",
     "rediscover": "Redescubra",
     "rediscoverDesc": "Músicas que você ouviu muito e depois deixou de lado por um tempo."
   },
   "empty": {
     "title": "Ainda não há música",
-    "admin": "Adicione uma biblioteca do tipo Música em Administração → Bibliotecas, apontando para uma pasta de álbuns. As tags são lidas dos arquivos; as capas vêm dos arquivos ou de um cover.jpg ao lado deles.",
+    "admin": "Adicione uma pasta de mídia do tipo Música em Administração → Pastas de mídia, apontando para uma pasta de álbuns. As tags são lidas dos arquivos; as capas vêm dos arquivos ou de um cover.jpg ao lado deles.",
     "user": "Ainda não há música neste servidor, ou nenhuma foi compartilhada com você."
   },
   "count": {
