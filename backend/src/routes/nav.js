@@ -36,7 +36,7 @@ const smartRunning = new Set();
 function accessKey(user) {
   const prefs = user.preferences || {};
   return JSON.stringify([
-    user.role, user.kids_mode, user.max_age_rating, user.allow_unrated,
+    user.role, user.kids_mode, user.max_age_rating, user.allow_unrated, user.folder_access ?? null, user.access_version ?? 0,
     prefs.hiddenLibraries || null, prefs.hideKids === true
   ]);
 }

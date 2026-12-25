@@ -67,7 +67,7 @@ function mediaTokenMayDoThis(req) {
   return req.method === 'POST' && req.baseUrl === '/api/media/video' && /^\/[a-f0-9]{32}\/hls\/stop\/?$/.test(req.path || '');
 }
 
-const API_KEY_USER_COLUMNS = 'u.id, u.username, u.role, u.avatar, u.preferences, u.expires_at, u.max_age_rating, u.allow_unrated, u.kids_mode, u.remote_access';
+const API_KEY_USER_COLUMNS = 'u.id, u.username, u.role, u.avatar, u.preferences, u.expires_at, u.max_age_rating, u.allow_unrated, u.kids_mode, u.folder_access, u.access_version, u.remote_access';
 
 async function apiKeyUser(where, params) {
   const db = await getDb();
@@ -185,7 +185,7 @@ export async function authenticateToken(req, res, next) {
       const db = await getDb();
       // two_factor: whether the account has two-factor on, for "two-factor away from home".
       user = await db.get(`SELECT id, username, role, avatar, preferences, expires_at, token_version, max_age_rating,
-          allow_unrated, kids_mode, remote_access, (totp_enabled_at IS NOT NULL) AS two_factor FROM users WHERE id = ?`, [payload.userId]);
+          allow_unrated, kids_mode, folder_access, access_version, remote_access, (totp_enabled_at IS NOT NULL) AS two_factor FROM users WHERE id = ?`, [payload.userId]);
 
       if (!user) {
         return sendError(req, res, 'P101', { message: 'This account no longer exists' });
@@ -243,13 +243,15 @@ export function requireAdmin(req, res, next) {
   next();
 }
 
-// Whether an account may edit the library: admins, and editors without Kids Mode or a
-// content limit (editors can change age ratings, so a restricted one could lift its own).
+// Whether an account may edit the library: admins, and editors without Kids Mode, a content
+// limit or folder access (editors can change age ratings and series names, so a restricted one
+// could lift its own).
 export function canEditLibrary(user) {
   if (!user) return false;
   if (user.role === 'admin') return true;
   if (user.role !== 'editor') return false;
   if (user.kids_mode === 1 || user.kids_mode === true) return false;
+  if (user.folder_access !== null && user.folder_access !== undefined) return false;
   return !user.max_age_rating;
 }
 
@@ -261,7 +263,10 @@ export function requireEditor(req, res, next) {
     return sendError(req, res, 'P106', { message: 'A Kids Mode account cannot edit the library' });
   }
   if (!canEditLibrary(req.user)) {
-    return sendError(req, res, 'P106', { message: 'An account with a content limit cannot edit the library' });
+    const message = req.user.max_age_rating
+      ? 'An account with a content limit cannot edit the library'
+      : 'An account limited to some media folders or titles cannot edit the library';
+    return sendError(req, res, 'P106', { message });
   }
   next();
 }

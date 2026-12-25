@@ -1097,7 +1097,9 @@
       "refusedAwayTitle": "离家时要求两步验证，而此帐户尚未设置，所以目前只能在家登录",
       "kids": "儿童",
       "unratedHidden": "未分级的作品也会隐藏",
-      "unratedAllowed": "允许未分级的作品"
+      "unratedAllowed": "允许未分级的作品",
+      "limited": "受限",
+      "limitedTitle": "只能看到你选择的媒体文件夹或作品"
     },
     "couldNotAdd": "无法添加该用户",
     "couldNotChangeAccess": "无法更改其访问权限",
@@ -1109,7 +1111,48 @@
     "deleteTitle": "删除用户",
     "deleteMessage": "要删除{name}吗？其进度、书签、高亮、媒体库和评分都会一并删除。",
     "deleteUser": "删除用户",
-    "couldNotDelete": "无法删除该用户"
+    "couldNotDelete": "无法删除该用户",
+    "folderAccess": {
+      "label": "可见内容",
+      "everything": "服务器上的全部内容。",
+      "limited": "仅限你选择的内容。",
+      "change": "更改",
+      "staffNote": "管理员和编辑可以看到全部内容。要选择该账户可见的内容，请先将其设为观看者。",
+      "dialogTitle": "{name} 可以看到的内容",
+      "intro": "选择此账户可以查找、播放和阅读的内容。对方仍可自行隐藏更多内容，但无法找回你在这里排除的内容。",
+      "noFolders": "还没有媒体文件夹。",
+      "titleCount": {
+        "other": "{count} 部作品"
+      },
+      "modeAria": "{folder} 中可见的内容",
+      "modes": {
+        "all": "全部",
+        "except": "除所选作品外全部",
+        "only": "仅限所选作品",
+        "none": "无"
+      },
+      "noneChosenOnly": "还未选择任何内容，因此此文件夹中的内容都不会显示。",
+      "noneChosenExcept": "还未选择任何内容，因此此文件夹中的内容全部显示。",
+      "chosenOnly": "仅显示这些：",
+      "chosenExcept": "显示除这些以外的全部内容：",
+      "gone": "已不存在",
+      "remove": "移除 {name}",
+      "chooseTitles": "选择作品",
+      "back": "返回",
+      "search": "搜索此媒体文件夹",
+      "done": "完成",
+      "seriesGroup": "系列和剧集",
+      "pickSingle": "选择作品",
+      "titlesGroup": "作品",
+      "nothingFound": "没有匹配的内容。",
+      "more": "仅显示前 200 项。搜索以查找其余内容。",
+      "newFolders": "以后添加的媒体文件夹",
+      "newFoldersAll": "显示其中全部内容",
+      "newFoldersNone": "保持隐藏",
+      "everythingBack": "恢复访问全部内容",
+      "couldNotLoad": "无法加载此账户可见的内容。",
+      "couldNotSave": "无法保存此账户可见的内容。"
+    }
   },
   "health": {
     "title": "健康状况",

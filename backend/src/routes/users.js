@@ -14,6 +14,7 @@ import { sendError } from '../errors.js';
 import { handle, serverError } from '../utils/http.js';
 import { normalizeUsername, USERNAME_RULE } from '../utils/username.js';
 import { AGE_RATINGS, LIBRARY_ID_PATTERN, MAX_HIDDEN_LIBRARIES } from '../services/visibility.js';
+import { loadFolderAccess, saveFolderAccess, pickerTitles, AccessError } from '../services/folderAccess.js';
 import { requestLocation, getNetworkSettings, refusedAwayWithoutTwoFactor } from '../services/network.js';
 import { logger, oneLineError } from '../services/logger.js';
 import { dropUser as dropPartyMember } from '../services/party.js';
@@ -347,7 +348,7 @@ export function parseExpiration(durationOrDate, fromDate = new Date()) {
 router.get('/', requireAdmin, handle(async (req, res) => {
   const db = await getDb();
   const users = await db.all(`SELECT id, username, role, avatar, preferences, expires_at, created_at, last_login_at,
-      last_login_network, max_age_rating, allow_unrated, kids_mode, remote_access, totp_enabled_at FROM users ORDER BY created_at ASC`);
+      last_login_network, max_age_rating, allow_unrated, kids_mode, folder_access, remote_access, totp_enabled_at FROM users ORDER BY created_at ASC`);
   const network = await getNetworkSettings(db);
   const parsed = users.map(({ totp_enabled_at: totpOn, ...u }) => ({
     ...u,
@@ -400,9 +401,13 @@ router.patch('/:id', requireAdmin, handle(async (req, res) => {
   const { username, role, expires_at, duration, maxAgeRating, allowUnrated, kidsMode, remoteAccess } = req.body;
 
   const db = await getDb();
-  const target = await db.get('SELECT id, role, expires_at, kids_mode, max_age_rating FROM users WHERE id = ?', [req.params.id]);
+  const target = await db.get('SELECT id, role, expires_at, kids_mode, max_age_rating, folder_access FROM users WHERE id = ?', [req.params.id]);
   if (!target) {
     return res.status(404).json({ error: 'User not found' });
+  }
+  // And one an admin limits to some media folders or titles.
+  if (target.folder_access && role === 'editor') {
+    return res.status(400).json({ error: 'An account limited to some media folders or titles can\'t be an editor. Give it everything first' });
   }
   // Kids Mode accounts stay viewers (see canEditLibrary), checked on the resulting state.
   const willBeKids = kidsMode !== undefined ? !!kidsMode : !!target.kids_mode;
@@ -501,7 +506,7 @@ router.patch('/:id', requireAdmin, handle(async (req, res) => {
   }
 
   const updated = await db.get(`SELECT id, username, role, avatar, preferences, expires_at, created_at, last_login_at,
-      last_login_network, max_age_rating, allow_unrated, kids_mode, remote_access, totp_enabled_at FROM users WHERE id = ?`, [req.params.id]);
+      last_login_network, max_age_rating, allow_unrated, kids_mode, folder_access, remote_access, totp_enabled_at FROM users WHERE id = ?`, [req.params.id]);
   updated.two_factor = !!updated.totp_enabled_at;
   delete updated.totp_enabled_at;
   updated.preferences = updated.preferences ? JSON.parse(updated.preferences) : {};
@@ -552,7 +557,7 @@ router.post('/:id/extend', requireAdmin, handle(async (req, res) => {
   await db.run('UPDATE users SET expires_at = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?', [newExpiry, req.params.id]);
   invalidateUserCache(req.params.id);
 
-  const updated = await db.get('SELECT id, username, role, avatar, preferences, expires_at, created_at, last_login_at, max_age_rating, allow_unrated, kids_mode FROM users WHERE id = ?', [req.params.id]);
+  const updated = await db.get('SELECT id, username, role, avatar, preferences, expires_at, created_at, last_login_at, max_age_rating, allow_unrated, kids_mode, folder_access FROM users WHERE id = ?', [req.params.id]);
   if (updated) {
     updated.preferences = updated.preferences ? JSON.parse(updated.preferences) : {};
   }
@@ -622,7 +627,7 @@ router.patch('/:id/role', requireAdmin, handle(async (req, res) => {
   }
 
   const db = await getDb();
-  const target = await db.get('SELECT id, kids_mode, max_age_rating FROM users WHERE id = ?', [req.params.id]);
+  const target = await db.get('SELECT id, kids_mode, max_age_rating, folder_access FROM users WHERE id = ?', [req.params.id]);
   if (!target) {
     return res.status(404).json({ error: 'User not found' });
   }
@@ -634,12 +639,65 @@ router.patch('/:id/role', requireAdmin, handle(async (req, res) => {
   if (target.max_age_rating && role === 'editor') {
     return res.status(400).json({ error: 'An account with a content limit can\'t be an editor. Remove the limit first' });
   }
+  // Nor one limited to some media folders or titles.
+  if (target.folder_access && role === 'editor') {
+    return res.status(400).json({ error: 'An account limited to some media folders or titles can\'t be an editor. Give it everything first' });
+  }
 
   await db.run('UPDATE users SET role = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?', [role, req.params.id]);
   invalidateUserCache(req.params.id);
   dropPartyMember(req.params.id);
 
   res.json({ message: 'Role updated successfully', role });
+}));
+
+// ─── What they can see ──────────────────────────────────────────────────────────────────
+// An admin's limits on an account, per media folder (services/folderAccess.js). The account's
+// own hides come on top and are its own business; it can't lift these.
+router.get('/access/titles/:libraryId', requireAdmin, handle(async (req, res) => {
+  const db = await getDb();
+  if (!LIBRARY_ID_PATTERN.test(req.params.libraryId) || !await db.get('SELECT 1 FROM libraries WHERE id = ?', [req.params.libraryId])) {
+    return res.status(404).json({ error: 'Media folder not found' });
+  }
+  res.json(await pickerTitles(db, req.params.libraryId, {
+    q: typeof req.query.q === 'string' ? req.query.q : '',
+    series: typeof req.query.series === 'string' ? req.query.series : null
+  }));
+}));
+
+router.get('/:id/access', requireAdmin, handle(async (req, res) => {
+  const db = await getDb();
+  const target = await db.get('SELECT id, role FROM users WHERE id = ?', [req.params.id]);
+  if (!target) return res.status(404).json({ error: 'User not found' });
+  const libraries = await db.all(`
+      SELECT l.id, l.name, l.type, COUNT(i.id) AS item_count
+        FROM libraries l
+        LEFT JOIN items i ON i.library_id = l.id AND i.missing_since IS NULL AND i.extra_type IS NULL
+       GROUP BY l.id ORDER BY l.name COLLATE NOCASE`);
+  res.json({ access: await loadFolderAccess(db, target.id), role: target.role, libraries });
+}));
+
+// { access: null } gives everything back; otherwise { access: { newFolders, folders: [...] } }.
+router.put('/:id/access', requireAdmin, handle(async (req, res) => {
+  const db = await getDb();
+  const target = await db.get('SELECT id, role FROM users WHERE id = ?', [req.params.id]);
+  if (!target) return res.status(404).json({ error: 'User not found' });
+  const access = req.body?.access ?? null;
+  if (access !== null) {
+    if (req.user.id === target.id) return res.status(400).json({ error: 'Cannot restrict your own account' });
+    if (target.role === 'admin') return res.status(400).json({ error: 'An admin sees everything. Make the account a viewer first' });
+    if (target.role === 'editor') return res.status(400).json({ error: 'An editor sees everything, since it edits the library. Make the account a viewer first' });
+  }
+  try {
+    await saveFolderAccess(db, target.id, access);
+  } catch (err) {
+    if (err instanceof AccessError) return res.status(400).json({ error: err.message });
+    throw err;
+  }
+  invalidateUserCache(target.id);
+  // Party streams check the account only on open, so narrowing ends them (the app rejoins).
+  dropPartyMember(target.id);
+  res.json({ access: await loadFolderAccess(db, target.id) });
 }));
 
 router.delete('/:id', requireAdmin, handle(async (req, res) => {

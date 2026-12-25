@@ -817,6 +817,32 @@ async function initSchema(db) {
       ON user_hidden_rules(user_id, kind, library_id, value COLLATE NOCASE);
   `);
 
+  // What an admin lets an account see (services/visibility.js, folderAccessSql). users.folder_access
+  // NULL = everything; 'all' / 'none' = what a media folder without a row of its own gets (a folder
+  // added later). Per folder: 'all', 'none', 'only' (just the chosen titles) or 'except' (all but
+  // them). A chosen title is one item, or a whole series by name (later episodes included).
+  // access_version moves on every change, for caches keyed by what an account can see.
+  await addColumns(db, 'users', ['folder_access TEXT', 'access_version INTEGER DEFAULT 0']);
+  await db.exec(`
+    CREATE TABLE IF NOT EXISTS user_library_access (
+      user_id TEXT NOT NULL,
+      library_id TEXT NOT NULL,
+      mode TEXT NOT NULL CHECK (mode IN ('all', 'none', 'only', 'except')),
+      PRIMARY KEY (user_id, library_id),
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+      FOREIGN KEY (library_id) REFERENCES libraries(id) ON DELETE CASCADE
+    );
+    CREATE TABLE IF NOT EXISTS user_access_titles (
+      user_id TEXT NOT NULL,
+      library_id TEXT NOT NULL,
+      kind TEXT NOT NULL CHECK (kind IN ('item', 'series')),
+      value TEXT NOT NULL,
+      PRIMARY KEY (user_id, library_id, kind, value),
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+      FOREIGN KEY (library_id) REFERENCES libraries(id) ON DELETE CASCADE
+    );
+  `);
+
   // Smart lists: collections with type='smart' hold rules (JSON, services/smartCollections.js)
   // instead of items. pinned_home / home_position: any list or smart list shown as a Home row.
   await addColumns(db, 'collections', ['rules TEXT', 'pinned_home INTEGER DEFAULT 0', 'home_position INTEGER']);

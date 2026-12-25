@@ -121,6 +121,17 @@
         <p class="field-hint">{{ $t('admin.users.ratingsHint') }}</p>
       </div>
 
+      <div v-if="!edit.isSelf" class="flex items-start justify-between gap-3">
+        <span class="min-w-0">
+          <span class="field-label flex items-center gap-1.5"><FolderLock class="w-3.5 h-3.5 text-muted-foreground" /> {{ $t('admin.users.folderAccess.label') }}</span>
+          <span class="block text-[12px] text-muted-foreground">
+            <template v-if="edit.original.role !== 'viewer'">{{ $t('admin.users.folderAccess.staffNote') }}</template>
+            <template v-else>{{ $t(edit.original.folder_access ? 'admin.users.folderAccess.limited' : 'admin.users.folderAccess.everything') }}</template>
+          </span>
+        </span>
+        <button v-if="edit.original.role === 'viewer'" type="button" class="btn btn-secondary h-8 flex-shrink-0" @click="accessFor = edit.original">{{ $t('admin.users.folderAccess.change') }}</button>
+      </div>
+
       <div v-if="!edit.isSelf">
         <label for="edit-password" class="field-label flex items-center gap-1.5"><KeyRound class="w-3.5 h-3.5 text-muted-foreground" /> {{ $t('admin.users.newPassword') }}</label>
         <input id="edit-password" v-model="edit.newPassword" type="password" autocomplete="new-password" minlength="8" :placeholder="$t('admin.users.newPasswordPlaceholder')" class="field" />
@@ -128,6 +139,7 @@
       </div>
     </form>
     <UserDevices v-if="edit" :key="edit.original.id" :user="edit.original" :is-self="edit.isSelf" />
+    <UserAccess :open="!!accessFor" :user="accessFor" @close="accessFor = null" @saved="accessSaved" />
     <template #footer>
       <button v-if="edit && !edit.isSelf" type="button" @click="deleteUser" class="btn btn-danger">
         <Trash2 class="w-3.5 h-3.5" /> {{ $t('common.delete') }}
@@ -140,7 +152,7 @@
 
 <script setup>
 import { ref, h } from 'vue';
-import { UserPlus, ChevronRight, Hourglass, Globe, Baby, ShieldCheck, KeyRound, Trash2, House, Lock, ShieldAlert, PenSquare, Eye } from '@lucide/vue';
+import { UserPlus, ChevronRight, Hourglass, Globe, Baby, ShieldCheck, KeyRound, Trash2, House, Lock, ShieldAlert, PenSquare, Eye, FolderLock } from '@lucide/vue';
 import api from '../../api/client';
 import { useAuthStore } from '../../stores/auth';
 import { useDialogStore } from '../../stores/dialog';
@@ -150,6 +162,7 @@ import SettingsCard from '../settings/SettingsCard.vue';
 import SettingsDialog from '../settings/SettingsDialog.vue';
 import ToggleRow from '../settings/ToggleRow.vue';
 import UserDevices from './UserDevices.vue';
+import UserAccess from './UserAccess.vue';
 import { t, te } from '../../i18n';
 
 defineProps({
@@ -236,6 +249,7 @@ function badges(u) {
   if (u.two_factor) out.push({ label: t('admin.users.badges.twoFactor'), icon: ShieldCheck, tone: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400', title: t('admin.users.badges.twoFactorTitle') });
   if (u.remote_access === 0) out.push({ label: t('admin.users.badges.homeOnly'), icon: House, tone: 'bg-muted text-muted-foreground', title: t('admin.users.badges.homeOnlyTitle') });
   if (u.refused_away_without_two_factor) out.push({ label: t('admin.users.badges.refusedAway'), icon: ShieldAlert, tone: 'bg-amber-500/15 text-amber-600 dark:text-amber-400', title: t('admin.users.badges.refusedAwayTitle') });
+  if (u.folder_access && u.role === 'viewer') out.push({ label: t('admin.users.badges.limited'), icon: FolderLock, tone: 'bg-sky-500/15 text-sky-500', title: t('admin.users.badges.limitedTitle') });
   if (u.kids_mode) out.push({ label: t('admin.users.badges.kids'), icon: Baby, tone: 'bg-sky-500/15 text-sky-500' });
   if (u.max_age_rating) {
     out.push({
@@ -290,6 +304,13 @@ function openEditUser(u) {
     remoteAccess: u.remote_access !== 0,
     twoFactor: !!u.two_factor
   };
+}
+
+// What they can see: its own dialog, saved on its own (PUT /users/:id/access).
+const accessFor = ref(null);
+function accessSaved(access) {
+  if (accessFor.value) accessFor.value.folder_access = access ? access.newFolders : null;
+  emit('changed');
 }
 
 const extending = ref(false);

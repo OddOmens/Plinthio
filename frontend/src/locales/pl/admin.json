@@ -1175,7 +1175,9 @@
       "refusedAwayTitle": "Poza domem wymagana jest weryfikacja dwuetapowa, a to konto jej nie ma, więc na razie zaloguje się tylko w domu",
       "kids": "Dzieci",
       "unratedHidden": "Tytuły bez kategorii też są ukryte",
-      "unratedAllowed": "Tytuły bez kategorii są dozwolone"
+      "unratedAllowed": "Tytuły bez kategorii są dozwolone",
+      "limited": "Ograniczone",
+      "limitedTitle": "Widzi tylko wybrane przez ciebie foldery lub tytuły"
     },
     "couldNotAdd": "Nie udało się dodać tego użytkownika",
     "couldNotChangeAccess": "Nie udało się zmienić dostępu",
@@ -1187,7 +1189,51 @@
     "deleteTitle": "Usuń użytkownika",
     "deleteMessage": "Usunąć konto {name}? Razem z nim znikną postępy, zakładki, zakreślenia, biblioteki i oceny.",
     "deleteUser": "Usuń użytkownika",
-    "couldNotDelete": "Nie udało się usunąć tego użytkownika"
+    "couldNotDelete": "Nie udało się usunąć tego użytkownika",
+    "folderAccess": {
+      "label": "Co widzi",
+      "everything": "Wszystko na serwerze.",
+      "limited": "Tylko to, co wybrałeś.",
+      "change": "Zmień",
+      "staffNote": "Administratorzy i redaktorzy widzą wszystko. Ustaw konto jako widza, aby wybrać, co widzi.",
+      "dialogTitle": "Co widzi {name}",
+      "intro": "Wybierz, co to konto może znaleźć, odtworzyć i przeczytać. Samo może ukryć więcej, ale nie przywróci tego, co tu pominiesz.",
+      "noFolders": "Nie ma jeszcze folderów z multimediami.",
+      "titleCount": {
+        "one": "{count} tytuł",
+        "few": "{count} tytuły",
+        "many": "{count} tytułów",
+        "other": "{count} tytułu"
+      },
+      "modeAria": "Co widać w {folder}",
+      "modes": {
+        "all": "Wszystko",
+        "except": "Wszystko oprócz wybranych tytułów",
+        "only": "Tylko wybrane tytuły",
+        "none": "Nic"
+      },
+      "noneChosenOnly": "Nic jeszcze nie wybrano, więc z tego folderu nic nie widać.",
+      "noneChosenExcept": "Nic jeszcze nie wybrano, więc widać cały ten folder.",
+      "chosenOnly": "Pokazuje tylko te:",
+      "chosenExcept": "Pokazuje wszystko oprócz tych:",
+      "gone": "Już go nie ma",
+      "remove": "Usuń {name}",
+      "chooseTitles": "Wybierz tytuły",
+      "back": "Wstecz",
+      "search": "Szukaj w tym folderze",
+      "done": "Gotowe",
+      "seriesGroup": "Cykle i seriale",
+      "pickSingle": "Wybierz tytuły",
+      "titlesGroup": "Tytuły",
+      "nothingFound": "Brak wyników.",
+      "more": "Widać pierwsze 200. Wyszukaj, aby znaleźć resztę.",
+      "newFolders": "Foldery dodane później",
+      "newFoldersAll": "Pokazuj całą zawartość",
+      "newFoldersNone": "Nie pokazuj ich",
+      "everythingBack": "Przywróć dostęp do wszystkiego",
+      "couldNotLoad": "Nie udało się wczytać, co widzi to konto.",
+      "couldNotSave": "Nie udało się zapisać, co widzi to konto."
+    }
   },
   "health": {
     "title": "Kondycja",

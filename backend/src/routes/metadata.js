@@ -28,6 +28,7 @@ import { resetCredits } from '../services/credits.js';
 import { rememberAniListIds } from '../services/anilist.js';
 import { ITEM_ID_RE } from '../utils/ids.js';
 import { matchItemMetadata, seasonEpisodeFromVolume } from '../services/metadataMatch.js';
+import { renameAccessSeries, expandAccessSeries } from '../services/folderAccess.js';
 import {
   mergeLocks, serializeLocks, readLockRequest, isLocked, addLockSql, unlessLocked, coverProtected, METADATA_STAMP, newestMetadataStamp
 } from '../services/metadataLocks.js';
@@ -773,6 +774,8 @@ async function wholeSeriesRename(db, user, items, body) {
 }
 
 async function renameWholeSeries(db, { oldName, newName, libraryId, mediaType }) {
+  // Clearing the name: titles an admin chose by this series stay chosen one by one.
+  if (!newName) await expandAccessSeries(db, { libraryId, mediaType, name: oldName });
   await db.run(
     `UPDATE items SET series = ?, ${addLockSql('series')}, metadata_updated_at = ${METADATA_STAMP}, updated_at = CURRENT_TIMESTAMP
       WHERE library_id = ? AND media_type = ? AND series = ?`,
@@ -806,6 +809,7 @@ async function renameWholeSeries(db, { oldName, newName, libraryId, mediaType })
   }
   await db.run('DELETE FROM series_settings WHERE library_id = ? AND series_name = ?', [libraryId, oldName]);
   await db.run('DELETE FROM kids_titles WHERE library_id = ? AND series = ?', [libraryId, oldName]);
+  await renameAccessSeries(db, libraryId, oldName, newName);
 }
 
 // Apply a result or edited fields across every volume/episode of a series. Episode details

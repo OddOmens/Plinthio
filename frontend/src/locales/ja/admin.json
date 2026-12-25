@@ -1097,7 +1097,9 @@
       "refusedAwayTitle": "外出先では 2 段階認証が必須ですが、このアカウントは設定していないため、今は自宅でのみサインインできます",
       "kids": "キッズ",
       "unratedHidden": "レーティングのないタイトルも非表示",
-      "unratedAllowed": "レーティングのないタイトルも表示"
+      "unratedAllowed": "レーティングのないタイトルも表示",
+      "limited": "制限あり",
+      "limitedTitle": "選んだメディアフォルダーやタイトルだけを表示"
     },
     "couldNotAdd": "そのユーザーを追加できませんでした",
     "couldNotChangeAccess": "アクセスを変更できませんでした",
@@ -1109,7 +1111,48 @@
     "deleteTitle": "ユーザーを削除",
     "deleteMessage": "{name}を削除しますか？進捗、ブックマーク、ハイライト、ライブラリ、評価も一緒に削除されます。",
     "deleteUser": "ユーザーを削除",
-    "couldNotDelete": "そのユーザーを削除できませんでした"
+    "couldNotDelete": "そのユーザーを削除できませんでした",
+    "folderAccess": {
+      "label": "表示できる内容",
+      "everything": "サーバー上のすべて。",
+      "limited": "選んだものだけ。",
+      "change": "変更",
+      "staffNote": "管理者と編集者はすべてを見られます。表示内容を選ぶには、アカウントを閲覧者にしてください。",
+      "dialogTitle": "{name} が見られるもの",
+      "intro": "このアカウントが探したり、再生したり、読んだりできるものを選びます。本人がさらに非表示にすることはできますが、ここで外したものを戻すことはできません。",
+      "noFolders": "メディアフォルダーはまだありません。",
+      "titleCount": {
+        "other": "{count} タイトル"
+      },
+      "modeAria": "{folder} で見られるもの",
+      "modes": {
+        "all": "すべて",
+        "except": "選んだタイトル以外すべて",
+        "only": "選んだタイトルのみ",
+        "none": "なし"
+      },
+      "noneChosenOnly": "まだ何も選んでいないため、このフォルダーのものは何も表示されません。",
+      "noneChosenExcept": "まだ何も選んでいないため、このフォルダーのものはすべて表示されます。",
+      "chosenOnly": "これらだけを表示:",
+      "chosenExcept": "これら以外をすべて表示:",
+      "gone": "見つかりません",
+      "remove": "{name} を外す",
+      "chooseTitles": "タイトルを選ぶ",
+      "back": "戻る",
+      "search": "このメディアフォルダーを検索",
+      "done": "完了",
+      "seriesGroup": "シリーズと番組",
+      "pickSingle": "タイトルを選ぶ",
+      "titlesGroup": "タイトル",
+      "nothingFound": "一致するものはありません。",
+      "more": "最初の 200 件を表示しています。残りは検索してください。",
+      "newFolders": "あとで追加されるメディアフォルダー",
+      "newFoldersAll": "すべて表示する",
+      "newFoldersNone": "非表示のままにする",
+      "everythingBack": "すべてを表示に戻す",
+      "couldNotLoad": "このアカウントの表示内容を読み込めませんでした。",
+      "couldNotSave": "このアカウントの表示内容を保存できませんでした。"
+    }
   },
   "health": {
     "title": "ヘルスチェック",

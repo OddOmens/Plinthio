@@ -10,9 +10,10 @@ export function ratingRank(rating) {
 }
 
 // SQL fragment (starting with AND) for rows `user` may see: not missing or offloaded (unless
-// includeOffloaded), Kids Mode, personal hides, age rating, and extras only as visible as their film.
+// includeOffloaded), what an admin lets the account see, Kids Mode, personal hides, age rating,
+// and extras only as visible as their film.
 // No bind parameters (interpolated values are never user input), so it drops into any query.
-// restrictionsOnly: only Kids Mode and age rating. hiddenFilms: also drop extras of globally hidden films.
+// restrictionsOnly: only the admin's restrictions (folder access, Kids Mode, age rating). hiddenFilms: also drop extras of globally hidden films.
 export function accessSql(user, alias = 'i', { includeOffloaded = false, restrictionsOnly = false, hiddenFilms = !restrictionsOnly } = {}) {
   let sql = '';
   if (!restrictionsOnly) {
@@ -21,11 +22,47 @@ export function accessSql(user, alias = 'i', { includeOffloaded = false, restric
       : ` AND ${alias}.missing_since IS NULL AND ${alias}.offloaded_at IS NULL`;
   }
 
+  sql += folderAccessSql(user, alias);
   sql += kidsModeSql(user, alias);
   if (!restrictionsOnly) sql += personalSql(user, alias);
   sql += ageRatingSql(user, alias);
   sql += extraFilmSql(user, alias, hiddenFilms);
   return sql;
+}
+
+// What an admin lets this account see (Admin → Users → What they can see; never an admin
+// account). A media folder's mode comes from its row, else users.folder_access, the mode of
+// folders without one (added later). A chosen title is one item (its extras go with it) or a
+// whole series by name, so later episodes and volumes follow. A user object loaded without
+// folder_access reads it from the table, so a caller that forgot the column still restricts.
+const USER_ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
+export const FOLDER_MODES = ['all', 'none', 'only', 'except'];
+
+export function hasFolderAccess(user) {
+  return !!user && user.role !== 'admin' && (user.folder_access === 'all' || user.folder_access === 'none');
+}
+
+function folderAccessSql(user, alias) {
+  if (!user || user.role === 'admin' || user.folder_access === null) return '';
+  if (typeof user.id !== 'string' || !USER_ID_PATTERN.test(user.id)) return user.folder_access === undefined ? '' : ' AND 0';
+  const id = user.id;
+  const fallback = user.folder_access === 'all' || user.folder_access === 'none'
+    ? `'${user.folder_access}'`
+    : `(SELECT ${alias}_fu.folder_access FROM users ${alias}_fu WHERE ${alias}_fu.id = '${id}')`;
+  const chosen = `EXISTS (
+        SELECT 1 FROM user_access_titles ${alias}_ft
+        WHERE ${alias}_ft.user_id = '${id}' AND ${alias}_ft.library_id = ${alias}.library_id
+          AND ((${alias}_ft.kind = 'item' AND ${alias}_ft.value IN (${alias}.id, COALESCE(${alias}.extra_of, '')))
+            OR (${alias}_ft.kind = 'series' AND ${alias}_ft.value = ${alias}.series))
+      )`;
+  return ` AND (CASE COALESCE((
+        SELECT ${alias}_fa.mode FROM user_library_access ${alias}_fa
+        WHERE ${alias}_fa.user_id = '${id}' AND ${alias}_fa.library_id = ${alias}.library_id
+      ), ${fallback})
+      WHEN 'none' THEN 0
+      WHEN 'only' THEN ${chosen}
+      WHEN 'except' THEN NOT ${chosen}
+      ELSE 1 END) = 1`;
 }
 
 function kidsModeSql(user, alias) {
@@ -57,7 +94,7 @@ function ageRatingSql(user, alias) {
 // An extra whose film row is gone is judged on its own.
 function extraFilmSql(user, alias, hiddenFilms) {
   const film = `${alias}_film`;
-  let rules = kidsModeSql(user, film) + ageRatingSql(user, film);
+  let rules = folderAccessSql(user, film) + kidsModeSql(user, film) + ageRatingSql(user, film);
   if (hiddenFilms) {
     rules += ` AND NOT EXISTS (SELECT 1 FROM item_visibility ${film}_v WHERE ${film}_v.item_id = ${film}.id AND ${film}_v.user_id IS NULL)`;
   }
@@ -97,7 +134,6 @@ function personalSql(user, alias) {
 
 // The user's hidden series and authors (user_hidden_rules). The user id is server-made, but
 // it's checked again before going into SQL; the names stay in the table, never in the SQL.
-const USER_ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
 
 function hiddenRulesSql(user, alias) {
   if (!user || typeof user.id !== 'string' || !USER_ID_PATTERN.test(user.id)) return '';
@@ -128,9 +164,10 @@ export async function canKnowItem(db, itemId, user) {
   return !!(await db.get(`SELECT 1 FROM items i WHERE i.id = ?${knownSql(user, 'i')}`, [itemId]));
 }
 
-// Kids Mode or an age rating limit.
+// Kids Mode, an age rating limit, or folder access set by an admin.
 export function isLimitedAccount(user) {
-  return !!user && (user.kids_mode === 1 || user.kids_mode === true || ratingRank(user.max_age_rating) !== null);
+  return !!user && (user.kids_mode === 1 || user.kids_mode === true || ratingRank(user.max_age_rating) !== null
+    || hasFolderAccess(user));
 }
 
 // `user` is the req.user object; a bare id is still accepted (no rating limit applied).

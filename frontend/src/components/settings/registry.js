@@ -206,7 +206,7 @@ const adminSections = [
     icon: Users,
     keywords: ['users', 'accounts', 'people', 'roles'],
     cards: [
-      card('users-list', 'find.cards.accounts', ['add user', 'role', 'reset password', 'reset 2fa', 'two-factor', 'age rating', 'kids account', 'access'])
+      card('users-list', 'find.cards.accounts', ['add user', 'role', 'reset password', 'reset 2fa', 'two-factor', 'age rating', 'kids account', 'access', 'what they can see', 'media folders per user', 'restrict titles', 'allowed titles'])
     ]
   },
   {

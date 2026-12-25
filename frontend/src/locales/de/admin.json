@@ -1123,7 +1123,9 @@
       "refusedAwayTitle": "Unterwegs ist Zwei-Faktor verlangt und dieses Konto hat keine, daher klappt die Anmeldung vorerst nur zu Hause",
       "kids": "Kinder",
       "unratedHidden": "Titel ohne Freigabe sind ebenfalls ausgeblendet",
-      "unratedAllowed": "Titel ohne Freigabe sind erlaubt"
+      "unratedAllowed": "Titel ohne Freigabe sind erlaubt",
+      "limited": "Eingeschränkt",
+      "limitedTitle": "Sieht nur die Medienordner oder Titel, die du ausgewählt hast"
     },
     "couldNotAdd": "Der Benutzer konnte nicht hinzugefügt werden",
     "couldNotChangeAccess": "Der Zugang konnte nicht geändert werden",
@@ -1135,7 +1137,49 @@
     "deleteTitle": "Benutzer löschen",
     "deleteMessage": "{name} löschen? Fortschritt, Lesezeichen, Markierungen, Bibliotheken und Bewertungen werden mitgelöscht.",
     "deleteUser": "Benutzer löschen",
-    "couldNotDelete": "Der Benutzer konnte nicht gelöscht werden"
+    "couldNotDelete": "Der Benutzer konnte nicht gelöscht werden",
+    "folderAccess": {
+      "label": "Was sichtbar ist",
+      "everything": "Alles auf dem Server.",
+      "limited": "Nur, was du ausgewählt hast.",
+      "change": "Ändern",
+      "staffNote": "Admins und Bearbeiter sehen alles. Mach das Konto zu einem Betrachter, um auszuwählen, was es sieht.",
+      "dialogTitle": "Was {name} sehen kann",
+      "intro": "Wähle, was dieses Konto finden, abspielen und lesen kann. Ausblenden kann die Person selbst noch mehr, aber was du hier weglässt, kann sie nicht zurückholen.",
+      "noFolders": "Es gibt noch keine Medienordner.",
+      "titleCount": {
+        "one": "{count} Titel",
+        "other": "{count} Titel"
+      },
+      "modeAria": "Was in {folder} sichtbar ist",
+      "modes": {
+        "all": "Alles",
+        "except": "Alles außer ausgewählten Titeln",
+        "only": "Nur ausgewählte Titel",
+        "none": "Nichts"
+      },
+      "noneChosenOnly": "Noch nichts ausgewählt, also ist in diesem Ordner nichts sichtbar.",
+      "noneChosenExcept": "Noch nichts ausgewählt, also ist alles in diesem Ordner sichtbar.",
+      "chosenOnly": "Zeigt nur diese:",
+      "chosenExcept": "Zeigt alles außer diesen:",
+      "gone": "Nicht mehr vorhanden",
+      "remove": "{name} entfernen",
+      "chooseTitles": "Titel auswählen",
+      "back": "Zurück",
+      "search": "Diesen Medienordner durchsuchen",
+      "done": "Fertig",
+      "seriesGroup": "Reihen und Serien",
+      "pickSingle": "Titel wählen",
+      "titlesGroup": "Titel",
+      "nothingFound": "Keine Treffer.",
+      "more": "Die ersten 200 werden gezeigt. Suche, um die übrigen zu finden.",
+      "newFolders": "Später hinzugefügte Medienordner",
+      "newFoldersAll": "Alles darin zeigen",
+      "newFoldersNone": "Ausgeblendet lassen",
+      "everythingBack": "Alles wieder freigeben",
+      "couldNotLoad": "Konnte nicht laden, was dieses Konto sehen kann.",
+      "couldNotSave": "Konnte nicht speichern, was dieses Konto sehen kann."
+    }
   },
   "health": {
     "title": "Zustand",

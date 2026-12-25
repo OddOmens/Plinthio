@@ -1123,7 +1123,9 @@
       "refusedAwayTitle": "Fuera de casa se exige la verificación en dos pasos y esta cuenta no la tiene, así que por ahora solo puede iniciar sesión en casa",
       "kids": "Niños",
       "unratedHidden": "Los títulos sin clasificar también se ocultan",
-      "unratedAllowed": "Los títulos sin clasificar están permitidos"
+      "unratedAllowed": "Los títulos sin clasificar están permitidos",
+      "limited": "Limitada",
+      "limitedTitle": "Solo ve las carpetas multimedia o títulos que elegiste"
     },
     "couldNotAdd": "No se pudo añadir ese usuario",
     "couldNotChangeAccess": "No se pudo cambiar su acceso",
@@ -1135,7 +1137,49 @@
     "deleteTitle": "Eliminar usuario",
     "deleteMessage": "¿Eliminar a {name}? Su progreso, marcadores, subrayados, bibliotecas y valoraciones se eliminan con su cuenta.",
     "deleteUser": "Eliminar usuario",
-    "couldNotDelete": "No se pudo eliminar ese usuario"
+    "couldNotDelete": "No se pudo eliminar ese usuario",
+    "folderAccess": {
+      "label": "Qué puede ver",
+      "everything": "Todo lo del servidor.",
+      "limited": "Solo lo que elegiste.",
+      "change": "Cambiar",
+      "staffNote": "Los administradores y editores lo ven todo. Haz que la cuenta sea de lector para elegir qué ve.",
+      "dialogTitle": "Qué puede ver {name}",
+      "intro": "Elige qué puede encontrar, reproducir y leer esta cuenta. Aún puede ocultar más por su cuenta, pero no puede recuperar lo que dejes fuera aquí.",
+      "noFolders": "Todavía no hay carpetas multimedia.",
+      "titleCount": {
+        "one": "{count} título",
+        "other": "{count} títulos"
+      },
+      "modeAria": "Qué puede ver en {folder}",
+      "modes": {
+        "all": "Todo",
+        "except": "Todo menos los títulos elegidos",
+        "only": "Solo los títulos elegidos",
+        "none": "Nada"
+      },
+      "noneChosenOnly": "Aún no has elegido nada, así que no se muestra nada de esta carpeta.",
+      "noneChosenExcept": "Aún no has elegido nada, así que se muestra todo lo de esta carpeta.",
+      "chosenOnly": "Muestra solo estos:",
+      "chosenExcept": "Muestra todo menos estos:",
+      "gone": "Ya no está",
+      "remove": "Quitar {name}",
+      "chooseTitles": "Elegir títulos",
+      "back": "Atrás",
+      "search": "Buscar en esta carpeta multimedia",
+      "done": "Listo",
+      "seriesGroup": "Sagas y series",
+      "pickSingle": "Elegir títulos",
+      "titlesGroup": "Títulos",
+      "nothingFound": "No hay coincidencias.",
+      "more": "Se muestran los primeros 200. Busca para encontrar el resto.",
+      "newFolders": "Carpetas multimedia añadidas más tarde",
+      "newFoldersAll": "Mostrar todo su contenido",
+      "newFoldersNone": "Mantenerlas ocultas",
+      "everythingBack": "Devolver acceso a todo",
+      "couldNotLoad": "No se pudo cargar qué puede ver esta cuenta.",
+      "couldNotSave": "No se pudo guardar qué puede ver esta cuenta."
+    }
   },
   "health": {
     "title": "Estado",
