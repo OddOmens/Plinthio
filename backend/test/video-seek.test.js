@@ -6,6 +6,7 @@ import path from 'path';
 import { execFileSync } from 'child_process';
 import { startTestServer, setupAdmin, authed } from './helpers/server.js';
 
+const { allHwaccelNames, hwaccelConfig } = await import('../src/services/hwaccel.js');
 const {
   audioPlan, parseProfile, formatProfile, videoFilterGraph, vodPlaylist, buildLadder, parseClientAudio
 } = await import('../src/services/hls.js');
@@ -38,6 +39,16 @@ describe('conversion rules', () => {
     assert.deepEqual(audioPlan({ codec: 'dts', channels: 6 }, caps), { copy: false, codec: 'aac', channels: 6, bitrate: 384, tag: 'aac6' });
     // Opus can't go into these HLS streams even for a client that plays it.
     assert.equal(audioPlan({ codec: 'opus', channels: 2 }, parseClientAudio('aac,opus', null)).copy, false);
+  });
+
+  test('every hardware encoder says how frames reach it and how it keeps keyframes on time', () => {
+    // The Mac (VideoToolbox) and AMD (AMF) encoders once lacked these and every segment failed.
+    for (const name of allHwaccelNames()) {
+      const cfg = hwaccelConfig(name);
+      assert.equal(typeof cfg.upload, 'string', `${name} upload`);
+      assert.ok(Array.isArray(cfg.keyframeArgs), `${name} keyframeArgs`);
+    }
+    assert.ok(allHwaccelNames().includes('videotoolbox') && allHwaccelNames().includes('amf'));
   });
 
   test('picture subtitles are scaled to the picture, then drawn in before scaling', () => {

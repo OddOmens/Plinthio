@@ -34,12 +34,16 @@ const HWACCELS = {
   amf: {
     encoder: 'h264_amf',
     deviceArgs: [],
-    filter: (height) => `scale=-2:${height}`
+    upload: 'format=nv12',
+    keyframeArgs: [],
+    filter: (height) => `scale=-2:${height},format=nv12`
   },
   // Apple's encoder, on a Mac running the server app.
   videotoolbox: {
     encoder: 'h264_videotoolbox',
     deviceArgs: [],
+    upload: 'format=nv12',
+    keyframeArgs: [],
     filter: (height) => `scale=-2:${height},format=nv12`
   }
 };
@@ -133,4 +137,9 @@ export function hwaccelConfig(name) {
 // The methods this system can have: Admin → Playback offers these.
 export function listHwaccels() {
   return [...DETECTION_ORDER];
+}
+
+// Every method, on any system (for tests).
+export function allHwaccelNames() {
+  return Object.keys(HWACCELS);
 }

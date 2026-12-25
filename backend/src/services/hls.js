@@ -336,13 +336,13 @@ async function buildEncodeArgs(mode, quality, audioTrack, opts = {}) {
     return {
       inputArgs: [...accel.deviceArgs, ...seekIn],
       outputArgs: [
-        '-filter_complex', videoFilterGraph({ height: rung.height, burn: opts.burn, tonemap, upload: accel.upload }),
+        '-filter_complex', videoFilterGraph({ height: rung.height, burn: opts.burn, tonemap, upload: accel.upload || 'format=yuv420p' }),
         '-map', '[vout]', ...audioMap,
         '-c:v', accel.encoder,
         '-b:v', `${rung.bitrate}k`,
         '-maxrate', `${rung.bitrate}k`,
         '-bufsize', `${rung.bitrate * 2}k`,
-        ...keyframes, ...accel.keyframeArgs,
+        ...keyframes, ...(accel.keyframeArgs || []),
         ...audioArgs, ...timeline, ...common
       ],
       isHw: true
