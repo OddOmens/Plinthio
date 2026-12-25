@@ -1,7 +1,7 @@
 {
   "live": "Aperçu en direct",
   "views": {
-    "shelf": "Étagère",
+    "shelf": "Accueil",
     "title": "Fiche",
     "login": "Connexion",
     "pause": "Pause"
@@ -10,7 +10,7 @@
     "one": "{count}+ titre",
     "other": "{count}+ titres"
   },
-  "yourLibrary": "Votre bibliothèque",
+  "yourLibrary": "Vos titres",
   "continueWatching": "Reprendre",
   "runtime": "{hours} h {minutes} min",
   "yourRating": "Votre note",
@@ -23,7 +23,7 @@
     "description": "La gardienne d'un phare sur une île isolée trouve un message dans une bouteille qui la ramène à la vie qu'elle avait laissée derrière elle."
   },
   "captions": {
-    "shelf": "L'étagère d'accueil sur grand écran : {layout}, {width} et couleur d'accent {accent}.",
+    "shelf": "L'accueil sur grand écran : {layout}, {width} et couleur d'accent {accent}.",
     "title": "Une page de film avec les réglages de notes, de soirées de visionnage et de collections ci-dessus.",
     "login": "L'écran de connexion, avec le nom de votre serveur et votre message.",
     "pause": {

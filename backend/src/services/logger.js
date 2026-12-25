@@ -31,7 +31,7 @@ class Logger {
       console.log(prefix, consoleMessage, consoleDetails);
     }
 
-    // Memory ring buffer
+    // The latest MAX_MEMORY_LOGS entries, newest first, kept even when the DB write fails.
     memoryLogs.unshift(entry);
     if (memoryLogs.length > MAX_MEMORY_LOGS) {
       memoryLogs.pop();
@@ -44,7 +44,7 @@ class Logger {
         [level, category, message, entry.details, timestamp]
       );
     } catch (err) {
-      // Avoid infinite error loop if DB write fails
+      // Not logged: reporting a failed log write would only try the DB again.
     }
   }
 

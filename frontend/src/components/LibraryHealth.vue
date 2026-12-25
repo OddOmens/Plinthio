@@ -51,7 +51,7 @@
             </div>
             <div class="text-[12px] text-muted-foreground flex flex-col items-start sm:items-end flex-1 sm:flex-none pl-7 sm:pl-0">
               <span>{{ $t('admin.health.items', { count: lib.item_count, number: $n(lib.item_count) }) }}</span>
-              <span>{{ lib.last_scanned_at ? $t('admin.health.scanned', { time: formatTime(lib.last_scanned_at + 'Z') }) : $t('admin.health.neverScanned') }}</span>
+              <span>{{ lib.last_scanned_at ? $t('admin.health.scanned', { time: formatTime(lib.last_scanned_at) }) : $t('admin.health.neverScanned') }}</span>
             </div>
             <p v-if="!lib.path_exists" class="basis-full text-[12px] text-destructive">
               {{ $t('admin.health.unreachable') }}
@@ -199,6 +199,7 @@ import api from '../api/client';
 import { useDialogStore } from '../stores/dialog';
 import SectionHeader from './settings/SectionHeader.vue';
 import { t, n, d } from '../i18n';
+import { parseServerDate } from '../utils/settingsFormat';
 import { RefreshCw, CheckCircle2, AlertTriangle, ChevronDown, Archive, Undo2 } from '@lucide/vue';
 
 defineEmits(['open-metadata']);
@@ -228,7 +229,8 @@ const allClear = computed(() => tiles.value.every((tile) => tile.count === 0));
 
 function formatTime(value) {
   if (!value) return '';
-  return d(value, { year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' }) || String(value);
+  const date = parseServerDate(String(value));
+  return d(date, { year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' }) || String(value);
 }
 
 let requestId = 0;

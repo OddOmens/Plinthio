@@ -1,0 +1,92 @@
+{
+  "anilist": {
+    "name": "AniList",
+    "desc": "Anime- und Mangalisten per Benutzername: Folgen, Bände, Wertungen, Abschlussdaten und eigene Listen",
+    "intro": "Gib deinen AniList-Benutzernamen ein. Nur eine öffentliche Liste kann gelesen werden:",
+    "steps": {
+      "1": "Dein Benutzername steht in der Adresse deines Profils: anilist.co/user/DeinName.",
+      "2": "Ist deine Liste privat, mach sie für den Import öffentlich oder exportiere sie in den Listeneinstellungen von AniList als XML und importiere diese Datei über MyAnimeList.",
+      "3": "Deine eigenen Listen werden zu Bibliotheken, die du vor dem Bestätigen benennen kannst."
+    },
+    "hint": "An AniList wird nur dein Benutzername gesendet.",
+    "warnings": {
+      "chaptersOnly": "{file}: Einige Mangas sind nur in Kapiteln gezählt, daher konnten ihre Bände nicht als gelesen markiert werden."
+    }
+  },
+  "myanimelist": {
+    "name": "MyAnimeList",
+    "desc": "Anime- und Mangalisten: gesehene Folgen, gelesene Bände, Wertungen, Abschlussdaten und Merkliste",
+    "intro": "Exportiere beide Listen auf MyAnimeList und wähle die zwei Dateien hier zusammen aus:",
+    "steps": {
+      "1": "Öffne angemeldet auf myanimelist.net die Seite myanimelist.net/panel.php?go=export.",
+      "2": "Wähle Anime List und klicke auf Export My List, danach dasselbe mit Manga List. Jeder Download ist eine .xml.gz-Datei; du musst sie nicht entpacken.",
+      "3": "Von Kitsu: Exportiere deine Bibliothek in den Kitsu-Einstellungen als MyAnimeList-XML-Datei und wähle diese Datei hier aus."
+    },
+    "hint": "Eine Serie, die dieser Server mit AniList abgeglichen hat, wird über ihre ID gefunden, jede andere über ihren Titel. Eine spätere Staffel wie Season 2 landet in dieser Staffel der Serie.",
+    "fileKinds": {
+      "animeList": "Animeliste",
+      "mangaList": "Mangaliste"
+    },
+    "warnings": {
+      "chaptersOnly": "{file}: Einige Mangas sind nur in Kapiteln gezählt, daher konnten ihre Bände nicht als gelesen markiert werden."
+    }
+  },
+  "letterboxd": {
+    "name": "Letterboxd",
+    "desc": "Gesehene Filme mit Datum, Bewertungen, Merkliste und Listen",
+    "intro": "Exportiere auf letterboxd.com deine Daten und wähle dann hier die ZIP-Datei aus:",
+    "steps": {
+      "1": "Öffne Settings, dann den Tab Data, und wähle Export your data.",
+      "2": "Wähle die heruntergeladene ZIP-Datei. Einzelne Dateien daraus, etwa diary.csv, gehen auch."
+    },
+    "hint": "Letterboxd hat keine Film-IDs, daher werden Filme über Titel und Jahr zugeordnet. Jede Liste wird zu einer deiner Bibliotheken.",
+    "fileKinds": {
+      "export": "Letterboxd-Export",
+      "diary": "Tagebuch",
+      "ratings": "Bewertungen",
+      "watched": "Gesehene Filme",
+      "watchlist": "Merkliste",
+      "list": "Liste"
+    }
+  },
+  "imdb": {
+    "name": "IMDb",
+    "desc": "Bewertungen, Merkliste und Listen",
+    "intro": "Exportiere auf imdb.com, was du brauchst, und wähle dann hier alle CSV-Dateien auf einmal aus:",
+    "steps": {
+      "1": "Bewertungen: Öffne Your ratings und wähle Export.",
+      "2": "Merkliste: Öffne deine Watchlist und wähle Export.",
+      "3": "Listen: Öffne eine Liste und wähle Export. Jede Liste wird zu einer deiner Bibliotheken.",
+      "4": "IMDb bereitet die Dateien vor. Lade sie unter Your exports herunter, sobald sie fertig sind."
+    },
+    "hint": "Ein bewerteter Film wird als gesehen markiert, ohne Datum, denn IMDb speichert nicht, wann du ihn gesehen hast. Eine bewertete Serie bringt nur ihre Bewertung mit.",
+    "fileKinds": {
+      "ratings": "Bewertungen",
+      "watchlist": "Merkliste",
+      "list": "Liste"
+    },
+    "warnings": {
+      "episodes": "{file} bewertet einzelne Folgen. IMDb gibt nicht an, zu welcher Serie sie gehören, deshalb werden sie ausgelassen."
+    }
+  },
+  "trakt": {
+    "name": "Trakt",
+    "desc": "Jedes Ansehen mit Datum, Bewertungen, Fortsetzungspunkte, Merkliste und Listen",
+    "intro": "Fordere auf trakt.tv deinen Datenexport an und wähle dann hier die ZIP-Datei aus:",
+    "steps": {
+      "1": "Öffne Settings, dann Data, und starte einen Export.",
+      "2": "Trakt schickt dir einen Link per E-Mail, sobald er fertig ist. Lade die ZIP-Datei herunter und wähle sie hier aus. Einzelne JSON-Dateien daraus gehen auch."
+    },
+    "hint": "Filme und Serien werden über ihre TMDB-, IMDb- und TVDB-IDs zugeordnet. Jede deiner Listen wird zu einer deiner Bibliotheken.",
+    "fileKinds": {
+      "export": "Trakt-Export",
+      "history": "Wiedergabeverlauf",
+      "watched": "Gesehen",
+      "ratings": "Bewertungen",
+      "playback": "Pausierte Titel",
+      "watchlist": "Merkliste",
+      "list": "Liste",
+      "lists": "Listennamen"
+    }
+  }
+}

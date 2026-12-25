@@ -88,15 +88,6 @@
     "tableCaptionDays": "Stunden pro Tag"
   },
   "top": {
-    "title": "Favoriten",
-    "shows": "Serien",
-    "movies": "Filme",
-    "audiobooks": "Hörbücher",
-    "books": "Bücher",
-    "manga": "Manga & Comics",
-    "authors": "Autoren",
-    "genres": "Genres",
-    "titles": "Am häufigsten gespielt",
     "finishedTimes": "{count}× beendet"
   },
   "estimated": "Ein Teil davon ({percent}) ist aus der Zeit vor dem Wiedergabeverlauf geschätzt und daher ungefähr.",
@@ -108,7 +99,6 @@
     "openRecap": "Deinen Rückblick öffnen",
     "share": "Mit anderen vergleichen",
     "shareDesc": "Zeig deine Summen (Stunden und Seiten, nie Titel) anderen auf diesem Server, die das ebenfalls eingeschaltet haben, und sieh ihre.",
-    "compareTitle": "Im Vergleich mit anderen",
     "compareDesc": "Nur Personen, die „Mit anderen vergleichen“ eingeschaltet haben, werden aufgeführt.",
     "server": "Der ganze Server",
     "serverDesc": "Alle auf diesem Server zusammen, du eingeschlossen. Ohne Namen."
@@ -193,7 +183,6 @@
       "kicker": "Alle auf {server}",
       "headline": "Zusammen: {time}",
       "people": "{count} Personen haben etwas abgespielt",
-      "share": "Davon warst du {percent}",
       "compare": "Unter denen, die vergleichen",
       "you": "davon du"
     },
@@ -229,7 +218,7 @@
     "titles": "Titel",
     "people": "Personen",
     "lastPlayed": "Zuletzt abgespielt",
-    "notInLibrary": "Nicht mehr in der Bibliothek",
+    "notInLibrary": "Nicht mehr auf dem Server",
     "empty": "In diesem Zeitraum passt nichts.",
     "showing": "{from}–{to} von {total}"
   },

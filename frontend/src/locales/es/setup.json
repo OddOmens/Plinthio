@@ -8,7 +8,7 @@
     "appearance": "Apariencia",
     "admin": "Cuenta de administrador",
     "media": "Tipos de contenido",
-    "libraries": "Bibliotecas",
+    "libraries": "Carpetas multimedia",
     "household": "Hogar",
     "access": "Acceso",
     "review": "Revisar y terminar"
@@ -26,13 +26,13 @@
   },
   "admin": {
     "title": "Tu cuenta de administrador",
-    "text": "Esta cuenta gestiona las bibliotecas, los ajustes y quién puede usar el servidor.",
+    "text": "Esta cuenta gestiona las carpetas multimedia, los ajustes y quién puede usar el servidor.",
     "passwordHint": "Al menos 8 caracteres. Cuanto más larga, mejor, sobre todo si vas a abrir Plinthio a internet.",
     "confirmPassword": "Confirmar contraseña"
   },
   "media": {
     "title": "¿Qué vas a guardar aquí?",
-    "text": "Aparecen en tu estantería. Cada persona elegirá también los suyos más adelante.",
+    "text": "Aparecen en Inicio. Cada persona elegirá también los suyos más adelante.",
     "types": {
       "audiobook": { "title": "Audiolibros", "desc": "Capítulos, marcadores y continuar donde lo dejaste." },
       "manga": { "title": "Manga y cómics", "desc": "Lector página a página, simple o doble." },
@@ -49,14 +49,14 @@
     "empty": "Todavía no hay carpetas.",
     "dockerHint": "En Docker, tu contenido está en {path}.",
     "appHint": "Elige cualquier carpeta de este equipo, por ejemplo {path}.",
-    "addNow": "+ Añadir ahora una carpeta de biblioteca",
-    "name": "Nombre de la biblioteca",
+    "addNow": "+ Añadir ahora una carpeta multimedia",
+    "name": "Nombre",
     "namePlaceholder": "p. ej. Mis audiolibros",
     "type": "Tipo",
     "path": "Ruta de la carpeta (en el host o en el contenedor)",
     "types": {
       "audiobooks": "Audiolibros",
-      "manga": "Manga / Cómics",
+      "manga": "Manga / cómics",
       "books": "Libros y PDF",
       "shows": "Series de TV",
       "movies": "Películas",
@@ -131,7 +131,7 @@
       "adminUsername": "Usuario administrador",
       "themeAccent": "Tema y acento",
       "media": "Contenido",
-      "libraries": "Bibliotecas",
+      "libraries": "Carpetas multimedia",
       "otherAccounts": "Otras cuentas",
       "parties": "Watch parties",
       "access": "Acceso"
@@ -149,7 +149,7 @@
     },
     "https": {
       "title": "Conexión segura en casa",
-      "text": "La app instalada y las descargas sin conexión necesitan HTTPS. Plinthio también está en {url} con su propio certificado, que cada dispositivo instala una vez (Documentos → Instalar la app móvil PWA). O usa Tailscale para tener una dirección de confianza sin instalar nada."
+      "text": "La app instalada y las descargas sin conexión necesitan HTTPS. Plinthio también está en {url} con su propio certificado, que cada dispositivo instala una vez; los pasos están en Documentos → App móvil (PWA). O usa Tailscale para tener una dirección de confianza sin instalar nada."
     }
   },
   "finished": {

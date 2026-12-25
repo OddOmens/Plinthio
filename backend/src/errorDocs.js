@@ -3,10 +3,10 @@ import { errorCatalog } from './errors.js';
 const SECTIONS = [
   { prefix: 'P0', title: 'General' },
   { prefix: 'P1', title: 'Sign-in & permissions' },
-  { prefix: 'P2', title: 'Libraries & scanning' },
+  { prefix: 'P2', title: 'Media folders & scanning' },
   { prefix: 'P3', title: 'Playback' },
   { prefix: 'P4', title: 'Metadata providers' },
-  { prefix: 'P5', title: 'Lists & requests' },
+  { prefix: 'P5', title: 'Libraries & requests' },
   { prefix: 'P6', title: 'Watch parties' },
   { prefix: 'P7', title: 'Live TV' }
 ];

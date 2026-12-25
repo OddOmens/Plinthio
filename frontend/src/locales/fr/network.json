@@ -3,6 +3,7 @@
   "description": "D'où Plinthio peut être utilisé, et la double authentification hors de la maison.",
   "checkAgain": "Vérifier à nouveau",
   "device": {
+    "title": "Cet appareil",
     "connectingFrom": "Cet appareil se connecte depuis {where}",
     "where": {
       "home": "votre réseau domestique",
@@ -39,7 +40,15 @@
     },
     "text": "Le serveur est ouvert à Internet. Il est vivement recommandé d'activer la double authentification pour les administrateurs (Paramètres → Sécurité)."
   },
+  "refusedAway": {
+    "title": {
+      "one": "{count} compte sera refusé hors de la maison",
+      "other": "{count} comptes seront refusés hors de la maison"
+    },
+    "text": "La double authentification est exigée hors de la maison et ces comptes ne l'ont pas. De l'extérieur, on leur dit seulement que le nom d'utilisateur ou le mot de passe est incorrect, alors prévenez-les : ils peuvent se connecter à la maison et l'activer dans Paramètres → Sécurité."
+  },
   "settings": {
+    "title": "Qui peut se connecter",
     "remoteAccess": {
       "title": "Autoriser l'accès depuis l'extérieur du réseau domestique",
       "text": "Désactivé : seuls les appareils à la maison (et sur Tailscale, ci-dessous) peuvent se connecter ou utiliser quoi que ce soit ; Internet obtient « Disponible uniquement à la maison ». Activé : toute personne dont le compte est autorisé hors de la maison peut se connecter de n'importe où. Cela décide seulement qui peut entrer : atteindre le serveur depuis Internet nécessite aussi Tailscale Funnel (sans domaine) ou une adresse web (le module adresse publique)."
@@ -55,6 +64,7 @@
     }
   },
   "accounts": {
+    "title": "Comptes et double authentification",
     "total": "Comptes",
     "withTwoFactor": "Avec double authentification",
     "homeOnly": "Maison uniquement",

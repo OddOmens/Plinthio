@@ -1,0 +1,17 @@
+[
+  {
+    "rated_at": "2025-06-11T08:00:00.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Heat",
+      "year": 1995,
+      "ids": {
+        "trakt": 1050,
+        "slug": "heat-1995",
+        "imdb": "tt0113277",
+        "tmdb": 949
+      }
+    }
+  }
+]

@@ -1,13 +1,13 @@
 <template>
   <SectionHeader :title="$t('settings.apps.title')" :description="$t('settings.apps.description')" />
 
-  <SettingsCard :title="$t('link.title')" :description="$t('link.intro')">
+  <SettingsCard id="apps-device-code" :title="$t('link.title')" :description="$t('link.intro')">
     <div class="max-w-lg">
       <DeviceSignIn />
     </div>
   </SettingsCard>
 
-  <SettingsCard :title="$t('settings.apps.reading.title')">
+  <SettingsCard id="apps-reading-urls" :title="$t('settings.apps.reading.title')">
     <template #description>
       <I18nT keypath="settings.apps.reading.desc" tag="">
         <template #username><span class="font-mono text-foreground">{{ authStore.user?.username }}</span></template>
@@ -31,7 +31,7 @@
     </div>
   </SettingsCard>
 
-  <SettingsCard :title="$t('settings.apps.keys.title')" flush>
+  <SettingsCard id="apps-api-keys" :title="$t('settings.apps.keys.title')" flush>
     <template #description>
       <I18nT keypath="settings.apps.keys.desc" tag="">
         <template #header><code class="font-mono text-[12px] bg-muted px-1 py-0.5 rounded">X-API-Key</code></template>
@@ -88,6 +88,7 @@ import api from '../../../api/client';
 import { useAuthStore } from '../../../stores/auth';
 import { useDialogStore } from '../../../stores/dialog';
 import { formatDate } from '../../../utils/settingsFormat';
+import { useCopy } from '../../../composables/useCopy';
 import { t } from '../../../i18n';
 import SectionHeader from '../SectionHeader.vue';
 import SettingsCard from '../SettingsCard.vue';
@@ -119,18 +120,7 @@ const readingApps = computed(() => [
   }
 ]);
 
-const copiedId = ref('');
-let copiedTimer = null;
-async function copy(text, id) {
-  try {
-    await navigator.clipboard.writeText(text);
-    copiedId.value = id;
-    clearTimeout(copiedTimer);
-    copiedTimer = setTimeout(() => { copiedId.value = ''; }, 2000);
-  } catch (err) {
-    console.warn('Could not copy:', err);
-  }
-}
+const { copiedId, copy } = useCopy();
 
 const apiKeys = ref([]);
 const newKeyName = ref('');

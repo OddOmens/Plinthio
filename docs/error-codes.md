@@ -108,9 +108,9 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 ### P107: Wrong username or password
 
-*HTTP 401.* The sign-in details did not match an account.
+*HTTP 401.* The sign-in details did not match an account. Away from home, every refused sign-in gets this code, so a guess never confirms a password: a home-only account, an expired one, or one without two-factor where it is required too.
 
-**What to do:** Check the username and password. An admin can reset a password in Admin → Users.
+**What to do:** Check the username and password. An admin sees the real reason in Admin → Activity, and the account owner in Settings → Sign-ins & history. An admin can reset a password in Admin → Users.
 
 ### P108: Too many sign-in attempts
 
@@ -160,21 +160,21 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 **What to do:** In Settings → Sync & history → Kobo, add the device again and copy its new address into the Kobo's `api_endpoint` setting.
 
-## Libraries & scanning
+## Media folders & scanning
 
-### P200: Library folder not found
+### P200: Media folder not found
 
-*HTTP 400.* The folder a library points at does not exist inside the server (or container).
+*HTTP 400.* The media folder's path does not exist inside the server (or container).
 
-**What to do:** In Docker, your media is mounted at /media, so library paths look like /media/Movies. Check MEDIA_DIR in docker/.env points at the right host folder.
+**What to do:** In Docker, your media is mounted at /media, so media folder paths look like /media/Movies. Check MEDIA_DIR in docker/.env points at the right host folder.
 
-### P201: Library folder unreadable (I/O error)
+### P201: Media folder unreadable (I/O error)
 
 *HTTP 500.* Reading the folder failed with EIO. Almost always the drive behind it disconnected or was remounted, leaving a stale mount. A remounted USB drive can come back under a new path such as /media/you/Drive1.
 
 **What to do:** Check the drive is connected and mounted (`mount | grep media`). Point MEDIA_DIR at its current mount path and recreate the container. Mounting the drive by UUID in /etc/fstab keeps the path stable.
 
-### P202: Library folder permission denied
+### P202: Media folder permission denied
 
 *HTTP 403.* The folder exists but the Plinthio process cannot read it (EACCES).
 
@@ -182,7 +182,7 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 ### P203: Not a folder
 
-*HTTP 400.* The library path points at a file rather than a directory.
+*HTTP 400.* The media folder path points at a file rather than a directory.
 
 **What to do:** Choose the folder that contains your media.
 
@@ -200,9 +200,9 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 ### P206: Podcast already followed
 
-*HTTP 409.* The feed address is already in this podcasts library.
+*HTTP 409.* The feed address is already in this podcasts folder.
 
-**What to do:** Open the podcast in the library instead. To start over, unfollow it first.
+**What to do:** Open the podcast you already follow instead. To start over, unfollow it first.
 
 ## Playback
 
@@ -210,13 +210,13 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 *HTTP 404.* No item with that id exists, or it is hidden from this account by an admin or parental controls.
 
-**What to do:** Refresh the library. A rescan may have replaced the item.
+**What to do:** Refresh the page. A rescan may have replaced the item.
 
 ### P301: Media file missing
 
-*HTTP 404.* The item is in the library but its file is gone. It was moved, renamed or deleted, or the drive is not mounted.
+*HTTP 404.* The item is on the server but its file is gone. It was moved, renamed or deleted, or the drive is not mounted.
 
-**What to do:** Check the drive is mounted, then rescan the library.
+**What to do:** Check the drive is mounted, then rescan the media folder.
 
 ### P302: Media file unreadable
 
@@ -332,7 +332,7 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 *HTTP 502.* The provider is refusing requests because too many were sent.
 
-**What to do:** Wait a minute. Batch matching large libraries can trigger this.
+**What to do:** Wait a minute. Batch matching many titles can trigger this.
 
 ### P403: Provider unreachable
 
@@ -358,23 +358,29 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 **What to do:** Copy a new API token from hardcover.app → Settings → API and save it in Settings → Sync & history → Hardcover.
 
-## Lists & requests
+### P407: Changed somewhere else
 
-### P500: List not found
+*HTTP 409.* Another person, device or app saved this title's details after the editor loaded them, so saving would have overwritten their changes.
 
-*HTTP 404.* The list or folder does not exist or belongs to someone else.
+**What to do:** Reload the title to see the current details, then make your change again.
 
-**What to do:** Refresh the Lists page.
+## Libraries & requests
 
-### P501: Wrong kind of title for this list
+### P500: Library not found
 
-*HTTP 400.* Each list holds one category: Movies, Shows, Anime, Read or Listen.
+*HTTP 404.* The library does not exist, or it belongs to someone else.
 
-**What to do:** Add it to a list in the matching category.
+**What to do:** Refresh the Libraries page.
 
-### P502: Already in list
+### P501: Wrong kind of title for this library
 
-*HTTP 409.* The title was added to this list before.
+*HTTP 400.* A library made under Movies, Shows, Anime, Read or Listen only holds that kind of title.
+
+**What to do:** Add it to a library in the matching category, or to a mixed library.
+
+### P502: Already in this library
+
+*HTTP 409.* The title was added to this library before.
 
 **What to do:** Nothing to do.
 
@@ -384,11 +390,11 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 **What to do:** Its status is shown on the Requests page.
 
-### P504: Already in the library
+### P504: Already on the server
 
 *HTTP 409.* A request for this title was accepted and marked as added.
 
-**What to do:** Search the library for it.
+**What to do:** Search for it.
 
 ### P505: Request can no longer be withdrawn
 
@@ -408,7 +414,7 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 
 **What to do:** Check the address and API key under Admin → Features → Requests. The address must be one the Plinthio server itself can reach: inside Docker, `localhost` is the Plinthio container, not the machine it runs on.
 
-### P508: Smart list rules not valid
+### P508: Smart library rules not valid
 
 *HTTP 400.* A rule names a field or comparison Plinthio doesn't know, or has a missing or out-of-range value. The message says which rule.
 
@@ -425,6 +431,66 @@ Codes marked *app* are raised by the web app itself rather than returned by the 
 *HTTP 409.* An ebook can have one companion audiobook, and an audiobook one ebook.
 
 **What to do:** Unlink the current companion on the title's page first, then link the new one.
+
+### P511: Export file not recognised
+
+*HTTP 400.* A file uploaded to Settings → Sync & history → Import from another app is not one of the exports Plinthio reads for the app chosen there, or it was changed after it was downloaded. The response names the file.
+
+**What to do:** Upload the files the other app downloads, unchanged. The card lists the files each app gives and how to download them.
+
+### P512: Import too large
+
+*HTTP 413.* An import takes up to 6 files, each up to the size the card shows for that app (16 MB for most exports, more for database files), with up to 200,000 rows between them. A server import stops at the same number of rows.
+
+**What to do:** Import in parts: export one library, collection or year at a time from the other app, and import each.
+
+### P513: Import preview expired
+
+*HTTP 404.* A preview is kept for a day and can be confirmed once. It was already imported, cancelled, replaced by a newer preview, or is more than a day old.
+
+**What to do:** Choose the files again to get a fresh preview, then confirm it.
+
+### P514: Other server unreachable
+
+*HTTP 502.* Importing from another server needs Plinthio itself to connect to it. The address did not answer, or answered too slowly.
+
+**What to do:** Check the address, including http or https and the port. It must be one the Plinthio server can reach: inside Docker, `localhost` is the Plinthio container, not the machine it runs on.
+
+### P515: Other server refused the sign-in
+
+*HTTP 502.* The server answered, but turned down the API key, token or username and password that were entered.
+
+**What to do:** Create a new API key on the other server, or check the username and password, and try again. They are used for this one import and not kept.
+
+### P516: Not the expected server
+
+*HTTP 502.* Something answered at the address, but not as the app chosen for the import does: it may be another app, a version Plinthio cannot read, a page in front of the server, or an answer too large to read.
+
+**What to do:** Check that the address opens the other app in a browser, and choose the matching app on the card. If the server sits behind a reverse proxy, use the address that reaches the app itself.
+
+### P517: Address not allowed for imports
+
+*HTTP 403.* Addresses on the local network, and the machine Plinthio runs on, are only for admins, unless an admin has listed the server under Admin → Features → Servers people may import from. Some addresses are never used.
+
+**What to do:** Ask an admin to add the server to Servers people may import from, or to run the import for you.
+
+### P518: Archive too large to unpack
+
+*HTTP 413.* A ZIP or compressed file holds more files, or unpacks to more data, than an import reads, or it is protected with a password.
+
+**What to do:** Upload the export as the other app made it. If it really is that large, export a smaller part, such as one year or one list, and import each.
+
+### P519: Account not found
+
+*HTTP 404.* The other service has no account with that username, or its list is private, so there is nothing Plinthio can read.
+
+**What to do:** Check the spelling of the username. If the list is private, make it public on the other service for the import, or download its export file and upload that instead.
+
+### P520: Other service busy
+
+*HTTP 503.* The other app or service answered that too many requests were made, or that it is temporarily unavailable.
+
+**What to do:** Wait a few minutes and run the import again. Nothing from the stopped attempt was saved.
 
 ## Watch parties
 

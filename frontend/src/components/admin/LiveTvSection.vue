@@ -3,7 +3,7 @@
     <SaveStatus :status="setting.status.value" :message="setting.message.value" />
   </SectionHeader>
 
-  <SettingsCard>
+  <SettingsCard id="live-enable">
     <ToggleRow
       :label="$t('admin.liveTv.switch.label')"
       :description="$t('admin.liveTv.switch.desc')"
@@ -22,7 +22,7 @@
   </SettingsCard>
 
   <!-- Where the channels come from -->
-  <SettingsCard :title="$t('admin.liveTv.sources.title')" :description="$t('admin.liveTv.sources.desc')" flush>
+  <SettingsCard id="live-sources" :title="$t('admin.liveTv.sources.title')" :description="$t('admin.liveTv.sources.desc')" flush>
     <template #actions>
       <button type="button" @click="showAdd = true" class="btn btn-primary">
         <Plus class="w-3.5 h-3.5" /> {{ $t('admin.liveTv.sources.add') }}
@@ -95,15 +95,17 @@
   </SettingsCard>
 
   <!-- Whole sets to hide: categories, languages, countries, stream hosts -->
-  <LiveFilters v-if="sources.length" :version="channelsVersion + channelEditsVersion + healthVersion" @changed="filtersVersion++" />
+  <LiveFilters v-if="sources.length" id="live-filters" :version="channelsVersion + channelEditsVersion + healthVersion" @changed="filtersVersion++" />
 
   <!-- Spotting channels that have gone offline -->
-  <LiveHealth v-if="sources.length" :version="channelsVersion + checksVersion" @changed="healthVersion++" @show-offline="showOffline" />
+  <LiveHealth v-if="sources.length" id="live-health" :version="channelsVersion + checksVersion" @changed="healthVersion++" @show-offline="showOffline" />
 
   <!-- The admin's own sets of channels, in their own order -->
-  <LiveLineups v-if="sources.length" @update:lineups="lineups = $event" :version="channelsVersion + lineupsVersion" @changed="lineupEditsVersion++" />
+  <div v-if="sources.length" id="live-lineups" class="scroll-mt-24 rounded-xl">
+    <LiveLineups @update:lineups="lineups = $event" :version="channelsVersion + lineupsVersion" @changed="lineupEditsVersion++" />
+  </div>
 
-  <div v-if="sources.length" ref="managerEl" class="scroll-mt-4">
+  <div v-if="sources.length" id="live-channels" ref="managerEl" class="scroll-mt-24 rounded-xl">
     <LiveChannelManager
       ref="manager"
       :sources="sources"
@@ -322,8 +324,5 @@ async function submitEdit() {
   }
 }
 
-onMounted(() => {
-  store.fetchCustomization();
-  loadSources();
-});
+onMounted(loadSources);
 </script>

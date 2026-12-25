@@ -37,13 +37,20 @@ export function creatorLabel(mediaType) {
   return !mediaType || mediaType === 'all' ? t('vocab.anyCreator') : vocabFor(mediaType).creator;
 }
 
-// "Vol 3", "S2 · E5" (episodes store season + episode/1000 in `volume`), "Book 2".
+// Episodes store season + episode/1000 in `volume` (S02E05 is 2.005); episode 0 means the
+// whole season.
+export function seasonEpisode(volume) {
+  const v = Number(volume);
+  const season = Math.floor(v);
+  return { season, episode: Math.round((v - season) * 1000) };
+}
+
+// "Vol 3", "S2 · E5", "Book 2".
 export function entryLabel(item) {
   if (item?.volume == null) return item?.title || '';
   const v = Number(item.volume);
   if (item.media_type === 'show' || item.media_type === 'anime') {
-    const season = Math.floor(v);
-    const episode = Math.round((v - season) * 1000);
+    const { season, episode } = seasonEpisode(v);
     return episode > 0
       ? t(`vocab.${item.media_type}.entry`, { season, episode })
       : t(`vocab.${item.media_type}.season`, { season });

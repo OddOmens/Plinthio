@@ -1,0 +1,144 @@
+{
+  "title": "詳細を編集",
+  "sections": "セクション",
+  "tabs": {
+    "details": "詳細",
+    "people": "人物",
+    "description": "説明",
+    "tags": "タグ",
+    "artwork": "画像",
+    "identify": "照合"
+  },
+  "changed": "変更あり",
+  "loading": "現在の詳細を読み込んでいます…",
+  "loadFailed": "現在の詳細を読み込めませんでした。",
+  "manyHint": "ここでの変更はすべてに適用されます。変更しない項目は、それぞれの値がそのまま残ります。",
+  "mixed": "混在：空欄のままにするとそれぞれの値を保持します",
+  "mixedShort": "混在",
+  "renameHint": "保存すると、すべての項目でシリーズ名が変わります。",
+  "statusPlaceholder": "例：連載中、完結",
+  "statuses": {
+    "ongoing": "連載中",
+    "completed": "完結",
+    "hiatus": "休止中",
+    "cancelled": "打ち切り",
+    "ended": "終了",
+    "returning": "継続予定"
+  },
+  "ageRatingHint": "ペアレンタルコントロールで使われます（管理 → ユーザー）。",
+  "people": {
+    "commaHint": "名前はカンマで区切ってください。",
+    "chipHint": "名前ごとに Enter を押すかカンマを入力してください。"
+  },
+  "description": {
+    "count": {
+      "other": "{number} 文字"
+    }
+  },
+  "tags": {
+    "hint": "サーバーにあるジャンルを選ぶか、新しく入力してください。",
+    "addGenre": "ジャンルを追加",
+    "addTheme": "テーマを追加",
+    "remove": "{name} を削除"
+  },
+  "artwork": {
+    "currentPoster": "現在のポスター",
+    "newPoster": "新しいポスター",
+    "newTag": "新規",
+    "none": "ポスターなし",
+    "staged": "保存を押したときに保存されます。",
+    "previewFailed": "このリンクはここでは画像として表示できません。保存すれば使える場合もあります。別のリンクも試してください。",
+    "keepCurrent": "現在のものを残す",
+    "lockedTitle": "手動で選択",
+    "unlockedTitle": "ロックなし",
+    "lockedHint": "スキャンや自動照合でもこのポスターは変わりません。",
+    "unlockedHint": "スキャンや自動照合でこのポスターが置き換わることがあります。",
+    "removeLock": "ロックを解除",
+    "addLock": "ロック",
+    "uploadLabel": "このデバイスから",
+    "upload": "画像を選択",
+    "uploadHint": "JPEG、PNG、WebP、15 MB まで。ポスターにドロップすることもできます。",
+    "uploadHintMany": "すべてに同じポスターを設定します。JPEG、PNG、WebP、15 MB まで。",
+    "linkLabel": "リンクから",
+    "useLink": "リンクを使う",
+    "fromSearch": "検索結果から",
+    "useFrom": "{source} の {title} のポスターを使う",
+    "searchFirst": "「照合」で検索すると、ここでプロバイダーのポスターを選べます。",
+    "notImage": "このファイルは画像ではありません。",
+    "tooBig": "この画像は 15 MB を超えています。",
+    "badLink": "http:// または https:// で始まるリンクを入力してください。",
+    "failed": "新しいポスターをダウンロードできなかったため、以前のものをそのまま使っています。その他の変更は保存されました。",
+    "someFailed": {
+      "other": "{count} 件のタイトルで新しいポスターをダウンロードできなかったため、以前のポスターのままです。"
+    }
+  },
+  "identify": {
+    "intro": "{provider} を検索して、必要な詳細を取り込みます。保存を押すまで何も保存されません。",
+    "queryLabel": "検索するタイトル",
+    "failed": "検索できませんでした。管理 → メタデータ → ソースを確認して、もう一度お試しください。",
+    "useAll": "すべて使う",
+    "useMatch": "この結果を使う",
+    "compareTitle": "{source} から取り込む項目を選択",
+    "nothingNew": "この結果には現在と異なる項目がありません。",
+    "use": "使う",
+    "field": "項目",
+    "current": "現在",
+    "poster": "ポスター",
+    "empty": "（空）",
+    "syncEpisodes": "各エピソードのタイトル、あらすじ、放送日も更新する",
+    "useSelected": "選択した項目を使う",
+    "applied": {
+      "other": "{count} 項目を入力しました。確認してから保存を押してください。"
+    },
+    "appliedSkipped": {
+      "other": "{count} 項目を入力し、ロックされた {skipped} 項目はそのままにしました。保存を押すと変更が保存されます。"
+    }
+  },
+  "lock": {
+    "locked": "ロック中：スキャンや自動照合ではこの項目は変わりません。クリックで解除します。",
+    "unlocked": "ロックなし：スキャンや自動照合でこの項目が変わることがあります。クリックでロックします。",
+    "some": "一部でロックされています。クリックするとすべてで解除します。",
+    "pending": "変更を保存するとロックされ、スキャンや照合でも保持されます。クリックするとロックせずに保存します。",
+    "lock": "{field} をロック",
+    "unlock": "{field} のロックを解除",
+    "tagLocked": "ロック中",
+    "tagPending": "保存時にロック",
+    "tagUnlocking": "保存時に解除",
+    "tagSome": "一部ロック"
+  },
+  "language": {
+    "notSet": "未設定",
+    "other": "その他…",
+    "list": "一覧"
+  },
+  "errors": {
+    "titleRequired": "タイトルは空にできません。",
+    "number": "2 や 2.5 のような数字を入力してください。",
+    "isbn": "ISBN は 10 桁または 13 桁です。",
+    "language": "en、fr、pt-BR のような言語コードを使ってください。",
+    "date": "日付は年（2019）か完全な日付（2019-06-26）にすると並べ替えやすくなります。"
+  },
+  "conflict": {
+    "message": "開いた後に別の場所で変更されたため、何も保存されませんでした。",
+    "reload": "再読み込み",
+    "reloaded": "最新の詳細を読み込みました。ここでの変更は残っています。確認してもう一度保存してください。"
+  },
+  "discard": {
+    "title": "変更を破棄しますか？",
+    "message": {
+      "other": "保存していない変更が {count} 件あります。保存せずに閉じますか？"
+    },
+    "confirm": "破棄",
+    "keep": "編集を続ける"
+  },
+  "editingMany": "{things}を編集中",
+  "editingTitles": {
+    "other": "{count} 件のタイトルを編集中"
+  },
+  "changes": {
+    "other": "未保存の変更 {count} 件"
+  },
+  "noChanges": "未保存の変更はありません",
+  "saved": "保存しました",
+  "saveFailed": "保存できませんでした。"
+}

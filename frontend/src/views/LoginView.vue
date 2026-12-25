@@ -24,7 +24,6 @@
 
       <!-- Sign-in card -->
       <div class="w-full bg-card/80 backdrop-blur-xl border border-border rounded-2xl p-6 sm:p-7 shadow-2xl login-in login-in-late">
-        <!-- Expired Account State -->
         <div v-if="isExpired" class="flex flex-col items-center text-center py-2 animate-in fade-in duration-200">
           <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center mb-3.5 shadow-sm">
             <Lock class="w-6 h-6" />
@@ -114,7 +113,6 @@
           </div>
         </form>
 
-        <!-- Regular Login Form -->
         <template v-else>
           <!-- The admin's notice (Admin → Appearance → Name and sign-in notice), read before signing in -->
           <div

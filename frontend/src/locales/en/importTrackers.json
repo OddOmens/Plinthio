@@ -1,0 +1,92 @@
+{
+  "anilist": {
+    "name": "AniList",
+    "desc": "Anime and manga lists by username: episodes, volumes, scores, finish dates and custom lists",
+    "intro": "Enter your AniList username. Only a public list can be read:",
+    "steps": {
+      "1": "Your username is in your profile's address: anilist.co/user/YourName.",
+      "2": "If your list is private, make it public for the import, or export it as XML in AniList's list settings and import that file with MyAnimeList.",
+      "3": "Your custom lists become libraries, and you can name them before you confirm."
+    },
+    "hint": "Only your username is sent to AniList.",
+    "warnings": {
+      "chaptersOnly": "{file}: some manga are counted in chapters only, so their volumes couldn't be marked as read."
+    }
+  },
+  "myanimelist": {
+    "name": "MyAnimeList",
+    "desc": "Anime and manga lists: episodes watched, volumes read, scores, finish dates and plan to watch",
+    "intro": "Export both of your lists on MyAnimeList, then choose the two files here at once:",
+    "steps": {
+      "1": "Signed in on myanimelist.net, open myanimelist.net/panel.php?go=export.",
+      "2": "Choose Anime List and select Export My List, then do the same with Manga List. Each download is an .xml.gz file; there's no need to unpack it.",
+      "3": "From Kitsu, export your library as a MyAnimeList XML file in Kitsu's settings and choose that file here."
+    },
+    "hint": "A show this server has matched with AniList is found by its id; any other by its title. A later season, such as Season 2, goes to that season of the show.",
+    "fileKinds": {
+      "animeList": "Anime list",
+      "mangaList": "Manga list"
+    },
+    "warnings": {
+      "chaptersOnly": "{file}: some manga are counted in chapters only, so their volumes couldn't be marked as read."
+    }
+  },
+  "letterboxd": {
+    "name": "Letterboxd",
+    "desc": "Watched films with their dates, ratings, watchlist and lists",
+    "intro": "On letterboxd.com, export your data, then choose the ZIP here:",
+    "steps": {
+      "1": "Open Settings, then the Data tab, and choose Export your data.",
+      "2": "Choose the ZIP that downloads. Single files from it, such as diary.csv, work too."
+    },
+    "hint": "Letterboxd has no film ids, so films are matched by title and year. Each list becomes one of your libraries.",
+    "fileKinds": {
+      "export": "Letterboxd export",
+      "diary": "Diary",
+      "ratings": "Ratings",
+      "watched": "Watched films",
+      "watchlist": "Watchlist",
+      "list": "List"
+    }
+  },
+  "imdb": {
+    "name": "IMDb",
+    "desc": "Ratings, watchlist and lists",
+    "intro": "On imdb.com, export any of these, then choose the CSV files here all at once:",
+    "steps": {
+      "1": "Ratings: open Your ratings and choose Export.",
+      "2": "Watchlist: open your Watchlist and choose Export.",
+      "3": "Lists: open a list and choose Export. Each list becomes one of your libraries.",
+      "4": "IMDb prepares the files. Download them from Your exports once they are ready."
+    },
+    "hint": "A rated film is marked watched, without a date, since IMDb doesn't record when you watched it. A rated series only brings its rating.",
+    "fileKinds": {
+      "ratings": "Ratings",
+      "watchlist": "Watchlist",
+      "list": "List"
+    },
+    "warnings": {
+      "episodes": "{file} rates single episodes. IMDb doesn't say which show each belongs to, so they are left out."
+    }
+  },
+  "trakt": {
+    "name": "Trakt",
+    "desc": "Every watch with its date, ratings, resume points, watchlist and lists",
+    "intro": "On trakt.tv, request your data export, then choose the ZIP here:",
+    "steps": {
+      "1": "Open Settings, then Data, and start an export.",
+      "2": "Trakt emails you a link when it is ready. Download the ZIP and choose it here. Single JSON files from it work too."
+    },
+    "hint": "Films and shows are matched by their TMDB, IMDb and TVDB ids. Each of your lists becomes one of your libraries.",
+    "fileKinds": {
+      "export": "Trakt export",
+      "history": "Watch history",
+      "watched": "Watched",
+      "ratings": "Ratings",
+      "playback": "Paused titles",
+      "watchlist": "Watchlist",
+      "list": "List",
+      "lists": "List names"
+    }
+  }
+}

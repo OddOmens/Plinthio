@@ -1,8 +1,9 @@
 {
-  "title": "リスト",
-  "intro": "見たいもの、読みたいもの、聴きたいものを好きな順に。サーバーにまだないタイトルも入れられます。",
+  "title": "ライブラリ",
+  "intro": "「一気見したい映画」「デートの夜に観るドラマ」のような自分だけのライブラリです。好きな順に自分で入れられ、サーバーにまだないタイトルも入れられます。ルールに合うタイトルで自動的にいっぱいになるスマートライブラリも作れます。見えるのはあなただけです。",
   "requests": "リクエスト",
   "categories": {
+    "all": "すべて",
     "movies": "映画",
     "shows": "番組",
     "anime": "アニメ",
@@ -12,37 +13,31 @@
   "titleCount": {
     "other": "{count}タイトル"
   },
-  "newList": "新しいリスト",
-  "newListName": {
-    "movies": "映画リストの名前",
-    "shows": "番組リストの名前",
-    "anime": "アニメリストの名前",
-    "read": "読むリストの名前",
-    "listen": "聴くリストの名前"
+  "newList": "新しいライブラリ",
+  "index": {
+    "filter": "メディアの種類で絞り込む",
+    "search": "ライブラリを検索",
+    "none": "まだライブラリがありません。観たいものリスト、読む順番、お気に入りなど、好きなものを作りましょう。",
+    "noMatch": "一致するライブラリはありません。"
   },
-  "noLists": {
-    "movies": "映画のリストはまだありません。",
-    "shows": "番組のリストはまだありません。",
-    "anime": "アニメのリストはまだありません。",
-    "read": "読むリストはまだありません。",
-    "listen": "聴くリストはまだありません。"
-  },
-  "allLists": "すべてのリスト",
-  "listFallback": "リスト",
-  "notInLibrary": "{count}件はライブラリにありません",
+  "allLists": "すべてのライブラリ",
+  "listFallback": "ライブラリ",
+  "notInLibrary": "{count}件はサーバーにありません",
   "addTitles": "タイトルを追加",
-  "deleteList": "リストを削除",
+  "deleteList": "ライブラリを削除",
   "inList": "追加済み",
   "seriesTitle": "{series}：{title}",
   "empty": {
-    "title": "このリストはまだ空です",
-    "hint": "{addTitles}から、サーバーにあるかどうかに関係なく何でも検索できます。"
+    "title": "このライブラリにはまだ何もありません",
+    "hint": "{addTitles}から、サーバーにあるかどうかに関係なく何でも検索できます。",
+    "mixedHint": "タイトルの3点メニュー（{dots}）からここに追加できます。",
+    "smart": "今はルールに合うタイトルがありません。"
   },
   "moveEarlier": "前へ移動",
   "moveLater": "後ろへ移動",
-  "removeFromList": "リストから削除",
+  "removeFromList": "ライブラリから削除",
   "request": "リクエスト",
-  "requestHint": "ライブラリへの追加を管理者に依頼します",
+  "requestHint": "サーバーへの追加を管理者に依頼します",
   "requestStatus": {
     "pending": "保留中",
     "accepted_pending": "承認済み",
@@ -50,32 +45,36 @@
     "rejected": "却下"
   },
   "deleteDialog": {
-    "title": "リストを削除しますか？",
-    "message": "「{name}」を削除します。ライブラリからは何も削除されません。",
-    "thisList": "このリスト"
+    "title": "ライブラリを削除しますか？",
+    "message": "「{name}」を削除します。中のタイトルはサーバーに残ります。",
+    "thisList": "このライブラリ"
   },
   "addButton": {
     "inNamed": "{list}に追加済み",
-    "title": "リストに追加",
-    "list": "リスト",
-    "dialogLabel": "{title}をリストに追加",
-    "heading": "リストに追加",
-    "loading": "リストを読み込み中…",
-    "newPlaceholder": "新しいリスト…",
-    "firstPlaceholder": "最初のリストに名前を付けましょう（例：見たいもの）"
+    "title": "自分のライブラリに追加",
+    "list": "ライブラリ"
+  },
+  "picker": {
+    "title": "ライブラリに追加",
+    "loading": "ライブラリを読み込み中…",
+    "loadFailed": "ライブラリを読み込めませんでした。",
+    "empty": "これを入れられるライブラリはまだありません。下で作成できます。",
+    "newLibrary": "新しいライブラリ",
+    "namePlaceholder": "例：お気に入り、デートの夜",
+    "updateFailed": "ライブラリを更新できませんでした。",
+    "createFailed": "ライブラリを作成できませんでした。"
   },
   "errors": {
-    "loadLists": "リストを読み込めませんでした。",
-    "loadYourLists": "リストを読み込めませんでした。",
-    "createList": "リストを作成できませんでした。",
-    "createThatList": "そのリストを作成できませんでした。",
-    "gone": "そのリストはもう存在しません。",
-    "loadList": "このリストを読み込めませんでした。",
-    "deleteList": "そのリストを削除できませんでした。",
+    "loadLists": "ライブラリを読み込めませんでした。",
+    "gone": "そのライブラリはもうありません。",
+    "loadList": "このライブラリを読み込めませんでした。",
+    "deleteList": "そのライブラリを削除できませんでした。",
     "addTitle": "そのタイトルを追加できませんでした。",
-    "addToList": "そのリストに追加できませんでした。",
     "request": "リクエストを送信できませんでした。",
     "reorder": "新しい並び順を保存できませんでした。",
-    "remove": "その項目を削除できませんでした。"
-  }
+    "remove": "その項目を削除できませんでした。",
+    "rename": "そのライブラリの名前を変更できませんでした。"
+  },
+  "libraryName": "ライブラリ名",
+  "rename": "名前を変更"
 }

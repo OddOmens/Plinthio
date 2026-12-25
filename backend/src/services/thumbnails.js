@@ -22,7 +22,36 @@ export function hasThumbnail(itemId, width = 360) {
   return fs.existsSync(thumbPath);
 }
 
-/** Written via temp file + rename so readers never see a partial thumbnail. */
+// Item id -> { cover_path, title }, so serving a cover (routes/media.js) skips the database.
+export const coverPathCache = new Map();
+
+// Call when an item's cover_path changes so a stale path isn't served.
+export function invalidateCoverCache(itemId) {
+  coverPathCache.delete(itemId);
+}
+
+// Call after an item's cover file changed: its thumbnails were made from the old one.
+export function clearCoverCaches(itemId) {
+  for (const width of THUMB_WIDTHS) {
+    try { fs.unlinkSync(getThumbnailPath(itemId, width)); } catch (e) { /* not cached */ }
+  }
+  invalidateCoverCache(itemId);
+}
+
+function coverSignature(file) {
+  try {
+    const stat = fs.statSync(file);
+    return `${stat.ino}:${stat.size}:${stat.mtimeMs}`;
+  } catch (e) {
+    return null;
+  }
+}
+
+/**
+ * Written via temp file + rename so readers never see a partial thumbnail. A cover replaced
+ * while it was being rendered is rendered again, so a thumbnail of the old art never lands
+ * after the new cover's caches were cleared.
+ */
 export async function getOrCreateThumbnail(itemId, coverFilename, width = 360, quality = 80) {
   const thumbPath = getThumbnailPath(itemId, width);
 
@@ -35,29 +64,37 @@ export async function getOrCreateThumbnail(itemId, coverFilename, width = 360, q
     return null;
   }
 
-  const tempPath = `${thumbPath}.${Date.now()}.tmp`;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const tempPath = `${thumbPath}.${process.pid}.${Date.now()}.${attempt}.tmp`;
+    const before = coverSignature(coverFullPath);
+    try {
+      await sharp(coverFullPath)
+        .resize(width, null, {
+          fit: 'inside',
+          withoutEnlargement: true
+        })
+        .webp({
+          quality,
+          effort: 4
+        })
+        .toFile(tempPath);
 
-  try {
-    await sharp(coverFullPath)
-      .resize(width, null, {
-        fit: 'inside',
-        withoutEnlargement: true
-      })
-      .webp({
-        quality,
-        effort: 4
-      })
-      .toFile(tempPath);
-
-    fs.renameSync(tempPath, thumbPath);
-    return thumbPath;
-  } catch (err) {
-    if (fs.existsSync(tempPath)) {
-      try { fs.unlinkSync(tempPath); } catch (e) {}
+      if (coverSignature(coverFullPath) !== before) {
+        fs.unlinkSync(tempPath);
+        continue;
+      }
+      fs.renameSync(tempPath, thumbPath);
+      return thumbPath;
+    } catch (err) {
+      if (fs.existsSync(tempPath)) {
+        try { fs.unlinkSync(tempPath); } catch (e) {}
+      }
+      console.warn(`[Thumbnails] Failed to generate thumbnail for ${itemId}: ${oneLine(err.message)}`);
+      return coverFullPath;
     }
-    console.warn(`[Thumbnails] Failed to generate thumbnail for ${itemId}: ${oneLine(err.message)}`);
-    return coverFullPath;
   }
+  // Still being rewritten: serve the cover itself rather than cache a thumbnail of it.
+  return coverFullPath;
 }
 
 /** Pre-generates 360px thumbnails with a small worker pool to avoid saturating the CPU. */

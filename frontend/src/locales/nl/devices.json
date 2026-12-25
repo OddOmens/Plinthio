@@ -1,0 +1,72 @@
+{
+  "title": "Apparaten",
+  "description": "Overal waar je bent ingelogd, en manieren om een tv, e-reader of app te koppelen.",
+  "signedIn": {
+    "title": "Ingelogd",
+    "desc": "Elke browser, telefoon, tv en app die met jouw account is ingelogd. Herken je er een niet, log die dan uit.",
+    "empty": "Er zijn geen apparaten ingelogd.",
+    "legacy": "Dit apparaat is ingelogd voordat apparaten hier werden getoond. Het verschijnt zodra het zijn inlog vernieuwt, meestal de volgende keer dat Plinthio erop opent.",
+    "signOutOthers": "Alle andere apparaten uitloggen",
+    "othersTitle": "Alle andere apparaten uitloggen?",
+    "othersMessage": "Alle andere apparaten die met jouw account zijn ingelogd, moeten opnieuw inloggen. Dit apparaat blijft ingelogd en je API-sleutels blijven werken.",
+    "othersDone": {
+      "one": "{count} apparaat uitgelogd",
+      "other": "{count} apparaten uitgelogd"
+    },
+    "othersNone": "Er waren geen andere apparaten ingelogd",
+    "othersFailed": "Kon de andere apparaten niet uitloggen",
+    "everywhere": "Wil je ook dit apparaat uitloggen en je API-sleutels intrekken, gebruik dan “{action}” bij Beveiliging.",
+    "everywhereLink": "Beveiliging openen"
+  },
+  "row": {
+    "thisDevice": "Dit apparaat",
+    "where": {
+      "home": "Thuis",
+      "tailscale": "Via Tailscale",
+      "outside": "Buitenshuis"
+    },
+    "via": {
+      "password": "{when} ingelogd met wachtwoord",
+      "two-factor": "{when} ingelogd met tweestapsverificatie",
+      "code": "{when} ingelogd met een code",
+      "setup": "{when} ingelogd bij de installatie",
+      "unknown": "{when} ingelogd"
+    },
+    "active": "Actief {when}",
+    "activeNow": "Nu actief",
+    "rename": "Naam wijzigen",
+    "renameLabel": "Naam van {device} wijzigen",
+    "nameLabel": "Apparaatnaam",
+    "nameHint": "Maximaal 40 tekens. Laat leeg om de naam te gebruiken die het apparaat zelf opgeeft.",
+    "signOut": "Uitloggen",
+    "signOutLabel": "{device} uitloggen"
+  },
+  "confirm": {
+    "title": "Dit apparaat uitloggen?",
+    "message": "{device} moet opnieuw inloggen.",
+    "someoneMessage": "{device} moet opnieuw inloggen voordat {user} er Plinthio op kan gebruiken.",
+    "currentTitle": "Hier uitloggen?",
+    "currentMessage": "Dit is het apparaat dat je nu gebruikt. Je gaat terug naar de inlogpagina.",
+    "failed": "Kon dat apparaat niet uitloggen"
+  },
+  "link": {
+    "title": "Apparaat koppelen",
+    "desc": "Een tv of ander apparaat kan een korte code tonen in plaats van om je wachtwoord te vragen. Voer de code in om het met jouw account in te loggen.",
+    "button": "Code invoeren"
+  },
+  "kobo": {
+    "title": "Kobo-e-readers",
+    "desc": "Synchroniseer boeken en leesvoortgang met een Kobo via een eigen link."
+  },
+  "apiKeys": {
+    "desc": "Voor scripts en apps die inloggen met een sleutel in plaats van een wachtwoord."
+  },
+  "security": {
+    "seeDevices": "Je apparaten bekijken"
+  },
+  "admin": {
+    "title": "Apparaten",
+    "desc": "Waar {user} is ingelogd. Een apparaat dat je uitlogt, moet opnieuw inloggen.",
+    "empty": "{user} is nu nergens ingelogd."
+  }
+}

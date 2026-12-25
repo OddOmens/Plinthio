@@ -57,4 +57,32 @@ describe('one file, one row', () => {
     assert.equal(await mergeSamePathRows(db), 1);
     assert.deepEqual((await db.all('SELECT id FROM items WHERE path = ?', [file])).map((r) => r.id), ['c'.repeat(32)]);
   });
+
+  test('what a person set on the merged row comes across with its locks, and their poster is kept', async () => {
+    const db = await getDb();
+    const { config } = await import('../src/config/env.js');
+    const file = '/media/Shows/Show/Season 01/Show - S01E04.mkv';
+    const kept = 'd'.repeat(32); // has history, scanner values, a frame grab
+    const edited = 'e'.repeat(32); // the person's edits and uploaded poster
+    fs.mkdirSync(config.coversDir, { recursive: true });
+    fs.writeFileSync(path.join(config.coversDir, `${kept}.jpg`), 'frame');
+    fs.writeFileSync(path.join(config.coversDir, `${edited}.jpg`), 'poster');
+    await db.run(
+      `INSERT INTO items (id, library_id, title, series, volume, path, media_type, format, cover_path, cover_source, locked_fields, description)
+       VALUES (?, 'shows', 'Show - S01E04', 'Show', 1.004, ?, 'show', 'mkv', ?, 'frame', '["description"]', NULL),
+              (?, 'shows', 'The Hand Title', 'Hand Show', 1.004, ?, 'show', 'mkv', ?, 'upload', '["title","series","description"]', 'Typed.')`,
+      [kept, file, `${kept}.jpg`, edited, file, `${edited}.jpg`]
+    );
+    await db.run("INSERT INTO bookmarks (id, user_id, item_id, type, position) VALUES ('b4', 'u1', ?, 'show', 60)", [kept]);
+
+    assert.equal(await mergeSamePathRows(db), 1);
+    const row = await db.get('SELECT * FROM items WHERE path = ?', [file]);
+    assert.equal(row.id, kept);
+    assert.deepEqual([row.title, row.series], ['The Hand Title', 'Hand Show'], 'locked values come with their locks');
+    assert.equal(row.description, null, 'a description emptied and locked on the kept row stays empty');
+    assert.deepEqual(JSON.parse(row.locked_fields), ['title', 'series', 'description']);
+    assert.deepEqual([row.cover_path, row.cover_source], [`${edited}.jpg`, 'upload']);
+    assert.equal(fs.readFileSync(path.join(config.coversDir, `${edited}.jpg`), 'utf8'), 'poster');
+    assert.ok(!fs.existsSync(path.join(config.coversDir, `${kept}.jpg`)), 'the replaced frame grab is removed');
+  });
 });

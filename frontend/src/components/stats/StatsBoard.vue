@@ -45,7 +45,7 @@
           <label class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer">
             <input type="checkbox" class="w-4 h-4 rounded border-border text-primary flex-shrink-0" :checked="!hidden.has(id)" @change="toggle(id)" />
             <span class="min-w-0">
-              <span class="block text-sm text-foreground truncate" :class="hidden.has(id) ? 'text-muted-foreground line-through' : ''">{{ $t(`recap.modules.${id}`) }}</span>
+              <span class="block text-sm text-foreground whitespace-nowrap" :class="hidden.has(id) ? 'text-muted-foreground line-through' : ''">{{ $t(`recap.modules.${id}`) }}</span>
               <span v-if="!applies(id)" class="block text-[11px] text-muted-foreground">{{ $t('recap.board.notNow') }}</span>
             </span>
           </label>
@@ -113,7 +113,7 @@
 
             <ol v-else-if="id === 'replays'" class="space-y-2">
               <li v-for="r in report.replays" :key="r.itemId" class="flex items-center gap-3 min-w-0">
-                <img :src="coverUrl({ id: r.itemId }, { width: 80 })" alt="" loading="lazy" class="w-8 h-11 rounded object-cover bg-muted flex-shrink-0" @error="($event.target.style.visibility = 'hidden')" />
+                <img :src="coverUrl(reportCover(r), { width: 80 })" alt="" loading="lazy" class="w-8 h-11 rounded object-cover bg-muted flex-shrink-0" @error="($event.target.style.visibility = 'hidden')" />
                 <router-link :to="`/title/${r.itemId}`" class="text-sm font-medium text-foreground truncate hover:underline flex-1 min-w-0">{{ r.title }}</router-link>
                 <span class="text-xs font-mono font-semibold text-foreground bg-muted rounded-md px-1.5 py-0.5">×{{ n(r.finishes) }}</span>
               </li>
@@ -159,7 +159,7 @@ import { useAuthStore } from '../../stores/auth';
 import { coverUrl } from '../../utils/cover';
 import {
   fetchRecap, fetchAdminRecap, hasPlay, hoursText, countText, dayName, periodLabel,
-  periodFromQuery, periodQuery, presetPeriod, samePeriod, dayPeriod
+  periodFromQuery, periodQuery, presetPeriod, samePeriod, dayPeriod, reportCover
 } from '../../utils/recap';
 import SettingsCard from '../settings/SettingsCard.vue';
 import ToggleRow from '../settings/ToggleRow.vue';

@@ -1,17 +1,16 @@
 {
-  "lists": "清单",
+  "lists": "媒体库",
   "liveTv": "电视直播",
-  "searchLibrary": "搜索媒体库...",
-  "searchEverything": "搜索作品、作者、系列...",
+  "searchLibrary": "搜索",
+  "searchEverything": "搜索作品、作者、系列",
   "clearSearch": "清除搜索",
   "openMenu": "打开菜单",
   "closeMenu": "关闭菜单",
-  "backToShelves": "返回书架",
+  "backToShelves": "返回首页",
   "account": {
     "menuTitle": "帐户菜单（{name}）",
     "menuLabel": "{name} 的帐户菜单",
     "someone": "用户",
-    "avatar": "头像",
     "expires": "帐户到期时间：{date}",
     "expired": "已过期",
     "hoursLeft": "剩余{count}小时",
@@ -27,8 +26,8 @@
     "requests": "请求",
     "docs": "文档",
     "reportProblem": "报告问题",
-    "lightMode": "浅色模式",
-    "darkMode": "深色模式",
+    "theme": "主题",
+    "system": "系统",
     "logOut": "退出登录"
   },
   "update": {
@@ -40,6 +39,6 @@
     "dismissTitle": "在下个版本之前不再提示",
     "where": "在运行 Plinthio 的机器上，于 {file} 所在的文件夹中执行：",
     "backup": "新版本启动前，你的数据库会自动备份到 {folder}。",
-    "appHow": "从发布页面下载新的 Plinthio Server，直接覆盖安装。你的资料库和设置都会保留。"
+    "appHow": "从发布页面下载新的 Plinthio Server，直接覆盖安装。你的帐户、进度和设置都会保留。"
   }
 }

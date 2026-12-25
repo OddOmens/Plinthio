@@ -102,15 +102,6 @@
     "tableCaptionDays": "Godziny w dniach"
   },
   "top": {
-    "title": "Ulubione",
-    "shows": "Seriale",
-    "movies": "Filmy",
-    "audiobooks": "Audiobooki",
-    "books": "Książki",
-    "manga": "Mangi i komiksy",
-    "authors": "Autorzy",
-    "genres": "Gatunki",
-    "titles": "Najczęściej odtwarzane",
     "finishedTimes": "ukończono {count}×"
   },
   "estimated": "Część z tego ({percent}) jest szacowana z okresu sprzed zapisywania historii odtwarzania, więc to wartość przybliżona.",
@@ -122,7 +113,6 @@
     "openRecap": "Otwórz swoje Podsumowanie",
     "share": "Porównuj z innymi",
     "shareDesc": "Pokaż swoje sumy (godziny i strony, nigdy tytuły) innym na tym serwerze, którzy też to włączyli, i zobacz ich wyniki.",
-    "compareTitle": "W porównaniu z innymi",
     "compareDesc": "Widoczne są tylko osoby, które włączyły „Porównuj z innymi”.",
     "server": "Cały serwer",
     "serverDesc": "Wszyscy na tym serwerze razem, łącznie z Tobą. Bez imion."
@@ -215,7 +205,6 @@
       "kicker": "Wszyscy na {server}",
       "headline": "Razem: {time}",
       "people": "Osoby, które coś odtwarzały: {count}",
-      "share": "Twój udział: {percent}",
       "compare": "Wśród osób, które się porównują",
       "you": "to Ty"
     },
@@ -251,7 +240,7 @@
     "titles": "Tytuły",
     "people": "Osoby",
     "lastPlayed": "Ostatnio odtwarzane",
-    "notInLibrary": "Nie ma już w bibliotece",
+    "notInLibrary": "Nie ma już na serwerze",
     "empty": "Nic nie pasuje w tym okresie.",
     "showing": "{from}–{to} z {total}"
   },

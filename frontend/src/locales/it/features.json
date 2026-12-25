@@ -2,17 +2,16 @@
   "home": {
     "showOnHome": "Mostra nella Home",
     "onHome": "Nella Home",
-    "showOnHomeHint": "Mostra questa lista come riga nella tua pagina Home",
+    "showOnHomeHint": "Mostra questa libreria come riga nella tua pagina Home",
     "seeAll": "Vedi tutto"
   },
   "smart": {
-    "badge": "Lista intelligente",
-    "newButton": "Nuova lista intelligente",
-    "newTitle": "Nuova lista intelligente",
-    "editTitle": "Modifica lista intelligente",
+    "badge": "Libreria intelligente",
+    "newTitle": "Nuova libreria intelligente",
+    "editTitle": "Modifica libreria intelligente",
     "editRules": "Modifica regole",
-    "intro": "Una lista intelligente si riempie da sola in base a delle regole e si aggiorna man mano che cambiano la tua libreria e le tue letture.",
-    "liveHint": "Questa lista si aggiorna da sola in base alle sue regole.",
+    "intro": "Una libreria intelligente si riempie da sola in base a delle regole e si aggiorna quando arrivano nuovi titoli o cambiano i tuoi progressi.",
+    "liveHint": "Questa libreria si aggiorna da sola in base alle sue regole.",
     "name": "Nome",
     "namePlaceholder": "Fantascienza non letta, ascolti brevi…",
     "matchSentence": "Includi i titoli che soddisfano {choice} queste regole",
@@ -25,7 +24,7 @@
     "limit": "Numero massimo di titoli",
     "noLimit": "Nessun limite",
     "perSeries": "Un titolo per serie",
-    "previewHint": "Controllo della libreria…",
+    "previewHint": "Controllo dei titoli…",
     "matches": {
       "one": "{count} titolo corrisponde",
       "other": "{count} titoli corrispondono"
@@ -41,7 +40,7 @@
       "publisher": "Editore",
       "language": "Lingua",
       "format": "Formato",
-      "library": "Libreria",
+      "library": "Cartella multimediale",
       "rating": "Il mio voto",
       "durationHours": "Durata",
       "pages": "Pagine",
@@ -49,7 +48,7 @@
       "addedWithinDays": "Aggiunto",
       "readWithinDays": "Aperto",
       "companion": "Edizione collegata",
-      "inList": "Nella lista"
+      "inList": "La mia libreria"
     },
     "ops": {
       "is": "è",
@@ -146,20 +145,20 @@
   },
   "podcasts": {
     "title": "Podcast",
-    "intro": "Segui i programmi tramite l'indirizzo del loro feed. I nuovi episodi vengono scaricati da soli nella tua libreria di podcast.",
+    "intro": "Segui i programmi tramite l'indirizzo del loro feed. I nuovi episodi vengono scaricati da soli nella tua cartella dei podcast.",
     "manage": "Gestisci podcast",
     "url": "Indirizzo del feed",
     "urlPlaceholder": "https://example.com/feed.xml",
-    "library": "Libreria",
+    "library": "Cartella multimediale",
     "follow": "Segui",
     "initial": "Scarica ora gli episodi più recenti:",
-    "noLibrary": "Aggiungi prima una libreria di tipo Podcast in Amministrazione → Librerie.",
+    "noLibrary": "Aggiungi prima una cartella multimediale di tipo Podcast in Amministrazione → Cartelle multimediali.",
     "empty": "Non segui ancora nessun podcast.",
     "counts": "{downloaded} di {total} scaricati",
     "refresh": "Cerca nuovi episodi",
     "unfollow": "Smetti di seguire",
     "unfollowTitle": "Smettere di seguire questo podcast?",
-    "unfollowMessage": "Plinthio smetterà di cercare nuovi episodi di «{title}». Gli episodi scaricati restano nella libreria.",
+    "unfollowMessage": "Plinthio smetterà di cercare nuovi episodi di «{title}». Gli episodi scaricati restano sul server.",
     "autoDownload": "Scarica automaticamente i nuovi episodi",
     "downloadAll": "Scarica tutto",
     "downloadAllMessage": "Scaricare tutti gli episodi ancora in attesa? Si possono includere anche gli episodi più vecchi saltati quando hai iniziato a seguire il programma.",
@@ -176,7 +175,7 @@
     }
   },
   "sync": {
-    "title": "Sincronizzazione e cronologia",
+    "title": "Sync e cronologia",
     "description": "Invia libri a un Kobo, tieni aggiornato Hardcover, importa la tua cronologia da Goodreads o StoryGraph e fissa un obiettivo per l'anno."
   },
   "goal": {
@@ -241,15 +240,106 @@
   },
   "history": {
     "title": "Importa ed esporta",
-    "description": "Porta qui i tuoi scaffali e voti da Goodreads o StoryGraph (la loro esportazione CSV), oppure scarica i tuoi nello stesso formato.",
+    "description": "Porta qui la tua cronologia di lettura e i tuoi voti da Goodreads o StoryGraph (la loro esportazione CSV), oppure scarica i tuoi nello stesso formato.",
     "export": "Scarica CSV",
     "chooseFile": "Importa un CSV…",
     "import": "Importa",
-    "previewSummary": "{rows} righe, {matched} nella tua libreria: {finished} da segnare come finiti, {rated} voti, {wantToRead} per la tua lista «Want to Read».",
+    "previewSummary": "{rows} righe, {matched} sul server: {finished} da segnare come finiti, {rated} voti, {wantToRead} per la tua lista «Want to Read».",
     "doneSummary": "Importazione completata. {matched} su {rows} abbinati: {finished} segnati come finiti, {rated} votati, {wantToRead} aggiunti a «Want to Read».",
     "unmatched": {
-      "one": "{count} titolo non è nella tua libreria",
-      "other": "{count} titoli non sono nella tua libreria"
+      "one": "{count} titolo non è sul server",
+      "other": "{count} titoli non sono sul server"
     }
+  },
+  "importApps": {
+    "title": "Importa da un'altra app",
+    "description": "Porta qui ciò che hai letto, ascoltato e guardato in un'altra app, server o tracker: titoli finiti con le loro date, avanzamento, valutazioni, evidenziazioni ed elenchi. Vedi cosa cambierà prima che venga salvato qualcosa. Non viene rimosso niente, e le tue valutazioni e l'avanzamento più avanti restano come sono.",
+    "source": "App da cui importare",
+    "group": "Tipo di app",
+    "groups": {
+      "reading": "Lettura",
+      "servers": "Server di lettura",
+      "trackers": "Tracker",
+      "video": "Server video"
+    },
+    "inputLabel": "Importa da",
+    "inputs": {
+      "files": "File esportati",
+      "server": "Server",
+      "username": "Nome utente"
+    },
+    "howTo": "Come ottenere la tua cronologia",
+    "chooseFiles": "Scegli i file",
+    "filesLimit": "Fino a {count} file da {size} ciascuno.",
+    "working": "Lettura e abbinamento dei tuoi titoli. Con una libreria grande può volerci un minuto.",
+    "serverUrl": "Indirizzo del server",
+    "signInWith": "Accedi con",
+    "auth": {
+      "apiKey": "Chiave API",
+      "password": "Nome utente e password"
+    },
+    "apiKey": "Chiave API",
+    "account": "Nome utente",
+    "preview": "Anteprima",
+    "keyHint": "La chiave o la password viene usata solo per questa importazione e non viene conservata.",
+    "fileKinds": {
+      "highlights": "Evidenziazioni",
+      "books": "Dettagli dei libri",
+      "history": "Cronologia di lettura",
+      "server": "Server",
+      "account": "Account"
+    },
+    "fileLine": "{file} · {kind}",
+    "kinds": {
+      "finished": "Segnati come letti",
+      "reads": "Letture passate",
+      "progress": "Avanzamento di lettura",
+      "readingTime": "Tempo di lettura",
+      "watched": "Segnati come visti",
+      "plays": "Visioni passate",
+      "resume": "Punti di ripresa",
+      "ratings": "Valutazioni",
+      "toRead": "Da leggere",
+      "watchlist": "Da guardare",
+      "libraries": "Voci di libreria",
+      "highlights": "Evidenziazioni",
+      "bookmarks": "Segnalibri"
+    },
+    "count": {
+      "add": "Da aggiungere: {count}",
+      "already": "Già qui: {count}",
+      "kept": "Tenuti i tuoi: {count}",
+      "missing": "Nessuna corrispondenza: {count}",
+      "added": "Aggiunti: {count}"
+    },
+    "keptHint": "Tenuti i tuoi: questo server ha già la tua valutazione, o un avanzamento più avanti o più recente, quindi resta com’è.",
+    "libraryName": "Nome della libreria",
+    "libraryFrom": "{file} · Titoli: {count}",
+    "libraryDefault": "Raccolta {n}",
+    "unmatched": {
+      "one": "{count} titolo senza corrispondenza",
+      "other": "{count} titoli senza corrispondenza"
+    },
+    "titleBy": "{title} — {author}",
+    "titleYear": "{title} ({year})",
+    "withReason": "{text} ({reason})",
+    "unplaced": {
+      "one": "Impossibile collocare {count} evidenziazione",
+      "other": "Impossibile collocare {count} evidenziazioni"
+    },
+    "unplacedLine": "{title}: «{text}» ({reason})",
+    "reasons": {
+      "ambiguous": "più di una corrispondenza",
+      "notEpub": "qui non ce n’è un EPUB",
+      "notFound": "testo non trovato nella copia di questo server",
+      "noText": "una nota di pagina senza testo",
+      "unreadable": "impossibile leggere il file del libro",
+      "limit": "più di quante ne possa contenere un libro (5.000)",
+      "noEpisode": "quegli episodi non sono qui"
+    },
+    "import": "Importa",
+    "nothing": "Niente di nuovo da importare: tutto ciò che c’è in questi file è già qui o non ha corrispondenze su questo server.",
+    "done": "Importato. Non è stato rimosso niente.",
+    "fileError": "{file}: {message}"
   }
 }

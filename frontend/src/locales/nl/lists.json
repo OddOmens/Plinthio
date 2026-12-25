@@ -1,8 +1,9 @@
 {
-  "title": "Lijsten",
-  "intro": "Dingen om te kijken, lezen en luisteren, in jouw volgorde. Ze kunnen ook titels bevatten die nog niet op de server staan.",
+  "title": "Bibliotheken",
+  "intro": "Je eigen bibliotheken, zoals ‘Films om te bingen’ of ‘Series voor date night’. Vul er zelf een, in jouw volgorde en met titels die de server nog niet heeft, of maak een slimme bibliotheek die zichzelf vult op basis van regels. Alleen jij ziet ze.",
   "requests": "Verzoeken",
   "categories": {
+    "all": "Alle",
     "movies": "Films",
     "shows": "Series",
     "anime": "Anime",
@@ -13,37 +14,31 @@
     "one": "{count} titel",
     "other": "{count} titels"
   },
-  "newList": "Nieuwe lijst",
-  "newListName": {
-    "movies": "Naam filmlijst",
-    "shows": "Naam serielijst",
-    "anime": "Naam animelijst",
-    "read": "Naam leeslijst",
-    "listen": "Naam luisterlijst"
+  "newList": "Nieuwe bibliotheek",
+  "index": {
+    "filter": "Filteren op soort media",
+    "search": "Bibliotheken zoeken",
+    "none": "Nog geen bibliotheken. Maak er een voor wat je maar wilt: een kijklijst, een leesvolgorde, je favorieten.",
+    "noMatch": "Geen bibliotheken gevonden."
   },
-  "noLists": {
-    "movies": "Nog geen filmlijsten.",
-    "shows": "Nog geen serielijsten.",
-    "anime": "Nog geen animelijsten.",
-    "read": "Nog geen leeslijsten.",
-    "listen": "Nog geen luisterlijsten."
-  },
-  "allLists": "Alle lijsten",
-  "listFallback": "Lijst",
-  "notInLibrary": "{count} niet in de bibliotheek",
+  "allLists": "Alle bibliotheken",
+  "listFallback": "Bibliotheek",
+  "notInLibrary": "{count} niet op de server",
   "addTitles": "Titels toevoegen",
-  "deleteList": "Lijst verwijderen",
-  "inList": "In lijst",
+  "deleteList": "Bibliotheek verwijderen",
+  "inList": "Toegevoegd",
   "seriesTitle": "{series}: {title}",
   "empty": {
-    "title": "Nog niets in deze lijst",
-    "hint": "Gebruik {addTitles} om naar van alles te zoeken, of het nu op de server staat of niet."
+    "title": "Nog niets in deze bibliotheek",
+    "hint": "Gebruik {addTitles} om naar van alles te zoeken, of het nu op de server staat of niet.",
+    "mixedHint": "Gebruik de drie puntjes ({dots}) bij een titel om die hier toe te voegen.",
+    "smart": "Er voldoen nu geen titels aan de regels."
   },
   "moveEarlier": "Naar voren",
   "moveLater": "Naar achteren",
-  "removeFromList": "Uit lijst halen",
+  "removeFromList": "Uit bibliotheek verwijderen",
   "request": "Aanvragen",
-  "requestHint": "Vraag een admin om dit aan de bibliotheek toe te voegen",
+  "requestHint": "Vraag een admin om dit aan de server toe te voegen",
   "requestStatus": {
     "pending": "In afwachting",
     "accepted_pending": "Geaccepteerd",
@@ -51,32 +46,36 @@
     "rejected": "Afgewezen"
   },
   "deleteDialog": {
-    "title": "Lijst verwijderen?",
-    "message": "‘{name}’ wordt verwijderd. Er verdwijnt niets uit je bibliotheek.",
-    "thisList": "Deze lijst"
+    "title": "Bibliotheek verwijderen?",
+    "message": "‘{name}’ wordt verwijderd. De titels erin blijven op de server.",
+    "thisList": "Deze bibliotheek"
   },
   "addButton": {
     "inNamed": "In {list}",
-    "title": "Aan een van je lijsten toevoegen",
-    "list": "Lijst",
-    "dialogLabel": "{title} aan een lijst toevoegen",
-    "heading": "Aan een lijst toevoegen",
-    "loading": "Je lijsten laden…",
-    "newPlaceholder": "Nieuwe lijst…",
-    "firstPlaceholder": "Geef je eerste lijst een naam, bijv. Kijklijst"
+    "title": "Aan een van je bibliotheken toevoegen",
+    "list": "Bibliotheek"
+  },
+  "picker": {
+    "title": "Aan een bibliotheek toevoegen",
+    "loading": "Je bibliotheken laden…",
+    "loadFailed": "Kon je bibliotheken niet laden.",
+    "empty": "Nog geen van je bibliotheken kan dit bevatten. Maak er hieronder een.",
+    "newLibrary": "Nieuwe bibliotheek",
+    "namePlaceholder": "bv. Favorieten, Filmavond",
+    "updateFailed": "Kon de bibliotheek niet bijwerken.",
+    "createFailed": "Kon de bibliotheek niet maken."
   },
   "errors": {
-    "loadLists": "Kon de lijsten niet laden.",
-    "loadYourLists": "Kon je lijsten niet laden.",
-    "createList": "Kon de lijst niet aanmaken.",
-    "createThatList": "Kon die lijst niet aanmaken.",
-    "gone": "Die lijst bestaat niet meer.",
-    "loadList": "Kon deze lijst niet laden.",
-    "deleteList": "Kon die lijst niet verwijderen.",
+    "loadLists": "Kon de bibliotheken niet laden.",
+    "gone": "Die bibliotheek bestaat niet meer.",
+    "loadList": "Kon deze bibliotheek niet laden.",
+    "deleteList": "Kon die bibliotheek niet verwijderen.",
     "addTitle": "Kon die titel niet toevoegen.",
-    "addToList": "Kon het niet aan die lijst toevoegen.",
     "request": "Kon dat verzoek niet versturen.",
     "reorder": "Kon de nieuwe volgorde niet opslaan.",
-    "remove": "Kon dat item niet weghalen."
-  }
+    "remove": "Kon dat item niet weghalen.",
+    "rename": "Kon de naam van die bibliotheek niet wijzigen."
+  },
+  "libraryName": "Naam van de bibliotheek",
+  "rename": "Naam wijzigen"
 }

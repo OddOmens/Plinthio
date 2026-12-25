@@ -124,7 +124,3 @@ export function pairingForDevice(deviceToken, now = Date.now()) {
 export function endPairing(pairing) {
   forget(pairing);
 }
-
-export function pairingCount() {
-  return byDeviceToken.size;
-}

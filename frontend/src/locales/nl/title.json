@@ -1,9 +1,9 @@
 {
   "nav": {
-    "backToShelf": "Terug naar de plank",
-    "shelf": "Plank",
+    "backToShelf": "Terug naar Home",
+    "shelf": "Home",
     "details": "Details",
-    "returnToShelf": "Terug naar de plank"
+    "returnToShelf": "Terug naar Home"
   },
   "errors": {
     "loadHint": "Deze serie kon niet worden geladen of is mogelijk verwijderd.",
@@ -81,13 +81,10 @@
     "publisher": "Uitgever",
     "released": "Verschenen",
     "runtime": "Speelduur",
-    "length": "Lengte",
     "pages": "Pagina's",
-    "cast": "Cast",
-    "status": "Status",
     "format": "Formaat",
     "fileSize": "Bestandsgrootte",
-    "library": "Bibliotheek",
+    "library": "Mediamap",
     "lastOpened": "Laatst geopend",
     "totalLength": "Totale lengte",
     "totalPages": "Totaal pagina's",
@@ -175,7 +172,9 @@
     "moreFor": "Meer voor {label}",
     "actions": "Acties voor {label}",
     "markNotStarted": "Markeren als niet begonnen",
-    "markNotStartedShort": "Niet begonnen"
+    "markNotStartedShort": "Niet begonnen",
+    "edit": "Details bewerken",
+    "editFor": "Details van {label} bewerken"
   },
   "skip": {
     "skippedHint": "Overgeslagen — tik om terug te zetten",
@@ -215,8 +214,9 @@
     "watchTogetherTitle": "Bekijk dit samen met mensen op andere plekken",
     "resetHistory": "Geschiedenis wissen",
     "resetHistoryTitle": "Je geschiedenis hiervoor wissen",
-    "editMetadata": "Metadata bewerken",
-    "metadataOne": "Metadata-bronnen doorzoeken en op deze titel toepassen",
+    "editDetails": "Details bewerken",
+    "editDetailsTitle": "Titel, personen, poster of koppeling wijzigen",
+    "editSeriesTitle": "De details die alle onderdelen delen, de poster of de koppeling wijzigen",
     "undoOffload": "Archivering ongedaan maken",
     "undoOffloadTitle": "{target} weer tonen als aanwezig op de server",
     "keepAsHistory": "Bewaren als geschiedenis",
@@ -232,7 +232,9 @@
     "convertedTitle": "Er staat een kopie klaar die op elk apparaat afspeelt",
     "convertAll": "Alles omzetten",
     "convertAllTitle": "Zet elke video hier om die niet op elk apparaat afspeelt",
-    "convertAllStarted": "De video's hier worden gecontroleerd ({count}). Wat niet op elk apparaat afspeelt, wordt één voor één op de achtergrond omgezet. Admin → Afspelen toont de wachtrij."
+    "convertAllStarted": "De video's hier worden gecontroleerd ({count}). Wat niet op elk apparaat afspeelt, wordt één voor één op de achtergrond omgezet. Admin → Afspelen toont de wachtrij.",
+    "addToLibrary": "Naar bibliotheek",
+    "addToLibraryTitle": "Deze titel in een van je bibliotheken zetten"
   },
   "offload": {
     "targetTitle": "‘{title}’",
@@ -241,11 +243,11 @@
     "targetOther": "{name}, overig",
     "targetAll": "heel {name}",
     "confirmTitle": "Bewaren als geschiedenis?",
-    "confirmMessage": "{target} wordt verborgen in planken en zoekresultaten en kan niet worden afgespeeld, maar blijft hier staan, grijs, met ieders voortgang. Verwijder daarna de bestanden om ruimte vrij te maken. Komen ze terug, dan wordt alles vanzelf hersteld.",
+    "confirmMessage": "{target} wordt verborgen bij het bladeren en in zoekresultaten en kan niet worden afgespeeld, maar blijft hier staan, grijs, met ieders voortgang. Verwijder daarna de bestanden om ruimte vrij te maken. Komen ze terug, dan wordt alles vanzelf hersteld.",
     "confirmButton": "Bewaren als geschiedenis"
   },
   "kids": {
-    "viaLibrary": "De hele bibliotheek staat in de kindermodus (wijzig dat bij Admin → Kindermodus)",
+    "viaLibrary": "De hele mediamap staat in de kindermodus (wijzig dat bij Admin → Kindermodus)",
     "viaSeries": "De serie staat in de kindermodus — wijzig dat op de pagina van de serie",
     "allowed": "Kinderaccounts kunnen dit zien — klik om het uit de kindermodus te halen",
     "allow": "Accounts in kindermodus dit laten zien"
@@ -267,7 +269,7 @@
   },
   "availability": {
     "notOnServer": "Niet op deze server",
-    "notInLibrary": "Niet in bibliotheek",
+    "notInLibrary": "Niet op de server",
     "offloadedOn": "Op {date} van de server verwijderd om ruimte vrij te maken. Je geschiedenis blijft bewaard; het komt terug als het bestand terugkomt.",
     "offloaded": "Van de server verwijderd om ruimte vrij te maken. Je geschiedenis blijft bewaard; het komt terug als het bestand terugkomt."
   },
@@ -655,14 +657,6 @@
         "one": "{count} film die je nog niet uit hebt downloaden voor offline gebruik",
         "other": "{count} films die je nog niet uit hebt downloaden voor offline gebruik"
       }
-    },
-    "metadataAll": {
-      "manga": "Metadata-bronnen doorzoeken en op alle delen toepassen",
-      "book": "Metadata-bronnen doorzoeken en op alle boeken toepassen",
-      "audiobook": "Metadata-bronnen doorzoeken en op alle boeken toepassen",
-      "show": "Metadata-bronnen doorzoeken en op alle afleveringen toepassen",
-      "anime": "Metadata-bronnen doorzoeken en op alle afleveringen toepassen",
-      "movie": "Metadata-bronnen doorzoeken en op alle films toepassen"
     },
     "totalUnits": {
       "manga": "Totaal delen",

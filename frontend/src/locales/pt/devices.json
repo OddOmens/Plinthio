@@ -1,0 +1,72 @@
+{
+  "title": "Dispositivos",
+  "description": "Onde você está conectado e como vincular uma TV, um leitor de e-books ou um app.",
+  "signedIn": {
+    "title": "Conectados",
+    "desc": "Todo navegador, celular, TV e app conectado à sua conta. Se não reconhecer algum, desconecte-o.",
+    "empty": "Nenhum dispositivo está conectado.",
+    "legacy": "Este dispositivo entrou antes de os dispositivos serem listados aqui. Ele vai aparecer quando renovar o login, normalmente na próxima vez que abrir o Plinthio.",
+    "signOutOthers": "Desconectar todos os outros dispositivos",
+    "othersTitle": "Desconectar todos os outros dispositivos?",
+    "othersMessage": "Todos os outros dispositivos conectados à sua conta vão precisar entrar de novo. Este continua conectado e suas chaves de API continuam funcionando.",
+    "othersDone": {
+      "one": "{count} dispositivo desconectado",
+      "other": "{count} dispositivos desconectados"
+    },
+    "othersNone": "Nenhum outro dispositivo estava conectado",
+    "othersFailed": "Não foi possível desconectar os outros dispositivos",
+    "everywhere": "Para desconectar também este dispositivo e revogar suas chaves de API, use “{action}” em Segurança.",
+    "everywhereLink": "Abrir Segurança"
+  },
+  "row": {
+    "thisDevice": "Este dispositivo",
+    "where": {
+      "home": "Em casa",
+      "tailscale": "Pelo Tailscale",
+      "outside": "Fora de casa"
+    },
+    "via": {
+      "password": "Entrou {when} com senha",
+      "two-factor": "Entrou {when} com verificação em duas etapas",
+      "code": "Entrou {when} com um código",
+      "setup": "Entrou {when} na configuração",
+      "unknown": "Entrou {when}"
+    },
+    "active": "Ativo {when}",
+    "activeNow": "Ativo agora",
+    "rename": "Renomear",
+    "renameLabel": "Renomear {device}",
+    "nameLabel": "Nome do dispositivo",
+    "nameHint": "Até 40 caracteres. Deixe vazio para usar o nome que o próprio dispositivo informa.",
+    "signOut": "Desconectar",
+    "signOutLabel": "Desconectar {device}"
+  },
+  "confirm": {
+    "title": "Desconectar este dispositivo?",
+    "message": "{device} vai precisar entrar de novo.",
+    "someoneMessage": "{device} vai precisar entrar de novo antes que {user} possa usar o Plinthio nele.",
+    "currentTitle": "Sair aqui?",
+    "currentMessage": "Este é o dispositivo que você está usando. Você vai voltar para a página de login.",
+    "failed": "Não foi possível desconectar esse dispositivo"
+  },
+  "link": {
+    "title": "Vincular um dispositivo",
+    "desc": "Uma TV ou outro dispositivo pode mostrar um código curto em vez de pedir sua senha. Digite o código para entrar nele com a sua conta.",
+    "button": "Digitar um código"
+  },
+  "kobo": {
+    "title": "Leitores Kobo",
+    "desc": "Sincronize livros e progresso de leitura com um Kobo pelo link dele."
+  },
+  "apiKeys": {
+    "desc": "Para scripts e apps que entram com uma chave em vez de uma senha."
+  },
+  "security": {
+    "seeDevices": "Ver seus dispositivos"
+  },
+  "admin": {
+    "title": "Dispositivos",
+    "desc": "Onde {user} está conectado. Um dispositivo que você desconectar vai precisar entrar de novo.",
+    "empty": "{user} não está conectado em nenhum lugar agora."
+  }
+}

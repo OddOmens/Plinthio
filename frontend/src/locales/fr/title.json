@@ -1,9 +1,9 @@
 {
   "nav": {
-    "backToShelf": "Retour à l'étagère",
-    "shelf": "Étagère",
+    "backToShelf": "Retour à l'accueil",
+    "shelf": "Accueil",
     "details": "Détails",
-    "returnToShelf": "Retour à l'étagère"
+    "returnToShelf": "Retour à l'accueil"
   },
   "errors": {
     "loadHint": "Impossible de charger cette série, ou elle a peut-être été supprimée.",
@@ -81,13 +81,10 @@
     "publisher": "Éditeur",
     "released": "Sortie",
     "runtime": "Durée",
-    "length": "Durée",
     "pages": "Pages",
-    "cast": "Distribution",
-    "status": "Statut",
     "format": "Format",
     "fileSize": "Taille du fichier",
-    "library": "Bibliothèque",
+    "library": "Dossier de médias",
     "lastOpened": "Dernière ouverture",
     "totalLength": "Durée totale",
     "totalPages": "Nombre de pages",
@@ -178,7 +175,9 @@
     "moreFor": "Plus pour {label}",
     "actions": "Actions pour {label}",
     "markNotStarted": "Marquer comme non commencé",
-    "markNotStartedShort": "Non commencé"
+    "markNotStartedShort": "Non commencé",
+    "edit": "Modifier les détails",
+    "editFor": "Modifier les détails de {label}"
   },
   "skip": {
     "skippedHint": "Passé — touchez pour annuler",
@@ -218,8 +217,9 @@
     "watchTogetherTitle": "Regarder ce titre ensemble avec des personnes à distance",
     "resetHistory": "Réinitialiser l'historique",
     "resetHistoryTitle": "Réinitialiser votre historique pour ce titre",
-    "editMetadata": "Modifier les métadonnées",
-    "metadataOne": "Chercher chez les fournisseurs de métadonnées et appliquer à ce titre",
+    "editDetails": "Modifier les détails",
+    "editDetailsTitle": "Changer le titre, les personnes, l'affiche ou la correspondance",
+    "editSeriesTitle": "Changer les détails communs à toutes les entrées, l'affiche ou la correspondance",
     "undoOffload": "Annuler l'archivage",
     "undoOffloadTitle": "Afficher {target} comme de nouveau présent sur le serveur",
     "keepAsHistory": "Garder dans l'historique",
@@ -235,7 +235,9 @@
     "convertedTitle": "Une copie lisible sur tous les appareils est prête",
     "convertAll": "Tout convertir",
     "convertAllTitle": "Convertir toutes les vidéos d'ici qui ne se lisent pas sur tous les appareils",
-    "convertAllStarted": "Vérification des vidéos d'ici ({count}). Celles qui ne se lisent pas sur tous les appareils sont converties en arrière-plan, une par une. Administration → Lecture affiche la file d'attente."
+    "convertAllStarted": "Vérification des vidéos d'ici ({count}). Celles qui ne se lisent pas sur tous les appareils sont converties en arrière-plan, une par une. Administration → Lecture affiche la file d'attente.",
+    "addToLibrary": "À une bibliothèque",
+    "addToLibraryTitle": "Ajouter ce titre à l'une de vos bibliothèques"
   },
   "offload": {
     "targetTitle": "« {title} »",
@@ -244,11 +246,11 @@
     "targetOther": "{name}, autres",
     "targetAll": "tout {name}",
     "confirmTitle": "Garder dans l'historique ?",
-    "confirmMessage": "{target} sera masqué des étagères et de la recherche et ne pourra plus être lu, mais restera ici, grisé, avec la progression de chacun. Supprimez ensuite les fichiers pour libérer l'espace. S'ils reviennent, tout est restauré automatiquement.",
+    "confirmMessage": "{target} n'apparaîtra plus en parcourant ni dans la recherche et ne pourra plus être lu, mais restera ici, grisé, avec la progression de chacun. Supprimez ensuite les fichiers pour libérer l'espace. S'ils reviennent, tout est restauré automatiquement.",
     "confirmButton": "Garder dans l'historique"
   },
   "kids": {
-    "viaLibrary": "Toute sa bibliothèque est en mode enfants (à modifier dans Administration → Mode enfants)",
+    "viaLibrary": "Tout son dossier de médias est en mode enfants (à modifier dans Administration → Mode enfants)",
     "viaSeries": "Sa série est en mode enfants — modifiez-le sur la page de la série",
     "allowed": "Les comptes enfants peuvent le voir — cliquez pour le retirer du mode enfants",
     "allow": "Autoriser les comptes en mode enfants à le voir"
@@ -270,7 +272,7 @@
   },
   "availability": {
     "notOnServer": "Absent de ce serveur",
-    "notInLibrary": "Pas dans la bibliothèque",
+    "notInLibrary": "Absent du serveur",
     "offloadedOn": "Retiré du serveur le {date} pour libérer de l'espace. Votre historique est conservé ; il reviendra si le fichier revient.",
     "offloaded": "Retiré du serveur pour libérer de l'espace. Votre historique est conservé ; il reviendra si le fichier revient."
   },
@@ -658,14 +660,6 @@
         "one": "Télécharger {count} film non terminé pour un usage hors ligne",
         "other": "Télécharger {count} films non terminés pour un usage hors ligne"
       }
-    },
-    "metadataAll": {
-      "manga": "Chercher chez les fournisseurs de métadonnées et appliquer à tous les tomes",
-      "book": "Chercher chez les fournisseurs de métadonnées et appliquer à tous les livres",
-      "audiobook": "Chercher chez les fournisseurs de métadonnées et appliquer à tous les livres",
-      "show": "Chercher chez les fournisseurs de métadonnées et appliquer à tous les épisodes",
-      "anime": "Chercher chez les fournisseurs de métadonnées et appliquer à tous les épisodes",
-      "movie": "Chercher chez les fournisseurs de métadonnées et appliquer à tous les films"
     },
     "totalUnits": {
       "manga": "Nombre de tomes",

@@ -143,7 +143,7 @@
     "orange": "oranje"
   },
   "manga": {
-    "backToShelf": "Terug naar plank",
+    "backToShelf": "Terug",
     "loadingPages": "Pagina's laden...",
     "couldNotLoad": "Kon de pagina's van dit deel niet laden.",
     "pageOf": "Pagina {page} van {total}",

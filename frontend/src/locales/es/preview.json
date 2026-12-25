@@ -1,7 +1,7 @@
 {
   "live": "Vista previa en directo",
   "views": {
-    "shelf": "Estantería",
+    "shelf": "Inicio",
     "title": "Ficha",
     "login": "Inicio de sesión",
     "pause": "Pausa"
@@ -10,7 +10,7 @@
     "one": "{count}+ títulos",
     "other": "{count}+ títulos"
   },
-  "yourLibrary": "Tu biblioteca",
+  "yourLibrary": "Tus títulos",
   "continueWatching": "Seguir viendo",
   "runtime": "{hours} h {minutes} min",
   "yourRating": "Tu valoración",
@@ -23,7 +23,7 @@
     "description": "La farera de una isla remota encuentra un mensaje en una botella que la devuelve a la vida que dejó atrás."
   },
   "captions": {
-    "shelf": "La estantería de inicio en una pantalla grande: navegación {layout}, ancho {width} y acento {accent}.",
+    "shelf": "Inicio en una pantalla grande: navegación {layout}, ancho {width} y acento {accent}.",
     "title": "Una página de película con los ajustes de valoraciones, watch party y colecciones de arriba.",
     "login": "La pantalla de inicio de sesión, con el nombre de tu servidor y tu aviso.",
     "pause": {

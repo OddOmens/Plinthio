@@ -1,6 +1,6 @@
 {
   "title": "Demandes",
-  "intro": "Demandez des films, séries, anime, livres et livres audio que la bibliothèque n'a pas encore.",
+  "intro": "Demandez des films, séries, anime, livres et livres audio que le serveur n'a pas encore.",
   "newRequest": "Nouvelle demande",
   "request": "Demander",
   "mine": "Mes demandes",
@@ -9,7 +9,7 @@
   "allStatuses": "Tous les statuts",
   "emptyReview": "Aucune demande à examiner",
   "emptyMine": "Vous n'avez encore rien demandé",
-  "emptyMineHint": "Cherchez ci-dessus, ou utilisez le bouton Demander sur un titre dans l'une de vos listes.",
+  "emptyMineHint": "Cherchez ci-dessus, ou utilisez le bouton Demander sur un titre dans l'une de vos bibliothèques.",
   "requestedBy": "Demandé par {name}",
   "deletedUser": "utilisateur supprimé",
   "quotedNote": "« {note} »",
@@ -68,6 +68,6 @@
   },
   "auto": {
     "accepted": "Acceptée automatiquement",
-    "added": "Marquée comme ajoutée à son arrivée dans la bibliothèque"
+    "added": "Marquée comme ajoutée à son arrivée sur le serveur"
   }
 }

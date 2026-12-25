@@ -1,7 +1,7 @@
 <template>
   <SectionHeader :title="$t('admin.backups.title')" :description="$t('admin.backups.description')" />
 
-  <SettingsCard :title="$t('admin.backups.automatic')">
+  <SettingsCard id="backups-automatic" :title="$t('admin.backups.automatic')">
     <div class="divide-y divide-border">
       <ToggleRow v-model="config.enabled" :label="$t('admin.backups.schedule.label')" :description="$t('admin.backups.schedule.desc')" />
       <div v-if="config.enabled" class="py-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -115,7 +115,7 @@
     </button>
   </div>
 
-  <SettingsCard :title="stored.length ? $t('admin.backups.storedCount', { count: $n(stored.length) }) : $t('admin.backups.stored')" flush>
+  <SettingsCard id="backups-list" :title="stored.length ? $t('admin.backups.storedCount', { count: $n(stored.length) }) : $t('admin.backups.stored')" flush>
     <template #actions>
       <button @click="createNow" :disabled="creating" class="btn btn-secondary">
         <Save class="w-3.5 h-3.5" /> {{ creating ? $t('admin.backups.backingUp') : $t('admin.backups.backUpNow') }}

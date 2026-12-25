@@ -1,0 +1,74 @@
+{
+  "title": "Urządzenia",
+  "description": "Wszędzie, gdzie jesteś zalogowany, i sposoby na połączenie telewizora, czytnika lub aplikacji.",
+  "signedIn": {
+    "title": "Zalogowane",
+    "desc": "Każda przeglądarka, telefon, telewizor i aplikacja zalogowane na twoje konto. Jeśli któregoś nie rozpoznajesz, wyloguj je.",
+    "empty": "Żadne urządzenie nie jest zalogowane.",
+    "legacy": "To urządzenie zalogowało się, zanim urządzenia pojawiły się na tej liście. Pojawi się, gdy odnowi logowanie, zwykle przy następnym otwarciu Plinthio.",
+    "signOutOthers": "Wyloguj wszystkie inne urządzenia",
+    "othersTitle": "Wylogować wszystkie inne urządzenia?",
+    "othersMessage": "Wszystkie inne urządzenia zalogowane na twoje konto będą musiały zalogować się ponownie. To urządzenie pozostanie zalogowane, a twoje klucze API nadal będą działać.",
+    "othersDone": {
+      "one": "Wylogowano {count} urządzenie",
+      "few": "Wylogowano {count} urządzenia",
+      "many": "Wylogowano {count} urządzeń",
+      "other": "Wylogowano {count} urządzenia"
+    },
+    "othersNone": "Żadne inne urządzenie nie było zalogowane",
+    "othersFailed": "Nie udało się wylogować innych urządzeń",
+    "everywhere": "Aby wylogować także to urządzenie i unieważnić klucze API, użyj opcji „{action}” w sekcji Bezpieczeństwo.",
+    "everywhereLink": "Otwórz Bezpieczeństwo"
+  },
+  "row": {
+    "thisDevice": "To urządzenie",
+    "where": {
+      "home": "W domu",
+      "tailscale": "Przez Tailscale",
+      "outside": "Poza domem"
+    },
+    "via": {
+      "password": "Zalogowano {when} hasłem",
+      "two-factor": "Zalogowano {when} z weryfikacją dwuetapową",
+      "code": "Zalogowano {when} kodem",
+      "setup": "Zalogowano {when} podczas konfiguracji",
+      "unknown": "Zalogowano {when}"
+    },
+    "active": "Aktywne {when}",
+    "activeNow": "Aktywne teraz",
+    "rename": "Zmień nazwę",
+    "renameLabel": "Zmień nazwę: {device}",
+    "nameLabel": "Nazwa urządzenia",
+    "nameHint": "Do 40 znaków. Zostaw puste, aby użyć nazwy, którą podaje samo urządzenie.",
+    "signOut": "Wyloguj",
+    "signOutLabel": "Wyloguj: {device}"
+  },
+  "confirm": {
+    "title": "Wylogować to urządzenie?",
+    "message": "Urządzenie „{device}” będzie musiało zalogować się ponownie.",
+    "someoneMessage": "Urządzenie „{device}” będzie musiało zalogować się ponownie, zanim {user} znów skorzysta na nim z Plinthio.",
+    "currentTitle": "Wylogować tutaj?",
+    "currentMessage": "To urządzenie, którego teraz używasz. Wrócisz do strony logowania.",
+    "failed": "Nie udało się wylogować tego urządzenia"
+  },
+  "link": {
+    "title": "Połącz urządzenie",
+    "desc": "Telewizor lub inne urządzenie może pokazać krótki kod zamiast prosić o hasło. Wpisz ten kod, żeby zalogować je na swoje konto.",
+    "button": "Wpisz kod"
+  },
+  "kobo": {
+    "title": "Czytniki Kobo",
+    "desc": "Synchronizuj książki i postępy czytania z czytnikiem Kobo przez jego własny link."
+  },
+  "apiKeys": {
+    "desc": "Dla skryptów i aplikacji, które logują się kluczem zamiast hasłem."
+  },
+  "security": {
+    "seeDevices": "Zobacz swoje urządzenia"
+  },
+  "admin": {
+    "title": "Urządzenia",
+    "desc": "Gdzie zalogowano konto {user}. Wylogowane urządzenie będzie musiało zalogować się ponownie.",
+    "empty": "Konto {user} nie jest teraz nigdzie zalogowane."
+  }
+}

@@ -93,8 +93,8 @@
     "P107": {
       "title": "Usuario o contraseña incorrectos",
       "message": "Usuario o contraseña no válidos",
-      "meaning": "Los datos de inicio de sesión no coinciden con ninguna cuenta.",
-      "fix": "Revisa el usuario y la contraseña. Un administrador puede restablecer una contraseña en Administración → Usuarios."
+      "meaning": "Los datos de acceso no coinciden con ninguna cuenta. Fuera de casa, todo inicio de sesión rechazado recibe este código, para que adivinar nunca confirme una contraseña: también una cuenta solo para casa, una caducada o una sin verificación en dos pasos donde se exige.",
+      "fix": "Revisa el usuario y la contraseña. Un administrador ve el motivo real en Administración → Actividad, y el titular de la cuenta en Ajustes → Accesos e historial. Un administrador puede restablecer una contraseña en Administración → Usuarios."
     },
     "P108": {
       "title": "Demasiados intentos de inicio de sesión",
@@ -145,19 +145,19 @@
       "fix": "En Ajustes → Sincronización e historial → Kobo, vuelve a añadir el dispositivo y copia su nueva dirección en el ajuste `api_endpoint` del Kobo."
     },
     "P200": {
-      "title": "No se encuentra la carpeta de la biblioteca",
-      "message": "No se encuentra la carpeta de la biblioteca",
-      "meaning": "La carpeta a la que apunta una biblioteca no existe dentro del servidor (o del contenedor).",
-      "fix": "En Docker, tu contenido se monta en /media, así que las rutas de las bibliotecas son como /media/Movies. Comprueba que MEDIA_DIR en docker/.env apunta a la carpeta correcta del host."
+      "title": "No se encuentra la carpeta multimedia",
+      "message": "No se encuentra la carpeta multimedia",
+      "meaning": "La ruta de la carpeta multimedia no existe dentro del servidor (o del contenedor).",
+      "fix": "En Docker, tu contenido se monta en /media, así que las rutas de las carpetas multimedia son como /media/Movies. Comprueba que MEDIA_DIR en docker/.env apunta a la carpeta correcta del host."
     },
     "P201": {
-      "title": "No se puede leer la carpeta de la biblioteca (error de E/S)",
+      "title": "No se puede leer la carpeta multimedia (error de E/S)",
       "message": "No se pudo leer la carpeta de contenido (error de E/S)",
       "meaning": "La lectura de la carpeta falló con EIO. Casi siempre es porque la unidad se desconectó o se volvió a montar, y quedó un montaje obsoleto. Una unidad USB que se vuelve a montar puede aparecer en una ruta nueva, como /media/you/Drive1.",
       "fix": "Comprueba que la unidad está conectada y montada (`mount | grep media`). Haz que MEDIA_DIR apunte a su ruta de montaje actual y vuelve a crear el contenedor. Montar la unidad por UUID en /etc/fstab mantiene la ruta estable."
     },
     "P202": {
-      "title": "Permiso denegado en la carpeta de la biblioteca",
+      "title": "Permiso denegado en la carpeta multimedia",
       "message": "El servidor no tiene permiso para leer esa carpeta",
       "meaning": "La carpeta existe, pero el proceso de Plinthio no puede leerla (EACCES).",
       "fix": "Da al usuario del contenedor permiso de lectura sobre la carpeta de contenido, por ejemplo con `chmod -R o+rX` en la carpeta del host o ajustando PUID/PGID."
@@ -165,7 +165,7 @@
     "P203": {
       "title": "No es una carpeta",
       "message": "Esa ruta no es una carpeta",
-      "meaning": "La ruta de la biblioteca apunta a un archivo, no a un directorio.",
+      "meaning": "La ruta de la carpeta multimedia apunta a un archivo, no a un directorio.",
       "fix": "Elige la carpeta que contiene tu contenido."
     },
     "P204": {
@@ -182,21 +182,21 @@
     },
     "P206": {
       "title": "Ya sigues ese podcast",
-      "message": "Esta biblioteca ya sigue ese podcast",
-      "meaning": "La dirección del feed ya está en esta biblioteca de podcasts.",
-      "fix": "Abre el podcast en la biblioteca. Para empezar de cero, deja de seguirlo primero."
+      "message": "Esta carpeta multimedia ya sigue ese podcast",
+      "meaning": "La dirección del feed ya está en esta carpeta de podcasts.",
+      "fix": "Abre el podcast que ya sigues. Para empezar de cero, deja de seguirlo primero."
     },
     "P300": {
       "title": "Contenido no encontrado",
       "message": "Contenido no encontrado",
       "meaning": "No existe ningún elemento con ese id, o un administrador o el control parental lo ocultan para esta cuenta.",
-      "fix": "Actualiza la biblioteca. Puede que un nuevo escaneo haya sustituido el elemento."
+      "fix": "Actualiza la página. Puede que un nuevo escaneo haya sustituido el elemento."
     },
     "P301": {
       "title": "Falta el archivo",
       "message": "El archivo no está en el disco",
-      "meaning": "El elemento está en la biblioteca, pero su archivo ya no está. Se movió, se renombró o se eliminó, o la unidad no está montada.",
-      "fix": "Comprueba que la unidad está montada y vuelve a escanear la biblioteca."
+      "meaning": "El elemento está en el servidor, pero su archivo ya no está. Se movió, se renombró o se eliminó, o la unidad no está montada.",
+      "fix": "Comprueba que la unidad está montada y vuelve a escanear la carpeta multimedia."
     },
     "P302": {
       "title": "No se puede leer el archivo",
@@ -310,7 +310,7 @@
       "title": "Límite de solicitudes del proveedor",
       "message": "El proveedor de metadatos está limitando las solicitudes de este servidor. Espera un momento y vuelve a intentarlo.",
       "meaning": "El proveedor rechaza solicitudes porque se enviaron demasiadas.",
-      "fix": "Espera un minuto. Buscar coincidencias en lote en bibliotecas grandes puede provocarlo."
+      "fix": "Espera un minuto. Buscar coincidencias en lote para muchos títulos puede provocarlo."
     },
     "P403": {
       "title": "No se puede conectar con el proveedor",
@@ -336,22 +336,28 @@
       "meaning": "Plinthio no pudo actualizar tu cuenta de Hardcover: se rechazó el token (caduca al cabo de un año) o Hardcover no respondió.",
       "fix": "Copia un token de API nuevo desde hardcover.app → Settings → API y guárdalo en Ajustes → Sincronización e historial → Hardcover."
     },
+    "P407": {
+      "title": "Cambiado en otro lugar",
+      "message": "Otra persona cambió este título desde que lo abriste. No se guardó nada.",
+      "meaning": "Otra persona, dispositivo o aplicación guardó los detalles de este título después de que el editor los cargara, así que guardar habría sobrescrito sus cambios.",
+      "fix": "Vuelve a cargar el título para ver los detalles actuales y haz tu cambio de nuevo."
+    },
     "P500": {
-      "title": "Lista no encontrada",
-      "message": "Lista no encontrada",
-      "meaning": "La lista o carpeta no existe o es de otra persona.",
-      "fix": "Actualiza la página Listas."
+      "title": "Biblioteca no encontrada",
+      "message": "Esa biblioteca ya no existe",
+      "meaning": "La biblioteca no existe o pertenece a otra persona.",
+      "fix": "Actualiza la página Bibliotecas."
     },
     "P501": {
-      "title": "Tipo de título incorrecto para esta lista",
-      "message": "Ese tipo de título no puede ir en esta lista",
-      "meaning": "Cada lista tiene una categoría: Películas, Series, Anime, Leer o Escuchar.",
-      "fix": "Añádelo a una lista de la categoría correspondiente."
+      "title": "Tipo de título incorrecto para esta biblioteca",
+      "message": "Ese tipo de título no puede ir en esta biblioteca",
+      "meaning": "Una biblioteca creada en Películas, Series, Anime, Leer o Escuchar solo admite ese tipo de título.",
+      "fix": "Añádelo a una biblioteca de la categoría correspondiente o a una biblioteca mixta."
     },
     "P502": {
-      "title": "Ya está en la lista",
-      "message": "Ese título ya está en esta lista",
-      "meaning": "El título ya se había añadido a esta lista.",
+      "title": "Ya está en esta biblioteca",
+      "message": "Ese título ya está en esta biblioteca",
+      "meaning": "El título ya se había añadido a esta biblioteca.",
       "fix": "No hay nada que hacer."
     },
     "P503": {
@@ -361,10 +367,10 @@
       "fix": "Su estado aparece en la página Solicitudes."
     },
     "P504": {
-      "title": "Ya está en la biblioteca",
-      "message": "Ese título ya se ha añadido a la biblioteca",
+      "title": "Ya está en el servidor",
+      "message": "Ese título ya se ha añadido al servidor",
       "meaning": "Se aceptó una solicitud de este título y se marcó como añadido.",
-      "fix": "Búscalo en la biblioteca."
+      "fix": "Búscalo."
     },
     "P505": {
       "title": "La solicitud ya no se puede retirar",
@@ -385,8 +391,8 @@
       "fix": "Revisa la dirección y la clave de API en Administración → Funciones → Solicitudes. La dirección debe ser una a la que llegue el propio servidor de Plinthio: dentro de Docker, `localhost` es el contenedor de Plinthio, no la máquina donde se ejecuta."
     },
     "P508": {
-      "title": "Reglas de la lista inteligente no válidas",
-      "message": "Las reglas de la lista inteligente no son válidas",
+      "title": "Reglas de la biblioteca inteligente no válidas",
+      "message": "Las reglas de la biblioteca inteligente no son válidas",
       "meaning": "Una regla nombra un campo o una comparación que Plinthio no conoce, o tiene un valor que falta o está fuera de rango. El mensaje indica qué regla.",
       "fix": "Corrige la regla indicada en el mensaje. Si la envió la aplicación web, recarga la página por si hay una versión antigua en caché."
     },
@@ -401,6 +407,66 @@
       "message": "Uno de estos títulos ya está vinculado a otra edición",
       "meaning": "Un libro electrónico puede tener un audiolibro asociado, y un audiolibro, un libro electrónico.",
       "fix": "Primero desvincula la edición asociada actual en la página del título y luego vincula la nueva."
+    },
+    "P511": {
+      "title": "Archivo de exportación no reconocido",
+      "message": "Ese archivo no es una exportación que Plinthio pueda importar de esta app",
+      "meaning": "Un archivo subido en Ajustes → Sincronización e historial → Importar desde otra app no es una de las exportaciones que Plinthio lee para la app elegida ahí, o se modificó después de descargarlo. La respuesta indica el archivo.",
+      "fix": "Sube sin cambios los archivos que descarga la otra app. La tarjeta indica qué archivos da cada app y cómo descargarlos."
+    },
+    "P512": {
+      "title": "Importación demasiado grande",
+      "message": "Esos archivos son demasiado grandes para importarlos de una vez",
+      "meaning": "Una importación admite hasta 6 archivos, cada uno del tamaño máximo que indica la tarjeta para esa app (16 MB para la mayoría de las exportaciones, más para archivos de base de datos), con hasta 200.000 filas entre todos. Una importación desde un servidor se detiene en el mismo número de filas.",
+      "fix": "Importa por partes: exporta desde la otra app una biblioteca, una colección o un año cada vez, e importa cada archivo."
+    },
+    "P513": {
+      "title": "La vista previa de la importación caducó",
+      "message": "Esta vista previa de la importación ha caducado. Vuelve a elegir los archivos.",
+      "meaning": "Una vista previa se guarda un día y se puede confirmar una vez. Ya se importó, se canceló, se sustituyó por una vista previa más reciente o tiene más de un día.",
+      "fix": "Vuelve a elegir los archivos para obtener una vista previa nueva y confírmala."
+    },
+    "P514": {
+      "title": "Otro servidor inalcanzable",
+      "message": "No se pudo conectar con ese servidor",
+      "meaning": "Para importar desde otro servidor, el propio Plinthio tiene que conectarse a él. La dirección no respondió o respondió demasiado despacio.",
+      "fix": "Revisa la dirección, incluidos http o https y el puerto. Debe ser una a la que llegue el propio servidor de Plinthio: dentro de Docker, `localhost` es el contenedor de Plinthio, no la máquina donde se ejecuta."
+    },
+    "P515": {
+      "title": "El otro servidor rechazó el inicio de sesión",
+      "message": "Ese servidor no aceptó la clave ni el inicio de sesión",
+      "meaning": "El servidor respondió, pero rechazó la clave de API, el token o el usuario y la contraseña que se introdujeron.",
+      "fix": "Crea una clave de API nueva en el otro servidor, o revisa el usuario y la contraseña, y vuelve a intentarlo. Se usan solo para esta importación y no se guardan."
+    },
+    "P516": {
+      "title": "No es el servidor esperado",
+      "message": "Esa dirección no es el tipo de servidor elegido, o respondió de una forma que Plinthio no entiende",
+      "meaning": "Algo respondió en la dirección, pero no como lo hace la app elegida para la importación: puede ser otra app, una versión que Plinthio no sabe leer, una página delante del servidor o una respuesta demasiado grande para leerla.",
+      "fix": "Comprueba que la dirección abre la otra app en un navegador y elige la app correspondiente en la tarjeta. Si el servidor está detrás de un proxy inverso, usa la dirección que llega a la propia app."
+    },
+    "P517": {
+      "title": "Dirección no permitida para importar",
+      "message": "En este servidor no se permite importar desde esa dirección",
+      "meaning": "Las direcciones de la red local, y la máquina donde se ejecuta Plinthio, son solo para administradores, salvo que un administrador haya añadido el servidor en Administración → Funciones → Servidores desde los que todos pueden importar. Algunas direcciones nunca se usan.",
+      "fix": "Pide a un administrador que añada el servidor a Servidores desde los que todos pueden importar, o que haga la importación por ti."
+    },
+    "P518": {
+      "title": "Archivo comprimido demasiado grande",
+      "message": "Ese archivo comprimido contiene demasiado para importarlo",
+      "meaning": "Un ZIP o archivo comprimido contiene más archivos, o se descomprime en más datos, de los que lee una importación, o está protegido con contraseña.",
+      "fix": "Sube la exportación tal como la creó la otra app. Si de verdad es tan grande, exporta una parte más pequeña, como un año o una lista, e impórtalas por separado."
+    },
+    "P519": {
+      "title": "Cuenta no encontrada",
+      "message": "No se encontró ninguna cuenta ni lista pública con ese nombre",
+      "meaning": "El otro servicio no tiene ninguna cuenta con ese nombre de usuario, o su lista es privada, así que Plinthio no puede leer nada.",
+      "fix": "Revisa cómo está escrito el nombre de usuario. Si la lista es privada, hazla pública en el otro servicio para la importación, o descarga su archivo de exportación y súbelo en su lugar."
+    },
+    "P520": {
+      "title": "Otro servicio ocupado",
+      "message": "El otro servicio está limitando las solicitudes. Vuelve a intentarlo en unos minutos.",
+      "meaning": "La otra app o servicio respondió que se hicieron demasiadas solicitudes, o que no está disponible de momento.",
+      "fix": "Espera unos minutos y vuelve a hacer la importación. No se guardó nada del intento detenido."
     },
     "P600": {
       "title": "Las watch parties están desactivadas",
@@ -558,23 +624,20 @@
     "keyNameIsRequired": "Se requiere un nombre para la clave",
     "apiKeyGeneratedSuccessfully": "Clave de API generada",
     "apiKeyRevoked": "Clave de API revocada",
-    "libraryNotFound": "Biblioteca no encontrada",
-    "libraryCreatedAndScanningStarted": "Biblioteca creada; el escaneo ha empezado",
-    "libraryDeletedSuccessfully": "Biblioteca eliminada",
+    "libraryNotFound": "No se encuentra la carpeta multimedia",
+    "libraryCreatedAndScanningStarted": "Carpeta multimedia añadida; el escaneo ha empezado",
+    "libraryDeletedSuccessfully": "Carpeta multimedia eliminada",
     "markedAllVolumesAsRead": "Todos los tomos marcados como leídos",
     "markedAllVolumesAsUnread": "Todos los tomos marcados como no leídos",
-    "itemHiddenFromShelf": "Elemento ocultado del estante",
-    "itemRestoredToShelf": "Elemento devuelto al estante",
+    "itemHiddenFromShelf": "Elemento ocultado",
+    "itemRestoredToShelf": "Elemento visible de nuevo",
     "seriesSettingsSaved": "Ajustes de la serie guardados",
-    "folderNameIsRequired": "Se requiere un nombre para la carpeta",
-    "folderCreated": "Carpeta creada",
-    "folderOrListNotFound": "Carpeta o lista no encontrada",
-    "folderDeleted": "Carpeta eliminada",
-    "itemAddedToFolder": "Elemento añadido a la carpeta",
+    "libraryNeedsAName": "La biblioteca necesita un nombre",
+    "libraryCreated": "Biblioteca creada",
+    "libraryDeleted": "Biblioteca eliminada",
+    "addedToLibrary": "Añadido a la biblioteca",
+    "removedFromLibrary": "Quitado de la biblioteca",
     "readingOrderSaved": "Orden de lectura guardado",
-    "itemRemovedFromFolder": "Elemento quitado de la carpeta",
-    "addedToList": "Añadido a la lista",
-    "removedFromList": "Quitado de la lista",
     "noValidItemIds": "No hay ids de elementos válidos",
     "progressSaved": "Progreso guardado",
     "unknownHardwareAccelerationPreference": "Preferencia de aceleración por hardware desconocida",
@@ -584,7 +647,7 @@
     "copiesKeptMustBeBetween1": "Las copias conservadas deben estar entre 1 y 365",
     "scanIntervalMustBeBetween5": "El intervalo de escaneo debe estar entre 5 minutos y 7 días",
     "noBackupDestinationIsSet": "No hay ningún destino de copias de seguridad configurado",
-    "shelfViewsUpdated": "Vistas de estantes actualizadas",
+    "shelfViewsUpdated": "Formas de explorar actualizadas",
     "transcodingSettingsSaved": "Ajustes de transcodificación guardados",
     "backupScheduleUpdated": "Programación de copias de seguridad actualizada",
     "automaticScanningUpdated": "Escaneo automático actualizado",
@@ -630,7 +693,12 @@
     "youCanHaveUpTo": "Puedes tener 500 canales favoritos como máximo",
     "theNumberInTheSeriesMust": "El número en la serie debe ser un número positivo",
     "thatIsbnIsNotValid": "Ese ISBN no es válido. Revisa los dígitos (10 o 13).",
-    "languageMustBeALanguageCode": "El idioma debe ser un código de idioma como «en» o «pt-BR»."
+    "languageMustBeALanguageCode": "El idioma debe ser un código de idioma como «en» o «pt-BR».",
+    "enterTheAddressOfYourOtherServer": "Introduce la dirección de tu otro servidor, empezando por http:// o https://",
+    "enterAnApiKeyOrAUsername": "Introduce una clave de API, o un usuario y una contraseña",
+    "enterTheUsername": "Introduce el nombre de usuario",
+    "listUpTo50ServerNames": "Indica hasta 50 nombres o direcciones de servidores, uno por línea",
+    "wrongUsernameOrPasswordAway": "Usuario o contraseña incorrectos. Fuera de casa, una cuenta también puede necesitar verificación en dos pasos o estar limitada a la red de casa; pregunta al administrador del servidor."
   },
   "patterns": {
     "noMetadataSource": "Todavía no hay fuente de metadatos para {type}",

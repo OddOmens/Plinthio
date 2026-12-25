@@ -1,0 +1,78 @@
+{
+  "audiobookshelf": {
+    "name": "Audiobookshelf",
+    "desc": "듣기 진행 상황, 다 들은 책, 북마크, 전자책 진행 상황, 컬렉션, 재생목록",
+    "serverIntro": "Audiobookshelf를 여는 주소를 입력하고 로그인하세요. 내 계정의 기록만 가져옵니다.",
+    "serverSteps": {
+      "1": "API 키(Audiobookshelf 2.26 이상): 관리자가 Settings → API Keys를 열고 내 사용자용 키를 만든 뒤 복사합니다.",
+      "2": "이전 버전에서는 관리자가 Settings → Users의 내 사용자 페이지에서 API 토큰을 확인할 수 있습니다.",
+      "3": "또는 Audiobookshelf 사용자 이름과 비밀번호로 로그인하세요."
+    },
+    "filesIntro": "서버가 이미 없나요? 대신 그 서버의 백업을 선택하세요:",
+    "filesSteps": {
+      "1": "Audiobookshelf에서 Settings → Backups를 열고 백업(.audiobookshelf 파일)을 내려받으세요. 2.3 버전 이후의 백업을 사용할 수 있습니다.",
+      "2": "백업이 128MB보다 크면 대신 서버의 config 폴더에 있는 absdatabase.sqlite를 선택하세요.",
+      "3": "백업에는 모든 계정이 들어 있습니다. 여기 내 사용자 이름과 같은 계정만 가져옵니다."
+    },
+    "hint": "책은 ISBN, 두 서버가 같은 폴더를 읽는 경우 파일, 또는 제목과 저자로 찾습니다.",
+    "urlPlaceholder": "http://192.168.1.10:13378",
+    "fileKinds": {
+      "backup": "백업"
+    },
+    "warnings": {
+      "notFound": "{file}의 진행 상황 중 일부는 더 이상 그곳에 없는 작품의 것이라 제외했습니다.",
+      "whichAccount": "{file}에는 여러 계정이 있지만 여기 내 사용자 이름과 같은 계정이 없어 아무것도 가져오지 않았습니다. 대신 내 계정으로 로그인해 서버에서 가져오세요."
+    }
+  },
+  "kavita": {
+    "name": "Kavita",
+    "desc": "읽은 챕터와 읽는 중인 챕터, 평점, 읽고 싶은 책, 읽기 목록, 컬렉션",
+    "intro": "Kavita를 여는 주소와 내 Kavita 계정의 키를 입력하세요:",
+    "steps": {
+      "1": "Kavita에서 User Settings → Manage Auth Keys를 열고 키를 만드세요. 0.8.9 이전 버전에서는 대신 User Settings → 3rd Party Clients에서 API 키를 복사하세요.",
+      "2": "내 계정의 키를 쓰세요. 그 계정으로 읽은 기록을 가져와요.",
+      "3": "읽기 목록과 컬렉션은 여기서 라이브러리가 돼요. 미리 보기에서 이름을 붙이거나, 이름을 비워 두면 건너뛰어요."
+    },
+    "keyLabel": "인증 키",
+    "urlPlaceholder": "http://192.168.1.10:5000",
+    "hint": "Kavita는 다 읽은 날짜를 저장하지 않아요. 그래서 마지막 페이지까지 읽은 챕터는 마지막으로 읽은 날에 다 읽은 것으로 쳐요.",
+    "warnings": {
+      "tooMany": "{file}에 한 번의 가져오기로 조회할 수 있는 것보다 시리즈가 많아서, 읽기 목록이나 컬렉션의 일부가 빠졌어요."
+    }
+  },
+  "komga": {
+    "name": "Komga",
+    "desc": "읽은 책과 읽는 중인 책(페이지와 날짜 포함), 읽기 목록, 컬렉션",
+    "intro": "Komga를 여는 주소를 입력한 다음, API 키나 Komga 로그인 정보를 입력하세요:",
+    "steps": {
+      "1": "API 키(Komga 1.20 이상): Komga에서 Account Settings → API Keys를 열고 키를 생성해 복사하세요. 키는 한 번만 보여요.",
+      "2": "또는 '사용자 이름과 비밀번호'를 고르고 Komga에 로그인할 때 쓰는 이메일과 비밀번호를 입력하세요.",
+      "3": "읽기 목록과 컬렉션은 여기서 라이브러리가 돼요. 미리 보기에서 이름을 붙이거나, 이름을 비워 두면 건너뛰어요."
+    },
+    "urlPlaceholder": "http://192.168.1.10:25600",
+    "hint": "Komga 1.19 이상이 필요해요. Komga에는 평점이나 읽고 싶은 책 목록이 없어서 가져올 것이 없어요."
+  },
+  "calibre": {
+    "name": "Calibre / Calibre-Web",
+    "desc": "읽기 상태, 평점, 태그, 책장, Kobo 진행률, 하이라이트",
+    "intro": "calibre 라이브러리의 metadata.db를 선택하세요. Calibre-Web이나 Calibre-Web Automated라면 그 app.db도 같은 라이브러리의 metadata.db와 함께 선택하세요:",
+    "steps": {
+      "1": "metadata.db는 calibre 라이브러리의 최상위 폴더에 있어요. calibre에서 책을 선택하고 O(포함하는 폴더 열기)를 누르면 두 단계 위가 라이브러리 폴더예요. 파일이 최신 상태가 되도록 먼저 calibre를 닫으세요.",
+      "2": "Calibre-Web과 Calibre-Web Automated는 app.db를 설정 폴더에 둬요(Docker에서는 /config에 마운트한 폴더).",
+      "3": "app.db에는 모든 Calibre-Web 계정의 읽기 기록이 들어 있어요. 기록이 있는 계정이 하나뿐이면 그 계정의 기록을 가져와요.",
+      "4": "태그와 책장은 여기서 라이브러리가 돼요. 이름은 미리 보기에서 정해요."
+    },
+    "hint": "Plinthio는 각 파일의 비공개 사본을 읽은 뒤 삭제해요. calibre 전자책 뷰어의 하이라이트는 책에서 그 텍스트를 찾으면 EPUB 책에 추가돼요.",
+    "fileKinds": {
+      "library": "calibre 라이브러리",
+      "calibreWeb": "Calibre-Web 계정"
+    },
+    "warnings": {
+      "needsLibrary": "{file}은(는) 책을 calibre 번호로만 가리켜요. Calibre-Web이 쓰는 라이브러리의 metadata.db와 함께 다시 선택하세요.",
+      "manyLibraries": "{file}은(는) 제외했어요. 두 라이브러리는 책 번호를 같은 방식으로 매기니, Calibre-Web이 쓰는 metadata.db 하나와 함께 선택하세요.",
+      "manyAccounts": "{file}에 여러 Calibre-Web 계정의 읽기 기록이 있어서 어느 것도 가져오지 않고 라이브러리 자체의 내용만 가져왔어요.",
+      "manyTags": "{file}에 태그가 30개보다 많아서 태그를 라이브러리로 만들지 않았어요.",
+      "otherReaders": "{file}에 calibre 서버 사용자 여러 명의 하이라이트가 있어서 calibre 뷰어에서 만들었거나 로그인하지 않고 만든 것만 가져왔어요."
+    }
+  }
+}

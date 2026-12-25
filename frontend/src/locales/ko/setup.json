@@ -8,7 +8,7 @@
     "appearance": "모양",
     "admin": "관리자 계정",
     "media": "미디어 유형",
-    "libraries": "라이브러리",
+    "libraries": "미디어 폴더",
     "household": "가족",
     "access": "접속",
     "review": "검토 및 완료"
@@ -26,13 +26,13 @@
   },
   "admin": {
     "title": "관리자 계정",
-    "text": "이 계정으로 라이브러리, 설정, 서버를 쓸 수 있는 사람을 관리해요.",
+    "text": "이 계정으로 미디어 폴더, 설정, 서버를 쓸 수 있는 사람을 관리해요.",
     "passwordHint": "8자 이상. 특히 Plinthio를 인터넷에 공개할 거라면 길수록 좋아요.",
     "confirmPassword": "비밀번호 확인"
   },
   "media": {
     "title": "무엇을 보관할 건가요?",
-    "text": "고른 항목이 책장에 보여요. 다른 사람들도 나중에 각자 고를 수 있어요.",
+    "text": "고른 항목이 홈에 보여요. 다른 사람들도 나중에 각자 고를 수 있어요.",
     "types": {
       "audiobook": { "title": "오디오북", "desc": "챕터, 북마크, 이어 듣기." },
       "manga": { "title": "만화 및 코믹스", "desc": "한 쪽씩 넘기는 뷰어, 한 쪽 또는 두 쪽 보기." },
@@ -49,8 +49,8 @@
     "empty": "아직 폴더가 없어요.",
     "dockerHint": "Docker에서는 미디어가 {path} 아래에 있어요.",
     "appHint": "이 컴퓨터의 아무 폴더나 고르세요(예: {path}).",
-    "addNow": "+ 지금 라이브러리 폴더 추가",
-    "name": "라이브러리 이름",
+    "addNow": "+ 지금 미디어 폴더 추가",
+    "name": "이름",
     "namePlaceholder": "예: 내 오디오북",
     "type": "유형",
     "path": "폴더 경로(호스트 또는 컨테이너 안)",
@@ -131,7 +131,7 @@
       "adminUsername": "관리자 사용자 이름",
       "themeAccent": "테마 및 강조 색상",
       "media": "미디어",
-      "libraries": "라이브러리",
+      "libraries": "미디어 폴더",
       "otherAccounts": "다른 계정",
       "parties": "워치 파티",
       "access": "접속"

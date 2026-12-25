@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { ADMIN, libraryPath } from './helpers.js';
 
-// The first-run wizard, end to end: every step through to a scanned library.
-test('setup wizard creates the admin and the first library', async ({ page, request }) => {
+// The first-run wizard, end to end: every step through to a scanned media folder.
+test('setup wizard creates the admin and the first media folder', async ({ page, request }) => {
   await page.goto('/');
   await expect(page).toHaveURL(/\/setup/);
 
@@ -17,10 +17,10 @@ test('setup wizard creates the admin and the first library', async ({ page, requ
 
   await next.click(); // Media types: keep the defaults
 
-  await page.getByRole('button', { name: /Add a library folder now/ }).click();
+  await page.getByRole('button', { name: /Add a media folder now/ }).click();
   await page.getByPlaceholder('e.g. My Audiobooks').fill('Manga');
   await page.locator('select').first().selectOption('manga');
-  await page.getByPlaceholder('/media/yourname/Database1/Books').fill(libraryPath());
+  await page.getByPlaceholder('/media/Books').fill(libraryPath());
   await next.click();
 
   await next.click(); // Household
@@ -42,11 +42,11 @@ test('setup wizard creates the admin and the first library', async ({ page, requ
   await expect(page.getByText('Set up Tailscale')).toBeHidden();
   await next.click();
 
-  await expect(page.getByText('Review & Launch Plinthio')).toBeVisible();
+  await expect(page.getByText('Review & launch Plinthio')).toBeVisible();
   await expect(page.getByText('Step 7 of 7')).toBeVisible();
   await expect(page.getByText('Home only')).toBeVisible();
 
-  await page.getByRole('button', { name: 'Complete Setup & Launch' }).click();
+  await page.getByRole('button', { name: 'Complete setup & launch' }).click();
   // Optional two-factor for the new admin, then on to the app.
   await expect(page.getByText('Plinthio is ready')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Turn on two-factor' })).toBeVisible();

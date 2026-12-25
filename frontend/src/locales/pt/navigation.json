@@ -1,0 +1,60 @@
+{
+  "sections": {
+    "browse": "Explorar",
+    "libraries": "Minhas bibliotecas"
+  },
+  "sidebarLabel": "Navegação principal",
+  "topbarLabel": "Tipos de mídia",
+  "menu": "Menu",
+  "more": "Mais",
+  "counting": "Contando",
+  "settings": {
+    "title": "Barra lateral e barra superior",
+    "desc": "Escolha o que a barra lateral mostra e em que ordem, e quais abas a barra superior mantém.",
+    "adminDesc": "A navegação com que todos começam. Cada pessoa pode montar a sua, a menos que você desative isso.",
+    "sectionsTitle": "Seções da barra lateral",
+    "sectionsDesc": "Mostradas nesta ordem na barra lateral e no menu do celular.",
+    "topbarTitle": "Abas da barra superior",
+    "topbarDesc": "As abas que não couberem vão para Mais.",
+    "moveUp": "Mover {section} para cima",
+    "moveDown": "Mover {section} para baixo",
+    "lockedTitle": "Definido pelo administrador",
+    "locked": "Seu administrador escolheu a navegação para todos neste servidor.",
+    "userCanChange": "Cada pessoa pode mudar isso",
+    "userCanChangeDesc": "Desativado, todos recebem este layout. As escolhas de cada um ficam guardadas para quando voltar a ser ativado.",
+    "reset": "Usar o padrão",
+    "loadError": "Não foi possível carregar as configurações de navegação.",
+    "sectionDescs": {
+      "browse": "Tipos de conteúdo e TV ao vivo",
+      "libraries": "As bibliotecas que você cria, com quantos títulos cada uma tem"
+    }
+  },
+  "libraries": {
+    "new": "Nova biblioteca",
+    "all": "Todas as bibliotecas",
+    "empty": "Ainda não há bibliotecas",
+    "emptyHint": "Crie as suas, como “Filmes para maratonar” ou “Séries para a noite a dois”.",
+    "actionsFor": "Opções de {name}",
+    "rename": "Renomear",
+    "renameTitle": "Renomear biblioteca",
+    "showOnHome": "Mostrar no Início",
+    "removeFromHome": "Tirar do Início",
+    "delete": "Excluir",
+    "deleteTitle": "Excluir {name}?",
+    "deleteMessage": "Só a biblioteca some. Os títulos continuam no servidor e nenhum arquivo é excluído.",
+    "name": "Nome",
+    "namePlaceholder": "Filmes para maratonar",
+    "smart": "Biblioteca inteligente",
+    "smartDesc": "Se preenche sozinha com os títulos que seguem as regras que você escolher.",
+    "smartNext": "Em seguida, você escolhe as regras.",
+    "next": "Próximo",
+    "errors": {
+      "create": "Não foi possível criar a biblioteca.",
+      "rename": "Não foi possível renomear a biblioteca.",
+      "home": "Não foi possível mudar se ela aparece no Início.",
+      "delete": "Não foi possível excluir a biblioteca."
+    },
+    "holds": "Só este tipo de mídia",
+    "holdsAny": "Qualquer"
+  }
+}

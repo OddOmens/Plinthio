@@ -8,7 +8,7 @@
     "appearance": "Weergave",
     "admin": "Adminaccount",
     "media": "Mediatypen",
-    "libraries": "Bibliotheken",
+    "libraries": "Mediamappen",
     "household": "Huishouden",
     "access": "Toegang",
     "review": "Controleren & afronden"
@@ -32,13 +32,13 @@
   },
   "admin": {
     "title": "Je adminaccount",
-    "text": "Met dit account beheer je bibliotheken, instellingen en wie de server mag gebruiken.",
+    "text": "Met dit account beheer je mediamappen, instellingen en wie de server mag gebruiken.",
     "passwordHint": "Minstens 8 tekens. Langer is beter, vooral als je Plinthio openzet naar internet.",
     "confirmPassword": "Wachtwoord bevestigen"
   },
   "media": {
     "title": "Wat ga je hier bewaren?",
-    "text": "Deze verschijnen op je plank. Iedereen kiest later ook zijn eigen.",
+    "text": "Deze verschijnen op Home. Iedereen kiest later ook zijn eigen.",
     "types": {
       "audiobook": {
         "title": "Luisterboeken",
@@ -73,8 +73,8 @@
     "empty": "Nog geen mappen.",
     "dockerHint": "In Docker staan je media onder {path}.",
     "appHint": "Kies een willekeurige map op deze computer, bijvoorbeeld {path}.",
-    "addNow": "+ Nu een bibliotheekmap toevoegen",
-    "name": "Naam van bibliotheek",
+    "addNow": "+ Nu een mediamap toevoegen",
+    "name": "Naam",
     "namePlaceholder": "bijv. Mijn luisterboeken",
     "type": "Type",
     "path": "Mappad (op de host of in de container)",
@@ -142,7 +142,7 @@
     "domain": {
       "title": "Na de installatie: geef het een webadres",
       "text": "De Caddy-add-on geeft {url} met een echt certificaat. Daarvoor zijn een domein en doorgestuurde poorten 80 en 443 op je router nodig. Stap voor stap, inclusief hoe je controleert of je internetverbinding het toelaat: {docs}. Tot die tijd verandert er niets.",
-      "docs": "Documentatie → Toegang op afstand & Tailscale"
+      "docs": "Documentatie → Toegang op afstand en Tailscale"
     },
     "require2fa": "Tweestapsverificatie verplicht buitenshuis",
     "require2faText": "Optioneel, aangeraden. Inloggen van buiten het thuisnetwerk vraagt dan om een code uit een telefoonapp; thuis is een wachtwoord genoeg. Iedereen zonder tweestapsverificatie kan thuis nog inloggen en het daar instellen."
@@ -155,7 +155,7 @@
       "adminUsername": "Gebruikersnaam admin",
       "themeAccent": "Thema & accentkleur",
       "media": "Media",
-      "libraries": "Bibliotheken",
+      "libraries": "Mediamappen",
       "otherAccounts": "Andere accounts",
       "parties": "Watchparty's",
       "access": "Toegang"
@@ -173,7 +173,7 @@
     },
     "https": {
       "title": "Beveiligde verbinding thuis",
-      "text": "De geïnstalleerde app en offline downloads hebben HTTPS nodig. Plinthio staat ook op {url} met een eigen certificaat, dat elk apparaat één keer installeert (Documentatie → PWA-app op mobiel instellen). Of gebruik Tailscale voor een vertrouwd adres zonder iets te installeren."
+      "text": "De geïnstalleerde app en offline downloads hebben HTTPS nodig. Plinthio staat ook op {url} met een eigen certificaat, dat elk apparaat één keer installeert (Documentatie → PWA-app voor mobiel instellen). Of gebruik Tailscale voor een vertrouwd adres zonder iets te installeren."
     }
   },
   "finished": {

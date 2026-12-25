@@ -3,9 +3,9 @@
     "yourSettings": "Suas configurações",
     "groups": {
       "server": "Servidor",
-      "library": "Biblioteca",
+      "library": "Mídia",
       "people": "Pessoas",
-      "settings": "Configurações",
+      "settings": "Configurações do servidor",
       "system": "Sistema"
     },
     "items": {
@@ -14,7 +14,7 @@
         "desc": "Versão, atualizações e conteúdo"
       },
       "libraries": {
-        "label": "Bibliotecas",
+        "label": "Pastas de mídia",
         "desc": "Pastas e verificação automática"
       },
       "health": {
@@ -23,7 +23,7 @@
       },
       "metadata": {
         "label": "Metadados",
-        "desc": "Chave do TMDB e correspondência de títulos"
+        "desc": "Fontes ligadas ou não, chaves do TMDB, Google Books e Comic Vine, vídeos caseiros, edição de títulos"
       },
       "kids": {
         "label": "Modo infantil",
@@ -43,15 +43,15 @@
       },
       "appearance": {
         "label": "Aparência",
-        "desc": "Padrões, nome, CSS personalizado"
+        "desc": "Aparência do servidor, o que cada um pode mudar, nome, CSS personalizado"
       },
       "features": {
         "label": "Recursos",
-        "desc": "Visualizações da estante, avaliações, sessões conjuntas"
+        "desc": "Formas de explorar, avaliações, filmes ausentes, sessões conjuntas, pedidos e Seerr"
       },
       "playback": {
         "label": "Reprodução",
-        "desc": "Aceleração por hardware, vinheta de abertura"
+        "desc": "Legendas, aceleração por hardware, cópias convertidas, vinheta de abertura"
       },
       "liveTv": {
         "label": "TV ao vivo",
@@ -82,13 +82,13 @@
     "description": "Como o Plinthio aparece para todos: os padrões do servidor, o nome dele e o seu próprio CSS. As alterações são salvas na hora.",
     "personalize": {
       "label": "Permitir personalização",
-      "desc": "Cada pessoa pode escolher a própria cor, navegação, largura e tela de pausa em Configurações → Aparência. Desative para usar o visual do servidor para todos."
+      "desc": "Cada pessoa pode escolher a própria cor, navegação, largura, tela de pausa e estilo dos cartões em Configurações → Aparência. Desative para usar o visual do servidor para todos."
     },
-    "usersCanChange": "Usuários podem alterar",
     "cards": {
       "accent": "A cor de destaque em botões, selos e na aba atual.",
       "pageWidth": "A largura máxima das páginas em uma tela grande.",
-      "pauseScreen": "O que aparece após alguns segundos em pausa; some quando alguém mexe o mouse ou toca na tela. Elenco, equipe e informações vêm do TMDB quando há uma chave configurada."
+      "pauseScreen": "O que aparece após alguns segundos em pausa; some quando alguém mexe o mouse ou toca na tela. Elenco, equipe e informações vêm do TMDB quando há uma chave configurada.",
+      "cardStyle": "Quanto o card de cada título mostra."
     },
     "branding": {
       "title": "Nome e aviso de login",
@@ -110,7 +110,7 @@
   },
   "backups": {
     "title": "Backups",
-    "description": "Cópias do banco de dados: contas, o progresso de todos, marcadores, destaques e notas, avaliações, listas, bibliotecas e metadados. Não inclui seus arquivos de mídia. Uma cópia também é feita antes de cada atualização, e as cinco mais recentes delas são sempre mantidas.",
+    "description": "Cópias do banco de dados: contas, o progresso de todos, marcadores, destaques e notas, avaliações, bibliotecas, pastas de mídia e metadados. Não inclui seus arquivos de mídia. Uma cópia também é feita antes de cada atualização, e as cinco mais recentes delas são sempre mantidas.",
     "automatic": "Backups automáticos",
     "schedule": {
       "label": "Fazer backup agendado",
@@ -174,8 +174,8 @@
     "title": "Recursos",
     "description": "O que está ativado para todos neste servidor. As alterações são salvas na hora.",
     "shelfViews": {
-      "title": "Visualizações da estante",
-      "desc": "Alfabética e Criador estão sempre disponíveis. Desativar uma visualização de pastas a oculta para todos."
+      "title": "Formas de explorar",
+      "desc": "Alfabética e Criador estão sempre disponíveis. Desativar uma das outras visualizações a oculta para todos."
     },
     "folderModes": {
       "diskFolder": {
@@ -183,8 +183,8 @@
         "desc": "Navegue pelas pastas do servidor."
       },
       "customFolder": {
-        "label": "Pastas personalizadas",
-        "desc": "Pastas que cada pessoa cria no app, com uma pasta Sem organização para o resto."
+        "label": "Minhas bibliotecas",
+        "desc": "As bibliotecas de cada pessoa, mais um grupo para os títulos que não estão em nenhuma."
       }
     },
     "ratings": {
@@ -207,7 +207,7 @@
       "title": "Filmes e assistir juntos",
       "missingFilms": {
         "label": "Mostrar filmes ausentes nas coleções",
-        "desc": "Uma coleção como Shrek ou Star Wars também lista os filmes que você não tem, em cinza e com um botão Pedir. Eles nunca aparecem na estante de Filmes. Requer uma chave do TMDB."
+        "desc": "Uma coleção como Shrek ou Star Wars também lista os filmes que você não tem, em cinza e com um botão Pedir. Eles nunca aparecem ao explorar Filmes. Requer uma chave do TMDB."
       },
       "watchParties": {
         "label": "Sessões conjuntas",
@@ -257,18 +257,24 @@
           "label": "Todos",
           "desc": "Todo pedido é aceito na hora. Contas com Modo infantil ou limite de idade continuam esperando."
         },
-        "hint": "Um filme ou série aceito segue para o Seerr se isso estiver ativado abaixo. Um pedido é marcado sozinho como adicionado quando uma verificação da biblioteca encontra o título."
+        "hint": "Um filme ou série aceito segue para o Seerr se isso estiver ativado abaixo. Um pedido é marcado sozinho como adicionado quando uma verificação encontra o título."
       }
+    },
+    "importServers": {
+      "title": "Servidores de onde todos podem importar",
+      "desc": "Qualquer pessoa pode importar de servidores na internet. Servidores da sua rede local, e esta máquina, são só para administradores, a menos que estejam nesta lista.",
+      "label": "Nomes ou endereços de servidores",
+      "hint": "Um por linha, como jellyfin.lan ou 192.168.1.20. Assim todos neste servidor podem importar deles com a própria chave ou o próprio login."
     }
   },
   "kids": {
     "title": "Modo infantil",
     "description": "Contas infantis veem só o que está ativado aqui. Transforme uma conta em conta infantil em Usuários.",
     "libraries": {
-      "title": "Bibliotecas inteiras",
-      "desc": "Tudo nestas bibliotecas, agora e no futuro."
+      "title": "Pastas de mídia inteiras",
+      "desc": "Tudo nestas pastas, agora e no futuro."
     },
-    "noLibraries": "Nenhuma biblioteca ainda.",
+    "noLibraries": "Nenhuma pasta de mídia ainda.",
     "items": {
       "one": "{number} item",
       "other": "{number} itens"
@@ -285,10 +291,10 @@
     "couldNotRemove": "Não foi possível remover do modo infantil"
   },
   "libraries": {
-    "title": "Bibliotecas",
+    "title": "Pastas de mídia",
     "description": "As pastas de onde o Plinthio lê sua mídia. Ele nunca altera seus arquivos.",
-    "add": "Adicionar biblioteca",
-    "empty": "Nenhuma biblioteca ainda. Adicione uma para apontar o Plinthio para uma pasta de mídia.",
+    "add": "Adicionar pasta de mídia",
+    "empty": "Nenhuma pasta de mídia ainda. Adicione uma para mostrar ao Plinthio onde está sua mídia.",
     "kids": "Infantil",
     "items": {
       "one": "{number} item",
@@ -297,7 +303,7 @@
     "scanning": "Verificando…",
     "scan": "Verificar",
     "deleteAria": "Excluir {name}",
-    "deleteLibrary": "Excluir biblioteca",
+    "deleteLibrary": "Excluir pasta de mídia",
     "types": {
       "movies": "Filmes",
       "shows": "Séries de TV",
@@ -309,7 +315,7 @@
     },
     "autoScan": {
       "title": "Verificação automática",
-      "desc": "Encontra mídia adicionada às pastas da biblioteca sem ninguém precisar clicar em Verificar.",
+      "desc": "Encontra arquivos novos nas suas pastas de mídia sem ninguém precisar clicar em Verificar.",
       "scheduled": {
         "label": "Verificar de novo em um horário",
         "desc": "A opção confiável: funciona em compartilhamentos de rede e montagens que não avisam sobre mudanças."
@@ -337,12 +343,12 @@
         "label": "Monitorar mudanças nas pastas",
         "desc": "Verifica cerca de 30 segundos depois que um arquivo aparece, quando o sistema de arquivos avisa. Funciona com ou sem o agendamento."
       },
-      "manual": "A verificação automática está desativada. Mídia nova só aparece quando um administrador clicar em Verificar em uma biblioteca.",
+      "manual": "A verificação automática está desativada. Mídia nova só aparece quando um administrador clicar em Verificar em uma pasta de mídia.",
       "noSchedule": "Sem um agendamento, mudanças em compartilhamentos de rede ou montagens que não enviam eventos de arquivo só serão notadas quando você clicar em Verificar.",
       "noTimes": "Nenhum horário definido, então o agendamento nunca roda. Adicione um horário ou mude para intervalos regulares."
     },
     "addDialog": {
-      "title": "Adicionar uma biblioteca",
+      "title": "Adicionar uma pasta de mídia",
       "folder": "Pasta",
       "browse": "Procurar",
       "folderHint": "Como o servidor a vê. No Docker, sua mídia está montada em {path}.",
@@ -351,7 +357,7 @@
       "whatsInIt": "O que tem nela",
       "adding": "Adicionando…",
       "addAndScan": "Adicionar e verificar",
-      "pickerTitle": "Escolha a pasta da biblioteca",
+      "pickerTitle": "Escolha a pasta de mídia",
       "folderHintApp": "Qualquer pasta deste computador, por exemplo {path}."
     },
     "scanResult": {
@@ -365,8 +371,8 @@
     },
     "scanFailed": "A verificação falhou",
     "deleteMessage": "Excluir \"{name}\"? Seus arquivos não são tocados, e o progresso e os marcadores voltam se você adicionar a mesma pasta de novo. Os títulos, capas e detalhes dela são removidos até que ela seja verificada novamente.",
-    "couldNotDelete": "Não foi possível excluir essa biblioteca",
-    "couldNotAdd": "Não foi possível adicionar essa biblioteca"
+    "couldNotDelete": "Não foi possível excluir essa pasta de mídia",
+    "couldNotAdd": "Não foi possível adicionar essa pasta de mídia"
   },
   "liveTv": {
     "title": "TV ao vivo",
@@ -809,9 +815,9 @@
         "notSet": "Não definida"
       },
       "keyLabel": "Chave da API do TMDB",
-      "placeholderReplace": "Cole uma nova chave para substituí-la",
-      "placeholderOptional": "Cole sua própria chave do TMDB (opcional)",
-      "placeholderToken": "Cole seu API Read Access Token do TMDB",
+      "placeholderReplace": "Cole uma nova chave",
+      "placeholderOptional": "Sua chave do TMDB (opcional)",
+      "placeholderToken": "Cole o token de leitura do TMDB",
       "saveKey": "Salvar chave",
       "useBuiltIn": "Usar chave embutida",
       "getOne": "Obtenha uma de graça em {link}.",
@@ -829,8 +835,8 @@
         "notSet": "Não definida"
       },
       "keyLabel": "Chave de API do Google Books",
-      "placeholder": "Cole uma chave de API do Google Books (opcional)",
-      "placeholderReplace": "Cole uma nova chave para substituí-la",
+      "placeholder": "Chave do Google Books (opcional)",
+      "placeholderReplace": "Cole uma nova chave",
       "saveKey": "Salvar chave",
       "getOne": "Crie uma de graça no {link}: ative a Books API e depois Credenciais → Criar credenciais → Chave de API.",
       "getOneLink": "Google Cloud Console"
@@ -844,15 +850,15 @@
         "notSet": "Não definida"
       },
       "keyLabel": "Chave de API do Comic Vine",
-      "placeholder": "Cole uma chave de API do Comic Vine",
-      "placeholderReplace": "Cole uma nova chave para substituí-la",
+      "placeholder": "Cole uma chave do Comic Vine",
+      "placeholderReplace": "Cole uma nova chave",
       "saveKey": "Salvar chave",
       "getOne": "Consiga uma grátis na {link} depois de entrar.",
       "getOneLink": "página da API do Comic Vine"
     },
     "homeVideos": {
       "title": "Vídeos caseiros",
-      "description": "Bibliotecas sem nada a encontrar online, como vídeos caseiros ou gravações. Pôsteres e detalhes que faltam não são apontados aqui nem em Saúde."
+      "description": "Pastas de mídia sem nada a encontrar online, como vídeos caseiros ou gravações. Pôsteres e detalhes que faltam não são apontados aqui nem em Saúde."
     }
   },
   "overview": {
@@ -928,7 +934,7 @@
     },
     "copies": {
       "title": "Cópias convertidas",
-      "desc": "Alguns vídeos não são reproduzidos em todo lugar: a maioria dos dispositivos Apple não consegue decodificar AV1, VP9 ou VP8, e formatos mais antigos, como MPEG-2, Xvid, WMV e H.264 de 10 bits, não são reproduzidos em quase lugar nenhum, então o servidor os converte toda vez que são reproduzidos. Uma cópia é essa conversão feita uma única vez, em segundo plano, e reproduzida no lugar. As cópias ficam na pasta de dados do Plinthio, não na sua biblioteca, então cada título continua aparecendo uma só vez.",
+      "desc": "Alguns vídeos não são reproduzidos em todo lugar: a maioria dos dispositivos Apple não consegue decodificar AV1, VP9 ou VP8, e formatos mais antigos, como MPEG-2, Xvid, WMV e H.264 de 10 bits, não são reproduzidos em quase lugar nenhum, então o servidor os converte toda vez que são reproduzidos. Uma cópia é essa conversão feita uma única vez, em segundo plano, e reproduzida no lugar. As cópias ficam na pasta de dados do Plinthio, não nas suas pastas de mídia, então cada título continua aparecendo uma só vez.",
       "limit": "Limite de tamanho (GB)",
       "limitHint": "Nenhuma cópia nova é criada quando elas somam esse total. Em uso agora: {used}.",
       "quality": "Qualidade",
@@ -941,14 +947,14 @@
       "allowUsers": "Permitir que todos peçam uma cópia",
       "allowUsersDesc": "Pelo player dos apps. Desativado, só administradores podem.",
       "autoConvert": "Converter vídeos novos automaticamente",
-      "autoConvertDesc": "Depois de cada verificação da biblioteca, os vídeos novos que precisam de uma cópia entram na fila sozinhos. Os que já estavam na biblioteca não são alterados: para esses, use \"Converter uma biblioteca\".",
+      "autoConvertDesc": "Depois de cada verificação, os vídeos novos que precisam de uma cópia entram na fila sozinhos. Os que já estavam no servidor não são alterados: para esses, use \"Converter uma pasta de mídia\".",
       "replace": "Substituir o original pela cópia",
-      "replaceDesc": "Quando uma cópia fica pronta, ela ocupa o lugar do original na sua biblioteca e o arquivo original é excluído. O título mantém o progresso e as imagens. A pasta de mídia precisa permitir gravação.",
+      "replaceDesc": "Quando uma cópia fica pronta, ela ocupa o lugar do original na pasta dele e o arquivo original é excluído. O título mantém o progresso e as imagens. A pasta de mídia precisa permitir gravação.",
       "replaceConfirmTitle": "Excluir os originais depois de convertidos?",
       "replaceConfirmMessage": "Cada cópia concluída, incluindo as já feitas, substituirá o arquivo original, e o original será excluído permanentemente. Uma cópia tem qualidade um pouco inferior, e uma cópia H.264 costuma ser maior que um original AV1. Isso não pode ser desfeito.",
       "replaceConfirm": "Excluir originais",
-      "convertLabel": "Converter uma biblioteca",
-      "allLibraries": "Todas as bibliotecas de vídeo",
+      "convertLabel": "Converter uma pasta de mídia",
+      "allLibraries": "Todas as pastas de vídeo",
       "convert": "Localizar e converter",
       "searching": "Verificando {done} de {total}…",
       "convertHint": "Coloca na fila todos os vídeos que precisam de conversão: AV1, VP9, VP8, H.264 de 10 bits e formatos mais antigos. Eles são convertidos um por vez e aguardam enquanto alguém assiste a algo que o servidor precisa converter.",
@@ -1031,7 +1037,7 @@
       },
       "admin": {
         "label": "Administrador",
-        "desc": "Tudo, incluindo bibliotecas, usuários e esta página."
+        "desc": "Tudo, incluindo pastas de mídia, usuários e esta página."
       }
     },
     "durations": {
@@ -1113,6 +1119,8 @@
       "twoFactorTitle": "Também entra com um código de um app autenticador",
       "homeOnly": "Só em casa",
       "homeOnlyTitle": "Só pode usar o Plinthio na rede de casa",
+      "refusedAway": "Recusada fora de casa",
+      "refusedAwayTitle": "Fora de casa a verificação em duas etapas é exigida e esta conta não a tem, então por enquanto só entra em casa",
       "kids": "Infantil",
       "unratedHidden": "Títulos sem classificação também ficam ocultos",
       "unratedAllowed": "Títulos sem classificação são permitidos"
@@ -1125,18 +1133,18 @@
     "resetMessage": "{name} será desconectado de todos os lugares, poderá entrar só com a senha e poderá configurar a verificação em duas etapas de novo em Configurações → Segurança.",
     "couldNotReset": "Não foi possível redefinir a verificação em duas etapas",
     "deleteTitle": "Excluir usuário",
-    "deleteMessage": "Excluir {name}? O progresso, os marcadores, destaques, listas e avaliações dessa pessoa vão junto.",
+    "deleteMessage": "Excluir {name}? O progresso, os marcadores, destaques, bibliotecas e avaliações dessa pessoa vão junto.",
     "deleteUser": "Excluir usuário",
     "couldNotDelete": "Não foi possível excluir esse usuário"
   },
   "health": {
     "title": "Saúde",
-    "description": "O que precisa de atenção nas suas bibliotecas.",
+    "description": "O que precisa de atenção nas suas pastas de mídia.",
     "checked": "Verificado {time}.",
     "checking": "Verificando…",
     "runCheck": "Verificar",
     "tiles": {
-      "libraries": "Bibliotecas inacessíveis",
+      "libraries": "Pastas inacessíveis",
       "missing": "Arquivos ausentes",
       "duplicates": "Duplicatas",
       "clashes": "Conflitos de volume",
@@ -1144,7 +1152,7 @@
       "transcode": "Falhas de codificação"
     },
     "allClear": "Tudo parece saudável.",
-    "libraries": "Bibliotecas",
+    "libraries": "Pastas de mídia",
     "itemsTotal": {
       "one": "{number} item no total",
       "other": "{number} itens no total"
@@ -1157,7 +1165,7 @@
     "neverScanned": "Nunca verificada",
     "unreachable": "Pasta inacessível — confira se o disco está montado e se o volume do Docker está mapeado. Os itens continuam no catálogo até ela voltar.",
     "rescan": "Verificar de novo",
-    "noLibraries": "Nenhuma biblioteca ainda.",
+    "noLibraries": "Nenhuma pasta de mídia ainda.",
     "missing": {
       "title": "Arquivos ausentes",
       "hint": "Sumiram do disco. Excluiu de propósito para liberar espaço? Mantenha no histórico: eles continuam na página do título, em cinza, com o progresso de todos. Caso contrário, ficam ocultos por enquanto (um disco pode ficar indisponível por um momento) e voltam sozinhos se os arquivos voltarem; remova-os de vez quando tiver certeza.",
@@ -1168,12 +1176,12 @@
     "keepAsHistory": "Manter no histórico",
     "offloaded": {
       "title": "Arquivados (mantidos no histórico)",
-      "hint": "Removidos para liberar espaço e mantidos no histórico: ocultos das estantes e da busca, exibidos em cinza na página do título com o progresso de todos. Se os arquivos voltarem, eles são restaurados sozinhos.",
+      "hint": "Removidos para liberar espaço e mantidos no histórico: ocultos ao explorar e na busca, exibidos em cinza na página do título com o progresso de todos. Se os arquivos voltarem, eles são restaurados sozinhos.",
       "undo": "Desfazer"
     },
     "duplicates": {
       "title": "Prováveis duplicatas",
-      "hint": "Mesmo título e exatamente o mesmo tamanho de arquivo — normalmente o mesmo arquivo em duas pastas ou bibliotecas.",
+      "hint": "Mesmo título e exatamente o mesmo tamanho de arquivo — normalmente o mesmo arquivo em duas pastas.",
       "copies": {
         "one": "{count} cópia",
         "other": "{count} cópias"

@@ -169,7 +169,6 @@
         </ol>
       </div>
 
-      <!-- Regular Player UI (Artwork, Scrubber, Controls) -->
       <template v-else>
         <!-- Cover art, height clamped for landscape -->
         <div class="relative w-40 h-40 sm:w-64 sm:h-64 md:w-72 md:h-72 max-h-[30dvh] sm:max-h-[40dvh] aspect-square rounded-2xl overflow-hidden shadow-2xl border border-border/80 flex-shrink-0">
@@ -214,7 +213,6 @@
           </div>
         </div>
 
-        <!-- Primary Playback Controls: -30s, -15s, Play/Pause, +15s, +30s -->
         <div class="flex items-center justify-center gap-3 sm:gap-5 w-full">
           <button v-if="player.chapters.length" :aria-label="$t('player.nowPlaying.previousChapter')"
             @click="player.previousChapter()"
@@ -276,7 +274,6 @@
           </button>
         </div>
 
-        <!-- Secondary Controls: Speed Chips, Sleep Timer, Volume -->
         <div class="w-full flex flex-col gap-4 pt-2 border-t border-border/40">
           <div class="flex items-center justify-between gap-2">
             <span class="text-[12px] text-muted-foreground font-medium">{{ $t('player.nowPlaying.speed') }}</span>
@@ -345,6 +342,7 @@ import api from '../api/client';
 import { usePlayerStore, PLAYBACK_SPEEDS } from '../stores/player';
 import { useDialogStore } from '../stores/dialog';
 import { coverUrl as buildCoverUrl } from '../utils/cover';
+import { formatClock } from '../utils/time';
 import RatingBar from './RatingBar.vue';
 import { t, n } from '../i18n';
 import {
@@ -509,14 +507,7 @@ function handleScrub(e) {
 }
 
 function formatTime(seconds) {
-  if (!seconds || isNaN(seconds)) return '00:00';
-  const h = Math.floor(seconds / 3600);
-  const m = Math.floor((seconds % 3600) / 60);
-  const s = Math.floor(seconds % 60);
-  if (h > 0) {
-    return `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
-  }
-  return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+  return formatClock(seconds, { padMinutes: true });
 }
 
 function close() {

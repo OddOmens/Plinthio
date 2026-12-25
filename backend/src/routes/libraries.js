@@ -156,7 +156,7 @@ router.post('/', requireAdmin, async (req, res) => {
     scanLibrary(id).catch(err => console.error(`Error in initial scan for ${oneLine(name)}:`, oneLineError(err)));
 
     res.json({
-      message: 'Library created and scanning started',
+      message: 'Media folder added and scanning started',
       library: { id, name: name.trim(), path: resolvedPath, type }
     });
   } catch (err) {
@@ -178,7 +178,7 @@ router.patch('/:id', requireEditor, handle(async (req, res) => {
     `UPDATE libraries SET ${changes.map(([, column]) => `${column} = ?`).join(', ')} WHERE id = ?`,
     [...changes.map(([field]) => (req.body[field] ? 1 : 0)), req.params.id]
   );
-  if (!result.changes) return res.status(404).json({ error: 'Library not found' });
+  if (!result.changes) return res.status(404).json({ error: 'Media folder not found' });
   for (const [field] of changes) {
     const on = req.body[field];
     logger.info('library', field === 'kidsAllowed'
@@ -198,7 +198,7 @@ router.delete('/:id', requireAdmin, handle(async (req, res) => {
   const db = await getDb();
   const lib = await db.get('SELECT name, type, path FROM libraries WHERE id = ?', [req.params.id]);
   if (!lib) {
-    return res.status(404).json({ error: 'Library not found' });
+    return res.status(404).json({ error: 'Media folder not found' });
   }
   const itemCount = await db.get('SELECT COUNT(*) as count FROM items WHERE library_id = ?', [req.params.id]);
 
@@ -209,7 +209,7 @@ router.delete('/:id', requireAdmin, handle(async (req, res) => {
     { libraryId: req.params.id, path: lib.path }
   );
 
-  res.json({ message: 'Library deleted successfully' });
+  res.json({ message: 'Media folder deleted' });
 }));
 
 export default router;

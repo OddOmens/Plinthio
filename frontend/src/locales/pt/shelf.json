@@ -27,8 +27,8 @@
   },
   "counts": {
     "folders": {
-      "one": "{count} pasta",
-      "other": "{count} pastas"
+      "one": "{count} biblioteca",
+      "other": "{count} bibliotecas"
     },
     "series": "{count} séries",
     "titles": {
@@ -46,12 +46,19 @@
     "alphabeticalShort": "A–Z",
     "diskFolders": "Pastas do disco",
     "diskFoldersShort": "Disco",
-    "customFolders": "Pastas personalizadas",
-    "customFoldersShort": "Minhas"
+    "customFolders": "Minhas bibliotecas",
+    "customFoldersShort": "Bibliotecas"
+  },
+  "group": {
+    "label": "Agrupar por"
+  },
+  "search": {
+    "label": "Pesquisar nestes títulos",
+    "placeholder": "Pesquisar título, autor, série",
+    "clear": "Limpar pesquisa"
   },
   "filters": {
     "progress": "Progresso",
-    "status": "Status",
     "notStarted": "Não iniciado",
     "inProgress": "Em andamento",
     "finished": "Concluído",
@@ -61,24 +68,48 @@
     "thisWeek": "Esta semana",
     "thisMonth": "Este mês",
     "last3Months": "Últimos 3 meses",
-    "clear": "Limpar filtros"
+    "clear": "Limpar filtros",
+    "title": "Filtros",
+    "any": "Qualquer",
+    "clearAll": "Limpar tudo",
+    "done": "Concluído"
   },
   "sort": {
     "label": "Ordem",
-    "title": "A–Z",
-    "added": "Mais recentes",
-    "recent": "Abertos recentemente",
-    "release": "Data de lançamento"
+    "title": "Título",
+    "added": "Data de adição",
+    "recent": "Recentes",
+    "release": "Lançamento",
+    "ascending": "Crescente",
+    "descending": "Decrescente"
   },
   "collections": {
     "label": "Coleções de filmes",
     "grouped": "Coleções",
     "all": "Todos os filmes"
   },
+  "view": {
+    "label": "Opções de exibição",
+    "cardStyle": "Estilo dos cartões",
+    "posterSize": "Tamanho dos pôsteres",
+    "thisDevice": "O tamanho dos pôsteres é salvo apenas neste dispositivo.",
+    "lockedHint": "Seu administrador escolheu o estilo dos cartões para todos.",
+    "styles": {
+      "poster": "Pôster",
+      "title": "Título",
+      "detailed": "Detalhado",
+      "list": "Lista"
+    },
+    "sizes": {
+      "compact": "Compacto",
+      "default": "Padrão",
+      "large": "Grande"
+    }
+  },
   "empty": {
     "title": "Nenhuma mídia encontrada",
     "noMatches": "Nada corresponde — tente outra pesquisa ou limpe os filtros",
-    "noLibrary": "Adicione uma biblioteca em Administração → Bibliotecas e examine suas pastas para preencher a sua estante",
+    "noLibrary": "Adicione uma pasta de mídia em Administração → Pastas de mídia para preencher o Início",
     "goToSettings": "Ir para Configurações"
   },
   "loadedMore": {
@@ -86,29 +117,29 @@
     "other": "{count} títulos carregados · mais carregam conforme você rola"
   },
   "customFolders": {
-    "heading": "Pastas personalizadas no app",
-    "newPlaceholder": "Nome da nova pasta...",
+    "heading": "Minhas bibliotecas",
+    "newPlaceholder": "Nome da biblioteca",
     "catchAll": "Sem organização",
-    "delete": "Excluir pasta",
-    "empty": "Esta pasta está vazia. Clique nos três pontos ({dots}) de qualquer título para adicioná-lo aqui."
+    "delete": "Excluir biblioteca",
+    "empty": "Esta biblioteca está vazia. Use os três pontos ({dots}) de qualquer título para adicioná-lo aqui.",
+    "notInAny": "Em nenhuma biblioteca"
   },
   "deleteFolder": {
-    "title": "Excluir pasta personalizada",
-    "message": "Tem certeza de que quer excluir a pasta \"{name}\"? Os itens dentro dela não serão excluídos da sua estante.",
-    "confirm": "Excluir pasta"
+    "title": "Excluir biblioteca?",
+    "message": "\"{name}\" será excluída. Os títulos nela continuam no servidor.",
+    "confirm": "Excluir biblioteca"
   },
   "errors": {
-    "createFolder": "Falha ao criar a pasta",
-    "deleteFolder": "Falha ao excluir a pasta",
+    "createFolder": "Não foi possível criar a biblioteca.",
+    "deleteFolder": "Não foi possível excluir a biblioteca.",
     "removeItem": "Falha ao remover o item",
-    "updateFolder": "Falha ao atualizar a pasta",
-    "load": "Não foi possível carregar sua biblioteca."
+    "load": "Não foi possível carregar o Início."
   },
   "rootFolder": "Raiz",
   "series": {
     "ariaLabel": "{name} — {units}",
-    "removeFromThisFolder": "Remover {name} desta pasta",
-    "removeFromFolder": "Remover da pasta",
+    "removeFromThisFolder": "Remover {name} desta biblioteca",
+    "removeFromFolder": "Remover da biblioteca",
     "caughtUp": "Em dia",
     "skipped": "{count} pulados",
     "doneCount": "{count}/{total} concluídos"
@@ -120,14 +151,14 @@
     "optionsFor": "Opções de {title}",
     "markInProgress": "Marcar como em andamento",
     "markFinished": "Marcar como concluído",
-    "addToFolder": "Adicionar à pasta...",
-    "removeFromFolder": "Remover da pasta",
+    "addToFolder": "Adicionar a uma biblioteca…",
+    "removeFromFolder": "Remover da biblioteca",
     "bookmarks": "Marcadores e notas...",
     "removeDownload": "Remover download",
     "cancelDownload": "Cancelar download",
     "downloadOffline": "Baixar para ver offline",
-    "editMetadata": "Editar metadados...",
-    "hide": "Ocultar da estante",
+    "editMetadata": "Editar detalhes…",
+    "hide": "Ocultar",
     "pages": {
       "one": "{count} página",
       "other": "{count} páginas"
@@ -136,25 +167,22 @@
     "durationHours": "{hours}h {minutes}min",
     "durationMinutes": "{minutes}min"
   },
-  "folderModal": {
-    "title": "Adicionar a pasta ou lista",
-    "loading": "Carregando pastas...",
-    "loadFailed": "Não foi possível carregar suas pastas.",
-    "empty": "Nenhuma pasta personalizada criada ainda. Crie uma abaixo para organizar sua mídia!",
-    "newFolder": "Nova pasta personalizada",
-    "placeholder": "ex.: Favoritos, Hora de dormir...",
-    "adding": "Adicionando..."
-  },
   "hiding": {
     "series": {
       "confirmTitle": "Ocultar {name}?",
-      "confirmMessage": "Tudo de {name} some das suas estantes, da busca e dos seus apps, em todas as bibliotecas, incluindo títulos adicionados depois. Só a sua conta muda; traga de volta em Configurações → Ocultos."
+      "confirmMessage": "Tudo de {name} some do Início, da busca e dos seus apps, em todas as pastas de mídia, incluindo títulos adicionados depois. Só a sua conta muda; traga de volta em Configurações → Ocultos."
     },
     "author": {
       "confirmTitle": "Ocultar tudo de {name}?",
-      "confirmMessage": "Cada título de {name} some das suas estantes, da busca e dos seus apps, em todas as bibliotecas, incluindo os adicionados depois. Só a sua conta muda; traga de volta em Configurações → Ocultos."
+      "confirmMessage": "Cada título de {name} some do Início, da busca e dos seus apps, em todas as pastas de mídia, incluindo os adicionados depois. Só a sua conta muda; traga de volta em Configurações → Ocultos."
     },
     "confirm": "Ocultar",
     "failed": "Não foi possível ocultar. Tente novamente."
+  },
+  "scope": {
+    "library": "Pasta de mídia",
+    "collection": "Biblioteca",
+    "remove": "Parar de mostrar só {name}",
+    "collectionMissing": "Esta biblioteca não existe mais, ou não tem nada que você possa ver."
   }
 }

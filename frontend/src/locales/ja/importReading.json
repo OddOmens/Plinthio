@@ -1,0 +1,67 @@
+{
+  "bookorbit": {
+    "name": "BookOrbit",
+    "desc": "ハイライトとメモ、読書状況と進み具合、評価、過去の読了、コレクション",
+    "intro": "BookOrbit で次のうち必要なファイルをダウンロードし、ここでまとめて選んでください:",
+    "steps": {
+      "1": "ハイライト: Annotations → Export → JSON。本の Highlights タブからは、その本の分だけ書き出せます。CSV と Markdown も使えますが、Markdown には位置がないため、そのハイライトは本文の一致だけで配置されます。",
+      "2": "状況・進み具合・評価: ライブラリをテーブル表示で開き、Export Metadata を選びます。条件に合うすべての本、CSV か JSON、標準の列を選び、Include personal data にチェックを入れます。",
+      "3": "過去の読了と日付: Reading history → Export → CSV または JSON（全期間）。",
+      "4": "コレクション: コレクションをテーブル表示で開き、同じように Export Metadata を使います。そのファイルはそれぞれあなたのライブラリになります。"
+    },
+    "hint": "ハイライトは EPUB の本に追加されます。",
+    "warnings": {
+      "highlightLimit": "{file} にはちょうど 5,000 件のハイライトがあり、BookOrbit が 1 回で書き出せる上限なので、一部が欠けているかもしれません。ハイライトの多い本は Highlights タブからも書き出してください。"
+    }
+  },
+  "koreader": {
+    "name": "KOReader",
+    "desc": "読了した本、読書時間、進捗、評価、ハイライト、メモ、しおり",
+    "intro": "電子書籍リーダーから次のファイルをコピーし、ここでまとめて選んでください:",
+    "steps": {
+      "1": "読書統計:KOReader の設定フォルダー(koreader/settings、Kobo では .adds/koreader/settings)にある statistics.sqlite3。読了した本、読書時間、それぞれを最後に読んだ日時が入っています。",
+      "2": "ハイライト、メモ、しおり、ステータス、評価:KOReader は各書籍の隣にある .sdr フォルダーに保存しています。本が入ったフォルダーを ZIP にして選んでください。読み込むのは .sdr フォルダーだけです。metadata.epub.lua を 1 つだけ選ぶこともできます。",
+      "3": "KOReader が書籍のメタデータを専用フォルダーに保存する設定なら、代わりに koreader/docsettings か koreader/hashdocsettings を ZIP にしてください。"
+    },
+    "hint": "本はまず KOReader のファイル指紋で照合し、次にタイトルと著者で照合します。ハイライトは EPUB の本に追加されます。各ファイルは 128 MB まで。",
+    "fileKinds": {
+      "statistics": "読書統計",
+      "sidecars": "書籍ごとの設定",
+      "device": "統計と書籍ごとの設定"
+    }
+  },
+  "readwise": {
+    "name": "Readwise",
+    "desc": "Kindle、Apple Books、Kobo などのハイライトとメモ",
+    "intro": "readwise.io でハイライトを CSV ファイルに書き出し、ここで選んでください:",
+    "steps": {
+      "1": "readwise.io/export を開き、CSV を選びます。",
+      "2": "ダウンロードしたファイルをここで選びます。すでにあるハイライトは重複して追加されません。"
+    },
+    "hint": "ハイライトは、その文章を含む EPUB の本に追加されます。それ以外は一覧に表示されます。"
+  },
+  "kindle": {
+    "name": "Kindle",
+    "desc": "ハイライト、メモ、ブックマーク",
+    "intro": "Kindle を USB ケーブルでパソコンにつなぎ、クリップのファイルをここで選んでください:",
+    "steps": {
+      "1": "Kindle のドライブを開き、その中の documents フォルダを開きます。",
+      "2": "My Clippings.txt を選びます。複数の Kindle のファイルをまとめて追加できます。"
+    },
+    "hint": "ハイライトは本文が見つかった EPUB の本に、ブックマークは PDF の該当ページに追加されます。このファイルに読書の進み具合は含まれません。",
+    "warnings": {
+      "clippingLimit": "{file} には、出版社が本からのコピーを認めていないハイライトがあります。それらは取り込みません。"
+    }
+  },
+  "kobo": {
+    "name": "Kobo",
+    "desc": "ハイライトとメモ、読書状況と進み具合、読了日、評価、コレクション",
+    "intro": "Kobo 電子書籍リーダーを USB ケーブルでパソコンにつなぎ、データベースをここで選んでください:",
+    "steps": {
+      "1": "パソコンで隠しファイルを表示します。必要なフォルダは名前がドットで始まります。",
+      "2": "KOBOeReader ドライブを開き、その中の .kobo フォルダを開きます。",
+      "3": "KoboReader.sqlite を選びます。Plinthio は読み取るだけで、リーダー側は何も変わりません。"
+    },
+    "hint": "ハイライトは本文が見つかった EPUB の本に追加されます。ブックマークはリーダーに残ります。"
+  }
+}

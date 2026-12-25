@@ -1,9 +1,7 @@
 <template>
-  <SectionHeader :title="$t('admin.features.title')" :description="$t('admin.features.description')">
-    <SaveStatus :status="setting.status.value" :message="setting.message.value" />
-  </SectionHeader>
+  <SectionHeader :title="$t('admin.features.title')" :description="$t('admin.features.description')" />
 
-  <SettingsCard :title="$t('admin.features.shelfViews.title')" :description="$t('admin.features.shelfViews.desc')">
+  <SettingsCard id="features-shelf-views" :title="$t('admin.features.shelfViews.title')" :description="$t('admin.features.shelfViews.desc')">
     <template #actions><SaveStatus :status="filterSave.status.value" :message="filterSave.message.value" /></template>
     <div class="divide-y divide-border">
       <ToggleRow
@@ -17,7 +15,8 @@
     </div>
   </SettingsCard>
 
-  <SettingsCard :title="$t('admin.features.ratings.title')" :description="$t('admin.features.ratings.desc')">
+  <SettingsCard id="features-ratings" :title="$t('admin.features.ratings.title')" :description="$t('admin.features.ratings.desc')">
+    <template #actions><SaveStatus :status="ratingsSetting.status.value" :message="ratingsSetting.message.value" /></template>
     <div class="divide-y divide-border">
       <ToggleRow
         v-for="opt in ratingOptions"
@@ -25,31 +24,31 @@
         :label="opt.label"
         :description="opt.desc"
         :model-value="store.ratings?.[opt.id] !== false"
-        @update:model-value="setting.set({ ratings: { [opt.id]: $event } })"
+        @update:model-value="ratingsSetting.set({ ratings: { [opt.id]: $event } })"
       />
     </div>
   </SettingsCard>
 
-  <SettingsCard :title="$t('admin.features.movies.title')">
+  <SettingsCard id="features-movies" :title="$t('admin.features.movies.title')">
+    <template #actions><SaveStatus :status="moviesSetting.status.value" :message="moviesSetting.message.value" /></template>
     <div class="divide-y divide-border">
       <ToggleRow
         :label="$t('admin.features.movies.missingFilms.label')"
         :description="$t('admin.features.movies.missingFilms.desc')"
         :model-value="store.showMissingFilms"
-        @update:model-value="setting.set({ showMissingFilms: $event })"
+        @update:model-value="moviesSetting.set({ showMissingFilms: $event })"
       />
       <ToggleRow
         :label="$t('admin.features.movies.watchParties.label')"
         :description="$t('admin.features.movies.watchParties.desc')"
         :model-value="store.partyModeEnabled"
-        @update:model-value="setting.set({ partyModeEnabled: $event })"
+        @update:model-value="moviesSetting.set({ partyModeEnabled: $event })"
       />
     </div>
   </SettingsCard>
 
-  <!-- Requests: who skips the review queue, and passing accepted ones on to a Seerr server
-       (its key is write-only). A request is also marked as added by a scan that finds it. -->
-  <SettingsCard :title="$t('admin.features.requests.title')">
+  <!-- Who skips the review queue. A request is also marked as added by a scan that finds it. -->
+  <SettingsCard id="features-requests" :title="$t('admin.features.requests.title')">
     <template #actions><SaveStatus :status="autoAcceptSave.status.value" :message="autoAcceptSave.message.value" /></template>
     <h4 class="text-xs font-semibold text-foreground">{{ $t('admin.features.requests.autoAccept.label') }}</h4>
     <p class="text-[12px] text-muted-foreground mt-0.5 mb-3">{{ $t('admin.features.requests.autoAccept.desc') }}</p>
@@ -61,16 +60,15 @@
       size="wide"
     />
     <p class="field-hint mt-3">{{ $t('admin.features.requests.autoAccept.hint') }}</p>
+  </SettingsCard>
 
-    <div class="mt-4 pt-4 border-t border-border flex items-start justify-between gap-3 mb-3">
-      <div class="min-w-0">
-        <h4 class="text-xs font-semibold text-foreground">{{ $t('admin.features.requests.seerrTitle') }}</h4>
-        <p class="text-[12px] text-muted-foreground mt-0.5">{{ $t('admin.features.requests.desc') }}</p>
-      </div>
-      <span :class="['flex-shrink-0 text-[11px] font-mono uppercase tracking-wide px-2 py-0.5 rounded-full border', seerr.enabled ? 'text-emerald-600 dark:text-emerald-400 border-emerald-500/30 bg-emerald-500/10' : 'text-muted-foreground border-border bg-muted/40']">
+  <!-- Passing accepted requests on to a Seerr server. Its key is write-only. -->
+  <SettingsCard id="features-seerr" :title="$t('admin.features.requests.seerrTitle')" :description="$t('admin.features.requests.desc')">
+    <template #actions>
+      <StatusPill :on="seerr.enabled">
         {{ seerr.enabled ? $t('admin.features.requests.badge.on') : (seerr.hasKey ? $t('admin.features.requests.badge.off') : $t('admin.features.requests.badge.notSet')) }}
-      </span>
-    </div>
+      </StatusPill>
+    </template>
     <form @submit.prevent="saveSeerr()" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <div>
         <label for="seerr-url" class="field-label">{{ $t('admin.features.requests.address') }}</label>
@@ -106,6 +104,20 @@
     </div>
     <p class="field-hint mt-3">{{ $t('admin.features.requests.hint') }}</p>
   </SettingsCard>
+
+  <!-- Local servers anyone may import from (Settings → Import from another app). Admins can
+       import from any server already. -->
+  <SettingsCard id="features-import-servers" :title="$t('admin.features.importServers.title')" :description="$t('admin.features.importServers.desc')">
+    <form class="flex flex-col gap-2" @submit.prevent="saveImportServers">
+      <label for="import-servers" class="field-label">{{ $t('admin.features.importServers.label') }}</label>
+      <textarea id="import-servers" v-model="importServers" rows="3" spellcheck="false" autocomplete="off" class="field font-mono text-[12px]" placeholder="jellyfin.lan&#10;192.168.1.20"></textarea>
+      <p class="field-hint">{{ $t('admin.features.importServers.hint') }}</p>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="submit" class="btn btn-primary whitespace-nowrap" :disabled="importServersSave.status.value === 'saving'">{{ $t('common.save') }}</button>
+        <SaveStatus :status="importServersSave.status.value" :message="importServersSave.message.value" />
+      </div>
+    </form>
+  </SettingsCard>
 </template>
 
 <script setup>
@@ -118,11 +130,13 @@ import SectionHeader from '../settings/SectionHeader.vue';
 import SettingsCard from '../settings/SettingsCard.vue';
 import ToggleRow from '../settings/ToggleRow.vue';
 import SaveStatus from '../settings/SaveStatus.vue';
+import StatusPill from '../settings/StatusPill.vue';
 import OptionTiles from '../OptionTiles.vue';
 import { t, te } from '../../i18n';
 
 const store = useCustomizationStore();
-const setting = useServerSetting();
+const ratingsSetting = useServerSetting();
+const moviesSetting = useServerSetting();
 const filterSave = useSaveStatus();
 
 // Whose requests are accepted as they're made: 'off' | 'staff' | 'all'.
@@ -186,6 +200,15 @@ async function removeSeerr() {
   seerrBusy.value = false;
 }
 
+// One host per line; the server keeps just the host of anything pasted as a whole address.
+const importServers = ref('');
+const importServersSave = useSaveStatus();
+async function saveImportServers() {
+  const hosts = importServers.value.split(/[\n,]+/).map((h) => h.trim()).filter(Boolean);
+  const result = await importServersSave.run(() => api.put('/settings/import-servers', { hosts }));
+  if (result.ok) importServers.value = result.data.data.hosts.join('\n');
+}
+
 const folderModes = computed(() => [
   { id: 'disk_folder', label: t('admin.features.folderModes.diskFolder.label'), desc: t('admin.features.folderModes.diskFolder.desc') },
   { id: 'custom_folder', label: t('admin.features.folderModes.customFolder.label'), desc: t('admin.features.folderModes.customFolder.desc') }
@@ -215,7 +238,6 @@ const ratingOptions = computed(() => [
 ]);
 
 onMounted(async () => {
-  store.fetchCustomization();
   try {
     const res = await api.get('/settings/filters');
     if (res.data.allowedGroupingModes) allowedFilters.value = res.data.allowedGroupingModes;
@@ -226,6 +248,11 @@ onMounted(async () => {
     autoAccept.value = (await api.get('/settings/requests')).data.autoAccept || 'off';
   } catch (err) {
     console.warn('Could not load how requests are accepted:', err);
+  }
+  try {
+    importServers.value = (await api.get('/settings/import-servers')).data.hosts.join('\n');
+  } catch (err) {
+    console.warn('Could not load the servers people may import from:', err);
   }
   try {
     seerr.value = (await api.get('/settings/seerr')).data;

@@ -1,0 +1,92 @@
+{
+  "anilist": {
+    "name": "AniList",
+    "desc": "Anime- en mangalijsten via gebruikersnaam: afleveringen, delen, scores, einddatums en eigen lijsten",
+    "intro": "Vul je AniList-gebruikersnaam in. Alleen een openbare lijst kan worden gelezen:",
+    "steps": {
+      "1": "Je gebruikersnaam staat in het adres van je profiel: anilist.co/user/JouwNaam.",
+      "2": "Is je lijst privé, maak hem dan openbaar voor de import, of exporteer hem als XML in de lijstinstellingen van AniList en importeer dat bestand met MyAnimeList.",
+      "3": "Je eigen lijsten worden bibliotheken, die je een naam kunt geven voordat je bevestigt."
+    },
+    "hint": "Alleen je gebruikersnaam wordt naar AniList gestuurd.",
+    "warnings": {
+      "chaptersOnly": "{file}: sommige manga zijn alleen in hoofdstukken geteld, dus hun delen konden niet als gelezen worden gemarkeerd."
+    }
+  },
+  "myanimelist": {
+    "name": "MyAnimeList",
+    "desc": "Anime- en mangalijsten: bekeken afleveringen, gelezen delen, scores, einddatums en nog te kijken",
+    "intro": "Exporteer je beide lijsten op MyAnimeList en kies de twee bestanden hier tegelijk:",
+    "steps": {
+      "1": "Open, ingelogd op myanimelist.net, myanimelist.net/panel.php?go=export.",
+      "2": "Kies Anime List en klik op Export My List, en doe daarna hetzelfde met Manga List. Elke download is een .xml.gz-bestand; uitpakken is niet nodig.",
+      "3": "Vanuit Kitsu: exporteer je bibliotheek in de instellingen van Kitsu als MyAnimeList-XML-bestand en kies dat bestand hier."
+    },
+    "hint": "Een serie die deze server aan AniList heeft gekoppeld, wordt op id gevonden, elke andere op titel. Een later seizoen, zoals Season 2, komt bij dat seizoen van de serie.",
+    "fileKinds": {
+      "animeList": "Animelijst",
+      "mangaList": "Mangalijst"
+    },
+    "warnings": {
+      "chaptersOnly": "{file}: sommige manga zijn alleen in hoofdstukken geteld, dus hun delen konden niet als gelezen worden gemarkeerd."
+    }
+  },
+  "letterboxd": {
+    "name": "Letterboxd",
+    "desc": "Bekeken films met datum, beoordelingen, kijklijst en lijsten",
+    "intro": "Exporteer je gegevens op letterboxd.com en kies hier het ZIP-bestand:",
+    "steps": {
+      "1": "Open Settings, dan het tabblad Data, en kies Export your data.",
+      "2": "Kies het gedownloade ZIP-bestand. Losse bestanden daaruit, zoals diary.csv, werken ook."
+    },
+    "hint": "Letterboxd heeft geen film-ID's, dus films worden op titel en jaar gekoppeld. Elke lijst wordt een van je bibliotheken.",
+    "fileKinds": {
+      "export": "Letterboxd-export",
+      "diary": "Dagboek",
+      "ratings": "Beoordelingen",
+      "watched": "Bekeken films",
+      "watchlist": "Kijklijst",
+      "list": "Lijst"
+    }
+  },
+  "imdb": {
+    "name": "IMDb",
+    "desc": "Beoordelingen, kijklijst en lijsten",
+    "intro": "Exporteer op imdb.com wat je wilt en kies hier alle CSV-bestanden tegelijk:",
+    "steps": {
+      "1": "Beoordelingen: open Your ratings en kies Export.",
+      "2": "Kijklijst: open je Watchlist en kies Export.",
+      "3": "Lijsten: open een lijst en kies Export. Elke lijst wordt een van je bibliotheken.",
+      "4": "IMDb maakt de bestanden klaar. Download ze bij Your exports zodra ze klaar zijn."
+    },
+    "hint": "Een beoordeelde film wordt als bekeken gemarkeerd, zonder datum, want IMDb houdt niet bij wanneer je hem zag. Een beoordeelde serie brengt alleen haar beoordeling mee.",
+    "fileKinds": {
+      "ratings": "Beoordelingen",
+      "watchlist": "Kijklijst",
+      "list": "Lijst"
+    },
+    "warnings": {
+      "episodes": "{file} beoordeelt losse afleveringen. IMDb zegt niet bij welke serie ze horen, dus worden ze overgeslagen."
+    }
+  },
+  "trakt": {
+    "name": "Trakt",
+    "desc": "Elke keer kijken met datum, beoordelingen, hervatpunten, kijklijst en lijsten",
+    "intro": "Vraag op trakt.tv je gegevensexport aan en kies hier het ZIP-bestand:",
+    "steps": {
+      "1": "Open Settings, dan Data, en start een export.",
+      "2": "Trakt mailt je een link zodra hij klaar is. Download het ZIP-bestand en kies het hier. Losse JSON-bestanden daaruit werken ook."
+    },
+    "hint": "Films en series worden gekoppeld via hun TMDB-, IMDb- en TVDB-ID's. Elk van je lijsten wordt een van je bibliotheken.",
+    "fileKinds": {
+      "export": "Trakt-export",
+      "history": "Kijkgeschiedenis",
+      "watched": "Bekeken",
+      "ratings": "Beoordelingen",
+      "playback": "Gepauzeerde titels",
+      "watchlist": "Kijklijst",
+      "list": "Lijst",
+      "lists": "Lijstnamen"
+    }
+  }
+}

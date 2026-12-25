@@ -27,8 +27,8 @@
   },
   "counts": {
     "folders": {
-      "one": "{count} dossier",
-      "other": "{count} dossiers"
+      "one": "{count} bibliothèque",
+      "other": "{count} bibliothèques"
     },
     "series": {
       "one": "{count} série",
@@ -49,12 +49,19 @@
     "alphabeticalShort": "A–Z",
     "diskFolders": "Dossiers du disque",
     "diskFoldersShort": "Disque",
-    "customFolders": "Dossiers perso",
-    "customFoldersShort": "Perso"
+    "customFolders": "Mes bibliothèques",
+    "customFoldersShort": "Bibliothèques"
+  },
+  "group": {
+    "label": "Regrouper par"
+  },
+  "search": {
+    "label": "Rechercher dans ces titres",
+    "placeholder": "Chercher titre, auteur, série",
+    "clear": "Effacer la recherche"
   },
   "filters": {
     "progress": "Progression",
-    "status": "Statut",
     "notStarted": "Pas commencé",
     "inProgress": "En cours",
     "finished": "Terminé",
@@ -64,24 +71,48 @@
     "thisWeek": "Cette semaine",
     "thisMonth": "Ce mois-ci",
     "last3Months": "3 derniers mois",
-    "clear": "Effacer les filtres"
+    "clear": "Effacer les filtres",
+    "title": "Filtres",
+    "any": "Tous",
+    "clearAll": "Tout effacer",
+    "done": "Terminé"
   },
   "sort": {
     "label": "Ordre de tri",
-    "title": "A–Z",
-    "added": "Plus récents",
-    "recent": "Ouverts récemment",
-    "release": "Date de sortie"
+    "title": "Titre",
+    "added": "Date d'ajout",
+    "recent": "Derniers ouverts",
+    "release": "Date de sortie",
+    "ascending": "Croissant",
+    "descending": "Décroissant"
   },
   "collections": {
     "label": "Collections de films",
     "grouped": "Collections",
     "all": "Tous les films"
   },
+  "view": {
+    "label": "Options d'affichage",
+    "cardStyle": "Style des cartes",
+    "posterSize": "Taille des affiches",
+    "thisDevice": "La taille des affiches n'est enregistrée que sur cet appareil.",
+    "lockedHint": "Votre administrateur a choisi le style des cartes pour tout le monde.",
+    "styles": {
+      "poster": "Affiche",
+      "title": "Titre",
+      "detailed": "Détaillée",
+      "list": "Liste"
+    },
+    "sizes": {
+      "compact": "Compacte",
+      "default": "Par défaut",
+      "large": "Grande"
+    }
+  },
   "empty": {
     "title": "Aucun média trouvé",
     "noMatches": "Aucun résultat — essayez une autre recherche ou effacez les filtres",
-    "noLibrary": "Ajoutez une bibliothèque dans Administration → Bibliothèques et analysez vos dossiers pour remplir votre étagère",
+    "noLibrary": "Ajoutez un dossier de médias dans Administration → Dossiers de médias pour remplir l'accueil",
     "goToSettings": "Aller aux réglages"
   },
   "loadedMore": {
@@ -89,29 +120,29 @@
     "other": "{count} titres chargés · la suite arrive en défilant"
   },
   "customFolders": {
-    "heading": "Dossiers personnalisés",
-    "newPlaceholder": "Nom du nouveau dossier…",
+    "heading": "Mes bibliothèques",
+    "newPlaceholder": "Nom de la bibliothèque",
     "catchAll": "Divers",
-    "delete": "Supprimer le dossier",
-    "empty": "Ce dossier est vide. Cliquez sur les trois points ({dots}) d'un titre pour l'ajouter ici."
+    "delete": "Supprimer la bibliothèque",
+    "empty": "Cette bibliothèque est vide. Utilisez les trois points ({dots}) d'un titre pour l'ajouter ici.",
+    "notInAny": "Dans aucune bibliothèque"
   },
   "deleteFolder": {
-    "title": "Supprimer le dossier personnalisé",
-    "message": "Voulez-vous vraiment supprimer le dossier « {name} » ? Son contenu restera sur votre étagère.",
-    "confirm": "Supprimer le dossier"
+    "title": "Supprimer la bibliothèque ?",
+    "message": "« {name} » sera supprimée. Ses titres restent sur le serveur.",
+    "confirm": "Supprimer la bibliothèque"
   },
   "errors": {
-    "createFolder": "Impossible de créer le dossier",
-    "deleteFolder": "Impossible de supprimer le dossier",
+    "createFolder": "Impossible de créer la bibliothèque.",
+    "deleteFolder": "Impossible de supprimer la bibliothèque.",
     "removeItem": "Impossible de retirer l'élément",
-    "updateFolder": "Impossible de mettre à jour le dossier",
-    "load": "Impossible de charger votre bibliothèque."
+    "load": "Impossible de charger l'accueil."
   },
   "rootFolder": "Racine",
   "series": {
     "ariaLabel": "{name} — {units}",
-    "removeFromThisFolder": "Retirer {name} de ce dossier",
-    "removeFromFolder": "Retirer du dossier",
+    "removeFromThisFolder": "Retirer {name} de cette bibliothèque",
+    "removeFromFolder": "Retirer de la bibliothèque",
     "caughtUp": "À jour",
     "skipped": {
       "one": "{count} sauté",
@@ -129,14 +160,14 @@
     "optionsFor": "Options de {title}",
     "markInProgress": "Marquer en cours",
     "markFinished": "Marquer comme terminé",
-    "addToFolder": "Ajouter à un dossier…",
-    "removeFromFolder": "Retirer du dossier",
+    "addToFolder": "Ajouter à une bibliothèque…",
+    "removeFromFolder": "Retirer de la bibliothèque",
     "bookmarks": "Signets et notes…",
     "removeDownload": "Supprimer le téléchargement",
     "cancelDownload": "Annuler le téléchargement",
     "downloadOffline": "Télécharger hors ligne",
-    "editMetadata": "Modifier les métadonnées…",
-    "hide": "Masquer de l'étagère",
+    "editMetadata": "Modifier les détails…",
+    "hide": "Masquer",
     "pages": {
       "one": "{count} page",
       "other": "{count} pages"
@@ -145,25 +176,22 @@
     "durationHours": "{hours} h {minutes} min",
     "durationMinutes": "{minutes} min"
   },
-  "folderModal": {
-    "title": "Ajouter à un dossier ou une liste",
-    "loading": "Chargement des dossiers…",
-    "loadFailed": "Impossible de charger vos dossiers.",
-    "empty": "Aucun dossier personnalisé pour l'instant. Créez-en un ci-dessous pour organiser vos médias !",
-    "newFolder": "Nouveau dossier personnalisé",
-    "placeholder": "ex. Favoris, Avant de dormir…",
-    "adding": "Ajout…"
-  },
   "hiding": {
     "series": {
       "confirmTitle": "Masquer {name} ?",
-      "confirmMessage": "Tout ce qui fait partie de {name} disparaît de vos étagères, de la recherche et de vos applis, dans toutes les bibliothèques, y compris les titres ajoutés plus tard. Seul votre compte change ; rétablissez-le dans Réglages → Masqués."
+      "confirmMessage": "Tout ce qui fait partie de {name} disparaît de l'accueil, de la recherche et de vos applis, dans tous les dossiers de médias, y compris les titres ajoutés plus tard. Seul votre compte change ; rétablissez-le dans Réglages → Masqués."
     },
     "author": {
       "confirmTitle": "Masquer tout ce qui est de {name} ?",
-      "confirmMessage": "Chaque titre de {name} disparaît de vos étagères, de la recherche et de vos applis, dans toutes les bibliothèques, y compris les titres ajoutés plus tard. Seul votre compte change ; rétablissez-le dans Réglages → Masqués."
+      "confirmMessage": "Chaque titre de {name} disparaît de l'accueil, de la recherche et de vos applis, dans tous les dossiers de médias, y compris les titres ajoutés plus tard. Seul votre compte change ; rétablissez-le dans Réglages → Masqués."
     },
     "confirm": "Masquer",
     "failed": "Impossible de masquer cet élément. Réessayez."
+  },
+  "scope": {
+    "library": "Dossier de médias",
+    "collection": "Bibliothèque",
+    "remove": "Ne plus afficher seulement {name}",
+    "collectionMissing": "Cette bibliothèque n'existe plus, ou ne contient rien que vous puissiez voir."
   }
 }

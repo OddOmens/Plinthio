@@ -26,10 +26,12 @@
       <button
         type="submit"
         :disabled="!query.trim() || searching"
-        class="h-10 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-semibold disabled:opacity-50 transition flex items-center gap-2"
+        class="h-10 px-3 sm:px-4 rounded-xl bg-primary text-primary-foreground text-sm font-semibold disabled:opacity-50 transition flex items-center gap-2 flex-shrink-0"
       >
-        <Loader2 v-if="searching" class="w-4 h-4 animate-spin" />
-        <span>{{ $t('common.search') }}</span>
+        <!-- An arrow on phones leaves the search box room for its whole placeholder. -->
+        <Loader2 v-if="searching" class="w-4 h-4 animate-spin" aria-hidden="true" />
+        <ArrowRight v-else class="w-4 h-4 sm:hidden" aria-hidden="true" />
+        <span class="sr-only sm:not-sr-only">{{ $t('common.search') }}</span>
       </button>
     </form>
 
@@ -40,46 +42,26 @@
     </div>
 
     <div v-if="results.length" class="flex flex-col divide-y divide-border/60 border border-border rounded-xl overflow-hidden bg-background/40">
-      <div
+      <MetadataResultCard
         v-for="result in results"
         :key="`${result.source}:${result.externalId}`"
-        class="flex items-start gap-3 p-3"
+        :result="result"
+        variant="row"
       >
-        <img
-          v-if="result.coverUrl"
-          :src="result.coverUrl"
-          :alt="result.title"
-          loading="lazy"
-          referrerpolicy="no-referrer"
-          class="w-10 h-[60px] rounded object-cover bg-muted flex-shrink-0 border border-border/60"
-        />
-        <div v-else class="w-10 h-[60px] rounded bg-muted flex items-center justify-center flex-shrink-0 border border-border/60">
-          <ImageOff class="w-3.5 h-3.5 text-muted-foreground" />
-        </div>
-
-        <div class="flex-1 min-w-0">
-          <p class="text-sm font-medium text-foreground truncate">{{ result.title }}</p>
-          <p class="text-xs text-muted-foreground truncate">
-            <span v-if="year(result.releaseDate)">{{ year(result.releaseDate) }}</span>
-            <span v-if="year(result.releaseDate) && result.author"> · </span>
-            <span v-if="result.author">{{ result.author }}</span>
-          </p>
-          <p v-if="result.overview" class="text-xs text-muted-foreground/80 line-clamp-2 mt-0.5">{{ result.overview }}</p>
-        </div>
-
-        <div class="flex-shrink-0 self-center">
+        <template #actions>
           <slot name="action" :result="result" :media-type="lastType" />
-        </div>
-      </div>
+        </template>
+      </MetadataResultCard>
     </div>
   </div>
 </template>
 
 <script setup>
 import { ref, watch, computed } from 'vue';
-import { Search, Loader2, ImageOff } from '@lucide/vue';
+import { Search, Loader2, ArrowRight } from '@lucide/vue';
 import api from '../api/client';
 import { t, te } from '../i18n';
+import MetadataResultCard from './metadata/MetadataResultCard.vue';
 
 // Searches the same external metadata providers used to link metadata to library items
 // (TMDB, MangaDex, Google Books, Open Library). What to do with a result is up to the
@@ -128,10 +110,6 @@ watch(() => props.searchTypes, (types) => {
 watch(activeType, () => {
   if (lastQuery.value) search();
 });
-
-function year(date) {
-  return date ? String(date).slice(0, 4) : '';
-}
 
 async function search() {
   const q = query.value.trim();

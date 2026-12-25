@@ -3,6 +3,7 @@
   "description": "Skąd można korzystać z Plinthio i weryfikacja dwuetapowa poza domem.",
   "checkAgain": "Sprawdź ponownie",
   "device": {
+    "title": "To urządzenie",
     "connectingFrom": "To urządzenie łączy się {where}",
     "where": {
       "home": "z twojej sieci domowej",
@@ -41,7 +42,17 @@
     },
     "text": "Serwer jest otwarty na internet. Zdecydowanie zalecamy włączenie weryfikacji dwuetapowej dla administratorów (Ustawienia → Bezpieczeństwo)."
   },
+  "refusedAway": {
+    "title": {
+      "one": "{count} konto zostanie odrzucone poza domem",
+      "few": "{count} konta zostaną odrzucone poza domem",
+      "many": "{count} kont zostanie odrzuconych poza domem",
+      "other": "{count} konta zostaną odrzucone poza domem"
+    },
+    "text": "Poza domem wymagana jest weryfikacja dwuetapowa, a te konta jej nie mają. Z zewnątrz słyszą tylko, że nazwa użytkownika lub hasło są złe, więc daj im znać: mogą zalogować się w domu i włączyć ją w Ustawienia → Bezpieczeństwo."
+  },
   "settings": {
+    "title": "Kto może się łączyć",
     "remoteAccess": {
       "title": "Zezwól na dostęp spoza sieci domowej",
       "text": "Wyłączone: tylko urządzenia w domu (i w Tailscale, poniżej) mogą się logować i z czegokolwiek korzystać; internet dostaje „dostępne tylko w domu”. Włączone: każdy, czyje konto ma dostęp poza domem, może zalogować się skądkolwiek. To decyduje tylko o tym, kto zostanie wpuszczony: dotarcie do serwera z internetu wymaga też Tailscale Funnel (bez domeny) lub adresu internetowego (dodatek adresu publicznego)."
@@ -57,6 +68,7 @@
     }
   },
   "accounts": {
+    "title": "Konta i weryfikacja dwuetapowa",
     "total": "Konta",
     "withTwoFactor": "Z weryfikacją dwuetapową",
     "homeOnly": "Tylko w domu",

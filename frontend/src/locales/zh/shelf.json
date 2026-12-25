@@ -27,7 +27,7 @@
   },
   "counts": {
     "folders": {
-      "other": "{count}个文件夹"
+      "other": "{count}个媒体库"
     },
     "series": "{count}个系列",
     "titles": {
@@ -43,12 +43,19 @@
     "alphabeticalShort": "A–Z",
     "diskFolders": "磁盘文件夹",
     "diskFoldersShort": "磁盘",
-    "customFolders": "自定义文件夹",
-    "customFoldersShort": "自定义"
+    "customFolders": "我的媒体库",
+    "customFoldersShort": "媒体库"
+  },
+  "group": {
+    "label": "分组方式"
+  },
+  "search": {
+    "label": "搜索这些作品",
+    "placeholder": "搜索标题、作者、系列",
+    "clear": "清除搜索"
   },
   "filters": {
     "progress": "进度",
-    "status": "状态",
     "notStarted": "未开始",
     "inProgress": "进行中",
     "finished": "已完成",
@@ -58,53 +65,77 @@
     "thisWeek": "本周",
     "thisMonth": "本月",
     "last3Months": "最近3个月",
-    "clear": "清除筛选"
+    "clear": "清除筛选",
+    "title": "筛选",
+    "any": "全部",
+    "clearAll": "全部清除",
+    "done": "完成"
   },
   "sort": {
     "label": "排序方式",
-    "title": "A–Z",
-    "added": "最新添加",
+    "title": "标题",
+    "added": "添加日期",
     "recent": "最近打开",
-    "release": "发行日期"
+    "release": "发行日期",
+    "ascending": "升序",
+    "descending": "降序"
   },
   "collections": {
     "label": "电影合集",
     "grouped": "合集",
     "all": "所有电影"
   },
+  "view": {
+    "label": "显示选项",
+    "cardStyle": "卡片样式",
+    "posterSize": "海报大小",
+    "thisDevice": "海报大小仅保存在此设备上。",
+    "lockedHint": "管理员已为所有人设定了卡片样式。",
+    "styles": {
+      "poster": "海报",
+      "title": "标题",
+      "detailed": "详细",
+      "list": "列表"
+    },
+    "sizes": {
+      "compact": "紧凑",
+      "default": "默认",
+      "large": "大"
+    }
+  },
   "empty": {
     "title": "未找到媒体",
     "noMatches": "没有匹配的内容，试试其他搜索词或清除筛选",
-    "noLibrary": "在“管理 → 媒体库”中添加媒体库并扫描文件夹，即可填充你的书架",
+    "noLibrary": "在“管理 → 媒体文件夹”中添加媒体文件夹，即可填充你的首页",
     "goToSettings": "前往设置"
   },
   "loadedMore": {
     "other": "已加载{count}部作品 · 滚动可加载更多"
   },
   "customFolders": {
-    "heading": "应用内自定义文件夹",
-    "newPlaceholder": "新文件夹名称...",
+    "heading": "我的媒体库",
+    "newPlaceholder": "媒体库名称",
     "catchAll": "其余内容",
-    "delete": "删除文件夹",
-    "empty": "此文件夹是空的。点击任意作品上的三个点（{dots}）即可将其添加到这里。"
+    "delete": "删除媒体库",
+    "empty": "这个媒体库是空的。点击任意作品上的三个点（{dots}）即可将其添加到这里。",
+    "notInAny": "不在任何媒体库中"
   },
   "deleteFolder": {
-    "title": "删除自定义文件夹",
-    "message": "确定要删除文件夹“{name}”吗？其中的项目不会从你的书架上删除。",
-    "confirm": "删除文件夹"
+    "title": "删除媒体库？",
+    "message": "“{name}”将被删除。其中的作品仍保留在服务器上。",
+    "confirm": "删除媒体库"
   },
   "errors": {
-    "createFolder": "创建文件夹失败",
-    "deleteFolder": "删除文件夹失败",
+    "createFolder": "无法创建媒体库。",
+    "deleteFolder": "无法删除媒体库。",
     "removeItem": "移除项目失败",
-    "updateFolder": "更新文件夹失败",
-    "load": "无法加载你的媒体库。"
+    "load": "无法加载首页。"
   },
   "rootFolder": "根目录",
   "series": {
     "ariaLabel": "{name} — {units}",
-    "removeFromThisFolder": "从此文件夹中移除“{name}”",
-    "removeFromFolder": "从文件夹中移除",
+    "removeFromThisFolder": "从这个媒体库移除{name}",
+    "removeFromFolder": "从媒体库移除",
     "caughtUp": "已追平",
     "skipped": "已跳过{count}个",
     "doneCount": "已完成{count}/{total}"
@@ -116,14 +147,14 @@
     "optionsFor": "“{title}”选项",
     "markInProgress": "标记为进行中",
     "markFinished": "标记为已完成",
-    "addToFolder": "添加到文件夹...",
-    "removeFromFolder": "从文件夹中移除",
+    "addToFolder": "添加到媒体库…",
+    "removeFromFolder": "从媒体库移除",
     "bookmarks": "书签和笔记...",
     "removeDownload": "移除下载",
     "cancelDownload": "取消下载",
     "downloadOffline": "下载以离线使用",
-    "editMetadata": "编辑元数据...",
-    "hide": "从书架隐藏",
+    "editMetadata": "编辑详情…",
+    "hide": "隐藏",
     "pages": {
       "other": "{count}页"
     },
@@ -131,25 +162,22 @@
     "durationHours": "{hours}小时{minutes}分",
     "durationMinutes": "{minutes}分钟"
   },
-  "folderModal": {
-    "title": "添加到文件夹或清单",
-    "loading": "正在加载文件夹...",
-    "loadFailed": "无法加载你的文件夹。",
-    "empty": "还没有创建自定义文件夹。在下方创建一个来整理你的媒体吧！",
-    "newFolder": "新建自定义文件夹",
-    "placeholder": "例如：收藏、睡前...",
-    "adding": "正在添加..."
-  },
   "hiding": {
     "series": {
       "confirmTitle": "隐藏{name}？",
-      "confirmMessage": "{name}中的所有作品都会从你所有资料库的书架、搜索和应用中消失，包括以后添加的作品。只影响你的账户；可在设置 → 已隐藏中恢复。"
+      "confirmMessage": "{name}中的所有作品都会在你所有的媒体文件夹中从首页、搜索和应用里消失，包括以后添加的作品。只影响你的账户；可在设置 → 已隐藏中恢复。"
     },
     "author": {
       "confirmTitle": "隐藏{name}的全部作品？",
-      "confirmMessage": "{name}的每部作品都会从你所有资料库的书架、搜索和应用中消失，包括以后添加的作品。只影响你的账户；可在设置 → 已隐藏中恢复。"
+      "confirmMessage": "{name}的每部作品都会在你所有的媒体文件夹中从首页、搜索和应用里消失，包括以后添加的作品。只影响你的账户；可在设置 → 已隐藏中恢复。"
     },
     "confirm": "隐藏",
     "failed": "无法隐藏，请重试。"
+  },
+  "scope": {
+    "library": "媒体文件夹",
+    "collection": "媒体库",
+    "remove": "不再只显示 {name}",
+    "collectionMissing": "这个媒体库已不存在，或其中没有你能看到的内容。"
   }
 }

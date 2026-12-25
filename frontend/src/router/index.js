@@ -71,6 +71,11 @@ const routes = [
     meta: { requiresAuth: true }
   },
   {
+    // The page is called Libraries; /lists stays the real path because the apps link to it.
+    path: '/libraries',
+    redirect: (to) => ({ path: '/lists', query: to.query })
+  },
+  {
     // Legacy Read Lists URL.
     path: '/read-lists',
     redirect: { path: '/lists', query: { category: 'read' } }
@@ -145,9 +150,30 @@ const routes = [
   }
 ];
 
+// Back and Forward return to where the page was left. A page that fills in after it opens
+// (the shelf loads its titles) is given a moment to grow tall enough to scroll there.
+function whenTallEnough(position, timeout = 1500) {
+  return new Promise((resolve) => {
+    const started = performance.now();
+    const check = () => {
+      const room = document.documentElement.scrollHeight - window.innerHeight;
+      if (room >= (position.top || 0) || performance.now() - started > timeout) resolve(position);
+      else requestAnimationFrame(check);
+    };
+    check();
+  });
+}
+
 const router = createRouter({
   history: createWebHistory(),
-  routes
+  routes,
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) return whenTallEnough(savedPosition);
+    // A query change on the same page (the shelf's filters, a title's season) keeps the place;
+    // a #link is scrolled to by its page once the target has loaded (DocsView).
+    if (to.path === from.path || to.hash) return false;
+    return { top: 0 };
+  }
 });
 
 router.beforeEach(async (to, from, next) => {

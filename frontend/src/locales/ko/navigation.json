@@ -1,0 +1,60 @@
+{
+  "sections": {
+    "browse": "둘러보기",
+    "libraries": "내 라이브러리"
+  },
+  "sidebarLabel": "주요 탐색",
+  "topbarLabel": "미디어 종류",
+  "menu": "메뉴",
+  "more": "더보기",
+  "counting": "세는 중",
+  "settings": {
+    "title": "사이드바와 상단 바",
+    "desc": "사이드바에 무엇을 어떤 순서로 보여줄지, 상단 바에 어떤 탭을 둘지 고르세요.",
+    "adminDesc": "모두가 처음 쓰는 탐색 구성입니다. 끄지 않으면 각자 자신의 구성을 만들 수 있습니다.",
+    "sectionsTitle": "사이드바 섹션",
+    "sectionsDesc": "사이드바와 휴대폰 메뉴에 이 순서로 표시됩니다.",
+    "topbarTitle": "상단 바 탭",
+    "topbarDesc": "들어가지 않는 탭은 더보기로 옮겨집니다.",
+    "moveUp": "{section} 위로 이동",
+    "moveDown": "{section} 아래로 이동",
+    "lockedTitle": "관리자가 설정함",
+    "locked": "이 서버의 탐색 구성은 관리자가 모두를 위해 정했습니다.",
+    "userCanChange": "각자 변경 가능",
+    "userCanChangeDesc": "끄면 모두 이 구성을 사용합니다. 각자의 선택은 다시 켤 때를 위해 보관됩니다.",
+    "reset": "기본값 사용",
+    "loadError": "탐색 설정을 불러오지 못했습니다.",
+    "sectionDescs": {
+      "browse": "미디어 유형과 실시간 TV",
+      "libraries": "직접 만든 라이브러리와 각각의 작품 수"
+    }
+  },
+  "libraries": {
+    "new": "새 라이브러리",
+    "all": "모든 라이브러리",
+    "empty": "아직 라이브러리가 없어요",
+    "emptyHint": "'정주행할 영화'나 '데이트 밤에 볼 드라마'처럼 나만의 라이브러리를 만들어 보세요.",
+    "actionsFor": "{name} 옵션",
+    "rename": "이름 변경",
+    "renameTitle": "라이브러리 이름 변경",
+    "showOnHome": "홈에 표시",
+    "removeFromHome": "홈에서 빼기",
+    "delete": "삭제",
+    "deleteTitle": "{name}을(를) 삭제할까요?",
+    "deleteMessage": "라이브러리만 사라집니다. 그 안의 작품은 서버에 그대로 있고, 파일은 삭제되지 않아요.",
+    "name": "이름",
+    "namePlaceholder": "정주행할 영화",
+    "smart": "스마트 라이브러리",
+    "smartDesc": "정한 규칙에 맞는 작품으로 저절로 채워져요.",
+    "smartNext": "다음 단계에서 규칙을 고릅니다.",
+    "next": "다음",
+    "errors": {
+      "create": "라이브러리를 만들지 못했어요.",
+      "rename": "라이브러리 이름을 변경하지 못했어요.",
+      "home": "홈 표시 여부를 바꾸지 못했어요.",
+      "delete": "라이브러리를 삭제하지 못했어요."
+    },
+    "holds": "이 미디어 종류만",
+    "holdsAny": "전체"
+  }
+}

@@ -5,8 +5,8 @@
 // (plus "detail" with the underlying cause, for admins only — see sendError).
 //
 // Codes are grouped by area:
-//   P0xx  general         P1xx  sign-in & permissions   P2xx  libraries & scanning
-//   P3xx  playback        P4xx  metadata providers      P5xx  lists & requests
+//   P0xx  general         P1xx  sign-in & permissions   P2xx  media folders & scanning
+//   P3xx  playback        P4xx  metadata providers      P5xx  libraries & requests
 //   P6xx  watch parties   P7xx  Live TV
 //
 // Codes marked side: 'client' are raised by the web app itself (e.g. the video player
@@ -130,8 +130,8 @@ export const ERROR_CODES = {
     status: 401,
     title: 'Wrong username or password',
     message: 'Invalid username or password',
-    meaning: 'The sign-in details did not match an account.',
-    fix: 'Check the username and password. An admin can reset a password in Admin → Users.'
+    meaning: 'The sign-in details did not match an account. Away from home, every refused sign-in gets this code, so a guess never confirms a password: a home-only account, an expired one, or one without two-factor where it is required too.',
+    fix: 'Check the username and password. An admin sees the real reason in Admin → Activity, and the account owner in Settings → Sign-ins & history. An admin can reset a password in Admin → Users.'
   },
   P108: {
     status: 429,
@@ -190,24 +190,24 @@ export const ERROR_CODES = {
   },
 
 
-  // ── Libraries & scanning ─────────────────────────────────────────────────────────────
+  // ── Media folders & scanning ─────────────────────────────────────────────────────────
   P200: {
     status: 400,
-    title: 'Library folder not found',
-    message: 'Library folder not found',
-    meaning: 'The folder a library points at does not exist inside the server (or container).',
-    fix: 'In Docker, your media is mounted at /media, so library paths look like /media/Movies. Check MEDIA_DIR in docker/.env points at the right host folder.'
+    title: 'Media folder not found',
+    message: 'Media folder not found',
+    meaning: 'The media folder\'s path does not exist inside the server (or container).',
+    fix: 'In Docker, your media is mounted at /media, so media folder paths look like /media/Movies. Check MEDIA_DIR in docker/.env points at the right host folder.'
   },
   P201: {
     status: 500,
-    title: 'Library folder unreadable (I/O error)',
+    title: 'Media folder unreadable (I/O error)',
     message: 'The media folder could not be read (I/O error)',
     meaning: 'Reading the folder failed with EIO. Almost always the drive behind it disconnected or was remounted, leaving a stale mount. A remounted USB drive can come back under a new path such as /media/you/Drive1.',
     fix: 'Check the drive is connected and mounted (`mount | grep media`). Point MEDIA_DIR at its current mount path and recreate the container. Mounting the drive by UUID in /etc/fstab keeps the path stable.'
   },
   P202: {
     status: 403,
-    title: 'Library folder permission denied',
+    title: 'Media folder permission denied',
     message: 'The server does not have permission to read that folder',
     meaning: 'The folder exists but the Plinthio process cannot read it (EACCES).',
     fix: 'Give the container user read access to the media folder, e.g. with `chmod -R o+rX` on the host folder or matching PUID/PGID.'
@@ -216,7 +216,7 @@ export const ERROR_CODES = {
     status: 400,
     title: 'Not a folder',
     message: 'That path is not a folder',
-    meaning: 'The library path points at a file rather than a directory.',
+    meaning: 'The media folder path points at a file rather than a directory.',
     fix: 'Choose the folder that contains your media.'
   },  P204: {
     status: 400,
@@ -235,9 +235,9 @@ export const ERROR_CODES = {
   P206: {
     status: 409,
     title: 'Podcast already followed',
-    message: 'This library already follows that podcast',
-    meaning: 'The feed address is already in this podcasts library.',
-    fix: 'Open the podcast in the library instead. To start over, unfollow it first.'
+    message: 'This media folder already follows that podcast',
+    meaning: 'The feed address is already in this podcasts folder.',
+    fix: 'Open the podcast you already follow instead. To start over, unfollow it first.'
   },
 
 
@@ -247,14 +247,14 @@ export const ERROR_CODES = {
     title: 'Media not found',
     message: 'Media not found',
     meaning: 'No item with that id exists, or it is hidden from this account by an admin or parental controls.',
-    fix: 'Refresh the library. A rescan may have replaced the item.'
+    fix: 'Refresh the page. A rescan may have replaced the item.'
   },
   P301: {
     status: 404,
     title: 'Media file missing',
     message: 'The media file is missing from disk',
-    meaning: 'The item is in the library but its file is gone. It was moved, renamed or deleted, or the drive is not mounted.',
-    fix: 'Check the drive is mounted, then rescan the library.'
+    meaning: 'The item is on the server but its file is gone. It was moved, renamed or deleted, or the drive is not mounted.',
+    fix: 'Check the drive is mounted, then rescan the media folder.'
   },
   P302: {
     status: 500,
@@ -392,7 +392,7 @@ export const ERROR_CODES = {
     title: 'Provider rate limit',
     message: 'The metadata provider is rate limiting this server. Wait a moment and try again.',
     meaning: 'The provider is refusing requests because too many were sent.',
-    fix: 'Wait a minute. Batch matching large libraries can trigger this.'
+    fix: 'Wait a minute. Batch matching many titles can trigger this.'
   },
   P403: {
     status: 502,
@@ -421,28 +421,35 @@ export const ERROR_CODES = {
     meaning: 'Plinthio could not update your Hardcover account: the token was refused (it expires after a year), or Hardcover did not answer.',
     fix: 'Copy a new API token from hardcover.app → Settings → API and save it in Settings → Sync & history → Hardcover.'
   },
+  P407: {
+    status: 409,
+    title: 'Changed somewhere else',
+    message: 'Someone else changed this title since you opened it. Nothing was saved.',
+    meaning: 'Another person, device or app saved this title\'s details after the editor loaded them, so saving would have overwritten their changes.',
+    fix: 'Reload the title to see the current details, then make your change again.'
+  },
 
 
-  // ── Lists & requests ─────────────────────────────────────────────────────────────────
+  // ── Libraries & requests ─────────────────────────────────────────────────────────────
   P500: {
     status: 404,
-    title: 'List not found',
-    message: 'List not found',
-    meaning: 'The list or folder does not exist or belongs to someone else.',
-    fix: 'Refresh the Lists page.'
+    title: 'Library not found',
+    message: 'That library no longer exists',
+    meaning: 'The library does not exist, or it belongs to someone else.',
+    fix: 'Refresh the Libraries page.'
   },
   P501: {
     status: 400,
-    title: 'Wrong kind of title for this list',
-    message: 'That kind of title cannot go in this list',
-    meaning: 'Each list holds one category: Movies, Shows, Anime, Read or Listen.',
-    fix: 'Add it to a list in the matching category.'
+    title: 'Wrong kind of title for this library',
+    message: 'That kind of title cannot go in this library',
+    meaning: 'A library made under Movies, Shows, Anime, Read or Listen only holds that kind of title.',
+    fix: 'Add it to a library in the matching category, or to a mixed library.'
   },
   P502: {
     status: 409,
-    title: 'Already in list',
-    message: 'That title is already in this list',
-    meaning: 'The title was added to this list before.',
+    title: 'Already in this library',
+    message: 'That title is already in this library',
+    meaning: 'The title was added to this library before.',
     fix: 'Nothing to do.'
   },
   P503: {
@@ -454,10 +461,10 @@ export const ERROR_CODES = {
   },
   P504: {
     status: 409,
-    title: 'Already in the library',
-    message: 'That title has already been added to the library',
+    title: 'Already on the server',
+    message: 'That title has already been added to the server',
     meaning: 'A request for this title was accepted and marked as added.',
-    fix: 'Search the library for it.'
+    fix: 'Search for it.'
   },
   P505: {
     status: 403,
@@ -481,8 +488,8 @@ export const ERROR_CODES = {
     fix: 'Check the address and API key under Admin → Features → Requests. The address must be one the Plinthio server itself can reach: inside Docker, `localhost` is the Plinthio container, not the machine it runs on.'
   },  P508: {
     status: 400,
-    title: 'Smart list rules not valid',
-    message: 'The smart list\'s rules are not valid',
+    title: 'Smart library rules not valid',
+    message: 'The smart library\'s rules are not valid',
     meaning: 'A rule names a field or comparison Plinthio doesn\'t know, or has a missing or out-of-range value. The message says which rule.',
     fix: 'Fix the rule named in the message. If the web app sent it, reload the page in case an old version is cached.'
   },
@@ -499,6 +506,76 @@ export const ERROR_CODES = {
     message: 'One of these titles is already linked to another edition',
     meaning: 'An ebook can have one companion audiobook, and an audiobook one ebook.',
     fix: 'Unlink the current companion on the title\'s page first, then link the new one.'
+  },
+  P511: {
+    status: 400,
+    title: 'Export file not recognised',
+    message: 'That file is not an export Plinthio can import from this app',
+    meaning: 'A file uploaded to Settings → Sync & history → Import from another app is not one of the exports Plinthio reads for the app chosen there, or it was changed after it was downloaded. The response names the file.',
+    fix: 'Upload the files the other app downloads, unchanged. The card lists the files each app gives and how to download them.'
+  },
+  P512: {
+    status: 413,
+    title: 'Import too large',
+    message: 'Those files are too large to import at once',
+    meaning: 'An import takes up to 6 files, each up to the size the card shows for that app (16 MB for most exports, more for database files), with up to 200,000 rows between them. A server import stops at the same number of rows.',
+    fix: 'Import in parts: export one library, collection or year at a time from the other app, and import each.'
+  },
+  P513: {
+    status: 404,
+    title: 'Import preview expired',
+    message: 'This import preview has expired. Choose the files again.',
+    meaning: 'A preview is kept for a day and can be confirmed once. It was already imported, cancelled, replaced by a newer preview, or is more than a day old.',
+    fix: 'Choose the files again to get a fresh preview, then confirm it.'
+  },
+  P514: {
+    status: 502,
+    title: 'Other server unreachable',
+    message: 'Could not reach that server',
+    meaning: 'Importing from another server needs Plinthio itself to connect to it. The address did not answer, or answered too slowly.',
+    fix: 'Check the address, including http or https and the port. It must be one the Plinthio server can reach: inside Docker, `localhost` is the Plinthio container, not the machine it runs on.'
+  },
+  P515: {
+    status: 502,
+    title: 'Other server refused the sign-in',
+    message: 'That server did not accept the key or sign-in',
+    meaning: 'The server answered, but turned down the API key, token or username and password that were entered.',
+    fix: 'Create a new API key on the other server, or check the username and password, and try again. They are used for this one import and not kept.'
+  },
+  P516: {
+    status: 502,
+    title: 'Not the expected server',
+    message: 'That address is not the kind of server chosen, or it answered in a way Plinthio does not understand',
+    meaning: 'Something answered at the address, but not as the app chosen for the import does: it may be another app, a version Plinthio cannot read, a page in front of the server, or an answer too large to read.',
+    fix: 'Check that the address opens the other app in a browser, and choose the matching app on the card. If the server sits behind a reverse proxy, use the address that reaches the app itself.'
+  },
+  P517: {
+    status: 403,
+    title: 'Address not allowed for imports',
+    message: 'Importing from that address is not allowed on this server',
+    meaning: 'Addresses on the local network, and the machine Plinthio runs on, are only for admins, unless an admin has listed the server under Admin → Features → Servers people may import from. Some addresses are never used.',
+    fix: 'Ask an admin to add the server to Servers people may import from, or to run the import for you.'
+  },
+  P518: {
+    status: 413,
+    title: 'Archive too large to unpack',
+    message: 'That archive holds too much to import',
+    meaning: 'A ZIP or compressed file holds more files, or unpacks to more data, than an import reads, or it is protected with a password.',
+    fix: 'Upload the export as the other app made it. If it really is that large, export a smaller part, such as one year or one list, and import each.'
+  },
+  P519: {
+    status: 404,
+    title: 'Account not found',
+    message: 'No account or public list was found under that name',
+    meaning: 'The other service has no account with that username, or its list is private, so there is nothing Plinthio can read.',
+    fix: 'Check the spelling of the username. If the list is private, make it public on the other service for the import, or download its export file and upload that instead.'
+  },
+  P520: {
+    status: 503,
+    title: 'Other service busy',
+    message: 'The other service is limiting requests. Try again in a few minutes.',
+    meaning: 'The other app or service answered that too many requests were made, or that it is temporarily unavailable.',
+    fix: 'Wait a few minutes and run the import again. Nothing from the stopped attempt was saved.'
   },
 
 

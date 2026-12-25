@@ -143,7 +143,7 @@
     "orange": "orange"
   },
   "manga": {
-    "backToShelf": "Retour à l'étagère",
+    "backToShelf": "Retour",
     "loadingPages": "Chargement des pages…",
     "couldNotLoad": "Impossible de charger les pages de ce volume.",
     "pageOf": "Page {page} sur {total}",

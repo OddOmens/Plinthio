@@ -1,6 +1,6 @@
 {
   "title": "Requests",
-  "intro": "Ask for movies, shows, anime, books and audiobooks the library doesn't have yet.",
+  "intro": "Ask for movies, shows, anime, books and audiobooks the server doesn't have yet.",
   "newRequest": "New request",
   "request": "Request",
   "mine": "My requests",
@@ -9,7 +9,7 @@
   "allStatuses": "All statuses",
   "emptyReview": "No requests to review",
   "emptyMine": "You haven't requested anything yet",
-  "emptyMineHint": "Search above, or use the Request button on a title in one of your Lists.",
+  "emptyMineHint": "Search above, or use the Request button on a title in one of your libraries.",
   "requestedBy": "Requested by {name}",
   "deletedUser": "deleted user",
   "quotedNote": "“{note}”",
@@ -68,6 +68,6 @@
   },
   "auto": {
     "accepted": "Approved automatically",
-    "added": "Marked as added when it arrived in the library"
+    "added": "Marked as added when it arrived on the server"
   }
 }

@@ -1,9 +1,9 @@
 {
   "nav": {
-    "backToShelf": "返回书架",
-    "shelf": "书架",
+    "backToShelf": "返回首页",
+    "shelf": "首页",
     "details": "详情",
-    "returnToShelf": "返回书架"
+    "returnToShelf": "返回首页"
   },
   "errors": {
     "loadHint": "无法加载此系列，它可能已被移除。",
@@ -78,13 +78,10 @@
     "publisher": "出版社",
     "released": "发行日期",
     "runtime": "片长",
-    "length": "时长",
     "pages": "页数",
-    "cast": "演员",
-    "status": "状态",
     "format": "格式",
     "fileSize": "文件大小",
-    "library": "媒体库",
+    "library": "媒体文件夹",
     "lastOpened": "上次打开",
     "totalLength": "总时长",
     "totalPages": "总页数",
@@ -167,7 +164,9 @@
     "moreFor": "{label}的更多操作",
     "actions": "{label}的操作",
     "markNotStarted": "标记为未开始",
-    "markNotStartedShort": "标记为未开始"
+    "markNotStartedShort": "标记为未开始",
+    "edit": "编辑详情",
+    "editFor": "编辑 {label} 的详情"
   },
   "skip": {
     "skippedHint": "已跳过——点按取消跳过",
@@ -207,8 +206,9 @@
     "watchTogetherTitle": "和身在别处的人一起看",
     "resetHistory": "重置记录",
     "resetHistoryTitle": "重置你在此作品上的记录",
-    "editMetadata": "编辑元数据",
-    "metadataOne": "搜索元数据提供方并应用到此作品",
+    "editDetails": "编辑详情",
+    "editDetailsTitle": "更改标题、人物、海报或匹配",
+    "editSeriesTitle": "更改所有条目共享的详情、海报或匹配",
     "undoOffload": "撤销归档",
     "undoOffloadTitle": "将{target}重新显示为在服务器上",
     "keepAsHistory": "保留为记录",
@@ -224,7 +224,9 @@
     "convertedTitle": "可在所有设备上播放的副本已就绪",
     "convertAll": "全部转换",
     "convertAllTitle": "转换这里所有无法在全部设备上播放的视频",
-    "convertAllStarted": "正在检查这里的视频（{count} 个）。无法在所有设备上播放的视频会在后台逐个转换。队列可在“管理 → 播放”中查看。"
+    "convertAllStarted": "正在检查这里的视频（{count} 个）。无法在所有设备上播放的视频会在后台逐个转换。队列可在“管理 → 播放”中查看。",
+    "addToLibrary": "加入媒体库",
+    "addToLibraryTitle": "把这部作品放进你的某个媒体库"
   },
   "offload": {
     "targetTitle": "“{title}”",
@@ -233,11 +235,11 @@
     "targetOther": "{name}其他",
     "targetAll": "{name}的全部内容",
     "confirmTitle": "保留为记录？",
-    "confirmMessage": "{target}将从书架和搜索中隐藏且无法播放，但会以灰色继续显示在这里，所有人的进度都会保留。之后删除文件即可释放空间。如果文件回来了，它会自动恢复。",
+    "confirmMessage": "{target}将从浏览和搜索中隐藏且无法播放，但会以灰色继续显示在这里，所有人的进度都会保留。之后删除文件即可释放空间。如果文件回来了，它会自动恢复。",
     "confirmButton": "保留为记录"
   },
   "kids": {
-    "viaLibrary": "它所在的整个媒体库都在儿童模式中（可在管理 → 儿童模式中更改）",
+    "viaLibrary": "它所在的整个媒体文件夹都在儿童模式中（可在管理 → 儿童模式中更改）",
     "viaSeries": "它所属的系列在儿童模式中——请在系列页面更改",
     "allowed": "儿童帐户可以看到此内容——点击将其移出儿童模式",
     "allow": "允许儿童模式帐户查看此内容"
@@ -259,7 +261,7 @@
   },
   "availability": {
     "notOnServer": "不在此服务器上",
-    "notInLibrary": "不在媒体库中",
+    "notInLibrary": "不在服务器上",
     "offloadedOn": "已于{date}从服务器移除以释放空间。你的记录会保留，文件回来后它也会回来。",
     "offloaded": "为释放空间已从服务器移除。你的记录会保留，文件回来后它也会回来。"
   },
@@ -605,14 +607,6 @@
       "movie": {
         "other": "下载你未完成的{count}部电影，以便离线使用"
       }
-    },
-    "metadataAll": {
-      "manga": "搜索元数据提供方并应用到全部卷",
-      "book": "搜索元数据提供方并应用到全部书籍",
-      "audiobook": "搜索元数据提供方并应用到全部书籍",
-      "show": "搜索元数据提供方并应用到全部剧集",
-      "anime": "搜索元数据提供方并应用到全部剧集",
-      "movie": "搜索元数据提供方并应用到全部电影"
     },
     "totalUnits": {
       "manga": "总卷数",

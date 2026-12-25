@@ -1,6 +1,6 @@
 {
   "title": "Richieste",
-  "intro": "Chiedi film, serie, anime, libri e audiolibri che la libreria non ha ancora.",
+  "intro": "Chiedi film, serie, anime, libri e audiolibri che il server non ha ancora.",
   "newRequest": "Nuova richiesta",
   "request": "Richiedi",
   "mine": "Le mie richieste",
@@ -9,7 +9,7 @@
   "allStatuses": "Tutti gli stati",
   "emptyReview": "Nessuna richiesta da esaminare",
   "emptyMine": "Non hai ancora richiesto nulla",
-  "emptyMineHint": "Cerca qui sopra, oppure usa il pulsante Richiedi su un titolo in una delle tue Liste.",
+  "emptyMineHint": "Cerca qui sopra, oppure usa il pulsante Richiedi su un titolo in una delle tue librerie.",
   "requestedBy": "Richiesto da {name}",
   "deletedUser": "utente eliminato",
   "quotedNote": "“{note}”",
@@ -68,6 +68,6 @@
   },
   "auto": {
     "accepted": "Accettata automaticamente",
-    "added": "Segnata come aggiunta all'arrivo in libreria"
+    "added": "Segnata come aggiunta all'arrivo sul server"
   }
 }

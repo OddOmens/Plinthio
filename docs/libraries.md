@@ -1,13 +1,18 @@
-# Libraries
+# Media folders
 
-A library is a folder plus a type. The type decides which files are picked up and how
-they're shown. You can have as many libraries as you like, including several of the same
-type. Add them in **Admin → Libraries** (admins only). Plinthio only reads your folders. It
-never renames, moves or writes into them.
+A media folder is a folder plus a type. The type decides which files are picked up and how
+they're shown. You can have as many media folders as you like, including several of the
+same type. Add them in **Admin → Media folders** (admins only). Plinthio only reads your
+folders. It never renames, moves or writes into them.
+
+Media folders aren't the same as **Libraries**. A library is one person's own collection,
+like "Movies to binge" or "Date night shows", which they make, rename and delete
+themselves on the **Libraries** page. Nobody else sees it, and it never changes a media
+folder. See [Together](together.md).
 
 ## Types and formats
 
-| Library type | Picks up | Shown as |
+| Type | Picks up | Shown as |
 | --- | --- | --- |
 | Audiobooks | `.m4b` `.mp3` `.m4a` `.flac` `.aac` `.ogg` | Audiobooks, played in the app's audio player |
 | Manga | `.cbz` `.zip` `.cbr` `.rar` `.cb7` `.7z` | Manga, read right-to-left by default |
@@ -23,7 +28,7 @@ really a zip, which is very common, opens fine. Pages inside archives are sorted
 
 ## Laying out folders
 
-Plinthio follows the common media-server naming conventions, so a library already laid out
+Plinthio follows the common media-server naming conventions, so a folder already laid out
 for another server usually needs no changes. None of them are strictly required, but
 following them gets the grouping right first time.
 
@@ -109,14 +114,14 @@ Books of a series kept in one folder, each with its own title, stay separate boo
 
 ### Podcasts
 
-Add a library of the **Podcasts** type, then follow shows on the **Podcasts** page (the
-Podcasts tab on the shelf, **Manage podcasts**). Paste a show's RSS feed address: Plinthio
-makes a folder for it in the library, saves its artwork, and downloads the newest episodes
+Add a media folder of the **Podcasts** type, then follow shows on the **Podcasts** page (the
+Podcasts tab on Home, **Manage podcasts**). Paste a show's RSS feed address: Plinthio
+makes a folder for it in the media folder, saves its artwork, and downloads the newest episodes
 (3 unless you choose otherwise; older ones are listed and can be downloaded any time). It
 checks every feed for new episodes every six hours and downloads them when **Download new
 episodes automatically** is on. Unfollowing stops the checks; downloaded episodes stay.
 
-Audio files you put in a podcasts library yourself, one folder per show, are picked up too.
+Audio files you put in a podcasts media folder yourself, one folder per show, are picked up too.
 Feeds on private network addresses are refused unless `PODCAST_ALLOW_PRIVATE_HOSTS=true`.
 
 ### Movies
@@ -134,7 +139,7 @@ Movies/
 - **Title and year:** from the file name, with scene junk (`1080p`, `x264`, release groups)
   stripped.
 - **Collections:** with a TMDB key, films are grouped into their TMDB collection (Shrek,
-  Star Wars…) once the library has **two or more** of it. The Movies shelf has a
+  Star Wars…) once the server has **two or more** of it. Browsing Movies has a
   **Collections / All movies** switch.
 - **Extras:** see below.
 - **Poster:** a `poster.jpg`/`cover.jpg`/`folder.jpg` in the film's folder, else TMDB (with
@@ -190,11 +195,11 @@ Shows/
 - **`.nfo` files:** `<file name>.nfo` or `movie.nfo` beside a film, and `tvshow.nfo` in a
   show's folder. Plinthio reads the ids from them (`<uniqueid type="tmdb">`, `<tmdbid>`,
   `<imdbid>`, `<tvdbid>`, or a link to the title's TMDB or IMDb page) and nothing else. An
-  episode's own `.nfo` is ignored, and so is a `movie.nfo` in the library's top folder.
+  episode's own `.nfo` is ignored, and so is a `movie.nfo` in the media folder's top folder.
 - A tag wins over an `.nfo` when both give the same kind of id.
 - **What ids do:** the poster, cast and crew come from that exact title, a film is found in
-  its collection, and Lists show a title as in your library even when its name on disk is
-  spelled differently. With only an IMDb or TVDB id, the TMDB one is looked up from it the
+  its collection, and a title in someone's library shows as on the server even when its name
+  on disk is spelled differently. With only an IMDb or TVDB id, the TMDB one is looked up from it the
   first time it's needed (with a TMDB key).
 - **When they're read:** when a file is added, and again whenever its tags or `.nfo` change.
   A match you make by hand afterwards is kept; scans don't put the file's id back until the
@@ -202,7 +207,7 @@ Shows/
 
 ### Extras
 
-Trailers, featurettes and the like are kept off the shelf, out of search and out of
+Trailers, featurettes and the like are kept out of browsing, out of search and out of
 Continue. They're listed in an **Extras** row on their film's or show's page. A video counts
 as an extra when it is:
 
@@ -218,26 +223,26 @@ A folder holding several full-length films isn't collapsed. They stay films.
 
 ## Scanning
 
-- **When:** on adding a library; on **Scan**; every 60 minutes by default; and about
-  30 seconds after the file watcher sees a change. Admins set this in **Admin → Libraries →
+- **When:** on adding a media folder; on **Scan**; every 60 minutes by default; and about
+  30 seconds after the file watcher sees a change. Admins set this in **Admin → Media folders →
   Automatic scanning**: the schedule (every 15 minutes to a day, or at one or more set times
   each day in the server's time zone) and the file watcher are separate switches, so either
-  can be on without the other. With both off, libraries only scan when you press **Scan**.
+  can be on without the other. With both off, media folders only scan when you press **Scan**.
   The schedule is the dependable one for network shares, which often send no change events.
   A set time missed while the server was off is made up once when it's back.
 - **Unchanged files** (same path and size) are skipped, so rescans are quick.
 - **Moved files:** a file with the same name and size that turns up in another folder is the
-  same title, so progress, ratings, bookmarks and list entries follow it. A renamed file
+  same title, so progress, ratings, bookmarks and library entries follow it. A renamed file
   counts as a new title, and the old name goes missing (see below).
 - **Artwork pass:** every scan retries titles that still have no cover, so adding a TMDB key
   later fills in posters without a rescan from scratch.
-- **Safety:** if a library's folder is missing (P200), or is suddenly empty while the catalog
+- **Safety:** if a media folder is missing (P200), or is suddenly empty while the catalog
   has titles in it (P201, usually an unmounted drive), the scan stops rather than treating
   everything as gone.
-- **Symlinks** are followed when they lead into a library folder (the same library or another
-  one). A link to anywhere else on the server is skipped and noted in **Admin → Logs**, and
+- **Symlinks** are followed when they lead into a media folder (the same one or another).
+  A link to anywhere else on the server is skipped and noted in **Admin → Logs**, and
   is refused if it's already in the catalog. If you keep media in a separate folder and link
-  to it on purpose, add that folder as a library or name it in `SYMLINK_ALLOWED_ROOTS`
+  to it on purpose, add that folder as a media folder or name it in `SYMLINK_ALLOWED_ROOTS`
   (see [Configuration](configuration.md)).
 - **Not really media:** a file with a video or audio extension that is actually a playlist
   or script is left out.
@@ -245,7 +250,7 @@ A folder holding several full-length films isn't collapsed. They stay films.
 ## Missing files
 
 When a file disappears, its title is **kept but hidden from everyone**. Its progress,
-ratings, bookmarks and list entries stay. This covers a drive that didn't mount, a share
+ratings, bookmarks and library entries stay. This covers a drive that didn't mount, a share
 that dropped, or a folder mid-reorganisation. If the file comes back, the title reappears on
 the next scan with everything intact.
 
@@ -264,11 +269,11 @@ choose:
 When space runs short, you can remove files and keep the history: say you've watched five
 seasons of a show and only want to keep the sixth on disk. Offloaded titles are:
 
-- **Hidden** from shelves, search, Continue Watching and the reading apps, like missing ones.
+- **Hidden** from Home, search, Continue Watching and the reading apps, like missing ones.
 - **Shown on their title page**, greyed, with everyone's progress, ratings and watched
   marks. Their artwork keeps its colour, dimmed, with an **Offloaded** badge. Titles the
-  server never had (a film missing from a collection, a list entry) go grey with a dashed
-  outline and a **Not in library** badge instead, so the two are easy to tell apart.
+  server never had (a film missing from a collection, a library entry) go grey with a dashed
+  outline and a **Not on the server** badge instead, so the two are easy to tell apart.
 - **Not playable.** Opening one says it was offloaded. "Up next" skips them.
 - **Restored by themselves** if the files come back. A re-download under a different
   file name counts too: a new file for the same show, season and episode (or a film with the
@@ -283,13 +288,49 @@ Two ways to offload, both for admins:
    them as still on disk.
 
 **Admin → Health → Offloaded** lists everything kept as history, with **Undo** (it's back on
-the shelves if the files are still there, or missing again if not) and **Remove for good**.
+Home if the files are still there, or missing again if not) and **Remove for good**.
 "Remove all" for missing files never removes offloaded titles.
 
 ## Metadata and artwork
 
-Editors and admins can fix titles from the title page (**Edit Metadata**) or in bulk
-(**Admin → Metadata**).
+Editors and admins fix a title's details from its page: **Edit details** edits the whole
+title or series, and each volume and episode has its own **Edit details** (in its row, or in
+its ⋯ sheet on a phone). **Admin → Metadata** lists every title on the server for work in bulk.
+
+### Editing details
+
+The editor has tabs for the details (title, series and number, release date, status, age
+rating, language, publisher, ISBN), the people, the description, genres and themes, the
+poster, and **Identify**, which searches the providers below. A title with no description
+opens on **Identify**. Nothing is written until **Save**; the editor then stays open and says
+**Saved**. Closing it with unsaved changes asks first. On a phone it fills the screen.
+
+- **Only what you change is saved.** Editing a series, or several titles at once, changes
+  just the fields you touch, on each of them. A field whose value differs between them shows
+  *Mixed* and is left alone unless you type in it, so a series edit never copies one
+  episode's synopsis or air date onto the rest. Renaming a series moves every entry, and the
+  page follows the new name.
+- **Locks.** Every field you save is locked for that title: scans, Auto Match, title cleanup
+  and TMDB collections leave it as you set it, even when the file is replaced or retagged.
+  The lock beside each field shows this. Click it to lock a field without changing it, or
+  to save a change without locking it. A poster you upload, link or pick is locked the same
+  way (Admin → Metadata marks it *Chosen*); **Remove lock** on the Artwork tab lets scans and
+  matches replace it again.
+- **Identify.** **Use all** takes everything the result has, except locked fields. **Use this
+  match** lists each field beside its current value, ticked where yours is empty (or where
+  the title looks unmatched), so you choose what to take. For a show it can also update each
+  episode's title, synopsis and air date.
+- **Poster.** Upload an image (or drop it on the poster), paste a link, or pick one from the
+  search results. You see it before saving, and **Save** writes it.
+- **Changed somewhere else.** If another person, device or a scan changed the title after
+  you opened the editor, **Save** writes nothing and says so. **Reload** brings in their
+  changes and keeps yours, to check and save again.
+- **In bulk.** In **Admin → Metadata**, select titles and choose **Edit Details** to set
+  genres, an age rating, a series, a poster or other details on all of them at once.
+  **Identify** isn't offered there, since one match would be written over unrelated titles;
+  match them one by one, or with **Auto Match**.
+
+### Matching
 
 | Media | Providers, in the order a match prefers them | Key |
 | --- | --- | --- |
@@ -300,7 +341,7 @@ Editors and admins can fix titles from the title page (**Edit Metadata**) or in 
 | Books | Google Books, Open Library | None; Google's is optional |
 | Audiobooks | Audible (details from Audnexus) | None |
 
-A search in **Edit Metadata** asks every source that's switched on and shows their results
+A search in the editor's **Identify** tab asks every source that's switched on and shows their results
 together; **Auto Match** uses the first source with a result. Every source can be switched
 off in **Admin → Metadata → Sources**. Without a TMDB key, shows and anime are still
 matched (TVmaze has every episode's title, date, summary and still). Audiobooks are matched
@@ -308,8 +349,13 @@ like books: what the file's tags already say is kept, and narrators, series and 
 blurb, publisher, genres and cover are filled in. Audible's catalog is not an official API,
 so it could change without notice.
 
+**Admin → Metadata** opens on **Edit and match titles**: every title, a hundred at a time
+(**Load more** for the rest), with what each is missing, *Chosen* on a poster picked by
+hand, and how many of its fields are locked. **Sources** and **Home videos** are its other
+tabs.
+
 - **Auto Match** on a row matches that title and shows the result inline. You can click
-  down a list without a pop-up in the way.
+  down a list without a pop-up in the way. Locked fields and chosen posters are kept.
 - **Batch match** works through the selected titles in the browser, one at a time, with a
   running summary.
 - **Clean titles** tidies titles that still look like file names: dots, release tags,
@@ -319,19 +365,19 @@ so it could change without notice.
 - **Ignore missing info** stops the selected titles' missing poster and details being
   flagged, here and in Health: for home videos and anything else with nothing to find
   online. The **Ignored** filter lists them, to flag them again. **Home videos** switches it
-  on for a whole library, including titles added later.
+  on for a whole media folder, including titles added later.
 - **Books** are looked up by ISBN when the book has one, otherwise by title and author. A
   match fills in what's missing (blurb, language, cover) and keeps what the book's file
   already says; results that share too little with the title are not applied. The publisher
   and ISBN are only taken from a match made by the book's own ISBN, since a title match
-  could be any edition. **Edit Metadata** has fields for the ISBN, the language and the
-  book's number in its series. Its search shows each Open Library result as one edition (in
+  could be any edition. The editor has fields for the ISBN, the language and the book's
+  number in its series. Its search shows each Open Library result as one edition (in
   the book's language, or yours) with that edition's ISBN, publisher and cover, and loads
   the description for the top results. Google Books works without a key, but its keyless
   allowance is shared with everyone and often runs out during the day; the search then says
-  so, and a free key of your own in **Admin → Metadata → Google Books key** fixes it.
+  so, and a free key of your own in **Admin → Metadata → Sources → Google Books key** fixes it.
   Open Library needs nothing.
-- **Cover upload:** any image, for one title or a whole series.
+- **Poster upload:** any image up to 15 MB, for one title, a whole series or a selection.
 - **Cast, crew, studios, tagline and TMDB facts** for movies and shows are fetched the first
   time a title page opens (with a key), and cached for 30 days.
 - **Series settings** (title page, editors): display name, reading direction and age rating
@@ -340,11 +386,11 @@ so it could change without notice.
 Without a TMDB key, video still gets titles from file names and covers from folders or
 frames. Metadata searches that need the key fail with P400.
 
-## Library Health
+## Health checks
 
 **Admin → Health** checks the catalog and lists what needs attention:
 
-- unreachable libraries (folder missing or unreadable)
+- unreachable media folders (missing or unreadable)
 - missing files (see above)
 - likely duplicates (the same title, the same size, twice)
 - clashing volume numbers in a series (two files claiming the same volume or episode)

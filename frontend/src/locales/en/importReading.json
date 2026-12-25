@@ -1,0 +1,67 @@
+{
+  "bookorbit": {
+    "name": "BookOrbit",
+    "desc": "Highlights and notes, reading status and progress, ratings, past reads and collections",
+    "intro": "In BookOrbit, download any of these files, then choose them all here at once:",
+    "steps": {
+      "1": "Highlights: Annotations → Export → JSON. A book's Highlights tab exports just that book. CSV and Markdown work too, but Markdown has no positions, so its highlights are placed by their text alone.",
+      "2": "Status, progress and ratings: open a library in table view, then Export Metadata. Choose all matching books, CSV or JSON, the canonical columns, and tick Include personal data.",
+      "3": "Past reads with their dates: Reading history → Export → CSV or JSON, for all time.",
+      "4": "Collections: open a collection in table view and use Export Metadata the same way. Each of these files becomes one of your libraries."
+    },
+    "hint": "Highlights are added to EPUB books.",
+    "warnings": {
+      "highlightLimit": "{file} holds exactly 5,000 highlights, the most BookOrbit puts in one export, so some may be missing. Export the books with the most highlights from their Highlights tab as well."
+    }
+  },
+  "koreader": {
+    "name": "KOReader",
+    "desc": "Finished books, reading time, progress, ratings, highlights, notes and bookmarks",
+    "intro": "Copy these files off your e-reader, then choose them here all at once:",
+    "steps": {
+      "1": "Reading statistics: statistics.sqlite3 in KOReader's settings folder (koreader/settings, or .adds/koreader/settings on a Kobo). It has your finished books, reading time and when you last read each one.",
+      "2": "Highlights, notes, bookmarks, status and ratings: KOReader keeps them in a .sdr folder next to each book. Zip the folder that holds your books and choose the ZIP; only the .sdr folders are read. A single metadata.epub.lua file works too.",
+      "3": "If KOReader keeps book metadata in its own folder instead, zip koreader/docsettings or koreader/hashdocsettings."
+    },
+    "hint": "Books are matched by KOReader's file fingerprint first, then by title and author. Highlights are added to EPUB books. Each file can be up to 128 MB.",
+    "fileKinds": {
+      "statistics": "Reading statistics",
+      "sidecars": "Book settings",
+      "device": "Statistics and book settings"
+    }
+  },
+  "readwise": {
+    "name": "Readwise",
+    "desc": "Highlights and notes from Kindle, Apple Books, Kobo and more",
+    "intro": "On readwise.io, export your highlights as a CSV file, then choose it here:",
+    "steps": {
+      "1": "Open readwise.io/export and choose CSV.",
+      "2": "Choose the downloaded file here. Highlights you already have aren't added again."
+    },
+    "hint": "Highlights are added to EPUB books that contain their text. The rest are listed."
+  },
+  "kindle": {
+    "name": "Kindle",
+    "desc": "Highlights, notes and bookmarks",
+    "intro": "Connect your Kindle to a computer with a USB cable, then choose its clippings file here:",
+    "steps": {
+      "1": "Open the Kindle drive, then the documents folder on it.",
+      "2": "Choose My Clippings.txt. Files from more than one Kindle can go in together."
+    },
+    "hint": "Highlights are added to EPUB books when their text is found in them, and bookmarks to PDFs by their page. The file holds no reading progress.",
+    "warnings": {
+      "clippingLimit": "{file} has highlights the publisher doesn't allow to be copied out of the book. Those are left out."
+    }
+  },
+  "kobo": {
+    "name": "Kobo",
+    "desc": "Highlights and notes, reading status and progress, finished dates, ratings and collections",
+    "intro": "Connect your Kobo eReader to a computer with a USB cable, then choose its database here:",
+    "steps": {
+      "1": "Let the computer show hidden files: the folder you need starts with a dot.",
+      "2": "Open the KOBOeReader drive, then the .kobo folder on it.",
+      "3": "Choose KoboReader.sqlite. Plinthio only reads it; nothing on the eReader changes."
+    },
+    "hint": "Highlights are added to EPUB books when their text is found in them. Bookmarks stay on the eReader."
+  }
+}

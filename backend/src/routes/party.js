@@ -12,10 +12,12 @@ import {
 } from '../services/party.js';
 import { getSetting, setSetting } from '../services/settings.js';
 import { ITEM_ID_RE } from '../utils/ids.js';
+import { VIDEO_MEDIA_TYPES } from '../config/mediaTypes.js';
+import { sessionIsLive } from '../services/sessions.js';
 
 // Watch parties (see services/party.js). Off unless an admin turns them on.
 const PARTY_SETTING_KEY = 'party_mode_enabled';
-const PARTY_TYPES = new Set(['movie', 'show', 'anime']);
+const PARTY_TYPES = new Set(VIDEO_MEDIA_TYPES);
 const CLIENT_ID_RE = /^[A-Za-z0-9_-]{8,64}$/;
 const KEEPALIVE_MS = 20000;
 
@@ -66,6 +68,8 @@ async function currentUser(db, userId) {
 function connectionCheck(req) {
   const keyId = req.isApiKey ? req.apiKeyId : null;
   const tokenVersion = req.isApiKey ? null : (req.user.token_version || 0);
+  const sid = req.isApiKey ? null : req.sessionId;
+  const legacySid = req.isApiKey ? null : req.legacySessionId;
   const userId = req.user.id;
   return async (party) => {
     const db = await getDb();
@@ -75,6 +79,10 @@ function connectionCheck(req) {
     if (keyId) {
       if (!await db.get('SELECT 1 FROM api_keys WHERE id = ? AND user_id = ?', [keyId, userId])) return false;
     } else if ((user.token_version || 0) !== tokenVersion) {
+      return false;
+    } else if (sid && !await sessionIsLive(sid, userId)) {
+      return false;
+    } else if (legacySid && !await sessionIsLive(legacySid, userId, { legacy: true })) {
       return false;
     }
     if (await outsideAccessProblem(req, user, { session: !keyId })) return false;

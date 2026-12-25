@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import sqlite3 from 'sqlite3';
 import { open } from 'sqlite';
 import { config } from './env.js';
@@ -105,7 +107,31 @@ async function initSchema(db) {
     'totp_secret TEXT', 'totp_pending TEXT', 'totp_enabled_at DATETIME', 'totp_last_step INTEGER',
     'totp_recovery TEXT', 'remote_access INTEGER DEFAULT 1', 'last_login_network TEXT', 'totp_pending_at TEXT'
   ]);
-  await addColumns(db, 'login_history', ['network TEXT']);
+  // reason: why a failed attempt failed (P107 wrong password, P103 expired, P110 home-only
+  // account, P112 no two-factor away from home, P111 wrong code, unknown_user). Away from home
+  // every one of these is answered as a wrong password, so this is where the truth is kept.
+  await addColumns(db, 'login_history', ['network TEXT', 'reason TEXT']);
+
+  // One row per signed-in device (services/sessions.js); its session and media tokens carry
+  // the id as `sid`. via: password | two-factor | code | setup, NULL for a sign-in from before
+  // devices were listed. Revoked rows are kept a day, then pruned with idle ones.
+  await db.exec(`
+    CREATE TABLE IF NOT EXISTS user_sessions (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL,
+      name TEXT,
+      user_agent TEXT,
+      client TEXT,
+      ip TEXT,
+      network TEXT,
+      via TEXT,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      last_seen_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      revoked_at DATETIME,
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+    CREATE INDEX IF NOT EXISTS idx_user_sessions_user ON user_sessions(user_id);
+  `);
 
   // One open→close viewing span per row. No item FK (see user_progress), but cascades off the
   // user. Title and media_type are snapshotted at open time.
@@ -283,6 +309,10 @@ async function initSchema(db) {
   // audio_parts: an audiobook in parts, played from a joined copy (services/joinedAudio.js):
   // { file, parts, signature }. NULL for a single file.
   await addColumns(db, 'items', ['audio_parts TEXT']);
+
+  // AniList and MyAnimeList ids, kept when an AniList result is picked or matched, so an
+  // anime or manga list imported later finds the title exactly instead of by name.
+  await addColumns(db, 'items', ['anilist_id TEXT', 'mal_id TEXT']);
 
   // KOReader file and file-name hashes, filled lazily by routes/kosync.js, plus its raw last
   // position (an EPUB XPointer only KOReader understands).
@@ -813,6 +843,36 @@ async function initSchema(db) {
   // Calibre afterwards is picked up by the next scan.
   await addColumns(db, 'items', ['chapters_override TEXT', 'custom_fields TEXT', 'opf_mtime REAL']);
 
+  // locked_fields: fields a person set by hand, which scans and matches leave alone
+  // (services/metadataLocks.js). metadata_updated_at: when the title's details or artwork last
+  // changed. updated_at also moves for chapter edits, conversions and rescans, so editors
+  // check this one to see whether someone else saved in the meantime.
+  await addColumns(db, 'items', ['locked_fields TEXT', 'metadata_updated_at TEXT']);
+  // Triggers, so every writer (scans, matches, renames, the editor) moves the stamp without
+  // each one having to remember. A cover rewritten under the same file name changes no
+  // column here, so cover writers also set it themselves.
+  await db.exec(`
+    CREATE TRIGGER IF NOT EXISTS items_metadata_changed
+    AFTER UPDATE OF title, author, artists, series, volume, description, release_date, genres, themes,
+      publisher, status, age_rating, language, isbn, cover_path, cover_source, locked_fields ON items
+    WHEN OLD.title IS NOT NEW.title OR OLD.author IS NOT NEW.author OR OLD.artists IS NOT NEW.artists
+      OR OLD.series IS NOT NEW.series OR OLD.volume IS NOT NEW.volume OR OLD.description IS NOT NEW.description
+      OR OLD.release_date IS NOT NEW.release_date OR OLD.genres IS NOT NEW.genres OR OLD.themes IS NOT NEW.themes
+      OR OLD.publisher IS NOT NEW.publisher OR OLD.status IS NOT NEW.status OR OLD.age_rating IS NOT NEW.age_rating
+      OR OLD.language IS NOT NEW.language OR OLD.isbn IS NOT NEW.isbn OR OLD.cover_path IS NOT NEW.cover_path
+      OR OLD.cover_source IS NOT NEW.cover_source OR OLD.locked_fields IS NOT NEW.locked_fields
+    BEGIN
+      UPDATE items SET metadata_updated_at = strftime('%Y-%m-%d %H:%M:%f', 'now') WHERE id = NEW.id;
+    END;
+    CREATE TRIGGER IF NOT EXISTS items_metadata_created
+    AFTER INSERT ON items WHEN NEW.metadata_updated_at IS NULL
+    BEGIN
+      UPDATE items SET metadata_updated_at = strftime('%Y-%m-%d %H:%M:%f', COALESCE(NEW.updated_at, 'now')) WHERE id = NEW.id;
+    END;
+  `);
+  await db.run(`UPDATE items SET metadata_updated_at = strftime('%Y-%m-%d %H:%M:%f', COALESCE(updated_at, created_at, 'now'))
+    WHERE metadata_updated_at IS NULL`);
+
   // Up Next: each person's queue of audiobooks (and podcast episodes) to play after this one.
   await db.exec(`
     CREATE TABLE IF NOT EXISTS listen_queue (
@@ -904,6 +964,35 @@ async function initSchema(db) {
       FOREIGN KEY (token) REFERENCES kobo_devices(token) ON DELETE CASCADE
     );
   `);
+
+  // Imports from other apps (services/import). import_runs holds a preview until it's
+  // confirmed (or a day passes); import_records is what each import brought in, so running
+  // it again adds nothing and something deleted afterwards isn't brought back.
+  await db.exec(`
+    CREATE TABLE IF NOT EXISTS import_runs (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL,
+      source TEXT NOT NULL,
+      plan TEXT NOT NULL,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+    CREATE INDEX IF NOT EXISTS idx_import_runs_user ON import_runs(user_id);
+    CREATE TABLE IF NOT EXISTS import_records (
+      user_id TEXT NOT NULL,
+      source TEXT NOT NULL,
+      record_key TEXT NOT NULL,
+      item_id TEXT,
+      imported_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      PRIMARY KEY (user_id, source, record_key),
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+  `);
+  // Previews nobody confirmed hold the files' highlights and notes: gone after a day.
+  await db.run("DELETE FROM import_runs WHERE created_at < datetime('now', '-24 hours')");
+  // Uploads and database copies an import was reading when the server stopped. They can be
+  // another app's database, with its accounts' passwords and tokens.
+  fs.rmSync(path.join(config.cacheDir, 'import'), { recursive: true, force: true });
 
   const { backfillPlayHistory } = await import('../services/playHistory.js');
   await backfillPlayHistory(db);

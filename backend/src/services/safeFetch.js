@@ -183,9 +183,10 @@ function requestOnce(url, { allowPrivate, headers, timeoutMs, signal, method = '
 /**
  * Resolves `{ res, url }` at the final response's headers; `url` is after redirects. Body unread;
  * non-2xx statuses are returned, not thrown. A request with a `body` is never re-sent to a
- * redirect's target.
+ * redirect's target. With followRedirects false a redirect is returned like any answer, for a
+ * caller with its own rules about where it may lead.
  */
-export async function openUpstream(rawUrl, { allowPrivateHosts = [], headers = {}, timeoutMs = 15000, maxRedirects = 5, signal, method = 'GET', body = null } = {}) {
+export async function openUpstream(rawUrl, { allowPrivateHosts = [], headers = {}, timeoutMs = 15000, maxRedirects = 5, followRedirects = true, signal, method = 'GET', body = null } = {}) {
   const allowed = new Set([...allowPrivateHosts].filter(Boolean).map((h) => h.toLowerCase()));
   let url = parseHttpUrl(rawUrl);
   const requestHeaders = { accept: '*/*', ...headers };
@@ -198,7 +199,7 @@ export async function openUpstream(rawUrl, { allowPrivateHosts = [], headers = {
       method,
       body
     });
-    if (REDIRECTS.has(res.statusCode) && res.headers.location) {
+    if (followRedirects && REDIRECTS.has(res.statusCode) && res.headers.location) {
       res.resume();
       if (body !== null) throw new UpstreamError('The server answered with a redirect');
       if (hop >= maxRedirects) throw new UpstreamError('Too many redirects');

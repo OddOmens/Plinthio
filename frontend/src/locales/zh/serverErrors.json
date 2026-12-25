@@ -93,8 +93,8 @@
     "P107": {
       "title": "用户名或密码错误",
       "message": "用户名或密码无效",
-      "meaning": "登录信息与任何帐户都不匹配。",
-      "fix": "检查用户名和密码。管理员可以在“管理 → 用户”中重置密码。"
+      "meaning": "登录信息与任何帐户都不匹配。离家时，所有被拒绝的登录都会得到此代码，这样猜测永远无法确认密码：仅限在家的帐户、已过期的帐户，或在要求两步验证时未设置的帐户也是如此。",
+      "fix": "检查用户名和密码。管理员可在“管理 → 活动”中看到真实原因，帐户本人可在“设置 → 登录与历史”中看到。管理员可以在“管理 → 用户”中重置密码。"
     },
     "P108": {
       "title": "登录尝试次数过多",
@@ -145,19 +145,19 @@
       "fix": "在“设置 → 同步与历史 → Kobo”中重新添加该设备，然后把它的新地址复制到 Kobo 的 `api_endpoint` 设置中。"
     },
     "P200": {
-      "title": "未找到媒体库文件夹",
-      "message": "未找到媒体库文件夹",
-      "meaning": "媒体库指向的文件夹在服务器（或容器）中不存在。",
-      "fix": "在Docker中，你的媒体挂载在/media，因此媒体库路径类似/media/Movies。检查docker/.env中的MEDIA_DIR是否指向正确的宿主机文件夹。"
+      "title": "未找到媒体文件夹",
+      "message": "未找到媒体文件夹",
+      "meaning": "媒体文件夹的路径在服务器（或容器）中不存在。",
+      "fix": "在Docker中，你的媒体挂载在/media，因此媒体文件夹路径类似/media/Movies。检查docker/.env中的MEDIA_DIR是否指向正确的宿主机文件夹。"
     },
     "P201": {
-      "title": "媒体库文件夹无法读取（I/O错误）",
+      "title": "媒体文件夹无法读取（I/O错误）",
       "message": "无法读取媒体文件夹（I/O错误）",
       "meaning": "读取文件夹时出现EIO错误。几乎总是因为背后的硬盘断开连接或被重新挂载，留下了失效的挂载点。重新挂载的USB硬盘可能会出现在新路径下，例如/media/you/Drive1。",
       "fix": "检查硬盘是否已连接并挂载（`mount | grep media`）。将MEDIA_DIR指向它当前的挂载路径，然后重新创建容器。在/etc/fstab中按UUID挂载硬盘可以让路径保持不变。"
     },
     "P202": {
-      "title": "媒体库文件夹权限被拒绝",
+      "title": "媒体文件夹权限被拒绝",
       "message": "服务器没有读取该文件夹的权限",
       "meaning": "文件夹存在，但Plinthio进程无法读取（EACCES）。",
       "fix": "给容器用户授予媒体文件夹的读取权限，例如在宿主机文件夹上执行`chmod -R o+rX`，或设置匹配的PUID/PGID。"
@@ -165,7 +165,7 @@
     "P203": {
       "title": "不是文件夹",
       "message": "该路径不是文件夹",
-      "meaning": "媒体库路径指向的是文件而不是目录。",
+      "meaning": "媒体文件夹路径指向的是文件而不是目录。",
       "fix": "选择存放你媒体的文件夹。"
     },
     "P204": {
@@ -182,21 +182,21 @@
     },
     "P206": {
       "title": "已关注该播客",
-      "message": "此媒体库已关注该播客",
-      "meaning": "该订阅源地址已在此播客媒体库中。",
-      "fix": "请直接在媒体库中打开该播客。如需重新开始，请先取消关注。"
+      "message": "此媒体文件夹已关注该播客",
+      "meaning": "该订阅源地址已在此播客文件夹中。",
+      "fix": "请直接打开你已关注的该播客。如需重新开始，请先取消关注。"
     },
     "P300": {
       "title": "未找到媒体",
       "message": "未找到媒体",
       "meaning": "不存在该ID的项目，或管理员或家长控制已对此帐户隐藏了它。",
-      "fix": "刷新媒体库。重新扫描可能已替换了该项目。"
+      "fix": "刷新页面。重新扫描可能已替换了该项目。"
     },
     "P301": {
       "title": "媒体文件丢失",
       "message": "磁盘上找不到该媒体文件",
-      "meaning": "该项目在媒体库中，但文件已不在了。它被移动、重命名或删除，或者硬盘没有挂载。",
-      "fix": "检查硬盘是否已挂载，然后重新扫描媒体库。"
+      "meaning": "该项目在服务器上，但文件已不在了。它被移动、重命名或删除，或者硬盘没有挂载。",
+      "fix": "检查硬盘是否已挂载，然后重新扫描媒体文件夹。"
     },
     "P302": {
       "title": "媒体文件无法读取",
@@ -310,7 +310,7 @@
       "title": "提供方频率限制",
       "message": "元数据提供方正在限制此服务器的请求频率。请稍等片刻再试。",
       "meaning": "由于请求过多，提供方正在拒绝请求。",
-      "fix": "等一分钟。批量匹配大型媒体库可能会触发此限制。"
+      "fix": "等一分钟。批量匹配大量作品可能会触发此限制。"
     },
     "P403": {
       "title": "无法连接提供方",
@@ -336,22 +336,28 @@
       "meaning": "Plinthio 无法更新你的 Hardcover 帐户：令牌被拒绝（有效期为一年），或 Hardcover 没有响应。",
       "fix": "在 hardcover.app → Settings → API 中复制新的 API 令牌，并保存到“设置 → 同步与历史 → Hardcover”中。"
     },
+    "P407": {
+      "title": "已在别处更改",
+      "message": "在你打开此标题后，其他人更改了它。没有保存任何内容。",
+      "meaning": "在编辑器加载此标题的详细信息后，另一个人、设备或应用保存了这些详细信息，保存会覆盖他们的更改。",
+      "fix": "重新加载此标题以查看当前详细信息，然后再次进行更改。"
+    },
     "P500": {
-      "title": "未找到清单",
-      "message": "未找到清单",
-      "meaning": "该清单或文件夹不存在，或属于其他人。",
-      "fix": "刷新清单页面。"
+      "title": "找不到媒体库",
+      "message": "该媒体库已不存在",
+      "meaning": "该媒体库不存在，或属于其他人。",
+      "fix": "刷新“媒体库”页面。"
     },
     "P501": {
-      "title": "作品类型与清单不符",
-      "message": "此类作品不能加入这个清单",
-      "meaning": "每个清单只容纳一个类别：电影、剧集、动画、阅读或收听。",
-      "fix": "将它添加到对应类别的清单中。"
+      "title": "作品类型与此媒体库不符",
+      "message": "这种类型的作品不能放进此媒体库",
+      "meaning": "在电影、剧集、动画、阅读或收听下创建的媒体库只能放该类型的作品。",
+      "fix": "把它添加到对应类别的媒体库，或添加到混合媒体库。"
     },
     "P502": {
-      "title": "已在清单中",
-      "message": "该作品已在此清单中",
-      "meaning": "该作品之前已添加到此清单。",
+      "title": "已在此媒体库中",
+      "message": "该作品已在此媒体库中",
+      "meaning": "这部作品之前已添加到此媒体库。",
       "fix": "无需操作。"
     },
     "P503": {
@@ -361,10 +367,10 @@
       "fix": "可在请求页面查看其状态。"
     },
     "P504": {
-      "title": "已在媒体库中",
-      "message": "该作品已添加到媒体库",
+      "title": "已在服务器上",
+      "message": "该作品已添加到服务器",
       "meaning": "对该作品的请求已被接受并标记为已添加。",
-      "fix": "在媒体库中搜索它。"
+      "fix": "搜索即可找到它。"
     },
     "P505": {
       "title": "请求已无法撤回",
@@ -385,8 +391,8 @@
       "fix": "请在“管理 → 功能 → 请求”中检查地址和 API 密钥。该地址必须是 Plinthio 服务器自身能访问的：在 Docker 中，`localhost` 指的是 Plinthio 容器，而不是运行它的机器。"
     },
     "P508": {
-      "title": "智能清单规则无效",
-      "message": "智能清单的规则无效",
+      "title": "智能媒体库规则无效",
+      "message": "智能媒体库的规则无效",
       "meaning": "某条规则使用了 Plinthio 不认识的字段或比较方式，或者值缺失、超出范围。消息中会指出是哪条规则。",
       "fix": "修正消息中指出的规则。如果是网页应用发送的，请刷新页面，以防缓存了旧版本。"
     },
@@ -401,6 +407,66 @@
       "message": "其中一部作品已关联到另一个版本",
       "meaning": "一本电子书只能有一本配套的有声书，一本有声书也只能有一本电子书。",
       "fix": "先在作品页面上取消当前配套版本的关联，再关联新的版本。"
+    },
+    "P511": {
+      "title": "无法识别导出文件",
+      "message": "这个文件不是 Plinthio 能从这个应用导入的导出文件",
+      "meaning": "在 设置 → 同步与历史 → 从其他应用导入 中上传的文件，不是 Plinthio 能为所选应用读取的导出文件，或下载后被改动过。响应中会写明是哪个文件。",
+      "fix": "上传其他应用下载的原始文件，不要修改。卡片上列出了每个应用提供哪些文件以及如何下载。"
+    },
+    "P512": {
+      "title": "导入内容过大",
+      "message": "这些文件太大，无法一次导入",
+      "meaning": "一次导入最多 6 个文件，每个文件不超过卡片上为该应用标明的大小（大多数导出为 16 MB，数据库文件更大），合计最多 200,000 行。从服务器导入也在同样的行数处停止。",
+      "fix": "分批导入：在其他应用中每次导出一个书库、书单或年份，再逐个导入。"
+    },
+    "P513": {
+      "title": "导入预览已过期",
+      "message": "这个导入预览已过期。请重新选择文件。",
+      "meaning": "预览保留一天，只能确认一次。它已被导入、已取消、已被更新的预览取代，或已超过一天。",
+      "fix": "重新选择文件以生成新的预览，然后确认。"
+    },
+    "P514": {
+      "title": "无法连接其他服务器",
+      "message": "无法连接到该服务器",
+      "meaning": "从其他服务器导入需要 Plinthio 自己连接到它。该地址没有响应，或响应太慢。",
+      "fix": "检查地址，包括 http 或 https 以及端口。该地址必须是 Plinthio 服务器自身能访问的：在 Docker 中，`localhost` 指的是 Plinthio 容器，而不是运行它的机器。"
+    },
+    "P515": {
+      "title": "其他服务器拒绝了登录",
+      "message": "该服务器不接受这个密钥或登录",
+      "meaning": "服务器有响应，但拒绝了输入的 API 密钥、令牌或用户名和密码。",
+      "fix": "在另一台服务器上创建新的 API 密钥，或检查用户名和密码，然后重试。它们只用于这一次导入，不会保存。"
+    },
+    "P516": {
+      "title": "不是预期的服务器",
+      "message": "该地址不是所选类型的服务器，或者它的响应 Plinthio 无法理解",
+      "meaning": "该地址有东西在响应，但不是导入所选应用的响应方式：可能是别的应用、Plinthio 无法读取的版本、挡在服务器前面的页面，或大到无法读取的响应。",
+      "fix": "确认该地址在浏览器中能打开那个应用，并在卡片上选择对应的应用。如果服务器在反向代理后面，请使用直接到达该应用的地址。"
+    },
+    "P517": {
+      "title": "此地址不允许用于导入",
+      "message": "此服务器不允许从该地址导入",
+      "meaning": "本地网络中的地址以及运行 Plinthio 的机器仅限管理员使用，除非管理员已在 管理 → 功能 → 所有人都可导入的服务器 中列出该服务器。有些地址永远不会使用。",
+      "fix": "请管理员把该服务器加入“所有人都可导入的服务器”，或替你执行导入。"
+    },
+    "P518": {
+      "title": "压缩包太大，无法解压",
+      "message": "该压缩包内容太多，无法导入",
+      "meaning": "ZIP 或压缩文件包含的文件数量或解压后的数据量超过了导入的读取上限，或者它设有密码保护。",
+      "fix": "请上传其他应用生成的原始导出文件。如果它确实这么大，请导出更小的部分（例如一年或一个列表），分别导入。"
+    },
+    "P519": {
+      "title": "找不到账户",
+      "message": "找不到该名称的账户或公开列表",
+      "meaning": "另一个服务没有这个用户名的账户，或者其列表是私密的，因此 Plinthio 没有可读取的内容。",
+      "fix": "检查用户名的拼写。如果列表是私密的，请在导入期间于另一个服务上将其设为公开，或下载其导出文件并改为上传该文件。"
+    },
+    "P520": {
+      "title": "其他服务繁忙",
+      "message": "另一个服务正在限制请求。请几分钟后再试。",
+      "meaning": "另一个应用或服务回应说请求过多，或暂时不可用。",
+      "fix": "等几分钟后重新导入。中断的那次尝试没有保存任何内容。"
     },
     "P600": {
       "title": "一起看已关闭",
@@ -558,23 +624,20 @@
     "keyNameIsRequired": "需要填写密钥名称",
     "apiKeyGeneratedSuccessfully": "API密钥已生成",
     "apiKeyRevoked": "API密钥已吊销",
-    "libraryNotFound": "未找到媒体库",
-    "libraryCreatedAndScanningStarted": "媒体库已创建，并已开始扫描",
-    "libraryDeletedSuccessfully": "媒体库已删除",
+    "libraryNotFound": "未找到媒体文件夹",
+    "libraryCreatedAndScanningStarted": "媒体文件夹已添加，并已开始扫描",
+    "libraryDeletedSuccessfully": "媒体文件夹已删除",
     "markedAllVolumesAsRead": "已将所有卷标记为已读",
     "markedAllVolumesAsUnread": "已将所有卷标记为未读",
-    "itemHiddenFromShelf": "已从书架隐藏",
-    "itemRestoredToShelf": "已恢复到书架",
+    "itemHiddenFromShelf": "已隐藏",
+    "itemRestoredToShelf": "已恢复显示",
     "seriesSettingsSaved": "系列设置已保存",
-    "folderNameIsRequired": "需要填写文件夹名称",
-    "folderCreated": "文件夹已创建",
-    "folderOrListNotFound": "未找到文件夹或清单",
-    "folderDeleted": "文件夹已删除",
-    "itemAddedToFolder": "已添加到文件夹",
+    "libraryNeedsAName": "媒体库需要一个名称",
+    "libraryCreated": "已创建媒体库",
+    "libraryDeleted": "已删除媒体库",
+    "addedToLibrary": "已添加到媒体库",
+    "removedFromLibrary": "已从媒体库移除",
     "readingOrderSaved": "阅读顺序已保存",
-    "itemRemovedFromFolder": "已从文件夹移除",
-    "addedToList": "已添加到清单",
-    "removedFromList": "已从清单移除",
     "noValidItemIds": "没有有效的项目ID",
     "progressSaved": "进度已保存",
     "unknownHardwareAccelerationPreference": "未知的硬件加速偏好",
@@ -584,7 +647,7 @@
     "copiesKeptMustBeBetween1": "保留的副本数必须在1到365之间",
     "scanIntervalMustBeBetween5": "扫描间隔必须在5分钟到7天之间",
     "noBackupDestinationIsSet": "未设置备份位置",
-    "shelfViewsUpdated": "书架视图已更新",
+    "shelfViewsUpdated": "浏览方式已更新",
     "transcodingSettingsSaved": "转码设置已保存",
     "backupScheduleUpdated": "备份计划已更新",
     "automaticScanningUpdated": "自动扫描已更新",
@@ -630,7 +693,12 @@
     "youCanHaveUpTo": "最多可以收藏500个频道",
     "theNumberInTheSeriesMust": "系列中的序号必须是正数",
     "thatIsbnIsNotValid": "该 ISBN 无效。请检查数字（10 位或 13 位）。",
-    "languageMustBeALanguageCode": "语言必须是语言代码，例如“en”或“pt-BR”。"
+    "languageMustBeALanguageCode": "语言必须是语言代码，例如“en”或“pt-BR”。",
+    "enterTheAddressOfYourOtherServer": "输入另一台服务器的地址，以 http:// 或 https:// 开头",
+    "enterAnApiKeyOrAUsername": "输入 API 密钥，或用户名和密码",
+    "enterTheUsername": "输入用户名",
+    "listUpTo50ServerNames": "最多列出 50 个服务器名称或地址，每行一个",
+    "wrongUsernameOrPasswordAway": "用户名或密码错误。离家时，帐户也可能需要两步验证，或仅限家庭网络使用；请询问服务器管理员。"
   },
   "patterns": {
     "noMetadataSource": "暂无{type}的元数据来源",

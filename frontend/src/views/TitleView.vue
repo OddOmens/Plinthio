@@ -1,20 +1,10 @@
 <template>
-  <div class="min-h-screen lg:h-screen bg-background text-foreground selection:bg-primary selection:text-primary-foreground relative" :class="isSidebarLayout ? 'flex flex-col md:flex-row lg:overflow-hidden' : 'flex flex-col lg:overflow-hidden'">
-    <Sidebar
-      v-if="isSidebarLayout"
-      :activeType="navType"
-      @filter-type="handleNavFilter"
-      @update:searchQuery="handleNavSearch"
-    />
-    <Navbar
-      v-else
-      :activeType="navType"
-      @filter-type="handleNavFilter"
-      @update:searchQuery="handleNavSearch"
-    />
-
-    <div class="flex-1 flex flex-col min-h-0 min-w-0 overflow-hidden">
-    <!-- Breadcrumbs and back bar -->
+  <!-- On wide screens the page fills the window and <main> scrolls on its own. -->
+  <AppShell
+    :active-type="navType"
+    class="lg:h-screen lg:overflow-hidden relative selection:bg-primary selection:text-primary-foreground"
+    content-class="flex-1 flex flex-col min-h-0 min-w-0 overflow-hidden"
+  >
     <nav class="bg-muted/40 border-b border-border/80 flex-shrink-0 z-20">
       <div class="page-width mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between gap-3 text-xs">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -69,7 +59,6 @@
 
     <!-- One scrolling page: hero, then sections. -->
     <main v-else-if="series" class="flex-1 lg:min-h-0 lg:overflow-y-auto">
-      <!-- ─── Banner: the TMDB backdrop, with the title's logo when it has one ─────── -->
       <section v-if="backdropUrl" class="relative h-[34vh] min-h-[200px] max-h-[520px] overflow-hidden bg-black">
         <img
           :src="backdropUrl"
@@ -88,16 +77,16 @@
         </div>
       </section>
 
-      <!-- ─── Hero: artwork, what it is, what to do, and the key facts ─────────────── -->
-      <!-- With a banner the poster rises into it on wide full-width pages, so the hero mustn't clip. -->
-      <section class="relative border-b border-border/60" :class="backdropUrl ? '' : 'overflow-hidden'">
-        <template v-if="!backdropUrl">
+      <!-- Only the blurred cover is clipped, not the hero: with a banner the poster rises into it
+           on wide pages, and the phone's More menu hangs below the hero. -->
+      <section class="relative border-b border-border/60">
+        <div v-if="!backdropUrl" class="absolute inset-0 overflow-hidden pointer-events-none">
           <div
-            class="absolute inset-0 opacity-20 dark:opacity-25 blur-3xl scale-125 pointer-events-none bg-center bg-cover"
+            class="absolute inset-0 opacity-20 dark:opacity-25 blur-3xl scale-125 bg-center bg-cover"
             :style="{ backgroundImage: `url(${primaryCoverUrl})` }"
           />
-          <div class="absolute inset-0 bg-gradient-to-b from-background/30 via-background/70 to-background pointer-events-none" />
-        </template>
+          <div class="absolute inset-0 bg-gradient-to-b from-background/30 via-background/70 to-background" />
+        </div>
 
         <div class="relative page-width mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
           <div class="flex flex-col sm:flex-row gap-6 lg:gap-10 items-center sm:items-start">
@@ -172,9 +161,12 @@
                   <Book v-else-if="!smartCtaState.isFinished" class="w-4 h-4 group-hover:scale-110 transition-transform" />
                   <BookOpen v-else class="w-4 h-4 group-hover:scale-110 transition-transform" />
                   <span class="whitespace-nowrap">{{ smartCtaState.label }}</span>
-                  <!-- On a phone the detail truncates rather than wrapping the button. -->
-                  <span v-if="smartCtaState.subLabel" class="min-w-0 truncate text-xs font-normal opacity-80 tabular-nums">
-                    · {{ smartCtaState.subLabel }}
+                  <!-- Only an entry's own title may clip; numbered labels and the position stay whole. -->
+                  <span v-if="smartCtaState.which || smartCtaState.position" class="min-w-0 flex items-center gap-1 text-xs font-normal opacity-80 tabular-nums">
+                    <span>·</span>
+                    <span v-if="smartCtaState.which" :class="smartCtaState.whichIsTitle ? 'min-w-0 truncate' : 'whitespace-nowrap'">{{ smartCtaState.which }}</span>
+                    <span v-if="smartCtaState.which && smartCtaState.position">·</span>
+                    <span v-if="smartCtaState.position" class="whitespace-nowrap">{{ smartCtaState.position }}</span>
                   </span>
                 </button>
 
@@ -205,7 +197,7 @@
                   </button>
                   <template v-if="showActionMenu">
                     <div class="fixed inset-0 z-40" @click="showActionMenu = false" />
-                    <div role="menu" class="absolute right-0 top-full mt-2 z-50 w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-border bg-card shadow-2xl py-1.5 text-left">
+                    <div ref="actionMenuEl" role="menu" class="scroll-mt-20 scroll-mb-28 absolute right-0 top-full mt-2 z-50 w-max min-w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-border bg-card shadow-2xl py-1.5 text-left">
                       <button
                         v-for="action in phoneMenuActions"
                         :key="action.key"
@@ -215,7 +207,7 @@
                         class="w-full h-11 px-3.5 flex items-center gap-3 text-sm font-medium text-foreground hover:bg-muted/70 disabled:opacity-50 transition"
                       >
                         <component :is="action.icon" class="w-4 h-4 flex-shrink-0" :class="[action.iconClass, action.spin ? 'animate-spin' : '']" />
-                        <span class="truncate">{{ action.label }}</span>
+                        <span class="whitespace-nowrap">{{ action.label }}</span>
                       </button>
                     </div>
                   </template>
@@ -285,7 +277,6 @@
 
       <!-- On a wide full-width page this lines up with the text beside the poster (.title-indent). -->
       <div class="title-indent page-width mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-10">
-        <!-- ─── Seasons & episodes (shows, anime) ───────────────────────────────────── -->
         <section v-if="isEpisodic" class="flex flex-col gap-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <h2 class="section-title">
@@ -362,7 +353,6 @@
               class="group flex gap-3 sm:gap-5 p-3 sm:p-4 hover:bg-muted/30 transition"
               :class="ep.id === series.nextVolume?.id ? 'bg-primary/5' : ''"
             >
-              <!-- Still -->
               <button
                 type="button"
                 @click="openVolumeReader(ep)"
@@ -392,7 +382,6 @@
                 </div>
               </button>
 
-              <!-- Episode info -->
               <div class="flex-1 min-w-0 flex flex-col gap-1.5">
                 <div class="flex items-start justify-between gap-3">
                   <h3 class="text-sm sm:text-base font-semibold text-foreground">
@@ -453,13 +442,22 @@
                     <Star class="w-4 h-4" :class="ep.user_rating ? 'text-amber-400 fill-amber-400' : ''" />
                     <span v-if="ep.user_rating" class="text-xs font-semibold text-foreground">{{ $n(ep.user_rating) }}</span>
                   </button>
+                  <button
+                    v-if="authStore.isEditor"
+                    @click="editEntry(ep)"
+                    class="ep-btn"
+                    :title="$t('title.volume.editFor', { label: entryLabel(ep) })"
+                    :aria-label="$t('title.volume.editFor', { label: entryLabel(ep) })"
+                  >
+                    <Pencil class="w-4 h-4" />
+                  </button>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ─── A movie collection (Shrek, Star Wars…): its films in order ──────────── -->
+        <!-- A movie collection (Shrek, Star Wars…) lists its films in release order. -->
         <section v-else-if="isMovieCollection" class="flex flex-col gap-4">
           <div class="flex items-center justify-between gap-3">
             <h2 class="section-title">
@@ -530,14 +528,13 @@
                 <p v-if="part.releaseDate" class="text-xs text-muted-foreground">{{ part.releaseDate.slice(0, 4) }}</p>
                 <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
                   <MissingFilmAction :part="part" compact />
-                  <AddToListButton :payload="partListPayload(part)" category="movies" compact />
+                  <AddToLibraryButton :payload="partListPayload(part)" compact />
                 </div>
               </div>
             </template>
           </div>
         </section>
 
-        <!-- ─── Volumes / books / films in a collection ─────────────────────────────── -->
         <section v-else-if="!isSingle" class="flex flex-col gap-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <h2 class="section-title">
@@ -550,13 +547,13 @@
               <button
                 type="button"
                 @click="showFilterSheet = true"
-                class="sm:hidden h-9 min-w-0 flex-1 px-3 rounded-lg bg-card hover:bg-muted text-foreground border border-border text-xs font-medium transition flex items-center gap-1.5 active:scale-95"
+                class="sm:hidden h-9 flex-shrink-0 px-3 rounded-lg bg-card hover:bg-muted text-foreground border border-border text-xs font-medium transition flex items-center gap-1.5 active:scale-95"
                 :class="activeFilterTab !== 'all' ? '!border-primary/60 bg-primary/5' : ''"
                 aria-haspopup="dialog"
                 :aria-label="$t('title.filter.label', { label: activeFilterLabel })"
               >
                 <ListFilter class="w-3.5 h-3.5 flex-shrink-0 text-muted-foreground" />
-                <span class="truncate">{{ activeFilterLabel }}</span>
+                <span class="whitespace-nowrap">{{ activeFilterLabel }}</span>
                 <span class="font-mono text-[11px] opacity-75 flex-shrink-0">({{ activeFilterCount }})</span>
                 <ChevronDown class="w-3.5 h-3.5 ml-auto flex-shrink-0 text-muted-foreground" />
               </button>
@@ -622,7 +619,6 @@
           <p class="text-xs text-muted-foreground mt-1">{{ typed('emptyHint') }}</p>
         </div>
 
-        <!-- Grid layout -->
         <div
           v-else-if="viewLayout === 'grid'"
           class="poster-grid gap-4"
@@ -733,7 +729,7 @@
                   >
                     <Book v-if="!vol.is_finished && !hasStarted(vol)" class="w-3.5 h-3.5 flex-shrink-0" />
                     <BookOpen v-else class="w-3.5 h-3.5 flex-shrink-0" />
-                    <span class="truncate">{{ vol.is_finished ? $t('title.volume.again') : (hasStarted(vol) ? $t('common.resume') : vocab.verb) }}</span>
+                    <span class="whitespace-nowrap">{{ vol.is_finished ? $t('title.volume.again') : (hasStarted(vol) ? $t('common.resume') : vocab.verb) }}</span>
                   </button>
                   <button
                     @click="openVolumeSheet(vol)"
@@ -791,13 +787,20 @@
                     <Star class="w-3.5 h-3.5 flex-shrink-0" :class="vol.user_rating ? 'text-amber-400 fill-amber-400' : ''" />
                     <span v-if="vol.user_rating" class="text-foreground">{{ $n(vol.user_rating) }}</span>
                   </button>
+
+                  <button v-if="authStore.isEditor" :aria-label="$t('title.volume.editFor', { label: entryLabel(vol) })"
+                    @click="editEntry(vol)"
+                    class="h-8 min-w-0 rounded-lg border border-border hover:bg-muted text-muted-foreground hover:text-foreground flex items-center justify-center transition active:scale-95"
+                    :title="$t('title.volume.editFor', { label: entryLabel(vol) })"
+                  >
+                    <Pencil class="w-3.5 h-3.5" />
+                  </button>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- List layout -->
         <div v-else class="flex flex-col gap-2.5">
           <div
             v-for="vol in filteredVolumes"
@@ -947,12 +950,20 @@
                 <Star class="w-4 h-4" :class="vol.user_rating ? 'text-amber-400 fill-amber-400' : ''" />
                 <span v-if="vol.user_rating" class="text-foreground">{{ $n(vol.user_rating) }}</span>
               </button>
+
+              <button v-if="authStore.isEditor" :aria-label="$t('title.volume.editFor', { label: entryLabel(vol) })"
+                @click="editEntry(vol)"
+                class="hidden sm:flex w-9 h-9 rounded-xl border border-border hover:bg-muted text-muted-foreground hover:text-foreground items-center justify-center transition active:scale-95"
+                :title="$t('title.volume.editFor', { label: entryLabel(vol) })"
+              >
+                <Pencil class="w-4 h-4" />
+              </button>
             </div>
           </div>
         </div>
         </section>
 
-        <!-- ─── The rest of a movie's collection (Star Wars…), owned or not ────────── -->
+        <!-- The rest of a film's collection, including films this server doesn't have. -->
         <section v-if="moreInEntries.length" class="flex flex-col gap-4">
           <div class="flex items-center justify-between gap-3">
             <h2 class="section-title">{{ $t('title.collection.moreIn', { name: moreInName }) }}</h2>
@@ -989,14 +1000,13 @@
                 <p v-if="entry.year" class="text-xs text-muted-foreground">{{ entry.year }}</p>
                 <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
                   <MissingFilmAction :part="entry.part" compact />
-                  <AddToListButton :payload="partListPayload(entry.part)" category="movies" compact />
+                  <AddToLibraryButton :payload="partListPayload(entry.part)" compact />
                 </div>
               </div>
             </template>
           </div>
         </section>
 
-        <!-- ─── Cast & crew ─────────────────────────────────────────────────────────── -->
         <section v-if="people.length" class="flex flex-col gap-4">
           <h2 class="section-title">
             <Users class="w-5 h-5 text-muted-foreground" />
@@ -1014,7 +1024,7 @@
           </div>
         </section>
 
-        <!-- ─── Extras: trailers, featurettes, behind the scenes (never on the shelf) ─── -->
+        <!-- Extras (trailers, featurettes) only appear here, never on the shelf. -->
         <section v-if="extrasList.length" class="flex flex-col gap-4">
           <h2 class="section-title">
             <Clapperboard class="w-5 h-5 text-muted-foreground" />
@@ -1041,23 +1051,20 @@
           </div>
         </section>
 
-        <!-- ─── The file itself ─────────────────────────────────────────────────────── -->
         <section v-if="mediaFacts.length" class="flex flex-col gap-4">
           <h2 class="section-title">
             <Info class="w-5 h-5 text-muted-foreground" />
             {{ isSingle ? $t('title.sections.mediaInfo') : $t('title.nav.details') }}
           </h2>
           <dl class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-4 rounded-2xl border border-border bg-card/40 p-4 sm:p-5">
-            <div v-for="fact in mediaFacts" :key="fact.label" class="min-w-0">
+            <div v-for="(fact, index) in mediaFacts" :key="`${index}-${fact.label}`" class="min-w-0">
               <dt class="text-xs text-muted-foreground">{{ fact.label }}</dt>
               <dd class="text-sm text-foreground font-medium mt-0.5 break-words">{{ fact.value }}</dd>
             </div>
           </dl>
         </section>
       </div>
-  </main>
-
-    </div>
+    </main>
 
     <!-- Status filter on a phone, as a bottom sheet -->
     <Teleport to="body">
@@ -1096,78 +1103,26 @@
       </Transition>
     </Teleport>
 
-    <!-- One volume's actions on a phone, as a bottom sheet. -->
-    <Teleport to="body">
-      <Transition name="sheet" :duration="260">
-        <div
-          v-if="sheetVolume"
-          class="sheet-backdrop fixed inset-0 z-[60] bg-black/50 flex items-end"
-          @click.self="closeVolumeSheet"
-          @keydown.esc="closeVolumeSheet"
-        >
-          <div
-            ref="sheetEl"
-            role="dialog"
-            aria-modal="true"
-            :aria-label="$t('title.volume.actions', { label: entryLabel(sheetVolume) })"
-            tabindex="-1"
-            class="sheet-panel w-full max-h-[85vh] overflow-y-auto rounded-t-2xl border-t border-border bg-card shadow-2xl px-3 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] focus:outline-none"
-          >
-            <div class="mx-auto mb-2 h-1 w-10 rounded-full bg-muted-foreground/30" aria-hidden="true" />
-            <div class="flex items-center gap-3 px-1 pb-3 border-b border-border/60">
-              <img :src="volumeCoverUrl(sheetVolume)" alt="" class="w-10 h-14 rounded-md object-cover bg-muted flex-shrink-0" />
-              <div class="min-w-0">
-                <p class="text-sm font-semibold text-foreground truncate">{{ sheetVolume.title }}</p>
-                <p class="text-xs text-muted-foreground">
-                  {{ entryLabel(sheetVolume) }} ·
-                  <span v-if="sheetVolume.is_finished" class="text-emerald-500 font-medium">{{ vocab.done }}</span>
-                  <span v-else-if="isSkipped(sheetVolume)" class="text-sky-500 font-medium">{{ $t('title.status.skipped') }}</span>
-                  <span v-else-if="hasStarted(sheetVolume)" class="text-primary font-medium">{{ positionLabel(sheetVolume, true) }}</span>
-                  <span v-else>{{ $t('title.status.notStarted') }}</span>
-                </p>
-              </div>
-            </div>
+    <VolumeActionSheet
+      :volume="sheetVolume"
+      :vocab="vocab"
+      :typed="typed"
+      :is-skipped="isSkipped"
+      :has-started="hasStarted"
+      :position-label="positionLabel"
+      :download-label="downloadLabel"
+      :can-rate="customizationStore.ratings.showPersonal"
+      :can-edit="authStore.isEditor"
+      @close="sheetVolume = null"
+      @open="openVolumeReader"
+      @toggle-read="toggleVolumeReadStatus"
+      @toggle-skip="toggleVolumeSkipped"
+      @bookmarks="openBookmarks"
+      @download="toggleVolumeDownload"
+      @rate="openRating"
+      @edit="editEntry"
+    />
 
-            <div class="flex flex-col py-1.5">
-              <button type="button" class="sheet-item" @click="sheetRun(openVolumeReader)">
-                <Play v-if="hasStarted(sheetVolume) && !sheetVolume.is_finished" class="w-5 h-5 text-primary fill-current" />
-                <BookOpen v-else class="w-5 h-5 text-primary" />
-                <span class="font-semibold">{{ sheetVolume.is_finished ? typed('againLower') : (hasStarted(sheetVolume) ? $t('common.resume') : vocab.verb) }}</span>
-              </button>
-              <button type="button" class="sheet-item" @click="sheetRun(toggleVolumeReadStatus)">
-                <BookCheck v-if="!sheetVolume.is_finished" class="w-5 h-5 text-emerald-500" />
-                <RotateCcw v-else class="w-5 h-5 text-muted-foreground" />
-                <span>{{ sheetVolume.is_finished ? $t('title.volume.markNotStarted') : typed('markAs') }}</span>
-              </button>
-              <button v-if="!sheetVolume.is_finished" type="button" class="sheet-item" @click="sheetRun(toggleVolumeSkipped)">
-                <FastForward class="w-5 h-5 text-sky-500" />
-                <span>{{ isSkipped(sheetVolume) ? $t('title.skip.unskip') : typed('skipThis') }}</span>
-              </button>
-              <button type="button" class="sheet-item" @click="sheetRun(openBookmarks)">
-                <Bookmark class="w-5 h-5 text-muted-foreground" />
-                <span>{{ $t('title.bookmarks.label') }}</span>
-              </button>
-              <button v-if="downloads.canDownload(sheetVolume)" type="button" class="sheet-item" @click="sheetRun(toggleVolumeDownload)">
-                <CheckCircle2 v-if="downloads.isDownloaded(sheetVolume.id)" class="w-5 h-5 text-emerald-500" />
-                <Loader2 v-else-if="downloads.isDownloading(sheetVolume.id)" class="w-5 h-5 animate-spin text-muted-foreground" />
-                <Download v-else class="w-5 h-5 text-muted-foreground" />
-                <span>{{ downloadLabel(sheetVolume) }}</span>
-              </button>
-              <button v-if="customizationStore.ratings.showPersonal" type="button" class="sheet-item" @click="sheetRun(openRating)">
-                <Star class="w-5 h-5" :class="sheetVolume.user_rating ? 'text-amber-400 fill-amber-400' : 'text-muted-foreground'" />
-                <span>{{ sheetVolume.user_rating ? $t('title.rating.yourRatingChange', { rating: $n(sheetVolume.user_rating) }) : typed('rateThis') }}</span>
-              </button>
-            </div>
-
-            <button type="button" @click="closeVolumeSheet" class="w-full h-11 rounded-xl bg-muted text-sm font-medium text-foreground active:scale-[0.98] transition">
-              {{ $t('common.cancel') }}
-            </button>
-          </div>
-        </div>
-      </Transition>
-    </Teleport>
-
-    <!-- Skip volumes dialog -->
     <!-- "Mark the earlier ones too?" -->
     <Transition
       enter-from-class="opacity-0 translate-y-2" leave-to-class="opacity-0"
@@ -1283,19 +1238,19 @@
       @select-manga-page="handleMangaJump"
     />
 
+    <AddToLibraryDialog v-if="libraryItem" :item="libraryItem" @close="libraryItem = null" />
 
-    <!-- Metadata search (series-wide or single volume) -->
     <MetadataSearchModal
-      :isOpen="showMetadataModal"
-      :item="metadataTargetItem"
-      :applyToIds="metadataApplyIds"
-      @close="showMetadataModal = false"
-      @applied="handleMetadataApplied"
+      :is-open="editorOpen"
+      :item="editorItem"
+      :apply-to-ids="editorIds"
+      @close="closeEditor"
+      @applied="onMetadataApplied"
     />
 
     <ChapterEditor v-if="chapterEditorItem" :item="chapterEditorItem" @close="chapterEditorItem = null" />
     <EditionLinkModal v-if="editionLinkItem" :item="editionLinkItem" @close="editionLinkItem = null" @changed="loadCompanion" />
-  </div>
+  </AppShell>
 </template>
 
 <script setup>
@@ -1303,12 +1258,11 @@ import { placeholderCover } from '../utils/placeholder';
 import { ref, reactive, computed, onMounted, onUnmounted, watch, nextTick, defineAsyncComponent } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import api from '../api/client';
-import { useThemeStore } from '../stores/theme';
 import { useDialogStore } from '../stores/dialog';
 import { useAuthStore } from '../stores/auth';
 import { useCustomizationStore } from '../stores/customization';
-import Navbar from '../components/Navbar.vue';
-import Sidebar from '../components/Sidebar.vue';
+import AppShell from '../components/AppShell.vue';
+import VolumeActionSheet from '../components/title/VolumeActionSheet.vue';
 const MangaReader = defineAsyncComponent(() => import('../components/MangaReader.vue'));
 const EpubReader = defineAsyncComponent(() => import('../components/EpubReader.vue'));
 const VideoPlayer = defineAsyncComponent(() => import('../components/VideoPlayer.vue'));
@@ -1316,14 +1270,15 @@ const VideoPlayer = defineAsyncComponent(() => import('../components/VideoPlayer
 // as a user gesture, or browsers mute it.
 import IntroSequence from '../components/IntroSequence.vue';
 import { usePlayerStore } from '../stores/player';
-import { vocabFor, entryLabel, isTimeBased, isVideo, isListen, realCreator } from '../utils/mediaVocab';
+import { vocabFor, entryLabel, isTimeBased, isVideo, isListen, realCreator, seasonEpisode } from '../utils/mediaVocab';
 import { downloadKind } from '../stores/downloads';
 const BookmarksModal = defineAsyncComponent(() => import('../components/BookmarksModal.vue'));
+const AddToLibraryDialog = defineAsyncComponent(() => import('../components/libraries/AddToLibraryDialog.vue'));
 const MetadataSearchModal = defineAsyncComponent(() => import('../components/MetadataSearchModal.vue'));
 import RatingBar from '../components/RatingBar.vue';
 import MissingFilmAction from '../components/MissingFilmAction.vue';
 import AvailabilityBadge from '../components/AvailabilityBadge.vue';
-import AddToListButton from '../components/AddToListButton.vue';
+import AddToLibraryButton from '../components/libraries/AddToLibraryButton.vue';
 import ChapterEditor from '../components/features/ChapterEditor.vue';
 import EditionLinkModal from '../components/features/EditionLinkModal.vue';
 import { startParty } from '../utils/party';
@@ -1334,16 +1289,9 @@ import { formatClock } from '../utils/time';
 import {
   ArrowLeft,
   ChevronRight,
-  Sun,
-  Moon,
-  User,
-  Palette,
-  Home,
-  Layers,
   Book,
   BookOpen,
   BookCheck,
-  Folder,
   Play,
   Check,
   RotateCcw,
@@ -1357,7 +1305,7 @@ import {
   Star,
   AlertCircle,
   Loader2,
-  Search,
+  Pencil,
   Download,
   CheckCircle2,
   FastForward,
@@ -1377,30 +1325,19 @@ import {
   Link2,
   Headphones,
   BookOpenText,
-  ListTree
+  ListTree,
+  LibraryBig
 } from '@lucide/vue';
 import { useHiding } from '../composables/useHiding';
+import { useTitleMetadataEdit } from '../composables/useTitleMetadataEdit';
+import { parseServerDate } from '../utils/settingsFormat';
 import { useDownloadsStore } from '../stores/downloads';
 
 const route = useRoute();
 const router = useRouter();
-const themeStore = useThemeStore();
 const dialog = useDialogStore();
 const authStore = useAuthStore();
 const customizationStore = useCustomizationStore();
-
-const isSidebarLayout = computed(() => customizationStore.effectiveLayoutMode(authStore.user) === 'sidebar');
-
-function handleNavFilter(type) {
-  router.push({ path: '/', query: { type } });
-}
-function handleNavSearch(query) {
-  if (query) {
-    router.push({ path: '/', query: { search: query } });
-  } else {
-    router.push({ path: '/' });
-  }
-}
 
 const loading = ref(true);
 const actionLoading = ref(false);
@@ -1432,67 +1369,22 @@ const viewLayout = ref('grid'); // 'grid' or 'list'
 const activeReadingItem = ref(null);
 const showBookmarksModal = ref(false);
 const selectedBookmarksItem = ref(null);
+// The title being put into the person's own libraries.
+const libraryItem = ref(null);
 
-// Metadata modal, for series-wide and per-volume edits
-const showMetadataModal = ref(false);
-const metadataTargetItem = ref(null);
-const metadataApplyIds = ref([]);
-
-function openSeriesMetadataSearch() {
-  if (!series.value) return;
-  // One title: edit the title itself. The series-wide editor would save its name as a series.
-  if (isSingle.value) {
-    metadataTargetItem.value = series.value.volumes[0];
-    metadataApplyIds.value = [];
-    showMetadataModal.value = true;
-    return;
-  }
-  const firstVol = series.value.volumes?.[0];
-  metadataTargetItem.value = {
-    id: firstVol?.id,
-    library_id: firstVol?.library_id,
-    cover_path: firstVol?.cover_path,
-    media_type: mediaType.value,
-    title: series.value.name,
-    series: series.value.name,
-    author: series.value.author && series.value.author !== 'Unknown Author' ? series.value.author : null,
-    artists: series.value.artists,
-    description: series.value.description,
-    genres: series.value.genres,
-    themes: series.value.themes,
-    publisher: series.value.publisher,
-    status: series.value.status,
-    release_date: series.value.release_date
-  };
-  metadataApplyIds.value = series.value.volumes.map((v) => v.id);
-  showMetadataModal.value = true;
-}
-
-async function handleMetadataApplied() {
-  showMetadataModal.value = false;
-  // A one-title series page whose title just moved to another series (or none): follow it,
-  // rather than reload a series that's now empty.
-  const seriesParam = route.params.seriesName;
-  const edited = metadataApplyIds.value.length ? null : metadataTargetItem.value;
-  if (seriesParam && edited?.id) {
-    try {
-      const fresh = (await api.get(`/items/${edited.id}`)).data.item;
-      if (fresh && fresh.series !== seriesParam) {
-        router.replace(fresh.series ? { path: `/series/${encodeURIComponent(fresh.series)}`, query: route.query } : `/title/${fresh.id}`);
-        return;
-      }
-    } catch (e) { /* reload below */ }
-  }
-  await fetchSeriesData();
-}
+const { editorOpen, editorItem, editorIds, editPage, editEntry, closeEditor, onApplied: onMetadataApplied } = useTitleMetadataEdit({
+  series,
+  isSingle: computed(() => isSingle.value),
+  mediaType: computed(() => mediaType.value),
+  route,
+  router,
+  reload: () => fetchSeriesData()
+});
 
 function splitTags(str) {
   return str ? str.split(',').map((s) => s.trim()).filter(Boolean) : [];
 }
-const genreTags = computed(() => splitTags(series.value?.genres));
-const themeTags = computed(() => splitTags(series.value?.themes));
 
-// ─── Cover URLs ─────────────────────────────────────────────────────────────
 // TMDB banner art: w1280, or the original on big screens.
 const tmdbImage = (size, path) => (path ? `https://image.tmdb.org/t/p/${size}${path}` : null);
 const backdropUrl = computed(() => (isVideoType.value ? tmdbImage('w1280', credits.value?.backdropPath) : null));
@@ -1524,7 +1416,6 @@ function volumeCoverUrl(vol, width = 360) {
   return placeholderCover(vol.title?.charAt(0));
 }
 
-// ─── Filter Tabs & Counts ───────────────────────────────────────────────────
 const filterTabs = computed(() => {
   if (!series.value || !series.value.volumes) return [];
   const vols = series.value.volumes;
@@ -1543,7 +1434,6 @@ const filterTabs = computed(() => {
   return tabs;
 });
 
-// ─── Sorted and Filtered Volumes ────────────────────────────────────────────
 const filteredVolumes = computed(() => {
   if (!series.value || !series.value.volumes) return [];
 
@@ -1576,29 +1466,31 @@ const filteredVolumes = computed(() => {
   return list;
 });
 
-// ─── Main button ────────────────────────────────────────────────────────────
 const smartCtaState = computed(() => {
   if (!series.value || !series.value.nextVolume) {
-    return { label: typed('start'), subLabel: '', isResume: false, isFinished: false };
+    return { label: typed('start'), which: '', position: '', isResume: false, isFinished: false };
   }
   const next = series.value.nextVolume;
   // A single title needs no "Vol 1" — the page is already about it.
   const which = series.value.volumeCount > 1 ? entryLabel(next) : '';
+  // Unnumbered entries are labelled by their own title.
+  const whichIsTitle = next.volume == null;
 
   if (!next.is_finished && hasStarted(next)) {
     return {
       label: typed('continue'),
-      subLabel: [which, positionLabel(next, true)].filter(Boolean).join(' · '),
+      which,
+      whichIsTitle,
+      position: positionLabel(next, true),
       isResume: true,
       isFinished: false
     };
   } else if (coveredCount.value === series.value.volumeCount && series.value.volumeCount > 0) {
-    return { label: typed('again'), subLabel: which, isResume: false, isFinished: true };
+    return { label: typed('again'), which, whichIsTitle, position: '', isResume: false, isFinished: true };
   }
-  return { label: typed('start'), subLabel: which, isResume: false, isFinished: false };
+  return { label: typed('start'), which, whichIsTitle, position: '', isResume: false, isFinished: false };
 });
 
-// ─── Offline downloads ──────────────────────────────────────────────────────────
 const downloads = useDownloadsStore();
 
 function downloadLabel(vol) {
@@ -1617,9 +1509,17 @@ const undownloadedUnread = computed(() => (series.value?.volumes || []).filter(
   (v) => !v.is_finished && !isSkipped(v) && downloads.canDownload(v) && !downloads.isDownloaded(v.id) && !downloads.isDownloading(v.id)
 ));
 
-// ─── Hero actions ────────────────────────────────────────────────────────────
 // Everything beside the main button: a row on wide screens, a labelled menu on phones.
 const showActionMenu = ref(false);
+const actionMenuEl = ref(null);
+// Opened low on a phone screen, the menu's last items would sit below the fold; its scroll
+// margins keep it clear of the header and the mini player.
+watch(showActionMenu, async (open) => {
+  if (!open) return;
+  await nextTick();
+  const still = document.documentElement.classList.contains('reduce-motion');
+  actionMenuEl.value?.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+});
 
 const heroActions = computed(() => {
   const s = series.value;
@@ -1671,6 +1571,10 @@ const heroActions = computed(() => {
       key: 'bookmarks', label: t('title.bookmarks.short'), title: t('title.bookmarks.title'),
       icon: Bookmark, iconClass: 'text-muted-foreground', run: () => openBookmarks(single.value)
     });
+    actions.push({
+      key: 'library', label: t('title.actions.addToLibrary'), title: t('title.actions.addToLibraryTitle'),
+      icon: LibraryBig, iconClass: 'text-muted-foreground', run: () => { libraryItem.value = single.value; }
+    });
   }
   if (!isSingle.value && downloads.supported && undownloadedUnread.value.length) {
     const count = undownloadedUnread.value.length;
@@ -1707,9 +1611,9 @@ const heroActions = computed(() => {
   }
   if (authStore.isEditor) {
     actions.push({
-      key: 'metadata', label: t('title.actions.editMetadata'),
-      title: s.volumeCount > 1 ? typed('metadataAll') : t('title.actions.metadataOne'),
-      icon: Search, iconClass: 'text-muted-foreground', run: openSeriesMetadataSearch
+      key: 'metadata', label: t('title.actions.editDetails'),
+      title: s.volumeCount > 1 ? t('title.actions.editSeriesTitle') : t('title.actions.editDetailsTitle'),
+      icon: Pencil, iconClass: 'text-muted-foreground', run: editPage
     });
   }
   // Videos some devices can't play: the server converts once, in the background.
@@ -1782,7 +1686,6 @@ async function hideWhole(kind) {
   if (done) goBackToType();
 }
 
-// ─── Converted copy ──────────────────────────────────────────────────────────
 // A video's converted-copy status (GET /media/video/:id/compat), polled while pending.
 const compat = ref(null);
 const converting = ref(false);
@@ -1899,9 +1802,7 @@ async function downloadUnread() {
   }
 }
 
-// ─── Single titles ──────────────────────────────────────────────────────────
 // One title (or a series with only one) gets a title page instead of a list with tabs.
-
 const isSingle = computed(() => (series.value?.volumes?.length || 0) === 1);
 const shownCreator = computed(() => realCreator(series.value?.author, series.value?.name));
 const single = computed(() => (isSingle.value ? series.value.volumes[0] : null));
@@ -1915,31 +1816,6 @@ const singleProgressLabel = computed(() => {
   return t('title.position.withPercent', { position: positionLabel(it, true), percent: percent(it.progress_percent || 0) });
 });
 
-const singleFacts = computed(() => {
-  const it = single.value;
-  if (!it) return [];
-  const facts = [];
-  const year = it.release_date || null;
-  if (year) facts.push({ label: t('title.facts.released'), value: year });
-  if (isTimeBased(it.media_type) && it.duration) facts.push({ label: t('title.facts.length'), value: formatLength(it.duration) });
-  if (it.total_pages) facts.push({ label: t('title.facts.pages'), value: n(it.total_pages) });
-  if (shownCreator.value) facts.push({ label: vocab.value.creator, value: shownCreator.value });
-  if (it.artists && it.artists !== it.author) facts.push({ label: isVideo(it.media_type) ? t('title.facts.cast') : it.media_type === 'audiobook' ? t('title.facts.narrators') : t('title.facts.artists'), value: it.artists });
-  if (it.genres) facts.push({ label: t('title.facts.genres'), value: it.genres });
-  if (it.publisher) facts.push({ label: t('title.facts.publisher'), value: it.publisher });
-  if (it.language) facts.push({ label: t('title.facts.language'), value: languageName(it.language) });
-  if (it.isbn) facts.push({ label: t('title.facts.isbn'), value: it.isbn });
-  if (it.status) facts.push({ label: t('title.facts.status'), value: it.status });
-  if (it.format) facts.push({ label: t('title.facts.format'), value: it.format.toUpperCase() });
-  if (it.file_size) facts.push({ label: t('title.facts.fileSize'), value: formatFileSize(it.file_size) });
-  if (series.value?.libraryName) facts.push({ label: t('title.facts.library'), value: series.value.libraryName });
-  if (it.progress_updated_at) facts.push({ label: t('title.facts.lastOpened'), value: formatDate(it.progress_updated_at) });
-  // Calibre's custom columns, as the library's metadata.opf has them.
-  for (const field of customFields.value) facts.push({ label: field.name, value: field.value });
-  return facts;
-});
-
-// ─── Media-type vocabulary & helpers ────────────────────────────────────────
 // Wording and progress display follow the media type being viewed.
 const mediaType = computed(() =>
   series.value?.mediaType || series.value?.volumes?.[0]?.media_type || route.query.type || 'manga'
@@ -2016,7 +1892,6 @@ function seriesScopeParams() {
   return { library: series.value?.libraryId || undefined, type: series.value?.mediaType || undefined };
 }
 
-// ─── Title page: facts, seasons, cast & crew ───────────────────────────────
 // Declared after the media-type helpers above: the season watcher reads them at setup.
 const isVideoType = computed(() => isVideo(mediaType.value));
 // A movie collection (Shrek, Star Wars…) lists its films like a show lists episodes.
@@ -2171,13 +2046,10 @@ const infoRows = computed(() => {
   return rows;
 });
 
-// Episodes store season + episode/1000 in `volume` (see the scanner), so S02E05 is 2.005.
 // Season 0 is specials. An episode with no number goes under "Other".
 function getSeasonEpisode(item) {
   if (item?.volume == null) return { season: null, episode: null };
-  const v = Number(item.volume);
-  const season = Math.floor(v);
-  const episode = Math.round((v - season) * 1000);
+  const { season, episode } = seasonEpisode(item.volume);
   return { season, episode: episode > 0 ? episode : null };
 }
 
@@ -2329,6 +2201,8 @@ const mediaFacts = computed(() => {
     if (it.file_size) facts.push({ label: t('title.facts.fileSize'), value: formatFileSize(it.file_size) });
     if (series.value?.libraryName) facts.push({ label: t('title.facts.library'), value: series.value.libraryName });
     if (it.progress_updated_at) facts.push({ label: t('title.facts.lastOpened'), value: formatDate(it.progress_updated_at) });
+    // The custom columns a book's metadata.opf carries.
+    for (const field of customFields.value) facts.push({ label: field.name, value: field.value });
   } else if (series.value) {
     if (series.value.libraryName) facts.push({ label: t('title.facts.library'), value: series.value.libraryName });
     facts.push({ label: typed('totalUnits'), value: n(series.value.volumeCount) });
@@ -2342,7 +2216,6 @@ const mediaFacts = computed(() => {
   return facts;
 });
 
-// ─── Watch parties ──────────────────────────────────────────────────────────
 const startingParty = ref(false);
 const canStartParty = computed(() =>
   customizationStore.partyModeEnabled && isVideoType.value && !!series.value?.nextVolume
@@ -2380,7 +2253,6 @@ async function loadCredits(itemId) {
   }
 }
 
-// ─── Data Fetching ──────────────────────────────────────────────────────────
 // Every load bumps loadId, so a slow answer for the last page never lands on this one.
 let loadId = 0;
 // Reloading the same page refreshes in place; only a different or failed page shows the spinner.
@@ -2492,7 +2364,6 @@ async function fetchSeriesData() {
   }
 }
 
-// ─── Batch Actions ──────────────────────────────────────────────────────────
 async function markAllAsRead() {
   if (!series.value || !series.value.name) return;
   if (series.value.standalone) return toggleVolumeReadStatus(series.value.volumes[0]);
@@ -2546,7 +2417,6 @@ async function markAllAsUnread() {
   }
 }
 
-// ─── Skipped volumes ────────────────────────────────────────────────────────
 // "Skipped" = the reader chose to pass over a volume (usually: watched the anime for it).
 // It only applies to volumes not read; reading one clears the skip server-side.
 function isSkipped(vol) {
@@ -2627,7 +2497,6 @@ async function clearAllSkips() {
   await setSkipped(vols, false);
 }
 
-// ─── Single Volume Read/Unread Toggle ───────────────────────────────────────
 async function toggleVolumeReadStatus(vol) {
   try {
     const newFinished = vol.is_finished ? 0 : 1;
@@ -2656,7 +2525,6 @@ async function toggleVolumeReadStatus(vol) {
   }
 }
 
-// ─── Mark read up to here ───────────────────────────────────────────────────
 // Finishing an entry with unfinished ones before it offers to mark those too, without blocking.
 const markEarlier = ref(null); // { vol, ids }
 let markEarlierTimer = null;
@@ -2689,7 +2557,6 @@ async function confirmMarkEarlier() {
   await fetchSeriesData();
 }
 
-// ─── Reader Actions ─────────────────────────────────────────────────────────
 // Clicking an entry: in a movie collection opens the film's page, otherwise the reader/player.
 function openEntry(vol) {
   if (vol.media_type === 'movie' && !isSingle.value) {
@@ -2736,7 +2603,6 @@ async function handleReaderClose() {
   await fetchSeriesData();
 }
 
-// ─── Ratings ────────────────────────────────────────────────────────────────
 // Which volume/episode the header's rating strip is for. Defaults to the one you're on;
 // on a single title it's simply that title.
 const ratingVolumeId = ref(null);
@@ -2765,34 +2631,18 @@ function handleRated({ itemId, rating }) {
   if (series.value?.nextVolume?.id === itemId) series.value.nextVolume.user_rating = rating;
 }
 
-// ─── Phone status filter ────────────────────────────────────────────────────
 const showFilterSheet = ref(false);
 const activeFilterTabEntry = computed(() => filterTabs.value.find((t) => t.id === activeFilterTab.value) || filterTabs.value[0]);
 const activeFilterLabel = computed(() => activeFilterTabEntry.value?.label || t('common.all'));
 const activeFilterCount = computed(() => activeFilterTabEntry.value?.count ?? 0);
 
-// ─── Phone action sheet for one volume ──────────────────────────────────────
+// One volume's actions on a phone (components/title/VolumeActionSheet.vue).
 const sheetVolume = ref(null);
-const sheetEl = ref(null);
 
 function openVolumeSheet(vol) {
   sheetVolume.value = vol;
-  nextTick(() => sheetEl.value?.focus());
 }
 
-function closeVolumeSheet() {
-  sheetVolume.value = null;
-}
-
-// Close first, so the sheet slides away while the action (a reader, a modal, the rating
-// bar scrolling into view) takes over. The volume is read before closing clears it.
-function sheetRun(action) {
-  const vol = sheetVolume.value;
-  closeVolumeSheet();
-  if (vol) action(vol);
-}
-
-// ─── Bookmarks ──────────────────────────────────────────────────────────────
 function openBookmarks(vol) {
   selectedBookmarksItem.value = vol;
   showBookmarksModal.value = true;
@@ -2803,7 +2653,6 @@ function handleMangaJump({ item, page }) {
   activeReadingItem.value = { ...item, initialPage: page };
 }
 
-// ─── Navigation Helpers ─────────────────────────────────────────────────────
 // history.state.back is the previous in-app page; history.length also counts other sites.
 function goBack() {
   if (window.history.state?.back) {
@@ -2820,8 +2669,7 @@ function goBackToType() {
 function formatDate(dateStr) {
   if (!dateStr) return '';
   try {
-    // SQLite timestamps are UTC without a zone marker; Date would read them as local time.
-    const date = new Date(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(dateStr) ? `${dateStr.replace(' ', 'T')}Z` : dateStr);
+    const date = parseServerDate(dateStr);
     const now = new Date();
     const diffDays = Math.floor((now - date) / (1000 * 60 * 60 * 24));
     if (diffDays <= 0) return t('title.date.today');
@@ -2844,7 +2692,6 @@ watch(() => [route.params.seriesName, route.params.id], () => {
   fetchSeriesData();
 });
 
-// ─── Editions, chapters and Up Next ─────────────────────────────────────────
 const chapterEditorItem = ref(null);
 const editionLinkItem = ref(null);
 const companion = ref(null);
@@ -2910,7 +2757,6 @@ watch(() => [single.value?.id, route.query.open], ([id, open]) => {
   openVolumeReader(it);
 });
 
-// ─── Kids Mode (editors) ─────────────────────────────────────────────────────
 // A series is added as a whole; a standalone title on its own.
 const kidsStatus = ref(null);
 const kidsBusy = ref(false);

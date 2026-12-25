@@ -173,6 +173,9 @@ describe('away from home, and two-factor', () => {
 
     const wrong = await req('POST', '/auth/login/2fa', { from, body: { challenge: first.body.challenge, code: '123456' } });
     assert.equal(wrong.body.code, 'P111');
+    const feed = (await req('GET', '/activity/admin?limit=50', { token: adminToken })).body.activity;
+    const failed = feed.filter((e) => e.type === 'login' && e.username === ADMIN.username && !e.success);
+    assert.deepEqual(failed.map((e) => e.reason), ['P111'], 'the history says it was the code');
     // The code used to switch it on is spent; the next one works.
     const code = codeFor(secret, 1);
     const ok = await req('POST', '/auth/login/2fa', { from, body: { challenge: first.body.challenge, code } });

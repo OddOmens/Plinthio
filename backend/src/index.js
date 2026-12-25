@@ -24,6 +24,7 @@ import editionRoutes from './routes/editions.js';
 import queueRoutes from './routes/queue.js';
 import podcastRoutes from './routes/podcasts.js';
 import readingRoutes, { initHardcoverSync } from './routes/reading.js';
+import importRoutes from './routes/imports.js';
 import mediaRoutes from './routes/media.js';
 import videoRoutes from './routes/video.js';
 import progressRoutes from './routes/progress.js';
@@ -55,9 +56,11 @@ import kidsRoutes from './routes/kids.js';
 import systemRoutes from './routes/system.js';
 import ratingRoutes from './routes/ratings.js';
 import hiddenRoutes from './routes/hidden.js';
+import navRoutes from './routes/nav.js';
 import networkRoutes from './routes/network.js';
 import { noteProxyHeaders, noteTailscale } from './services/network.js';
 import { warmThumbnailCache } from './services/thumbnails.js';
+import { pruneSessions } from './services/sessions.js';
 import { initBackupScheduler } from './services/backup.js';
 import { initAutoScan } from './services/autoScan.js';
 import { initPodcastRefresh } from './services/podcasts.js';
@@ -202,9 +205,11 @@ app.use('/api/kosync', mediaLimiter, kosyncRoutes);
 // Kobo e-readers, signed in by the device token in the path (routes/kobo.js).
 app.use('/kobo/:token', mediaLimiter, koboDevice);
 
+// AUTH_RATE_LIMIT exists for the browser tests, whose whole run signs in from one address.
+const authRateLimit = /^[1-9]\d*$/.test(process.env.AUTH_RATE_LIMIT || '') ? Number(process.env.AUTH_RATE_LIMIT) : 60;
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 60,
+  max: authRateLimit,
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'Too many authentication attempts. Please try again later.', code: 'P108' },
@@ -256,6 +261,7 @@ app.use('/api/progress', progressRoutes);
 app.use('/api/queue', queueRoutes);
 app.use('/api/podcasts', podcastRoutes);
 app.use('/api/reading', readingRoutes);
+app.use('/api/import', importRoutes);
 app.use('/api/kobo', koboManage);
 app.use('/api/users', userRoutes);
 app.use('/api/admin/logs', logRoutes);
@@ -278,6 +284,7 @@ app.use('/api/activity', activityRoutes);
 app.use('/api/series', seriesRoutes);
 app.use('/api/ratings', ratingRoutes);
 app.use('/api/hidden', hiddenRoutes);
+app.use('/api/nav', navRoutes);
 // OPDS readers fetch pages one at a time, so the media limiter.
 app.use('/api/opds', mediaLimiter, opdsRoutes);
 
@@ -385,6 +392,8 @@ async function start() {
       sweepPageCache(cacheMaxAgeMs);
       sweepPdfPageCache(cacheMaxAgeMs);
       sweepTrickplayCache();
+      // Signed-in devices that can no longer be used (services/sessions.js).
+      pruneSessions().catch((err) => console.error('[auth] could not prune old sessions:', oneLineError(err)));
     };
     sweepCaches();
     setInterval(sweepCaches, 60 * 60 * 1000).unref();

@@ -127,15 +127,16 @@ function splitList(value) {
   return String(value || '').split(',').map((s) => s.trim()).filter(Boolean);
 }
 
-// Ranked list of { key, title, itemId, mediaType, seconds, pages, finishes } from per-item
-// rows, grouped by `keyOf` (null skips the row).
+// Ranked list of { key, title, itemId, updatedAt, mediaType, seconds, pages, finishes } from
+// per-item rows, grouped by `keyOf` (null skips the row). updatedAt is the cover title's, so
+// its cover URL carries a real version.
 function rank(rows, keyOf, titleOf, limit = 5) {
   const groups = new Map();
   for (const r of rows) {
     const keys = [].concat(keyOf(r) || []);
     for (const key of keys) {
       if (!groups.has(key)) {
-        groups.set(key, { key, title: titleOf(r, key), itemId: r.item_id, mediaType: r.media_type, seconds: 0, pages: 0, finishes: 0, titles: 0, best: -1 });
+        groups.set(key, { key, title: titleOf(r, key), itemId: r.item_id, updatedAt: r.updated_at || null, mediaType: r.media_type, seconds: 0, pages: 0, finishes: 0, titles: 0, best: -1 });
       }
       const g = groups.get(key);
       g.seconds += r.seconds;
@@ -143,7 +144,7 @@ function rank(rows, keyOf, titleOf, limit = 5) {
       g.finishes += r.finishes;
       g.titles++;
       // The cover is the most-played title in the group.
-      if (r.seconds > g.best) { g.best = r.seconds; g.itemId = r.item_id; }
+      if (r.seconds > g.best) { g.best = r.seconds; g.itemId = r.item_id; g.updatedAt = r.updated_at || null; }
     }
   }
   return [...groups.values()]
@@ -286,7 +287,7 @@ export async function buildReport(db, { userIds = null, period, tz = 0, titleFil
   // Per-title figures, only for titles the viewer may know about.
   const itemRows = await db.all(`
     SELECT h.item_id, MAX(h.media_type) AS media_type, SUM(h.seconds) AS seconds, SUM(h.pages) AS pages,
-           i.title, i.series, i.author, i.genres, i.extra_type,
+           i.title, i.series, i.author, i.genres, i.extra_type, i.updated_at,
            (SELECT COUNT(*) FROM play_finishes f WHERE f.item_id = h.item_id AND f.finished_at >= ? AND f.finished_at < ?${fUsers.sql}) AS finishes
     FROM play_hours h
     JOIN items i ON i.id = h.item_id
@@ -313,7 +314,7 @@ export async function buildReport(db, { userIds = null, period, tz = 0, titleFil
   };
 
   const replays = await db.all(`
-    SELECT f.item_id, MAX(f.media_type) AS media_type, COUNT(*) AS finishes, i.title
+    SELECT f.item_id, MAX(f.media_type) AS media_type, COUNT(*) AS finishes, i.title, i.updated_at
     FROM play_finishes f
     JOIN items i ON i.id = f.item_id
     WHERE f.finished_at >= ? AND f.finished_at < ?${fUsers.sql}${titleFilter}
@@ -322,15 +323,15 @@ export async function buildReport(db, { userIds = null, period, tz = 0, titleFil
     ORDER BY finishes DESC, MAX(f.finished_at) DESC
     LIMIT 5
   `, [...range, ...fUsers.params]);
-  report.replays = replays.map((r) => ({ itemId: r.item_id, title: r.title, mediaType: r.media_type, finishes: r.finishes }));
+  report.replays = replays.map((r) => ({ itemId: r.item_id, updatedAt: r.updated_at || null, title: r.title, mediaType: r.media_type, finishes: r.finishes }));
 
   const first = await db.get(`
-    SELECT h.item_id, h.media_type, h.hour, i.title FROM play_hours h
+    SELECT h.item_id, h.media_type, h.hour, i.title, i.updated_at FROM play_hours h
     JOIN items i ON i.id = h.item_id
     WHERE h.hour >= ? AND h.hour < ?${users.sql}${titleFilter} AND i.extra_type IS NULL
     ORDER BY h.hour ASC LIMIT 1
   `, [...range, ...users.params]);
-  report.first = first ? { itemId: first.item_id, title: first.title, mediaType: first.media_type, at: first.hour } : null;
+  report.first = first ? { itemId: first.item_id, updatedAt: first.updated_at || null, title: first.title, mediaType: first.media_type, at: first.hour } : null;
 
   return report;
 }
@@ -416,7 +417,7 @@ export async function buildBreakdown(db, { userIds = null, period, tz = 0, title
   const join = titleFilter ? 'JOIN items i ON i.id = x.item_id' : 'LEFT JOIN items i ON i.id = x.item_id';
 
   const hours = await db.all(`
-    SELECT x.*, i.title, i.series, i.author, i.genres, i.extra_type, i.volume FROM (
+    SELECT x.*, i.title, i.series, i.author, i.genres, i.extra_type, i.volume, i.updated_at FROM (
       SELECT h.user_id, h.item_id, MAX(h.media_type) AS media_type, SUM(h.seconds) AS seconds, SUM(h.pages) AS pages,
              MIN(h.hour) AS first_at, MAX(h.hour) AS last_at,
              GROUP_CONCAT(DISTINCT date(h.hour, ?)) AS days
@@ -428,7 +429,7 @@ export async function buildBreakdown(db, { userIds = null, period, tz = 0, title
   `, [shift, ...range, ...users.params, ...typeParam]);
 
   const finishes = await db.all(`
-    SELECT x.*, i.title, i.series, i.author, i.genres, i.extra_type, i.volume FROM (
+    SELECT x.*, i.title, i.series, i.author, i.genres, i.extra_type, i.volume, i.updated_at FROM (
       SELECT f.user_id, f.item_id, MAX(f.media_type) AS media_type, COUNT(*) AS finishes,
              MAX(f.item_title) AS snapshot_title, MIN(f.finished_at) AS first_at, MAX(f.finished_at) AS last_at
       FROM play_finishes f
@@ -445,7 +446,7 @@ export async function buildBreakdown(db, { userIds = null, period, tz = 0, title
     if (!recs.has(k)) {
       recs.set(k, {
         userId: r.user_id, itemId: r.item_id, mediaType: r.media_type, title: r.title || r.snapshot_title || null,
-        series: r.series, author: r.author, genres: r.genres, extra: !!r.extra_type, inLibrary: r.title != null, volume: r.volume,
+        series: r.series, author: r.author, genres: r.genres, extra: !!r.extra_type, inLibrary: r.title != null, volume: r.volume, updatedAt: r.updated_at || null,
         seconds: 0, pages: 0, finishes: 0, days: new Set(), firstAt: null, lastAt: null
       });
     }
@@ -519,7 +520,7 @@ export async function buildBreakdown(db, { userIds = null, period, tz = 0, title
       if (x.firstAt && (!g.firstAt || x.firstAt < g.firstAt)) g.firstAt = x.firstAt;
       if (x.lastAt && (!g.lastAt || x.lastAt > g.lastAt)) g.lastAt = x.lastAt;
       // A group's cover is its most-played title still in the library.
-      if (x.inLibrary && x.seconds > g.best) { g.best = x.seconds; g.coverId = x.itemId; }
+      if (x.inLibrary && x.seconds > g.best) { g.best = x.seconds; g.coverId = x.itemId; g.coverUpdatedAt = x.updatedAt; }
     }
   }
 
@@ -529,6 +530,7 @@ export async function buildBreakdown(db, { userIds = null, period, tz = 0, title
     itemId: g.itemId,
     episode: g.episode,
     coverId: g.coverId || null,
+    coverUpdatedAt: g.coverUpdatedAt || null,
     inLibrary: g.inLibrary,
     mediaTypes: [...g.mediaTypes],
     seconds: Math.round(g.seconds),

@@ -10,7 +10,7 @@
     </button>
   </SectionHeader>
 
-  <SettingsCard flush>
+  <SettingsCard id="activity-list" flush>
     <ActivityList :entries="activity" :loading="loading" :failed="failed" show-user />
   </SettingsCard>
 </template>

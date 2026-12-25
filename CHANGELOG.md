@@ -12,6 +12,56 @@ the admin update banner. Add entries under **Unreleased** as you go.
 ### Added
 - **A wiki.** The documentation is now also on the [GitHub wiki](https://github.com/OddOmens/Plinthio/wiki), with a sidebar, a "where to start" page and every release record. It's rebuilt from `docs/` whenever the docs change, so it's never out of date, and pull requests that touch the docs now check that every link in them still works.
 
+## [1.18.0] - 2026-12-24
+
+### Added
+- **Import from other apps.** Settings → Sync & history → **Import from another app** brings your history over from other reading apps and e-readers, reading and comic servers, film and anime trackers, and media servers. Bring finished books, films and episodes with the date of every read or watch, reading progress and resume points, reading time, ratings on any scale (turned into half stars), want-to-read lists and watchlists, highlights with their notes, bookmarks, and collections, shelves and lists as libraries. Each app shows the steps for its export files, or reads its server directly with an address and a key or your sign-in, used for that one import and never kept; trackers can also be read by username. A preview shows what will be added, what's already here and what has no match before anything is saved. Titles match exactly by the ids, ISBNs, file fingerprints or file names the other app keeps, then by title in any script. Highlights are placed at the same passage in your EPUB, so they show in the reader straight away. Importing again adds nothing twice, nothing is removed, and your own ratings and progress that is further along are kept. Your welcome steps offer the import as well, and it can be skipped. See [Importing from other apps](docs/sync-apps.md#importing-from-other-apps).
+- **Servers people may import from** (Admin → Features): servers on your local network can only be imported from by admins, unless they are listed here.
+
+### Changed
+- **Libraries are yours.** Libraries are now the collections each person makes, like "Movies to binge" or "Date night shows": make one with **+** in the side bar or on the Libraries page, choose whether it holds one kind of title or any kind, and rename, delete or show it on Home from its menu. A title's page has **Add to library**. The folders an admin adds are now called **media folders** everywhere, and the side bar's "You" section is gone. See [Libraries](docs/together.md#libraries).
+- **Lists, smart lists and folders are one feature: libraries.** One Libraries page shows them all, with filters for each kind of media and a search. Every library opens in the same view, and one **Add to library** picker (on cards and title pages) replaces the separate list and folder buttons. A library can mix movies, shows and books, keep its own order and hold titles that aren't on the server yet. Existing lists and folders keep their titles and order.
+- **Shelves are now Home.** Settings → Shelves is **Home & browsing**, and its shelf views are **Ways to browse**. Searches and messages that meant the whole server no longer say "library" (the search box just says **Search**), and the setup steps use sentence case.
+
+### Fixed
+- The **My libraries** way to browse on Home left out titles that were only in a library made on the Libraries page, and counted one library too many. Each library's count now matches the cards it shows, so a series counts once.
+- A Kobo can sync a library for reading made on the Libraries page, or a smart library for any media, and the OPDS reading lists feed has every library for reading.
+- A library's count in the side bar includes offloaded titles for every kind of library, as the library's page shows them.
+- A library's menu in the side bar opens below the whole row, and from the keyboard it starts on its first item. Confirmation questions start on Cancel when the action can't be undone, and return to where you were.
+- Library cards with a cover that fails to load show the placeholder instead of a broken image.
+- With **Require two-factor away from home** on, an account without two-factor signing in from outside only heard "Invalid username or password", even with the right password. That answer now says an account may also need two-factor or be limited to the home network (it is still the same for every refused sign-in from outside, so it confirms nothing). The real reason is kept in the sign-in history and shown in Admin → Activity and in your own Settings → Sign-ins & history. Admin → Network lists the accounts two-factor turns away, Admin → Users marks them, and their first-run welcome offers to set two-factor up.
+
+## [1.17.0] - 2026-12-24
+
+### Added
+- **A new editor for titles and series.** Editing details opens a larger editor with tabs for details, people, description, tags, artwork and identifying a title from a provider. It loads the current details before anything can be changed, saves only what you changed, and stays open showing "Saved". Choosing a match shows the current and incoming details side by side, so you pick which fields to take. Posters you upload, paste or pick are previewed and written when you save. Each episode or volume has its own **Edit details**, and Admin → Metadata can edit several selected titles at once. See [Editing details](docs/libraries.md#editing-details).
+- **Edits stay put.** Every field someone saves is locked, so scans, automatic matching, title cleanup, Calibre edits and film collections leave it alone, and an uploaded or chosen poster is never replaced automatically. Each field shows a lock you can open again. If someone else saved the same title after you opened it, Plinthio says so and lets you reload instead of overwriting their change.
+- **Colour themes.** The six themes from the iOS app: Midnight, Graphite, Black (for OLED screens), Ocean, Dusk and Mocha, each with a light version (Snow, Fog, Paper, Sky, Lavender, Sand). Pick one in Settings → Appearance; it's saved on each device.
+- **Find a setting.** Settings and Admin have a search that finds a setting by name or by what it does (try "subtitles", "2fa" or "tmdb"), takes you to it and highlights it. Admins also see matches from the other page.
+- **A side bar with more in it.** In the side bar layout, sections for your media types, libraries, lists and collections show how many titles each holds, and fold away. Settings → Appearance → Navigation lets you reorder or hide sections and choose which tabs the top bar shows; admins can set the starting layout for everyone and decide whether people may change it.
+- **Shelf toolbar.** Every shelf has its own search, a sort with an up/down direction, and a Filters panel for progress, genre, date added and film collections. Search, sort and filters stay in the address, so Back from a title returns to the shelf as you left it.
+- **Card styles.** The View button on the shelf switches between posters only, posters with titles, detailed cards (as before) and a list. Your choice follows your account; admins can set the default and lock it.
+- **Your devices.** Settings → Devices lists every browser, app and TV signed in to your account, where it is (at home, on Tailscale or away), when it signed in and when it was last used. Rename a device, sign one out, or sign out all the others. Admins see each person's devices in Admin → Users and can sign one out. Devices signed in before this update appear after they next renew their sign-in; nobody is signed out by the update. See [Your devices](docs/accounts-and-access.md#your-devices).
+- **Link a device** in the account menu opens the page where you enter the code a TV or other device shows when you sign it in.
+- Admin → Metadata lists titles 100 at a time with **Load more**, sorts by title, date added or last edit, and marks chosen posters and locked fields.
+
+### Changed
+- **The account menu** puts a System / Light / Dark switch first, then Settings and Admin together, and works from the keyboard.
+- **Settings → Appearance and Admin → Appearance** are grouped by topic (theme, layout, text, playback, language) and say which settings follow your account and which stay on this device.
+- Downloads, Requests and Stats now have the app's navigation.
+- Titles sort without regard to upper or lower case.
+
+### Fixed
+- Saving from Admin → Metadata could clear most of a title's details, because the editor opened before it had loaded them.
+- Saving a series copied one episode's description, date and people onto every episode, and cleared age ratings and languages.
+- A rescan of a changed or upgraded file could put back the old title and remove or replace a poster that had been uploaded.
+- An uploaded poster could be swapped for a provider's poster within the hour.
+- Uploading a poster closed the editor and dropped what you had typed.
+- Removing a film from its collection was undone the next time its page opened.
+- Searching from any page other than Home lost what you typed.
+- Covers on Stats and Recap, and in the editor, could keep showing an old poster after it was changed.
+- A failed poster download during a save was reported as a success.
+
 ## [1.16.0] - 2026-12-21
 
 ### Added
@@ -25,7 +75,7 @@ the admin update banner. Add entries under **Unreleased** as you go.
 ## [1.15.0] - 2026-12-21
 
 ### Added
-- **Smart lists.** A list can fill itself from rules: unread fantasy under ten hours, manga added this month, audiobooks narrated by someone you like, books with no audiobook yet. Combine rules on type, progress, author, narrator, series, genre, publisher, language, format, library, your rating, length, pages, release year, when it was added or opened, and other lists; sort, shuffle, cap it, or keep one title per series. It updates by itself. **New smart list** is under the lists on any tab. See [Smart lists](docs/together.md#smart-lists).
+- **Smart lists.** A list can fill itself from rules: unread fantasy under ten hours, manga added this month, audiobooks narrated by someone you like, books with no audiobook yet. Combine rules on type, progress, author, narrator, series, genre, publisher, language, format, library, your rating, length, pages, release year, when it was added or opened, and other lists; sort, shuffle, cap it, or keep one title per series. It updates by itself. **New smart list** is under the lists on any tab. See [Smart libraries](docs/together.md#smart-libraries).
 - **Lists on Home.** **Show on Home** on any list or smart list puts it on your Home page as a row.
 - **Read and listen to the same book.** When the library has both the ebook and the audiobook of a title, Plinthio links them, and **Listen** / **Read the ebook** carries your place from one to the other. Editors can link or unlink editions by hand. See [Reading and listening to the same book](docs/reading-and-listening.md#reading-and-listening-to-the-same-book).
 - **Up Next.** Queue audiobooks and podcast episodes; when one ends the next starts. The queue is in Now Playing and follows your account.
@@ -48,7 +98,7 @@ the admin update banner. Add entries under **Unreleased** as you go.
 ## [1.14.0] - 2026-12-08
 
 ### Added
-- **Hide a whole series, or everything by an author.** If someone else on the server loves a series you don't want to see, open the ⋯ menu on its card (or the buttons on its page) and choose **Hide Series** or **Hide Author**. It works for every kind of media: book, audiobook and manga series and authors, TV shows and their creators, anime and their studios, movie collections and directors. Everything in it disappears from your shelves, search, Continue and reading apps, in every library, Books and Audiobooks alike, and titles added later stay hidden. Only your account changes; **Settings → Hidden** lists what you've hidden and brings it back. To see only some kinds of media, switch whole libraries off on the same page. Apps can sync all of this from `GET /api/hidden`. See [Hiding titles and libraries](docs/accounts-and-access.md#hiding-titles-and-libraries).
+- **Hide a whole series, or everything by an author.** If someone else on the server loves a series you don't want to see, open the ⋯ menu on its card (or the buttons on its page) and choose **Hide Series** or **Hide Author**. It works for every kind of media: book, audiobook and manga series and authors, TV shows and their creators, anime and their studios, movie collections and directors. Everything in it disappears from your shelves, search, Continue and reading apps, in every library, Books and Audiobooks alike, and titles added later stay hidden. Only your account changes; **Settings → Hidden** lists what you've hidden and brings it back. To see only some kinds of media, switch whole libraries off on the same page. Apps can sync all of this from `GET /api/hidden`. See [Hiding titles and libraries](docs/accounts-and-access.md#hiding-titles-and-media-folders).
 
 ## [1.13.0] - 2026-12-06
 

@@ -1,0 +1,151 @@
+{
+  "title": "Modifica dettagli",
+  "sections": "Sezioni",
+  "tabs": {
+    "details": "Dettagli",
+    "people": "Persone",
+    "description": "Descrizione",
+    "tags": "Etichette",
+    "artwork": "Immagini",
+    "identify": "Identifica"
+  },
+  "changed": "Modificato",
+  "loading": "Caricamento dei dettagli attuali…",
+  "loadFailed": "Impossibile caricare i dettagli attuali.",
+  "manyHint": "Le modifiche qui valgono per tutti. Un campo che lasci com'è mantiene il valore di ciascuno.",
+  "mixed": "Diverso: lascia vuoto per mantenere quello di ciascuno",
+  "mixedShort": "Diverso",
+  "renameHint": "Salvando, la serie viene rinominata per tutte le voci.",
+  "statusPlaceholder": "es. In corso, Completato",
+  "statuses": {
+    "ongoing": "In corso",
+    "completed": "Completato",
+    "hiatus": "In pausa",
+    "cancelled": "Cancellato",
+    "ended": "Concluso",
+    "returning": "Rinnovato"
+  },
+  "ageRatingHint": "Usato dal controllo parentale (Amministrazione → Utenti).",
+  "people": {
+    "commaHint": "Separa i nomi con le virgole.",
+    "chipHint": "Premi Invio o scrivi una virgola dopo ogni nome."
+  },
+  "description": {
+    "count": {
+      "one": "{number} carattere",
+      "other": "{number} caratteri"
+    }
+  },
+  "tags": {
+    "hint": "Scegli un genere già presente sul server o scrivine uno nuovo.",
+    "addGenre": "Aggiungi un genere",
+    "addTheme": "Aggiungi un tema",
+    "remove": "Rimuovi {name}"
+  },
+  "artwork": {
+    "currentPoster": "Poster attuale",
+    "newPoster": "Nuovo poster",
+    "newTag": "Nuovo",
+    "none": "Nessun poster",
+    "staged": "Viene salvato quando premi Salva.",
+    "previewFailed": "Questo link non si carica qui come immagine. Potrebbe funzionare al salvataggio, oppure provane un altro.",
+    "keepCurrent": "Mantieni quello attuale",
+    "lockedTitle": "Scelto a mano",
+    "unlockedTitle": "Non bloccato",
+    "lockedHint": "Scansioni e abbinamenti automatici mantengono questo poster.",
+    "unlockedHint": "Una scansione o un abbinamento automatico possono sostituire questo poster.",
+    "removeLock": "Rimuovi blocco",
+    "addLock": "Blocca",
+    "uploadLabel": "Dal tuo dispositivo",
+    "upload": "Scegli un'immagine",
+    "uploadHint": "JPEG, PNG o WebP, fino a 15 MB. Puoi anche trascinarla sul poster.",
+    "uploadHintMany": "Imposta lo stesso poster per tutti. JPEG, PNG o WebP, fino a 15 MB.",
+    "linkLabel": "Da un link",
+    "useLink": "Usa link",
+    "fromSearch": "Da una ricerca",
+    "useFrom": "Usa il poster di {title} da {source}",
+    "searchFirst": "Cerca in Identifica per scegliere qui il poster di un fornitore.",
+    "notImage": "Il file non è un'immagine.",
+    "tooBig": "L'immagine supera i 15 MB.",
+    "badLink": "Inserisci un link che inizi con http:// o https://.",
+    "failed": "Non è stato possibile scaricare il nuovo poster, quindi è stato mantenuto quello precedente. Le altre modifiche sono state salvate.",
+    "someFailed": {
+      "one": "Non è stato possibile scaricare il nuovo poster per {count} titolo, che mantiene quello vecchio.",
+      "other": "Non è stato possibile scaricare il nuovo poster per {count} titoli, che mantengono quello vecchio."
+    }
+  },
+  "identify": {
+    "intro": "Cerca su {provider} e prendi i dettagli che vuoi. Non si salva nulla finché non premi Salva.",
+    "queryLabel": "Titolo da cercare",
+    "failed": "La ricerca non è riuscita. Controlla Amministrazione → Metadati → Fonti e riprova.",
+    "useAll": "Usa tutto",
+    "useMatch": "Usa questo risultato",
+    "compareTitle": "Scegli cosa prendere da {source}",
+    "nothingNew": "In questo risultato non c'è nulla di diverso da quello che c'è ora.",
+    "use": "Usa",
+    "field": "Campo",
+    "current": "Ora",
+    "poster": "Poster",
+    "empty": "(vuoto)",
+    "syncEpisodes": "Aggiorna anche titolo, trama e data di messa in onda di ogni episodio",
+    "useSelected": "Usa selezionati",
+    "applied": {
+      "one": "Compilato {count} campo. Controllalo, poi premi Salva.",
+      "other": "Compilati {count} campi. Controllali, poi premi Salva."
+    },
+    "appliedSkipped": {
+      "one": "Compilato {count} campo, lasciati {skipped} bloccati com'erano. Premi Salva per mantenere le modifiche.",
+      "other": "Compilati {count} campi, lasciati {skipped} bloccati com'erano. Premi Salva per mantenere le modifiche."
+    }
+  },
+  "lock": {
+    "locked": "Bloccato: scansioni e abbinamenti automatici lo lasciano com'è. Fai clic per sbloccare.",
+    "unlocked": "Non bloccato: una scansione o un abbinamento automatico possono cambiarlo. Fai clic per bloccare.",
+    "some": "Bloccato su alcuni. Fai clic per sbloccarlo su tutti.",
+    "pending": "Salvare una modifica la blocca, così scansioni e abbinamenti la mantengono. Fai clic per salvare senza bloccare.",
+    "lock": "Blocca {field}",
+    "unlock": "Sblocca {field}",
+    "tagLocked": "Bloccato",
+    "tagPending": "Si blocca al salvataggio",
+    "tagUnlocking": "Si sblocca al salvataggio",
+    "tagSome": "In parte bloccato"
+  },
+  "language": {
+    "notSet": "Non impostata",
+    "other": "Altra…",
+    "list": "Elenco"
+  },
+  "errors": {
+    "titleRequired": "Il titolo non può essere vuoto.",
+    "number": "Usa un numero, come 2 o 2.5.",
+    "isbn": "Un ISBN ha 10 o 13 cifre.",
+    "language": "Usa un codice lingua come en, fr o pt-BR.",
+    "date": "Le date si ordinano meglio come anno (2019) o data completa (2019-06-26)."
+  },
+  "conflict": {
+    "message": "È stato modificato altrove dopo che l'hai aperto, quindi non è stato salvato nulla.",
+    "reload": "Ricarica",
+    "reloaded": "Ricaricato con i dettagli più recenti. Le tue modifiche qui restano; controllale e salva di nuovo."
+  },
+  "discard": {
+    "title": "Scartare le modifiche?",
+    "message": {
+      "one": "Hai {count} modifica non salvata. Chiudere senza salvarla?",
+      "other": "Hai {count} modifiche non salvate. Chiudere senza salvarle?"
+    },
+    "confirm": "Scarta",
+    "keep": "Continua a modificare"
+  },
+  "editingMany": "Modifica di {things}",
+  "editingTitles": {
+    "one": "Modifica di {count} titolo",
+    "other": "Modifica di {count} titoli"
+  },
+  "changes": {
+    "one": "{count} modifica",
+    "other": "{count} modifiche"
+  },
+  "noChanges": "Nessuna modifica da salvare",
+  "saved": "Salvato",
+  "saveFailed": "Salvataggio non riuscito."
+}

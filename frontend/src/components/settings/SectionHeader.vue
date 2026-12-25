@@ -1,6 +1,6 @@
 <template>
-  <!-- The top of a Settings or Admin section: its name (the phone's header bar already shows
-       it there), what it's for, and its actions on the right. -->
+  <!-- The top of a Settings or Admin section: its name (on phones the page's title row
+       already shows it), what it's for, and its actions on the right. -->
   <div class="flex flex-wrap items-start justify-between gap-3">
     <div class="min-w-0 flex-1 basis-64">
       <h2 class="hidden md:block text-lg font-semibold text-foreground tracking-tight">{{ title }}</h2>

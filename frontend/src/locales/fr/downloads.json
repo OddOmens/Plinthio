@@ -20,7 +20,7 @@
   "openItem": "Ouvrir {title}",
   "removeItemLabel": "Supprimer le téléchargement de {title}",
   "remove": "Supprimer le téléchargement",
-  "removeConfirm": "Supprimer « {title} » de cet appareil ? Il reste dans votre bibliothèque.",
+  "removeConfirm": "Supprimer « {title} » de cet appareil ? Il reste sur le serveur.",
   "empty": {
     "title": "Aucun téléchargement pour l'instant",
     "hint": "Utilisez {action} dans le menu ⋮ d'un titre, ou le bouton de téléchargement d'un volume de manga.",

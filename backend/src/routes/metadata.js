@@ -1,39 +1,36 @@
 import express from 'express';
 import fs from 'fs';
 import path from 'path';
+import crypto from 'crypto';
+import multer from 'multer';
+import rateLimit from 'express-rate-limit';
 import { getDb } from '../config/database.js';
+import { VIDEO_MEDIA_TYPES } from '../config/mediaTypes.js';
 import { authenticateToken, requireEditor, canEditLibrary } from '../middleware/auth.js';
-import { config } from '../config/env.js';
 import {
-  searchExternalMetadata,
-  fetchTmdbSeason,
   fetchTmdbEpisode,
   fetchMangaDexVolumeCovers,
-  findBookMatches,
   fetchBookDetails,
   fetchResultDetails,
-  fetchComicIssueCovers,
-  fetchShowEpisodes,
-  searchMetadata,
-  rankBookResults
+  searchMetadata
 } from '../services/externalMetadata.js';
 import { AUDIBLE_REGIONS } from '../services/audible.js';
 import { normalizeIsbn, normalizeLanguage } from '../services/bookMetadata.js';
-import { getThumbnailPath, THUMB_WIDTHS } from '../services/thumbnails.js';
-import { invalidateCoverCache } from './media.js';
-import { downloadCover, downloadCoverBuffer, saveCoverJpeg, cleanSearchTitle } from '../services/artwork.js';
+import { downloadCoverBuffer, coverJpeg, writeCoverFile, stageCoverFile, commitCoverFile, discardCoverFile } from '../services/artwork.js';
 import { parseMediaTitle, suggestCleanTitle } from '../services/titleCleaner.js';
 import { isMetadataIgnored } from '../services/metadataGaps.js';
-import multer from 'multer';
-import sharp from 'sharp';
 import { logger, oneLine, oneLineError } from '../services/logger.js';
 import { shapeItems, shapeItem } from '../services/itemView.js';
 import { handle, serverError } from '../utils/http.js';
 import { sendError } from '../errors.js';
-import { AGE_RATINGS, ratingRank, isLimitedAccount } from '../services/visibility.js';
-import rateLimit from 'express-rate-limit';
+import { AGE_RATINGS, ratingRank, isLimitedAccount, accessSql } from '../services/visibility.js';
 import { resetCredits } from '../services/credits.js';
+import { rememberAniListIds } from '../services/anilist.js';
 import { ITEM_ID_RE } from '../utils/ids.js';
+import { matchItemMetadata, seasonEpisodeFromVolume } from '../services/metadataMatch.js';
+import {
+  mergeLocks, serializeLocks, readLockRequest, isLocked, addLockSql, unlessLocked, coverProtected, METADATA_STAMP, newestMetadataStamp
+} from '../services/metadataLocks.js';
 
 const router = express.Router();
 
@@ -49,39 +46,10 @@ const coverUpload = multer({
   }
 });
 
-// Media types a metadata provider exists for (see services/externalMetadata.js).
-const MATCHABLE_TYPES = new Set(['manga', 'book', 'audiobook', 'movie', 'show', 'anime']);
-
-// Auto-match already has the TMDB result, so store its score as the world rating.
-async function saveMatchedRating(db, itemId, result) {
-  if (result?.source !== 'tmdb' || result.rating == null) return;
-  await db.run(
-    `UPDATE items SET external_rating = ?, external_rating_votes = ?, external_rating_source = 'tmdb',
-       external_rating_checked_at = CURRENT_TIMESTAMP
-     WHERE id = ?`,
-    [result.rating, result.ratingVotes ?? null, itemId]
-  );
-}
-
-async function writeCoverJpeg(buffer, coverFilename) {
-  const fullPath = path.join(config.coversDir, coverFilename);
-  await sharp(buffer)
-    .rotate() // EXIF orientation
-    .resize(1200, 1800, { fit: 'inside', withoutEnlargement: true })
-    .jpeg({ quality: 88 })
-    .toFile(fullPath);
-  return coverFilename;
-}
-
-function clearCachedThumbnails(itemId) {
-  for (const width of THUMB_WIDTHS) {
-    const thumbPath = getThumbnailPath(itemId, width);
-    if (fs.existsSync(thumbPath)) {
-      try { fs.unlinkSync(thumbPath); } catch (e) { /* ignore */ }
-    }
-  }
-  invalidateCoverCache(itemId);
-}
+// An uploaded cover counts as chosen by a person: it's marked 'upload' and locked, so scans
+// and matches keep it.
+const UPLOADED_COVER_SQL = `cover_path = ?, cover_source = 'upload', ${addLockSql('cover')},
+  metadata_updated_at = ${METADATA_STAMP}, updated_at = CURRENT_TIMESTAMP`;
 
 router.use(authenticateToken);
 
@@ -99,17 +67,14 @@ router.post('/cover/:itemId', requireEditor, coverUpload.single('cover'), async 
     const item = await db.get('SELECT id FROM items WHERE id = ?', [itemId]);
     if (!item) return res.status(404).json({ error: 'Item not found' });
 
-    const coverFilename = await writeCoverJpeg(req.file.buffer, `${itemId}.jpg`);
-    await db.run(
-      'UPDATE items SET cover_path = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?',
-      [coverFilename, itemId]
-    );
-    clearCachedThumbnails(itemId);
+    const coverFilename = writeCoverFile(itemId, await coverJpeg(req.file.buffer));
+    await db.run(`UPDATE items SET ${UPLOADED_COVER_SQL} WHERE id = ?`, [coverFilename, itemId]);
 
     logger.info('media', `Cover art replaced for item ${itemId} by ${req.user.username}`);
-    res.json({ message: 'Cover art updated' });
+    const updated = await db.get('SELECT * FROM items WHERE id = ?', [itemId]);
+    res.json({ message: 'Cover art updated', item: await shapeItem(db, updated, req.user) });
   } catch (err) {
-    console.error('[metadata] cover upload failed:', oneLineError(err));
+    logger.error('metadata', `Cover upload failed: ${oneLineError(err)}`);
     res.status(500).json({ error: 'Could not process that image' });
   }
 });
@@ -131,19 +96,16 @@ router.post('/series-cover', requireEditor, coverUpload.single('cover'), async (
     const items = await db.all(`SELECT id FROM items WHERE ${where}`, params);
     if (items.length === 0) return res.status(404).json({ error: 'Series not found' });
 
+    const jpeg = await coverJpeg(req.file.buffer);
     for (const item of items) {
-      await writeCoverJpeg(req.file.buffer, `${item.id}.jpg`);
-      await db.run(
-        'UPDATE items SET cover_path = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?',
-        [`${item.id}.jpg`, item.id]
-      );
-      clearCachedThumbnails(item.id);
+      const coverFilename = writeCoverFile(item.id, jpeg);
+      await db.run(`UPDATE items SET ${UPLOADED_COVER_SQL} WHERE id = ?`, [coverFilename, item.id]);
     }
 
     logger.info('media', `Cover art replaced for series "${seriesName}" (${items.length} items) by ${req.user.username}`);
     res.json({ message: `Cover art updated for ${items.length} item(s)`, count: items.length });
   } catch (err) {
-    console.error('[metadata] series cover upload failed:', oneLineError(err));
+    logger.error('metadata', `Series cover upload failed: ${oneLineError(err)}`);
     res.status(500).json({ error: 'Could not process that image' });
   }
 });
@@ -209,8 +171,7 @@ router.get('/search', noKidsAccounts, searchLimiter, async (req, res) => {
 
   try {
     // Strip filename year/scene tags from video titles, as the scanner does.
-    const VIDEO_TYPES = new Set(['movie', 'show', 'anime']);
-    const parsed = VIDEO_TYPES.has(mediaType) ? parseMediaTitle(query) : null;
+    const parsed = VIDEO_MEDIA_TYPES.includes(mediaType) ? parseMediaTitle(query) : null;
     const searchQuery = parsed ? (parsed.cleanTitle || query.trim()) : query.trim();
     const searchYear = year || (parsed?.year ?? null);
 
@@ -227,7 +188,7 @@ router.get('/search', noKidsAccounts, searchLimiter, async (req, res) => {
       return sendError(req, res, 'P404');
     }
     // One line, so request text can't fake a log line.
-    console.error(`[metadata] Search failed for mediaType="${oneLine(mediaType)}" query="${oneLine(query)}":`, oneLineError(err));
+    logger.error('metadata', `Search failed for mediaType="${oneLine(mediaType)}" query="${oneLine(query)}": ${oneLineError(err)}`);
 
     if (err.status === 401 || err.status === 403) {
       return sendError(req, res, 'P401', {
@@ -267,8 +228,15 @@ router.get('/details', noKidsAccounts, detailsLimiter, async (req, res) => {
 });
 
 // Items for title cleanup and metadata inspection.
+const ADMIN_ITEM_ORDER = {
+  title: 'i.title COLLATE NOCASE ASC, i.id',
+  added: 'i.created_at DESC, i.id',
+  edited: 'i.metadata_updated_at IS NULL, i.metadata_updated_at DESC, i.id'
+};
+
 router.get('/admin/items', requireEditor, async (req, res) => {
   const { libraryId, mediaType, filter = 'all', search = '', limit = 100, offset = 0 } = req.query;
+  const sort = Object.hasOwn(ADMIN_ITEM_ORDER, req.query.sort) ? req.query.sort : 'title';
 
   try {
     const db = await getDb();
@@ -298,11 +266,12 @@ router.get('/admin/items', requireEditor, async (req, res) => {
              i.cover_path, i.cover_source, i.media_type, i.duration, i.file_size,
              i.format, i.description, i.release_date, i.genres, i.artists, i.updated_at,
              i.themes, i.publisher, i.status, i.age_rating, i.metadata_ignored,
+             i.locked_fields, i.metadata_updated_at, i.created_at,
              l.name as library_name, l.type as library_type, l.ignore_missing_metadata
       FROM items i
       LEFT JOIN libraries l ON i.library_id = l.id
       ${whereClause}
-      ORDER BY i.title ASC
+      ORDER BY ${ADMIN_ITEM_ORDER[sort]}
     `;
 
     let allRows = await db.all(sql, params);
@@ -383,10 +352,10 @@ router.get('/admin/items', requireEditor, async (req, res) => {
       totalDirty,
       totalMissingCover,
       totalMissingMeta,
-      totalIgnored
+      totalIgnored,
+      sort
     });
   } catch (err) {
-    console.error('[metadata] admin/items error:', oneLineError(err));
     serverError(req, res, err);
   }
 });
@@ -426,21 +395,23 @@ router.post('/admin/batch-clean-titles', requireEditor, async (req, res) => {
     const results = [];
 
     for (const id of itemIds) {
-      const item = await db.get('SELECT id, title, path, series, release_date FROM items WHERE id = ?', [id]);
-      if (!item) continue;
+      const item = await db.get('SELECT id, title, path, series, release_date, locked_fields FROM items WHERE id = ?', [id]);
+      // A title someone typed and locked isn't tidied.
+      if (!item || isLocked(item, 'title')) continue;
 
       const suggestion = suggestCleanTitle(item);
       const cleanTitle = suggestion?.title;
       const detectedYear = suggestion?.year;
 
       if (cleanTitle && cleanTitle !== item.title) {
+        // A date someone cleared and locked stays empty.
         let releaseDate = item.release_date;
-        if (!releaseDate && detectedYear) {
+        if (!releaseDate && detectedYear && !isLocked(item, 'release_date')) {
           releaseDate = String(detectedYear);
         }
 
         await db.run(
-          'UPDATE items SET title = ?, release_date = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?',
+          `UPDATE items SET ${unlessLocked('title', '?')}, ${unlessLocked('release_date', '?')}, updated_at = CURRENT_TIMESTAMP WHERE id = ?`,
           [cleanTitle, releaseDate, id]
         );
         updatedCount++;
@@ -451,387 +422,10 @@ router.post('/admin/batch-clean-titles', requireEditor, async (req, res) => {
     logger.info('metadata', `Batch cleaned titles for ${updatedCount} item(s) by ${req.user.username}`);
     res.json({ message: `Cleaned ${updatedCount} title(s)`, updatedCount, results });
   } catch (err) {
-    console.error('[metadata] batch-clean-titles error:', oneLineError(err));
     serverError(req, res, err);
   }
 });
 
-/**
- * Matches an item against external providers and updates its fields, cover, credits and rating:
- * movies as a movie, shows/anime per episode (keeping the series name), manga per volume.
- * Frame-grab covers (cover_source 'frame') are replaced even when overwriteCover is false.
- */
-export async function matchItemMetadata(db, item, {
-  overwriteCover = false,
-  useCanonicalTitle = true,
-  tmdbSeasonCache = null,
-  mangaDexCoverCache = null
-} = {}) {
-  const filename = path.basename(item.path);
-  const parsedPath = parseMediaTitle(filename);
-  const parsedTitle = parseMediaTitle(item.title);
-  const cleanTitle = parsedPath.cleanTitle || parsedTitle.cleanTitle || item.title;
-  const year = parsedPath.year || parsedTitle.year || (item.release_date ? item.release_date.slice(0, 4) : null);
-
-  if (!MATCHABLE_TYPES.has(item.media_type)) {
-    const err = new Error(`No metadata source for ${item.media_type}s yet`);
-    err.code = 'UNMATCHABLE_TYPE';
-    err.cleanTitle = cleanTitle;
-    err.year = year;
-    throw err;
-  }
-
-  if (item.media_type === 'book') {
-    return matchBookMetadata(db, item, { overwriteCover, useCanonicalTitle, cleanTitle, year });
-  }
-  if (item.media_type === 'audiobook') {
-    return matchAudiobookMetadata(db, item, { overwriteCover, useCanonicalTitle, cleanTitle, year });
-  }
-
-  const isTv = parsedPath.isTv || item.media_type === 'show' || item.media_type === 'anime';
-  let season = parsedPath.season;
-  let episode = parsedPath.episode;
-  if (isTv && (season == null || episode == null) && item.volume != null) {
-    const s = Math.floor(item.volume);
-    const ep = Math.round((item.volume - s) * 1000);
-    if (ep > 0) {
-      season = s;
-      episode = ep;
-    }
-  }
-
-  let queryTitle = cleanTitle;
-  if (isTv) {
-    queryTitle = parsedPath.series || item.series || cleanTitle;
-  } else if (item.media_type === 'manga') {
-    queryTitle = item.series || cleanTitle.replace(/v(?:ol(?:ume)?)?\s*(\d+(?:\.\d+)?)/i, '').replace(/ch(?:apter)?\s*(\d+(?:\.\d+)?)/i, '').replace(/#\s*(\d+(?:\.\d+)?)/i, '').trim();
-  }
-
-  const searchResults = await searchExternalMetadata(item.media_type, queryTitle, year);
-
-  if (!searchResults || searchResults.length === 0) {
-    const err = new Error('No metadata found on external provider');
-    err.code = 'NO_METADATA_FOUND';
-    err.cleanTitle = cleanTitle;
-    err.year = year;
-    throw err;
-  }
-
-  const best = (year && searchResults.find((r) => (r.releaseDate || '').startsWith(String(year)))) || searchResults[0];
-
-  let newTitle = (useCanonicalTitle && best.title) ? best.title : cleanTitle;
-  let newOverview = best.overview || item.description;
-  let newReleaseDate = best.releaseDate || (year ? String(year) : item.release_date);
-  let newAuthor = best.author || item.author;
-  let newArtists = best.artists || item.artists;
-  let newSeries = item.series;
-  let newVolume = item.volume;
-  let targetCoverUrl = best.coverUrl;
-  let matchedRating = best;
-
-  if (isTv) {
-    newSeries = best.title || item.series;
-    if (best.source === 'tmdb' && season != null && episode != null) {
-      let seasonData = null;
-      const cacheKey = `${best.externalId}_s${season}`;
-      if (tmdbSeasonCache?.has(cacheKey)) {
-        seasonData = tmdbSeasonCache.get(cacheKey);
-      } else {
-        seasonData = await fetchTmdbSeason(best.externalId, season);
-        if (tmdbSeasonCache && seasonData) {
-          tmdbSeasonCache.set(cacheKey, seasonData);
-        }
-      }
-
-      if (seasonData?.episodes) {
-        const found = seasonData.episodes.find((e) => Number(e.episode_number) === Number(episode));
-        if (found) {
-          const directors = (found.crew || []).filter((c) => c.job === 'Director').map((c) => c.name).filter(Boolean);
-          const cast = (found.guest_stars || []).slice(0, 5).map((c) => c.name).filter(Boolean);
-
-          if (useCanonicalTitle && found.name) {
-            newTitle = found.name;
-          } else if (parsedPath.episodeTitle) {
-            newTitle = parsedPath.episodeTitle;
-          }
-          if (found.overview) newOverview = found.overview;
-          if (found.air_date) newReleaseDate = found.air_date;
-          if (found.still_path) {
-            targetCoverUrl = `https://image.tmdb.org/t/p/w500${found.still_path}`;
-          }
-          if (directors.length) newAuthor = directors.join(', ');
-          if (cast.length) newArtists = cast.join(', ');
-          if (found.vote_count > 0 && typeof found.vote_average === 'number') {
-            matchedRating = {
-              source: 'tmdb',
-              rating: found.vote_average,
-              ratingVotes: found.vote_count
-            };
-          }
-        }
-      }
-    } else if (best.source === 'tvmaze' && season != null && episode != null) {
-      const found = (await fetchShowEpisodes(best.externalId)).get(`${Number(season)}x${Number(episode)}`);
-      if (found) {
-        newTitle = useCanonicalTitle && found.name ? found.name : (parsedPath.episodeTitle || cleanTitle);
-        if (found.overview) newOverview = found.overview;
-        if (found.airdate) newReleaseDate = found.airdate;
-        if (found.stillUrl) targetCoverUrl = found.stillUrl;
-      } else {
-        newTitle = parsedPath.episodeTitle || cleanTitle;
-      }
-    } else {
-      newTitle = parsedPath.episodeTitle || cleanTitle;
-    }
-    if (newVolume == null && season != null && episode != null) {
-      newVolume = parseInt(season, 10) + parseInt(episode, 10) / 1000;
-    }
-  } else if (item.media_type === 'manga') {
-    newSeries = best.title || item.series;
-    let vol = item.volume;
-    if (vol == null) {
-      const volMatch = filename.match(/v(?:ol(?:ume)?)?\s*(\d+(?:\.\d+)?)/i)
-        || filename.match(/ch(?:apter)?\s*(\d+(?:\.\d+)?)/i)
-        || filename.match(/#\s*(\d+(?:\.\d+)?)/i)
-        || item.title.match(/v(?:ol(?:ume)?)?\s*(\d+(?:\.\d+)?)/i);
-      if (volMatch) vol = parseFloat(volMatch[1]);
-    }
-    if (vol != null) {
-      newVolume = vol;
-      newTitle = useCanonicalTitle ? `${best.title}, Vol. ${vol}` : item.title;
-      // MangaDex has a cover per volume, Comic Vine one per issue.
-      if ((best.source === 'mangadex' || best.source === 'comicvine') && best.externalId) {
-        const cacheKey = `${best.source}:${best.externalId}`;
-        let volumeCovers = null;
-        if (mangaDexCoverCache?.has(cacheKey)) {
-          volumeCovers = mangaDexCoverCache.get(cacheKey);
-        } else {
-          volumeCovers = best.source === 'mangadex'
-            ? await fetchMangaDexVolumeCovers(best.externalId)
-            : await fetchComicIssueCovers(best.externalId);
-          if (mangaDexCoverCache) mangaDexCoverCache.set(cacheKey, volumeCovers);
-        }
-        if (volumeCovers) {
-          const volKey = String(vol);
-          const volKeyInt = String(Math.floor(vol));
-          const volKeyPad = String(vol).padStart(2, '0');
-          const volCover = volumeCovers.get(volKey) || volumeCovers.get(volKeyInt) || volumeCovers.get(volKeyPad);
-          if (volCover) targetCoverUrl = volCover;
-        }
-      }
-    } else {
-      newTitle = (useCanonicalTitle && best.title) ? best.title : cleanTitle;
-    }
-  }
-
-  const isFrame = item.cover_source === 'frame';
-  const shouldDownloadCover = targetCoverUrl && (!item.cover_path || overwriteCover || isFrame);
-  let newCoverPath = null;
-  if (shouldDownloadCover) {
-    try {
-      newCoverPath = await downloadCover(targetCoverUrl, item.id);
-    } catch (e) {
-      logger.warn('metadata', `Cover download failed for ${item.id}: ${e.message}`);
-    }
-  }
-
-  const newGenres = Array.isArray(best.genres) ? best.genres.join(', ') : (best.genres || item.genres);
-  const coverToSave = newCoverPath || item.cover_path;
-  const coverSource = newCoverPath ? (best.source || 'provider') : item.cover_source;
-
-  await db.run(
-    `UPDATE items SET
-      title = ?, description = ?, release_date = ?, author = ?, artists = ?,
-      series = COALESCE(?, series), volume = COALESCE(?, volume),
-      genres = ?, cover_path = ?, cover_source = ?, updated_at = CURRENT_TIMESTAMP
-     WHERE id = ?`,
-    [
-      newTitle,
-      newOverview,
-      newReleaseDate,
-      newAuthor,
-      newArtists,
-      newSeries || null,
-      newVolume != null ? newVolume : null,
-      newGenres,
-      coverToSave,
-      coverSource,
-      item.id
-    ]
-  );
-
-  await saveMatchedRating(db, item.id, matchedRating);
-  if (best.source === 'tmdb') {
-    await resetCredits(db, item, best.externalId);
-  }
-
-  const updated = await db.get('SELECT * FROM items WHERE id = ?', [item.id]);
-
-  return {
-    success: true,
-    id: item.id,
-    originalTitle: item.title,
-    cleanTitle,
-    matchedTitle: newTitle,
-    year: best.releaseDate ? best.releaseDate.slice(0, 4) : year,
-    posterUpdated: !!newCoverPath,
-    item: updated,
-    matched: best
-  };
-}
-
-// Minimum title (and author) overlap for an unattended book match.
-const BOOK_MATCH_MIN_SCORE = 35;
-
-// Matches a book by ISBN, else title and author. The file knows its edition best, so a match
-// only fills gaps, and only renames a book still titled by its file name.
-async function matchBookMetadata(db, item, { overwriteCover, useCanonicalTitle, cleanTitle, year }) {
-  const fileName = path.basename(item.path, path.extname(item.path));
-  const titleIsFileName = item.title === fileName;
-  const ranked = await findBookMatches({ title: titleIsFileName ? cleanTitle : item.title, author: item.author, isbn: item.isbn, language: item.language });
-  if (!ranked.length || ranked[0].score < BOOK_MATCH_MIN_SCORE) {
-    const err = new Error(ranked.length ? 'No confident match on Google Books or Open Library' : 'No metadata found on external provider');
-    err.code = 'NO_METADATA_FOUND';
-    err.cleanTitle = cleanTitle;
-    err.year = year;
-    throw err;
-  }
-  const best = await fetchBookDetails(ranked[0]);
-  // ISBN and publisher are edition-specific, so only stored from an ISBN match.
-  const sameEdition = !!item.isbn && best.isbn === item.isbn;
-
-  const newTitle = useCanonicalTitle && titleIsFileName && best.title
-    ? (best.subtitle ? `${best.title}: ${best.subtitle}` : best.title)
-    : item.title;
-  const unknownAuthor = !item.author || item.author === 'Unknown Author';
-
-  let newCoverPath = null;
-  if (best.coverUrl && (!item.cover_path || overwriteCover || item.cover_source === 'frame')) {
-    try {
-      newCoverPath = await downloadCover(best.coverUrl, item.id);
-    } catch (e) {
-      logger.warn('metadata', `Cover download failed for ${item.id}: ${e.message}`);
-    }
-  }
-
-  await db.run(
-    `UPDATE items SET
-      title = ?, author = ?,
-      description = COALESCE(description, ?), release_date = COALESCE(release_date, ?),
-      publisher = COALESCE(publisher, ?), genres = COALESCE(genres, ?),
-      language = COALESCE(language, ?),
-      cover_path = COALESCE(?, cover_path), cover_source = CASE WHEN ? IS NULL THEN cover_source ELSE ? END,
-      updated_at = CURRENT_TIMESTAMP
-     WHERE id = ?`,
-    [
-      newTitle,
-      unknownAuthor ? (best.author || item.author) : item.author,
-      best.overview || null,
-      best.releaseDate || null,
-      sameEdition ? best.publisher || null : null,
-      best.genres?.length ? best.genres.join(', ') : null,
-      best.language || null,
-      newCoverPath,
-      newCoverPath,
-      best.source,
-      item.id
-    ]
-  );
-  if (newCoverPath) clearCachedThumbnails(item.id);
-
-  const updated = await db.get('SELECT * FROM items WHERE id = ?', [item.id]);
-  return {
-    success: true,
-    id: item.id,
-    originalTitle: item.title,
-    cleanTitle,
-    matchedTitle: newTitle,
-    year: best.releaseDate ? best.releaseDate.slice(0, 4) : year,
-    posterUpdated: !!newCoverPath,
-    item: updated,
-    matched: best
-  };
-}
-
-// Matches an audiobook on Audible; like books, fills gaps and only renames one still titled
-// by its file name.
-async function matchAudiobookMetadata(db, item, { overwriteCover, useCanonicalTitle, cleanTitle, year }) {
-  const fileName = path.basename(item.path, path.extname(item.path));
-  const titleIsFileName = item.title === fileName;
-  const title = titleIsFileName ? cleanTitle : item.title;
-  const author = item.author && item.author !== 'Unknown Author' ? item.author : null;
-  const mainTitle = String(title || '').split(/:|\s[-–]\s|\(/)[0].trim() || title;
-  const search = async (query) => (await searchMetadata('audiobook', query, { language: item.language, firstOnly: true })).results;
-  let results = await search([mainTitle, author?.split(',')[0]].filter(Boolean).join(' '));
-  if (!results.length && author) results = await search(mainTitle);
-  const ranked = rankBookResults(results, { title, author });
-  if (!ranked.length || ranked[0].score < BOOK_MATCH_MIN_SCORE) {
-    const err = new Error(ranked.length ? 'No confident match on Audible' : 'No metadata found on external provider');
-    err.code = 'NO_METADATA_FOUND';
-    err.cleanTitle = cleanTitle;
-    err.year = year;
-    throw err;
-  }
-  const best = await fetchResultDetails(ranked[0]);
-
-  const newTitle = useCanonicalTitle && titleIsFileName && best.title
-    ? (best.subtitle ? `${best.title}: ${best.subtitle}` : best.title)
-    : item.title;
-  // Only take the number if the series matches the one Audible named.
-  const sameSeries = !item.series || (best.series && item.series.toLowerCase() === best.series.toLowerCase());
-
-  let newCoverPath = null;
-  if (best.coverUrl && (!item.cover_path || overwriteCover || item.cover_source === 'frame')) {
-    try {
-      newCoverPath = await downloadCover(best.coverUrl, item.id);
-    } catch (e) {
-      logger.warn('metadata', `Cover download failed for ${item.id}: ${e.message}`);
-    }
-  }
-
-  await db.run(
-    `UPDATE items SET
-      title = ?, author = ?, artists = COALESCE(artists, ?),
-      series = COALESCE(series, ?), volume = COALESCE(volume, ?),
-      description = COALESCE(description, ?), release_date = COALESCE(release_date, ?),
-      publisher = COALESCE(publisher, ?), genres = COALESCE(genres, ?), language = COALESCE(language, ?),
-      cover_path = COALESCE(?, cover_path), cover_source = CASE WHEN ? IS NULL THEN cover_source ELSE ? END,
-      updated_at = CURRENT_TIMESTAMP
-     WHERE id = ?`,
-    [
-      newTitle,
-      author || best.author || item.author,
-      best.artists || null,
-      best.series || null,
-      sameSeries ? best.seriesNumber ?? null : null,
-      best.overview || null,
-      best.releaseDate || null,
-      best.publisher || null,
-      best.genres?.length ? best.genres.join(', ') : null,
-      best.language || null,
-      newCoverPath,
-      newCoverPath,
-      best.source,
-      item.id
-    ]
-  );
-  if (newCoverPath) clearCachedThumbnails(item.id);
-
-  const updated = await db.get('SELECT * FROM items WHERE id = ?', [item.id]);
-  return {
-    success: true,
-    id: item.id,
-    originalTitle: item.title,
-    cleanTitle,
-    matchedTitle: newTitle,
-    year: best.releaseDate ? best.releaseDate.slice(0, 4) : year,
-    posterUpdated: !!newCoverPath,
-    item: updated,
-    matched: best
-  };
-}
-
-// Batch auto-match.
 router.post('/admin/batch-match', requireEditor, async (req, res) => {
   const { itemIds, overwriteCovers = false, useCanonicalTitle = true } = req.body;
   if (!Array.isArray(itemIds) || itemIds.length === 0) {
@@ -885,7 +479,6 @@ router.post('/admin/batch-match', requireEditor, async (req, res) => {
       results
     });
   } catch (err) {
-    console.error('[metadata] batch-match error:', oneLineError(err));
     serverError(req, res, err);
   }
 });
@@ -920,270 +513,435 @@ router.post('/admin/match-single/:itemId', requireEditor, handle(async (req, res
   }
 }));
 
-// Apply a chosen external result to an item.
+// ─── Saving edits ────────────────────────────────────────────────────────────────────────
+// Both editors write only the fields a request carries, so a partial save leaves the rest
+// alone. Every field written is locked, so a rescan or auto-match can't undo it; `locks`
+// ({ title: false }) locks or unlocks fields explicitly. `expectedUpdatedAt` is the
+// metadata_updated_at the editor loaded: if the title changed since, nothing is written and
+// the answer is P407 with the current values.
+
+const COVER_FAILED = 'The cover could not be downloaded, so the old one was kept.';
+
+// Checked before anything is written: a refused save mustn't leave half its changes (or a
+// new cover) behind. `single`: the fields only /apply takes.
+function readEdit(body, { single = false } = {}) {
+  const { volume, isbn, language, ageRating, expectedUpdatedAt } = body;
+  let number = null;
+  let isbnValue = null;
+  if (single) {
+    number = volume === undefined || volume === null || volume === '' ? null : Number(volume);
+    if (number !== null && !(Number.isFinite(number) && number >= 0 && number < 100000)) {
+      return { error: 'The number in the series must be a positive number' };
+    }
+    isbnValue = isbn ? normalizeIsbn(isbn) : null;
+    if (isbn && !isbnValue) return { error: 'That ISBN is not valid. Check the digits (10 or 13).' };
+  }
+  const languageValue = language ? normalizeLanguage(language) : null;
+  if (language && !languageValue) return { error: 'Language must be a language code such as "en" or "pt-BR".' };
+  if (ageRating && !AGE_RATINGS.includes(ageRating)) {
+    return { error: `Age rating must be one of: ${AGE_RATINGS.join(', ')}` };
+  }
+  if (expectedUpdatedAt != null && typeof expectedUpdatedAt !== 'string') {
+    return { error: 'expectedUpdatedAt must be the metadata_updated_at the item was loaded with' };
+  }
+  const locks = readLockRequest(body.locks);
+  if (locks.error) return { error: locks.error };
+  // An empty stamp is a client that has none, not one that matches nothing.
+  return { number, isbnValue, languageValue, locks, expected: expectedUpdatedAt || null };
+}
+
+const joinList = (value) => (Array.isArray(value) ? value.join(', ') : (value || null));
+
+// [column, value] for each field present; column names are also the lock names.
+function editColumns(values, edit) {
+  const columns = [];
+  if (values.title) columns.push(['title', values.title]);
+  if (values.author !== undefined) columns.push(['author', values.author || null]);
+  if (values.artists !== undefined) columns.push(['artists', values.artists || null]);
+  if (values.series !== undefined) columns.push(['series', values.series || null]);
+  if (values.volume !== undefined) columns.push(['volume', edit.number]);
+  if (values.description !== undefined) columns.push(['description', values.description || null]);
+  if (values.releaseDate !== undefined) columns.push(['release_date', values.releaseDate || null]);
+  if (values.genres !== undefined) columns.push(['genres', joinList(values.genres)]);
+  if (values.themes !== undefined) columns.push(['themes', joinList(values.themes)]);
+  if (values.publisher !== undefined) columns.push(['publisher', values.publisher || null]);
+  if (values.status !== undefined) columns.push(['status', values.status || null]);
+  if (values.isbn !== undefined) columns.push(['isbn', edit.isbnValue]);
+  if (values.language !== undefined) columns.push(['language', edit.languageValue]);
+  if (values.ageRating !== undefined) columns.push(['age_rating', values.ageRating || null]);
+  return columns;
+}
+
+// A TMDB result's score, kept as the world rating.
+function tmdbRating(source, rating, votes) {
+  if (source !== 'tmdb' || typeof rating !== 'number' || rating < 0 || rating > 10) return null;
+  return { rating, votes: Number.isInteger(votes) ? votes : null };
+}
+
+function hasChanges({ columns, cover, rating }, locks) {
+  return columns.length > 0 || !!cover || !!rating || locks.add.length > 0 || locks.remove.length > 0;
+}
+
+/**
+ * One UPDATE for an edit: its columns, cover and rating, and the fields it locks. With
+ * `expected`, only written if the row is still the one the editor loaded; returns whether
+ * it was.
+ */
+async function writeEdit(db, item, { columns, cover, rating }, locks, expected = null) {
+  const sets = columns.map(([column]) => `${column} = ?`);
+  const params = columns.map(([, value]) => value);
+  // An 'upload' cover is protected even without its lock, so unlocking the cover also drops
+  // that mark ('provider': real art, but replaceable), or nothing could replace it again.
+  const unlockCover = locks.remove.includes('cover');
+  if (cover) {
+    sets.push('cover_path = ?', 'cover_source = ?');
+    params.push(cover.path, unlockCover && cover.source === 'upload' ? 'provider' : cover.source);
+  } else if (unlockCover) {
+    sets.push("cover_source = CASE WHEN cover_source = 'upload' THEN 'provider' ELSE cover_source END");
+  }
+  if (rating) {
+    sets.push('external_rating = ?', 'external_rating_votes = ?', "external_rating_source = 'tmdb'", 'external_rating_checked_at = CURRENT_TIMESTAMP');
+    params.push(rating.rating, rating.votes);
+  }
+  const written = columns.map(([column]) => column);
+  if (cover?.lock) written.push('cover');
+  sets.push('locked_fields = ?');
+  params.push(serializeLocks(mergeLocks(item.locked_fields, { add: [...written, ...locks.add], remove: locks.remove })));
+  sets.push(`metadata_updated_at = ${METADATA_STAMP}`, 'updated_at = CURRENT_TIMESTAMP');
+
+  let where = 'id = ?';
+  params.push(item.id);
+  if (expected != null) {
+    where += ' AND (metadata_updated_at IS ? OR updated_at IS ?)';
+    params.push(expected, expected);
+  }
+  const result = await db.run(`UPDATE items SET ${sets.join(', ')} WHERE ${where}`, params);
+  return result.changes > 0;
+}
+
+// The editor's copy is out of date. Either stamp is accepted, so a client that only knows
+// updated_at still works (it may see a conflict for a chapter edit or rescan as well).
+function changedSince(item, expected) {
+  return expected != null && expected !== item.metadata_updated_at && expected !== item.updated_at;
+}
+
+async function sendConflict(req, res, db, itemId) {
+  const current = await db.get('SELECT * FROM items WHERE id = ?', [itemId]);
+  return sendError(req, res, 'P407', { extra: { item: current ? await shapeItem(db, current, req.user) : null } });
+}
+
+async function fetchCoverJpeg(url) {
+  return coverJpeg(await downloadCoverBuffer(url));
+}
+
+// A new cover is staged beside the one in use and only put in place once the save is written,
+// so a refused or failed save leaves the cover on disk as it was.
+function stageCover(itemId, jpeg, source, lock) {
+  try {
+    const staged = stageCoverFile(itemId, jpeg);
+    return { staged, path: staged.filename, source, lock };
+  } catch (err) {
+    logger.warn('metadata', `Could not save the cover for ${itemId}: ${oneLine(err.message)}`);
+    return null;
+  }
+}
+
+function placeCover(plan) {
+  const staged = plan.cover?.staged;
+  if (!staged) return;
+  plan.cover.staged = null;
+  try {
+    commitCoverFile(staged);
+  } catch (err) {
+    logger.warn('metadata', `Could not save the cover for ${staged.itemId}: ${oneLine(err.message)}`);
+    plan.coverError = true;
+  }
+}
+
+function dropCover(plan) {
+  discardCoverFile(plan.cover?.staged);
+  if (plan.cover) plan.cover.staged = null;
+}
+
 router.post('/apply/:itemId', requireEditor, handle(async (req, res) => {
   const { itemId } = req.params;
-  const { title, author, artists, series, volume, coverUrl, description, releaseDate, genres, themes, publisher, status, ageRating, isbn, language, source, rating, externalId } = req.body;
+  const body = req.body || {};
+  const { coverUrl, source, rating, externalId } = body;
 
-  // Checked before anything is written: a refused save mustn't leave a new cover behind.
-  const number = volume === undefined || volume === null || volume === '' ? null : Number(volume);
-  if (number !== null && !(Number.isFinite(number) && number >= 0 && number < 100000)) {
-    return res.status(400).json({ error: 'The number in the series must be a positive number' });
-  }
-  const normalizedIsbn = isbn ? normalizeIsbn(isbn) : null;
-  if (isbn && !normalizedIsbn) return res.status(400).json({ error: 'That ISBN is not valid. Check the digits (10 or 13).' });
-  const normalizedLanguage = language ? normalizeLanguage(language) : null;
-  if (language && !normalizedLanguage) return res.status(400).json({ error: 'Language must be a language code such as "en" or "pt-BR".' });
-  if (ageRating && !AGE_RATINGS.includes(ageRating)) {
-    return res.status(400).json({ error: `Age rating must be one of: ${AGE_RATINGS.join(', ')}` });
+  const edit = readEdit(body, { single: true });
+  if (edit.error) return res.status(400).json({ error: edit.error });
+  const plan = { columns: editColumns(body, edit), cover: null, rating: tmdbRating(source, rating, body.ratingVotes) };
+  if (!coverUrl && !hasChanges(plan, edit.locks)) {
+    return res.status(400).json({ error: 'No metadata fields provided to apply' });
   }
 
   const db = await getDb();
-  const item = await db.get('SELECT id FROM items WHERE id = ?', [itemId]);
+  let item = await db.get('SELECT * FROM items WHERE id = ?', [itemId]);
   if (!item) {
     return res.status(404).json({ error: 'Item not found' });
   }
+  if (changedSince(item, edit.expected)) return sendConflict(req, res, db, itemId);
 
-  let coverPath = null;
   if (coverUrl) {
     try {
       // Google Books search results only link a thumbnail; the full record has larger sizes.
       const full = source === 'google-books' && externalId
         ? await fetchBookDetails({ source, externalId, coverUrl })
         : null;
-      coverPath = await downloadCover(full?.coverUrl || coverUrl, itemId);
+      plan.cover = { jpeg: await fetchCoverJpeg(full?.coverUrl || coverUrl), source: 'upload', lock: true };
     } catch (err) {
-      console.warn(`Failed to download cover for item ${itemId}: ${oneLine(err.message)}`);
+      logger.warn('metadata', `Cover for item ${itemId} could not be downloaded: ${oneLine(err.message)}`);
+      plan.coverError = true;
     }
   }
 
-  const fields = [];
-  const params = [];
+  // The download takes a while; read the row again so a save made meanwhile is seen.
+  item = await db.get('SELECT * FROM items WHERE id = ?', [itemId]);
+  if (!item) return res.status(404).json({ error: 'Item not found' });
+  if (changedSince(item, edit.expected)) return sendConflict(req, res, db, itemId);
 
-  if (title) { fields.push('title = ?'); params.push(title); }
-  if (author !== undefined) { fields.push('author = ?'); params.push(author || null); }
-  if (artists !== undefined) { fields.push('artists = ?'); params.push(artists || null); }
-  if (series !== undefined) { fields.push('series = ?'); params.push(series || null); }
-  if (volume !== undefined) { fields.push('volume = ?'); params.push(number); }
-  if (coverPath) {
-    fields.push('cover_path = ?'); params.push(coverPath);
-    fields.push('cover_source = ?'); params.push(typeof source === 'string' && source ? source : 'provider');
+  if (hasChanges(plan, edit.locks)) {
+    if (plan.cover) {
+      plan.cover = stageCover(itemId, plan.cover.jpeg, plan.cover.source, plan.cover.lock);
+      if (!plan.cover) plan.coverError = true;
+    }
+    let saved = false;
+    try {
+      saved = await writeEdit(db, item, plan, edit.locks, edit.expected);
+    } finally {
+      if (!saved) dropCover(plan);
+    }
+    if (!saved) return sendConflict(req, res, db, itemId);
+    placeCover(plan);
   }
-  if (description !== undefined) { fields.push('description = ?'); params.push(description || null); }
-  if (releaseDate !== undefined) { fields.push('release_date = ?'); params.push(releaseDate || null); }
-  if (genres !== undefined) {
-    const gVal = Array.isArray(genres) ? genres.join(', ') : (genres || null);
-    fields.push('genres = ?'); params.push(gVal);
-  }
-  if (themes !== undefined) {
-    const tVal = Array.isArray(themes) ? themes.join(', ') : (themes || null);
-    fields.push('themes = ?'); params.push(tVal);
-  }
-  if (publisher !== undefined) { fields.push('publisher = ?'); params.push(publisher || null); }
-  if (status !== undefined) { fields.push('status = ?'); params.push(status || null); }
-  if (isbn !== undefined) { fields.push('isbn = ?'); params.push(normalizedIsbn); }
-  if (language !== undefined) { fields.push('language = ?'); params.push(normalizedLanguage); }
-  if (ageRating !== undefined) { fields.push('age_rating = ?'); params.push(ageRating || null); }
-  // Keep a TMDB result's score as the world rating.
-  if (source === 'tmdb' && typeof rating === 'number' && rating >= 0 && rating <= 10) {
-    fields.push('external_rating = ?'); params.push(rating);
-    fields.push('external_rating_votes = ?'); params.push(Number.isInteger(req.body.ratingVotes) ? req.body.ratingVotes : null);
-    fields.push("external_rating_source = 'tmdb'");
-    fields.push('external_rating_checked_at = CURRENT_TIMESTAMP');
-  }
-
-  if (fields.length === 0) {
-    return res.status(400).json({ error: 'No metadata fields provided to apply' });
-  }
-
-  fields.push('updated_at = CURRENT_TIMESTAMP');
-  params.push(itemId);
-
-  await db.run(`UPDATE items SET ${fields.join(', ')} WHERE id = ?`, params);
 
   const updated = await db.get('SELECT * FROM items WHERE id = ?', [itemId]);
   // A TMDB pick: the title page's cast and crew follow the title that was chosen.
   if (source === 'tmdb' && externalId) await resetCredits(db, updated, externalId);
-  res.json({ message: 'Metadata updated', item: await shapeItem(db, updated, req.user) });
+  if (source === 'anilist' && externalId) await rememberAniListIds(db, updated, externalId, body.malId);
+  const answer = { message: 'Metadata updated', item: await shapeItem(db, updated, req.user) };
+  if (plan.coverError) answer.coverError = COVER_FAILED;
+  res.json(answer);
 }));
 
-// Apply a result or edited fields across every volume/episode of a series.
+async function loadItems(db, ids) {
+  const rows = [];
+  for (let i = 0; i < ids.length; i += 500) {
+    const batch = ids.slice(i, i + 500);
+    rows.push(...await db.all(`SELECT * FROM items WHERE id IN (${batch.map(() => '?').join(', ')})`, batch));
+  }
+  const byId = new Map(rows.map((row) => [row.id, row]));
+  return [...new Set(ids)].map((id) => byId.get(id)).filter(Boolean);
+}
+
+// A series editor loads every entry; any of them saved since (a newer stamp than the newest
+// it saw) is a conflict.
+function seriesChangedSince(items, expected) {
+  return expected != null && items.some((item) => (item.metadata_updated_at || '') > expected);
+}
+
+function sendSeriesConflict(req, res, items) {
+  return sendError(req, res, 'P407', { extra: { metadata_updated_at: newestMetadataStamp(items) } });
+}
+
+// Ids one series save can take; each may download a cover.
+const MAX_SERIES_IDS = 5000;
+
+/**
+ * A new series name sent with every entry the series editor lists (GET /items/series/:name)
+ * renames the whole series: its extras and the entries hidden from the editor follow, and so
+ * do its settings, Kids Mode allowance and people's hide rules. A set of titles picked from a
+ * longer series only renames those titles.
+ */
+async function wholeSeriesRename(db, user, items, body) {
+  if (body.series === undefined || !items.length) return null;
+  const newName = body.series || null;
+  if (newName !== null && typeof newName !== 'string') return null;
+  const { series: oldName, library_id: libraryId, media_type: mediaType } = items[0];
+  if (!oldName || newName === oldName) return null;
+  if (!items.every((i) => i.series === oldName && i.library_id === libraryId && i.media_type === mediaType)) return null;
+  const listed = await db.all(
+    `SELECT i.id FROM items i
+      WHERE i.series = ? AND i.library_id = ? AND i.media_type = ? AND i.extra_type IS NULL
+        AND NOT EXISTS (SELECT 1 FROM item_visibility v WHERE v.item_id = i.id AND (v.user_id = ? OR v.user_id IS NULL))
+        ${accessSql(user, 'i', { includeOffloaded: true })}`,
+    [oldName, libraryId, mediaType, user.id]
+  );
+  const sent = new Set(items.map((i) => i.id));
+  const whole = listed.length === sent.size && listed.every((r) => sent.has(r.id));
+  return whole ? { oldName, newName, libraryId, mediaType } : null;
+}
+
+async function renameWholeSeries(db, { oldName, newName, libraryId, mediaType }) {
+  await db.run(
+    `UPDATE items SET series = ?, ${addLockSql('series')}, metadata_updated_at = ${METADATA_STAMP}, updated_at = CURRENT_TIMESTAMP
+      WHERE library_id = ? AND media_type = ? AND series = ?`,
+    [newName, libraryId, mediaType, oldName]
+  );
+  if (newName) {
+    // Where the new name already has settings or an allowance of its own, those are kept.
+    await db.run('UPDATE OR IGNORE series_settings SET series_name = ?, title_override = NULL WHERE library_id = ? AND series_name = ?', [newName, libraryId, oldName]);
+    await db.run('UPDATE OR IGNORE kids_titles SET series = ? WHERE library_id = ? AND series = ?', [newName, libraryId, oldName]);
+    await db.run(
+      "UPDATE OR IGNORE user_hidden_rules SET value = ? WHERE kind = 'series' AND library_id = ? AND value = ? COLLATE NOCASE",
+      [newName, libraryId, oldName]
+    );
+    await db.run(
+      "DELETE FROM user_hidden_rules WHERE kind = 'series' AND library_id = ? AND value = ? COLLATE NOCASE AND value != ?",
+      [libraryId, oldName, newName]
+    );
+    // A rule for every library still names the old spelling, which other libraries may use, so
+    // this library gets a rule of its own for the new name.
+    const everywhere = await db.all(
+      `SELECT user_id FROM user_hidden_rules
+        WHERE kind = 'series' AND library_id = '' AND value = ? COLLATE NOCASE AND NOT (? = ? COLLATE NOCASE)`,
+      [oldName, newName, oldName]
+    );
+    for (const { user_id: userId } of everywhere) {
+      await db.run(
+        "INSERT OR IGNORE INTO user_hidden_rules (id, user_id, kind, library_id, value) VALUES (?, ?, 'series', ?, ?)",
+        [crypto.randomUUID(), userId, libraryId, newName]
+      );
+    }
+  }
+  await db.run('DELETE FROM series_settings WHERE library_id = ? AND series_name = ?', [libraryId, oldName]);
+  await db.run('DELETE FROM kids_titles WHERE library_id = ? AND series = ?', [libraryId, oldName]);
+}
+
+// Apply a result or edited fields across every volume/episode of a series. Episode details
+// from a TMDB pick, and MangaDex covers per volume, replace the shared values.
 router.post('/apply-series', requireEditor, handle(async (req, res) => {
-  const {
-    applyToIds,
-    series,
-    coverUrl,
-    title,
-    author,
-    artists,
-    description,
-    releaseDate,
-    genres,
-    themes,
-    publisher,
-    status,
-    ageRating,
-    language,
-    source,
-    rating,
-    ratingVotes,
-    externalId,
-    syncEpisodes = true
-  } = req.body;
+  const body = req.body || {};
+  const { applyToIds, series, coverUrl, source, rating, ratingVotes, externalId, syncEpisodes = true } = body;
 
   if (!Array.isArray(applyToIds) || applyToIds.length === 0) {
     return res.status(400).json({ error: 'applyToIds array is required' });
   }
-  const normalizedLanguage = language ? normalizeLanguage(language) : null;
-  if (language && !normalizedLanguage) {
-    return res.status(400).json({ error: 'Language must be a language code such as "en" or "pt-BR".' });
+  if (applyToIds.length > MAX_SERIES_IDS) {
+    return res.status(400).json({ error: `Apply to at most ${MAX_SERIES_IDS} items at once` });
   }
+  const edit = readEdit(body);
+  if (edit.error) return res.status(400).json({ error: edit.error });
 
   const db = await getDb();
-  let coverBuffer = null;
+  const ids = applyToIds.filter((id) => typeof id === 'string');
+  let items = await loadItems(db, ids);
+  if (seriesChangedSince(items, edit.expected)) return sendSeriesConflict(req, res, items);
+
+  // Everything is fetched before anything is written.
+  let sharedCover = null;
   if (coverUrl) {
     try {
-      coverBuffer = await downloadCoverBuffer(coverUrl);
+      sharedCover = await fetchCoverJpeg(coverUrl);
     } catch (err) {
-      logger.warn('metadata', `Failed to download cover buffer from ${coverUrl}: ${err.message}`);
+      logger.warn('metadata', `Series cover could not be downloaded: ${oneLine(err.message)}`);
     }
   }
-
-  let mangaVolumeCovers = null;
-  if (source === 'mangadex' && externalId) {
-    mangaVolumeCovers = await fetchMangaDexVolumeCovers(externalId);
-  }
-
-  const tmdbSeasonCache = new Map();
-  let updatedCount = 0;
-
-  for (const itemId of applyToIds) {
-    const item = await db.get('SELECT * FROM items WHERE id = ?', [itemId]);
-    if (!item) continue;
-
-    let itemCoverPath = null;
-    if (mangaVolumeCovers && item.volume != null) {
-      const volKey = String(item.volume);
-      const volKeyInt = String(Math.floor(item.volume));
-      const volCoverUrl = mangaVolumeCovers.get(volKey) || mangaVolumeCovers.get(volKeyInt);
-      if (volCoverUrl) {
-        try {
-          itemCoverPath = await downloadCover(volCoverUrl, itemId);
-        } catch (e) {
-          // Fall back to the shared coverBuffer
-        }
-      }
+  const volumeCovers = source === 'mangadex' && externalId ? await fetchMangaDexVolumeCovers(externalId) : null;
+  const seasonCache = new Map();
+  const plans = new Map();
+  // Cover URL -> a file already staged from it (null when it failed), so volumes that share a
+  // cover download it once and only one image is held in memory at a time.
+  const fetched = new Map();
+  const coverFrom = async (url, itemId, coverSource, lock) => {
+    const first = fetched.get(url);
+    if (first === null) return null;
+    let jpeg;
+    try {
+      jpeg = first ? fs.readFileSync(first) : await fetchCoverJpeg(url);
+    } catch (e) {
+      fetched.set(url, null);
+      return null;
     }
+    const cover = stageCover(itemId, jpeg, coverSource, lock);
+    if (!first) fetched.set(url, cover ? cover.staged.tempPath : null);
+    return cover;
+  };
 
-    if (!itemCoverPath && coverBuffer) {
-      try {
-        itemCoverPath = await saveCoverJpeg(coverBuffer, itemId);
-      } catch (e) {
-        logger.warn('metadata', `Failed to save cover JPEG for ${itemId}: ${e.message}`);
-      }
-    }
+  try {
+    for (const item of items) {
+      const values = { ...body, title: undefined, volume: undefined, isbn: undefined };
+      const plan = { cover: null, rating: tmdbRating(source, rating, ratingVotes) };
+      plans.set(item.id, plan);
 
-    let itemTitle = undefined;
-    let itemDescription = description;
-    let itemReleaseDate = releaseDate;
-    let itemAuthor = author;
-    let itemArtists = artists;
-    let itemRating = rating;
-    let itemRatingVotes = ratingVotes;
+      const volumeCoverUrl = volumeCovers && item.volume != null
+        ? volumeCovers.get(String(item.volume)) || volumeCovers.get(String(Math.floor(item.volume)))
+        : null;
+      // The series cover stands in for a volume cover that fails.
+      if (volumeCoverUrl) plan.cover = await coverFrom(volumeCoverUrl, item.id, 'upload', true);
+      if (!plan.cover && sharedCover) plan.cover = stageCover(item.id, sharedCover, 'upload', true);
+      if (!plan.cover && (coverUrl || volumeCoverUrl)) plan.coverError = true;
 
-    const isTv = item.media_type === 'show' || item.media_type === 'anime';
-    if (isTv && source === 'tmdb' && externalId && syncEpisodes) {
-      const filename = path.basename(item.path);
-      const parsedPath = parseMediaTitle(filename);
-      let season = parsedPath.season;
-      let episode = parsedPath.episode;
-      if ((season == null || episode == null) && item.volume != null) {
-        const s = Math.floor(item.volume);
-        const ep = Math.round((item.volume - s) * 1000);
-        if (ep > 0) { season = s; episode = ep; }
-      }
-      if (season != null && episode != null) {
-        const cacheKey = `${externalId}_s${season}`;
-        let seasonData;
-        if (tmdbSeasonCache.has(cacheKey)) {
-          seasonData = tmdbSeasonCache.get(cacheKey);
-        } else {
-          seasonData = await fetchTmdbSeason(externalId, season);
-          if (seasonData) tmdbSeasonCache.set(cacheKey, seasonData);
-        }
-        const ep = seasonData?.episodes?.find((e) => Number(e.episode_number) === Number(episode));
+      const isTv = item.media_type === 'show' || item.media_type === 'anime';
+      if (isTv && source === 'tmdb' && externalId && syncEpisodes) {
+        let { season, episode } = parseMediaTitle(path.basename(item.path));
+        if (season == null || episode == null) ({ season, episode } = seasonEpisodeFromVolume(item.volume) || {});
+        const ep = season != null && episode != null
+          ? await fetchTmdbEpisode(externalId, season, episode, null, seasonCache)
+          : null;
         if (ep) {
-          if (ep.name) itemTitle = ep.name;
-          if (ep.overview) itemDescription = ep.overview;
-          if (ep.air_date) itemReleaseDate = ep.air_date;
-          if (ep.still_path && !itemCoverPath) {
-            try {
-              itemCoverPath = await downloadCover(`https://image.tmdb.org/t/p/w500${ep.still_path}`, itemId);
-            } catch (e) { /* ignore */ }
+          // An episode's own locked fields keep what a person set for that episode, and the series
+          // value meant to be replaced by each episode's doesn't stand in for it either.
+          for (const [field, key, value] of [
+            ['title', 'title', ep.name], ['description', 'description', ep.overview], ['release_date', 'releaseDate', ep.airDate],
+            ['author', 'author', ep.director], ['artists', 'artists', ep.cast]
+          ]) {
+            if (isLocked(item, field)) delete values[key];
+            else if (value) values[key] = value;
           }
-          if (ep.vote_count > 0 && typeof ep.vote_average === 'number') {
-            itemRating = ep.vote_average;
-            itemRatingVotes = ep.vote_count;
+          if (ep.rating != null) plan.rating = tmdbRating('tmdb', ep.rating, ep.ratingVotes);
+          // A still is only a stand-in, so it never replaces art a person chose for the episode.
+          if (ep.stillUrl && !plan.cover && !coverProtected(item)) {
+            plan.cover = await coverFrom(ep.stillUrl, item.id, 'tmdb', false);
           }
-          const directors = (ep.crew || []).filter((c) => c.job === 'Director').map((c) => c.name).filter(Boolean);
-          const cast = (ep.guest_stars || []).slice(0, 5).map((c) => c.name).filter(Boolean);
-          if (directors.length) itemAuthor = directors.join(', ');
-          if (cast.length) itemArtists = cast.join(', ');
+        }
+      } else if (item.media_type === 'manga' && item.volume != null && series && series !== item.series) {
+        // A volume title someone typed and locked stays. The generated one is locked too when
+        // written, so a title still in that shape follows the new name.
+        const generated = item.series ? `${item.series}, Vol. ${item.volume}` : null;
+        if (!isLocked(item, 'title') || item.title === generated) values.title = `${series}, Vol. ${item.volume}`;
+      }
+
+      plan.columns = editColumns(values, edit);
+    }
+
+    // The downloads took a while; read the rows again so a save made meanwhile is seen.
+    items = await loadItems(db, ids);
+    if (seriesChangedSince(items, edit.expected)) return sendSeriesConflict(req, res, items);
+
+    const changed = items.filter((item) => plans.has(item.id) && hasChanges(plans.get(item.id), edit.locks));
+
+    await db.run('BEGIN TRANSACTION');
+    try {
+      const rename = await wholeSeriesRename(db, req.user, items, body);
+      for (const item of changed) await writeEdit(db, item, plans.get(item.id), edit.locks);
+      if (rename) await renameWholeSeries(db, rename);
+      if ((source === 'tmdb' || source === 'anilist') && externalId) {
+        // Read back as saved, so episodes are found under the name they have now. One reset
+        // covers a whole show.
+        const reset = new Set();
+        for (const saved of await loadItems(db, changed.map((item) => item.id))) {
+          const key = saved.media_type !== 'movie' && saved.series ? `${saved.media_type}\n${saved.library_id}\n${saved.series}` : saved.id;
+          if (reset.has(key)) continue;
+          reset.add(key);
+          if (source === 'tmdb') await resetCredits(db, saved, externalId);
+          else await rememberAniListIds(db, saved, externalId, body.malId);
         }
       }
-    } else if (item.media_type === 'manga' && item.volume != null && (series || title)) {
-      itemTitle = `${series || title}, Vol. ${item.volume}`;
+      await db.run('COMMIT');
+    } catch (err) {
+      await db.run('ROLLBACK');
+      throw err;
     }
+    for (const item of changed) placeCover(plans.get(item.id));
 
-    const fields = [];
-    const params = [];
-
-    if (itemTitle !== undefined) { fields.push('title = ?'); params.push(itemTitle); }
-    if (itemAuthor !== undefined) { fields.push('author = ?'); params.push(itemAuthor || null); }
-    if (itemArtists !== undefined) { fields.push('artists = ?'); params.push(itemArtists || null); }
-    if (series !== undefined) { fields.push('series = ?'); params.push(series || null); }
-    if (itemCoverPath) {
-      fields.push('cover_path = ?'); params.push(itemCoverPath);
-      fields.push('cover_source = ?'); params.push(typeof source === 'string' && source ? source : 'provider');
-    }
-    if (itemDescription !== undefined) { fields.push('description = ?'); params.push(itemDescription || null); }
-    if (itemReleaseDate !== undefined) { fields.push('release_date = ?'); params.push(itemReleaseDate || null); }
-    if (genres !== undefined) {
-      const gVal = Array.isArray(genres) ? genres.join(', ') : (genres || null);
-      fields.push('genres = ?'); params.push(gVal);
-    }
-    if (themes !== undefined) {
-      const tVal = Array.isArray(themes) ? themes.join(', ') : (themes || null);
-      fields.push('themes = ?'); params.push(tVal);
-    }
-    if (publisher !== undefined) { fields.push('publisher = ?'); params.push(publisher || null); }
-    if (status !== undefined) { fields.push('status = ?'); params.push(status || null); }
-    if (language !== undefined) { fields.push('language = ?'); params.push(normalizedLanguage); }
-    if (ageRating !== undefined) {
-      if (ageRating && !AGE_RATINGS.includes(ageRating)) {
-        return res.status(400).json({ error: `Age rating must be one of: ${AGE_RATINGS.join(', ')}` });
-      }
-      fields.push('age_rating = ?'); params.push(ageRating || null);
-    }
-    if (source === 'tmdb' && typeof itemRating === 'number' && itemRating >= 0 && itemRating <= 10) {
-      fields.push('external_rating = ?'); params.push(itemRating);
-      fields.push('external_rating_votes = ?'); params.push(Number.isInteger(itemRatingVotes) ? itemRatingVotes : null);
-      fields.push("external_rating_source = 'tmdb'");
-      fields.push('external_rating_checked_at = CURRENT_TIMESTAMP');
-    }
-
-    if (fields.length > 0) {
-      fields.push('updated_at = CURRENT_TIMESTAMP');
-      params.push(itemId);
-      await db.run(`UPDATE items SET ${fields.join(', ')} WHERE id = ?`, params);
-      if (source === 'tmdb' && externalId) {
-        await resetCredits(db, item, externalId);
-      }
-      updatedCount++;
-    }
+    let coverErrors = 0;
+    for (const plan of plans.values()) if (plan.coverError) coverErrors++;
+    const updatedCount = changed.length;
+    res.json({ message: `Updated ${updatedCount} items in series`, updatedCount, coverErrors });
+  } finally {
+    for (const plan of plans.values()) dropCover(plan);
   }
-
-  res.json({ message: `Updated ${updatedCount} items in series`, updatedCount });
 }));
 
 export default router;

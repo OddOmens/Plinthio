@@ -1,17 +1,16 @@
 {
-  "lists": "Listen",
+  "lists": "Bibliotheken",
   "liveTv": "Live-TV",
-  "searchLibrary": "Bibliothek durchsuchen...",
-  "searchEverything": "Titel, Autoren, Reihen suchen...",
+  "searchLibrary": "Suchen",
+  "searchEverything": "Titel, Autoren, Reihen suchen",
   "clearSearch": "Suche löschen",
   "openMenu": "Menü öffnen",
   "closeMenu": "Menü schließen",
-  "backToShelves": "Zurück zu den Regalen",
+  "backToShelves": "Zurück zur Startseite",
   "account": {
     "menuTitle": "Kontomenü ({name})",
     "menuLabel": "Kontomenü von {name}",
     "someone": "Benutzer",
-    "avatar": "Avatar",
     "expires": "Konto läuft ab: {date}",
     "expired": "Abgelaufen",
     "hoursLeft": "noch {count} Std.",
@@ -30,8 +29,8 @@
     "requests": "Anfragen",
     "docs": "Dokumente",
     "reportProblem": "Problem melden",
-    "lightMode": "Heller Modus",
-    "darkMode": "Dunkler Modus",
+    "theme": "Design",
+    "system": "System",
     "logOut": "Abmelden"
   },
   "update": {
@@ -43,6 +42,6 @@
     "dismissTitle": "Bis zur nächsten Version ausblenden",
     "where": "Auf dem Rechner, auf dem Plinthio läuft, im Ordner mit deiner {file}:",
     "backup": "Deine Datenbank wird automatisch in {folder} gesichert, bevor die neue Version startet.",
-    "appHow": "Lade den neuen Plinthio Server von der Release-Seite herunter und installiere ihn über diesen. Deine Bibliothek und Einstellungen bleiben erhalten."
+    "appHow": "Lade den neuen Plinthio Server von der Release-Seite herunter und installiere ihn über diesen. Konten, Fortschritt und Einstellungen bleiben erhalten."
   }
 }

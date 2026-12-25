@@ -68,7 +68,7 @@
 
     <div class="flex gap-1.5 overflow-x-auto -mx-1 px-1 pb-0.5" role="group" :aria-label="$t('recap.period.quick')">
       <button
-        v-for="key in QUICK"
+        v-for="key in PRESETS"
         :key="key"
         type="button"
         class="px-3 h-7 rounded-lg text-xs font-medium border transition whitespace-nowrap flex-shrink-0"
@@ -83,7 +83,7 @@
 <script setup>
 import { computed } from 'vue';
 import { ChevronLeft, ChevronRight } from '@lucide/vue';
-import { monthName, presetPeriod, samePeriod, shiftPeriod, periodEndsAfterToday, isoDay } from '../../utils/recap';
+import { PRESETS, monthName, presetPeriod, samePeriod, shiftPeriod, periodEndsAfterToday, isoDay } from '../../utils/recap';
 
 const props = defineProps({
   modelValue: { type: Object, required: true },
@@ -92,7 +92,6 @@ const props = defineProps({
 const emit = defineEmits(['update:modelValue']);
 
 const KINDS = ['day', 'month', 'year', 'range', 'all'];
-const QUICK = ['today', 'last7', 'last30', 'thisMonth', 'thisYear', 'all'];
 
 const today = isoDay(new Date());
 
@@ -102,7 +101,7 @@ const yearOptions = computed(() => {
   return [...set].sort((a, b) => b - a);
 });
 
-const active = computed(() => QUICK.find((key) => samePeriod(presetPeriod(key), props.modelValue)) || null);
+const active = computed(() => PRESETS.find((key) => samePeriod(presetPeriod(key), props.modelValue)) || null);
 const atEnd = computed(() => periodEndsAfterToday(props.modelValue));
 const dayValue = computed(() => {
   const { year, month, day } = props.modelValue;

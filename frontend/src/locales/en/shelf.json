@@ -27,8 +27,8 @@
   },
   "counts": {
     "folders": {
-      "one": "{count} folder",
-      "other": "{count} folders"
+      "one": "{count} library",
+      "other": "{count} libraries"
     },
     "series": "{count} series",
     "titles": {
@@ -44,14 +44,21 @@
   "modes": {
     "alphabetical": "Alphabetical",
     "alphabeticalShort": "A–Z",
-    "diskFolders": "Disk Folders",
+    "diskFolders": "Disk folders",
     "diskFoldersShort": "Disk",
-    "customFolders": "Custom Folders",
-    "customFoldersShort": "Custom"
+    "customFolders": "My libraries",
+    "customFoldersShort": "Libraries"
+  },
+  "group": {
+    "label": "Group by"
+  },
+  "search": {
+    "label": "Search these titles",
+    "placeholder": "Search title, author, series",
+    "clear": "Clear search"
   },
   "filters": {
     "progress": "Progress",
-    "status": "Status",
     "notStarted": "Not started",
     "inProgress": "In progress",
     "finished": "Finished",
@@ -61,24 +68,48 @@
     "thisWeek": "This week",
     "thisMonth": "This month",
     "last3Months": "Last 3 months",
-    "clear": "Clear filters"
+    "clear": "Clear filters",
+    "title": "Filters",
+    "any": "Any",
+    "clearAll": "Clear all",
+    "done": "Done"
   },
   "sort": {
     "label": "Sort order",
-    "title": "A–Z",
-    "added": "Newest",
+    "title": "Title",
+    "added": "Date added",
     "recent": "Recently opened",
-    "release": "Release date"
+    "release": "Release date",
+    "ascending": "Ascending",
+    "descending": "Descending"
   },
   "collections": {
     "label": "Movie collections",
     "grouped": "Collections",
     "all": "All movies"
   },
+  "view": {
+    "label": "View options",
+    "cardStyle": "Card style",
+    "posterSize": "Poster size",
+    "thisDevice": "Poster size is saved on this device only.",
+    "lockedHint": "Your admin has chosen the card style for everyone.",
+    "styles": {
+      "poster": "Poster",
+      "title": "Title",
+      "detailed": "Detailed",
+      "list": "List"
+    },
+    "sizes": {
+      "compact": "Compact",
+      "default": "Default",
+      "large": "Large"
+    }
+  },
   "empty": {
     "title": "No media found",
     "noMatches": "Nothing matches — try a different search or clear the filters",
-    "noLibrary": "Add a library in Admin → Libraries and scan your folders to populate your shelf",
+    "noLibrary": "Add a media folder in Admin → Media folders to fill Home",
     "goToSettings": "Go to Settings"
   },
   "loadedMore": {
@@ -86,29 +117,29 @@
     "other": "Loaded {count} titles · more load as you scroll"
   },
   "customFolders": {
-    "heading": "Custom In-App Folders",
-    "newPlaceholder": "New folder name...",
+    "heading": "My libraries",
+    "newPlaceholder": "Library name",
     "catchAll": "Catch-all",
-    "delete": "Delete folder",
-    "empty": "This folder is empty. Click the three dots ({dots}) on any title to add it here."
+    "delete": "Delete library",
+    "empty": "This library is empty. Use the three dots ({dots}) on any title to add it here.",
+    "notInAny": "Not in a library"
   },
   "deleteFolder": {
-    "title": "Delete Custom Folder",
-    "message": "Are you sure you want to delete the folder \"{name}\"? Items inside will not be deleted from your shelf.",
-    "confirm": "Delete Folder"
+    "title": "Delete library?",
+    "message": "\"{name}\" will be deleted. The titles in it stay on the server.",
+    "confirm": "Delete library"
   },
   "errors": {
-    "createFolder": "Failed to create folder",
-    "deleteFolder": "Failed to delete folder",
+    "createFolder": "Could not create the library.",
+    "deleteFolder": "Could not delete the library.",
     "removeItem": "Failed to remove item",
-    "updateFolder": "Failed to update folder",
-    "load": "Could not load your library."
+    "load": "Could not load Home."
   },
   "rootFolder": "Root",
   "series": {
     "ariaLabel": "{name} — {units}",
-    "removeFromThisFolder": "Remove {name} from this folder",
-    "removeFromFolder": "Remove from folder",
+    "removeFromThisFolder": "Remove {name} from this library",
+    "removeFromFolder": "Remove from library",
     "caughtUp": "Caught up",
     "skipped": "{count} skipped",
     "doneCount": "{count}/{total} done"
@@ -120,14 +151,14 @@
     "optionsFor": "{title} options",
     "markInProgress": "Mark In Progress",
     "markFinished": "Mark as Finished",
-    "addToFolder": "Add to Folder...",
-    "removeFromFolder": "Remove from Folder",
+    "addToFolder": "Add to library…",
+    "removeFromFolder": "Remove from library",
     "bookmarks": "Bookmarks & Notes...",
     "removeDownload": "Remove Download",
     "cancelDownload": "Cancel Download",
     "downloadOffline": "Download for Offline",
-    "editMetadata": "Edit Metadata...",
-    "hide": "Hide from Shelf",
+    "editMetadata": "Edit details…",
+    "hide": "Hide",
     "pages": {
       "one": "{count} page",
       "other": "{count} pages"
@@ -136,25 +167,22 @@
     "durationHours": "{hours}h {minutes}m",
     "durationMinutes": "{minutes}m"
   },
-  "folderModal": {
-    "title": "Add to Folder or List",
-    "loading": "Loading folders...",
-    "loadFailed": "Could not load your folders.",
-    "empty": "No custom folders created yet. Create one below to organize your media!",
-    "newFolder": "New Custom Folder",
-    "placeholder": "e.g. Favorites, Bedtime...",
-    "adding": "Adding..."
-  },
   "hiding": {
     "series": {
       "confirmTitle": "Hide {name}?",
-      "confirmMessage": "Everything in {name} disappears from your shelves, search and apps, in every library, including titles added later. Only your account changes; bring it back in Settings → Hidden."
+      "confirmMessage": "Everything in {name} disappears from Home, search and apps, in every media folder, including titles added later. Only your account changes; bring it back in Settings → Hidden."
     },
     "author": {
       "confirmTitle": "Hide everything by {name}?",
-      "confirmMessage": "Every title by {name} disappears from your shelves, search and apps, in every library, including titles added later. Only your account changes; bring it back in Settings → Hidden."
+      "confirmMessage": "Every title by {name} disappears from Home, search and apps, in every media folder, including titles added later. Only your account changes; bring it back in Settings → Hidden."
     },
     "confirm": "Hide",
     "failed": "Couldn't hide that. Try again."
+  },
+  "scope": {
+    "library": "Media folder",
+    "collection": "Library",
+    "remove": "Stop showing only {name}",
+    "collectionMissing": "This library no longer exists, or has nothing you can see."
   }
 }

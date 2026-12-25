@@ -96,7 +96,7 @@ that folder has to be writable. The one thing that changes media files is opt-in
 [converted copies](administration.md#converted-copies) replace their originals, which also
 needs the folder writable.
 
-To use several media folders, mount each one and add each as a library in the app:
+To use several media folders, mount each one and add each in **Admin → Media folders**:
 
 ```yaml
     volumes:
@@ -112,12 +112,12 @@ The first visit opens the setup wizard. It:
 
 1. Creates the admin account. The password must be at least 8 characters.
 2. Names the server and picks the theme and the media types you use.
-3. Adds your first libraries. You browse the folders under `/media` and give each a type:
-   audiobooks, manga, books, shows, movies or anime. See [Libraries](libraries.md).
+3. Adds your first media folders. You browse the folders under `/media` and give each a
+   type: audiobooks, manga, books, shows, movies or anime. See [Media folders](libraries.md).
 4. Optionally creates more accounts.
 5. Optionally turns on watch parties.
 
-The first scan starts when a library is added. Large libraries take a while, and titles
+The first scan starts when a media folder is added. Large ones take a while, and titles
 appear as they're found. Everyone added later goes through a short onboarding on their first
 sign-in: theme, and which media types they want to see.
 
@@ -175,7 +175,7 @@ when the server re-issues its certificate for a new address or before it expires
    adds that address automatically (a private IP or a `.local`-style name), since inside
    Docker the server can't see its own LAN address. To cover an address in advance, set
    `TLS_HOSTNAMES=192.168.1.20,nas.local` in `.env` next to the compose file.
-2. On each device, open **Docs → PWA Mobile App Setup** and tap **Download certificate**
+2. On each device, open **Documents → PWA mobile app setup** and tap **Download certificate**
    (or open `http://<server>:8088/api/tls/ca.crt`), then:
    - **iPhone / iPad:** Settings → Profile Downloaded → Install, then Settings → General →
      About → Certificate Trust Settings → turn on "Plinthio Local CA".
@@ -273,7 +273,7 @@ docker compose -f docker/docker-compose.test.yml up -d --build
 
 Run the same command again after switching branches or pulling. With an empty
 `docker/config-test` it starts at the setup wizard. To start from a copy of your real
-server's accounts, libraries and settings instead, stop the test server, then copy the
+server's accounts, media folders and settings instead, stop the test server, then copy the
 database (safe while the real server is running) and the artwork:
 
 ```bash

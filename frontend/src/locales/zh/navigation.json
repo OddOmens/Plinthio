@@ -1,0 +1,60 @@
+{
+  "sections": {
+    "browse": "浏览",
+    "libraries": "我的媒体库"
+  },
+  "sidebarLabel": "主导航",
+  "topbarLabel": "媒体类型",
+  "menu": "菜单",
+  "more": "更多",
+  "counting": "正在统计",
+  "settings": {
+    "title": "侧边栏和顶栏",
+    "desc": "选择侧边栏显示哪些内容、按什么顺序，以及顶部栏保留哪些标签。",
+    "adminDesc": "所有人一开始使用的导航。除非你关闭此项，否则每个人都可以设置自己的导航。",
+    "sectionsTitle": "侧边栏分区",
+    "sectionsDesc": "按此顺序显示在侧边栏和手机菜单中。",
+    "topbarTitle": "顶部栏标签",
+    "topbarDesc": "放不下的标签会收进“更多”。",
+    "moveUp": "上移{section}",
+    "moveDown": "下移{section}",
+    "lockedTitle": "由管理员设定",
+    "locked": "管理员已为此服务器上的所有人设定了导航。",
+    "userCanChange": "允许每个人修改",
+    "userCanChangeDesc": "关闭后，所有人都使用此布局。各自的选择会保留，待重新开启时使用。",
+    "reset": "使用默认设置",
+    "loadError": "无法加载导航设置。",
+    "sectionDescs": {
+      "browse": "媒体类型和电视直播",
+      "libraries": "你自己创建的媒体库，以及每个里面的作品数量"
+    }
+  },
+  "libraries": {
+    "new": "新建媒体库",
+    "all": "全部媒体库",
+    "empty": "还没有媒体库",
+    "emptyHint": "建一个自己的，比如“想一口气看完的电影”或“约会夜看的剧”。",
+    "actionsFor": "{name} 的选项",
+    "rename": "重命名",
+    "renameTitle": "重命名媒体库",
+    "showOnHome": "在首页显示",
+    "removeFromHome": "从首页移除",
+    "delete": "删除",
+    "deleteTitle": "删除 {name}？",
+    "deleteMessage": "只会删除这个媒体库。里面的作品仍留在服务器上，不会删除任何文件。",
+    "name": "名称",
+    "namePlaceholder": "想一口气看完的电影",
+    "smart": "智能媒体库",
+    "smartDesc": "自动收入符合你所设规则的作品。",
+    "smartNext": "接下来选择规则。",
+    "next": "下一步",
+    "errors": {
+      "create": "无法创建媒体库。",
+      "rename": "无法重命名媒体库。",
+      "home": "无法更改是否在首页显示。",
+      "delete": "无法删除媒体库。"
+    },
+    "holds": "仅限此类媒体",
+    "holdsAny": "不限"
+  }
+}

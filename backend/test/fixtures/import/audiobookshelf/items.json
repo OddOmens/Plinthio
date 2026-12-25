@@ -1,0 +1,92 @@
+[
+  {
+    "id": "li_wok",
+    "ino": "649644248522215260",
+    "libraryId": "lib_books",
+    "folderId": "fol_books",
+    "path": "/audiobooks/Brandon Sanderson/The Way of Kings",
+    "relPath": "Brandon Sanderson/The Way of Kings",
+    "isFile": false,
+    "mediaType": "book",
+    "media": {
+      "libraryItemId": "li_wok",
+      "metadata": {
+        "title": "The Way of Kings",
+        "subtitle": null,
+        "authors": [{ "id": "au_bs", "name": "Brandon Sanderson" }],
+        "narrators": ["Michael Kramer", "Kate Reading"],
+        "series": [{ "id": "se_sa", "name": "The Stormlight Archive", "sequence": "1" }],
+        "genres": ["Fantasy"],
+        "publishedYear": "2010",
+        "isbn": null,
+        "asin": "B003ZWFO7E",
+        "language": "English",
+        "explicit": false
+      },
+      "tags": [],
+      "audioFiles": [
+        { "index": 2, "ino": "2", "metadata": { "filename": "The Way of Kings - Part 2.m4b", "ext": ".m4b", "path": "/audiobooks/Brandon Sanderson/The Way of Kings/The Way of Kings - Part 2.m4b", "relPath": "The Way of Kings - Part 2.m4b" }, "duration": 80000 },
+        { "index": 1, "ino": "1", "metadata": { "filename": "The Way of Kings - Part 1.m4b", "ext": ".m4b", "path": "/audiobooks/Brandon Sanderson/The Way of Kings/The Way of Kings - Part 1.m4b", "relPath": "The Way of Kings - Part 1.m4b" }, "duration": 80000 }
+      ],
+      "chapters": [],
+      "duration": 160000,
+      "ebookFile": { "ino": "3", "metadata": { "filename": "The Way of Kings.epub", "ext": ".epub", "path": "/audiobooks/Brandon Sanderson/The Way of Kings/The Way of Kings.epub", "relPath": "The Way of Kings.epub" }, "ebookFormat": "epub" }
+    }
+  },
+  {
+    "id": "li_phm",
+    "libraryId": "lib_books",
+    "path": "/audiobooks/Andy Weir/Project Hail Mary",
+    "isFile": false,
+    "mediaType": "book",
+    "media": {
+      "metadata": {
+        "title": "Project Hail Mary",
+        "authors": [{ "id": "au_aw", "name": "Andy Weir" }],
+        "series": [],
+        "isbn": "9780593135204"
+      },
+      "audioFiles": [
+        { "index": 1, "metadata": { "filename": "phm.mp3", "ext": ".mp3", "path": "/audiobooks/Andy Weir/Project Hail Mary/phm.mp3" }, "duration": 58000 }
+      ],
+      "duration": 58000,
+      "ebookFile": null
+    }
+  },
+  {
+    "id": "li_dune",
+    "libraryId": "lib_ebooks",
+    "path": "/ebooks/Frank Herbert/Dune",
+    "isFile": false,
+    "mediaType": "book",
+    "media": {
+      "metadata": {
+        "title": "Dune",
+        "authors": [{ "id": "au_fh", "name": "Frank Herbert" }],
+        "series": [{ "id": "se_dune", "name": "Dune", "sequence": "1" }],
+        "isbn": null
+      },
+      "audioFiles": [],
+      "duration": 0,
+      "ebookFile": { "metadata": { "filename": "Dune.epub", "ext": ".epub", "path": "/ebooks/Frank Herbert/Dune/Dune.epub" }, "ebookFormat": "epub" }
+    }
+  },
+  {
+    "id": "li_sea",
+    "libraryId": "lib_podcasts",
+    "path": "/podcasts/Sea Stories",
+    "isFile": false,
+    "mediaType": "podcast",
+    "media": {
+      "metadata": {
+        "title": "Sea Stories",
+        "author": "Harbour Radio",
+        "feedUrl": "https://example.org/feed.xml"
+      },
+      "episodes": [
+        { "id": "ep_11", "index": 1, "season": "", "episode": "11", "title": "Episode 11: Fog", "audioFile": { "metadata": { "filename": "ep11.mp3", "ext": ".mp3", "path": "/podcasts/Sea Stories/ep11.mp3" } }, "publishedAt": 1763000000000 },
+        { "id": "ep_12", "index": 2, "season": "", "episode": "12", "title": "Episode 12: Tides", "audioFile": { "metadata": { "filename": "ep12.mp3", "ext": ".mp3", "path": "/podcasts/Sea Stories/ep12.mp3" } }, "publishedAt": 1764000000000 }
+      ]
+    }
+  }
+]
