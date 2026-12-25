@@ -1123,7 +1123,9 @@
       "refusedAwayTitle": "La double authentification est exigée hors de la maison et ce compte ne l'a pas : pour l'instant, il ne peut se connecter qu'à la maison",
       "kids": "Enfant",
       "unratedHidden": "Les titres non classés sont aussi masqués",
-      "unratedAllowed": "Les titres non classés sont autorisés"
+      "unratedAllowed": "Les titres non classés sont autorisés",
+      "limited": "Limité",
+      "limitedTitle": "Ne voit que les dossiers multimédias ou titres que vous avez choisis"
     },
     "couldNotAdd": "Impossible d'ajouter cet utilisateur",
     "couldNotChangeAccess": "Impossible de modifier son accès",
@@ -1135,7 +1137,49 @@
     "deleteTitle": "Supprimer l'utilisateur",
     "deleteMessage": "Supprimer {name} ? Sa progression, ses signets, surlignages, bibliothèques et notes disparaissent avec lui.",
     "deleteUser": "Supprimer l'utilisateur",
-    "couldNotDelete": "Impossible de supprimer cet utilisateur"
+    "couldNotDelete": "Impossible de supprimer cet utilisateur",
+    "folderAccess": {
+      "label": "Ce qu'il peut voir",
+      "everything": "Tout ce qui est sur le serveur.",
+      "limited": "Seulement ce que vous avez choisi.",
+      "change": "Modifier",
+      "staffNote": "Les administrateurs et éditeurs voient tout. Faites du compte un lecteur pour choisir ce qu'il voit.",
+      "dialogTitle": "Ce que {name} peut voir",
+      "intro": "Choisissez ce que ce compte peut trouver, lire et regarder. La personne peut encore masquer davantage elle-même, mais pas récupérer ce que vous laissez de côté ici.",
+      "noFolders": "Il n'y a pas encore de dossier multimédia.",
+      "titleCount": {
+        "one": "{count} titre",
+        "other": "{count} titres"
+      },
+      "modeAria": "Ce qui est visible dans {folder}",
+      "modes": {
+        "all": "Tout",
+        "except": "Tout sauf les titres choisis",
+        "only": "Seulement les titres choisis",
+        "none": "Rien"
+      },
+      "noneChosenOnly": "Rien n'est encore choisi, donc rien de ce dossier ne s'affiche.",
+      "noneChosenExcept": "Rien n'est encore choisi, donc tout ce dossier s'affiche.",
+      "chosenOnly": "N'affiche que ceux-ci :",
+      "chosenExcept": "Affiche tout sauf ceux-ci :",
+      "gone": "N'est plus là",
+      "remove": "Retirer {name}",
+      "chooseTitles": "Choisir des titres",
+      "back": "Retour",
+      "search": "Rechercher dans ce dossier multimédia",
+      "done": "Terminé",
+      "seriesGroup": "Séries et sagas",
+      "pickSingle": "Choisir des titres",
+      "titlesGroup": "Titres",
+      "nothingFound": "Aucun résultat.",
+      "more": "Les 200 premiers sont affichés. Recherchez pour trouver les autres.",
+      "newFolders": "Dossiers multimédias ajoutés plus tard",
+      "newFoldersAll": "Tout afficher",
+      "newFoldersNone": "Les garder masqués",
+      "everythingBack": "Tout rendre visible",
+      "couldNotLoad": "Impossible de charger ce que ce compte peut voir.",
+      "couldNotSave": "Impossible d'enregistrer ce que ce compte peut voir."
+    }
   },
   "health": {
     "title": "État",

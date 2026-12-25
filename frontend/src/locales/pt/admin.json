@@ -1123,7 +1123,9 @@
       "refusedAwayTitle": "Fora de casa a verificação em duas etapas é exigida e esta conta não a tem, então por enquanto só entra em casa",
       "kids": "Infantil",
       "unratedHidden": "Títulos sem classificação também ficam ocultos",
-      "unratedAllowed": "Títulos sem classificação são permitidos"
+      "unratedAllowed": "Títulos sem classificação são permitidos",
+      "limited": "Limitada",
+      "limitedTitle": "Vê só as pastas de mídia ou títulos que você escolheu"
     },
     "couldNotAdd": "Não foi possível adicionar esse usuário",
     "couldNotChangeAccess": "Não foi possível alterar o acesso",
@@ -1135,7 +1137,49 @@
     "deleteTitle": "Excluir usuário",
     "deleteMessage": "Excluir {name}? O progresso, os marcadores, destaques, bibliotecas e avaliações dessa pessoa vão junto.",
     "deleteUser": "Excluir usuário",
-    "couldNotDelete": "Não foi possível excluir esse usuário"
+    "couldNotDelete": "Não foi possível excluir esse usuário",
+    "folderAccess": {
+      "label": "O que pode ver",
+      "everything": "Tudo o que está no servidor.",
+      "limited": "Só o que você escolheu.",
+      "change": "Alterar",
+      "staffNote": "Administradores e editores veem tudo. Torne a conta um espectador para escolher o que ela vê.",
+      "dialogTitle": "O que {name} pode ver",
+      "intro": "Escolha o que esta conta pode encontrar, reproduzir e ler. Ela ainda pode ocultar mais por conta própria, mas não pode recuperar o que você deixar de fora aqui.",
+      "noFolders": "Ainda não há pastas de mídia.",
+      "titleCount": {
+        "one": "{count} título",
+        "other": "{count} títulos"
+      },
+      "modeAria": "O que pode ver em {folder}",
+      "modes": {
+        "all": "Tudo",
+        "except": "Tudo menos os títulos escolhidos",
+        "only": "Só os títulos escolhidos",
+        "none": "Nada"
+      },
+      "noneChosenOnly": "Nada escolhido ainda, então nada desta pasta aparece.",
+      "noneChosenExcept": "Nada escolhido ainda, então tudo desta pasta aparece.",
+      "chosenOnly": "Mostra só estes:",
+      "chosenExcept": "Mostra tudo menos estes:",
+      "gone": "Não está mais aqui",
+      "remove": "Remover {name}",
+      "chooseTitles": "Escolher títulos",
+      "back": "Voltar",
+      "search": "Pesquisar nesta pasta de mídia",
+      "done": "Concluído",
+      "seriesGroup": "Sagas e séries",
+      "pickSingle": "Escolher títulos",
+      "titlesGroup": "Títulos",
+      "nothingFound": "Nenhum resultado.",
+      "more": "Mostrando os primeiros 200. Pesquise para encontrar o resto.",
+      "newFolders": "Pastas de mídia adicionadas depois",
+      "newFoldersAll": "Mostrar tudo nelas",
+      "newFoldersNone": "Mantê-las ocultas",
+      "everythingBack": "Devolver acesso a tudo",
+      "couldNotLoad": "Não foi possível carregar o que esta conta pode ver.",
+      "couldNotSave": "Não foi possível salvar o que esta conta pode ver."
+    }
   },
   "health": {
     "title": "Saúde",

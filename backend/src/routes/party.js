@@ -53,7 +53,7 @@ router.param('code', (req, res, next, code) => {
 // request, so checks re-read the row.
 async function currentUser(db, userId) {
   const user = await db.get(`SELECT id, username, role, preferences, expires_at, token_version, max_age_rating,
-      allow_unrated, kids_mode, remote_access, (totp_enabled_at IS NOT NULL) AS two_factor FROM users WHERE id = ?`, [userId]);
+      allow_unrated, kids_mode, folder_access, access_version, remote_access, (totp_enabled_at IS NOT NULL) AS two_factor FROM users WHERE id = ?`, [userId]);
   if (!user) return null;
   try {
     user.preferences = user.preferences ? JSON.parse(user.preferences) : {};

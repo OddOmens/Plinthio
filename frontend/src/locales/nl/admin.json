@@ -1123,7 +1123,9 @@
       "refusedAwayTitle": "Buitenshuis is tweestapsverificatie verplicht en dit account heeft die niet, dus inloggen lukt voorlopig alleen thuis",
       "kids": "Kinderen",
       "unratedHidden": "Titels zonder classificatie zijn ook verborgen",
-      "unratedAllowed": "Titels zonder classificatie zijn toegestaan"
+      "unratedAllowed": "Titels zonder classificatie zijn toegestaan",
+      "limited": "Beperkt",
+      "limitedTitle": "Ziet alleen de mediamappen of titels die jij hebt gekozen"
     },
     "couldNotAdd": "Kon die gebruiker niet toevoegen",
     "couldNotChangeAccess": "Kon de toegang niet wijzigen",
@@ -1135,7 +1137,49 @@
     "deleteTitle": "Gebruiker verwijderen",
     "deleteMessage": "{name} verwijderen? De voortgang, bladwijzers, markeringen, bibliotheken en beoordelingen gaan mee.",
     "deleteUser": "Gebruiker verwijderen",
-    "couldNotDelete": "Kon die gebruiker niet verwijderen"
+    "couldNotDelete": "Kon die gebruiker niet verwijderen",
+    "folderAccess": {
+      "label": "Wat zichtbaar is",
+      "everything": "Alles op de server.",
+      "limited": "Alleen wat jij hebt gekozen.",
+      "change": "Wijzigen",
+      "staffNote": "Beheerders en redacteuren zien alles. Maak het account een kijker om te kiezen wat het ziet.",
+      "dialogTitle": "Wat {name} kan zien",
+      "intro": "Kies wat dit account kan vinden, afspelen en lezen. Zelf kan het nog meer verbergen, maar wat jij hier weglaat kan het niet terughalen.",
+      "noFolders": "Er zijn nog geen mediamappen.",
+      "titleCount": {
+        "one": "{count} titel",
+        "other": "{count} titels"
+      },
+      "modeAria": "Wat zichtbaar is in {folder}",
+      "modes": {
+        "all": "Alles",
+        "except": "Alles behalve gekozen titels",
+        "only": "Alleen gekozen titels",
+        "none": "Niets"
+      },
+      "noneChosenOnly": "Nog niets gekozen, dus niets uit deze map is zichtbaar.",
+      "noneChosenExcept": "Nog niets gekozen, dus alles uit deze map is zichtbaar.",
+      "chosenOnly": "Toont alleen deze:",
+      "chosenExcept": "Toont alles behalve deze:",
+      "gone": "Niet meer aanwezig",
+      "remove": "{name} verwijderen",
+      "chooseTitles": "Titels kiezen",
+      "back": "Terug",
+      "search": "Deze mediamap doorzoeken",
+      "done": "Klaar",
+      "seriesGroup": "Reeksen en series",
+      "pickSingle": "Titels kiezen",
+      "titlesGroup": "Titels",
+      "nothingFound": "Geen resultaten.",
+      "more": "De eerste 200 worden getoond. Zoek om de rest te vinden.",
+      "newFolders": "Later toegevoegde mediamappen",
+      "newFoldersAll": "Alles erin tonen",
+      "newFoldersNone": "Verborgen houden",
+      "everythingBack": "Alles weer zichtbaar maken",
+      "couldNotLoad": "Kon niet laden wat dit account kan zien.",
+      "couldNotSave": "Kon niet opslaan wat dit account kan zien."
+    }
   },
   "health": {
     "title": "Gezondheid",

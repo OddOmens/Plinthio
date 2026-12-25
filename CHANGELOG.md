@@ -10,6 +10,7 @@ the admin update banner. Add entries under **Unreleased** as you go.
 ## [Unreleased]
 
 ### Added
+- **Choose what each account can see.** Admin → Users → Edit → **What they can see** sets, for each media folder, everything, everything except some series, shows or titles, only some, or nothing, and whether media folders added later show. A series or show counts whole, episodes added later included. It applies everywhere, like a content limit, and the person's own hiding still works on top: they can hide more and bring it back, but never reach what you left out. See [What each account can see](docs/accounts-and-access.md#what-each-account-can-see).
 - **A wiki.** The documentation is now also on the [GitHub wiki](https://github.com/OddOmens/Plinthio/wiki), with a sidebar, a "where to start" page and every release record. It's rebuilt from `docs/` whenever the docs change, so it's never out of date, and pull requests that touch the docs now check that every link in them still works.
 
 ## [1.18.0] - 2026-12-24

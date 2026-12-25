@@ -124,7 +124,7 @@ device.use(handle(async (req, res, next) => {
   const db = await getDb();
   const row = await db.get('SELECT * FROM kobo_devices WHERE token = ?', [hash(req.params.token)]);
   if (!row) return sendError(req, res, 'P115');
-  const user = await db.get('SELECT id, username, role, preferences, expires_at, max_age_rating, allow_unrated, kids_mode, remote_access FROM users WHERE id = ?', [row.user_id]);
+  const user = await db.get('SELECT id, username, role, preferences, expires_at, max_age_rating, allow_unrated, kids_mode, folder_access, access_version, remote_access FROM users WHERE id = ?', [row.user_id]);
   if (!user) return sendError(req, res, 'P115');
   // Personal hides (hidden libraries, series, authors) apply on the Kobo too.
   try { user.preferences = user.preferences ? JSON.parse(user.preferences) : {}; } catch { user.preferences = {}; }

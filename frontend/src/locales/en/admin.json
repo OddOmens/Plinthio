@@ -1123,7 +1123,9 @@
       "refusedAwayTitle": "Two-factor is required away from home and this account has none, so for now it can only sign in at home",
       "kids": "Kids",
       "unratedHidden": "Unrated titles are hidden too",
-      "unratedAllowed": "Unrated titles are allowed"
+      "unratedAllowed": "Unrated titles are allowed",
+      "limited": "Limited",
+      "limitedTitle": "Sees only the media folders or titles you chose"
     },
     "couldNotAdd": "Could not add that user",
     "couldNotChangeAccess": "Could not change their access",
@@ -1135,7 +1137,49 @@
     "deleteTitle": "Delete user",
     "deleteMessage": "Delete {name}? Their progress, bookmarks, highlights, libraries and ratings go with them.",
     "deleteUser": "Delete user",
-    "couldNotDelete": "Could not delete that user"
+    "couldNotDelete": "Could not delete that user",
+    "folderAccess": {
+      "label": "What they can see",
+      "everything": "Everything on the server.",
+      "limited": "Only what you chose.",
+      "change": "Change",
+      "staffNote": "Admins and editors see everything. Make the account a viewer to choose what it sees.",
+      "dialogTitle": "What {name} can see",
+      "intro": "Choose what this account can find, play and read. They can still hide more themselves, but they can't bring back what you leave out here.",
+      "noFolders": "There are no media folders yet.",
+      "titleCount": {
+        "one": "{count} title",
+        "other": "{count} titles"
+      },
+      "modeAria": "What they can see in {folder}",
+      "modes": {
+        "all": "Everything",
+        "except": "All but chosen titles",
+        "only": "Only chosen titles",
+        "none": "Nothing"
+      },
+      "noneChosenOnly": "Nothing chosen yet, so nothing in this folder shows.",
+      "noneChosenExcept": "Nothing chosen yet, so everything in this folder shows.",
+      "chosenOnly": "Shows only these:",
+      "chosenExcept": "Shows everything but these:",
+      "gone": "No longer here",
+      "remove": "Remove {name}",
+      "chooseTitles": "Choose titles",
+      "back": "Back",
+      "search": "Search this media folder",
+      "done": "Done",
+      "seriesGroup": "Series and shows",
+      "pickSingle": "Pick titles",
+      "titlesGroup": "Titles",
+      "nothingFound": "Nothing matches.",
+      "more": "Showing the first 200. Search to find the rest.",
+      "newFolders": "Media folders added later",
+      "newFoldersAll": "Show everything in them",
+      "newFoldersNone": "Keep them hidden",
+      "everythingBack": "Give everything back",
+      "couldNotLoad": "Couldn't load what this account can see.",
+      "couldNotSave": "Couldn't save what this account can see."
+    }
   },
   "health": {
     "title": "Health",

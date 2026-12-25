@@ -1097,7 +1097,9 @@
       "refusedAwayTitle": "집 밖에서는 2단계 인증이 필수인데 이 계정은 설정하지 않아서 지금은 집에서만 로그인할 수 있어요",
       "kids": "키즈",
       "unratedHidden": "등급 없는 타이틀도 숨겨져요",
-      "unratedAllowed": "등급 없는 타이틀도 허용돼요"
+      "unratedAllowed": "등급 없는 타이틀도 허용돼요",
+      "limited": "제한됨",
+      "limitedTitle": "선택한 미디어 폴더나 작품만 봅니다"
     },
     "couldNotAdd": "그 사용자를 추가할 수 없어요",
     "couldNotChangeAccess": "접근 권한을 바꿀 수 없어요",
@@ -1109,7 +1111,48 @@
     "deleteTitle": "사용자 삭제",
     "deleteMessage": "{name} 님을 삭제할까요? 진행 상황, 북마크, 하이라이트, 라이브러리, 평점도 함께 삭제돼요.",
     "deleteUser": "사용자 삭제",
-    "couldNotDelete": "그 사용자를 삭제할 수 없어요"
+    "couldNotDelete": "그 사용자를 삭제할 수 없어요",
+    "folderAccess": {
+      "label": "볼 수 있는 항목",
+      "everything": "서버의 모든 항목.",
+      "limited": "선택한 항목만.",
+      "change": "변경",
+      "staffNote": "관리자와 편집자는 모든 항목을 봅니다. 볼 수 있는 항목을 고르려면 계정을 시청자로 바꾸세요.",
+      "dialogTitle": "{name}님이 볼 수 있는 항목",
+      "intro": "이 계정이 찾고, 재생하고, 읽을 수 있는 항목을 고르세요. 본인이 더 숨길 수는 있지만, 여기서 뺀 항목을 되돌릴 수는 없습니다.",
+      "noFolders": "아직 미디어 폴더가 없습니다.",
+      "titleCount": {
+        "other": "{count}개 작품"
+      },
+      "modeAria": "{folder}에서 볼 수 있는 항목",
+      "modes": {
+        "all": "전체",
+        "except": "선택한 작품 외 전체",
+        "only": "선택한 작품만",
+        "none": "없음"
+      },
+      "noneChosenOnly": "아직 고른 항목이 없어서 이 폴더의 항목은 보이지 않습니다.",
+      "noneChosenExcept": "아직 고른 항목이 없어서 이 폴더의 항목이 모두 보입니다.",
+      "chosenOnly": "이것들만 표시:",
+      "chosenExcept": "이것들을 제외하고 모두 표시:",
+      "gone": "더 이상 없음",
+      "remove": "{name} 빼기",
+      "chooseTitles": "작품 고르기",
+      "back": "뒤로",
+      "search": "이 미디어 폴더 검색",
+      "done": "완료",
+      "seriesGroup": "시리즈와 프로그램",
+      "pickSingle": "작품 고르기",
+      "titlesGroup": "작품",
+      "nothingFound": "일치하는 항목이 없습니다.",
+      "more": "처음 200개를 보여 줍니다. 나머지는 검색하세요.",
+      "newFolders": "나중에 추가되는 미디어 폴더",
+      "newFoldersAll": "모두 표시",
+      "newFoldersNone": "숨긴 채로 두기",
+      "everythingBack": "모든 항목 다시 허용",
+      "couldNotLoad": "이 계정이 볼 수 있는 항목을 불러오지 못했습니다.",
+      "couldNotSave": "이 계정이 볼 수 있는 항목을 저장하지 못했습니다."
+    }
   },
   "health": {
     "title": "상태 점검",

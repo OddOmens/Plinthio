@@ -9,6 +9,7 @@ Roles are enforced by the server on every request, not only hidden in the app.
 | Read, watch, listen; progress, bookmarks, ratings, your own libraries | ✓ | ✓ | ✓ |
 | Request titles; join watch parties (and start one, when parties are on) | ✓ | ✓ | ✓ |
 | Hide titles, whole media folders and kids content from their own view | ✓ | ✓ | ✓ |
+| Be limited to some media folders or titles by an admin | ✓ | | |
 | API keys and reading apps for themselves | ✓ | ✓ | ✓ |
 | Edit metadata, upload covers, series settings (name, reading direction, age rating) | | ✓ | ✓ |
 | Add series and titles to Kids Mode (the **Kids** button on title pages) | | ✓ | ✓ |
@@ -37,6 +38,36 @@ sees **unrated** titles.
   hide unrated titles.
 - An editor account can't have a limit (editors set age ratings, so it could lift its own).
   Make it a viewer first, or remove the limit before making it an editor.
+
+## What each account can see
+
+In **Admin → Users → Edit → What they can see**, an admin chooses what a viewer account can
+find, play and read. Each media folder gets one of:
+
+- **Everything** (the default),
+- **All but chosen titles**: everything except the series, shows and titles you pick,
+- **Only chosen titles**: just the series, shows and titles you pick, or
+- **Nothing**.
+
+Picking a series or show takes all of it, including episodes and volumes added later; **Pick
+titles** next to it chooses single ones instead. A film's trailers and extras go with the film.
+**Media folders added later** sets what happens with a folder that doesn't exist yet: show
+everything in it, or keep it hidden until you choose. **Give everything back** removes the limit.
+
+For example, with 100 films in Movies: give account A **Only chosen titles** with films 1–25 and account
+B **All but chosen titles** with films 1–25. B can then hide films 80–100 itself (see below) and bring them
+back whenever it likes, but it can never reach films 1–25.
+
+Rules:
+
+- Like a content limit, it applies everywhere: Home, search, Continue, libraries, direct links,
+  file and page URLs, watch parties, OPDS, Kobo, Mihon and KOReader. A media folder with nothing
+  the account can see isn't named to it at all.
+- Only viewer accounts can be limited. Admins and editors see everything (editors change series
+  names and ratings, so a limited one could widen its own access), and you can't limit your own
+  account. An account with a limit can't be made an editor until it's given everything back.
+- It works together with a content limit and Kids Mode: a title has to pass all of them.
+- Renaming or merging a series keeps it chosen.
 
 ## Kids Mode
 
@@ -92,7 +123,8 @@ A hidden title, series or author, or anything in a hidden media folder, is also 
 and the reading apps, and refused when opened by direct link.
 
 Hiding is a personal choice, not a restriction: the person can switch a media folder back on
-whenever they like. To keep content from someone, use a content limit or Kids Mode.
+whenever they like. To keep content from someone, use [What each account can see](#what-each-account-can-see),
+a content limit or Kids Mode.
 
 ## Expiring accounts
 

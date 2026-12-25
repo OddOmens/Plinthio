@@ -27,6 +27,7 @@ import { fileProviderIds, hasProviderIdTag, stripProviderIdTags } from './provid
 import { VIDEO_MEDIA_TYPES } from '../config/mediaTypes.js';
 import { AUDIO_EXTS, COMIC_EXTS as MANGA_EXTS, BOOK_EXTS } from '../utils/extensions.js';
 import { coverProtected, isLocked, lockedSql, unlessLocked, METADATA_STAMP, COVER_PROTECTED_SQL } from './metadataLocks.js';
+import { renameAccessSeries } from './folderAccess.js';
 
 // Per-library lock so the same library isn't walked twice at once (double inserts, prune races).
 const scanningLibraryIds = new Set();
@@ -561,6 +562,7 @@ async function unifySeriesSpellings(db, libraryId) {
         await db.run('DELETE FROM series_settings WHERE library_id = ? AND series_name = ?', [libraryId, name]);
         await db.run('UPDATE OR IGNORE kids_titles SET series = ? WHERE library_id = ? AND series = ?', [canonical, libraryId, name]);
         await db.run('DELETE FROM kids_titles WHERE library_id = ? AND series = ?', [libraryId, name]);
+        await renameAccessSeries(db, libraryId, name, canonical);
       }
       await db.run('COMMIT');
     } catch (err) {
