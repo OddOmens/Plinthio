@@ -1,0 +1,85 @@
+name: Wiki
+
+# The GitHub wiki is built from docs/ (scripts/build-wiki.mjs), so docs/ stays the one place
+# to edit. Pull requests only check that every link in the docs resolves; a push to main
+# rebuilds the wiki and pushes it.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'CHANGELOG.md'
+      - 'RELEASING.md'
+      - 'scripts/build-wiki.mjs'
+      - '.github/workflows/wiki.yml'
+  pull_request:
+    paths:
+      - 'docs/**'
+      - 'CHANGELOG.md'
+      - 'RELEASING.md'
+      - 'scripts/build-wiki.mjs'
+      - '.github/workflows/wiki.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Docs links
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      - name: Check every link in the docs
+        run: node scripts/build-wiki.mjs --check
+
+  publish:
+    name: Publish wiki
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    # Writing to the wiki repository needs contents: write; nothing here touches the code.
+    permissions:
+      contents: write
+    concurrency:
+      group: wiki
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check out the wiki
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository }}.wiki
+          path: .wiki
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      - name: Build the wiki pages
+        run: node scripts/build-wiki.mjs .wiki
+
+      - name: Push changes to the wiki
+        working-directory: .wiki
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The wiki is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update from docs at ${SOURCE_SHA::7}"
+          git push

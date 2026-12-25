@@ -4,7 +4,9 @@ Plinthio is a self-hosted media server for audiobooks, manga and comics, books a
 movies, TV shows and anime, in one Docker container, with an installable web app.
 
 These pages are the reference for running it, using it and working on it. The in-app
-**Docs** page covers the everyday how-to for users; this folder goes further.
+**Docs** page covers the everyday how-to for users; this folder goes further. The same pages are on the
+[wiki](https://github.com/OddOmens/Plinthio/wiki), rebuilt from here whenever they change: edit them
+here, not there.
 
 | Page | Covers |
 | --- | --- |

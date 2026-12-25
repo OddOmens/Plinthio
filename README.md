@@ -74,7 +74,7 @@ in case others want to explore it too.
 ## ✨ Features
 
 **Documentation:** [docs/](docs/README.md) covers setup, every feature, configuration,
-troubleshooting and the API in depth.
+troubleshooting and the API in depth. It's also on the [wiki](https://github.com/OddOmens/Plinthio/wiki), easier to browse.
 
 ### 📖 Manga, comics and PDFs
 * Right-to-left, left-to-right and webtoon scrolling, set per series; single or double-page spreads; fade or page-flip turns; pinch zoom.

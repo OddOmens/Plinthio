@@ -9,6 +9,9 @@ the admin update banner. Add entries under **Unreleased** as you go.
 
 ## [Unreleased]
 
+### Added
+- **A wiki.** The documentation is now also on the [GitHub wiki](https://github.com/OddOmens/Plinthio/wiki), with a sidebar, a "where to start" page and every release record. It's rebuilt from `docs/` whenever the docs change, so it's never out of date, and pull requests that touch the docs now check that every link in them still works.
+
 ## [1.18.0] - 2026-12-24
 
 ### Added
