@@ -106,6 +106,10 @@
     "podcast": {
       "label": "Podcasts",
       "desc": "Programma's die je volgt, gedownload als afleveringen"
+    },
+    "music": {
+      "label": "Muziek",
+      "desc": "Albums, artiesten en nummers"
     }
   },
   "format": {

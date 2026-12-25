@@ -5,32 +5,45 @@ import { getSetting } from './settings.js';
 
 // Software decode + hardware encode: full hardware decode needs vpp_vaapi, which distro
 // ffmpeg builds lack, and encoding is where the CPU savings are.
+// upload: the filters that hand CPU frames to the encoder (8-bit 4:2:0: H.264 encoders take
+// nothing else, so a 10-bit source is converted on the way). keyframeArgs: what makes the
+// encoder honour -force_key_frames exactly, which seekable HLS relies on (services/hls.js).
 const HWACCELS = {
   nvenc: {
     encoder: 'h264_nvenc',
     deviceArgs: [],
-    filter: (height) => `scale=-2:${height}`
+    upload: 'format=yuv420p',
+    keyframeArgs: ['-forced-idr', '1'],
+    filter: (height) => `scale=-2:${height},format=yuv420p`
   },
   qsv: {
     encoder: 'h264_qsv',
     deviceArgs: ['-init_hw_device', 'qsv=hw', '-filter_hw_device', 'hw'],
+    upload: 'format=nv12,hwupload=extra_hw_frames=64',
+    keyframeArgs: [],
     filter: (height) => `scale=-2:${height},format=nv12,hwupload=extra_hw_frames=64`
   },
   vaapi: {
     encoder: 'h264_vaapi',
     deviceArgs: ['-vaapi_device', '/dev/dri/renderD128'],
+    upload: 'format=nv12,hwupload',
+    keyframeArgs: [],
     filter: (height) => `scale=-2:${height},format=nv12,hwupload`
   },
   // AMD graphics on Windows (the server app's ffmpeg has it; Linux AMD uses VAAPI).
   amf: {
     encoder: 'h264_amf',
     deviceArgs: [],
-    filter: (height) => `scale=-2:${height}`
+    upload: 'format=nv12',
+    keyframeArgs: [],
+    filter: (height) => `scale=-2:${height},format=nv12`
   },
   // Apple's encoder, on a Mac running the server app.
   videotoolbox: {
     encoder: 'h264_videotoolbox',
     deviceArgs: [],
+    upload: 'format=nv12',
+    keyframeArgs: [],
     filter: (height) => `scale=-2:${height},format=nv12`
   }
 };
@@ -124,4 +137,9 @@ export function hwaccelConfig(name) {
 // The methods this system can have: Admin → Playback offers these.
 export function listHwaccels() {
   return [...DETECTION_ORDER];
+}
+
+// Every method, on any system (for tests).
+export function allHwaccelNames() {
+  return Object.keys(HWACCELS);
 }

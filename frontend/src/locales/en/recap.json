@@ -208,7 +208,9 @@
       "author": "Author",
       "genre": "Genre",
       "type": "Type",
-      "user": "Person"
+      "user": "Person",
+      "album": "Album",
+      "artist": "Artist"
     },
     "type": "Type",
     "allTypes": "All types",
@@ -255,7 +257,8 @@
     "history": "Everything played",
     "server": "The whole server",
     "compare": "Compared with others",
-    "people": "People"
+    "people": "People",
+    "music": "Music"
   },
   "types": {
     "desc": "Time, pages and finishes for each kind of title.",

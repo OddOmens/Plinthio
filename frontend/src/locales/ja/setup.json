@@ -60,7 +60,8 @@
       "books": "本と PDF",
       "shows": "テレビ番組",
       "movies": "映画",
-      "anime": "アニメ"
+      "anime": "アニメ",
+      "music": "音楽"
     }
   },
   "household": {

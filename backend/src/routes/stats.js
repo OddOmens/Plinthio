@@ -48,7 +48,8 @@ router.get('/me', handle(async (req, res) => {
     movie: { media_type: 'movie', count: 0 },
     show: { media_type: 'show', count: 0 },
     anime: { media_type: 'anime', count: 0 },
-    podcast: { media_type: 'podcast', count: 0 }
+    podcast: { media_type: 'podcast', count: 0 },
+    music: { media_type: 'music', count: 0 }
   };
   for (const row of typeBreakdown) {
     if (userBreakdownMap[row.media_type]) {
@@ -56,12 +57,24 @@ router.get('/me', handle(async (req, res) => {
     }
   }
 
+  // Songs keep no position (routes/music.js): the count is songs played, and their time is
+  // added to the listening total.
+  const music = await db.get(`
+      SELECT COUNT(DISTINCT mp.item_id) AS songs, COALESCE(SUM(mp.listened), 0) AS seconds,
+             SUM(CASE WHEN mp.counted = 1 THEN 1 ELSE 0 END) AS plays
+      FROM music_plays mp
+      WHERE mp.user_id = ? AND mp.counted = 1
+      AND mp.item_id NOT IN (SELECT item_id FROM item_visibility WHERE user_id = ? OR user_id IS NULL)
+    `, [userId, userId]);
+  userBreakdownMap.music.count = music?.songs || 0;
+
   res.json({
     stats: {
-      totalSecondsListened: statsRow.total_seconds_listened,
+      totalSecondsListened: statsRow.total_seconds_listened + (music?.seconds || 0),
       totalPagesRead: statsRow.total_pages_read,
       completedCount: statsRow.completed_count,
       inProgressCount: statsRow.in_progress_count,
+      musicPlays: music?.plays || 0,
       mediaBreakdown: Object.values(userBreakdownMap)
     }
   });
@@ -164,6 +177,7 @@ router.get('/admin', requireAdmin, handle(async (req, res) => {
     }
   };
   typeMap.podcast = { ...typeMap.audiobook, media_type: 'podcast' };
+  typeMap.music = { ...typeMap.audiobook, media_type: 'music' };
 
   for (const row of detailedByType) {
     if (typeMap[row.media_type]) {

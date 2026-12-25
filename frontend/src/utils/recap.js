@@ -200,5 +200,5 @@ export function persona(hours = []) {
 export const reportCover = (entry) => (entry?.itemId ? { id: entry.itemId, updated_at: entry.updatedAt } : null);
 
 export function hasPlay(report) {
-  return !!report && ((report.totals?.seconds || 0) > 0 || (report.totals?.pages || 0) > 0 || (report.totals?.finishes || 0) > 0);
+  return !!report && ((report.totals?.seconds || 0) > 0 || (report.totals?.pages || 0) > 0 || (report.totals?.finishes || 0) > 0 || (report.totals?.plays || 0) > 0);
 }

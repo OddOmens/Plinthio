@@ -55,7 +55,8 @@
     "book": { "label": "Livros", "desc": "EPUB, PDF e texto" },
     "manga": { "label": "Mangá e quadrinhos", "desc": "CBZ, CBR e graphic novels" },
     "audiobook": { "label": "Audiolivros", "desc": "Narrações e audiodramas" },
-    "podcast": { "label": "Podcasts", "desc": "Programas que você segue, baixados como episódios" }
+    "podcast": { "label": "Podcasts", "desc": "Programas que você segue, baixados como episódios" },
+    "music": { "label": "Música", "desc": "Álbuns, artistas e músicas" }
   },
   "format": {
     "size": "{value} {unit}",

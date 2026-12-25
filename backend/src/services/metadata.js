@@ -84,8 +84,9 @@ export async function extractAudiobookMetadata(filePath, itemId, { writeCover = 
     const metadata = await mm.parseFile(filePath, { duration: true });
     if (metadata.common.title) result.title = metadata.common.title;
     if (metadata.common.artist) result.author = metadata.common.artist;
-    else if (metadata.common.albumartist) result.author = metadata.common.albumartist;
-    else if (metadata.common.composer && metadata.common.composer.length > 0) result.author = metadata.common.composer[0];
+    // music-metadata 13 renamed albumartist → albumArtist and composer → composers.
+    else if (metadata.common.albumArtist || metadata.common.albumartist) result.author = metadata.common.albumArtist || metadata.common.albumartist;
+    else if ((metadata.common.composers || metadata.common.composer)?.length > 0) result.author = (metadata.common.composers || metadata.common.composer)[0];
 
     if (metadata.common.album && metadata.common.album !== result.title) {
       result.series = metadata.common.album;

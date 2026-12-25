@@ -57,7 +57,10 @@
       "P351": "A conexão com o servidor caiu. Verifique sua rede e toque em Tentar de novo.",
       "P352": "Seu acesso à mídia expirou e não pôde ser renovado. Recarregue a página, ou saia e entre de novo.",
       "failed": "Falha na reprodução."
-    }
+    },
+    "speed": "Velocidade",
+    "burnIn": "na imagem",
+    "burnInHint": "Estas legendas são imagens, então o servidor as desenha no vídeo. A reprodução recomeça no mesmo ponto."
   },
   "pause": {
     "youreWatching": "Você está assistindo",

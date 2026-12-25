@@ -57,7 +57,10 @@
       "P351": "Se perdió la conexión con el servidor. Revisa tu red y pulsa Reintentar.",
       "P352": "Tu acceso a los medios caducó y no se pudo renovar. Recarga la página, o cierra sesión y vuelve a entrar.",
       "failed": "La reproducción falló."
-    }
+    },
+    "speed": "Velocidad",
+    "burnIn": "en la imagen",
+    "burnInHint": "Estos subtítulos son imágenes, así que el servidor los dibuja en el vídeo. La reproducción se reinicia en el mismo punto."
   },
   "pause": {
     "youreWatching": "Estás viendo",

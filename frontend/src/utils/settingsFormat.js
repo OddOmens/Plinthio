@@ -10,7 +10,7 @@ const mediaType = (id) => ({
   get label() { return t(`settings.mediaTypes.${id}.label`); },
   get desc() { return t(`settings.mediaTypes.${id}.desc`); }
 });
-export const MEDIA_TYPE_ORDER = ['movie', 'show', 'anime', 'book', 'manga', 'audiobook', 'podcast'];
+export const MEDIA_TYPE_ORDER = ['movie', 'show', 'anime', 'book', 'manga', 'audiobook', 'podcast', 'music'];
 export const MEDIA_TYPE_INFO = Object.fromEntries(MEDIA_TYPE_ORDER.map((id) => [id, mediaType(id)]));
 
 export const mediaTypeLabel = (type) => MEDIA_TYPE_INFO[type]?.label || type;

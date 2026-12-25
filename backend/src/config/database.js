@@ -53,14 +53,14 @@ async function initSchema(db) {
       role TEXT NOT NULL DEFAULT 'viewer', -- 'admin' | 'editor' (can edit shared metadata) | 'viewer'
       avatar TEXT,
       expires_at DATETIME,
-      preferences TEXT DEFAULT '{"enabledMediaTypes":["audiobook","manga","book","show","movie","anime","podcast"],"defaultView":"all"}',
+      preferences TEXT DEFAULT '{"enabledMediaTypes":["audiobook","manga","book","show","movie","anime","podcast","music"],"defaultView":"all"}',
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
       updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
     );
   `);
 
   await addColumns(db, 'users', [
-    `preferences TEXT DEFAULT '{"enabledMediaTypes":["audiobook","manga","book","show","movie","anime","podcast"],"defaultView":"all"}'`,
+    `preferences TEXT DEFAULT '{"enabledMediaTypes":["audiobook","manga","book","show","movie","anime","podcast","music"],"defaultView":"all"}'`,
     'avatar TEXT',
     'expires_at DATETIME'
   ]);
@@ -958,6 +958,63 @@ async function initSchema(db) {
     );
     CREATE UNIQUE INDEX IF NOT EXISTS idx_podcast_episodes_guid ON podcast_episodes(feed_id, guid);
   `);
+
+  // Music (services/music.js). A track is an item (media_type 'music'): title, author = the
+  // album artist, artists = the track's own artists, series = the album, volume = disc +
+  // track / 1000 (as episodes keep season + episode). album_id groups an album's tracks
+  // however many folders they sit in; music_json keeps the tags the grouping was decided from
+  // and the audio format. music_artists / music_track_artists are rebuilt after each scan of a
+  // music library, so an artist page is one indexed lookup.
+  await addColumns(db, 'items', ['album_id TEXT', 'music_json TEXT']);
+  await db.exec(`
+    CREATE INDEX IF NOT EXISTS idx_items_album ON items(album_id);
+    CREATE TABLE IF NOT EXISTS music_artists (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      sort_name TEXT
+    );
+    CREATE TABLE IF NOT EXISTS music_track_artists (
+      item_id TEXT NOT NULL,
+      artist_id TEXT NOT NULL,
+      role TEXT NOT NULL, -- 'album' (album artist) | 'track' (performs on the track)
+      position INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY (item_id, artist_id, role)
+    );
+    CREATE INDEX IF NOT EXISTS idx_music_track_artists_artist ON music_track_artists(artist_id, role);
+  `);
+  // One row per time a track was played (routes/music.js). counted: the play reached the
+  // scrobble rule (half the track or four minutes), which also adds a play_finishes row, so
+  // play counts, Recap and stats agree. No item FK: history outlives a re-scan.
+  await db.exec(`
+    CREATE TABLE IF NOT EXISTS music_plays (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL,
+      item_id TEXT NOT NULL,
+      started_at DATETIME NOT NULL,
+      last_at DATETIME NOT NULL,
+      position REAL NOT NULL DEFAULT 0,
+      listened REAL NOT NULL DEFAULT 0,
+      counted INTEGER NOT NULL DEFAULT 0,
+      source TEXT,
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+    CREATE INDEX IF NOT EXISTS idx_music_plays_user ON music_plays(user_id, last_at);
+    CREATE INDEX IF NOT EXISTS idx_music_plays_item ON music_plays(item_id, counted);
+  `);
+
+  // Music arrived after people had chosen their media types: add it once, like podcasts.
+  const musicBackfill = await db.get("SELECT value FROM settings WHERE key = 'media_types_music_backfill'");
+  if (!musicBackfill) {
+    for (const user of await db.all('SELECT id, preferences FROM users')) {
+      let prefs;
+      try { prefs = user.preferences ? JSON.parse(user.preferences) : {}; } catch (e) { continue; }
+      if (!Array.isArray(prefs.enabledMediaTypes) || prefs.enabledMediaTypes.includes('music')) continue;
+      prefs.enabledMediaTypes = [...prefs.enabledMediaTypes, 'music'];
+      await db.run('UPDATE users SET preferences = ? WHERE id = ?', [JSON.stringify(prefs), user.id]);
+    }
+    await db.run(`INSERT INTO settings (key, value) VALUES ('media_types_music_backfill', 'done')
+      ON CONFLICT(key) DO UPDATE SET value = excluded.value`);
+  }
 
   // Outside services a person connects (Hardcover). token is a secret: never returned by the API.
   // Kobo devices sign in with a per-person token in the URL (routes/kobo.js); kobo_synced

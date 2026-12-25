@@ -1,0 +1,140 @@
+{
+  "title": "Muzyka",
+  "search": "Szukaj utworów, albumów i wykonawców",
+  "failed": "Nie udało się wczytać muzyki. Spróbuj ponownie za chwilę.",
+  "noResults": "Nic nie pasuje do „{query}”.",
+  "nothingHere": "Nic tu jeszcze nie ma.",
+  "albumMissing": "Tego albumu już tu nie ma.",
+  "artistMissing": "Tego wykonawcy już tu nie ma.",
+  "unknownSong": "Utwór bez tytułu",
+  "unknownArtist": "Nieznany wykonawca",
+  "album": "Album",
+  "artist": "Wykonawca",
+  "disc": "Płyta {number}",
+  "lossless": "Bezstratny",
+  "popular": "Najczęściej odtwarzane",
+  "appearsOn": "Występuje na",
+  "play": "Odtwórz",
+  "playAll": "Odtwórz wszystko",
+  "playNamed": "Odtwórz {name}",
+  "shuffle": "Losowo",
+  "shuffleAll": "Odtwórz wszystko losowo",
+  "playNext": "Odtwórz jako następne",
+  "addToQueue": "Dodaj do kolejki",
+  "startMix": "Uruchom miks",
+  "mixOf": "Miks: {name}",
+  "goToAlbum": "Przejdź do albumu",
+  "goToArtist": "Przejdź do wykonawcy",
+  "moreFor": "Więcej dla: {name}",
+  "previous": "Poprzedni",
+  "next": "Następny",
+  "mute": "Wycisz",
+  "unmute": "Wyłącz wyciszenie",
+  "volume": "Głośność",
+  "position": "Pozycja w utworze",
+  "closePlayer": "Zamknij odtwarzacz muzyki",
+  "sortBy": "Sortuj według",
+  "includeFeatured": "Uwzględnij gościnnych wykonawców",
+  "clearGenre": "Pokaż wszystkie gatunki",
+  "libraryCounts": "{songs} na {albums}",
+  "tabs": {
+    "home": "Start",
+    "albums": "Albumy",
+    "artists": "Wykonawcy",
+    "songs": "Utwory",
+    "genres": "Gatunki"
+  },
+  "sort": {
+    "title": "Tytuł",
+    "artist": "Wykonawca",
+    "added": "Ostatnio dodane",
+    "released": "Rok wydania",
+    "played": "Ostatnio odtwarzane",
+    "plays": "Najczęściej odtwarzane",
+    "random": "Losowo"
+  },
+  "repeat": {
+    "off": "Powtarzanie wyłączone",
+    "all": "Powtarzanie kolejki",
+    "one": "Powtarzanie tego utworu"
+  },
+  "queue": {
+    "title": "Kolejka",
+    "clear": "Wyczyść następne",
+    "moveUp": "Przesuń {name} w górę",
+    "moveDown": "Przesuń {name} w dół",
+    "remove": "Usuń {name} z kolejki"
+  },
+  "home": {
+    "recentlyPlayed": "Ostatnio odtwarzane",
+    "mostPlayed": "Twoje najczęściej odtwarzane",
+    "recentlyAdded": "Ostatnio dodane",
+    "topArtists": "Twoi wykonawcy",
+    "rediscover": "Odkryj na nowo",
+    "rediscoverDesc": "Utwory, których dużo słuchałeś, a potem na jakiś czas odłożyłeś."
+  },
+  "empty": {
+    "title": "Nie ma jeszcze muzyki",
+    "admin": "Dodaj folder multimediów typu Muzyka w Administracja → Foldery multimediów, wskazując folder z albumami. Tagi są odczytywane z plików; okładki pochodzą z plików lub z pliku cover.jpg obok nich.",
+    "user": "Na tym serwerze nie ma jeszcze muzyki albo żadna nie została Ci udostępniona."
+  },
+  "count": {
+    "songs": {
+      "one": "{value} utwór",
+      "few": "{value} utwory",
+      "many": "{value} utworów",
+      "other": "{value} utworu"
+    },
+    "albums": {
+      "one": "{value} album",
+      "few": "{value} albumy",
+      "many": "{value} albumów",
+      "other": "{value} albumu"
+    },
+    "plays": {
+      "one": "{value} odtworzenie",
+      "few": "{value} odtworzenia",
+      "many": "{value} odtworzeń",
+      "other": "{value} odtworzenia"
+    }
+  },
+  "length": {
+    "minutes": {
+      "one": "{value} min",
+      "few": "{value} min",
+      "many": "{value} min",
+      "other": "{value} min"
+    },
+    "hours": "{hours} godz. {minutes} min"
+  },
+  "stats": {
+    "desc": "Utwory, wykonawcy i albumy według liczby odtworzeń. Utwór się liczy, gdy odsłuchano jego połowę albo cztery minuty.",
+    "time": "Czas słuchania",
+    "plays": "Odtworzenia",
+    "songs": "Utwory",
+    "artists": "Wykonawcy",
+    "albums": "Albumy",
+    "topSongs": "Najlepsze utwory",
+    "topArtists": "Najlepsi wykonawcy",
+    "topAlbums": "Najlepsze albumy",
+    "topGenres": "Gatunki",
+    "onRepeat": "Na powtórce: {title}, {count}."
+  },
+  "recap": {
+    "kicker": "Twoja ścieżka dźwiękowa",
+    "label": "muzyki",
+    "plays": "{plays}, {songs}.",
+    "onRepeat": "Utwór, od którego nie mogłeś się oderwać: {title}, {count} razy.",
+    "topSongs": "Twoje najlepsze utwory",
+    "artistsKicker": "W Twoich głośnikach",
+    "topArtist": "Twój najczęściej słuchany wykonawca: {artist}.",
+    "artistCount": {
+      "one": "Łącznie {value} wykonawca.",
+      "few": "Łącznie {value} wykonawców.",
+      "many": "Łącznie {value} wykonawców.",
+      "other": "Łącznie {value} wykonawcy."
+    },
+    "topAlbum": "Najlepszy album",
+    "summarySong": "Najlepszy utwór"
+  }
+}

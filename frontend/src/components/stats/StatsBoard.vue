@@ -91,6 +91,8 @@
 
             <TypeList v-else-if="id === 'types'" :by-type="report.byType" />
 
+            <MusicStats v-else-if="id === 'music'" :music="report.music" />
+
             <dl v-else-if="id === 'highlights'" class="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
               <template v-for="h in highlights" :key="h.key">
                 <div class="min-w-0">
@@ -170,6 +172,7 @@ import DayCalendar from './DayCalendar.vue';
 import HourBars from './HourBars.vue';
 import WeekdayBars from './WeekdayBars.vue';
 import TypeList from './TypeList.vue';
+import MusicStats from './MusicStats.vue';
 import TopList from './TopList.vue';
 import CompareTable from './CompareTable.vue';
 import BreakdownTable from './BreakdownTable.vue';
@@ -193,9 +196,9 @@ const TOP = {
   topBooks: 'books', topManga: 'manga', topAuthors: 'authors', topGenres: 'genres'
 };
 const MODULES = props.admin
-  ? ['people', 'overview', 'activity', 'calendar', 'types', 'highlights', 'hours', 'weekdays', ...Object.keys(TOP), 'replays', 'history']
-  : ['overview', 'activity', 'calendar', 'types', 'highlights', 'hours', 'weekdays', ...Object.keys(TOP), 'replays', 'history', 'server', 'compare'];
-const FULL = new Set(['overview', 'activity', 'calendar', 'history', 'people', 'compare', 'server']);
+  ? ['people', 'overview', 'activity', 'calendar', 'types', 'highlights', 'hours', 'weekdays', ...Object.keys(TOP), 'music', 'replays', 'history']
+  : ['overview', 'activity', 'calendar', 'types', 'highlights', 'hours', 'weekdays', ...Object.keys(TOP), 'music', 'replays', 'history', 'server', 'compare'];
+const FULL = new Set(['overview', 'activity', 'calendar', 'history', 'people', 'compare', 'server', 'music']);
 // Always shown when there's nothing played in the period: they aren't about your own play.
 const WITHOUT_PLAY = new Set(['people', 'server', 'compare']);
 
@@ -217,6 +220,7 @@ function applies(id) {
     case 'weekdays': return kind !== 'day';
     case 'hours': return !!r.hours;
     case 'replays': return (r.replays || []).length > 0;
+    case 'music': return (r.music?.plays || 0) > 0 || (r.music?.seconds || 0) > 0;
     case 'server': return !!server.value;
     case 'compare': return true;
     case 'people': return props.admin;
@@ -286,6 +290,7 @@ const DESCS = {
   weekdays: () => t('recap.charts.byWeekdayDesc'),
   types: () => t('recap.types.desc'),
   replays: () => t('recap.replays.desc'),
+  music: () => t('music.stats.desc'),
   server: () => t('recap.settings.serverDesc'),
   people: () => t('recap.admin.peopleDesc')
 };

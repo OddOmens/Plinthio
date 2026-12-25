@@ -3,6 +3,7 @@
     <UpdateBanner v-if="!['/login', '/setup'].includes(route.path)" />
     <router-view />
     <AudioPlayer />
+    <MusicPlayerBar v-if="authStore.user && !['/login', '/setup', '/recap'].includes(route.path)" />
     <GlobalDialog />
     <OnboardingFlow v-if="showOnboarding" @done="onboardingDone = true" />
   </div>
@@ -12,6 +13,7 @@
 import { ref, computed, watch, watchEffect, onMounted, defineAsyncComponent } from 'vue';
 import { useRoute } from 'vue-router';
 import AudioPlayer from './components/AudioPlayer.vue';
+import MusicPlayerBar from './components/music/MusicPlayerBar.vue';
 import GlobalDialog from './components/GlobalDialog.vue';
 import UpdateBanner from './components/UpdateBanner.vue';
 // Shown once per account, so it's fetched only when needed.

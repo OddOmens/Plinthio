@@ -57,7 +57,10 @@
       "P351": "Lost connection to the server. Check your network and press Retry.",
       "P352": "Your media access expired and could not be renewed. Reload the page, or sign out and back in.",
       "failed": "Playback failed."
-    }
+    },
+    "speed": "Speed",
+    "burnIn": "in picture",
+    "burnInHint": "These subtitles are pictures, so the server draws them into the video. Playback restarts at the same spot."
   },
   "pause": {
     "youreWatching": "You're watching",

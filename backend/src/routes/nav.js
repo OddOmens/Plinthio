@@ -16,7 +16,7 @@ const router = express.Router();
 router.use(authenticateToken);
 
 const LIBRARY_MEDIA_TYPES = {
-  audiobooks: 'audiobook', manga: 'manga', books: 'book', shows: 'show', movies: 'movie', anime: 'anime', podcasts: 'podcast'
+  audiobooks: 'audiobook', manga: 'manga', books: 'book', shows: 'show', movies: 'movie', anime: 'anime', podcasts: 'podcast', music: 'music'
 };
 
 // The media folders are still sent, though the side bar no longer lists them: the shelf names

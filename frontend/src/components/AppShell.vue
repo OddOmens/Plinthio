@@ -59,6 +59,8 @@ const localQuery = ref('');
 const query = computed(() => (controlled.value ? props.searchQuery : localQuery.value));
 
 function filterType(type) {
+  // Music has its own pages (albums, artists, a queue) rather than a shelf filter.
+  if (type === 'music') return router.push('/music');
   if (props.onFilterType) return props.onFilterType(type);
   // The shelf reads a missing ?type as the person's start page, so All is spelled out too.
   router.push(type ? { path: '/', query: { type } } : { path: '/' });

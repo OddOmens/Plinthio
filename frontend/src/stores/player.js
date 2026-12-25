@@ -4,6 +4,7 @@ import api from '../api/client';
 import { useViewSession } from '../composables/useViewSession';
 import { coverUrl as buildCoverUrl } from '../utils/cover';
 import { t } from '../i18n';
+import { useMusicStore } from './music';
 
 let audio = null;
 let saveInterval = null;
@@ -74,6 +75,10 @@ export const usePlayerStore = defineStore('player', {
 
       audio.addEventListener('play', () => {
         this.isPlaying = true;
+        // One player at a time: music pauses, and the lock screen's buttons come back here.
+        const music = useMusicStore();
+        if (music.isPlaying) music.togglePlay();
+        this.setupMediaSessionHandlers();
         this.startProgressAutoSave();
         this.updateMediaSession();
       });

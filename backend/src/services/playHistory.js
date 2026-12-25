@@ -13,7 +13,8 @@
 import { VIDEO_MEDIA_TYPES } from '../config/mediaTypes.js';
 
 export const WATCH_TYPES = VIDEO_MEDIA_TYPES;
-export const LISTEN_TYPES = ['audiobook', 'podcast'];
+// Music counts as listening; its plays come from routes/music.js, not user_progress.
+export const LISTEN_TYPES = ['audiobook', 'podcast', 'music'];
 export const READ_TYPES = ['book', 'manga'];
 const TIMED = new Set([...WATCH_TYPES, ...LISTEN_TYPES]);
 
@@ -234,6 +235,19 @@ export async function recordProgressChanges(db, snapshot, { source = 'player', p
   } catch (err) {
     console.warn(`Play history not recorded: ${err.message}`);
   }
+}
+
+// Music (routes/music.js): listening time from a play's position steps, put in the hour it was
+// heard, and a play_finishes row when a play reaches the scrobble rule, so a song's plays are
+// its finishes in Recap and the history table.
+export async function recordListenSeconds(db, userId, item, seconds, atMs = Date.now()) {
+  if (!(seconds > 0)) return;
+  await addHour(db, userId, item.id, item.media_type, seconds, 0, hourKey(atMs));
+}
+
+export async function recordPlay(db, userId, item, atMs = Date.now()) {
+  const at = new Date(atMs).toISOString().slice(0, 19).replace('T', ' ');
+  await addFinish(db, userId, item, at);
 }
 
 // One time, when the tables are new: rebuild an estimate from what older versions kept.

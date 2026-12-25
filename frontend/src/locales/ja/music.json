@@ -1,0 +1,125 @@
+{
+  "title": "音楽",
+  "search": "曲・アルバム・アーティストを検索",
+  "failed": "音楽を読み込めませんでした。少し待ってからもう一度お試しください。",
+  "noResults": "「{query}」に一致するものはありません。",
+  "nothingHere": "まだ何もありません。",
+  "albumMissing": "このアルバムはもうありません。",
+  "artistMissing": "このアーティストはもういません。",
+  "unknownSong": "無題の曲",
+  "unknownArtist": "不明なアーティスト",
+  "album": "アルバム",
+  "artist": "アーティスト",
+  "disc": "ディスク {number}",
+  "lossless": "ロスレス",
+  "popular": "よく再生された曲",
+  "appearsOn": "参加作品",
+  "play": "再生",
+  "playAll": "すべて再生",
+  "playNamed": "{name} を再生",
+  "shuffle": "シャッフル",
+  "shuffleAll": "すべてシャッフル再生",
+  "playNext": "次に再生",
+  "addToQueue": "再生キューに追加",
+  "startMix": "ミックスを再生",
+  "mixOf": "{name} のミックス",
+  "goToAlbum": "アルバムへ移動",
+  "goToArtist": "アーティストへ移動",
+  "moreFor": "{name} のその他の作品",
+  "previous": "前へ",
+  "next": "次へ",
+  "mute": "ミュート",
+  "unmute": "ミュート解除",
+  "volume": "音量",
+  "position": "曲の再生位置",
+  "closePlayer": "音楽プレーヤーを閉じる",
+  "sortBy": "並べ替え",
+  "includeFeatured": "客演アーティストを含める",
+  "clearGenre": "すべてのジャンルを表示",
+  "libraryCounts": "{albums}・{songs}",
+  "tabs": {
+    "home": "ホーム",
+    "albums": "アルバム",
+    "artists": "アーティスト",
+    "songs": "曲",
+    "genres": "ジャンル"
+  },
+  "sort": {
+    "title": "タイトル",
+    "artist": "アーティスト",
+    "added": "最近追加した順",
+    "released": "リリース年",
+    "played": "最近再生した順",
+    "plays": "再生回数順",
+    "random": "シャッフル"
+  },
+  "repeat": {
+    "off": "リピートはオフ",
+    "all": "再生キューをリピート中",
+    "one": "この曲をリピート中"
+  },
+  "queue": {
+    "title": "再生キュー",
+    "clear": "この後の曲をクリア",
+    "moveUp": "{name} を上へ移動",
+    "moveDown": "{name} を下へ移動",
+    "remove": "{name} を再生キューから削除"
+  },
+  "home": {
+    "recentlyPlayed": "最近再生した曲",
+    "mostPlayed": "よく聴いている曲",
+    "recentlyAdded": "最近追加",
+    "topArtists": "あなたのアーティスト",
+    "rediscover": "再発見",
+    "rediscoverDesc": "よく聴いていたけれど、しばらく離れていた曲。"
+  },
+  "empty": {
+    "title": "まだ音楽がありません",
+    "admin": "管理 → メディアフォルダ で、アルバムのフォルダを指す種類「音楽」のメディアフォルダを追加してください。タグはファイルから読み取られ、カバーはファイル内か、隣に置いた cover.jpg から取得されます。",
+    "user": "このサーバーにはまだ音楽がないか、あなたと共有されている音楽がありません。"
+  },
+  "count": {
+    "songs": {
+      "other": "{value} 曲"
+    },
+    "albums": {
+      "other": "{value} 枚のアルバム"
+    },
+    "plays": {
+      "other": "{value} 回再生"
+    }
+  },
+  "length": {
+    "minutes": {
+      "other": "{value}分"
+    },
+    "hours": "{hours}時間{minutes}分"
+  },
+  "stats": {
+    "desc": "再生回数順の曲・アーティスト・アルバム。曲の半分、または4分を聴くと1回と数えます。",
+    "time": "リスニング時間",
+    "plays": "再生回数",
+    "songs": "曲",
+    "artists": "アーティスト",
+    "albums": "アルバム",
+    "topSongs": "トップ曲",
+    "topArtists": "トップアーティスト",
+    "topAlbums": "トップアルバム",
+    "topGenres": "ジャンル",
+    "onRepeat": "リピート中：{title}（{count}）"
+  },
+  "recap": {
+    "kicker": "あなたのサウンドトラック",
+    "label": "音楽を聴いた時間",
+    "plays": "{songs}を{plays}。",
+    "onRepeat": "止められなかった1曲：{title}、{count} 回。",
+    "topSongs": "あなたのトップ曲",
+    "artistsKicker": "スピーカーから",
+    "topArtist": "トップアーティストは {artist} でした。",
+    "artistCount": {
+      "other": "全部で {value} 組のアーティスト。"
+    },
+    "topAlbum": "トップアルバム",
+    "summarySong": "トップ曲"
+  }
+}

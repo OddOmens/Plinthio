@@ -12,7 +12,12 @@
         <div class="h-full rounded-full" :style="{ width: `${row.share * 100}%`, background: categoryColor(row.cat) }" />
       </div>
       <p class="mt-1 text-[11px] text-muted-foreground">
-        {{ [countText('titles', row.titles), row.pages ? countText('pages', row.pages) : null, row.finishes ? $t('recap.types.finished', { count: row.finishes, value: n(row.finishes) }) : null].filter(Boolean).join(' · ') }}
+        <template v-if="row.type === 'music'">
+          {{ [$t('music.count.songs', { count: row.titles, value: n(row.titles) }), row.finishes ? $t('music.count.plays', { count: row.finishes, value: n(row.finishes) }) : null].filter(Boolean).join(' · ') }}
+        </template>
+        <template v-else>
+          {{ [countText('titles', row.titles), row.pages ? countText('pages', row.pages) : null, row.finishes ? $t('recap.types.finished', { count: row.finishes, value: n(row.finishes) }) : null].filter(Boolean).join(' · ') }}
+        </template>
       </p>
     </li>
   </ul>
@@ -29,12 +34,12 @@ const props = defineProps({
   byType: { type: Object, default: () => ({}) }
 });
 
-const CAT = { movie: 'watch', show: 'watch', anime: 'watch', audiobook: 'listen', book: 'read', manga: 'read' };
+const CAT = { movie: 'watch', show: 'watch', anime: 'watch', audiobook: 'listen', podcast: 'listen', music: 'listen', book: 'read', manga: 'read' };
 
 const rows = computed(() => {
   const list = MEDIA_TYPE_ORDER
     .map((type) => ({ type, cat: CAT[type], ...(props.byType[type] || {}) }))
-    .filter((r) => r.seconds > 0 || r.pages > 0 || r.finishes > 0);
+    .filter((r) => r.seconds > 0 || r.pages > 0 || r.finishes > 0 || r.plays > 0);
   const max = Math.max(1, ...list.map((r) => r.seconds || 0));
   return list
     .map((r) => ({ ...r, seconds: r.seconds || 0, share: (r.seconds || 0) / max }))

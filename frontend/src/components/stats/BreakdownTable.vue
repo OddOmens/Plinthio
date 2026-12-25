@@ -157,7 +157,8 @@ let requestId = 0;
 let searchTimer;
 
 const everyone = computed(() => props.admin && !props.userId);
-const groups = computed(() => ['title', 'series', 'author', 'genre', 'type', ...(everyone.value ? ['user'] : [])]);
+// Album and artist only make sense for music.
+const groups = computed(() => ['title', 'series', 'author', 'genre', 'type', ...(type.value === 'music' ? ['album', 'artist'] : []), ...(everyone.value ? ['user'] : [])]);
 const showCovers = computed(() => ['title', 'series'].includes(group.value));
 
 const columns = computed(() => {

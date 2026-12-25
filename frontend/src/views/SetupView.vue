@@ -495,7 +495,7 @@ const allMedia = computed(() => [
   { id: 'anime', icon: Sparkles, formats: 'MP4, MKV' }
 ].map((m) => ({ ...m, title: t(`setup.media.types.${m.id}.title`), desc: t(`setup.media.types.${m.id}.desc`) })));
 
-const LIBRARY_TYPES = ['audiobooks', 'manga', 'books', 'shows', 'movies', 'anime'];
+const LIBRARY_TYPES = ['audiobooks', 'manga', 'books', 'shows', 'movies', 'anime', 'music'];
 
 // Where the server can be used from. "home" and "tailscale" are the same server setting
 // (Tailscale devices count as home); "tailscale" just adds the how-to.

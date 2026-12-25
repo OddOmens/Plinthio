@@ -1,0 +1,130 @@
+{
+  "title": "Musica",
+  "search": "Cerca brani, album e artisti",
+  "failed": "Impossibile caricare la musica. Riprova tra un attimo.",
+  "noResults": "Nessun risultato per «{query}».",
+  "nothingHere": "Non c'è ancora niente qui.",
+  "albumMissing": "Questo album non c'è più.",
+  "artistMissing": "Questo artista non c'è più.",
+  "unknownSong": "Brano senza titolo",
+  "unknownArtist": "Artista sconosciuto",
+  "album": "Album",
+  "artist": "Artista",
+  "disc": "Disco {number}",
+  "lossless": "Lossless",
+  "popular": "I più riprodotti",
+  "appearsOn": "Presente in",
+  "play": "Riproduci",
+  "playAll": "Riproduci tutto",
+  "playNamed": "Riproduci {name}",
+  "shuffle": "Casuale",
+  "shuffleAll": "Riproduci tutto in ordine casuale",
+  "playNext": "Riproduci dopo",
+  "addToQueue": "Aggiungi alla coda",
+  "startMix": "Avvia un mix",
+  "mixOf": "Mix di {name}",
+  "goToAlbum": "Vai all'album",
+  "goToArtist": "Vai all'artista",
+  "moreFor": "Altro per {name}",
+  "previous": "Precedente",
+  "next": "Avanti",
+  "mute": "Disattiva audio",
+  "unmute": "Riattiva audio",
+  "volume": "Volume",
+  "position": "Posizione nel brano",
+  "closePlayer": "Chiudi il lettore musicale",
+  "sortBy": "Ordina per",
+  "includeFeatured": "Includi artisti ospiti",
+  "clearGenre": "Mostra tutti i generi",
+  "libraryCounts": "{songs} in {albums}",
+  "tabs": {
+    "home": "Home",
+    "albums": "Album",
+    "artists": "Artisti",
+    "songs": "Brani",
+    "genres": "Generi"
+  },
+  "sort": {
+    "title": "Titolo",
+    "artist": "Artista",
+    "added": "Aggiunti di recente",
+    "released": "Anno di uscita",
+    "played": "Riprodotti di recente",
+    "plays": "I più riprodotti",
+    "random": "Casuale"
+  },
+  "repeat": {
+    "off": "Ripetizione disattivata",
+    "all": "Ripetizione della coda",
+    "one": "Ripetizione di questo brano"
+  },
+  "queue": {
+    "title": "Coda",
+    "clear": "Svuota i prossimi",
+    "moveUp": "Sposta su {name}",
+    "moveDown": "Sposta giù {name}",
+    "remove": "Rimuovi {name} dalla coda"
+  },
+  "home": {
+    "recentlyPlayed": "Riprodotti di recente",
+    "mostPlayed": "I tuoi più riprodotti",
+    "recentlyAdded": "Aggiunti di recente",
+    "topArtists": "I tuoi artisti",
+    "rediscover": "Da riscoprire",
+    "rediscoverDesc": "Brani che hai ascoltato tanto e poi lasciato da parte per un po'."
+  },
+  "empty": {
+    "title": "Ancora nessuna musica",
+    "admin": "Aggiungi una cartella multimediale di tipo Musica in Amministrazione → Cartelle multimediali, puntandola a una cartella di album. I tag vengono letti dai file; le copertine arrivano dai file o da un cover.jpg accanto a essi.",
+    "user": "Su questo server non c'è ancora musica, oppure nessuna è condivisa con te."
+  },
+  "count": {
+    "songs": {
+      "one": "{value} brano",
+      "other": "{value} brani"
+    },
+    "albums": {
+      "one": "{value} album",
+      "other": "{value} album"
+    },
+    "plays": {
+      "one": "{value} riproduzione",
+      "other": "{value} riproduzioni"
+    }
+  },
+  "length": {
+    "minutes": {
+      "one": "{value} min",
+      "other": "{value} min"
+    },
+    "hours": "{hours} h {minutes} min"
+  },
+  "stats": {
+    "desc": "Brani, artisti e album per riproduzioni. Un brano conta quando ne è stata ascoltata metà, o quattro minuti.",
+    "time": "Tempo di ascolto",
+    "plays": "Riproduzioni",
+    "songs": "Brani",
+    "artists": "Artisti",
+    "albums": "Album",
+    "topSongs": "Brani principali",
+    "topArtists": "Artisti principali",
+    "topAlbums": "Album principali",
+    "topGenres": "Generi",
+    "onRepeat": "A ripetizione: {title}, {count}."
+  },
+  "recap": {
+    "kicker": "La tua colonna sonora",
+    "label": "di musica",
+    "plays": "{plays} su {songs}.",
+    "onRepeat": "Un brano che non smettevi di ascoltare: {title}, {count} volte.",
+    "topSongs": "I tuoi brani preferiti",
+    "artistsKicker": "Nelle tue casse",
+    "topArtist": "{artist} è stato il tuo artista preferito.",
+    "artistCount": {
+      "one": "{value} artista in tutto.",
+      "other": "{value} artisti in tutto."
+    },
+    "topAlbum": "Album preferito",
+    "summarySong": "Brano preferito"
+  }
+}

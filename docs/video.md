@@ -26,13 +26,22 @@ including HEVC/H.265, which Chrome, Edge and Safari can play.
 | Mode | When | Server cost |
 | --- | --- | --- |
 | **Direct play** | The browser can play the file as it is (for example H.264/HEVC + AAC in MP4, or WebM) | None: the file is streamed with byte ranges |
-| **Direct stream (remux)** | The video is fine but the container (MKV) or audio (AC3, EAC3, DTS, TrueHD) isn't | Tiny. The video is copied untouched, the audio is converted to AAC, and it's delivered as HLS |
-| **Transcode** | The video itself can't be decoded (10-bit H.264, say) | Real work. The GPU does it when one is available |
+| **Direct stream (remux)** | The video is fine but the container (MKV) or audio (AC3, EAC3, DTS, TrueHD) isn't | Tiny. The video is copied untouched, the audio is converted only if the device can't play it, and it's delivered as HLS |
+| **Transcode** | The video itself can't be decoded (10-bit H.264, say), or a picture subtitle is drawn in | Real work. The GPU does it when one is available |
 
-- **Seeking** works normally in every mode, because remuxes and transcodes are segmented HLS
-  rather than one long stream.
+- **Seeking** works anywhere, at once, in every mode. A conversion is listed whole from the
+  start, and jumping past what has been converted starts converting again from there, so
+  you don't wait for it to catch up. Parts already converted are reused, whoever watched them.
 - **Transcode quality:** a ladder of 1080p, 720p and 480p, never taller than the source.
-  The player adapts to bandwidth, or you can pin a quality in the settings menu (⚙).
+  With a hardware encoder (NVENC, Quick Sync or VA-API) 1440p and 2160p are added for 4K
+  sources. The player adapts to bandwidth, or you can pin a quality in the settings menu (⚙).
+- **HDR:** HDR10, HLG and Dolby Vision sources that have to be converted are tone mapped to
+  SDR, so they don't come out grey and washed out. A device that plays the HDR original
+  (an Apple TV or iPhone, for example) gets it untouched.
+- **Surround sound:** browsers get AAC stereo, or the original when they play it. The apps say
+  which audio their device plays (`?audioCodecs=aac,ac3,eac3&audioChannels=6`): Dolby Digital
+  and Dolby Digital Plus are passed through untouched, and DTS or TrueHD becomes 5.1 AAC
+  rather than stereo. Each audio track is judged on its own.
 - **Limits:** one software transcode at a time, or two with hardware encoding, so a small
   server isn't overwhelmed.
 - **Caching:** converted segments are kept on disk and reused until unused for
@@ -56,8 +65,10 @@ including HEVC/H.265, which Chrome, Edge and Safari can play.
 - **Audio:** every track is listed by language, title and channel count, and can be switched
   mid-film, keeping your position. Useful for dual-audio anime and commentary tracks.
 - **Subtitles from inside the file:** text subtitles are extracted the first time a track is
-  picked, converted to WebVTT and kept, so later plays load at once. Picture-based ones
-  (PGS, VobSub from discs) can't be shown, so they aren't listed.
+  picked, converted to WebVTT and kept, so later plays load at once.
+- **Picture subtitles** (PGS from Blu-rays, VobSub from DVDs, DVB) can't become text. They're
+  listed with **in picture**: choosing one has the server draw it into the video, which means
+  converting it. Playback restarts at the same spot.
 - **Subtitles from files next to the video:** `Movie.en.srt`, `Movie.en.forced.srt`,
   `.vtt`, `.ass` and `.ssa`. Language and "forced" are read from the name, and a new file is
   picked up without a rescan. Files over 8 MB aren't read.
@@ -100,6 +111,8 @@ watch party. "Your language" is the one you use Plinthio in (Settings → Appear
   player's settings menu (⚙), or right-click a skip button. They follow you to every device.
   - On a computer they sit in the control bar.
   - On phones and tablets they're large buttons either side of the play button.
+- **Speed:** 0.5× to 2× in the settings menu (⚙). The chosen speed stays when the stream
+  reloads, for example after switching audio track.
 - **Keys:** Space plays/pauses, ← → use your skip amounts, Esc closes.
 - **Scrub previews:** on a computer, hovering the timeline shows thumbnails. They're
   generated in the background the first time a video is opened, so the first viewing may not

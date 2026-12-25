@@ -106,6 +106,10 @@
     "podcast": {
       "label": "Podcasty",
       "desc": "Obserwowane audycje pobierane jako odcinki"
+    },
+    "music": {
+      "label": "Muzyka",
+      "desc": "Albumy, wykonawcy i utwory"
     }
   },
   "format": {

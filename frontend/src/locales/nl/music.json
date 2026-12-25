@@ -1,0 +1,130 @@
+{
+  "title": "Muziek",
+  "search": "Zoek nummers, albums en artiesten",
+  "failed": "Muziek kon niet worden geladen. Probeer het zo nog eens.",
+  "noResults": "Niets gevonden voor ‘{query}’.",
+  "nothingHere": "Hier staat nog niets.",
+  "albumMissing": "Dit album is er niet meer.",
+  "artistMissing": "Deze artiest is er niet meer.",
+  "unknownSong": "Naamloos nummer",
+  "unknownArtist": "Onbekende artiest",
+  "album": "Album",
+  "artist": "Artiest",
+  "disc": "Schijf {number}",
+  "lossless": "Lossless",
+  "popular": "Meest afgespeeld",
+  "appearsOn": "Te horen op",
+  "play": "Afspelen",
+  "playAll": "Alles afspelen",
+  "playNamed": "{name} afspelen",
+  "shuffle": "Shuffle",
+  "shuffleAll": "Alles shuffelen",
+  "playNext": "Hierna afspelen",
+  "addToQueue": "Aan wachtrij toevoegen",
+  "startMix": "Mix starten",
+  "mixOf": "Mix van {name}",
+  "goToAlbum": "Naar album",
+  "goToArtist": "Naar artiest",
+  "moreFor": "Meer voor {name}",
+  "previous": "Vorige",
+  "next": "Volgende",
+  "mute": "Dempen",
+  "unmute": "Dempen opheffen",
+  "volume": "Volume",
+  "position": "Positie in het nummer",
+  "closePlayer": "Muziekspeler sluiten",
+  "sortBy": "Sorteren op",
+  "includeFeatured": "Gastartiesten meenemen",
+  "clearGenre": "Alle genres tonen",
+  "libraryCounts": "{songs} op {albums}",
+  "tabs": {
+    "home": "Start",
+    "albums": "Albums",
+    "artists": "Artiesten",
+    "songs": "Nummers",
+    "genres": "Genres"
+  },
+  "sort": {
+    "title": "Titel",
+    "artist": "Artiest",
+    "added": "Onlangs toegevoegd",
+    "released": "Jaar van uitgave",
+    "played": "Onlangs afgespeeld",
+    "plays": "Meest afgespeeld",
+    "random": "Willekeurig"
+  },
+  "repeat": {
+    "off": "Herhalen staat uit",
+    "all": "Wachtrij wordt herhaald",
+    "one": "Dit nummer wordt herhaald"
+  },
+  "queue": {
+    "title": "Wachtrij",
+    "clear": "‘Hierna’ wissen",
+    "moveUp": "{name} omhoog",
+    "moveDown": "{name} omlaag",
+    "remove": "{name} uit de wachtrij halen"
+  },
+  "home": {
+    "recentlyPlayed": "Onlangs afgespeeld",
+    "mostPlayed": "Jouw meest afgespeelde",
+    "recentlyAdded": "Onlangs toegevoegd",
+    "topArtists": "Jouw artiesten",
+    "rediscover": "Herontdekken",
+    "rediscoverDesc": "Nummers die je vaak draaide en daarna een tijdje liet liggen."
+  },
+  "empty": {
+    "title": "Nog geen muziek",
+    "admin": "Voeg in Admin → Mediamappen een mediamap van het type Muziek toe die naar een map met albums wijst. Tags worden uit de bestanden gelezen; hoezen komen uit de bestanden of uit een cover.jpg ernaast.",
+    "user": "Er staat nog geen muziek op deze server, of er is geen muziek met je gedeeld."
+  },
+  "count": {
+    "songs": {
+      "one": "{value} nummer",
+      "other": "{value} nummers"
+    },
+    "albums": {
+      "one": "{value} album",
+      "other": "{value} albums"
+    },
+    "plays": {
+      "one": "{value} keer afgespeeld",
+      "other": "{value} keer afgespeeld"
+    }
+  },
+  "length": {
+    "minutes": {
+      "one": "{value} min",
+      "other": "{value} min"
+    },
+    "hours": "{hours} u {minutes} min"
+  },
+  "stats": {
+    "desc": "Nummers, artiesten en albums op aantal keer afgespeeld. Een nummer telt zodra de helft ervan, of vier minuten, is beluisterd.",
+    "time": "Luistertijd",
+    "plays": "Keer afgespeeld",
+    "songs": "Nummers",
+    "artists": "Artiesten",
+    "albums": "Albums",
+    "topSongs": "Topnummers",
+    "topArtists": "Topartiesten",
+    "topAlbums": "Topalbums",
+    "topGenres": "Genres",
+    "onRepeat": "Op herhaling: {title}, {count}."
+  },
+  "recap": {
+    "kicker": "Jouw soundtrack",
+    "label": "muziek",
+    "plays": "{plays}, verdeeld over {songs}.",
+    "onRepeat": "Eén nummer waar je niet mee kon stoppen: {title}, {count} keer.",
+    "topSongs": "Jouw topnummers",
+    "artistsKicker": "Uit je speakers",
+    "topArtist": "{artist} was je topartiest.",
+    "artistCount": {
+      "one": "{value} artiest in totaal.",
+      "other": "{value} artiesten in totaal."
+    },
+    "topAlbum": "Topalbum",
+    "summarySong": "Topnummer"
+  }
+}

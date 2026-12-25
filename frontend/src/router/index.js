@@ -94,6 +94,26 @@ const routes = [
     meta: { requiresAuth: true }
   },
   {
+    // Music: Home, Albums, Artists, Songs, Genres (?tab=), then album and artist pages.
+    path: '/music',
+    name: 'music',
+    component: () => import('../views/MusicView.vue'),
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/music/album/:id',
+    name: 'music-album',
+    component: () => import('../views/MusicAlbumView.vue'),
+    meta: { requiresAuth: true }
+  },
+  {
+    // :id is an artist id, or "by-name" with ?name=
+    path: '/music/artist/:id',
+    name: 'music-artist',
+    component: () => import('../views/MusicArtistView.vue'),
+    meta: { requiresAuth: true }
+  },
+  {
     path: '/downloads',
     name: 'downloads',
     component: DownloadsView,

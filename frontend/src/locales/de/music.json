@@ -1,0 +1,130 @@
+{
+  "title": "Musik",
+  "search": "Songs, Alben und Künstler suchen",
+  "failed": "Musik konnte nicht geladen werden. Versuch es gleich noch einmal.",
+  "noResults": "Nichts passt zu „{query}“.",
+  "nothingHere": "Hier ist noch nichts.",
+  "albumMissing": "Dieses Album ist nicht mehr da.",
+  "artistMissing": "Diesen Künstler gibt es hier nicht mehr.",
+  "unknownSong": "Unbenannter Song",
+  "unknownArtist": "Unbekannter Künstler",
+  "album": "Album",
+  "artist": "Künstler",
+  "disc": "CD {number}",
+  "lossless": "Verlustfrei",
+  "popular": "Am häufigsten gespielt",
+  "appearsOn": "Zu hören auf",
+  "play": "Abspielen",
+  "playAll": "Alle abspielen",
+  "playNamed": "{name} abspielen",
+  "shuffle": "Zufallswiedergabe",
+  "shuffleAll": "Alle zufällig abspielen",
+  "playNext": "Als Nächstes abspielen",
+  "addToQueue": "Zur Warteschlange hinzufügen",
+  "startMix": "Mix starten",
+  "mixOf": "Mix aus {name}",
+  "goToAlbum": "Zum Album",
+  "goToArtist": "Zum Künstler",
+  "moreFor": "Mehr für {name}",
+  "previous": "Zurück",
+  "next": "Weiter",
+  "mute": "Stumm",
+  "unmute": "Ton an",
+  "volume": "Lautstärke",
+  "position": "Position im Song",
+  "closePlayer": "Musikplayer schließen",
+  "sortBy": "Sortieren nach",
+  "includeFeatured": "Gastkünstler einbeziehen",
+  "clearGenre": "Alle Genres anzeigen",
+  "libraryCounts": "{songs} auf {albums}",
+  "tabs": {
+    "home": "Start",
+    "albums": "Alben",
+    "artists": "Künstler",
+    "songs": "Songs",
+    "genres": "Genres"
+  },
+  "sort": {
+    "title": "Titel",
+    "artist": "Künstler",
+    "added": "Zuletzt hinzugefügt",
+    "released": "Erscheinungsjahr",
+    "played": "Zuletzt gespielt",
+    "plays": "Am häufigsten gespielt",
+    "random": "Zufällig"
+  },
+  "repeat": {
+    "off": "Wiederholen ist aus",
+    "all": "Warteschlange wird wiederholt",
+    "one": "Dieser Song wird wiederholt"
+  },
+  "queue": {
+    "title": "Warteschlange",
+    "clear": "„Als Nächstes“ leeren",
+    "moveUp": "{name} nach oben verschieben",
+    "moveDown": "{name} nach unten verschieben",
+    "remove": "{name} aus der Warteschlange entfernen"
+  },
+  "home": {
+    "recentlyPlayed": "Kürzlich gespielt",
+    "mostPlayed": "Deine meistgespielten",
+    "recentlyAdded": "Neu hinzugefügt",
+    "topArtists": "Deine Künstler",
+    "rediscover": "Wiederentdecken",
+    "rediscoverDesc": "Songs, die du oft gehört und dann eine Weile liegen gelassen hast."
+  },
+  "empty": {
+    "title": "Noch keine Musik",
+    "admin": "Füge unter Verwaltung → Medienordner einen Medienordner vom Typ Musik hinzu, der auf einen Ordner mit Alben zeigt. Tags werden aus den Dateien gelesen; Cover kommen aus den Dateien oder aus einer cover.jpg daneben.",
+    "user": "Auf diesem Server gibt es noch keine Musik, oder keine, die mit dir geteilt wurde."
+  },
+  "count": {
+    "songs": {
+      "one": "{value} Song",
+      "other": "{value} Songs"
+    },
+    "albums": {
+      "one": "{value} Album",
+      "other": "{value} Alben"
+    },
+    "plays": {
+      "one": "{value} Wiedergabe",
+      "other": "{value} Wiedergaben"
+    }
+  },
+  "length": {
+    "minutes": {
+      "one": "{value} Min.",
+      "other": "{value} Min."
+    },
+    "hours": "{hours} Std. {minutes} Min."
+  },
+  "stats": {
+    "desc": "Songs, Künstler und Alben nach Wiedergaben. Ein Song zählt, sobald die Hälfte davon oder vier Minuten gehört wurden.",
+    "time": "Hörzeit",
+    "plays": "Wiedergaben",
+    "songs": "Songs",
+    "artists": "Künstler",
+    "albums": "Alben",
+    "topSongs": "Top-Songs",
+    "topArtists": "Top-Künstler",
+    "topAlbums": "Top-Alben",
+    "topGenres": "Genres",
+    "onRepeat": "In Dauerschleife: {title}, {count}."
+  },
+  "recap": {
+    "kicker": "Dein Soundtrack",
+    "label": "Musik",
+    "plays": "{plays} verteilt auf {songs}.",
+    "onRepeat": "Ein Song, von dem du nicht lassen konntest: {title}, {count}-mal.",
+    "topSongs": "Deine Top-Songs",
+    "artistsKicker": "Aus deinen Lautsprechern",
+    "topArtist": "{artist} war dein Top-Künstler.",
+    "artistCount": {
+      "one": "{value} Künstler insgesamt.",
+      "other": "{value} Künstler insgesamt."
+    },
+    "topAlbum": "Top-Album",
+    "summarySong": "Top-Song"
+  }
+}

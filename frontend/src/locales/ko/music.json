@@ -1,0 +1,125 @@
+{
+  "title": "음악",
+  "search": "노래, 앨범, 아티스트 검색",
+  "failed": "음악을 불러오지 못했습니다. 잠시 후 다시 시도하세요.",
+  "noResults": "“{query}”와 일치하는 항목이 없습니다.",
+  "nothingHere": "아직 아무것도 없습니다.",
+  "albumMissing": "이 앨범은 더 이상 없습니다.",
+  "artistMissing": "이 아티스트는 더 이상 없습니다.",
+  "unknownSong": "제목 없는 노래",
+  "unknownArtist": "알 수 없는 아티스트",
+  "album": "앨범",
+  "artist": "아티스트",
+  "disc": "디스크 {number}",
+  "lossless": "무손실",
+  "popular": "가장 많이 재생",
+  "appearsOn": "참여 앨범",
+  "play": "재생",
+  "playAll": "모두 재생",
+  "playNamed": "{name} 재생",
+  "shuffle": "셔플",
+  "shuffleAll": "모두 셔플 재생",
+  "playNext": "다음에 재생",
+  "addToQueue": "재생 대기열에 추가",
+  "startMix": "믹스 시작",
+  "mixOf": "{name} 믹스",
+  "goToAlbum": "앨범으로 이동",
+  "goToArtist": "아티스트로 이동",
+  "moreFor": "{name}의 다른 작품",
+  "previous": "이전",
+  "next": "다음",
+  "mute": "음소거",
+  "unmute": "음소거 해제",
+  "volume": "볼륨",
+  "position": "노래 재생 위치",
+  "closePlayer": "음악 플레이어 닫기",
+  "sortBy": "정렬 기준",
+  "includeFeatured": "피처링 아티스트 포함",
+  "clearGenre": "모든 장르 보기",
+  "libraryCounts": "앨범 {albums}, 노래 {songs}",
+  "tabs": {
+    "home": "홈",
+    "albums": "앨범",
+    "artists": "아티스트",
+    "songs": "노래",
+    "genres": "장르"
+  },
+  "sort": {
+    "title": "제목",
+    "artist": "아티스트",
+    "added": "최근 추가순",
+    "released": "발매 연도",
+    "played": "최근 재생순",
+    "plays": "많이 재생한 순",
+    "random": "무작위"
+  },
+  "repeat": {
+    "off": "반복 끔",
+    "all": "대기열 반복 중",
+    "one": "이 노래 반복 중"
+  },
+  "queue": {
+    "title": "재생 대기열",
+    "clear": "다음 곡 비우기",
+    "moveUp": "{name} 위로 이동",
+    "moveDown": "{name} 아래로 이동",
+    "remove": "재생 대기열에서 {name} 제거"
+  },
+  "home": {
+    "recentlyPlayed": "최근 재생",
+    "mostPlayed": "가장 많이 들은 노래",
+    "recentlyAdded": "최근 추가됨",
+    "topArtists": "나의 아티스트",
+    "rediscover": "다시 듣기",
+    "rediscoverDesc": "많이 듣다가 한동안 잊고 있던 노래."
+  },
+  "empty": {
+    "title": "아직 음악이 없습니다",
+    "admin": "관리 → 미디어 폴더에서 앨범 폴더를 가리키는 음악 유형의 미디어 폴더를 추가하세요. 태그는 파일에서 읽고, 커버는 파일이나 옆에 있는 cover.jpg에서 가져옵니다.",
+    "user": "이 서버에 아직 음악이 없거나, 나와 공유된 음악이 없습니다."
+  },
+  "count": {
+    "songs": {
+      "other": "{value}곡"
+    },
+    "albums": {
+      "other": "앨범 {value}장"
+    },
+    "plays": {
+      "other": "{value}회 재생"
+    }
+  },
+  "length": {
+    "minutes": {
+      "other": "{value}분"
+    },
+    "hours": "{hours}시간 {minutes}분"
+  },
+  "stats": {
+    "desc": "재생 횟수 기준 노래, 아티스트, 앨범입니다. 노래는 절반 또는 4분을 들으면 1회로 셉니다.",
+    "time": "감상 시간",
+    "plays": "재생 횟수",
+    "songs": "노래",
+    "artists": "아티스트",
+    "albums": "앨범",
+    "topSongs": "인기 노래",
+    "topArtists": "인기 아티스트",
+    "topAlbums": "인기 앨범",
+    "topGenres": "장르",
+    "onRepeat": "반복 재생: {title}, {count}."
+  },
+  "recap": {
+    "kicker": "나의 사운드트랙",
+    "label": "음악을 들은 시간",
+    "plays": "{songs}, {plays}.",
+    "onRepeat": "멈출 수 없었던 한 곡: {title}, {count}번.",
+    "topSongs": "나의 최고 노래",
+    "artistsKicker": "스피커에서",
+    "topArtist": "최고의 아티스트는 {artist}였습니다.",
+    "artistCount": {
+      "other": "모두 {value}명의 아티스트."
+    },
+    "topAlbum": "최고 앨범",
+    "summarySong": "최고 노래"
+  }
+}

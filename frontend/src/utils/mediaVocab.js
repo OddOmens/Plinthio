@@ -64,6 +64,11 @@ export function entryLabel(item) {
 // and its page links on to the rest of the collection.
 // Everything opens a detail page first; reading/listening/watching starts from there.
 export function detailRoute(item) {
+  // A song opens its album.
+  if ((item?.media_type || item?.mediaType) === 'music') {
+    const album = item.album_id || item.albumId;
+    return album ? { path: `/music/album/${album}`, query: { song: item.id } } : { path: '/music' };
+  }
   if (item?.series && (item.media_type || item.mediaType) !== 'movie') {
     return {
       path: `/series/${encodeURIComponent(item.series)}`,

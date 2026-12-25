@@ -21,7 +21,7 @@ router.use(authenticateToken);
 // Card fields only: the shelf is the biggest response; full rows come from GET /items/:id.
 const LIST_COLUMNS = `
   i.id, i.library_id, i.title, i.author, i.series, i.volume, i.path, i.cover_path,
-  i.media_type, i.duration, i.total_pages, i.file_size, i.format, i.release_date, i.created_at, i.updated_at
+  i.media_type, i.duration, i.total_pages, i.file_size, i.format, i.release_date, i.created_at, i.updated_at, i.album_id
 `;
 
 // searchIn scopes. Without one, search also covers long-form metadata (description, cast,
@@ -78,6 +78,8 @@ router.get('/', handle(async (req, res) => {
   const params = [userId, userId, userId];
   // Extras (trailers, featurettes…) live on their film's page, not the shelf.
   query += ' AND i.extra_type IS NULL';
+  // Songs have their own pages (/api/music); shelves and filters list them only when asked.
+  if (mediaType !== 'music') query += " AND i.media_type != 'music'";
 
   if (libraryId) {
     query += ' AND i.library_id = ?';
@@ -168,6 +170,8 @@ router.get('/genres', handle(async (req, res) => {
     `;
   const params = [req.user.id];
   query += ' AND i.extra_type IS NULL';
+  // Songs have their own pages (/api/music); shelves and filters list them only when asked.
+  if (mediaType !== 'music') query += " AND i.media_type != 'music'";
   if (mediaType && mediaType !== 'all') {
     query += ' AND i.media_type = ?';
     params.push(mediaType);
@@ -207,6 +211,8 @@ router.get('/authors', handle(async (req, res) => {
     `;
   const params = [userId];
   query += ' AND i.extra_type IS NULL';
+  // Songs have their own pages (/api/music); shelves and filters list them only when asked.
+  if (mediaType !== 'music') query += " AND i.media_type != 'music'";
 
   if (mediaType && mediaType !== 'all') {
     query += ' AND i.media_type = ?';
@@ -241,6 +247,8 @@ router.get('/series', handle(async (req, res) => {
     `;
   const params = [userId];
   query += ' AND i.extra_type IS NULL';
+  // Songs have their own pages (/api/music); shelves and filters list them only when asked.
+  if (mediaType !== 'music') query += " AND i.media_type != 'music'";
 
   if (mediaType && mediaType !== 'all') {
     query += ' AND i.media_type = ?';
@@ -455,7 +463,7 @@ router.get('/folders', handle(async (req, res) => {
       FROM items i
       JOIN libraries l ON i.library_id = l.id
       -- Extras belong on their film's page, not in the folder list (like the other listings).
-      WHERE i.extra_type IS NULL
+      WHERE i.extra_type IS NULL AND i.media_type != 'music'
       AND NOT EXISTS (
         SELECT 1 FROM item_visibility v
         WHERE v.item_id = i.id AND (v.user_id = ? OR v.user_id IS NULL)

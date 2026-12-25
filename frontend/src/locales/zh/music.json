@@ -1,0 +1,125 @@
+{
+  "title": "音乐",
+  "search": "搜索歌曲、专辑和艺人",
+  "failed": "无法加载音乐，请稍后重试。",
+  "noResults": "没有与“{query}”匹配的内容。",
+  "nothingHere": "这里还没有内容。",
+  "albumMissing": "这张专辑已不在这里。",
+  "artistMissing": "这位艺人已不在这里。",
+  "unknownSong": "未命名歌曲",
+  "unknownArtist": "未知艺人",
+  "album": "专辑",
+  "artist": "艺人",
+  "disc": "第 {number} 张碟",
+  "lossless": "无损",
+  "popular": "播放最多",
+  "appearsOn": "参与的专辑",
+  "play": "播放",
+  "playAll": "全部播放",
+  "playNamed": "播放 {name}",
+  "shuffle": "随机播放",
+  "shuffleAll": "全部随机播放",
+  "playNext": "下一个播放",
+  "addToQueue": "添加到播放队列",
+  "startMix": "开始混合播放",
+  "mixOf": "{name} 混合播放",
+  "goToAlbum": "前往专辑",
+  "goToArtist": "前往艺人",
+  "moreFor": "{name} 的更多内容",
+  "previous": "上一首",
+  "next": "下一首",
+  "mute": "静音",
+  "unmute": "取消静音",
+  "volume": "音量",
+  "position": "歌曲播放位置",
+  "closePlayer": "关闭音乐播放器",
+  "sortBy": "排序方式",
+  "includeFeatured": "包含合作艺人",
+  "clearGenre": "显示所有类型",
+  "libraryCounts": "{albums}，{songs}",
+  "tabs": {
+    "home": "首页",
+    "albums": "专辑",
+    "artists": "艺人",
+    "songs": "歌曲",
+    "genres": "类型"
+  },
+  "sort": {
+    "title": "标题",
+    "artist": "艺人",
+    "added": "最近添加",
+    "released": "发行年份",
+    "played": "最近播放",
+    "plays": "播放最多",
+    "random": "随机"
+  },
+  "repeat": {
+    "off": "重复播放已关闭",
+    "all": "正在重复播放队列",
+    "one": "正在单曲循环"
+  },
+  "queue": {
+    "title": "播放队列",
+    "clear": "清空待播",
+    "moveUp": "上移 {name}",
+    "moveDown": "下移 {name}",
+    "remove": "从播放队列中移除 {name}"
+  },
+  "home": {
+    "recentlyPlayed": "最近播放",
+    "mostPlayed": "你播放最多的",
+    "recentlyAdded": "最近添加",
+    "topArtists": "你的艺人",
+    "rediscover": "重温",
+    "rediscoverDesc": "你曾经常听、后来有一阵没听的歌曲。"
+  },
+  "empty": {
+    "title": "还没有音乐",
+    "admin": "在“管理 → 媒体文件夹”中添加一个“音乐”类型的媒体文件夹，并指向存放专辑的文件夹。标签从文件中读取；封面来自文件本身或旁边的 cover.jpg。",
+    "user": "这个服务器上还没有音乐，或者没有与你共享的音乐。"
+  },
+  "count": {
+    "songs": {
+      "other": "{value} 首歌曲"
+    },
+    "albums": {
+      "other": "{value} 张专辑"
+    },
+    "plays": {
+      "other": "{value} 次播放"
+    }
+  },
+  "length": {
+    "minutes": {
+      "other": "{value}分钟"
+    },
+    "hours": "{hours}小时{minutes}分钟"
+  },
+  "stats": {
+    "desc": "按播放次数排列的歌曲、艺人和专辑。一首歌听过一半或四分钟即计为一次播放。",
+    "time": "收听时长",
+    "plays": "播放次数",
+    "songs": "歌曲",
+    "artists": "艺人",
+    "albums": "专辑",
+    "topSongs": "热门歌曲",
+    "topArtists": "热门艺人",
+    "topAlbums": "热门专辑",
+    "topGenres": "类型",
+    "onRepeat": "单曲循环：{title}，{count}。"
+  },
+  "recap": {
+    "kicker": "你的原声带",
+    "label": "收听音乐",
+    "plays": "{songs}，共 {plays}。",
+    "onRepeat": "让你停不下来的一首歌：{title}，{count} 次。",
+    "topSongs": "你的最爱歌曲",
+    "artistsKicker": "在你的音箱里",
+    "topArtist": "{artist} 是你的最爱艺人。",
+    "artistCount": {
+      "other": "共 {value} 位艺人。"
+    },
+    "topAlbum": "最爱专辑",
+    "summarySong": "最爱歌曲"
+  }
+}

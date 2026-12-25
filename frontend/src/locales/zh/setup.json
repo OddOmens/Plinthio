@@ -84,7 +84,8 @@
       "books": "书籍和 PDF",
       "shows": "电视剧",
       "movies": "电影",
-      "anime": "动画"
+      "anime": "动画",
+      "music": "音乐"
     }
   },
   "household": {

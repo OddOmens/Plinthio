@@ -309,7 +309,8 @@
       "books": "책",
       "manga": "만화·코믹스",
       "audiobooks": "오디오북",
-      "podcasts": "팟캐스트"
+      "podcasts": "팟캐스트",
+      "music": "음악"
     },
     "autoScan": {
       "title": "자동 스캔",

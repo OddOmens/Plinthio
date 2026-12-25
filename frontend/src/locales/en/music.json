@@ -1,0 +1,130 @@
+{
+  "title": "Music",
+  "search": "Search songs, albums and artists",
+  "failed": "Music couldn't be loaded. Try again in a moment.",
+  "noResults": "Nothing matches \"{query}\".",
+  "nothingHere": "Nothing here yet.",
+  "albumMissing": "This album isn't here any more.",
+  "artistMissing": "This artist isn't here any more.",
+  "unknownSong": "Untitled song",
+  "unknownArtist": "Unknown artist",
+  "album": "Album",
+  "artist": "Artist",
+  "disc": "Disc {number}",
+  "lossless": "Lossless",
+  "popular": "Most played",
+  "appearsOn": "Appears on",
+  "play": "Play",
+  "playAll": "Play all",
+  "playNamed": "Play {name}",
+  "shuffle": "Shuffle",
+  "shuffleAll": "Shuffle all",
+  "playNext": "Play next",
+  "addToQueue": "Add to queue",
+  "startMix": "Start a mix",
+  "mixOf": "Mix of {name}",
+  "goToAlbum": "Go to album",
+  "goToArtist": "Go to artist",
+  "moreFor": "More for {name}",
+  "previous": "Previous",
+  "next": "Next",
+  "mute": "Mute",
+  "unmute": "Unmute",
+  "volume": "Volume",
+  "position": "Position in the song",
+  "closePlayer": "Close the music player",
+  "sortBy": "Sort by",
+  "includeFeatured": "Include featured artists",
+  "clearGenre": "Show every genre",
+  "libraryCounts": "{songs} on {albums}",
+  "tabs": {
+    "home": "Home",
+    "albums": "Albums",
+    "artists": "Artists",
+    "songs": "Songs",
+    "genres": "Genres"
+  },
+  "sort": {
+    "title": "Title",
+    "artist": "Artist",
+    "added": "Recently added",
+    "released": "Release year",
+    "played": "Recently played",
+    "plays": "Most played",
+    "random": "Random"
+  },
+  "repeat": {
+    "off": "Repeat is off",
+    "all": "Repeating the queue",
+    "one": "Repeating this song"
+  },
+  "queue": {
+    "title": "Queue",
+    "clear": "Clear up next",
+    "moveUp": "Move {name} up",
+    "moveDown": "Move {name} down",
+    "remove": "Remove {name} from the queue"
+  },
+  "home": {
+    "recentlyPlayed": "Played recently",
+    "mostPlayed": "Your most played",
+    "recentlyAdded": "Recently added",
+    "topArtists": "Your artists",
+    "rediscover": "Rediscover",
+    "rediscoverDesc": "Songs you played a lot, then left for a while."
+  },
+  "empty": {
+    "title": "No music yet",
+    "admin": "Add a media folder of the Music type in Admin → Media folders, pointing at a folder of albums. Tags are read from the files; covers come from the files or a cover.jpg beside them.",
+    "user": "There's no music on this server yet, or none shared with you."
+  },
+  "count": {
+    "songs": {
+      "one": "{value} song",
+      "other": "{value} songs"
+    },
+    "albums": {
+      "one": "{value} album",
+      "other": "{value} albums"
+    },
+    "plays": {
+      "one": "{value} play",
+      "other": "{value} plays"
+    }
+  },
+  "length": {
+    "minutes": {
+      "one": "{value} min",
+      "other": "{value} min"
+    },
+    "hours": "{hours} h {minutes} min"
+  },
+  "stats": {
+    "desc": "Songs, artists and albums by plays. A song counts once half of it, or four minutes, has been heard.",
+    "time": "Time listening",
+    "plays": "Plays",
+    "songs": "Songs",
+    "artists": "Artists",
+    "albums": "Albums",
+    "topSongs": "Top songs",
+    "topArtists": "Top artists",
+    "topAlbums": "Top albums",
+    "topGenres": "Genres",
+    "onRepeat": "On repeat: {title}, {count}."
+  },
+  "recap": {
+    "kicker": "Your soundtrack",
+    "label": "of music",
+    "plays": "{plays} across {songs}.",
+    "onRepeat": "One song you couldn't stop playing: {title}, {count} times.",
+    "topSongs": "Your top songs",
+    "artistsKicker": "On your speakers",
+    "topArtist": "{artist} was your top artist.",
+    "artistCount": {
+      "one": "{value} artist in all.",
+      "other": "{value} artists in all."
+    },
+    "topAlbum": "Top album",
+    "summarySong": "Top song"
+  }
+}

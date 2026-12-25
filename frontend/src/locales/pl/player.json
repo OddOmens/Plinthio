@@ -77,7 +77,10 @@
       "P351": "Utracono połączenie z serwerem. Sprawdź sieć i naciśnij Ponów.",
       "P352": "Dostęp do multimediów wygasł i nie udało się go odnowić. Odśwież stronę albo wyloguj się i zaloguj ponownie.",
       "failed": "Odtwarzanie nie powiodło się."
-    }
+    },
+    "speed": "Prędkość",
+    "burnIn": "w obrazie",
+    "burnInHint": "Te napisy są obrazami, więc serwer wtapia je w wideo. Odtwarzanie wznowi się w tym samym miejscu."
   },
   "pause": {
     "youreWatching": "Oglądasz",

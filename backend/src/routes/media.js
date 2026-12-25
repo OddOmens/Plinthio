@@ -99,7 +99,15 @@ router.get('/cover/:id', authenticateToken, async (req, res) => {
     // Slow path: find the original cover
     let item = coverPathCache.get(itemId);
     if (!item) {
-      item = await db.get('SELECT cover_path, title FROM items WHERE id = ?', [itemId]);
+      item = await db.get('SELECT cover_path, title, media_type, album_id FROM items WHERE id = ?', [itemId]);
+      // A song without art of its own shows its album's.
+      if (item && !item.cover_path && item.media_type === 'music' && item.album_id) {
+        const sibling = await db.get(
+          'SELECT cover_path FROM items WHERE album_id = ? AND cover_path IS NOT NULL ORDER BY volume LIMIT 1',
+          [item.album_id]
+        );
+        if (sibling) item = { ...item, cover_path: sibling.cover_path };
+      }
       if (item) {
         coverPathCache.set(itemId, item);
       }
