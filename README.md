@@ -5,7 +5,8 @@
 <p align="center">One self-hosted server for your movies, shows, anime, music, audiobooks, books, comics and manga.</p>
 
 <p align="center">
-  <a href="https://github.com/OddOmens/Plinthio/releases/latest"><img src="https://img.shields.io/github/v/release/OddOmens/Plinthio" alt="Latest release" /></a>
+  <a href="https://github.com/OddOmens/Plinthio/releases/latest"><img src="https://img.shields.io/github/v/release/OddOmens/Plinthio?label=Release" alt="Latest release" /></a>
+  <img src="https://img.shields.io/badge/Status-Actively_maintained-brightgreen" alt="Status: actively maintained" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL%20v3-blue.svg" alt="License: AGPL v3" /></a>
   <a href="https://apps.apple.com/us/app/plinthio-media-viewer/id6821776680"><img src="https://img.shields.io/badge/App_Store-iPhone_·_iPad_·_Mac_·_Apple_TV-0D96F6?logo=apple&logoColor=white" alt="Download on the App Store" /></a>
 </p>
@@ -114,8 +115,8 @@ Plinthio backs up its database before every upgrade. To stay on a version or rol
 
 - **iPhone, iPad, Mac and Apple TV:** [Plinthio: Media Viewer](https://apps.apple.com/us/app/plinthio-media-viewer/id6821776680),
   free on the App Store.
-- **Anything with a browser:** open your server's address and choose **Add to Home Screen** or
-  **Install**.
+- **Android, and anything else with a browser:** open your server's address and choose
+  **Add to Home Screen** or **Install**.
 - **E-readers and reading apps:** see [Reading apps](docs/sync-apps.md).
 
 ## Privacy and security
