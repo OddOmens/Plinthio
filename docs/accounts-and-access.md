@@ -281,3 +281,42 @@ Made in **Settings → Apps & API keys**. A key acts as its owner, with their ro
 - Keys made before 1.0.0 have no MD5 and don't work for KOReader. Make a new one.
 
 See [Reading apps](sync-apps.md) and [API](api.md).
+
+## Security at a glance
+
+Plinthio is built for your home and the people you invite. It hasn't had an independent
+security audit for hosting strangers or running on the open internet.
+
+- **Passwords:** bcrypt (cost 10), at least 8 characters.
+- **Two-factor sign-in:** optional authenticator codes (TOTP) with single-use backup codes.
+  Admins can require it for sign-ins from outside the home network.
+- **Away from home:** new servers are home-only. Admins choose whether the server can be used
+  from outside, and who may. This is checked on every request, reading apps included.
+- **Sessions:** JWTs signed with a secret made on first start (`/config/jwt.secret`), valid
+  for 7 days and renewed on use. Changing your password or **Sign out of all devices** ends
+  every session at once.
+- **Media links** carry a separate 24-hour token that only works for media, never your session.
+- **API keys** are shown once and stored as SHA-256 (KOReader sends an MD5 of the key; only a
+  hash of that is kept). Making one needs your password, and a key can't change the password,
+  two-factor or other keys.
+- **Roles, content limits and Kids Mode** apply to every request, including direct file and
+  page links, watch parties and the sync APIs.
+- **File paths** are checked to be inside their media folder before anything is served.
+- **Rate limits:** 10 failed sign-ins per 15 minutes per address, 10 wrong two-factor codes per
+  15 minutes per account, 600 API requests and 1200 media requests a minute, 6 backups per 15
+  minutes.
+- **Headers:** Helmet with a Content-Security-Policy (`CSP=report-only` or `off` to diagnose).
+- **Other websites** can't call the API unless `CORS_ORIGIN` names them.
+- **Cookies:** none for the web app. Mihon's tracker uses one cookie, honoured only on
+  `/api/v1` and `/api/v2`, SameSite=Lax, ended by deleting its API key.
+- **Logs** strip `?token=` from addresses.
+- **Proxies:** `TRUST_PROXY` is off unless you set it. Requests forwarded by a proxy it doesn't
+  cover count as coming from outside. The Tailscale and public-address add-ons set it to
+  exactly their own address.
+- **HTTPS:** the Tailscale add-on (private `https://….ts.net` address), the public-address
+  add-on (Caddy and Let's Encrypt), or Plinthio's own certificate on port 8443 with a local
+  certificate authority limited to private addresses and local names. See
+  [Remote access](remote-access.md).
+- **Outside requests:** only metadata lookups you start (MangaDex, Google Books, Open Library,
+  TMDB), an anonymous release check twice a day (`UPDATE_CHECK=false` turns it off) and, if an
+  admin turns Live TV on, the channel lists, guides, streams and logos they add. No telemetry.
