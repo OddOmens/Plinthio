@@ -16,7 +16,7 @@ here, not there.
 | [Media folders](libraries.md) | Media folder types and file formats, how to lay out folders, scanning, extras, missing files, metadata and artwork, health checks |
 | [Reading and listening](reading-and-listening.md) | Comics and manga, PDFs, EPUBs, audiobooks, skipped volumes, mark-read-up-to-here, bookmarks, offline downloads |
 | [Movies and shows](video.md) | Playback modes, transcoding, subtitles and audio tracks, skip buttons, pause screens, intro/credits markers, casting, title pages |
-| [Accounts and access](accounts-and-access.md) | Roles, content limits, Kids Mode, hiding titles, expiring accounts, two-factor sign-in, away from home, API keys, sessions |
+| [Accounts and access](accounts-and-access.md) | Roles, content limits, Kids Mode, hiding titles, expiring accounts, two-factor sign-in, away from home, API keys, sessions, security at a glance |
 | [Away from home](remote-access.md) | Tailscale, a web address for guests (Caddy add-on), who can use Plinthio from where, keeping it safe |
 | [Reading apps](sync-apps.md) | Mihon (Komga API), KOReader progress sync and OPDS readers — setup and what syncs |
 | [Together](together.md) | Watch parties, libraries, requests, ratings, and Recap and stats |
