@@ -1,0 +1,52 @@
+{
+  "title": "Collections",
+  "intro": "Films and shows picked by Plinthio, for the season or for any night. The ones on the server play straight away; the rest are suggestions you can request.",
+  "fromPlinthio": "Collections from Plinthio",
+  "seeAll": "See all",
+  "allCollections": "All collections",
+  "inSeason": "In season",
+  "onHomeUntil": "On Home until {date}",
+  "onHomeFrom": "On Home from {date}",
+  "anyTime": "Any time",
+  "onServer": {
+    "one": "{count} on the server",
+    "other": "{count} on the server"
+  },
+  "suggestions": {
+    "one": "{count} suggestion",
+    "other": "{count} suggestions"
+  },
+  "filters": {
+    "label": "Show",
+    "all": "All",
+    "owned": "On the server",
+    "suggested": "Suggestions"
+  },
+  "watched": "Watched",
+  "saveAsLibrary": "Save as library",
+  "saveHint": "A copy in your own libraries, to reorder and trim",
+  "savedTitle": "Saved",
+  "saveFailed": "Could not save it as a library.",
+  "loadFailed": "Could not load collections.",
+  "gone": "That collection isn't available.",
+  "noneOwned": "None of these are on the server yet.",
+  "empty": "No collections to show. Their titles come from TMDB, so the server needs a TMDB key (Admin → Metadata).",
+  "names": {
+    "christmas": "Christmas",
+    "halloween": "Halloween",
+    "thanksgiving": "Thanksgiving",
+    "valentines": "Valentine's Day",
+    "summer": "Summer nights",
+    "family": "Family movie night",
+    "best-picture": "Best Picture winners"
+  },
+  "descriptions": {
+    "christmas": "Holiday classics, cozy comedies and a few that only count if you say so.",
+    "halloween": "Spooky picks from family friendly to lights-off scary.",
+    "thanksgiving": "Family gatherings, long trips home and one very big turkey.",
+    "valentines": "Romance for date night, from the classics to new favorites.",
+    "summer": "Long days, summer camps, beaches and blockbusters.",
+    "family": "Animated favorites and adventures for the whole family.",
+    "best-picture": "Every Academy Award for Best Picture since 2000, newest first."
+  }
+}

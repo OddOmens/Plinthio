@@ -78,7 +78,7 @@ router.get('/cover/:id', authenticateToken, async (req, res) => {
 
   try {
     const db = await getDb();
-    if (await isItemHiddenForUser(db, itemId, req.user)) {
+    if (await isItemHiddenForUser(db, itemId, req.user, { includeOffloaded: true })) {
       return sendError(req, res, 'P300');
     }
 

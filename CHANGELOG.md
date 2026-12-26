@@ -19,6 +19,14 @@ the admin update banner. Add entries under **Unreleased** as you go.
 - **Surround sound for the apps.** Apps say which audio their device plays: Dolby Digital and Dolby Digital Plus are passed through untouched, and DTS or TrueHD becomes 5.1 AAC instead of stereo. Each audio track is judged on its own, so a DTS second track no longer plays as the first track's codec.
 - **Blu-ray and DVD subtitles.** Picture subtitles (PGS, VobSub, DVB) are listed with **in picture**, and the server draws the chosen one into the video.
 - **Playback speed for video**, 0.5× to 2×, in the player's settings menu.
+- **Collections from Plinthio.** Hand-picked films and shows for the season: Christmas, Halloween, Thanksgiving, Valentine's Day and Summer nights each show as a row on Home in their season, and Family movie night and Best Picture winners are there all year. Titles the server has play straight away; the rest are suggestions, greyed out, with **Request** and **Add to library**. All of them are on the Libraries page and at `/collections`, and **Save as library** makes your own copy. Kids Mode and content-limited accounts only see what's on the server. Admins switch the feature, the suggestions or each collection in Admin → Features. Needs a TMDB key. See [Collections from Plinthio](docs/together.md#collections-from-plinthio).
+- **Add what you've watched or read elsewhere.** Admins and editors can add a film, show or book the server doesn't have as history: **Libraries → Add watched or read**, or **Watched it** / **Read it** on a title in a library. It's marked finished, shown greyed out like an offloaded title, and taken over by the real file if it's ever added. A show gets every aired episode from TMDB. See [Titles you've watched or read elsewhere](docs/libraries.md#titles-youve-watched-or-read-elsewhere).
+
+### Changed
+- **Adding to a library is one search.** **Add titles** finds titles on the server as you type, then titles outside it, each with **Add** or **Added** (tap again to take it out). A long library has **Find in this library**, and **Select** removes several titles at once. A title in a library that the server keeps as history now shows **Offloaded** instead of **Not on the server**.
+
+### Fixed
+- Posters of offloaded titles didn't load on their page, in libraries or in collections.
 
 ## [1.18.0] - 2026-12-24
 

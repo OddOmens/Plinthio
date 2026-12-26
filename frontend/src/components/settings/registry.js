@@ -250,6 +250,7 @@ const adminSections = [
       card('features-shelf-views', 'admin.features.shelfViews.title', ['ways to browse', 'browse by', 'group by', 'shelf views', 'folders', 'disk folders', 'custom folders']),
       card('features-ratings', 'admin.features.ratings.title', ['ratings', 'stars', 'reviews', 'scores']),
       card('features-movies', 'admin.features.movies.title', ['missing films', 'collections', 'watch party', 'watch together']),
+      card('features-featured', 'admin.features.featured.title', ['collections', 'seasonal', 'christmas', 'halloween', 'suggestions']),
       card('features-requests', 'admin.features.requests.title', ['requests', 'auto accept', 'approve']),
       card('features-seerr', 'admin.features.requests.seerrTitle', ['seerr', 'requests', 'media requests']),
       card('features-import-servers', 'admin.features.importServers.title', ['import', 'servers', 'local network', 'lan', 'allow'])

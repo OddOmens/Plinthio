@@ -1,0 +1,52 @@
+{
+  "title": "Collecties",
+  "intro": "Films en series gekozen door Plinthio, voor het seizoen of voor elke avond. Wat op de server staat, speelt meteen af; de rest zijn suggesties die je kunt aanvragen.",
+  "fromPlinthio": "Collecties van Plinthio",
+  "seeAll": "Alles bekijken",
+  "allCollections": "Alle collecties",
+  "inSeason": "Nu actueel",
+  "onHomeUntil": "Op Home tot {date}",
+  "onHomeFrom": "Op Home vanaf {date}",
+  "anyTime": "Altijd",
+  "onServer": {
+    "one": "{count} op de server",
+    "other": "{count} op de server"
+  },
+  "suggestions": {
+    "one": "{count} suggestie",
+    "other": "{count} suggesties"
+  },
+  "filters": {
+    "label": "Tonen",
+    "all": "Alles",
+    "owned": "Op de server",
+    "suggested": "Suggesties"
+  },
+  "watched": "Bekeken",
+  "saveAsLibrary": "Opslaan als bibliotheek",
+  "saveHint": "Een kopie in je eigen bibliotheken, om te herschikken en in te korten",
+  "savedTitle": "Opgeslagen",
+  "saveFailed": "Kon het niet als bibliotheek opslaan.",
+  "loadFailed": "Kon de collecties niet laden.",
+  "gone": "Die collectie is niet beschikbaar.",
+  "noneOwned": "Geen van deze titels staat al op de server.",
+  "empty": "Geen collecties om te tonen. Hun titels komen van TMDB, dus de server heeft een TMDB-sleutel nodig (Admin → Metadata).",
+  "names": {
+    "christmas": "Kerst",
+    "halloween": "Halloween",
+    "thanksgiving": "Thanksgiving",
+    "valentines": "Valentijnsdag",
+    "summer": "Zomeravonden",
+    "family": "Familiefilmavond",
+    "best-picture": "Oscar voor Beste Film"
+  },
+  "descriptions": {
+    "christmas": "Kerstklassiekers, knusse komedies en een paar die alleen tellen als jij dat zegt.",
+    "halloween": "Griezelen, van gezinsvriendelijk tot eng met het licht uit.",
+    "thanksgiving": "Familiebijeenkomsten, lange reizen naar huis en één heel grote kalkoen.",
+    "valentines": "Romantiek voor een avondje samen, van klassiekers tot nieuwe favorieten.",
+    "summer": "Lange dagen, zomerkampen, stranden en blockbusters.",
+    "family": "Geliefde animatiefilms en avonturen voor het hele gezin.",
+    "best-picture": "Elke Oscar voor Beste Film sinds 2000, nieuwste eerst."
+  }
+}

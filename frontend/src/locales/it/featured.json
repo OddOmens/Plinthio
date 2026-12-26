@@ -1,0 +1,52 @@
+{
+  "title": "Raccolte",
+  "intro": "Film e serie scelti da Plinthio, per la stagione o per qualsiasi sera. Quelli sul server partono subito; gli altri sono suggerimenti che puoi richiedere.",
+  "fromPlinthio": "Raccolte di Plinthio",
+  "seeAll": "Vedi tutto",
+  "allCollections": "Tutte le raccolte",
+  "inSeason": "Di stagione",
+  "onHomeUntil": "Nella Home fino al giorno {date}",
+  "onHomeFrom": "Nella Home dal giorno {date}",
+  "anyTime": "In qualsiasi momento",
+  "onServer": {
+    "one": "{count} sul server",
+    "other": "{count} sul server"
+  },
+  "suggestions": {
+    "one": "{count} suggerimento",
+    "other": "{count} suggerimenti"
+  },
+  "filters": {
+    "label": "Mostra",
+    "all": "Tutti",
+    "owned": "Sul server",
+    "suggested": "Suggerimenti"
+  },
+  "watched": "Visto",
+  "saveAsLibrary": "Salva come libreria",
+  "saveHint": "Una copia nelle tue librerie, da riordinare e sfoltire",
+  "savedTitle": "Salvato",
+  "saveFailed": "Impossibile salvarla come libreria.",
+  "loadFailed": "Impossibile caricare le raccolte.",
+  "gone": "Quella raccolta non è disponibile.",
+  "noneOwned": "Nessuno di questi titoli è ancora sul server.",
+  "empty": "Nessuna raccolta da mostrare. I loro titoli vengono da TMDB, quindi il server ha bisogno di una chiave TMDB (Amministrazione → Metadati).",
+  "names": {
+    "christmas": "Natale",
+    "halloween": "Halloween",
+    "thanksgiving": "Thanksgiving",
+    "valentines": "San Valentino",
+    "summer": "Notti d'estate",
+    "family": "Serata film in famiglia",
+    "best-picture": "Oscar al miglior film"
+  },
+  "descriptions": {
+    "christmas": "Classici delle feste, commedie accoglienti e qualcuno che vale solo se lo dici tu.",
+    "halloween": "Brividi per tutti, da quelli adatti alle famiglie a quelli da luci spente.",
+    "thanksgiving": "Riunioni di famiglia, lunghi viaggi verso casa e un tacchino davvero enorme.",
+    "valentines": "Romanticismo per le serate di coppia, dai classici ai nuovi preferiti.",
+    "summer": "Giornate lunghe, campi estivi, spiagge e blockbuster.",
+    "family": "Animazione del cuore e avventure per tutta la famiglia.",
+    "best-picture": "Ogni Oscar al miglior film dal 2000, dal più recente al più vecchio."
+  }
+}

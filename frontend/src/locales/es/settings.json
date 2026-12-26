@@ -133,7 +133,8 @@
       "rows": {
         "live": { "label": "Favoritos de TV en directo", "desc": "Tus canales favoritos y lo que están emitiendo." },
         "watching": { "label": "Seguir viendo", "desc": "Películas y episodios que has empezado." },
-        "reading": { "label": "Seguir leyendo y escuchando", "desc": "Libros, manga y audiolibros que has empezado." }
+        "reading": { "label": "Seguir leyendo y escuchando", "desc": "Libros, manga y audiolibros que has empezado." },
+        "featured": { "label": "Colecciones de Plinthio", "desc": "Selecciones de temporada, como Navidad en diciembre, con sugerencias que puedes solicitar." }
       }
     },
     "views": {

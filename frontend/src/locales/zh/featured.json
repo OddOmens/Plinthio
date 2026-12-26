@@ -1,0 +1,50 @@
+{
+  "title": "合集",
+  "intro": "Plinthio 精选的电影和剧集，应季或随时都适合。服务器上有的可直接播放；其余是你可以请求的推荐。",
+  "fromPlinthio": "Plinthio 精选合集",
+  "seeAll": "查看全部",
+  "allCollections": "全部合集",
+  "inSeason": "当季",
+  "onHomeUntil": "在首页显示至{date}",
+  "onHomeFrom": "{date}起在首页显示",
+  "anyTime": "随时",
+  "onServer": {
+    "other": "服务器上有{count}部"
+  },
+  "suggestions": {
+    "other": "{count}部推荐"
+  },
+  "filters": {
+    "label": "显示",
+    "all": "全部",
+    "owned": "服务器上有",
+    "suggested": "推荐"
+  },
+  "watched": "已看",
+  "saveAsLibrary": "存为媒体库",
+  "saveHint": "在你自己的媒体库中保存一份副本，可重新排序和删减",
+  "savedTitle": "已保存",
+  "saveFailed": "无法存为媒体库。",
+  "loadFailed": "无法加载合集。",
+  "gone": "该合集不可用。",
+  "noneOwned": "服务器上还没有其中任何一部。",
+  "empty": "没有可显示的合集。作品信息来自TMDB，因此服务器需要TMDB密钥（管理 → 元数据）。",
+  "names": {
+    "christmas": "圣诞节",
+    "halloween": "万圣节",
+    "thanksgiving": "感恩节",
+    "valentines": "情人节",
+    "summer": "夏日夜晚",
+    "family": "家庭电影之夜",
+    "best-picture": "奥斯卡最佳影片"
+  },
+  "descriptions": {
+    "christmas": "节日经典、温馨喜剧，还有几部只要你认可就算数的片子。",
+    "halloween": "从全家可看到关灯才敢看，各种惊悚之选。",
+    "thanksgiving": "家庭团聚、漫长的回家路，还有一只超大的火鸡。",
+    "valentines": "约会之夜的浪漫片，从经典到新宠。",
+    "summer": "漫长白昼、夏令营、海滩和大片。",
+    "family": "全家都爱的动画和冒险片。",
+    "best-picture": "2000年以来的每一部奥斯卡最佳影片，最新的在前。"
+  }
+}

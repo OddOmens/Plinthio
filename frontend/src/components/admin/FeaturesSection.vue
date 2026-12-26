@@ -47,6 +47,35 @@
     </div>
   </SettingsCard>
 
+  <!-- Plinthio's own collections (Christmas, Halloween…): on Home in season, and under Collections. -->
+  <SettingsCard id="features-featured" :title="$t('admin.features.featured.title')" :description="$t('admin.features.featured.desc')">
+    <template #actions><SaveStatus :status="featuredSave.status.value" :message="featuredSave.message.value" /></template>
+    <div class="divide-y divide-border">
+      <ToggleRow
+        :label="$t('admin.features.featured.enabled.label')"
+        :description="$t('admin.features.featured.enabled.desc')"
+        :model-value="featured.enabled"
+        @update:model-value="saveFeatured({ enabled: $event })"
+      />
+      <template v-if="featured.enabled">
+        <ToggleRow
+          :label="$t('admin.features.featured.suggestions.label')"
+          :description="$t('admin.features.featured.suggestions.desc')"
+          :model-value="featured.suggestions"
+          @update:model-value="saveFeatured({ suggestions: $event })"
+        />
+        <ToggleRow
+          v-for="c in featuredCollections"
+          :key="c.id"
+          :label="$t(`featured.names.${c.id}`)"
+          :description="featuredSeason(c)"
+          :model-value="!featured.off.includes(c.id)"
+          @update:model-value="setFeaturedCollection(c.id, $event)"
+        />
+      </template>
+    </div>
+  </SettingsCard>
+
   <!-- Who skips the review queue. A request is also marked as added by a scan that finds it. -->
   <SettingsCard id="features-requests" :title="$t('admin.features.requests.title')">
     <template #actions><SaveStatus :status="autoAcceptSave.status.value" :message="autoAcceptSave.message.value" /></template>
@@ -132,12 +161,39 @@ import ToggleRow from '../settings/ToggleRow.vue';
 import SaveStatus from '../settings/SaveStatus.vue';
 import StatusPill from '../settings/StatusPill.vue';
 import OptionTiles from '../OptionTiles.vue';
-import { t, te } from '../../i18n';
+import { t, te, d } from '../../i18n';
 
 const store = useCustomizationStore();
 const ratingsSetting = useServerSetting();
 const moviesSetting = useServerSetting();
 const filterSave = useSaveStatus();
+
+// Collections from Plinthio: the feature, suggestions, and each collection.
+const featured = ref({ enabled: true, suggestions: true, off: [] });
+const featuredCollections = ref([]);
+const featuredSave = useSaveStatus();
+let featuredRequest = 0;
+async function saveFeatured(patch) {
+  const request = ++featuredRequest;
+  const before = featured.value;
+  featured.value = { ...before, ...patch };
+  const result = await featuredSave.run(() => api.put('/featured/settings', patch));
+  if (request !== featuredRequest) return;
+  if (result.ok) featured.value = result.data.data.settings;
+  else featured.value = before;
+}
+function setFeaturedCollection(id, on) {
+  const off = on ? featured.value.off.filter((x) => x !== id) : [...new Set([...featured.value.off, id])];
+  saveFeatured({ off });
+}
+const monthDay = ([m, day]) => d(new Date(2000, m - 1, day), { month: 'long', day: 'numeric' });
+function featuredSeason(c) {
+  const count = t('admin.features.featured.titleCount', { count: c.titleCount });
+  const when = c.season
+    ? t('admin.features.featured.season', { from: monthDay(c.season.from), to: monthDay(c.season.to) })
+    : t('admin.features.featured.allYear');
+  return `${when} · ${count}`;
+}
 
 // Whose requests are accepted as they're made: 'off' | 'staff' | 'all'.
 const autoAccept = ref('off');
@@ -253,6 +309,13 @@ onMounted(async () => {
     importServers.value = (await api.get('/settings/import-servers')).data.hosts.join('\n');
   } catch (err) {
     console.warn('Could not load the servers people may import from:', err);
+  }
+  try {
+    const res = await api.get('/featured/settings');
+    featured.value = res.data.settings;
+    featuredCollections.value = res.data.collections || [];
+  } catch (err) {
+    console.warn('Could not load the collections from Plinthio:', err);
   }
   try {
     seerr.value = (await api.get('/settings/seerr')).data;

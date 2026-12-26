@@ -62,10 +62,18 @@ lists each of your libraries with how many titles it holds (see
   removes titles from the server.
 - Libraries show as cards with their first few covers, and a library's titles as a poster
   grid.
-- Add titles from the server, or titles found by searching TMDB, MangaDex, Google Books and
-  Open Library, all in one library. That makes a library a **watchlist** for things the
-  server doesn't have: they're grey with a dashed outline and **Not on the server**, and
-  turn into normal posters (linking to their page) once the server has them.
+- **Add titles** opens one search box for both: titles **On the server** show first as you
+  type, then titles **Not on the server** found on TMDB, MangaDex, Google Books and Open
+  Library. Each says **Add** or **Added**; tap again to take it back out. Titles from outside
+  make a library a **watchlist** for things the server doesn't have: they're grey with a
+  dashed outline and **Not on the server**, and turn into normal posters (linking to their
+  page) once the server has them.
+- A library with more than a few titles has **Find in this library**. **Select** lets you tick
+  several titles (or **Select all**) and **Remove** them at once. Nothing is deleted from the
+  server.
+- Admins and editors also get **Watched it** (or **Read it**, **Listened to it**) on titles
+  that aren't on the server, in the search and on the library's posters. That adds the title
+  as one you've watched or read; see [Titles you've watched or read elsewhere](libraries.md#titles-youve-watched-or-read-elsewhere).
 - **Add to library…** in a title's menu, or **Add to library** on its page, lists
   every library the title can go in, ticked where it already is. Tap one to add or remove
   the title, or make a new library right there.
@@ -78,6 +86,35 @@ lists each of your libraries with how many titles it holds (see
 - The page's address is `/lists` (`/libraries` and the old `/read-lists` lead there too). A
   library opens at `/lists?list=<id>`.
 - The side bar, Home and the Libraries page follow a change made anywhere else straight away.
+
+### Collections from Plinthio
+
+Plinthio comes with collections of its own: **Christmas**, **Halloween**, **Thanksgiving**,
+**Valentine's Day** and **Summer nights**, plus **Family movie night** and **Best Picture
+winners** all year. Each is a hand-picked list of films and shows, whether the server has
+them or not.
+
+- **On Home in season.** Christmas shows as a row on Home from 15 November to 31 December,
+  Halloween through October, and so on. Settings → Home & browsing → **Home rows** can move or
+  hide the row (**Collections from Plinthio**). On the Movies or Shows tab, the row only shows
+  that kind.
+- **All of them** are at the top of the Libraries page and at `/collections`, with when each
+  is on Home. Open one to see it whole, filtered to **On the server** or **Suggestions**.
+- **Titles on the server** come first and open their page, with a tick once you've watched
+  them. A film the server keeps as history shows **Offloaded**.
+- **Suggestions** are the titles the server doesn't have: grey, with **Request** and
+  **Library**, like a film missing from a collection.
+- **Save as library** makes your own copy, to reorder and trim.
+- Kids Mode accounts and accounts with a content limit only see titles already on the server,
+  never suggestions.
+- The titles come from TMDB, so the server needs a TMDB key. They're looked up once and kept
+  for a month.
+
+Admins choose in **Admin → Features → Collections from Plinthio**: the whole feature, whether
+suggestions show, and each collection on or off.
+
+New collections are welcome as pull requests: a list in
+`backend/src/config/featuredCollections.js` and its name in every language.
 
 ### Smart libraries
 

@@ -30,10 +30,12 @@ import api from '../api/client';
 import { useDialogStore } from '../stores/dialog';
 import { t } from '../i18n';
 
-// `part`: one film of a TMDB collection, as GET /items/:id/collection returns it.
+// `part`: one film of a TMDB collection, as GET /items/:id/collection returns it, or a
+// suggestion in one of Plinthio's collections (GET /featured/:id), which can be a show.
 const props = defineProps({
   part: { type: Object, required: true },
-  compact: { type: Boolean, default: false }
+  compact: { type: Boolean, default: false },
+  mediaType: { type: String, default: 'movie' }
 });
 
 const dialog = useDialogStore();
@@ -58,7 +60,7 @@ async function request() {
   sending.value = true;
   try {
     const res = await api.post('/requests', {
-      mediaType: 'movie',
+      mediaType: props.mediaType,
       source: 'tmdb',
       externalId: props.part.tmdbId,
       title: props.part.title,

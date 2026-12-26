@@ -331,6 +331,23 @@ Two ways to offload, both for admins:
 Home if the files are still there, or missing again if not) and **Remove for good**.
 "Remove all" for missing files never removes offloaded titles.
 
+### Titles you've watched or read elsewhere
+
+A film, show or book the server never had (or that was deleted before Plinthio knew it) can
+be added as history too, so it counts as watched or read. Admins and editors:
+
+- **Libraries → Add watched or read** searches TMDB, Google Books and Open Library. Pick a
+  result and tap **Watched it**, **Read it** or **Listened to it**.
+- Inside a library, the same button is on outside search results and on posters marked
+  **Not on the server**. The title takes that poster's place.
+
+The title is added to the first media folder of its kind (a Movies folder for a film, a
+Shows folder for a show), offloaded, and marked finished for you. A show gets every episode
+that has aired, from TMDB (specials left out), so it needs a TMDB result. If the server
+already has the title, or keeps it as history, it is only marked finished. Nothing goes into
+Stats or Recap for it, since when you watched it isn't known. If its file is ever added, it
+takes the entry over like any offloaded title.
+
 ## Metadata and artwork
 
 Editors and admins fix a title's details from its page: **Edit details** edits the whole

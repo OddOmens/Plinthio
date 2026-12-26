@@ -43,6 +43,11 @@
         </div>
       </section>
 
+      <!-- Plinthio's own collections in season (Christmas in December…): owned titles and suggestions. -->
+      <template v-else-if="row === 'featured' && showHomeRows">
+        <FeaturedRow v-for="collection in shownFeaturedRows" :key="`featured-${collection.id}`" :collection="collection" />
+      </template>
+
       <section :key="`reading-${activeType}`" v-else-if="row === 'reading' && continueReadingItems.length > 0 && showHomeRows" class="shelf-fade-in flex flex-col gap-3">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-semibold tracking-tight text-foreground flex items-center gap-1.5">
@@ -353,6 +358,7 @@ import ShelfEntryGrid from '../components/ShelfEntryGrid.vue';
 import ShelfToolbar from '../components/shelf/ShelfToolbar.vue';
 import ShelfSkeleton from '../components/shelf/ShelfSkeleton.vue';
 import LiveNowRow from '../components/live/LiveNowRow.vue';
+import FeaturedRow from '../components/featured/FeaturedRow.vue';
 import { homeRowOrder, hiddenHomeRows } from '../utils/homeRows';
 import { buildShelfEntries, entryFolder, groupEntries } from '../utils/shelfEntries';
 import { detailRoute, creatorLabel, realCreator, VIDEO_TYPES } from '../utils/mediaVocab';
@@ -657,6 +663,27 @@ const shownHomeShelves = computed(() => {
       items: shelf.items.filter((i) => enabled.includes(i.media_type) && (activeType.value === 'all' || i.media_type === activeType.value))
     }))
     .filter((shelf) => shelf.items.length);
+});
+
+// Plinthio's collections in season, cut to the films or shows being browsed.
+const featuredRows = ref(cache.rows.featuredRows || []);
+async function fetchFeaturedRows() {
+  try {
+    const res = await api.get('/featured/home');
+    featuredRows.value = res.data.collections || [];
+  } catch {
+    featuredRows.value = [];
+  }
+  cache.rows.featuredRows = featuredRows.value;
+}
+const shownFeaturedRows = computed(() => {
+  if (hiddenRows.value.includes('featured')) return [];
+  const enabled = authStore.user?.preferences?.enabledMediaTypes || ALL_MEDIA_TYPES;
+  const type = activeType.value;
+  if (type !== 'all' && type !== 'movie' && type !== 'show') return [];
+  return featuredRows.value
+    .map((c) => ({ ...c, entries: c.entries.filter((e) => enabled.includes(e.kind) && (type === 'all' || e.kind === type)) }))
+    .filter((c) => c.entries.length);
 });
 
 // The rows above the shelf: the person's order, and which they've hidden (Settings → Shelves).
@@ -1125,6 +1152,7 @@ watch(libraryId, (id) => { if (id) navStore.load(); }, { immediate: true });
 // A library changed anywhere: its Home row and the My libraries view follow.
 watch(() => navStore.changes, () => {
   fetchHomeShelves();
+  fetchFeaturedRows();
   if (shelfMode.value === 'custom_folder') loadCustomFolders();
 });
 
@@ -1173,6 +1201,7 @@ onMounted(() => {
   fetchLibraryItems();
   fetchContinueItems();
   fetchHomeShelves();
+  fetchFeaturedRows();
   if (shelfMode.value === 'custom_folder') loadCustomFolders();
   // Prefetch the title page chunk while idle so the first tap doesn't wait.
   const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500));

@@ -265,6 +265,24 @@
       "desc": "Cualquiera puede importar desde servidores de internet. Los servidores de tu red local, y esta máquina, son solo para administradores, salvo que estén en esta lista.",
       "label": "Nombres o direcciones de servidores",
       "hint": "Uno por línea, como jellyfin.lan o 192.168.1.20. Así todos en este servidor pueden importar desde ellos con su propia clave o inicio de sesión."
+    },
+    "featured": {
+      "title": "Colecciones de Plinthio",
+      "desc": "Películas y series elegidas a mano, como Navidad en diciembre o Halloween en octubre. Las de temporada aparecen en Inicio en su época; todas están en Bibliotecas → Colecciones. Necesita una clave de TMDB.",
+      "enabled": {
+        "label": "Colecciones de Plinthio",
+        "desc": "Desactivado: no hay filas de colecciones en Inicio ni página de Colecciones."
+      },
+      "suggestions": {
+        "label": "Sugerir títulos que el servidor no tiene",
+        "desc": "En gris y con un botón Solicitar. Desactivado: solo se muestran los títulos del servidor. El Modo Niños y las cuentas con límite de contenido nunca ven sugerencias."
+      },
+      "season": "Del {from} al {to}",
+      "allYear": "Todo el año, en Colecciones",
+      "titleCount": {
+        "one": "{count} título",
+        "other": "{count} títulos"
+      }
     }
   },
   "kids": {

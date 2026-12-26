@@ -76,5 +76,49 @@
     "rename": "无法重命名该媒体库。"
   },
   "libraryName": "媒体库名称",
-  "rename": "重命名"
+  "rename": "重命名",
+  "collections": {
+    "title": "Plinthio 精选合集",
+    "seeAll": "查看全部"
+  },
+  "search": {
+    "placeholder": "搜索服务器内外",
+    "onServer": "服务器上有",
+    "notOnServer": "服务器上没有",
+    "noServerResults": "服务器上没有匹配的作品。",
+    "added": "已添加",
+    "removeHint": "从此媒体库移除",
+    "failed": "无法搜索服务器。"
+  },
+  "filter": {
+    "placeholder": "在此媒体库中查找",
+    "noMatch": "此媒体库中没有匹配的作品。"
+  },
+  "select": {
+    "start": "选择",
+    "done": "完成",
+    "count": {
+      "other": "已选{count}项"
+    },
+    "all": "全选",
+    "none": "取消全选",
+    "remove": "移除",
+    "confirmTitle": "要从此媒体库移除吗？",
+    "confirmMessage": {
+      "other": "{count}部作品将从此媒体库中移出。服务器上的内容不会被删除。"
+    },
+    "toggle": "选择{title}"
+  },
+  "tracked": {
+    "button": "添加看过或读过的",
+    "title": "添加你看过或读过的作品",
+    "intro": "适用于服务器上没有的作品，或为释放空间而移除的作品。它们会作为记录保留：为你标记为已完成，以灰色显示，如果以后添加了真实文件，就由该文件接替。",
+    "watched": "看过",
+    "read": "读过",
+    "listened": "听过",
+    "done": "已添加为看过",
+    "doneRead": "已添加为读过",
+    "failed": "无法添加该作品。",
+    "hint": "作为记录添加并标记为已完成"
+  }
 }

@@ -265,6 +265,24 @@
       "desc": "Anyone can import from servers on the internet. Servers on your local network, and this machine, are for admins, unless they're listed here.",
       "label": "Server names or addresses",
       "hint": "One per line, such as jellyfin.lan or 192.168.1.20. Everyone on this server can then import from them with their own key or sign-in."
+    },
+    "featured": {
+      "title": "Collections from Plinthio",
+      "desc": "Hand-picked films and shows, like Christmas in December or Halloween in October. Seasonal ones show on Home in their season; all of them are under Libraries → Collections. Needs a TMDB key.",
+      "enabled": {
+        "label": "Collections from Plinthio",
+        "desc": "Off: no collection rows on Home and no Collections page."
+      },
+      "suggestions": {
+        "label": "Suggest titles the server doesn't have",
+        "desc": "Greyed out with a Request button. Off: only titles on the server are shown. Kids Mode and accounts with a content limit never see suggestions."
+      },
+      "season": "{from} to {to}",
+      "allYear": "All year, under Collections",
+      "titleCount": {
+        "one": "{count} title",
+        "other": "{count} titles"
+      }
     }
   },
   "kids": {

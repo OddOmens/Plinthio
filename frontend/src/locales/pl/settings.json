@@ -202,7 +202,8 @@
       "rows": {
         "live": { "label": "Ulubione z telewizji na żywo", "desc": "Twoje ulubione kanały i to, co teraz leci." },
         "watching": { "label": "Oglądaj dalej", "desc": "Filmy i odcinki, które zaczęto oglądać." },
-        "reading": { "label": "Czytaj i słuchaj dalej", "desc": "Książki, mangi i audiobooki, które zaczęto." }
+        "reading": { "label": "Czytaj i słuchaj dalej", "desc": "Książki, mangi i audiobooki, które zaczęto." },
+        "featured": { "label": "Kolekcje od Plinthio", "desc": "Propozycje na sezon, jak Boże Narodzenie w grudniu, z tytułami, o które możesz poprosić." }
       }
     },
     "views": {

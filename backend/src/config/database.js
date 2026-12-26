@@ -247,6 +247,25 @@ async function initSchema(db) {
     )
   `);
 
+  // Plinthio's own collections (config/featuredCollections.js): each title as TMDB found it,
+  // by its place in the list. tmdb_id NULL: not found, tried again later (services/featured.js).
+  await db.exec(`
+    CREATE TABLE IF NOT EXISTS featured_titles (
+      collection_id TEXT NOT NULL,
+      position INTEGER NOT NULL,
+      kind TEXT NOT NULL,
+      query_title TEXT NOT NULL,
+      query_year INTEGER,
+      tmdb_id TEXT,
+      title TEXT,
+      release_date TEXT,
+      overview TEXT,
+      poster_url TEXT,
+      resolved_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      PRIMARY KEY (collection_id, position)
+    )
+  `);
+
   await db.exec(`
     CREATE TABLE IF NOT EXISTS items (
       id TEXT PRIMARY KEY,

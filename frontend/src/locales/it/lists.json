@@ -77,5 +77,51 @@
     "rename": "Impossibile rinominare quella libreria."
   },
   "libraryName": "Nome della libreria",
-  "rename": "Rinomina"
+  "rename": "Rinomina",
+  "collections": {
+    "title": "Raccolte di Plinthio",
+    "seeAll": "Vedi tutto"
+  },
+  "search": {
+    "placeholder": "Cerca sul server e oltre",
+    "onServer": "Sul server",
+    "notOnServer": "Non sul server",
+    "noServerResults": "Niente sul server corrisponde.",
+    "added": "Aggiunto",
+    "removeHint": "Rimuovi da questa libreria",
+    "failed": "Impossibile cercare sul server."
+  },
+  "filter": {
+    "placeholder": "Trova in questa libreria",
+    "noMatch": "Nessun titolo in questa libreria corrisponde."
+  },
+  "select": {
+    "start": "Seleziona",
+    "done": "Fatto",
+    "count": {
+      "one": "{count} selezionato",
+      "other": "{count} selezionati"
+    },
+    "all": "Seleziona tutto",
+    "none": "Deseleziona tutto",
+    "remove": "Rimuovi",
+    "confirmTitle": "Rimuovere da questa libreria?",
+    "confirmMessage": {
+      "one": "{count} titolo verrà tolto da questa libreria. Dal server non viene eliminato nulla.",
+      "other": "{count} titoli verranno tolti da questa libreria. Dal server non viene eliminato nulla."
+    },
+    "toggle": "Seleziona {title}"
+  },
+  "tracked": {
+    "button": "Aggiungi visto o letto",
+    "title": "Aggiungi qualcosa che hai visto o letto",
+    "intro": "Per titoli che non sono sul server o che sono stati rimossi per liberare spazio. Restano come cronologia: segnati come finiti per te, mostrati in grigio e sostituiti dal file vero se mai verrà aggiunto.",
+    "watched": "L'ho visto",
+    "read": "L'ho letto",
+    "listened": "L'ho ascoltato",
+    "done": "Aggiunto come visto",
+    "doneRead": "Aggiunto come letto",
+    "failed": "Impossibile aggiungere quel titolo.",
+    "hint": "Aggiungilo alla cronologia e segnalo come finito"
+  }
 }

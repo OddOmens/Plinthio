@@ -1,0 +1,50 @@
+{
+  "title": "コレクション",
+  "intro": "Plinthio が選んだ映画や番組です。季節に合わせて、またはいつでも。サーバーにあるものはすぐに再生でき、それ以外はリクエストできるおすすめです。",
+  "fromPlinthio": "Plinthio のコレクション",
+  "seeAll": "すべて表示",
+  "allCollections": "すべてのコレクション",
+  "inSeason": "今の季節",
+  "onHomeUntil": "{date}までホームに表示",
+  "onHomeFrom": "{date}からホームに表示",
+  "anyTime": "いつでも",
+  "onServer": {
+    "other": "サーバーに{count}件"
+  },
+  "suggestions": {
+    "other": "おすすめ{count}件"
+  },
+  "filters": {
+    "label": "表示",
+    "all": "すべて",
+    "owned": "サーバーにあり",
+    "suggested": "おすすめ"
+  },
+  "watched": "視聴済み",
+  "saveAsLibrary": "ライブラリとして保存",
+  "saveHint": "自分のライブラリにコピーして、並べ替えや絞り込みができます",
+  "savedTitle": "保存しました",
+  "saveFailed": "ライブラリとして保存できませんでした。",
+  "loadFailed": "コレクションを読み込めませんでした。",
+  "gone": "そのコレクションは利用できません。",
+  "noneOwned": "まだどれもサーバーにありません。",
+  "empty": "表示するコレクションがありません。タイトルはTMDBから取得するため、サーバーにTMDBキーが必要です（管理 → メタデータ）。",
+  "names": {
+    "christmas": "クリスマス",
+    "halloween": "ハロウィン",
+    "thanksgiving": "感謝祭",
+    "valentines": "バレンタインデー",
+    "summer": "夏の夜",
+    "family": "家族で映画の夜",
+    "best-picture": "アカデミー作品賞"
+  },
+  "descriptions": {
+    "christmas": "定番のホリデー映画、心温まるコメディ、そしてあなた次第でクリスマス映画になる作品も。",
+    "halloween": "家族で楽しめるものから、明かりを消して観る本気の怖さまで。",
+    "thanksgiving": "家族の集まり、長い帰省の旅、そしてとても大きな七面鳥。",
+    "valentines": "デートの夜にぴったりのロマンス。名作から新しいお気に入りまで。",
+    "summer": "長い一日、サマーキャンプ、ビーチ、そして大作映画。",
+    "family": "家族みんなで楽しめる人気アニメと冒険もの。",
+    "best-picture": "2000年以降のアカデミー作品賞受賞作をすべて、新しい順に。"
+  }
+}

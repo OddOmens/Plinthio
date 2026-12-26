@@ -202,7 +202,8 @@
       "rows": {
         "live": { "label": "Favorieten van live-tv", "desc": "Je favoriete zenders en wat er nu op is." },
         "watching": { "label": "Verder kijken", "desc": "Films en afleveringen waaraan je bent begonnen." },
-        "reading": { "label": "Verder lezen en luisteren", "desc": "Boeken, manga en luisterboeken waaraan je bent begonnen." }
+        "reading": { "label": "Verder lezen en luisteren", "desc": "Boeken, manga en luisterboeken waaraan je bent begonnen." },
+        "featured": { "label": "Collecties van Plinthio", "desc": "Seizoenskeuzes, zoals Kerst in december, met suggesties die je kunt aanvragen." }
       }
     },
     "views": {

@@ -10,6 +10,7 @@ const SetupView = () => import('../views/SetupView.vue');
 const TitleView = () => import('../views/TitleView.vue');
 const ListsView = () => import('../views/ListsView.vue');
 const RequestsView = () => import('../views/RequestsView.vue');
+const FeaturedView = () => import('../views/FeaturedView.vue');
 const DownloadsView = () => import('../views/DownloadsView.vue');
 const PartyView = () => import('../views/PartyView.vue');
 const LiveView = () => import('../views/LiveView.vue');
@@ -79,6 +80,13 @@ const routes = [
     // Legacy Read Lists URL.
     path: '/read-lists',
     redirect: { path: '/lists', query: { category: 'read' } }
+  },
+  {
+    // Plinthio's own collections: all of them, or one by id (/collections/christmas).
+    path: '/collections/:id?',
+    name: 'featured',
+    component: FeaturedView,
+    meta: { requiresAuth: true }
   },
   {
     path: '/requests',

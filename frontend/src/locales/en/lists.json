@@ -77,5 +77,51 @@
     "rename": "Could not rename that library."
   },
   "libraryName": "Library name",
-  "rename": "Rename"
+  "rename": "Rename",
+  "collections": {
+    "title": "Collections from Plinthio",
+    "seeAll": "See all"
+  },
+  "search": {
+    "placeholder": "Search the server and beyond",
+    "onServer": "On the server",
+    "notOnServer": "Not on the server",
+    "noServerResults": "Nothing on the server matches.",
+    "added": "Added",
+    "removeHint": "Remove from this library",
+    "failed": "Could not search the server."
+  },
+  "filter": {
+    "placeholder": "Find in this library",
+    "noMatch": "No titles in this library match."
+  },
+  "select": {
+    "start": "Select",
+    "done": "Done",
+    "count": {
+      "one": "{count} selected",
+      "other": "{count} selected"
+    },
+    "all": "Select all",
+    "none": "Select none",
+    "remove": "Remove",
+    "confirmTitle": "Remove from this library?",
+    "confirmMessage": {
+      "one": "{count} title will be taken out of this library. Nothing is deleted from the server.",
+      "other": "{count} titles will be taken out of this library. Nothing is deleted from the server."
+    },
+    "toggle": "Select {title}"
+  },
+  "tracked": {
+    "button": "Add watched or read",
+    "title": "Add something you've watched or read",
+    "intro": "For titles that aren't on the server, or were removed to save space. They're kept as history: marked finished for you, shown greyed out, and taken over by the real file if it's ever added.",
+    "watched": "Watched it",
+    "read": "Read it",
+    "listened": "Listened to it",
+    "done": "Added as watched",
+    "doneRead": "Added as read",
+    "failed": "Could not add that title.",
+    "hint": "Add it as history and mark it finished"
+  }
 }

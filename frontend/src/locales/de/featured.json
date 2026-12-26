@@ -1,0 +1,52 @@
+{
+  "title": "Sammlungen",
+  "intro": "Filme und Serien, ausgewählt von Plinthio – für die Saison oder für jeden Abend. Was auf dem Server ist, läuft sofort; der Rest sind Vorschläge, die du anfragen kannst.",
+  "fromPlinthio": "Sammlungen von Plinthio",
+  "seeAll": "Alle ansehen",
+  "allCollections": "Alle Sammlungen",
+  "inSeason": "Gerade aktuell",
+  "onHomeUntil": "Bis zum {date} auf der Startseite",
+  "onHomeFrom": "Ab dem {date} auf der Startseite",
+  "anyTime": "Jederzeit",
+  "onServer": {
+    "one": "{count} auf dem Server",
+    "other": "{count} auf dem Server"
+  },
+  "suggestions": {
+    "one": "{count} Vorschlag",
+    "other": "{count} Vorschläge"
+  },
+  "filters": {
+    "label": "Zeigen",
+    "all": "Alle",
+    "owned": "Auf dem Server",
+    "suggested": "Vorschläge"
+  },
+  "watched": "Gesehen",
+  "saveAsLibrary": "Als Bibliothek speichern",
+  "saveHint": "Eine Kopie in deinen eigenen Bibliotheken, zum Umsortieren und Kürzen",
+  "savedTitle": "Gespeichert",
+  "saveFailed": "Konnte nicht als Bibliothek gespeichert werden.",
+  "loadFailed": "Sammlungen konnten nicht geladen werden.",
+  "gone": "Diese Sammlung ist nicht verfügbar.",
+  "noneOwned": "Noch keiner dieser Titel ist auf dem Server.",
+  "empty": "Keine Sammlungen zum Anzeigen. Ihre Titel kommen von TMDB, daher braucht der Server einen TMDB-Schlüssel (Verwaltung → Metadaten).",
+  "names": {
+    "christmas": "Weihnachten",
+    "halloween": "Halloween",
+    "thanksgiving": "Thanksgiving",
+    "valentines": "Valentinstag",
+    "summer": "Sommernächte",
+    "family": "Familienfilmabend",
+    "best-picture": "Oscar für den besten Film"
+  },
+  "descriptions": {
+    "christmas": "Weihnachtsklassiker, gemütliche Komödien und ein paar, die nur zählen, wenn du es sagst.",
+    "halloween": "Gruseliges von familientauglich bis Licht-aus-unheimlich.",
+    "thanksgiving": "Familientreffen, lange Heimreisen und ein sehr großer Truthahn.",
+    "valentines": "Romantik für den Abend zu zweit, von Klassikern bis zu neuen Lieblingen.",
+    "summer": "Lange Tage, Sommercamps, Strände und Blockbuster.",
+    "family": "Animierte Lieblinge und Abenteuer für die ganze Familie.",
+    "best-picture": "Jeder Oscar-Gewinner als bester Film seit 2000, die neuesten zuerst."
+  }
+}

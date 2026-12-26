@@ -1,0 +1,52 @@
+{
+  "title": "Colecciones",
+  "intro": "Películas y series elegidas por Plinthio, para la temporada o para cualquier noche. Las que están en el servidor se reproducen al instante; el resto son sugerencias que puedes solicitar.",
+  "fromPlinthio": "Colecciones de Plinthio",
+  "seeAll": "Ver todo",
+  "allCollections": "Todas las colecciones",
+  "inSeason": "De temporada",
+  "onHomeUntil": "En Inicio hasta el {date}",
+  "onHomeFrom": "En Inicio desde el {date}",
+  "anyTime": "En cualquier momento",
+  "onServer": {
+    "one": "{count} en el servidor",
+    "other": "{count} en el servidor"
+  },
+  "suggestions": {
+    "one": "{count} sugerencia",
+    "other": "{count} sugerencias"
+  },
+  "filters": {
+    "label": "Mostrar",
+    "all": "Todo",
+    "owned": "En el servidor",
+    "suggested": "Sugerencias"
+  },
+  "watched": "Visto",
+  "saveAsLibrary": "Guardar como biblioteca",
+  "saveHint": "Una copia en tus propias bibliotecas, para reordenar y recortar",
+  "savedTitle": "Guardado",
+  "saveFailed": "No se pudo guardar como biblioteca.",
+  "loadFailed": "No se pudieron cargar las colecciones.",
+  "gone": "Esa colección no está disponible.",
+  "noneOwned": "Ninguno de estos títulos está aún en el servidor.",
+  "empty": "No hay colecciones que mostrar. Sus títulos vienen de TMDB, así que el servidor necesita una clave de TMDB (Administración → Metadatos).",
+  "names": {
+    "christmas": "Navidad",
+    "halloween": "Halloween",
+    "thanksgiving": "Acción de Gracias",
+    "valentines": "San Valentín",
+    "summer": "Noches de verano",
+    "family": "Noche de cine en familia",
+    "best-picture": "Óscar a la mejor película"
+  },
+  "descriptions": {
+    "christmas": "Clásicos navideños, comedias acogedoras y algunas que solo cuentan si tú lo dices.",
+    "halloween": "Sustos para todos, desde aptos para la familia hasta de apagar la luz.",
+    "thanksgiving": "Reuniones familiares, largos viajes a casa y un pavo enorme.",
+    "valentines": "Romance para una cita, de los clásicos a los nuevos favoritos.",
+    "summer": "Días largos, campamentos de verano, playas y taquillazos.",
+    "family": "Animación favorita y aventuras para toda la familia.",
+    "best-picture": "Todas las ganadoras del Óscar a la mejor película desde 2000, de la más reciente a la más antigua."
+  }
+}

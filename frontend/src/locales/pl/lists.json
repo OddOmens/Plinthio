@@ -79,5 +79,55 @@
     "rename": "Nie udało się zmienić nazwy tej biblioteki."
   },
   "libraryName": "Nazwa biblioteki",
-  "rename": "Zmień nazwę"
+  "rename": "Zmień nazwę",
+  "collections": {
+    "title": "Kolekcje od Plinthio",
+    "seeAll": "Zobacz wszystko"
+  },
+  "search": {
+    "placeholder": "Szukaj na serwerze i poza nim",
+    "onServer": "Na serwerze",
+    "notOnServer": "Poza serwerem",
+    "noServerResults": "Nic na serwerze nie pasuje.",
+    "added": "Dodano",
+    "removeHint": "Usuń z tej biblioteki",
+    "failed": "Nie udało się przeszukać serwera."
+  },
+  "filter": {
+    "placeholder": "Szukaj w tej bibliotece",
+    "noMatch": "Żaden tytuł w tej bibliotece nie pasuje."
+  },
+  "select": {
+    "start": "Zaznacz",
+    "done": "Gotowe",
+    "count": {
+      "one": "Zaznaczono: {count}",
+      "few": "Zaznaczono: {count}",
+      "many": "Zaznaczono: {count}",
+      "other": "Zaznaczono: {count}"
+    },
+    "all": "Zaznacz wszystko",
+    "none": "Odznacz wszystko",
+    "remove": "Usuń",
+    "confirmTitle": "Usunąć z tej biblioteki?",
+    "confirmMessage": {
+      "one": "{count} tytuł zniknie z tej biblioteki. Z serwera nic nie zostanie usunięte.",
+      "few": "{count} tytuły znikną z tej biblioteki. Z serwera nic nie zostanie usunięte.",
+      "many": "{count} tytułów zniknie z tej biblioteki. Z serwera nic nie zostanie usunięte.",
+      "other": "{count} tytułu zniknie z tej biblioteki. Z serwera nic nie zostanie usunięte."
+    },
+    "toggle": "Zaznacz {title}"
+  },
+  "tracked": {
+    "button": "Dodaj obejrzane lub przeczytane",
+    "title": "Dodaj coś obejrzanego lub przeczytanego",
+    "intro": "Dla tytułów, których nie ma na serwerze lub które usunięto, by zwolnić miejsce. Zostają w historii: oznaczone dla ciebie jako ukończone, wyszarzone i zastąpione prawdziwym plikiem, jeśli kiedyś zostanie dodany.",
+    "watched": "Obejrzane",
+    "read": "Przeczytane",
+    "listened": "Wysłuchane",
+    "done": "Dodano jako obejrzane",
+    "doneRead": "Dodano jako przeczytane",
+    "failed": "Nie udało się dodać tego tytułu.",
+    "hint": "Dodaj do historii i oznacz jako ukończone"
+  }
 }

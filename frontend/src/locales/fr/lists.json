@@ -80,5 +80,51 @@
     "rename": "Impossible de renommer cette bibliothèque."
   },
   "libraryName": "Nom de la bibliothèque",
-  "rename": "Renommer"
+  "rename": "Renommer",
+  "collections": {
+    "title": "Collections de Plinthio",
+    "seeAll": "Tout voir"
+  },
+  "search": {
+    "placeholder": "Chercher sur le serveur et au-delà",
+    "onServer": "Sur le serveur",
+    "notOnServer": "Absent du serveur",
+    "noServerResults": "Rien sur le serveur ne correspond.",
+    "added": "Ajouté",
+    "removeHint": "Retirer de cette bibliothèque",
+    "failed": "Impossible de chercher sur le serveur."
+  },
+  "filter": {
+    "placeholder": "Chercher dans cette bibliothèque",
+    "noMatch": "Aucun titre de cette bibliothèque ne correspond."
+  },
+  "select": {
+    "start": "Sélectionner",
+    "done": "Terminé",
+    "count": {
+      "one": "{count} sélectionné",
+      "other": "{count} sélectionnés"
+    },
+    "all": "Tout sélectionner",
+    "none": "Tout désélectionner",
+    "remove": "Retirer",
+    "confirmTitle": "Retirer de cette bibliothèque ?",
+    "confirmMessage": {
+      "one": "{count} titre sera retiré de cette bibliothèque. Rien n'est supprimé du serveur.",
+      "other": "{count} titres seront retirés de cette bibliothèque. Rien n'est supprimé du serveur."
+    },
+    "toggle": "Sélectionner {title}"
+  },
+  "tracked": {
+    "button": "Ajouter un titre vu ou lu",
+    "title": "Ajouter un titre que vous avez vu ou lu",
+    "intro": "Pour les titres absents du serveur, ou retirés pour libérer de l'espace. Ils sont gardés dans l'historique : marqués comme terminés pour vous, affichés en grisé, et remplacés par le vrai fichier s'il est un jour ajouté.",
+    "watched": "Je l'ai vu",
+    "read": "Je l'ai lu",
+    "listened": "Je l'ai écouté",
+    "done": "Ajouté comme vu",
+    "doneRead": "Ajouté comme lu",
+    "failed": "Impossible d'ajouter ce titre.",
+    "hint": "L'ajouter à l'historique et le marquer comme terminé"
+  }
 }

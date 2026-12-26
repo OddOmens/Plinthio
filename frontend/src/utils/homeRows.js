@@ -2,7 +2,7 @@
 // hidden rows are kept on their account as preferences.homeRows = { order, hidden }. The
 // Live TV row is ordered here but switched on and off by preferences.liveTv.showOnHome, the
 // same switch as in Live TV → My channels.
-export const HOME_ROWS = ['live', 'watching', 'reading'];
+export const HOME_ROWS = ['live', 'watching', 'reading', 'featured'];
 
 /** Every row, in the person's order; rows their saved order doesn't know come last. */
 export function homeRowOrder(pref) {
