@@ -28,7 +28,7 @@
     "multer": "^2.5.0",
     "music-metadata": "^13.6.1",
     "node-unrar-js": "^2.0.2",
-    "sax": "^1.8.1",
+    "sax": "^2.0.0",
     "sharp": "^0.35.6",
     "sqlite": "^5.1.1",
     "sqlite3": "^6.0.1"
