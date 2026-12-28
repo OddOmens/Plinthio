@@ -5,7 +5,7 @@ import { authenticateToken } from '../middleware/auth.js';
 import { handle } from '../utils/http.js';
 import { shapeItems, shapeItem } from '../services/itemView.js';
 import { accessSql, knownSql, isItemHiddenForUser } from '../services/visibility.js';
-import { probeChapters } from '../services/chapters.js';
+import { cachedFileChapters } from '../services/chapters.js';
 import { ensureCredits } from '../services/credits.js';
 import { getFilmCollection } from '../services/collections.js';
 import { ITEM_ID_RE } from '../utils/ids.js';
@@ -618,21 +618,8 @@ router.get('/:id/chapters', handle(async (req, res) => {
     // Unreadable override: use the file's.
   }
 
-  try {
-    const cached = item.chapters_json ? JSON.parse(item.chapters_json) : null;
-    if (cached && cached.fileSize === item.file_size && Array.isArray(cached.chapters)) {
-      return res.json({ chapters: cached.chapters, source: 'file' });
-    }
-  } catch (e) {
-    // Corrupt cache: re-probe.
-  }
-
   // A book in parts has a chapter per part in its joined copy.
-  const chapters = await probeChapters(joinedFileFor(item) || item.path);
-  await db.run('UPDATE items SET chapters_json = ? WHERE id = ?', [
-    JSON.stringify({ fileSize: item.file_size, chapters }),
-    item.id
-  ]);
+  const chapters = await cachedFileChapters(db, item, joinedFileFor(item));
   res.json({ chapters, source: 'file' });
 }));
 

@@ -117,8 +117,11 @@ watch party. "Your language" is the one you use Plinthio in (Settings → Appear
 - **Scrub previews:** on a computer, hovering the timeline shows thumbnails. They're
   generated in the background the first time a video is opened, so the first viewing may not
   have them.
-- **Up next:** at the end of an episode the next one starts after a 10-second countdown,
-  which you can cancel.
+- **Up next:** when the credits start (or at the end, if the episode has no credits range)
+  the next episode is offered with a 10-second countdown, which you can cancel. During the
+  credits it sits in the corner and the credits keep playing; pausing pauses the count.
+  Reaching the credits counts the episode as watched. See
+  [Skip intro and credits](#skip-intro-and-credits).
 - **Casting:** Chromecast (Chrome, including Google TV) and AirPlay (Safari) buttons appear
   when a device is available. Chromecast needs Plinthio opened over HTTPS.
 - On phones the browser's own controls are used, because they handle full screen,
@@ -162,16 +165,39 @@ and anime: **Admin → Playback → Opening sequence**.
 ## Skip intro and credits
 
 While playback is inside an intro or credits range, viewers get a **Skip Intro** or **Skip
-Credits** button. Ranges are set per episode by editors and admins. There's no screen for it
-yet, so it's done through the API:
+Credits** button. When an episode's credits start, **Up next** offers the next episode.
 
-```bash
-curl -X PUT -H "X-API-Key: $KEY" -H "Content-Type: application/json" \
-  -d '{"markers":[{"type":"intro","startSeconds":62,"endSeconds":152},{"type":"credits","startSeconds":2580,"endSeconds":2640}]}' \
-  http://plinthio:8088/api/media/video/<itemId>/markers
-```
+Where the ranges come from, for each episode:
 
-The request replaces all of that episode's markers. Types are `intro` and `credits`.
+1. **Set by an editor or admin**, in the player (below). These always win.
+2. **The file's own chapters**, when they're named like an intro or credits: "Intro",
+   "Opening", "OP", "Opening Credits", "Ending", "ED", "Credits", "End Credits", "Outro"
+   and their usual German, French, Spanish, Italian, Dutch, Polish and Portuguese names.
+   Many show and anime releases have these. Nothing needs setting up: they're read the
+   first time the episode is played, and again if the file is replaced. A chapter that's
+   too long (an "intro" over 5 minutes), or in the wrong half of the episode, is ignored,
+   so a story chapter with a misleading name isn't skipped.
+
+### Setting them in the player
+
+Editors and admins: open the player's settings menu (⚙) → **Intro and credits**.
+
+- For each of the intro and the credits, type a start and end time (`1:05` or `1:02:05`),
+  or press **Now** while it plays to use the current time. The arrow jumps there to check.
+- **Save** keeps them for this episode. Clearing both and saving says it has neither, so the
+  chapters no longer count.
+- **Use for the whole season** copies them to the season's other episodes. The intro keeps
+  its times; the credits keep their distance from the end, so episodes of different lengths
+  still line up. Episodes you set by hand are left as they are; copying again replaces
+  earlier copies.
+- **Use the file's chapters instead** removes what was set for this episode.
+
+The panel says where the current ranges came from: set by hand, copied from another episode,
+from the file's chapters, or not set yet.
+
+The [API](api.md) does the same: `PUT /api/media/video/<itemId>/markers` with
+`{"markers":[{"type":"intro","startSeconds":62,"endSeconds":152}]}`, `DELETE` to go back to
+the chapters, and `POST …/markers/season` to copy to the season.
 
 ## Watch parties
 

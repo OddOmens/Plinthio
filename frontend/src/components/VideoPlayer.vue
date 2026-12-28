@@ -58,8 +58,23 @@
     <!-- Quality / audio / subtitle picker -->
     <div
       v-if="settingsOpen"
-      class="absolute top-20 right-[max(1rem,env(safe-area-inset-right))] z-30 w-64 rounded-xl bg-black/90 backdrop-blur border border-white/10 text-white p-3 space-y-3 max-h-[70dvh] overflow-y-auto"
+      :class="[
+        'absolute top-20 right-[max(1rem,env(safe-area-inset-right))] z-30 max-w-[calc(100vw-2rem)] rounded-xl bg-black/90 backdrop-blur border border-white/10 text-white p-3 space-y-3 max-h-[70dvh] overflow-y-auto',
+        markerEditorOpen ? 'w-80' : 'w-64'
+      ]"
     >
+      <MarkerEditor
+        v-if="markerEditorOpen"
+        :item="item"
+        :markers="markers"
+        :source="markersSource"
+        :current-time="videoTime"
+        :duration="totalDuration"
+        @back="markerEditorOpen = false"
+        @seek="seekTo"
+        @changed="onMarkersChanged"
+      />
+      <template v-else>
       <div v-if="!locked">
         <p class="text-[12px] font-semibold uppercase tracking-wider text-white/50 mb-1.5">{{ $t('player.video.skipBack') }}</p>
         <div class="flex flex-wrap gap-1">
@@ -136,11 +151,22 @@
          class="text-xs text-white/50">
         {{ $t('player.video.noAlternateTracks') }}
       </p>
+
+      <button
+        v-if="canEditMarkers"
+        type="button"
+        @click="markerEditorOpen = true"
+        class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-sm transition"
+      >
+        <span>{{ $t('player.video.markers.title') }}</span>
+        <ChevronRight class="w-4 h-4 text-white/50 flex-shrink-0" aria-hidden="true" />
+      </button>
+      </template>
     </div>
 
     <!-- Skip intro / credits -->
     <button
-      v-if="activeMarker"
+      v-if="activeMarker && !nextEpisode"
       @click="skipMarker"
       class="absolute bottom-24 right-4 z-30 px-4 py-2.5 rounded-xl bg-white/90 hover:bg-white text-black text-sm font-semibold shadow-lg transition active:scale-95"
     >
@@ -305,10 +331,13 @@
       </div>
     </Transition>
 
-    <!-- Up next (TV/anime) -->
+    <!-- Up next (TV/anime). At the end it covers the player; while the credits play it sits in
+         the corner so they keep playing behind it. -->
     <div
       v-if="nextEpisode"
-      class="absolute inset-0 z-30 flex items-center justify-center bg-black/85 backdrop-blur-sm px-6"
+      :class="upNextAtCredits
+        ? 'absolute bottom-24 right-[max(1rem,env(safe-area-inset-right))] z-30 w-[min(22rem,calc(100vw-2rem))]'
+        : 'absolute inset-0 z-30 flex items-center justify-center bg-black/85 backdrop-blur-sm px-6'"
     >
       <div class="w-full max-w-sm bg-card border border-border rounded-2xl p-5 shadow-2xl flex flex-col gap-4">
         <div>
@@ -427,6 +456,7 @@ import Hls from 'hls.js';
 import api from '../api/client';
 import { useViewSession } from '../composables/useViewSession';
 import RatingBar from './RatingBar.vue';
+import MarkerEditor from './player/MarkerEditor.vue';
 import PauseScreen from './PauseScreen.vue';
 import { useAuthStore } from '../stores/auth';
 import { useCustomizationStore } from '../stores/customization';
@@ -436,7 +466,7 @@ import { formatClock } from '../utils/time';
 import { isVideo } from '../utils/mediaVocab';
 import {
   ArrowLeft, AlertCircle, Loader2, Play, Pause, Maximize,
-  Settings, Cast, MonitorSpeaker, RotateCcw, RotateCw, Languages
+  Settings, Cast, MonitorSpeaker, RotateCcw, RotateCw, Languages, ChevronRight
 } from '@lucide/vue';
 
 const viewSession = useViewSession();
@@ -460,6 +490,10 @@ const locked = computed(() => props.partyMode && !props.canControl);
 const nextEpisode = ref(null);
 const countdown = ref(0);
 let countdownTimer = null;
+// Up next offered as the credits start (a corner card), not at the very end.
+const upNextAtCredits = ref(false);
+// Cancelled during these credits: not offered again until playback leaves them.
+let creditsDismissed = false;
 
 const videoEl = ref(null);
 const controlsVisible = ref(true);
@@ -505,8 +539,11 @@ let transcodeQualities = [];
 const PLAYBACK_RATES = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
 const playbackRate = ref(1);
 
-// Intro and credits ranges, for the skip buttons.
+// Intro and credits ranges, for the skip buttons and Up next. `markersSource` says where they
+// came from: 'manual', 'copied', 'chapters' or null (services/introMarkers.js).
 const markers = ref([]);
+const markersSource = ref(null);
+const markerEditorOpen = ref(false);
 
 const scrubberEl = ref(null);
 const trickplay = ref(null);
@@ -762,6 +799,9 @@ function chooseLanguages() {
 // Each person picks their own jumps (Settings → Skip, or right-click a skip button); they
 // follow them to every device. The arrow keys use the same amounts.
 const authStore = useAuthStore();
+// Editors set a title's intro and credits from the settings panel (not in a watch party).
+const canEditMarkers = computed(() => authStore.isEditor && !props.partyMode);
+watch(settingsOpen, (open) => { if (!open) markerEditorOpen.value = false; });
 const SKIP_CHOICES = [5, 10, 15, 30, 60, 300];
 const skipPrefs = ref({ back: 10, forward: 30, ...(authStore.user?.preferences?.videoSkip || {}) });
 const skipBack = computed(() => skipPrefs.value.back);
@@ -938,9 +978,16 @@ async function loadMarkers() {
   try {
     const res = await api.get(`/media/video/${props.item.id}/markers`);
     markers.value = res.data.markers || [];
+    markersSource.value = res.data.source || null;
   } catch (err) {
     markers.value = [];
+    markersSource.value = null;
   }
+}
+
+function onMarkersChanged({ markers: next, source }) {
+  markers.value = next;
+  markersSource.value = source;
 }
 
 // The Cast receiver fetches the stream itself, so it needs an absolute URL carrying the
@@ -1103,7 +1150,7 @@ async function saveProgress(isFinished = false) {
     await api.post(`/progress/${props.item.id}`, {
       currentTime: virtualTime.value,
       duration,
-      ...(isFinished ? { isFinished: 1 } : {})
+      ...(isFinished || reachedCredits ? { isFinished: 1 } : {})
     });
   } catch (err) {
     console.warn('Failed to save video progress:', err.message);
@@ -1112,12 +1159,39 @@ async function saveProgress(isFinished = false) {
 
 async function onEnded() {
   await saveProgress(true);
+  // Already offered as the credits started: that card stays, its count carrying on.
+  if (nextEpisode.value && upNextAtCredits.value) return;
   await offerNextEpisode();
 }
 
+// ── Credits ──────────────────────────────────────────────────────────────────────────────
+// Reaching the credits counts as watching it (later saves keep saying so, so the 98% rule
+// can't take it back), and the next episode is offered in the corner while they play.
+let reachedCredits = false;
+const inCredits = computed(() => activeMarker.value?.type === 'credits');
+
+watch(inCredits, (now) => {
+  if (now) {
+    if (locked.value || props.held) return;
+    if (!reachedCredits) {
+      reachedCredits = true;
+      saveProgress(true);
+    }
+    if (!creditsDismissed && !nextEpisode.value) offerNextEpisode({ atCredits: true });
+    return;
+  }
+  // Seeking back before the credits takes the card away (and offers it again next time);
+  // playing on past their end keeps it.
+  const credits = markers.value.find((m) => m.type === 'credits');
+  if (credits && videoTime.value < credits.startSeconds) {
+    creditsDismissed = false;
+    if (nextEpisode.value && upNextAtCredits.value) cancelNextEpisode();
+  }
+});
+
 // Episodes carry a season/episode-encoded `volume`, so "next" is simply the next volume up
 // within the same series. Movies have no series and are skipped.
-async function offerNextEpisode() {
+async function offerNextEpisode({ atCredits = false } = {}) {
   if (!['show', 'anime'].includes(props.item.media_type) || !props.item.series) return;
   if (locked.value) return; // the host moves the party on
 
@@ -1131,13 +1205,19 @@ async function offerNextEpisode() {
     const next = siblings.find((i) => i.volume > current);
     // No next one, or the player was closed while asking (its <video> is gone).
     if (!next || !videoEl.value) return;
+    // Left the credits, or cancelled, while asking.
+    if (atCredits && (!inCredits.value || creditsDismissed)) return;
 
     nextEpisode.value = next;
+    upNextAtCredits.value = atCredits;
     countdown.value = 10;
     // Ending again while Up next is showing (seek back, play to the end) restarts the count
     // rather than running a second one alongside it.
     stopCountdown();
     countdownTimer = setInterval(() => {
+      // Paused during the credits: the count waits too.
+      const video = videoEl.value;
+      if (upNextAtCredits.value && video?.paused && !video.ended) return;
       countdown.value--;
       if (countdown.value <= 0) playNextEpisode();
     }, 1000);
@@ -1155,12 +1235,15 @@ function playNextEpisode() {
   const next = nextEpisode.value;
   stopCountdown();
   nextEpisode.value = null;
+  upNextAtCredits.value = false;
   if (next) emit('play-next', next);
 }
 
 function cancelNextEpisode() {
   stopCountdown();
+  if (upNextAtCredits.value && inCredits.value) creditsDismissed = true;
   nextEpisode.value = null;
+  upNextAtCredits.value = false;
 }
 
 // ── Playback failures ────────────────────────────────────────────────────────────────────
@@ -1336,6 +1419,8 @@ function beginPlayback() {
 function onKeyDown(e) {
   const video = videoEl.value;
   if (!video || props.held) return;
+  // Typing a time in the settings panel: Space and the arrows belong to the box.
+  if (e.target?.closest?.('input, textarea, select, [contenteditable="true"]')) return;
   if (e.key === 'Escape') { closePlayer(); return; }
   // Nothing is loaded yet while the language question is up.
   if (languagePrompt.value) return;

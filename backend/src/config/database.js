@@ -540,6 +540,9 @@ async function initSchema(db) {
       PRIMARY KEY (item_id, type)
     );
   `);
+  // Who set a title's markers: 'manual' (an editor, in the player) or 'copied' (from another
+  // episode of its season). NULL: the file's chapters decide (services/introMarkers.js).
+  await addColumns(db, 'items', ['markers_source TEXT']);
 
   // H.264 copies of video some devices can't decode, under DATA_DIR/compat (services/compat.js).
   // source_size/source_mtime identify the source file, so a replaced file's copy isn't played.
