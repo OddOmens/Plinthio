@@ -171,7 +171,9 @@ export function isLimitedAccount(user) {
 }
 
 // `user` is the req.user object; a bare id is still accepted (no rating limit applied).
-export async function isItemHiddenForUser(db, itemId, user) {
+// includeOffloaded: a title kept as history counts as visible (its art shows on its page and in
+// libraries); its file still doesn't.
+export async function isItemHiddenForUser(db, itemId, user, { includeOffloaded = false } = {}) {
   const userId = typeof user === 'object' ? user?.id : user;
   const row = await db.get(
     'SELECT 1 FROM item_visibility WHERE item_id = ? AND (user_id = ? OR user_id IS NULL) LIMIT 1',
@@ -180,7 +182,7 @@ export async function isItemHiddenForUser(db, itemId, user) {
   if (row) return true;
 
   const allowed = await db.get(
-    `SELECT 1 FROM items i WHERE i.id = ?${accessSql(typeof user === 'object' ? user : null, 'i')}`,
+    `SELECT 1 FROM items i WHERE i.id = ?${accessSql(typeof user === 'object' ? user : null, 'i', { includeOffloaded })}`,
     [itemId]
   );
   return !allowed;

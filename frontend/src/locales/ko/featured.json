@@ -1,0 +1,50 @@
+{
+  "title": "컬렉션",
+  "intro": "Plinthio가 고른 영화와 시리즈예요. 계절에 맞게, 또는 언제든지. 서버에 있는 작품은 바로 재생되고, 나머지는 요청할 수 있는 추천이에요.",
+  "fromPlinthio": "Plinthio 컬렉션",
+  "seeAll": "모두 보기",
+  "allCollections": "모든 컬렉션",
+  "inSeason": "지금 시즌",
+  "onHomeUntil": "{date}까지 홈에 표시",
+  "onHomeFrom": "{date}부터 홈에 표시",
+  "anyTime": "언제든지",
+  "onServer": {
+    "other": "서버에 {count}개"
+  },
+  "suggestions": {
+    "other": "추천 {count}개"
+  },
+  "filters": {
+    "label": "표시",
+    "all": "전체",
+    "owned": "서버에 있음",
+    "suggested": "추천"
+  },
+  "watched": "시청함",
+  "saveAsLibrary": "라이브러리로 저장",
+  "saveHint": "내 라이브러리에 사본을 만들어 순서를 바꾸고 정리해요",
+  "savedTitle": "저장됨",
+  "saveFailed": "라이브러리로 저장하지 못했어요.",
+  "loadFailed": "컬렉션을 불러오지 못했어요.",
+  "gone": "그 컬렉션은 이용할 수 없어요.",
+  "noneOwned": "아직 서버에 있는 작품이 없어요.",
+  "empty": "표시할 컬렉션이 없어요. 작품 정보는 TMDB에서 가져오므로 서버에 TMDB 키가 필요해요(관리 → 메타데이터).",
+  "names": {
+    "christmas": "크리스마스",
+    "halloween": "핼러윈",
+    "thanksgiving": "추수감사절",
+    "valentines": "밸런타인데이",
+    "summer": "여름밤",
+    "family": "가족 영화의 밤",
+    "best-picture": "아카데미 작품상"
+  },
+  "descriptions": {
+    "christmas": "연말 명작, 포근한 코미디, 그리고 내가 정하면 크리스마스 영화가 되는 몇 편.",
+    "halloween": "온 가족이 볼 수 있는 작품부터 불 끄고 보는 무서운 작품까지.",
+    "thanksgiving": "가족 모임, 집으로 가는 긴 여정, 그리고 아주 큰 칠면조.",
+    "valentines": "데이트하는 밤을 위한 로맨스, 고전부터 새로운 인기작까지.",
+    "summer": "긴 낮, 여름 캠프, 해변, 그리고 블록버스터.",
+    "family": "온 가족을 위한 인기 애니메이션과 모험 영화.",
+    "best-picture": "2000년 이후 아카데미 작품상 수상작 전부, 최신작부터."
+  }
+}

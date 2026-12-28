@@ -77,5 +77,51 @@
     "rename": "Diese Bibliothek konnte nicht umbenannt werden."
   },
   "libraryName": "Name der Bibliothek",
-  "rename": "Umbenennen"
+  "rename": "Umbenennen",
+  "collections": {
+    "title": "Sammlungen von Plinthio",
+    "seeAll": "Alle ansehen"
+  },
+  "search": {
+    "placeholder": "Auf dem Server und darüber hinaus suchen",
+    "onServer": "Auf dem Server",
+    "notOnServer": "Nicht auf dem Server",
+    "noServerResults": "Nichts auf dem Server passt.",
+    "added": "Hinzugefügt",
+    "removeHint": "Aus dieser Bibliothek entfernen",
+    "failed": "Der Server konnte nicht durchsucht werden."
+  },
+  "filter": {
+    "placeholder": "In dieser Bibliothek suchen",
+    "noMatch": "Kein Titel in dieser Bibliothek passt."
+  },
+  "select": {
+    "start": "Auswählen",
+    "done": "Fertig",
+    "count": {
+      "one": "{count} ausgewählt",
+      "other": "{count} ausgewählt"
+    },
+    "all": "Alle auswählen",
+    "none": "Auswahl aufheben",
+    "remove": "Entfernen",
+    "confirmTitle": "Aus dieser Bibliothek entfernen?",
+    "confirmMessage": {
+      "one": "{count} Titel wird aus dieser Bibliothek genommen. Vom Server wird nichts gelöscht.",
+      "other": "{count} Titel werden aus dieser Bibliothek genommen. Vom Server wird nichts gelöscht."
+    },
+    "toggle": "{title} auswählen"
+  },
+  "tracked": {
+    "button": "Gesehenes oder Gelesenes hinzufügen",
+    "title": "Etwas hinzufügen, das du gesehen oder gelesen hast",
+    "intro": "Für Titel, die nicht auf dem Server sind oder entfernt wurden, um Platz zu schaffen. Sie bleiben als Verlauf erhalten: für dich als beendet markiert, ausgegraut angezeigt und durch die echte Datei ersetzt, falls sie je hinzukommt.",
+    "watched": "Gesehen",
+    "read": "Gelesen",
+    "listened": "Gehört",
+    "done": "Als gesehen hinzugefügt",
+    "doneRead": "Als gelesen hinzugefügt",
+    "failed": "Dieser Titel konnte nicht hinzugefügt werden.",
+    "hint": "Als Verlauf hinzufügen und als beendet markieren"
+  }
 }

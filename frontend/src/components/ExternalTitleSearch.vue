@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-col gap-3">
-    <form @submit.prevent="search" class="flex flex-wrap md:flex-nowrap items-center gap-2">
-      <div v-if="searchTypes.length > 1" class="flex rounded-xl bg-secondary p-1 basis-full md:basis-auto md:flex-shrink-0 min-w-0 overflow-x-auto no-scrollbar">
+    <form v-if="!driven || searchTypes.length > 1" @submit.prevent="search" class="flex flex-wrap items-center gap-2" :class="stacked ? '' : 'md:flex-nowrap'">
+      <div v-if="searchTypes.length > 1" class="flex rounded-xl bg-secondary p-1 basis-full min-w-0 overflow-x-auto no-scrollbar" :class="stacked ? '' : 'md:basis-auto md:flex-shrink-0'">
         <button
           v-for="type in searchTypes"
           :key="type.id"
@@ -13,7 +13,7 @@
           {{ typeLabel(type) }}
         </button>
       </div>
-      <div class="relative flex-1 min-w-0">
+      <div v-if="!driven" class="relative flex-1 min-w-0">
         <Search class="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
         <input
           ref="inputEl"
@@ -24,6 +24,7 @@
         />
       </div>
       <button
+        v-if="!driven"
         type="submit"
         :disabled="!query.trim() || searching"
         class="h-10 px-3 sm:px-4 rounded-xl bg-primary text-primary-foreground text-sm font-semibold disabled:opacity-50 transition flex items-center gap-2 flex-shrink-0"
@@ -35,6 +36,7 @@
       </button>
     </form>
 
+    <p v-if="driven && searching" class="text-xs text-muted-foreground flex items-center gap-1.5"><Loader2 class="w-3.5 h-3.5 animate-spin" aria-hidden="true" />{{ $t('common.search') }}</p>
     <p v-if="error" class="text-xs text-destructive">{{ error }}</p>
 
     <div v-if="searched && !searching && results.length === 0 && !error" class="py-6 text-center text-xs text-muted-foreground">
@@ -57,7 +59,7 @@
 </template>
 
 <script setup>
-import { ref, watch, computed } from 'vue';
+import { ref, watch, computed, onBeforeUnmount } from 'vue';
 import { Search, Loader2, ArrowRight } from '@lucide/vue';
 import api from '../api/client';
 import { t, te } from '../i18n';
@@ -69,8 +71,14 @@ import MetadataResultCard from './metadata/MetadataResultCard.vue';
 const props = defineProps({
   // [{ id: mediaType, label, provider? }] — `provider` overrides the media type sent to the
   // search API when the type has no provider of its own (audiobooks search books).
-  searchTypes: { type: Array, required: true }
+  searchTypes: { type: Array, required: true },
+  // Given, the parent's own search box drives this one: no box of its own, and it searches a
+  // moment after typing stops.
+  text: { type: String, default: null },
+  // The kinds above the search box rather than beside it, for a narrow dialog.
+  stacked: { type: Boolean, default: false }
 });
+const driven = computed(() => props.text !== null);
 
 const query = ref('');
 const lastQuery = ref('');
@@ -110,6 +118,22 @@ watch(() => props.searchTypes, (types) => {
 watch(activeType, () => {
   if (lastQuery.value) search();
 });
+
+let typingTimer = null;
+watch(() => props.text, (value) => {
+  if (value === null) return;
+  query.value = value;
+  clearTimeout(typingTimer);
+  if (value.trim().length < 2) {
+    requestId++;
+    results.value = [];
+    searched.value = false;
+    searching.value = false;
+    return;
+  }
+  typingTimer = setTimeout(search, 600);
+}, { immediate: true });
+onBeforeUnmount(() => clearTimeout(typingTimer));
 
 async function search() {
   const q = query.value.trim();

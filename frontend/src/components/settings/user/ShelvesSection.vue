@@ -88,7 +88,7 @@
 
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue';
-import { Lock, LayoutGrid, ChevronUp, ChevronDown, Tv, MonitorPlay, Clock } from '@lucide/vue';
+import { Lock, LayoutGrid, ChevronUp, ChevronDown, Tv, MonitorPlay, Clock, Sparkles } from '@lucide/vue';
 import api from '../../../api/client';
 import { useAuthStore } from '../../../stores/auth';
 import { useCustomizationStore } from '../../../stores/customization';
@@ -143,7 +143,7 @@ const startupOptions = computed(() => [
 ]);
 
 // The rows above the shelf on Home. Live TV's is only offered where there are channels to watch.
-const HOME_ROW_ICONS = { live: Tv, watching: MonitorPlay, reading: Clock };
+const HOME_ROW_ICONS = { live: Tv, watching: MonitorPlay, reading: Clock, featured: Sparkles };
 const homeRowList = computed(() => prefs.value.homeRows.order
   .filter((id) => id !== 'live' || customizationStore.showLiveTv)
   .map((id) => ({

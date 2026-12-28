@@ -77,5 +77,51 @@
     "rename": "Não foi possível renomear essa biblioteca."
   },
   "libraryName": "Nome da biblioteca",
-  "rename": "Renomear"
+  "rename": "Renomear",
+  "collections": {
+    "title": "Coleções do Plinthio",
+    "seeAll": "Ver tudo"
+  },
+  "search": {
+    "placeholder": "Pesquise no servidor e além",
+    "onServer": "No servidor",
+    "notOnServer": "Fora do servidor",
+    "noServerResults": "Nada no servidor corresponde.",
+    "added": "Adicionado",
+    "removeHint": "Remover desta biblioteca",
+    "failed": "Não foi possível pesquisar no servidor."
+  },
+  "filter": {
+    "placeholder": "Encontrar nesta biblioteca",
+    "noMatch": "Nenhum título desta biblioteca corresponde."
+  },
+  "select": {
+    "start": "Selecionar",
+    "done": "Concluído",
+    "count": {
+      "one": "{count} selecionado",
+      "other": "{count} selecionados"
+    },
+    "all": "Selecionar tudo",
+    "none": "Limpar seleção",
+    "remove": "Remover",
+    "confirmTitle": "Remover desta biblioteca?",
+    "confirmMessage": {
+      "one": "{count} título vai sair desta biblioteca. Nada é excluído do servidor.",
+      "other": "{count} títulos vão sair desta biblioteca. Nada é excluído do servidor."
+    },
+    "toggle": "Selecionar {title}"
+  },
+  "tracked": {
+    "button": "Adicionar assistido ou lido",
+    "title": "Adicione algo que você assistiu ou leu",
+    "intro": "Para títulos que não estão no servidor, ou que foram removidos para liberar espaço. Eles ficam como histórico: marcados como terminados para você, em cinza, e substituídos pelo arquivo de verdade se ele for adicionado algum dia.",
+    "watched": "Assisti",
+    "read": "Li",
+    "listened": "Ouvi",
+    "done": "Adicionado como assistido",
+    "doneRead": "Adicionado como lido",
+    "failed": "Não foi possível adicionar esse título.",
+    "hint": "Adicionar ao histórico e marcar como terminado"
+  }
 }

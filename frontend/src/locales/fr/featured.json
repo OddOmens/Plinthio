@@ -1,0 +1,52 @@
+{
+  "title": "Collections",
+  "intro": "Des films et séries choisis par Plinthio, pour la saison ou pour n'importe quel soir. Ceux qui sont sur le serveur se lancent tout de suite ; les autres sont des suggestions que vous pouvez demander.",
+  "fromPlinthio": "Collections de Plinthio",
+  "seeAll": "Tout voir",
+  "allCollections": "Toutes les collections",
+  "inSeason": "De saison",
+  "onHomeUntil": "Sur l'accueil jusqu'au {date}",
+  "onHomeFrom": "Sur l'accueil à partir du {date}",
+  "anyTime": "À tout moment",
+  "onServer": {
+    "one": "{count} sur le serveur",
+    "other": "{count} sur le serveur"
+  },
+  "suggestions": {
+    "one": "{count} suggestion",
+    "other": "{count} suggestions"
+  },
+  "filters": {
+    "label": "Afficher",
+    "all": "Tout",
+    "owned": "Sur le serveur",
+    "suggested": "Suggestions"
+  },
+  "watched": "Vu",
+  "saveAsLibrary": "Enregistrer en bibliothèque",
+  "saveHint": "Une copie dans vos propres bibliothèques, à réordonner et à élaguer",
+  "savedTitle": "Enregistré",
+  "saveFailed": "Impossible de l'enregistrer en bibliothèque.",
+  "loadFailed": "Impossible de charger les collections.",
+  "gone": "Cette collection n'est pas disponible.",
+  "noneOwned": "Aucun de ces titres n'est encore sur le serveur.",
+  "empty": "Aucune collection à afficher. Leurs titres viennent de TMDB, le serveur a donc besoin d'une clé TMDB (Administration → Métadonnées).",
+  "names": {
+    "christmas": "Noël",
+    "halloween": "Halloween",
+    "thanksgiving": "Thanksgiving",
+    "valentines": "Saint-Valentin",
+    "summer": "Soirées d'été",
+    "family": "Soirée cinéma en famille",
+    "best-picture": "Oscars du meilleur film"
+  },
+  "descriptions": {
+    "christmas": "Classiques des fêtes, comédies douillettes et quelques films qui ne comptent que si vous le dites.",
+    "halloween": "Des frissons pour tous, du film familial à l'épouvante lumières éteintes.",
+    "thanksgiving": "Réunions de famille, longs trajets vers la maison et une très grosse dinde.",
+    "valentines": "De la romance pour vos soirées en amoureux, des classiques aux nouveaux favoris.",
+    "summer": "Longues journées, colonies de vacances, plages et blockbusters.",
+    "family": "Films d'animation préférés et aventures pour toute la famille.",
+    "best-picture": "Chaque Oscar du meilleur film depuis 2000, du plus récent au plus ancien."
+  }
+}

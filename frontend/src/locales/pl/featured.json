@@ -1,0 +1,56 @@
+{
+  "title": "Kolekcje",
+  "intro": "Filmy i seriale wybrane przez Plinthio — na sezon albo na każdy wieczór. Te, które są na serwerze, odtworzysz od razu; reszta to propozycje, o które możesz poprosić.",
+  "fromPlinthio": "Kolekcje od Plinthio",
+  "seeAll": "Zobacz wszystko",
+  "allCollections": "Wszystkie kolekcje",
+  "inSeason": "Na czasie",
+  "onHomeUntil": "Na stronie głównej do {date}",
+  "onHomeFrom": "Na stronie głównej od {date}",
+  "anyTime": "Zawsze",
+  "onServer": {
+    "one": "{count} na serwerze",
+    "few": "{count} na serwerze",
+    "many": "{count} na serwerze",
+    "other": "{count} na serwerze"
+  },
+  "suggestions": {
+    "one": "{count} propozycja",
+    "few": "{count} propozycje",
+    "many": "{count} propozycji",
+    "other": "{count} propozycji"
+  },
+  "filters": {
+    "label": "Pokaż",
+    "all": "Wszystko",
+    "owned": "Na serwerze",
+    "suggested": "Propozycje"
+  },
+  "watched": "Obejrzane",
+  "saveAsLibrary": "Zapisz jako bibliotekę",
+  "saveHint": "Kopia w twoich bibliotekach, by zmienić kolejność i coś usunąć",
+  "savedTitle": "Zapisano",
+  "saveFailed": "Nie udało się zapisać jako biblioteki.",
+  "loadFailed": "Nie udało się wczytać kolekcji.",
+  "gone": "Ta kolekcja jest niedostępna.",
+  "noneOwned": "Żadnego z tych tytułów nie ma jeszcze na serwerze.",
+  "empty": "Brak kolekcji do pokazania. Ich tytuły pochodzą z TMDB, więc serwer potrzebuje klucza TMDB (Administracja → Metadane).",
+  "names": {
+    "christmas": "Boże Narodzenie",
+    "halloween": "Halloween",
+    "thanksgiving": "Święto Dziękczynienia",
+    "valentines": "Walentynki",
+    "summer": "Letnie wieczory",
+    "family": "Rodzinny wieczór filmowy",
+    "best-picture": "Oscary za najlepszy film"
+  },
+  "descriptions": {
+    "christmas": "Świąteczne klasyki, przytulne komedie i kilka, które liczą się tylko wtedy, gdy tak uznasz.",
+    "halloween": "Upiorne propozycje: od familijnych po przerażające przy zgaszonym świetle.",
+    "thanksgiving": "Rodzinne spotkania, długie podróże do domu i jeden bardzo duży indyk.",
+    "valentines": "Romanse na randkowy wieczór, od klasyków po nowych ulubieńców.",
+    "summer": "Długie dni, letnie obozy, plaże i kinowe hity.",
+    "family": "Ulubione animacje i przygody dla całej rodziny.",
+    "best-picture": "Każdy Oscar za najlepszy film od 2000 roku, od najnowszych."
+  }
+}

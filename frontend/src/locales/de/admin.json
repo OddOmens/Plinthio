@@ -265,6 +265,24 @@
       "desc": "Aus Servern im Internet kann jeder importieren. Server in deinem lokalen Netzwerk und dieser Rechner sind Admins vorbehalten, außer sie stehen hier.",
       "label": "Servernamen oder -adressen",
       "hint": "Einer pro Zeile, etwa jellyfin.lan oder 192.168.1.20. Dann kann jeder auf diesem Server mit eigenem Schlüssel oder eigener Anmeldung daraus importieren."
+    },
+    "featured": {
+      "title": "Sammlungen von Plinthio",
+      "desc": "Handverlesene Filme und Serien, etwa Weihnachten im Dezember oder Halloween im Oktober. Saisonale erscheinen zu ihrer Zeit auf der Startseite; alle findest du unter Bibliotheken → Sammlungen. Braucht einen TMDB-Schlüssel.",
+      "enabled": {
+        "label": "Sammlungen von Plinthio",
+        "desc": "Aus: keine Sammlungszeilen auf der Startseite und keine Seite „Sammlungen“."
+      },
+      "suggestions": {
+        "label": "Titel vorschlagen, die der Server nicht hat",
+        "desc": "Ausgegraut mit einem Anfragen-Button. Aus: Nur Titel auf dem Server werden gezeigt. Kindermodus und Konten mit Inhaltsbeschränkung sehen nie Vorschläge."
+      },
+      "season": "{from} bis {to}",
+      "allYear": "Ganzjährig, unter Sammlungen",
+      "titleCount": {
+        "one": "{count} Titel",
+        "other": "{count} Titel"
+      }
     }
   },
   "kids": {

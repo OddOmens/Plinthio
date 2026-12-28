@@ -133,7 +133,8 @@
       "rows": {
         "live": { "label": "Favoritos da TV ao vivo", "desc": "Seus canais favoritos e o que está passando." },
         "watching": { "label": "Continuar assistindo", "desc": "Filmes e episódios que você começou." },
-        "reading": { "label": "Continuar lendo e ouvindo", "desc": "Livros, mangás e audiolivros que você começou." }
+        "reading": { "label": "Continuar lendo e ouvindo", "desc": "Livros, mangás e audiolivros que você começou." },
+        "featured": { "label": "Coleções do Plinthio", "desc": "Seleções da época, como Natal em dezembro, com sugestões que você pode pedir." }
       }
     },
     "views": {

@@ -77,5 +77,51 @@
     "rename": "No se pudo cambiar el nombre de esa biblioteca."
   },
   "libraryName": "Nombre de la biblioteca",
-  "rename": "Cambiar nombre"
+  "rename": "Cambiar nombre",
+  "collections": {
+    "title": "Colecciones de Plinthio",
+    "seeAll": "Ver todo"
+  },
+  "search": {
+    "placeholder": "Busca en el servidor y más allá",
+    "onServer": "En el servidor",
+    "notOnServer": "Fuera del servidor",
+    "noServerResults": "Nada en el servidor coincide.",
+    "added": "Añadido",
+    "removeHint": "Quitar de esta biblioteca",
+    "failed": "No se pudo buscar en el servidor."
+  },
+  "filter": {
+    "placeholder": "Buscar en esta biblioteca",
+    "noMatch": "Ningún título de esta biblioteca coincide."
+  },
+  "select": {
+    "start": "Seleccionar",
+    "done": "Listo",
+    "count": {
+      "one": "{count} seleccionado",
+      "other": "{count} seleccionados"
+    },
+    "all": "Seleccionar todo",
+    "none": "Quitar selección",
+    "remove": "Quitar",
+    "confirmTitle": "¿Quitar de esta biblioteca?",
+    "confirmMessage": {
+      "one": "{count} título saldrá de esta biblioteca. No se borra nada del servidor.",
+      "other": "{count} títulos saldrán de esta biblioteca. No se borra nada del servidor."
+    },
+    "toggle": "Seleccionar {title}"
+  },
+  "tracked": {
+    "button": "Añadir visto o leído",
+    "title": "Añade algo que hayas visto o leído",
+    "intro": "Para títulos que no están en el servidor o que se quitaron para liberar espacio. Se guardan como historial: marcados como terminados para ti, en gris y sustituidos por el archivo real si alguna vez se añade.",
+    "watched": "Lo vi",
+    "read": "Lo leí",
+    "listened": "Lo escuché",
+    "done": "Añadido como visto",
+    "doneRead": "Añadido como leído",
+    "failed": "No se pudo añadir ese título.",
+    "hint": "Añádelo como historial y márcalo como terminado"
+  }
 }

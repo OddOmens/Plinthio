@@ -265,6 +265,24 @@
       "desc": "Iedereen kan importeren uit servers op internet. Servers in je lokale netwerk, en deze machine, zijn alleen voor beheerders, tenzij ze hier staan.",
       "label": "Servernamen of -adressen",
       "hint": "Eén per regel, zoals jellyfin.lan of 192.168.1.20. Dan kan iedereen op deze server eruit importeren met een eigen sleutel of eigen inloggegevens."
+    },
+    "featured": {
+      "title": "Collecties van Plinthio",
+      "desc": "Met de hand gekozen films en series, zoals Kerst in december of Halloween in oktober. Seizoenscollecties staan in hun seizoen op Home; allemaal staan ze onder Bibliotheken → Collecties. Vereist een TMDB-sleutel.",
+      "enabled": {
+        "label": "Collecties van Plinthio",
+        "desc": "Uit: geen collectierijen op Home en geen pagina Collecties."
+      },
+      "suggestions": {
+        "label": "Titels voorstellen die de server niet heeft",
+        "desc": "Grijs, met een knop Aanvragen. Uit: alleen titels op de server worden getoond. Kindermodus en accounts met een inhoudslimiet zien nooit suggesties."
+      },
+      "season": "{from} tot {to}",
+      "allYear": "Het hele jaar, onder Collecties",
+      "titleCount": {
+        "one": "{count} titel",
+        "other": "{count} titels"
+      }
     }
   },
   "kids": {

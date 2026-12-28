@@ -219,8 +219,8 @@ describe('provider ids: scanning', () => {
       { id: 'e4', media_type: 'movie', source: 'tvmaze', external_id: '603', title: 'Unrelated' }
     ]);
     assert.deepEqual([...matches.entries()].sort(), [
-      ['e1', { id: matrix.id, title: 'The Matrix' }],
-      ['e3', { id: plain.id, title: 'Plain Film' }]
+      ['e1', { id: matrix.id, title: 'The Matrix', offloaded: false }],
+      ['e3', { id: plain.id, title: 'Plain Film', offloaded: false }]
     ]);
   });
 

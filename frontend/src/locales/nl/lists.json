@@ -77,5 +77,51 @@
     "rename": "Kon de naam van die bibliotheek niet wijzigen."
   },
   "libraryName": "Naam van de bibliotheek",
-  "rename": "Naam wijzigen"
+  "rename": "Naam wijzigen",
+  "collections": {
+    "title": "Collecties van Plinthio",
+    "seeAll": "Alles bekijken"
+  },
+  "search": {
+    "placeholder": "Zoek op de server en daarbuiten",
+    "onServer": "Op de server",
+    "notOnServer": "Niet op de server",
+    "noServerResults": "Niets op de server komt overeen.",
+    "added": "Toegevoegd",
+    "removeHint": "Uit deze bibliotheek verwijderen",
+    "failed": "Kon de server niet doorzoeken."
+  },
+  "filter": {
+    "placeholder": "Zoeken in deze bibliotheek",
+    "noMatch": "Geen titels in deze bibliotheek gevonden."
+  },
+  "select": {
+    "start": "Selecteren",
+    "done": "Klaar",
+    "count": {
+      "one": "{count} geselecteerd",
+      "other": "{count} geselecteerd"
+    },
+    "all": "Alles selecteren",
+    "none": "Niets selecteren",
+    "remove": "Weghalen",
+    "confirmTitle": "Uit deze bibliotheek weghalen?",
+    "confirmMessage": {
+      "one": "{count} titel wordt uit deze bibliotheek gehaald. Er wordt niets van de server verwijderd.",
+      "other": "{count} titels worden uit deze bibliotheek gehaald. Er wordt niets van de server verwijderd."
+    },
+    "toggle": "{title} selecteren"
+  },
+  "tracked": {
+    "button": "Bekeken of gelezen toevoegen",
+    "title": "Iets toevoegen dat je hebt gezien of gelezen",
+    "intro": "Voor titels die niet op de server staan, of die zijn verwijderd om ruimte vrij te maken. Ze worden bewaard als geschiedenis: voor jou gemarkeerd als voltooid, grijs getoond en vervangen door het echte bestand als dat ooit wordt toegevoegd.",
+    "watched": "Gezien",
+    "read": "Gelezen",
+    "listened": "Geluisterd",
+    "done": "Toegevoegd als bekeken",
+    "doneRead": "Toegevoegd als gelezen",
+    "failed": "Kon die titel niet toevoegen.",
+    "hint": "Als geschiedenis toevoegen en als voltooid markeren"
+  }
 }

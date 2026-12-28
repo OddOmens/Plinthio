@@ -752,6 +752,35 @@ export async function findTmdbId(mediaType, query, year = null) {
   return best?.externalId || null;
 }
 
+// The best TMDB search result for a title and year, without credits; null when none.
+export async function findTmdbTitle(mediaType, query, year = null) {
+  const apiKey = await getTmdbApiKey();
+  if (!apiKey) return null;
+  const results = await searchTMDB(query, mediaType, apiKey, year, { withCredits: false });
+  return (year && results.find((r) => (r.releaseDate || '').startsWith(String(year)))) || results[0] || null;
+}
+
+// Title, date, overview and poster of one TMDB film or show, by id; null when TMDB has none.
+export async function fetchTmdbSummary(tmdbId, mediaType) {
+  const apiKey = await getTmdbApiKey();
+  if (!apiKey) return null;
+  const endpoint = mediaType === 'movie' ? 'movie' : 'tv';
+  const req = tmdbRequest(`https://api.themoviedb.org/3/${endpoint}/${encodeURIComponent(tmdbId)}`, apiKey);
+  const data = await fetchJson(req.url, req.options);
+  if (!data?.id) return null;
+  return {
+    source: 'tmdb',
+    externalId: String(data.id),
+    title: data.title || data.name || null,
+    releaseDate: data.release_date || data.first_air_date || null,
+    overview: data.overview || null,
+    coverUrl: data.poster_path ? `https://image.tmdb.org/t/p/w500${data.poster_path}` : null,
+    seasons: endpoint === 'tv'
+      ? (data.seasons || []).filter((s) => Number.isInteger(s.season_number)).map((s) => ({ number: s.season_number, episodeCount: s.episode_count || 0 }))
+      : null
+  };
+}
+
 /**
  * The TMDB id behind an IMDb or TVDB id (read from a folder tag or .nfo), or null. TMDB's
  * /find answers for films and shows at once; only the kind asked for counts.
