@@ -32,6 +32,31 @@
     "forced": "强制",
     "skipIntro": "跳过片头",
     "skipCredits": "跳过片尾",
+    "markers": {
+      "title": "片头和片尾",
+      "intro": "片头",
+      "credits": "片尾",
+      "starts": "开始",
+      "ends": "结束",
+      "now": "当前",
+      "nowHint": "使用当前时间（{time}）",
+      "jump": "跳到 {time}",
+      "clearIntro": "清除片头",
+      "clearCredits": "清除片尾",
+      "bothTimes": "请填写开始和结束时间。",
+      "endAfterStart": "结束时间必须在开始之后。",
+      "save": "保存",
+      "wholeSeason": "用于整季",
+      "useChapters": "改用文件的章节",
+      "saved": "已保存。",
+      "saveFailed": "无法保存片头和片尾。",
+      "copied": {"other": "已复制到其他 {count} 集。"},
+      "keptOwn": {"other": "{count} 集是手动设置的，保持不变。"},
+      "noOtherEpisodes": "本季没有其他剧集。",
+      "chaptersUsed": "已重新使用文件的章节。",
+      "noChapters": "文件的章节没有标出片头或片尾。",
+      "source": {"manual": "手动设置", "copied": "从另一集复制", "chapters": "来自文件的章节", "none": "尚未设置"}
+    },
     "skipAria": {
       "backSeconds": {
         "other": "后退{count}秒"

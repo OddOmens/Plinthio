@@ -19,6 +19,11 @@ the admin update banner. Add entries under **Unreleased** as you go.
 - **Surround sound for the apps.** Apps say which audio their device plays: Dolby Digital and Dolby Digital Plus are passed through untouched, and DTS or TrueHD becomes 5.1 AAC instead of stereo. Each audio track is judged on its own, so a DTS second track no longer plays as the first track's codec.
 - **Blu-ray and DVD subtitles.** Picture subtitles (PGS, VobSub, DVB) are listed with **in picture**, and the server draws the chosen one into the video.
 - **Playback speed for video**, 0.5× to 2×, in the player's settings menu.
+- **Skip Intro and Skip Credits without setting anything up**, for episodes whose file has chapters named like an intro or credits ("Opening", "Intro", "OP", "Ending", "Credits", "ED" and their usual translations), as many show and anime releases do.
+- **Intro and credits in the player** for editors and admins: settings menu (⚙) → **Intro and credits**. Type the times or press **Now** as it plays, then **Use for the whole season** to copy them to the other episodes (the credits keep their distance from the end, so episodes of different lengths line up). See [Skip intro and credits](docs/video.md#skip-intro-and-credits).
+
+### Changed
+- **Up next comes up when the credits start**, in the corner while they keep playing, instead of after they finish. Reaching the credits counts the episode as watched.
 
 ## [1.18.0] - 2026-12-24
 

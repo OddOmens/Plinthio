@@ -23,6 +23,7 @@ import { sendRangedFile, streamFile } from '../utils/fileStream.js';
 import { handle, serverError } from '../utils/http.js';
 import { sendError, codeForFsError } from '../errors.js';
 import { ITEM_ID_RE } from '../utils/ids.js';
+import { markersFor, cleanMarkers, saveMarkers, clearMarkers, copyMarkersToSeason } from '../services/introMarkers.js';
 import { requireLibraryFile } from '../utils/libraryPath.js';
 
 // A playback failure's code: ffmpeg/ffprobe errors are tagged by the services (P303 can't
@@ -510,52 +511,53 @@ router.get('/:id/trickplay/sheet_:sheet.jpg', authenticateToken, async (req, res
   }
 });
 
-// Intro/credits markers, so the player can offer a skip button.
+// Intro and credits ranges (services/introMarkers.js), for the Skip buttons and Up next.
+// Set by an editor, copied from another episode of the season, or read from the file's
+// chapter names. `source` says which: 'manual', 'copied', 'chapters' or null.
+const MARKER_ITEM_COLUMNS = 'id, path, file_size, chapters_json, media_type, series, volume, library_id, duration, offloaded_at, markers_source';
+
+async function markerItem(req, res) {
+  if (!await requireVisibleItem(req, res)) return null;
+  const db = await getDb();
+  return { db, item: await db.get(`SELECT ${MARKER_ITEM_COLUMNS} FROM items WHERE id = ?`, [req.params.id]) };
+}
+
 router.get('/:id/markers', authenticateToken, handle(async (req, res) => {
   // Visibility checked: markers would still reveal a hidden title.
-  if (!await requireVisibleItem(req, res)) return;
-  const db = await getDb();
-  const markers = await db.all(
-    'SELECT type, start_seconds as startSeconds, end_seconds as endSeconds FROM intro_credit_markers WHERE item_id = ?',
-    [req.params.id]
-  );
-  res.json({ markers });
+  const found = await markerItem(req, res);
+  if (!found) return;
+  res.json(await markersFor(found.db, found.item));
 }));
 
-router.put('/:id/markers', authenticateToken, requireEditor, async (req, res) => {
-  try {
-    if (!await requireVisibleItem(req, res)) return;
-  } catch (err) {
-    return serverError(req, res, err);
-  }
+// Replaces the title's ranges with these. An empty list says it has neither (the file's
+// chapters no longer count).
+router.put('/:id/markers', authenticateToken, requireEditor, handle(async (req, res) => {
+  const found = await markerItem(req, res);
+  if (!found) return;
+  const { markers, error } = cleanMarkers(req.body?.markers, found.item.duration);
+  if (error) return res.status(400).json({ error });
+  await saveMarkers(found.db, found.item.id, markers, 'manual');
+  res.json({ message: 'Markers saved', ...await markersFor(found.db, { ...found.item, markers_source: 'manual' }) });
+}));
 
-  const { markers } = req.body || {};
-  if (!Array.isArray(markers)) {
-    return res.status(400).json({ error: 'markers must be an array' });
-  }
-  for (const marker of markers) {
-    if (!['intro', 'credits'].includes(marker.type)) {
-      return res.status(400).json({ error: 'Marker type must be intro or credits' });
-    }
-    if (!(marker.endSeconds > marker.startSeconds) || marker.startSeconds < 0) {
-      return res.status(400).json({ error: 'Marker must end after it starts' });
-    }
-  }
+// Back to the file's chapters.
+router.delete('/:id/markers', authenticateToken, requireEditor, handle(async (req, res) => {
+  const found = await markerItem(req, res);
+  if (!found) return;
+  await clearMarkers(found.db, found.item.id);
+  res.json(await markersFor(found.db, { ...found.item, markers_source: null }));
+}));
 
-  try {
-    const db = await getDb();
-    await db.run('DELETE FROM intro_credit_markers WHERE item_id = ?', [req.params.id]);
-    for (const marker of markers) {
-      await db.run(
-        'INSERT INTO intro_credit_markers (item_id, type, start_seconds, end_seconds) VALUES (?, ?, ?, ?)',
-        [req.params.id, marker.type, marker.startSeconds, marker.endSeconds]
-      );
-    }
-    res.json({ message: 'Markers saved' });
-  } catch (err) {
-    serverError(req, res, err);
-  }
-});
+// This episode's ranges (as they are now, whatever their source) on the rest of its season.
+router.post('/:id/markers/season', authenticateToken, requireEditor, handle(async (req, res) => {
+  const found = await markerItem(req, res);
+  if (!found) return;
+  const { markers } = await markersFor(found.db, found.item);
+  if (!markers.length) return res.status(400).json({ error: 'Set the intro or credits on this episode first' });
+  const result = await copyMarkersToSeason(found.db, found.item, markers);
+  if (result.error) return res.status(400).json({ error: result.error });
+  res.json(result);
+}));
 
 // Direct-play video with range support; accepts ?token=.
 router.get('/:id/stream', authenticateToken, async (req, res) => {
