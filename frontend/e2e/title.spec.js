@@ -64,3 +64,38 @@ test('the app install guide opens from a /docs#pwa link and shows HTTPS status',
   await expect(page.getByText('The easy way: Tailscale')).toBeVisible();
   await expect(page.getByText("Plinthio's own HTTPS isn't turned on for this server.")).toBeVisible();
 });
+
+test('Rotten Tomatoes scores show beside the other ratings, whichever are known', async ({ page, request }) => {
+  await signIn(page, request);
+  let rottenTomatoes = { critics: 94, audience: 88 };
+  await page.route('**/api/ratings/*', async (route) => {
+    const body = await (await route.fetch()).json();
+    await route.fulfill({ json: { ...body, external: { source: 'tmdb', rating: 8.2, scale: 10, votes: 900 }, rottenTomatoes } });
+  });
+  await page.goto(seriesUrl);
+  const scores = page.getByTestId('rotten-tomatoes');
+  await expect(scores).toContainText('Critics 94%');
+  await expect(scores).toContainText('Audience 88%');
+  await expect(scores).toHaveAttribute('href', 'https://mdblist.com');
+  const box = await scores.boundingBox();
+  expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize().width);
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/title.png` });
+
+  rottenTomatoes = { critics: null, audience: 71 };
+  await page.reload();
+  await expect(scores).toContainText('Audience 71%');
+  await expect(scores).not.toContainText('Critics');
+
+  rottenTomatoes = null;
+  await page.reload();
+  await expect(page.getByText('8.2')).toBeVisible();
+  await expect(scores).toHaveCount(0);
+});
+
+test('Admin has a card for the MDBList key, and the source says it needs one', async ({ page, request }) => {
+  await signIn(page, request);
+  await page.goto('/admin?tab=metadata#metadata-mdblist-key');
+  await expect(page.getByLabel('MDBList API key')).toBeVisible();
+  await expect(page.locator('#metadata-mdblist-key')).toContainText('Not set');
+  if (process.env.SHOTS) await page.locator('#metadata-mdblist-key').screenshot({ path: `${process.env.SHOTS}/admin.png` });
+});

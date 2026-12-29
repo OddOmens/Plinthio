@@ -152,6 +152,9 @@
       "many": "{rating}/{scale} w TMDB na podstawie {votes} głosów",
       "other": "{rating}/{scale} w TMDB na podstawie {votes} głosu"
     },
+    "critics": "Krytycy {score}",
+    "audience": "Widzowie {score}",
+    "tomatoes": "Rotten Tomatoes, dane z MDBList",
     "saveFailed": "Nie udało się zapisać",
     "outOfFive": "{value} na 5 gwiazdek",
     "stars": {

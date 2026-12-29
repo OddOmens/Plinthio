@@ -199,8 +199,8 @@
         "desc": "La moyenne de tous les utilisateurs de ce serveur."
       },
       "external": {
-        "label": "Notes mondiales (TMDB)",
-        "desc": "La note TMDB des films, séries et animes. Nécessite une clé TMDB."
+        "label": "Notes mondiales",
+        "desc": "La note TMDB des films, séries et animes (nécessite une clé TMDB), et les notes de la presse et du public sur Rotten Tomatoes (nécessitent une clé MDBList)."
       }
     },
     "movies": {
@@ -796,6 +796,10 @@
         "label": "Audible",
         "desc": "Livres audio : narrateurs, série et numéro, résumé, éditeur et couverture. Le catalogue d'Audible lui-même, pas une API officielle : il peut changer sans préavis."
       },
+      "mdblist": {
+        "label": "MDBList",
+        "desc": "Notes Rotten Tomatoes des films, séries et animes. Nécessite une clé MDBList gratuite (ci-dessous)."
+      },
       "keys": {
         "none": "Sans clé",
         "optional": "Clé facultative",
@@ -856,6 +860,21 @@
       "saveKey": "Enregistrer la clé",
       "getOne": "Obtenez-en une gratuitement sur {link} une fois connecté.",
       "getOneLink": "la page API de Comic Vine"
+    },
+    "mdblist": {
+      "title": "Clé MDBList",
+      "description": "Affiche les notes de la presse et du public de Rotten Tomatoes sur les pages des titres. Elles viennent de MDBList, qui ne fonctionne qu'avec une clé. Elle est gratuite pour vous et votre foyer : inscrivez-vous sur MDBList, puis copiez la clé depuis ses préférences.",
+      "sources": {
+        "custom": "La vôtre",
+        "environment": "Depuis MDBLIST_API_KEY",
+        "notSet": "Non définie"
+      },
+      "keyLabel": "Clé API MDBList",
+      "placeholder": "Collez une clé API MDBList",
+      "placeholderReplace": "Collez une nouvelle clé",
+      "saveKey": "Enregistrer la clé",
+      "getOne": "Obtenez-en une gratuitement sur {link} une fois connecté.",
+      "getOneLink": "MDBList"
     },
     "homeVideos": {
       "title": "Vidéos perso",

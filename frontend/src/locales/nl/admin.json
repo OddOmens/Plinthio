@@ -199,8 +199,8 @@
         "desc": "Het gemiddelde van iedereen op deze server."
       },
       "external": {
-        "label": "Wereldbeoordelingen (TMDB)",
-        "desc": "De TMDB-score voor films, series en anime. Vereist een TMDB-sleutel."
+        "label": "Wereldbeoordelingen",
+        "desc": "De TMDB-score voor films, series en anime (vereist een TMDB-sleutel) en de scores van critici en publiek op Rotten Tomatoes (vereisen een MDBList-sleutel)."
       }
     },
     "movies": {
@@ -796,6 +796,10 @@
         "label": "Audible",
         "desc": "Luisterboeken: vertellers, reeks en nummer, flaptekst, uitgever en cover. Audibles eigen catalogus, geen officiële API, dus die kan zonder aankondiging veranderen."
       },
+      "mdblist": {
+        "label": "MDBList",
+        "desc": "Rotten Tomatoes-scores voor films, series en anime. Heeft een gratis MDBList-sleutel nodig (hieronder)."
+      },
       "keys": {
         "none": "Geen sleutel nodig",
         "optional": "Sleutel optioneel",
@@ -856,6 +860,21 @@
       "saveKey": "Sleutel opslaan",
       "getOne": "Haal er gratis een op {link} als je bent ingelogd.",
       "getOneLink": "de API-pagina van Comic Vine"
+    },
+    "mdblist": {
+      "title": "MDBList-sleutel",
+      "description": "Toont de scores van critici en publiek op Rotten Tomatoes op titelpagina's. Ze komen van MDBList, dat alleen met een sleutel werkt. Die is gratis voor jou en je huishouden: maak een account bij MDBList en kopieer de sleutel uit de voorkeuren.",
+      "sources": {
+        "custom": "Je eigen",
+        "environment": "Uit MDBLIST_API_KEY",
+        "notSet": "Niet ingesteld"
+      },
+      "keyLabel": "MDBList API-sleutel",
+      "placeholder": "Plak een MDBList API-sleutel",
+      "placeholderReplace": "Plak een nieuwe sleutel",
+      "saveKey": "Sleutel opslaan",
+      "getOne": "Haal er gratis een op {link} als je bent ingelogd.",
+      "getOneLink": "MDBList"
     },
     "homeVideos": {
       "title": "Thuisvideo's",

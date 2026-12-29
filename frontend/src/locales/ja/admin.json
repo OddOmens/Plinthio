@@ -199,8 +199,8 @@
         "desc": "このサーバーの全員による平均です。"
       },
       "external": {
-        "label": "世界の評価（TMDB）",
-        "desc": "映画、番組、アニメのTMDBスコアです。TMDBキーが必要です。"
+        "label": "世界の評価",
+        "desc": "映画、番組、アニメのTMDBスコア（TMDBキーが必要）と、Rotten Tomatoesの批評家・観客スコア（MDBListキーが必要）です。"
       }
     },
     "movies": {
@@ -779,6 +779,10 @@
         "label": "Audible",
         "desc": "オーディオブック：ナレーター、シリーズと巻数、あらすじ、出版社、カバー。Audible 自身のカタログで公式 API ではないため、予告なく変わることがあります。"
       },
+      "mdblist": {
+        "label": "MDBList",
+        "desc": "映画、番組、アニメのRotten Tomatoesスコア。無料の MDBList キーが必要です（下）。"
+      },
       "keys": {
         "none": "キー不要",
         "optional": "キーは任意",
@@ -839,6 +843,21 @@
       "saveKey": "キーを保存",
       "getOne": "ログイン後、{link}から無料で取得できます。",
       "getOneLink": "Comic Vine の API ページ"
+    },
+    "mdblist": {
+      "title": "MDBList キー",
+      "description": "Rotten Tomatoesの批評家スコアと観客スコアを作品ページに表示します。スコアは MDBList から取得し、キーがないと使えません。ご自身と同居のご家族での利用は無料です：MDBList に登録し、設定ページからキーをコピーしてください。",
+      "sources": {
+        "custom": "独自のキー",
+        "environment": "MDBLIST_API_KEYから",
+        "notSet": "未設定"
+      },
+      "keyLabel": "MDBList API キー",
+      "placeholder": "MDBList API キーを貼り付け",
+      "placeholderReplace": "置き換える新しいキーを貼り付け",
+      "saveKey": "キーを保存",
+      "getOne": "ログイン後、{link}から無料で取得できます。",
+      "getOneLink": "MDBList の設定ページ"
     },
     "homeVideos": {
       "title": "ホームビデオ",

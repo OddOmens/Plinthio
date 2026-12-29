@@ -426,6 +426,15 @@ tabs.
 Without a TMDB key, video still gets titles from file names and covers from folders or
 frames. Metadata searches that need the key fail with P400.
 
+### Rotten Tomatoes scores
+
+With an MDBList key in **Admin → Metadata → Sources**, movies, shows and anime also show Rotten
+Tomatoes' critic and audience scores beside TMDB's. The key is free for you and your household from
+[mdblist.com](https://mdblist.com) and allows 1,000 lookups a day. A title's scores are looked up
+when someone opens it and kept for a week; a show's scores cover the whole show, not each
+episode. Only the title's TMDB, IMDb or TVDB id and your key are sent. Some titles have no
+score. **Admin → Features → World ratings** hides these scores along with TMDB's.
+
 ## Health checks
 
 **Admin → Health** checks the catalog and lists what needs attention:

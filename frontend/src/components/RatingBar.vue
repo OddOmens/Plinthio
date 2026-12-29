@@ -1,6 +1,6 @@
 <template>
   <!-- Inline rating strip for header areas: your stars, then the server-wide average, then
-       the world (TMDB) score. Each part only renders when the admin has it switched on. -->
+       the world scores (TMDB, Rotten Tomatoes). Each part only renders when the admin has it switched on. -->
   <div
     v-if="item && customizationStore.ratingsEnabled"
     class="flex flex-wrap items-center gap-x-3 gap-y-1"
@@ -18,8 +18,8 @@
 
     <template v-if="summary">
       <span
-        v-if="ratings.showPersonal && (summary.community || summary.external)"
-        :class="[dividerClass, communityEmpty && !summary.external ? 'hidden sm:block' : '']"
+        v-if="ratings.showPersonal && (summary.community || worldScores)"
+        :class="[dividerClass, communityEmpty && !worldScores ? 'hidden sm:block' : '']"
         class="h-3.5 w-px"
       />
 
@@ -52,6 +52,19 @@
         <span :class="strongClass" class="font-semibold">{{ oneDecimal(summary.external.rating) }}</span>
         <span :class="mutedClass">/{{ summary.external.scale }}</span>
       </div>
+
+      <a
+        v-if="tomatoes.length"
+        href="https://mdblist.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex flex-wrap items-center gap-x-1.5 hover:underline"
+        :title="$t('title.rating.tomatoes')"
+        data-testid="rotten-tomatoes"
+      >
+        <span :class="mutedClass">Rotten Tomatoes</span>
+        <span v-for="score in tomatoes" :key="score" :class="strongClass" class="font-semibold whitespace-nowrap">{{ score }}</span>
+      </a>
     </template>
   </div>
 </template>
@@ -94,6 +107,11 @@ const strongClass = computed(() => (props.tone === 'dark' ? 'text-white' : 'text
 // 4.5 → "4.5" / "4,5".
 const oneDecimal = (value) => n(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const communityEmpty = computed(() => summary.value?.community?.count === 0);
+// "Critics 94%", "Audience 88%"; whichever are known. Older servers don't send them.
+const tomatoes = computed(() => ['critics', 'audience']
+  .filter((kind) => summary.value?.rottenTomatoes?.[kind] != null)
+  .map((kind) => t(`title.rating.${kind}`, { score: n(summary.value.rottenTomatoes[kind] / 100, { style: 'percent' }) })));
+const worldScores = computed(() => !!summary.value?.external || tomatoes.value.length > 0);
 const dividerClass = computed(() => (props.tone === 'dark' ? 'bg-white/25' : 'bg-border'));
 
 let loadToken = 0;

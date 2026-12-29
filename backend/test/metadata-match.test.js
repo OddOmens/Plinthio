@@ -158,7 +158,7 @@ describe('book fields in the metadata editor', () => {
 
     let res = await set({ provider: 'mangadex', enabled: false });
     assert.deepEqual((await res.json()).providers, {
-      tmdb: true, tvmaze: true, anilist: true, mangadex: false, comicvine: true, 'open-library': true, 'google-books': true, audible: true
+      tmdb: true, tvmaze: true, anilist: true, mangadex: false, comicvine: true, 'open-library': true, 'google-books': true, audible: true, mdblist: true
     });
     await set({ provider: 'anilist', enabled: false });
     // Only Comic Vine is left for manga, and it has no key: that's said, not "turned off".

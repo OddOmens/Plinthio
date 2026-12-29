@@ -182,10 +182,11 @@ const adminSections = [
     icon: Sparkles,
     keywords: ['metadata', 'match', 'posters', 'covers', 'providers'],
     cards: [
-      card('metadata-providers', 'admin.metadata.providers.title', ['sources', 'providers', 'tmdb', 'tvmaze', 'anilist', 'mangadex', 'comic vine', 'open library', 'google books', 'audible']),
+      card('metadata-providers', 'admin.metadata.providers.title', ['sources', 'providers', 'tmdb', 'tvmaze', 'anilist', 'mangadex', 'comic vine', 'open library', 'google books', 'audible', 'mdblist']),
       card('metadata-tmdb-key', 'admin.metadata.tmdb.title', ['tmdb', 'api key', 'movies', 'shows']),
       card('metadata-google-books-key', 'admin.metadata.googleBooks.title', ['google books', 'api key', 'books']),
       card('metadata-comic-vine-key', 'admin.metadata.comicVine.title', ['comic vine', 'comicvine', 'api key', 'comics']),
+      card('metadata-mdblist-key', 'admin.metadata.mdblist.title', ['mdblist', 'rotten tomatoes', 'api key', 'scores', 'critics']),
       card('metadata-home-videos', 'admin.metadata.homeVideos.title', ['home videos', 'personal', 'ignore missing', 'media folder']),
       card('metadata-editor', 'find.cards.metadataEditor', ['edit metadata', 'match', 'identify', 'fix titles', 'clean titles', 'ignore'])
     ]

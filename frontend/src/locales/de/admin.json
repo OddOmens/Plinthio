@@ -199,8 +199,8 @@
         "desc": "Der Durchschnitt aller auf diesem Server."
       },
       "external": {
-        "label": "Weltweite Bewertungen (TMDB)",
-        "desc": "Die TMDB-Wertung für Filme, Serien und Anime. Braucht einen TMDB-Schlüssel."
+        "label": "Weltweite Bewertungen",
+        "desc": "Die TMDB-Wertung für Filme, Serien und Anime (braucht einen TMDB-Schlüssel) sowie die Kritiker- und Publikumswertung von Rotten Tomatoes (braucht einen MDBList-Schlüssel)."
       }
     },
     "movies": {
@@ -796,6 +796,10 @@
         "label": "Audible",
         "desc": "Hörbücher: Sprecher, Reihe und Nummer, Klappentext, Verlag und Cover. Audibles eigener Katalog, keine offizielle API, kann sich also ohne Vorwarnung ändern."
       },
+      "mdblist": {
+        "label": "MDBList",
+        "desc": "Rotten-Tomatoes-Wertungen für Filme, Serien und Anime. Braucht einen kostenlosen MDBList-Schlüssel (unten)."
+      },
       "keys": {
         "none": "Kein Schlüssel nötig",
         "optional": "Schlüssel optional",
@@ -856,6 +860,21 @@
       "saveKey": "Schlüssel speichern",
       "getOne": "Hol dir einen kostenlos auf {link}, sobald du angemeldet bist.",
       "getOneLink": "der API-Seite von Comic Vine"
+    },
+    "mdblist": {
+      "title": "MDBList-Schlüssel",
+      "description": "Zeigt die Kritiker- und Publikumswertung von Rotten Tomatoes auf Titelseiten. Die Wertungen kommen von MDBList, das nur mit einem Schlüssel funktioniert. Er ist für dich und deinen Haushalt kostenlos: Registriere dich bei MDBList und kopiere den Schlüssel aus den Einstellungen.",
+      "sources": {
+        "custom": "Dein eigener",
+        "environment": "Aus MDBLIST_API_KEY",
+        "notSet": "Nicht gesetzt"
+      },
+      "keyLabel": "MDBList-API-Schlüssel",
+      "placeholder": "MDBList-Schlüssel einfügen",
+      "placeholderReplace": "Neuen Schlüssel einfügen",
+      "saveKey": "Schlüssel speichern",
+      "getOne": "Hol dir einen kostenlos auf {link}, sobald du angemeldet bist.",
+      "getOneLink": "MDBList"
     },
     "homeVideos": {
       "title": "Heimvideos",

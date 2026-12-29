@@ -199,8 +199,8 @@
         "desc": "此服务器上所有人的平均分。"
       },
       "external": {
-        "label": "全球评分（TMDB）",
-        "desc": "TMDB对电影、剧集和动画的评分。需要TMDB密钥。"
+        "label": "全球评分",
+        "desc": "TMDB对电影、剧集和动画的评分（需要TMDB密钥），以及Rotten Tomatoes的影评人和观众评分（需要MDBList密钥）。"
       }
     },
     "movies": {
@@ -779,6 +779,10 @@
         "label": "Audible",
         "desc": "有声书：朗读者、系列及序号、简介、出版社和封面。来自 Audible 自己的目录，并非官方 API，可能会在没有通知的情况下变化。"
       },
+      "mdblist": {
+        "label": "MDBList",
+        "desc": "电影、剧集和动画的 Rotten Tomatoes 评分。需要免费的 MDBList 密钥（见下方）。"
+      },
       "keys": {
         "none": "无需密钥",
         "optional": "密钥可选",
@@ -839,6 +843,21 @@
       "saveKey": "保存密钥",
       "getOne": "登录后在{link}免费获取。",
       "getOneLink": "Comic Vine 的 API 页面"
+    },
+    "mdblist": {
+      "title": "MDBList 密钥",
+      "description": "在作品页面显示 Rotten Tomatoes 的影评人评分和观众评分。评分来自 MDBList，必须有密钥才能使用。供你和家人使用是免费的：在 MDBList 注册，然后从其偏好设置中复制密钥。",
+      "sources": {
+        "custom": "你自己的",
+        "environment": "来自MDBLIST_API_KEY",
+        "notSet": "未设置"
+      },
+      "keyLabel": "MDBList API 密钥",
+      "placeholder": "粘贴 MDBList API 密钥",
+      "placeholderReplace": "粘贴新密钥以替换",
+      "saveKey": "保存密钥",
+      "getOne": "登录后在{link}免费获取。",
+      "getOneLink": "MDBList 的偏好设置"
     },
     "homeVideos": {
       "title": "家庭录像",

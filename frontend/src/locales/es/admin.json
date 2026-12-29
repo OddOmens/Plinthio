@@ -199,8 +199,8 @@
         "desc": "La media de todos en este servidor."
       },
       "external": {
-        "label": "Valoraciones mundiales (TMDB)",
-        "desc": "La puntuación de TMDB para películas, series y anime. Necesita una clave de TMDB."
+        "label": "Valoraciones mundiales",
+        "desc": "La puntuación de TMDB para películas, series y anime (necesita una clave de TMDB) y las de la crítica y el público en Rotten Tomatoes (necesitan una clave de MDBList)."
       }
     },
     "movies": {
@@ -796,6 +796,10 @@
         "label": "Audible",
         "desc": "Audiolibros: narradores, serie y número, sinopsis, editorial y portada. Es el catálogo de Audible, no una API oficial, así que podría cambiar sin aviso."
       },
+      "mdblist": {
+        "label": "MDBList",
+        "desc": "Puntuaciones de Rotten Tomatoes para películas, series y anime. Necesita una clave gratuita de MDBList (abajo)."
+      },
       "keys": {
         "none": "Sin clave",
         "optional": "Clave opcional",
@@ -856,6 +860,21 @@
       "saveKey": "Guardar clave",
       "getOne": "Consigue una gratis en {link} después de iniciar sesión.",
       "getOneLink": "la página de la API de Comic Vine"
+    },
+    "mdblist": {
+      "title": "Clave de MDBList",
+      "description": "Muestra las puntuaciones de la crítica y el público de Rotten Tomatoes en las páginas de títulos. Vienen de MDBList, que solo funciona con una clave. Es gratuita para ti y tu hogar: regístrate en MDBList y copia la clave de sus preferencias.",
+      "sources": {
+        "custom": "La tuya",
+        "environment": "Desde MDBLIST_API_KEY",
+        "notSet": "Sin configurar"
+      },
+      "keyLabel": "Clave de API de MDBList",
+      "placeholder": "Pega una clave de MDBList",
+      "placeholderReplace": "Pega una clave nueva",
+      "saveKey": "Guardar clave",
+      "getOne": "Consigue una gratis en {link} después de iniciar sesión.",
+      "getOneLink": "MDBList"
     },
     "homeVideos": {
       "title": "Vídeos caseros",
