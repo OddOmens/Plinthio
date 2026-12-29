@@ -20,6 +20,9 @@ the admin update banner. Add entries under **Unreleased** as you go.
 - **Blu-ray and DVD subtitles.** Picture subtitles (PGS, VobSub, DVB) are listed with **in picture**, and the server draws the chosen one into the video.
 - **Playback speed for video**, 0.5× to 2×, in the player's settings menu.
 
+### Security
+- **Updated `tar`** to 8.2.3, which fixes two high-severity problems (CVE-2026-162048 and CVE-2026-162092). It comes with the database package and is used when Plinthio is installed or built, not to open your files.
+
 ## [1.18.0] - 2026-12-24
 
 ### Added
