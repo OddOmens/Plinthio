@@ -129,7 +129,7 @@
                 </div>
                 <span v-if="settings.ratings.showCommunity && settings.ratings.showExternal" class="h-3.5 w-px bg-border" />
                 <div v-if="settings.ratings.showExternal" class="inline-flex items-center gap-1">
-                  <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-sky-600 text-white">TMDB</span><span class="font-semibold">7.8</span>
+                  <TmdbBadge /><span class="font-semibold">7.8</span>
                 </div>
               </div>
               <p v-else class="text-sm text-muted-foreground italic">{{ $t('preview.ratingsHidden') }}</p>
@@ -211,6 +211,7 @@
 </template>
 
 <script setup>
+import TmdbBadge from './icons/TmdbBadge.vue';
 import AppLogo from './AppLogo.vue';
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 import { Search, Play, Film, Tv, Headphones, Book, Users, Star, Plus, LayoutGrid, Megaphone } from '@lucide/vue';

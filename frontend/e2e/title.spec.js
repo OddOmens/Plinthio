@@ -79,7 +79,13 @@ test('Rotten Tomatoes scores show beside the other ratings, whichever are known'
   await expect(scores).toHaveAttribute('href', 'https://mdblist.com');
   const box = await scores.boundingBox();
   expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize().width);
-  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/title.png` });
+  // A picture for each, named for screen readers.
+  await expect(scores.locator('svg')).toHaveCount(2);
+  if (process.env.SHOTS) {
+    await scores.locator('..').screenshot({ path: `${process.env.SHOTS}/dark.png` });
+    await page.evaluate(() => document.documentElement.classList.remove('dark'));
+    await scores.locator('..').screenshot({ path: `${process.env.SHOTS}/light.png` });
+  }
 
   rottenTomatoes = { critics: null, audience: 71 };
   await page.reload();
