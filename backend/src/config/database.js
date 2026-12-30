@@ -292,6 +292,9 @@ async function initSchema(db) {
     'description TEXT', 'release_date TEXT', 'genres TEXT', 'themes TEXT', 'artists TEXT', 'publisher TEXT', 'status TEXT', 'cover_source TEXT',
     'age_rating TEXT', 'chapters_json TEXT', 'extra_type TEXT', 'extra_of TEXT',
     'external_rating REAL', 'external_rating_votes INTEGER', 'external_rating_source TEXT', 'external_rating_checked_at DATETIME',
+    // Rotten Tomatoes percentages by way of MDBList. scores_lookup: the id they were found with,
+    // so a title matched to something else is looked up again.
+    'critic_score INTEGER', 'audience_score INTEGER', 'scores_lookup TEXT', 'scores_checked_at DATETIME',
     // missing_since: file gone; row kept hidden so an unplugged drive loses nothing, and
     // restored if the file returns. Only an admin removes it.
     'missing_since DATETIME',

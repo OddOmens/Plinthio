@@ -83,6 +83,15 @@
       get-one-url="https://comicvine.gamespot.com/api/"
       @saved="readComicVineStatus"
     />
+
+    <ProviderKeyCard
+      id="metadata-mdblist-key"
+      i18n-key="admin.metadata.mdblist"
+      endpoint="/settings/metadata-providers/mdblist-key"
+      :source="mdblistSource"
+      get-one-url="https://mdblist.com/preferences/"
+      @saved="readMdblistStatus"
+    />
   </div>
 
   <div v-else id="metadata-panel-homeVideos" role="tabpanel" aria-labelledby="metadata-tab-homeVideos">
@@ -133,7 +142,7 @@ const manager = ref(null);
 // name a card (settings/registry.js), so the tab holding it opens first.
 const TABS = [
   { id: 'editor', label: 'find.cards.metadataEditor', cards: ['metadata-editor'] },
-  { id: 'sources', label: 'admin.metadata.providers.title', cards: ['metadata-providers', 'metadata-tmdb-key', 'metadata-google-books-key', 'metadata-comic-vine-key'] },
+  { id: 'sources', label: 'admin.metadata.providers.title', cards: ['metadata-providers', 'metadata-tmdb-key', 'metadata-google-books-key', 'metadata-comic-vine-key', 'metadata-mdblist-key'] },
   { id: 'homeVideos', label: 'admin.metadata.homeVideos.title', cards: ['metadata-home-videos'] }
 ];
 const route = useRoute();
@@ -180,13 +189,14 @@ const PROVIDERS = [
   { id: 'comicvine', key: 'comicvine', apiKey: 'required' },
   { id: 'open-library', key: 'openLibrary', apiKey: 'none' },
   { id: 'google-books', key: 'googleBooks', apiKey: 'optional' },
-  { id: 'audible', key: 'audible', apiKey: 'none' }
+  { id: 'audible', key: 'audible', apiKey: 'none' },
+  { id: 'mdblist', key: 'mdblist', apiKey: 'required' }
 ];
 
 // What the badge says: "No key needed", "Optional key", "Key built in", "Key set", or
 // "Needs a key" when one is required and missing.
 function keyNeed(provider) {
-  if (provider.apiKey === 'required') return comicVineSource.value ? 'set' : 'missing';
+  if (provider.apiKey === 'required') return (provider.id === 'mdblist' ? mdblistSource : comicVineSource).value ? 'set' : 'missing';
   if (provider.apiKey === 'builtin') return tmdbConfigured.value ? (tmdbSource.value === 'builtin' ? 'builtin' : 'set') : 'missing';
   if (provider.apiKey === 'optional') return googleBooksSource.value ? 'set' : 'optional';
   return 'none';
@@ -221,6 +231,8 @@ const sourceLabel = computed(() => (['custom', 'environment', 'builtin'].include
 const googleBooksSource = ref(null);
 // The same for Comic Vine (COMICVINE_API_KEY), which isn't asked at all without one.
 const comicVineSource = ref(null);
+// And for MDBList (MDBLIST_API_KEY), where the Rotten Tomatoes scores come from.
+const mdblistSource = ref(null);
 
 function readStatus(data) {
   tmdbConfigured.value = !!data.tmdbConfigured;
@@ -235,6 +247,10 @@ function readGoogleBooksStatus(data) {
 function readComicVineStatus(data) {
   comicVineSource.value = ['custom', 'environment'].includes(data.comicVineSource) ? data.comicVineSource : null;
 }
+
+function readMdblistStatus(data) {
+  mdblistSource.value = ['custom', 'environment'].includes(data.mdblistSource) ? data.mdblistSource : null;
+}
 const saving = ref(false);
 
 onMounted(async () => {
@@ -243,6 +259,7 @@ onMounted(async () => {
     readStatus(res.data);
     readGoogleBooksStatus(res.data);
     readComicVineStatus(res.data);
+    readMdblistStatus(res.data);
     providers.value = res.data.providers || {};
   } catch (err) {
     console.warn('Could not load metadata providers:', err);

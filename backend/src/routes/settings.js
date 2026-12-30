@@ -20,6 +20,7 @@ import {
 import { getAutoScanSettings, saveAutoScanSettings } from '../services/autoScan.js';
 import { verifyTmdbApiKey, getTmdbKeyInfo, hasBuiltinTmdbKey, verifyGoogleBooksKey, getGoogleBooksKeyInfo, METADATA_PROVIDERS, providersOff } from '../services/externalMetadata.js';
 import { getComicVineKeyInfo, verifyComicVineKey } from '../services/comicvine.js';
+import { getMdblistKeyInfo, verifyMdblistKey } from '../services/mdblist.js';
 import { SEND_OPTS } from '../utils/fileStream.js';
 import { handle, serverError } from '../utils/http.js';
 import { sendError } from '../errors.js';
@@ -88,6 +89,11 @@ async function comicVineStatus() {
   return { comicVineConfigured: !!key, comicVineSource: source };
 }
 
+async function mdblistStatus() {
+  const { key, source } = await getMdblistKeyInfo();
+  return { mdblistConfigured: !!key, mdblistSource: source };
+}
+
 // Which providers are switched on: { tmdb: true, mangadex: true, … }.
 async function providerSwitches() {
   const off = await providersOff();
@@ -95,7 +101,7 @@ async function providerSwitches() {
 }
 
 router.get('/metadata-providers', authenticateToken, requireAdmin, handle(async (req, res) => {
-  res.json({ ...await tmdbStatus(), ...await googleBooksStatus(), ...await comicVineStatus(), ...await providerSwitches() });
+  res.json({ ...await tmdbStatus(), ...await googleBooksStatus(), ...await comicVineStatus(), ...await mdblistStatus(), ...await providerSwitches() });
 }));
 
 // Hardware transcoding: what this machine can do, and what the admin has chosen.
@@ -359,6 +365,26 @@ router.put('/metadata-providers/comicvine-key', authenticateToken, requireAdmin,
   await setSetting(db, 'comicvine_api_key', String(apiKey).trim());
   res.json({ message: 'Comic Vine API key saved and verified', ...await comicVineStatus() });
 }));
+
+// MDBList key, for Rotten Tomatoes scores.
+router.put('/metadata-providers/mdblist-key', authenticateToken, requireAdmin, handle(async (req, res) => {
+  const { apiKey } = req.body;
+
+  const db = await getDb();
+  if (!apiKey || !String(apiKey).trim()) {
+    await db.run("DELETE FROM settings WHERE key = 'mdblist_api_key'");
+    return res.json({ message: 'MDBList API key cleared', ...await mdblistStatus() });
+  }
+
+  const check = await verifyMdblistKey(apiKey);
+  if (!check.ok) {
+    return sendError(req, res, 'P401', { message: check.reason, status: 400 });
+  }
+
+  await setSetting(db, 'mdblist_api_key', String(apiKey).trim());
+  res.json({ message: 'MDBList API key saved and verified', ...await mdblistStatus() });
+}));
+
 router.put('/metadata-providers/google-books-key', authenticateToken, requireAdmin, handle(async (req, res) => {
   const { apiKey } = req.body;
 

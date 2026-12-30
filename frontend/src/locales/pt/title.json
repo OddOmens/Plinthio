@@ -138,6 +138,9 @@
       "one": "{rating}/{scale} no TMDB com {votes} voto",
       "other": "{rating}/{scale} no TMDB com {votes} votos"
     },
+    "critics": "Crítica {score}",
+    "audience": "Público {score}",
+    "tomatoes": "Rotten Tomatoes, dados do MDBList",
     "saveFailed": "Não foi possível salvar",
     "outOfFive": "{value} de 5 estrelas",
     "stars": {

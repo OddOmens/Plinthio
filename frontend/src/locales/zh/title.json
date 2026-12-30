@@ -131,6 +131,9 @@
     "tmdb": {
       "other": "TMDB评分{rating}/{scale}（{votes}票）"
     },
+    "critics": "影评人 {score}",
+    "audience": "观众 {score}",
+    "tomatoes": "Rotten Tomatoes，数据来自 MDBList",
     "saveFailed": "无法保存",
     "outOfFive": "{value}星（满分5星）",
     "stars": {

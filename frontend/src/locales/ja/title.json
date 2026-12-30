@@ -131,6 +131,9 @@
     "tmdb": {
       "other": "TMDBで{rating}/{scale}（{votes}票）"
     },
+    "critics": "批評家 {score}",
+    "audience": "観客 {score}",
+    "tomatoes": "Rotten Tomatoes（データ提供：MDBList）",
     "saveFailed": "保存できませんでした",
     "outOfFive": "5つ星中{value}",
     "stars": {

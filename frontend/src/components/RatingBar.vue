@@ -1,6 +1,6 @@
 <template>
   <!-- Inline rating strip for header areas: your stars, then the server-wide average, then
-       the world (TMDB) score. Each part only renders when the admin has it switched on. -->
+       the world scores (TMDB, Rotten Tomatoes). Each part only renders when the admin has it switched on. -->
   <div
     v-if="item && customizationStore.ratingsEnabled"
     class="flex flex-wrap items-center gap-x-3 gap-y-1"
@@ -18,8 +18,8 @@
 
     <template v-if="summary">
       <span
-        v-if="ratings.showPersonal && (summary.community || summary.external)"
-        :class="[dividerClass, communityEmpty && !summary.external ? 'hidden sm:block' : '']"
+        v-if="ratings.showPersonal && (summary.community || worldScores)"
+        :class="[dividerClass, communityEmpty && !worldScores ? 'hidden sm:block' : '']"
         class="h-3.5 w-px"
       />
 
@@ -47,11 +47,27 @@
         class="inline-flex items-center gap-1"
         :title="$t('title.rating.tmdb', { rating: oneDecimal(summary.external.rating), scale: summary.external.scale, count: summary.external.votes, votes: $n(summary.external.votes) })"
       >
-        <Globe class="w-3.5 h-3.5" :class="mutedClass" />
-        <span :class="mutedClass">TMDB</span>
+        <TmdbBadge />
         <span :class="strongClass" class="font-semibold">{{ oneDecimal(summary.external.rating) }}</span>
         <span :class="mutedClass">/{{ summary.external.scale }}</span>
       </div>
+
+      <a
+        v-if="tomatoes.length"
+        href="https://mdblist.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex flex-wrap items-center gap-x-1.5 hover:underline"
+        :title="$t('title.rating.tomatoes')"
+        data-testid="rotten-tomatoes"
+      >
+        <span :class="mutedClass">Rotten Tomatoes</span>
+        <span v-for="score in tomatoes" :key="score.kind" :title="score.label" class="inline-flex items-center gap-1 whitespace-nowrap">
+          <component :is="score.icon" class="w-4 h-4 flex-shrink-0" />
+          <span class="sr-only">{{ score.label }}</span>
+          <span aria-hidden="true" :class="strongClass" class="font-semibold">{{ score.percent }}</span>
+        </span>
+      </a>
     </template>
   </div>
 </template>
@@ -61,7 +77,10 @@ import { ref, computed, watch } from 'vue';
 import api from '../api/client';
 import { useCustomizationStore } from '../stores/customization';
 import StarRating from './StarRating.vue';
-import { Star, Users, Globe } from '@lucide/vue';
+import { Star, Users } from '@lucide/vue';
+import TmdbBadge from './icons/TmdbBadge.vue';
+import TomatoIcon from './icons/TomatoIcon.vue';
+import PopcornIcon from './icons/PopcornIcon.vue';
 import { t, n } from '../i18n';
 
 const props = defineProps({
@@ -94,6 +113,16 @@ const strongClass = computed(() => (props.tone === 'dark' ? 'text-white' : 'text
 // 4.5 → "4.5" / "4,5".
 const oneDecimal = (value) => n(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const communityEmpty = computed(() => summary.value?.community?.count === 0);
+// A tomato for critics and popcorn for the audience, named in the tooltip and to screen
+// readers; whichever are known. Older servers don't send them.
+const TOMATO_ICONS = { critics: TomatoIcon, audience: PopcornIcon };
+const tomatoes = computed(() => ['critics', 'audience']
+  .filter((kind) => summary.value?.rottenTomatoes?.[kind] != null)
+  .map((kind) => {
+    const percent = n(summary.value.rottenTomatoes[kind] / 100, { style: 'percent' });
+    return { kind, percent, icon: TOMATO_ICONS[kind], label: t(`title.rating.${kind}`, { score: percent }) };
+  }));
+const worldScores = computed(() => !!summary.value?.external || tomatoes.value.length > 0);
 const dividerClass = computed(() => (props.tone === 'dark' ? 'bg-white/25' : 'bg-border'));
 
 let loadToken = 0;

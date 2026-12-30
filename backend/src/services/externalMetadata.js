@@ -8,7 +8,7 @@ import { searchComicVine, fetchComicVineDetails, fetchComicVineIssueCovers, getC
 import { getSetting } from './settings.js';
 
 // Providers can be switched off in Admin → Metadata; one that's off is never asked for anything.
-export const METADATA_PROVIDERS = ['tmdb', 'tvmaze', 'anilist', 'mangadex', 'comicvine', 'open-library', 'google-books', 'audible'];
+export const METADATA_PROVIDERS = ['tmdb', 'tvmaze', 'anilist', 'mangadex', 'comicvine', 'open-library', 'google-books', 'audible', 'mdblist'];
 
 export async function providersOff() {
   const db = await getDb();

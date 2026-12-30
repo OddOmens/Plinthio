@@ -138,6 +138,9 @@
       "one": "{rating}/{scale} op TMDB uit {votes} stem",
       "other": "{rating}/{scale} op TMDB uit {votes} stemmen"
     },
+    "critics": "Critici {score}",
+    "audience": "Publiek {score}",
+    "tomatoes": "Rotten Tomatoes, gegevens via MDBList",
     "saveFailed": "Kon niet opslaan",
     "outOfFive": "{value} van 5 sterren",
     "stars": {

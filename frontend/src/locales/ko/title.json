@@ -131,6 +131,9 @@
     "tmdb": {
       "other": "TMDB {rating}/{scale} ({votes}표)"
     },
+    "critics": "평론가 {score}",
+    "audience": "관객 {score}",
+    "tomatoes": "Rotten Tomatoes, MDBList 제공 데이터",
     "saveFailed": "저장하지 못했어요",
     "outOfFive": "별 5개 중 {value}개",
     "stars": {

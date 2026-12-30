@@ -1,4 +1,5 @@
 import { lookupTmdbRating } from './externalMetadata.js';
+import { getTomatoes } from './mdblist.js';
 import { cleanSearchTitle, parseMediaTitle } from './titleCleaner.js';
 import { logger } from './logger.js';
 import { setSetting } from './settings.js';
@@ -114,7 +115,8 @@ export async function getRatingSummary(db, item, userId, settings) {
   }
 
   if (settings.showExternal && EXTERNAL_RATING_TYPES.has(item.media_type)) {
-    const withRating = await ensureExternalRating(db, item);
+    const [withRating, tomatoes] = await Promise.all([ensureExternalRating(db, item), getTomatoes(db, item)]);
+    summary.rottenTomatoes = tomatoes;
     summary.external = withRating?.external_rating != null
       ? {
           source: withRating.external_rating_source || 'tmdb',

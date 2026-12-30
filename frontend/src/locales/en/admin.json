@@ -199,8 +199,8 @@
         "desc": "The average from everyone on this server."
       },
       "external": {
-        "label": "World ratings (TMDB)",
-        "desc": "TMDB's score for movies, shows and anime. Needs a TMDB key."
+        "label": "World ratings",
+        "desc": "TMDB's score for movies, shows and anime (needs a TMDB key), and Rotten Tomatoes' critic and audience scores (need an MDBList key)."
       }
     },
     "movies": {
@@ -796,6 +796,10 @@
         "label": "Audible",
         "desc": "Audiobooks: narrators, series and number, blurb, publisher and cover. Audible's own catalog, not an official API, so it could change without notice."
       },
+      "mdblist": {
+        "label": "MDBList",
+        "desc": "Rotten Tomatoes scores for movies, shows and anime. Needs a free MDBList key (below)."
+      },
       "keys": {
         "none": "No key needed",
         "optional": "Optional key",
@@ -856,6 +860,21 @@
       "saveKey": "Save key",
       "getOne": "Get one free from {link} once you're signed in.",
       "getOneLink": "Comic Vine's API page"
+    },
+    "mdblist": {
+      "title": "MDBList key",
+      "description": "Shows Rotten Tomatoes' critic and audience scores on title pages. The scores come from MDBList, which only works with a key. It's free for you and your household: sign up at MDBList, then copy the key from its preferences.",
+      "sources": {
+        "custom": "Your own",
+        "environment": "From MDBLIST_API_KEY",
+        "notSet": "Not set"
+      },
+      "keyLabel": "MDBList API key",
+      "placeholder": "Paste an MDBList API key",
+      "placeholderReplace": "Paste a new key to replace it",
+      "saveKey": "Save key",
+      "getOne": "Get one free from {link} once you're signed in.",
+      "getOneLink": "MDBList's preferences"
     },
     "homeVideos": {
       "title": "Home videos",

@@ -199,8 +199,8 @@
         "desc": "La media di tutti su questo server."
       },
       "external": {
-        "label": "Voti dal mondo (TMDB)",
-        "desc": "Il punteggio di TMDB per film, serie TV e anime. Richiede una chiave TMDB."
+        "label": "Voti dal mondo",
+        "desc": "Il punteggio di TMDB per film, serie TV e anime (richiede una chiave TMDB) e quelli di critica e pubblico su Rotten Tomatoes (richiedono una chiave MDBList)."
       }
     },
     "movies": {
@@ -796,6 +796,10 @@
         "label": "Audible",
         "desc": "Audiolibri: narratori, serie e numero, trama, editore e copertina. È il catalogo di Audible, non un'API ufficiale, quindi potrebbe cambiare senza preavviso."
       },
+      "mdblist": {
+        "label": "MDBList",
+        "desc": "Punteggi di Rotten Tomatoes per film, serie TV e anime. Serve una chiave MDBList gratuita (sotto)."
+      },
       "keys": {
         "none": "Nessuna chiave",
         "optional": "Chiave facoltativa",
@@ -856,6 +860,21 @@
       "saveKey": "Salva chiave",
       "getOne": "Ottienine una gratis da {link} dopo aver effettuato l'accesso.",
       "getOneLink": "la pagina API di Comic Vine"
+    },
+    "mdblist": {
+      "title": "Chiave MDBList",
+      "description": "Mostra i punteggi di critica e pubblico di Rotten Tomatoes nelle pagine dei titoli. Arrivano da MDBList, che funziona solo con una chiave. È gratuita per te e chi vive con te: registrati su MDBList e copia la chiave dalle preferenze.",
+      "sources": {
+        "custom": "La tua",
+        "environment": "Da MDBLIST_API_KEY",
+        "notSet": "Non impostata"
+      },
+      "keyLabel": "Chiave API di MDBList",
+      "placeholder": "Incolla una chiave MDBList",
+      "placeholderReplace": "Incolla una nuova chiave",
+      "saveKey": "Salva chiave",
+      "getOne": "Ottienine una gratis da {link} dopo aver effettuato l'accesso.",
+      "getOneLink": "MDBList"
     },
     "homeVideos": {
       "title": "Video di casa",

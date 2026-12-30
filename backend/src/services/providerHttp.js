@@ -72,6 +72,7 @@ export async function fetchJson(url, { cacheMs = 0, timeoutMs = FETCH_TIMEOUT_MS
     // Status attached so callers can tell a bad key (401/403) from a network problem.
     const err = new Error(`Request failed with status ${res.status}`);
     err.status = res.status;
+    if (retryAfter > 0) err.retryAfterMs = retryAfter;
     throw err;
   }
   if (key) remember(key, value, cacheMs);

@@ -199,8 +199,8 @@
         "desc": "이 서버 모든 사람의 평균이에요."
       },
       "external": {
-        "label": "세계 평점 (TMDB)",
-        "desc": "영화, 시리즈, 애니메이션의 TMDB 점수예요. TMDB 키가 필요해요."
+        "label": "세계 평점",
+        "desc": "영화, 시리즈, 애니메이션의 TMDB 점수(TMDB 키 필요)와 Rotten Tomatoes 평론가·관객 점수(MDBList 키 필요)예요."
       }
     },
     "movies": {
@@ -779,6 +779,10 @@
         "label": "Audible",
         "desc": "오디오북: 내레이터, 시리즈와 번호, 소개, 출판사, 표지. Audible 자체 카탈로그로 공식 API가 아니어서 예고 없이 바뀔 수 있습니다."
       },
+      "mdblist": {
+        "label": "MDBList",
+        "desc": "영화, 시리즈, 애니메이션의 Rotten Tomatoes 점수. 무료 MDBList 키가 필요합니다(아래)."
+      },
       "keys": {
         "none": "키 필요 없음",
         "optional": "키 선택 사항",
@@ -839,6 +843,21 @@
       "saveKey": "키 저장",
       "getOne": "로그인한 뒤 {link}에서 무료로 받으세요.",
       "getOneLink": "Comic Vine API 페이지"
+    },
+    "mdblist": {
+      "title": "MDBList 키",
+      "description": "작품 페이지에 Rotten Tomatoes 평론가 점수와 관객 점수를 표시합니다. 점수는 MDBList에서 가져오며 키가 있어야 작동합니다. 본인과 가족이 쓰는 경우 무료입니다: MDBList에 가입한 다음 환경설정에서 키를 복사하세요.",
+      "sources": {
+        "custom": "내 키",
+        "environment": "MDBLIST_API_KEY에서",
+        "notSet": "설정 안 됨"
+      },
+      "keyLabel": "MDBList API 키",
+      "placeholder": "MDBList API 키 붙여넣기",
+      "placeholderReplace": "바꿀 새 키를 붙여넣으세요",
+      "saveKey": "키 저장",
+      "getOne": "로그인한 뒤 {link}에서 무료로 받으세요.",
+      "getOneLink": "MDBList 환경설정"
     },
     "homeVideos": {
       "title": "홈 비디오",
