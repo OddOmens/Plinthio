@@ -21,6 +21,9 @@ the admin update banner. Add entries under **Unreleased** as you go.
 - **Playback speed for video**, 0.5× to 2×, in the player's settings menu.
 - **Rotten Tomatoes scores.** Movies, shows and anime can show the critic and audience scores beside TMDB's. Add a free MDBList key in Admin → Metadata → Sources to turn them on. See [Rotten Tomatoes scores](docs/libraries.md#rotten-tomatoes-scores).
 
+### Security
+- **Updated `tar`** to 8.2.3, which fixes two high-severity problems (CVE-2026-162048 and CVE-2026-162092). It comes with the database package and is used when Plinthio is installed or built, not to open your files.
+
 ## [1.18.0] - 2026-12-24
 
 ### Added
